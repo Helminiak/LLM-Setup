@@ -1,7 +1,7 @@
 # Persistent handoff — STRATA-5090FE
 
 - Owner mission resumed 2026-11-29; initial screening completed with **REJECT**, not production acceptance.
-- Repository worktree `/home/joe/strata-commissioning`, branch `engineering/strata-5090fe-20261129`, starting commit `2cedb1c599052adb426895501caac53d1dea8375`. Publication receipt is supplied in the final session checkpoint/PR.
+- Repository worktree `/home/joe/strata-commissioning`, branch `engineering/strata-5090fe-20261129`, starting commit `2cedb1c599052adb426895501caac53d1dea8375`. Published draft PR: https://github.com/Helminiak/LLM-Setup/pull/32 . Initial evidence commit c3b489700b60cec47f57d706c5a19821ab147629; final branch publication is read back in the session checkpoint.
 - Read `README.md`, `evidence/acceptance.json`, the exact-checkpoint identity and compatibility evidence before doing more work. Preserve P00–P11 statuses; missing inference evidence is not a PASS.
 - Installed inactive publishedQwen 0.1.69 and main `8db8753d55850a1e36cf61db19faf8f08fa90f30` under `/home/joe/engines/strata-5090fe`. Both versions/architecture/expert-format probes pass. Development CUDA arena selftests pass on each GPU through the existing lease guard; startup config hash unchanged. API/model startup is NOT_TESTED.
 - Exact model:59,394,625,312 bytes;117,862,668,928 stored elements;1,256 tensors;256 experts/block, native topK10. Original two shards are unchanged on `/mnt/llm` (SATA). SHA256s are in `evidence/checkpoint-identity.json`.
