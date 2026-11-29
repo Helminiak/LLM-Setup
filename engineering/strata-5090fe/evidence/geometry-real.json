@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/joe/engines/strata-5090fe/development-8db8753d5585/gguf_geometry_test",
+    "--real",
+    "/mnt/llm/model-candidates/gsq-copy/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00001-of-00002.gguf"
+  ],
+  "exit_code": 1,
+  "stdout": "  refused: qwen4exp.attention.compress_ratios[48] = 4, but full_attention_interval = 4 makes layer 48 linear attention (and the other full-attention layers pool 4)\n",
+  "stderr": "",
+  "expected_rejection": true
+}

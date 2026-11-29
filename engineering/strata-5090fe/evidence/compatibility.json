@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "checkpoint": "/mnt/llm/model-candidates/gsq-copy/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00001-of-00002.gguf",
+  "converter_sha256": "95e04b4a1f6a16e4ad5d1f13b4ecad0005a4fd22e9fc9a357fe1666922b8950d",
+  "pack_created": false,
+  "tensors_checked": 1256,
+  "strict_rejections": [
+    {
+      "name": "blk.48.hc_attn_inject.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "c4a16b072f941b545f33b35bcbfddedd50192e6cbad04572d832a98e67bdc8df",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.hc_attn_inject.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.hc_attn_down.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "bc2e3904e19946e81986fc885bfb13dea01ed70b749c4e2b0c780a514226d329",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.hc_attn_down.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.hc_attn_up.weight",
+      "source_type": "Q8_0",
+      "required_type": "BF16",
+      "source_sha256": "899b27006a596f73c28fa39a58b2fff9657f93ea888aece0be85750830e756df",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.hc_attn_up.weight is Q8_0, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.ffn_gate_inp.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "ae6ec3be9eba74a9679fb791d09b7c949321e73c61ea97a1ee88ffed17adb7f6",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.ffn_gate_inp.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.hc_ffn_inject.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "d50a6c2ec7145b2e8019e96e199865b9ca8ae3ce4d81f08aff447ae1ca7b3862",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.hc_ffn_inject.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.hc_ffn_down.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "00e51a4017ac6d42412249075fc04ad0f3c1a56abb6e883784a6bd9073902461",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.hc_ffn_down.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.hc_ffn_up.weight",
+      "source_type": "Q8_0",
+      "required_type": "BF16",
+      "source_sha256": "3a4caf872155c8a7217a0d9230744c4b19abb809adffe256631e165fc7113548",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.hc_ffn_up.weight is Q8_0, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.indexer.q_proj.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "3a92fd4feff7f249e42bcc9167ef59c0e6de2f0b1529662c0048b35b044bfcfe",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.indexer.q_proj.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    },
+    {
+      "name": "blk.48.indexer.k_proj.weight",
+      "source_type": "Q5_K",
+      "required_type": "BF16",
+      "source_sha256": "158782c9fb7d2ecb83dd3ec5e62b1858379318a1e637afa7358faff0aceff468",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "error": "blk.48.indexer.k_proj.weight is Q5_K, but the engine requires BF16; use --compat-bf16 (rounds to nearest-even)"
+    }
+  ],
+  "conversions": [
+    {
+      "name": "blk.48.ffn_gate_inp_shexp.weight",
+      "source_type": "F32",
+      "required_type": "BF16",
+      "source_sha256": "808ae207fd70aa50773a6fdada36c2efb9c8fd4f3638b7459d00cc3762b21036",
+      "shard": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "src_type": "F32",
+      "dst_type": "BF16",
+      "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+      "exact": true,
+      "max_abs_err": 0.0
+    }
+  ],
+  "lossy_conversions": [],
+  "expert_layout_error": null,
+  "geometry": {
+    "general.architecture": "qwen4exp",
+    "qwen4exp.block_count": 49,
+    "qwen4exp.expert_count": 256,
+    "qwen4exp.expert_used_count": 10,
+    "qwen4exp.expert_feed_forward_length": 640,
+    "qwen4exp.expert_shared_feed_forward_length": 640,
+    "qwen4exp.attention.indexer.top_k": 2048,
+    "qwen4exp.nextn_predict_layers": 1
+  },
+  "conversion_gate": "FAIL",
+  "inference_qualification": "NOT_TESTED"
+}
