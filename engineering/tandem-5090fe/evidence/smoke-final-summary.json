@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "disposition": "CONDITIONAL PASS",
+  "test_statuses": {
+    "basic": "PASS",
+    "math": "PASS",
+    "engineering": "FAIL",
+    "coding": "PASS",
+    "structured_json": "PASS",
+    "tool_calling": "PASS",
+    "short_retrieval": "PASS",
+    "sustained_generation": "PASS",
+    "cache_repeat": "PASS",
+    "hermes_tool_calling": "FAIL",
+    "sustained_window": "PASS",
+    "llama_swap_lifecycle": "PASS"
+  },
+  "elapsed_seconds": 600.1013687199993,
+  "tokens": {
+    "prompt": 603,
+    "completion_total": 1915,
+    "reasoning": null,
+    "visible_estimated": null,
+    "separation_source": "not exposed in all streamed responses",
+    "visible_characters": 3445,
+    "reasoning_characters": 4976
+  },
+  "throughput_completion_tokens_per_second": 9.53844616036082,
+  "ttft_seconds": {
+    "median": 4.842886503000045,
+    "max": 53.738854143000935
+  },
+  "gpu": {
+    "0": {
+      "samples": 544,
+      "utilization_percent_mean": 19.56801470588235,
+      "utilization_percent_max": 100.0,
+      "vram_mib_max": 20091.0,
+      "power_w_mean": 89.06341911764706,
+      "power_w_max": 198.09,
+      "temperature_c_max": 46.0,
+      "sm_clock_mhz_max": 2865.0,
+      "energy_wh_estimated": 14.820724165021408
+    },
+    "1": {
+      "samples": 544,
+      "utilization_percent_mean": 0.0,
+      "utilization_percent_max": 0.0,
+      "vram_mib_max": 22.0,
+      "power_w_mean": 20.041011029411763,
+      "power_w_max": 22.57,
+      "temperature_c_max": 46.0,
+      "sm_clock_mhz_max": 195.0,
+      "energy_wh_estimated": 3.3394804878331996
+    }
+  },
+  "expert_omission_counter": "not exposed by tandem.cpp v0.5.2",
+  "expert_substitution_counter": "not exposed by tandem.cpp v0.5.2",
+  "backend_timings": [
+    {
+      "cache_n": 0,
+      "prompt_n": 12,
+      "prompt_ms": 1059.706,
+      "prompt_per_token_ms": 88.30883333333333,
+      "prompt_per_second": 11.323895495543105,
+      "predicted_n": 5,
+      "predicted_ms": 228.357,
+      "predicted_per_token_ms": 57.08925,
+      "predicted_per_second": 17.516432603336003
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 46,
+      "prompt_ms": 2491.605,
+      "prompt_per_token_ms": 54.16532608695652,
+      "prompt_per_second": 18.46199538048768,
+      "predicted_n": 96,
+      "predicted_ms": 4188.749,
+      "predicted_per_token_ms": 44.0920947368421,
+      "predicted_per_second": 22.679802489955833
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 55,
+      "prompt_ms": 2670.441,
+      "prompt_per_token_ms": 48.55347272727273,
+      "prompt_per_second": 20.595849150009307,
+      "predicted_n": 768,
+      "predicted_ms": 31422.718,
+      "predicted_per_token_ms": 40.96834159061278,
+      "predicted_per_second": 24.409091536893783
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 46,
+      "prompt_ms": 2628.538,
+      "prompt_per_token_ms": 57.14213043478261,
+      "prompt_per_second": 17.500222557178173,
+      "predicted_n": 463,
+      "predicted_ms": 18051.504,
+      "predicted_per_token_ms": 39.07251948051948,
+      "predicted_per_second": 25.593435317079397
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 4616.786,
+      "prompt_per_token_ms": 60.747184210526314,
+      "prompt_per_second": 16.46166835543168,
+      "predicted_n": 18,
+      "predicted_ms": 1423.89,
+      "predicted_per_token_ms": 83.75823529411765,
+      "predicted_per_second": 11.93912451102262
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 303,
+      "prompt_ms": 9514.7,
+      "prompt_per_token_ms": 31.401650165016505,
+      "prompt_per_second": 31.84546018266472,
+      "predicted_n": 70,
+      "predicted_ms": 4165.357,
+      "predicted_per_token_ms": 60.36749275362319,
+      "predicted_per_second": 16.56520677579377
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 32,
+      "prompt_ms": 25306.671,
+      "prompt_per_token_ms": 790.83346875,
+      "prompt_per_second": 1.2644887191997716,
+      "predicted_n": 6,
+      "predicted_ms": 607.912,
+      "predicted_per_token_ms": 121.5824,
+      "predicted_per_second": 8.22487465291029
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 21,
+      "prompt_ms": 15072.783,
+      "prompt_per_token_ms": 717.7515714285714,
+      "prompt_per_second": 1.3932397222198447,
+      "predicted_n": 484,
+      "predicted_ms": 22658.064,
+      "predicted_per_token_ms": 46.91110559006211,
+      "predicted_per_second": 21.316913925214443
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 12,
+      "prompt_ms": 1352.23,
+      "prompt_per_token_ms": 112.68583333333333,
+      "prompt_per_second": 8.874229975669818,
+      "predicted_n": 5,
+      "predicted_ms": 218.766,
+      "predicted_per_token_ms": 54.6915,
+      "predicted_per_second": 18.28437691414571
+    }
+  ],
+  "prefill_tokens_per_second_mean": 14.191227726489345,
+  "generation_tokens_per_second_mean": 18.50325096959465,
+  "memory": {
+    "ram_total_bytes": 65932832768,
+    "ram_used_max_bytes": 64004771840,
+    "swap_used_max_bytes": 20024827904
+  },
+  "nvme": {
+    "read_bytes": 562875179008,
+    "read_mib_per_second_average": 894.6776089287338,
+    "scope": "host root NVMe aggregate during smoke"
+  },
+  "cpu_utilization_percent_average": 26.863519000756124,
+  "host_temperature_c_max": 78.0,
+  "energy_efficiency": {
+    "gpu_energy_wh_estimated": 18.16020465285461,
+    "completion_tokens_per_gpu_wh": 105.45035348480945,
+    "scope": "entire smoke window including lifecycle; GPU-only unless CPU package energy is present"
+  },
+  "expert_cache_hit_percent_observed": []
+}

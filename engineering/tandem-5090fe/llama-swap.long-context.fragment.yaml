@@ -1,0 +1,39 @@
+healthCheckTimeout: 1200
+models:
+  deepseek-v41-flash-tandem-256k-worker:
+    name: '[EXPERIMENTAL] DeepSeek V4.1 Flash 256k worker candidate'
+    description: 96K minimum worker context. Original IQ2_XXS weights, FP16 KV, fixed24GiB
+      total expert cache, both GPUs. Context ladder evidence required; not a default
+      or production-qualified agent.
+    cmd: /home/joe/tandem-commissioning/engineering/tandem-5090fe/run_long_context.sh
+      ${PORT} 262144 deepseek-v41-flash-tandem-256k-worker
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 900
+    unloadTimeout: 120
+    metadata:
+      catalog_id: deepseek-v41-flash-tandem-256k-worker
+      launch_ready: false
+      qualification: 'STAGED: near-full context and Hermes grounding PASS; full engineering qualification pending'
+  deepseek-v41-flash-tandem-128k-worker:
+    name: '[EXPERIMENTAL] DeepSeek V4.1 Flash 128k worker candidate'
+    description: 96K minimum worker context. Original IQ2_XXS weights, FP16 KV, fixed24GiB
+      total expert cache, both GPUs. Context ladder evidence required; not a default
+      or production-qualified agent.
+    cmd: /home/joe/tandem-commissioning/engineering/tandem-5090fe/run_long_context.sh
+      ${PORT} 131072 deepseek-v41-flash-tandem-128k-worker
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 900
+    unloadTimeout: 120
+    metadata:
+      catalog_id: deepseek-v41-flash-tandem-128k-worker
+      launch_ready: false
+      qualification: 'STAGED: near-full context PASS; separate Hermes probe performed at256K; full engineering qualification pending'
+groups:
+  tandem-context-candidates:
+    swap: true
+    exclusive: true
+    members:
+    - deepseek-v41-flash-tandem-256k-worker
+    - deepseek-v41-flash-tandem-128k-worker

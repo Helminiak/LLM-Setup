@@ -1,0 +1,10 @@
+{
+  "status": "STOPPED_COST_SCREEN",
+  "context_tokens": 262144,
+  "startup_and_small_compute": "PASS",
+  "actual_prompt_tokens_accepted": 261121,
+  "full_prompt_result": "NOT_COMPLETED",
+  "reason": "8GiB total expert cache and ubatch32 yielded low initial prefill throughput; stop before spending projected hours",
+  "runner_sha256": "a4a968e77a9d36efd79d77595c13e5ac3c8818ccf6a62bb4f392e9c3ba426d9d",
+  "configuration_changed_next": "32GiB total cache, batch256/ubatch64; FP16 KV unchanged"
+}

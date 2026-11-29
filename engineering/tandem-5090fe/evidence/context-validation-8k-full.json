@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "model": "deepseek-v41-flash-tandem",
+  "configured_context": 8192,
+  "targets_repeated_words": [
+    7000
+  ],
+  "results": [
+    {
+      "target": 7000,
+      "status": "PASS",
+      "elapsed_seconds": 10.806892734999565,
+      "prompt_tokens": 7015,
+      "completion_tokens": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 7015,
+        "prompt_ms": 10761.27,
+        "prompt_per_token_ms": 1.5340370634354954,
+        "prompt_per_second": 651.874732257438,
+        "predicted_n": 1,
+        "predicted_ms": 0.001,
+        "predicted_per_token_ms": 0.0,
+        "predicted_per_second": 0.0
+      }
+    }
+  ],
+  "qualification_scope": "prompt acceptance and one-token decode; not comprehensive long-context quality",
+  "elapsed_seconds": 10.807027127000765
+}

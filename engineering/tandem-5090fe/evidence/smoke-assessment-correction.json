@@ -1,0 +1,7 @@
+{
+  "source_sha256": "23d03a9a60d6d1f5deb64454a7d85f0eefc56dff3d7ec39134629632d06cb669",
+  "original_recorded_status": "FAIL",
+  "classification": "KEYWORD_ORACLE_NOT_VALID_FOR_ENGINEERING_ACCURACY",
+  "reason": "Checker requires substring retriev; observed answer correctly says fetch/load selected expert, do not substitute, and residency should not change routing. Original output was also capped at768 total completion tokens. Retain raw result; do not treat the keyword smoke as an engineering benchmark or rescore it as full accuracy PASS.",
+  "hermes_prior_failure": "8K context below64000 admission floor; testing corrected larger windows now"
+}

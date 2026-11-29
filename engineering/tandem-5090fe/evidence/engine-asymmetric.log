@@ -1,0 +1,116 @@
+tandem.cpp defaults (unset variables; LLAMA_MOE_NO_DEFAULTS=1 for none): GGML_CUDA_GRAPH_KEY_SHAPE=1 GGML_SCHED_BATCH_INPUTS=3 GGML_CUDA_MMVF_MAX=8 GGML_CUDA_Q8_CACHE=1 LLAMA_GRAPH_POOL=6 LLAMA_SRV_USER_BREAK=0 LLAMA_MOE_CPU=auto LLAMA_MOE_PREFILL_CPU=auto LLAMA_MOE_CPU_RB=64 LLAMA_MOE_CPU_DOWN_PE=64 LLAMA_MOE_ARENA_EARLY=1 LLAMA_MOE_ARENA_EARLY_EV=1 LLAMA_HC_FUSE=1 GGML_CUDA_HC_MIX_FUSE=1 LLAMA_GDN_DIRECT=1 LLAMA_GDN_GATES=1 LLAMA_GDN_REPLAY=1 LLAMA_CONV_CONT=1 LLAMA_CONV_TAIL=1 LLAMA_PLE_GPU=1 LLAMA_MTP_DEFER=1
+0.00.595.677 I srv  llama_server: initializing ...
+0.00.595.725 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.596.866 I srv  init_listene: The UI is disabled
+0.00.596.875 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.599.641 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.606.856 I srv    load_model: loading model '/home/joe/models/tandem/deepseek-v41-flash-iq2-xxs/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00006.gguf'
+0.01.004.383 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.01.060.190 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.04.172.912 W resolve_fused_ops: layer 24 is assigned to device CUDA1 but fused DeepSeek V4 HC pre is assigned to device CUDA0 (usually due to missing support)
+0.04.172.914 W resolve_fused_ops: fused DeepSeek V4 HC pre not supported, set to disabled
+0.04.301.359 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 28895.63 MiB on device 0: cudaMalloc failed: out of memory
+0.04.301.364 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 30299259648
+⚠️ warning: The current terminal doesn't support styling.  Styled output might not appear as expected.
+[New LWP 419243]
+[New LWP 419242]
+[New LWP 419241]
+[New LWP 419240]
+[New LWP 419239]
+[New LWP 419238]
+[New LWP 419237]
+[New LWP 419236]
+[New LWP 419235]
+[New LWP 419234]
+[New LWP 419233]
+[New LWP 419232]
+[New LWP 419231]
+[New LWP 419230]
+[New LWP 419229]
+[New LWP 419228]
+[New LWP 419227]
+[New LWP 419226]
+[New LWP 419225]
+[New LWP 419224]
+[New LWP 419223]
+[New LWP 419222]
+[New LWP 419221]
+[New LWP 419174]
+[New LWP 419173]
+[New LWP 419172]
+[New LWP 419171]
+[New LWP 419170]
+[New LWP 419169]
+[New LWP 419168]
+[New LWP 419167]
+[New LWP 419166]
+[New LWP 419165]
+[New LWP 419164]
+[New LWP 419163]
+[New LWP 419162]
+[New LWP 419161]
+[New LWP 419160]
+[New LWP 419159]
+[New LWP 419158]
+[New LWP 419157]
+[New LWP 419156]
+[New LWP 419155]
+[New LWP 419154]
+[New LWP 419153]
+[New LWP 419152]
+[New LWP 419151]
+[New LWP 419150]
+[New LWP 419149]
+[New LWP 419148]
+[New LWP 419147]
+[New LWP 419146]
+[New LWP 419145]
+[New LWP 419144]
+[New LWP 419143]
+[New LWP 419142]
+[New LWP 419141]
+[New LWP 419140]
+[New LWP 419139]
+[New LWP 419138]
+[New LWP 419135]
+[New LWP 419134]
+[New LWP 419133]
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+__syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+⚠️ warning: 56	../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S: No such file or directory
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+56	in ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S
+#1  0x00007e84ef0a035c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=61) at ./nptl/cancellation.c:49
+⚠️ warning: 49	./nptl/cancellation.c: No such file or directory
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=0, a6=a6@entry=0, nr=61) at ./nptl/cancellation.c:75
+75	in ./nptl/cancellation.c
+#3  0x00007e84ef11ca8f in __GI___wait4 (pid=<optimized out>, stat_loc=<optimized out>, options=<optimized out>, usage=<optimized out>) at ../sysdeps/unix/sysv/linux/wait4.c:30
+⚠️ warning: 30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory
+#4  0x00007e84eff4d0a3 in ggml_print_backtrace () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libggml-base.so.0
+#5  0x00007e84eff6386f in ggml_uncaught_exception() () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libggml-base.so.0
+#6  0x00007e84ef4c364a in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007e84ef4abc6c in std::terminate() () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x00007e84ee37f04e in llama_moe_cache::impl::impl(llama_model const&, bool, std::vector<ggml_backend*, std::allocator<ggml_backend*> > const&, std::vector<ggml_backend_buffer_type*, std::allocator<ggml_backend_buffer_type*> > const&, unsigned long, std::map<ggml_backend_device*, unsigned long, std::less<ggml_backend_device*>, std::allocator<std::pair<ggml_backend_device* const, unsigned long> > > const&, unsigned long, unsigned long) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama.so.0
+#9  0x00007e84ee328d5b in llama_moe_cache::llama_moe_cache(llama_model const&, bool, std::vector<ggml_backend*, std::allocator<ggml_backend*> > const&, std::vector<ggml_backend_buffer_type*, std::allocator<ggml_backend_buffer_type*> > const&, unsigned long, std::map<ggml_backend_device*, unsigned long, std::less<ggml_backend_device*>, std::allocator<std::pair<ggml_backend_device* const, unsigned long> > > const&, unsigned long, unsigned long) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama.so.0
+#10 0x00007e84ee26eeff in llama_context::llama_context(llama_model const&, llama_context_params) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama.so.0
+#11 0x00007e84ee272ffa in llama_init_from_model () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama.so.0
+#12 0x00007e84eeca331e in common_init_result::common_init_result(common_params&, bool) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama-common.so.0
+#13 0x00007e84eeca41ae in common_init_from_params(common_params&, bool) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama-common.so.0
+#14 0x00007e84ef9fa166 in server_context_impl::load_model(common_params&) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama-server-impl.so
+#15 0x00007e84ef8fa1fb in server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama-server-impl.so
+#16 0x00007e84ef9018ec in server_run(common_params&, int, char**, server_role&, server_run_opts const&) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama-server-impl.so
+#17 0x00007e84ef905c1d in llama_server(int, char**) () from /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/libllama-server-impl.so
+#18 0x00007e84ef02a601 in __libc_start_call_main (main=main@entry=0x5ca4d32d92f0 <main>, argc=argc@entry=38, argv=argv@entry=0x7ffe13f89548) at ../sysdeps/nptl/libc_start_call_main.h:59
+⚠️ warning: 59	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#19 0x00007e84ef02a718 in __libc_start_main_impl (main=0x5ca4d32d92f0 <main>, argc=38, argv=0x7ffe13f89548, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffe13f89538) at ../csu/libc-start.c:360
+⚠️ warning: 360	../csu/libc-start.c: No such file or directory
+#20 0x00005ca4d32d9325 in _start ()
+[Inferior 1 (process 419112) detached]
+terminate called without an active exception
