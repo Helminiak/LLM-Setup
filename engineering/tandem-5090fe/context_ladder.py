@@ -51,7 +51,7 @@ def content(text):
     return ''.join(chunks),{'total':sum(keys.values()),'delta':keys['mixerD']-keys['mixerA']}
 
 
-def screen(ctx,out,timeout):
+def screen(ctx,out,timeout,cache_mib=24576):
     log=out/f'engine-{ctx}.log';start=time.monotonic()
     # Keep context x physical-batch approximately constant. The prior 64K/512
     # failure required ~12GiB extra prefill workspace after auto cache filling.
@@ -59,14 +59,15 @@ def screen(ctx,out,timeout):
     ubatch=max(32,min(512,(65536*512//ctx)//32*32))
     argv=[str(GUARD),str(ENGINE),'-m',str(MODEL),'--alias',f'tandem-context-{ctx}',
           '--n-gpu-layers','99','--device','CUDA0,CUDA1','--split-mode','layer','--tensor-split','1,1',
-          '-cmoe','--moe-cache-mib','24576','--cache-ram','0','--ctx-size',str(ctx),
+          '-cmoe','--moe-cache-mib',str(cache_mib),'--cache-ram','0','--ctx-size',str(ctx),
           '--cache-type-k','f16','--cache-type-v','f16','--parallel','1','--flash-attn','on',
           '--batch-size','512','--ubatch-size',str(ubatch),'--fit','off','--spec-type','none',
           '--jinja','--reasoning','off','--host','127.0.0.1','--port','18161','--no-webui','--verbosity','4']
     env=dict(os.environ,CUDA_VISIBLE_DEVICES='0,1',CUDA_DEVICE_ORDER='PCI_BUS_ID',
              LD_LIBRARY_PATH=str(ENGINE.parent),LLAMA_MOE_TAIL_SKIP='0')
     rec={'context_tokens':ctx,'argv':argv,'ubatch':ubatch,
-         'configuration':'dual GPU, fixed 24GiB total expert cache, context-scaled ubatch, FP16 KV',
+         'gpu_expert_cache_mib':cache_mib,
+         'configuration':'dual GPU, fixed total expert cache, context-scaled ubatch, FP16 KV',
          'status':'RUNNING','tests':[],'log':str(log)}
     telemetry=Telemetry();telemetry.start()
     with log.open('w') as stream:
@@ -121,9 +122,13 @@ def screen(ctx,out,timeout):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--output-dir',required=True)
-    ap.add_argument('--prefill-timeout',type=int,default=3600);a=ap.parse_args()
+    ap.add_argument('--prefill-timeout',type=int,default=3600)
+    ap.add_argument('--cache36-replay',action='store_true',
+                    help='replay only the validated 256K workload with a 36864 MiB expert cache')
+    a=ap.parse_args()
     out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True)
-    assert not (out/'summary.json').exists(),'Use a fresh result directory; do not repeat completed runs'
+    if any(out.iterdir()):
+        raise RuntimeError('Use a fresh result directory to preserve prior evidence')
     initial=hashlib.sha256(CONFIG.read_bytes()).hexdigest()
     # No concurrent primary model allocation and no existing experimental endpoint.
     with urllib.request.urlopen('http://127.0.0.1:8080/running',timeout=5) as f:
@@ -131,10 +136,13 @@ def main():
     try:http('/health',timeout=1)
     except (OSError,urllib.error.HTTPError):pass
     else:raise RuntimeError('Experimental port already in use')
+    cache_mib=36864 if a.cache36_replay else 24576
+    ladder=[262144] if a.cache36_replay else [262144,131072,65536]
     summary={'schema_version':1,'worker_minimum_tokens':98304,'hermes_floor_tokens':65536,
-             'ladder':[262144,131072,65536],'results':[],'scope':'actual near-full prompt and engineering retrieval; not full agent qualification'}
+             'gpu_expert_cache_mib':cache_mib,'ladder':ladder,'results':[],
+             'scope':'actual near-full prompt and engineering retrieval; not full agent qualification'}
     for ctx in summary['ladder']:
-        summary['results'].append(screen(ctx,out,a.prefill_timeout))
+        summary['results'].append(screen(ctx,out,a.prefill_timeout,cache_mib))
         summary['config_unchanged']=hashlib.sha256(CONFIG.read_bytes()).hexdigest()==initial
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     passed={r['context_tokens'] for r in summary['results'] if r['status']=='PASS'}

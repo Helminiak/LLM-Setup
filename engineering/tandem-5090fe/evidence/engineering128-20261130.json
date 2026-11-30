@@ -1,0 +1,52 @@
+{
+  "context": 131072,
+  "scope": "Hermes context admission plus native tool grounding; not full engineering accuracy",
+  "modalities": {
+    "vision": true,
+    "video": true,
+    "audio": false
+  },
+  "coding": {
+    "status": "FAIL",
+    "actual": {
+      "condition": "resident.id != selected.id",
+      "on_miss": "load_selected"
+    },
+    "expected": {
+      "on_miss": "load_selected",
+      "condition": "resident != selected"
+    },
+    "finish_reason": "stop"
+  },
+  "vision": {
+    "status": "PASS",
+    "actual": {
+      "left": "red",
+      "right": "blue"
+    },
+    "expected": {
+      "left": "red",
+      "right": "blue"
+    },
+    "finish_reason": "stop"
+  },
+  "status": "FAIL",
+  "hermes_tool_status": "PASS",
+  "actual_context": 131072,
+  "hermes_exit_code": 0,
+  "terminal_calls": 1,
+  "verified_read": true,
+  "exact_final_nonce": true,
+  "error": null,
+  "session_id": "local-98622d5b86e906ebefb2cb54f566804515ff924bf0cd70ec12cf3db9b86a5e01",
+  "usage": {
+    "input": 6927,
+    "output": 89,
+    "total": 7016,
+    "cache_read": 3402,
+    "cache_write": 0
+  },
+  "private_trace_sha256": "256d740cb76b218da63da2567eb9472f0e34f89125dc913b147734cec59a9562",
+  "config_unchanged": true,
+  "elapsed_seconds": 277.88467939500697
+}

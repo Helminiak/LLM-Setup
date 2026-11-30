@@ -1,7 +1,8 @@
 # TANDEM-5090FE commissioning — 2026-11-29
 
-Status: **CONDITIONAL ACCEPT for the long-context capacity screen**. This is an isolated, experimental installation based on
-draft PR #32. It does not change production defaults or agent assignments. Full engineering
+Status: **Operational for the tested experimental workloads**. The dedicated
+DeepSeek Hermes profile defaults to 128K Engineering and offers 256K Extended.
+Existing production defaults and agent assignments are preserved. Full engineering
 accuracy, selected/executed expert equality and ROI qualification remain open.
 
 ## Engineering-worker context requirement (owner correction)
@@ -102,17 +103,28 @@ accuracy-first baseline.
 
 ## llama-swap and qualification
 
-The live additive experimental profile `deepseek-v41-flash-tandem` remains
-an 8K historical smoke profile. Its presence is not engineering-worker admission.
-Current live configuration SHA256 is
-`62e091c9641fafc130ce34b45c5d8759060e7bb465bfd9b98b0adfef116416f8`.
+The two live experimental aliases are 128K Engineering and 256K Extended.
+The earlier 8K alias was retired. Both use the existing GPU lease guard,
+loopback backends, `/health`, a 900-second idle TTL and a 120-second graceful
+unload timeout. Their definitions are in `llama-swap.long-context.fragment.yaml`.
+`hermes.deepseek-worker.yaml` defines the dedicated `deepseek-tandem-worker`
+profile with 80% compaction of Hermes's usable input budget after output
+reservation.
 
-`llama-swap.long-context.fragment.yaml` stages separate 256K and 128K worker
-profiles with loopback backends, existing GPU lease guard, `/health`, 900-second
-idle TTL and 120-second graceful unload timeout. The file passes llama-swap's
-configuration validator. It is not applied to the live service. Existing model
-entries, assignments, listener and tailnet controls remain unchanged by the
-context screen.
+The 128K operational profile has the pinned BF16 projector. A native still-image
+request identified both halves of the test fixture, and Hermes completed a
+verified single terminal read. The coding case passed after the prompt specified
+integer expert IDs. The previous near-full text retrieval used the same backbone
+without the projector. The 256K operational profile is configured for text.
+
+The current live llama-swap configuration SHA256 is
+`cfdfde4c01b211077a5a2d495f5fb35255328f734dc59a112ff56c099ea3f048`.
+The previous configuration is backed up at
+`~/.config/llama-swap/config.yaml.bak-tandem-20261130`.
+
+The follow-up 256K A/B replay changed only the GPU expert-cache budget. Both
+budgets returned the exact retrieval answer. The operating profiles use 24 GiB. See
+[Cache qualification](CACHE-QUALIFICATION.md).
 
 `smoke_test.py` records preliminary API/lifecycle behavior and hardware telemetry.
 The 8K smoke is not worker qualification. The old keyword-based engineering

@@ -1,0 +1,25 @@
+model:
+  api_mode: chat_completions
+  base_url: http://127.0.0.1:8080/v1
+  context_length: 131072
+  default: deepseek-v41-flash-tandem-128k-worker
+  provider: custom:tandem-deepseek
+  supports_vision: true
+providers:
+  tandem-deepseek:
+    name: DeepSeek V4.1 Flash through local llama-swap
+    api_mode: chat_completions
+    base_url: http://127.0.0.1:8080/v1
+    default_model: deepseek-v41-flash-tandem-128k-worker
+    model: deepseek-v41-flash-tandem-128k-worker
+    discover_models: false
+    models:
+      deepseek-v41-flash-tandem-128k-worker:
+        context_length: 131072
+        supports_vision: true
+      deepseek-v41-flash-tandem-256k-worker:
+        context_length: 262144
+        supports_vision: false
+compression:
+  enabled: true
+  threshold: 0.8

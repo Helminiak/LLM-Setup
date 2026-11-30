@@ -1,0 +1,25 @@
+{
+  "context": 131072,
+  "scope": "128K coding regression only",
+  "modalities": {
+    "vision": true,
+    "video": true,
+    "audio": false
+  },
+  "coding": {
+    "status": "PASS",
+    "actual": {
+      "condition": "resident != selected",
+      "on_miss": "load_selected"
+    },
+    "expected": {
+      "on_miss": "load_selected",
+      "condition": "resident != selected"
+    },
+    "finish_reason": "stop"
+  },
+  "status": "PASS",
+  "actual_context": 131072,
+  "config_unchanged": true,
+  "elapsed_seconds": 43.455970050999895
+}
