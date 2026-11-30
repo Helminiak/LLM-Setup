@@ -4,6 +4,7 @@
 import argparse
 import ast
 import hashlib
+import importlib.util
 import ipaddress
 import json
 from pathlib import Path
@@ -17,6 +18,8 @@ from smoke_test import Telemetry, request_json
 
 
 CONTEXT_TOKENS = 131072
+P7_RUNNER = Path.home() / ".local/state/inference-research/p7-19-2026-11-11/p7_runner.py"
+P7_TASKS = {"05_pack_batches", "10_dependency_closure"}
 CHAT_SETTINGS = {
     "temperature": 0,
     "cache_prompt": False,
@@ -111,6 +114,45 @@ def tool_round_trip(base, model, timeout):
     return evidence
 
 
+def frozen_coding_cases(base, model, output):
+    """Use the existing pinned P7 fixtures and isolated candidate interpreter."""
+    spec = importlib.util.spec_from_file_location("commissioning_p7_runner", P7_RUNNER)
+    p7 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(p7)
+    tasks, _, reference, p4_references, *_ = p7.check_suite_and_p4(P7_TASKS, suite_v1=True)
+    p7.sandbox_smoke()
+    for task in tasks["tasks"]:
+        if task["id"] not in P7_TASKS:
+            continue
+        prompt = task["prompt"]
+        case = {
+            "name": task["id"], "status": "FAIL", "seed": 42,
+            "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+            "oracle_manifest_sha256": p7.MANIFEST_V1_SHA,
+        }
+        start = time.monotonic()
+        try:
+            response = request_json(base + "/v1/chat/completions", {
+                **CHAT_SETTINGS, "model": model, "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 2048, "seed": 42,
+            }, timeout=240)
+            choice = response["choices"][0]
+            source = p7.extract_code(choice["message"]["content"])
+            fixtures = p7.fixtures_for(task, p4_references, reference)
+            checked = p7.sandbox_candidate(source, task, fixtures, output / task["id"])
+            case.update(
+                usage=response.get("usage"), timings=response.get("timings"),
+                finish_reason=choice["finish_reason"], fixtures=checked["case_count"],
+                fixtures_completed=checked["cases_completed"],
+                status="PASS" if checked["passed"] and choice["finish_reason"] == "stop" else "FAIL",
+            )
+            (output / task["id"] / "response.json").write_text(json.dumps(response, indent=2) + "\n")
+        except (OSError, ValueError, AttributeError, KeyError, IndexError, TypeError) as exc:
+            case["error"] = str(exc)
+        case["elapsed_seconds"] = round(time.monotonic() - start, 3)
+        yield case
+
+
 def loopback_url(value):
     url = urlsplit(value)
     try:
@@ -185,8 +227,11 @@ def run_case(base, model, name, prompt, expected, timeout, raw_prompt_tokens=Non
         receipt["actual"] = actual
         correct = matches(actual, expected) and choice["finish_reason"] == "stop"
         if raw_prompt_tokens is not None:
-            tokens = response.get("usage", {}).get("prompt_tokens")
+            usage = response.get("usage", {})
+            tokens = usage.get("prompt_tokens")
             reused = (response.get("timings") or {}).get("cache_n")
+            if reused is None:
+                reused = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
             receipt["cached_prompt_tokens_reported"] = reused
             full_input = (
                 isinstance(tokens, int)
@@ -194,7 +239,7 @@ def run_case(base, model, name, prompt, expected, timeout, raw_prompt_tokens=Non
                 and tokens + max_tokens <= CONTEXT_TOKENS
             )
             receipt["full_input_accounted_for"] = full_input
-            correct = correct and full_input and reused in (None, 0)
+            correct = correct and full_input and reused == 0
         receipt["status"] = "PASS" if correct else "FAIL"
     except (OSError, ValueError, AttributeError, KeyError, IndexError, TypeError) as exc:
         receipt["error"] = str(exc)
@@ -230,7 +275,8 @@ def near_full_case(base, model, timeout):
     raise ValueError(f"Unable to size a near-full 128K prompt. Last count was {raw_tokens}")
 
 
-def screen(base, model, timeout, near_full, near_full_timeout, capabilities=False, capabilities_only=False):
+def screen(base, model, timeout, near_full, near_full_timeout, capabilities=False, capabilities_only=False,
+           progress=None, frozen_coding=None):
     receipt = {
         "schema_version": 1,
         "base_url": base,
@@ -243,6 +289,14 @@ def screen(base, model, timeout, near_full, near_full_timeout, capabilities=Fals
     started = time.monotonic()
     telemetry = Telemetry()
     telemetry.start()
+
+    def save_case(case):
+        receipt["cases"].append(case)
+        if progress is not None:
+            staged = progress.with_suffix(".tmp")
+            staged.write_text(json.dumps(receipt, indent=2) + "\n")
+            staged.replace(progress)
+
     try:
         props = request_json(base + "/props", timeout=10)
         receipt["props"] = props
@@ -252,15 +306,21 @@ def screen(base, model, timeout, near_full, near_full_timeout, capabilities=Fals
             raise ValueError(f"Backend reported n_ctx={actual_context}, expected {CONTEXT_TOKENS}")
         if not capabilities_only:
             for name, prompt, expected in SHORT_CASES:
-                receipt["cases"].append(run_case(base, model, name, prompt, expected, timeout))
+                save_case(run_case(base, model, name, prompt, expected, timeout))
+        if frozen_coding is not None:
+            try:
+                for case in frozen_coding_cases(base, model, frozen_coding):
+                    save_case(case)
+            except (OSError, RuntimeError, ValueError) as exc:
+                save_case({"name": "p7_oracle_preflight", "status": "BLOCKED", "error": str(exc)})
         if capabilities:
-            receipt["cases"].append(tool_round_trip(base, model, timeout))
+            save_case(tool_round_trip(base, model, timeout))
             if props.get("modalities", {}).get("vision") is False:
-                receipt["cases"].append({"name": "native_still_image", "status": "UNSUPPORTED"})
+                save_case({"name": "native_still_image", "status": "UNSUPPORTED"})
             else:
-                receipt["cases"].append({"name": "native_still_image", **vision_smoke(model, base)})
+                save_case({"name": "native_still_image", **vision_smoke(model, base)})
         if near_full:
-            receipt["cases"].append(near_full_case(base, model, near_full_timeout))
+            save_case(near_full_case(base, model, near_full_timeout))
         receipt["status"] = "PASS" if all(case["status"] == "PASS" for case in receipt["cases"]) else "FAIL"
     except (OSError, ValueError, AttributeError, KeyError, TypeError) as exc:
         receipt["error"] = str(exc)

@@ -126,10 +126,21 @@ def run(role, output):
                 record["startup_ctx"] = props["default_generation_settings"]["n_ctx"]
                 if record["startup_ctx"] != 131072:
                     raise RuntimeError(f"Engine reports {record['startup_ctx']} context")
+                (output / "hermes-profile.yaml").write_text(yaml.safe_dump({
+                    "model": {
+                        "api_mode": "chat_completions", "base_url": front + "/v1",
+                        "default": alias, "context_length": 131072, "provider": "custom",
+                        "supports_vision": bool(props.get("modalities", {}).get("vision")),
+                    },
+                    "compression": {"enabled": True, "threshold": 0.8},
+                    "platform_toolsets": {"cli": []},
+                }, sort_keys=False))
                 record["screen"] = screen(
                     direct, alias, 180, role.startswith("basalt") or role == "signal", 3600,
                     capabilities=role.startswith("basalt") or role in {"signal", "strata"},
                     capabilities_only=role == "strata",
+                    progress=output / "progress.json",
+                    frozen_coding=None if role == "strata" else output / "p7",
                 )
                 record["status"] = record["screen"]["status"]
             finally:

@@ -20,6 +20,21 @@ the recovered owner-approved queue proceed to launch.
 
 Primary records are the [Tandem checkpoint](https://github.com/Helminiak/LLM-Setup/pull/33#issuecomment-7270395888), [Strata screen](https://github.com/Helminiak/LLM-Setup/pull/32), [Signal admission](https://github.com/Helminiak/LLM-Setup/blob/42bf9acfa34766865cb30c5ff2351ee84e6131ba/docs/signal/integrity-admission-2026-11-15.md), [Tiel and Qwen Turbo comparison](https://github.com/Helminiak/LLM-Setup/blob/87499514cc649ebdd406f578bad0cf9e9ecaae2a/results/candidates-2026-11-22-tiel-qwen-mtp/REPORT.md), and [P7 model research](https://github.com/Helminiak/LLM-Setup/issues/19).
 
+Project Maya v1.1.86 offers a separate DeepSeek 1017 quantization. The
+authorized ISTA checkpoint already runs under the pinned Tandem build.
+No additional Maya weight is in the recovered queue. [Project Maya release](https://github.com/mw00/project-maya/releases/tag/v1.1.86).
+
+## Matched screen
+
+The short cases use common engineering tolerance, coding and dependency
+reasoning prompts. The sequence also uses two frozen P7 coding tasks with
+seed 42 and the existing bubblewrap oracle. This is a bounded subset of
+the historical suite. The screen records exact context, prompt identity,
+resource samples and completed cases without writing into the production
+gateway. New candidates also receive a grounded fixture round trip, a
+native still-image request where supported and a near-full 128K retrieval
+request. DeepSeek reuses the completed capability and long-context results.
+
 ## Strata R01
 
 Pinned development Strata `8db8753d5585` loaded the original two IQ3_XXS
