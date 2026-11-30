@@ -1,0 +1,86 @@
+{
+  "gpu0": {
+    "worker": "5090fe-gpu0",
+    "finish_reason": "length",
+    "sample_during_generation": {
+      "timestamp": "2026-11-30T17:57:57.425Z",
+      "api": {
+        "host": "5090FE",
+        "model": "q35-gpu0",
+        "allocation": "GPU 0",
+        "rate": 250.8
+      },
+      "runtime": "generating",
+      "browser": true
+    },
+    "observation_after_completion": {
+      "model": "q35-gpu0",
+      "browserShowedGeneration": true,
+      "returnedToIdle": true,
+      "activeSamples": 15
+    }
+  },
+  "gpu1": {
+    "worker": "5090fe-gpu1",
+    "finish_reason": "length",
+    "sample_during_generation": {
+      "timestamp": "2026-11-30T17:58:00.287Z",
+      "api": {
+        "host": "5090FE",
+        "model": "q35-gpu1",
+        "allocation": "GPU 1",
+        "rate": 253.2
+      },
+      "runtime": "generating",
+      "browser": true
+    },
+    "observation_after_completion": {
+      "model": "q35-gpu1",
+      "browserShowedGeneration": true,
+      "returnedToIdle": true,
+      "activeSamples": 16
+    }
+  },
+  "mini": {
+    "worker": "mini-1080ti",
+    "finish_reason": "length",
+    "sample_during_generation": {
+      "timestamp": "2026-11-30T17:58:02.989Z",
+      "api": {
+        "host": "MINI-PC",
+        "model": "bonsai25-27b-pascal",
+        "allocation": "GPU 0",
+        "rate": 34.7
+      },
+      "runtime": "generating",
+      "browser": true
+    },
+    "observation_after_completion": {
+      "model": "bonsai25-27b-pascal",
+      "browserShowedGeneration": true,
+      "returnedToIdle": true,
+      "activeSamples": 109
+    }
+  },
+  "mac": {
+    "worker": "mac-air-local-coding-worker",
+    "finish_reason": "length",
+    "sample_during_generation": {
+      "timestamp": "2026-11-30T17:58:12.550Z",
+      "api": {
+        "host": "MacBook Air",
+        "model": "local-qwen3.5-9b-heretic",
+        "allocation": "Apple GPU / Metal",
+        "rate": 9.8
+      },
+      "runtime": "generating",
+      "browser": true
+    },
+    "observation_after_completion": {
+      "model": "local-qwen3.5-9b-heretic",
+      "browserShowedGeneration": true,
+      "returnedToIdle": true,
+      "activeSamples": 357
+    }
+  }
+}

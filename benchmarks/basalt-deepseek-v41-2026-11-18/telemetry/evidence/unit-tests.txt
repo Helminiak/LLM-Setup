@@ -1,0 +1,31 @@
+test_basalt_numeric_decode_counter_is_preserved (test_reality_basalt.Acceptance.test_basalt_numeric_decode_counter_is_preserved) ... ok
+test_direct_backend_rejects_proxy_credentials_remote_and_upstream (test_reality_basalt.Acceptance.test_direct_backend_rejects_proxy_credentials_remote_and_upstream) ... ok
+test_distributed_backend_is_one_rate_for_both_gpus (test_reality_basalt.Acceptance.test_distributed_backend_is_one_rate_for_both_gpus) ... ok
+test_first_generation_sample_has_no_invented_rate (test_reality_basalt.Acceptance.test_first_generation_sample_has_no_invented_rate) ... ok
+test_future_snapshot_timestamp_must_not_claim_fresh_activity (test_reality_basalt.Acceptance.test_future_snapshot_timestamp_must_not_claim_fresh_activity) ... ok
+test_generated_text_must_not_escape_monitor_allowlist (test_reality_basalt.Acceptance.test_generated_text_must_not_escape_monitor_allowlist) ... ok
+test_idle_retained_task_counters_never_produce_activity (test_reality_basalt.Acceptance.test_idle_retained_task_counters_never_produce_activity) ... ok
+test_loading_backend_is_not_idle_or_generating (test_reality_basalt.Acceptance.test_loading_backend_is_not_idle_or_generating) ... ok
+test_mini_reduces_prompt_and_generation_text (test_reality_basalt.Acceptance.test_mini_reduces_prompt_and_generation_text) ... ok
+test_mini_transport_failure_uses_registry_health_endpoint (test_reality_basalt.Acceptance.test_mini_transport_failure_uses_registry_health_endpoint) ... ok
+test_missing_and_invalid_slots_fail_closed (test_reality_basalt.Acceptance.test_missing_and_invalid_slots_fail_closed) ... ok
+test_network_helper_rejects_mutation_paths_before_connecting (test_reality_basalt.Acceptance.test_network_helper_rejects_mutation_paths_before_connecting) ... ok
+test_offline_replaces_activity_immediately (test_reality_basalt.Acceptance.test_offline_replaces_activity_immediately) ... ok
+test_reset_task_unchanged_and_stale_counters_do_not_measure (test_reality_basalt.Acceptance.test_reset_task_unchanged_and_stale_counters_do_not_measure) ... ok
+test_retired_models_cannot_appear_active (test_reality_basalt.Acceptance.test_retired_models_cannot_appear_active) ... ok
+test_same_task_positive_delta_is_measured (test_reality_basalt.Acceptance.test_same_task_positive_delta_is_measured) ... ok
+test_stale_host_suppresses_models_gpus_and_active (test_reality_basalt.Acceptance.test_stale_host_suppresses_models_gpus_and_active) ... ok
+test_starting_inventory_does_not_probe_model_backend (test_reality_basalt.Acceptance.test_starting_inventory_does_not_probe_model_backend) ... ok
+test_stopping_inventory_does_not_probe_backend (test_reality_basalt.Acceptance.test_stopping_inventory_does_not_probe_backend) ... ok
+test_zero_generated_is_prefill_and_bool_is_not_counter (test_reality_basalt.Acceptance.test_zero_generated_is_prefill_and_bool_is_not_counter) ... ok
+test_basalt_server_recognised (test_reality_basalt.Detection.test_basalt_server_recognised) ... ok
+test_llama_server_still_recognised (test_reality_basalt.Detection.test_llama_server_still_recognised) ... ok
+test_unrelated_cuda_process_not_a_model (test_reality_basalt.Detection.test_unrelated_cuda_process_not_a_model) ... ok
+test_unrelated_python_not_a_model (test_reality_basalt.Detection.test_unrelated_python_not_a_model) ... ok
+test_descendants_summed_once_and_unrelated_ignored (test_reality_basalt.GpuAttribution.test_descendants_summed_once_and_unrelated_ignored) ... ok
+test_server_own_gpu_pid_is_not_double_counted (test_reality_basalt.GpuAttribution.test_server_own_gpu_pid_is_not_double_counted) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.002s
+
+OK

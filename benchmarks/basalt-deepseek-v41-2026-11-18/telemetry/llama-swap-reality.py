@@ -4,8 +4,9 @@ injects one extra sidebar tab, and serves /_reality/ (what is really running on 
 Read-only: never starts/stops anything."""
 import json, os, re, subprocess, sys, time, http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import threading, collections
-from urllib.parse import urlparse, parse_qs
+import base64, math, select, socket, threading
+from pathlib import Path
+from urllib.parse import urlparse
 
 LISTEN = ("127.0.0.1", 18080)
 UPSTREAM = ("127.0.0.1", 8080)
@@ -17,14 +18,6 @@ def run(cmd, t=6):
         return subprocess.run(cmd, capture_output=True, text=True, timeout=t).stdout
     except Exception:
         return ""
-
-def health(port):
-    try:
-        c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
-        c.request("GET", "/health"); r = c.getresponse(); r.read(); c.close()
-        return r.status
-    except Exception:
-        return None
 
 def proc_info(pid):
     try:
@@ -90,48 +83,6 @@ def attribute_gpu(server_pids, gpu_by_pid):
             slot[idx] = slot.get(idx, 0) + mib
     return out
 
-def basalt_health(port):
-    try:
-        c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
-        c.request("GET", "/health"); r = c.getresponse(); d = json.loads(r.read()); c.close()
-        return d if isinstance(d, dict) else None
-    except Exception:
-        return None
-
-def basalt_last(port):
-    # Read-only: BASALT's /v1/status carries the last completed request's timings.
-    try:
-        c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
-        c.request("GET", "/v1/status"); r = c.getresponse(); d = json.loads(r.read()); c.close()
-        return d.get("last_timings") or None
-    except Exception:
-        return None
-
-def swap_running_ports():
-    # llama-swap's own view of running models, keyed by backend port (the proxy URL carries it).
-    try:
-        c = http.client.HTTPConnection(*UPSTREAM, timeout=3); c.request("GET", "/running")
-        running = json.loads(c.getresponse().read()).get("running", [])
-    except Exception:
-        return None
-    out = {}
-    for r in running:
-        try:
-            out[urlparse(r.get("proxy", "")).port] = {"model": r.get("model"), "state": r.get("state")}
-        except Exception:
-            pass
-    return out
-
-def basalt_slot_step(prev, sl, now):
-    # One BASALT /slots row -> (new tokens, active seconds, next state). Counts only while decoding.
-    if sl.get("state") != "decoding":
-        return 0, 0.0, None
-    gen = int(sl.get("generated") or 0)
-    if prev and prev[0] == "basalt" and now > prev[2]:
-        dn = gen - prev[1] if gen >= prev[1] else gen   # counter reset: a new request started
-        return max(dn, 0), now - prev[2], ("basalt", gen, now)
-    return 0, 0.0, ("basalt", gen, now)
-
 def status():
     gpus = []
     uuid2idx = {}
@@ -146,7 +97,7 @@ def status():
     gpu_mem = {}
     for line in run(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid,used_memory", "--format=csv,noheader,nounits"]).strip().splitlines():
         p = [x.strip() for x in line.split(",")]
-        if len(p) >= 3 and p[0].isdigit():
+        if len(p) >= 3 and p[0].isdigit() and p[2].isdigit():
             gpu_mem.setdefault(int(p[0]), {})[uuid2idx.get(p[1], -1)] = int(p[2])
     swap_pid = None
     for pid in filter(str.isdigit, os.listdir("/proc")):
@@ -156,7 +107,6 @@ def status():
         except Exception:
             pass
     servers = []
-    swap_map = swap_running_ports() or {}
     infos = {}
     for pid in filter(str.isdigit, os.listdir("/proc")):
         if not is_model_server(int(pid)):
@@ -167,155 +117,321 @@ def status():
     attributed = attribute_gpu(set(infos), gpu_mem)
     for pid, i in infos.items():
         basalt = is_basalt_server(pid)
-        managed = (i["ppid"] == swap_pid)
+        managed = swap_pid in ancestors(pid) if swap_pid else False
         i["backend"] = "basalt" if basalt else "llama.cpp"
         i["owner"] = "llama-swap" if managed else (i["unit"] or "unknown (not llama-swap)")
         i["managed_by_llama_swap"] = managed
-        if swap_map.get(i["port"]) and swap_map[i["port"]].get("model"):
-            i["alias"] = swap_map[i["port"]]["model"]
-        if basalt and i["port"]:
-            h = basalt_health(i["port"]) or {}
-            rows = get_slots(i["port"]) or []
-            decoding = sum(1 for r in rows if r.get("state") == "decoding")
-            prefill = sum(1 for r in rows if r.get("state") == "prefill")
-            if h.get("loading"):
-                state = "loading"
-            elif decoding:
-                state = "generating"
-            elif h.get("loaded"):
-                state = "loaded"
-            else:
-                state = "unknown"
-            i["health"] = 200 if h else None
-            i["basalt"] = {"state": state, "loaded": h.get("loaded"), "loading": h.get("loading"),
-                           "percent": h.get("percent"), "slots_decoding": decoding, "slots_prefill": prefill}
-        else:
-            i["health"] = health(i["port"]) if i["port"] else None
         i["gpu_mib"] = attributed.get(pid, {})
         i["uptime_s"] = int(time.time() - i["since"])
         servers.append(i)
     try:
-        c = http.client.HTTPConnection(*UPSTREAM, timeout=3); c.request("GET", "/running")
-        running = json.loads(c.getresponse().read()).get("running", [])
-    except Exception:
+        running = get_running("http://127.0.0.1:8080")
+    except (OSError, ValueError, http.client.HTTPException):
         running = None
     gpu_users = sum(1 for s in servers if s["gpu_mib"])
     return {"time": time.time(), "gpus": gpus, "servers": servers, "llama_swap_running": running,
             "summary": f"{gpu_users} model server(s) on GPU; llama-swap reports {0 if running is None else len(running)} running"}
 
-SAMPLES = {}      # alias -> deque[(unix_time, tokens_per_second)]
-SLOT_STATE = {}   # (port, slot) -> (task_id, n_decoded, time)
-SRV_CACHE = {"t": 0, "list": []}
+# No polling goes through llama-swap's model-selecting proxy.
+SLOTS = "/slots?metrics_only=1"
+STALE = 2.5
+INTERVAL = 0.4
 LOCK = threading.Lock()
-MAXPTS = 1800     # 30 min at 1 sample/s
+SNAPSHOTS = {}
+HOSTS = {
+    "5090fe": ("5090FE", "RTX 5090 GPU 0 / GPU 1"),
+    "mini-pc": ("MINI-PC", "GTX 1080 Ti"),
+    "mac-air": ("MacBook Air", "Apple GPU / Metal"),
+}
+# Explicitly retired by the operator. Retained in the production catalog for rollback.
+RETIRED = (
+    "basalt-deepseek-v41",
+    "basalt-qwen38-flash-iq4-vision",
+    "basalt-qwen38-flash-q4kxl-vision",
+)
+TRANSITIONS = {"starting": "loading", "stopping": "unloading"}
+REGISTRY = os.path.expanduser("~/.hermes/registry/machines.json")
 
-def light_servers():
-    now = time.time()
-    if now - SRV_CACHE["t"] < 5:
-        return SRV_CACHE["list"]
-    out = []
-    names = swap_running_ports() or {}
-    for pid in filter(str.isdigit, os.listdir("/proc")):
-        if not is_model_server(int(pid)):
-            continue
-        i = proc_info(int(pid))
-        if i and i["port"]:
-            alias = (names.get(i["port"]) or {}).get("model") or i["alias"] or f"port {i['port']}"
-            out.append({"alias": alias, "port": i["port"], "basalt": is_basalt_server(int(pid))})
-    SRV_CACHE["t"] = now; SRV_CACHE["list"] = out
-    return out
 
-def get_slots(port):
+def registry_machine(host):
+    with open(REGISTRY) as stream:
+        return json.load(stream)["machines"][host]
+
+
+def request_json(base, path, headers=None, timeout=0.65):
+    """Fixed read-only paths, with no redirects or proxy environment."""
+    if path not in ("/running", "/health", SLOTS, "/v1/models"):
+        raise ValueError(path)
+    url = urlparse(base)
+    connection = (http.client.HTTPSConnection if url.scheme == "https"
+                  else http.client.HTTPConnection)(url.hostname, url.port, timeout=timeout)
     try:
-        c = http.client.HTTPConnection("127.0.0.1", port, timeout=1.5)
-        c.request("GET", "/slots"); r = c.getresponse(); d = json.loads(r.read()); c.close()
-        return d if isinstance(d, list) else []
-    except Exception:
-        return None
-
-ACC = {}  # alias -> [bucket_start, tokens, active_seconds]
-LAST = {}   # alias -> last completed request's timings (BASALT)
-LAST_T = {} # port -> last /v1/status poll time
-
-def sampler():
-    while True:
-        t0 = time.time()
+        connection.request("GET", path, headers=headers or {})
+        response = connection.getresponse()
+        body = response.read(2**20)
         try:
-            for s in light_servers():
-                if s["basalt"] and time.time() - LAST_T.get(s["port"], 0) >= 5:
-                    LAST_T[s["port"]] = time.time()
-                    t = basalt_last(s["port"])
-                    if t:
-                        LAST[s["alias"]] = {k: t.get(k) for k in ("predicted_per_second", "prompt_per_second", "predicted_n", "prompt_n", "at")}
-                d = get_slots(s["port"])
-                if d is None:
-                    continue
-                tok = 0.0; act = 0.0
-                for sl in d:
-                    key = (s["port"], sl.get("id"))
-                    now = time.time()
-                    if "generated" in sl and "state" in sl:          # BASALT slot row
-                        dn, dt, nxt = basalt_slot_step(SLOT_STATE.get(key), sl, now)
-                        SLOT_STATE[key] = nxt
-                        if dn > 0:
-                            tok += dn; act = max(act, dt)
-                        continue
-                    nd = None
-                    if sl.get("is_processing"):
-                        nt = sl.get("next_token") or []
-                        if isinstance(nt, list) and nt and isinstance(nt[0], dict):
-                            nd = nt[0].get("n_decoded")
-                    prev = SLOT_STATE.get(key); tid = sl.get("id_task")
-                    if nd is not None and prev and prev[0] == tid and nd >= prev[1] and now > prev[2]:
-                        dn = nd - prev[1]
-                        if dn > 0:
-                            tok += dn; act = max(act, now - prev[2])
-                    SLOT_STATE[key] = (tid, nd, now) if nd is not None else None
-                a = ACC.setdefault(s["alias"], [time.time(), 0.0, 0.0]); a[1] += tok; a[2] += act
-            now = time.time()
-            for alias, a in list(ACC.items()):
-                if now - a[0] >= 1.0:
-                    with LOCK:
-                        SAMPLES.setdefault(alias, collections.deque(maxlen=MAXPTS)).append((now, a[1] / (now - a[0]), a[1], a[2]))
-                    ACC[alias] = [now, 0.0, 0.0]
-        except Exception:
-            pass
-        time.sleep(max(0.02, 0.25 - (time.time() - t0)))
+            return response.status, json.loads(body)
+        except (ValueError, UnicodeError):
+            return response.status, None
+    finally:
+        connection.close()
 
-def summ(p):
-    if not p:
-        return {"now": None, "avg": None, "peak": None, "tokens": 0}
-    tok = sum(x[2] for x in p); act = sum(x[3] for x in p)
-    return {"now": round(p[-1][1], 1), "avg": round(tok / act, 1) if act > 0 else None,
-            "peak": round(max(x[1] for x in p), 1), "tokens": round(tok)}
 
-def down(p, maxn=600):
-    if len(p) <= maxn:
-        return [[round(x[0], 2), round(x[1], 1)] for x in p]
-    k = -(-len(p) // maxn); out = []
-    for i in range(0, len(p), k):
-        ch = p[i:i + k]
-        out.append([round(ch[-1][0], 2), round(max(x[1] for x in ch), 1)])
-    return out
+def loopback_backend(proxy):
+    url = urlparse(proxy)
+    if (url.scheme == "http" and url.port != UPSTREAM[1] and url.netloc in (f"localhost:{url.port}", f"127.0.0.1:{url.port}")
+            and url.port and url.path in ("", "/") and not url.query and not url.fragment):
+        return f"http://127.0.0.1:{url.port}"
+    raise ValueError("backend is not a direct loopback origin")
 
-def tps_payload(window):
-    window = max(10, min(1800, window)); now = time.time(); lo = now - window
-    with LOCK:
-        snap = {k: list(v) for k, v in SAMPLES.items()}
-    series, stats, buckets = {}, {}, {}
-    for alias, pts in snap.items():
-        p = [x for x in pts if x[0] >= lo]
-        if not p:
+
+def slot_state(slot):
+    """Normalize only fields that can establish runtime phase and counter continuity."""
+    if "state" in slot:
+        phase = {"idle": "idle", "prefill": "prefill", "decoding": "generating"}.get(slot["state"])
+        task, count = slot.get("request_id", slot.get("id_task")), slot.get("generated")
+    elif slot.get("is_processing") is False:
+        phase, task, count = "idle", None, None
+    elif slot.get("is_processing") is True:
+        tokens = slot.get("next_token")
+        count = tokens[0].get("n_decoded") if tokens and isinstance(tokens[0], dict) else None
+        phase = ("generating" if count > 0 else "prefill") if type(count) is int and count >= 0 else None
+        task = slot.get("id_task")
+    else:
+        phase, task, count = None, None, None
+    return slot.get("id"), phase, task, count
+
+
+def phases(slots, previous, now):
+    if not isinstance(slots, list) or not slots:
+        return "unavailable", None, {}
+    states, recent, rate = set(), {}, 0.0
+    for slot in slots:
+        if not isinstance(slot, dict):
+            return "unavailable", None, {}
+        sid, phase, task, count = slot_state(slot)
+        states.add(phase or "unavailable")
+        if phase != "generating" or sid is None or task is None or type(count) is not int:
             continue
-        series[alias] = down(p); stats[alias] = summ(p)
-        if alias in LAST:
-            stats[alias]["last"] = LAST[alias]
-        for t, r, tk, ac in p:
-            b = buckets.setdefault(int(t), [0.0, 0.0, 0.0])
-            b[0] += r; b[1] += tk; b[2] = max(b[2], ac)
-    total = [(float(t), v[0], v[1], v[2]) for t, v in sorted(buckets.items())]
-    stats["__total__"] = summ(total)
-    return {"now": now, "window": window, "series": series, "total": down(total), "stats": stats}
+        recent[sid] = (task, count, now)
+        old = previous.get(sid)
+        if old and old[0] == task and count > old[1] and 0 < now - old[2] <= STALE:
+            rate += (count - old[1]) / (now - old[2])
+    state = next(s for s in ("generating", "prefill", "unavailable", "idle") if s in states)
+    return state, round(rate, 1) if rate else None, recent
+
+
+def backend_sample(base, headers=None):
+    try:
+        code, slots = request_json(base, SLOTS, headers)
+        if code == 200 and isinstance(slots, list) and all(isinstance(row, dict) for row in slots):
+            # Keep prompts, generations and request parameters out of telemetry.
+            return [normalize_slot(row) for row in slots], None
+        code, health = request_json(base, "/health", headers)
+        if code == 503 and isinstance(health, dict):
+            error = health.get("error")
+            if isinstance(error, dict) and "loading model" in error.get("message", "").lower():
+                return None, "loading"
+        if isinstance(health, dict) and health.get("loading") is True:
+            return None, "loading"
+    except (OSError, ValueError, http.client.HTTPException):
+        pass
+    return None, "unavailable"
+
+
+def normalize_slot(row):
+    keys = ("id", "id_task", "is_processing", "state", "request_id")
+    reduced = {k: row[k] for k in keys if k in row}
+    count = row.get("generated")
+    if type(count) is int and count >= 0:
+        reduced["generated"] = count
+    tokens = row.get("next_token")
+    if isinstance(tokens, list) and tokens and isinstance(tokens[0], dict):
+        reduced["next_token"] = [{"n_decoded": tokens[0].get("n_decoded")}]
+    return reduced
+
+
+def get_running(base, headers=None):
+    code, body = request_json(base, "/running", headers)
+    if code != 200 or not isinstance(body, dict) or not isinstance(body.get("running"), list):
+        raise ValueError("runtime inventory unavailable")
+    return [r for r in body["running"] if isinstance(r, dict) and isinstance(r.get("model"), str)]
+
+
+def row_for_swap(model, gpu, headers=None):
+    row = {"model": model["model"], "allocation": gpu, "id": model["model"], "managed": True,
+           "state": TRANSITIONS.get(model.get("state"), "unavailable")}
+    if model.get("state") == "ready":
+        try:
+            base = loopback_backend(model.get("proxy", ""))
+            row["id"] = base + "/" + model["model"]
+            row["slots"], row["state"] = backend_sample(base, headers)
+        except ValueError:
+            pass
+    return row
+
+
+def local_sample():
+    metadata = status()
+    runtimes = metadata.pop("llama_swap_running")
+    by_port = {s["port"]:s for s in metadata.pop("servers") if s["port"]}
+    rows = []
+    for runtime in runtimes or []:
+        if runtime["model"] in RETIRED:
+            continue
+        try:
+            port = urlparse(runtime.get("proxy", "")).port
+        except ValueError:
+            port = None
+        server = by_port.pop(port, None)
+        row = row_for_swap(runtime, allocation(server))
+        if server:
+            row["id"] += f"/{server['pid']}/{server['since']}"
+        rows.append(row)
+    for port, server in by_port.items():
+        if server["managed_by_llama_swap"]:
+            # /running owns managed lifecycle, including its transient states.
+            continue
+        slots, state = backend_sample(f"http://127.0.0.1:{port}")
+        rows.append({"id": f"{port}/{server['pid']}/{server['since']}",
+                     "model": server["alias"] or os.path.basename(server["model_file"] or "") or f"port {port}",
+                     "allocation": allocation(server), "slots": slots, "state": state,
+                     "managed": False})
+    return "online" if runtimes is not None else "unavailable", rows, metadata["gpus"]
+
+
+def allocation(server):
+    if server and server["gpu_mib"]:
+        return " + ".join(f"GPU {i}" for i in sorted(server["gpu_mib"]) if i >= 0) or "GPU unknown"
+    if server and server["cpu_only"]:
+        return "CPU"
+    return "Allocation unavailable"
+
+
+def mac_sample():
+    worker = registry_machine("mac-air")["worker"]
+    origin = worker["base_url"].removesuffix("/v1")
+    code, body = request_json(origin, "/v1/models")
+    if code != 200 or not isinstance(body, dict):
+        return "unavailable", [], []
+    ids = [row["id"] for row in body.get("data", []) if isinstance(row.get("id"), str)]
+    if len(ids) != 1:
+        return "unavailable", [], []
+    identity = ids[0]
+    expected = identity == worker["model"] or identity.endswith("/" + worker.get("loaded_file", ""))
+    slots, state = backend_sample(origin)
+    return "online", [{
+        "id": identity, "model": worker["model"] if expected else os.path.basename(identity),
+        "allocation": "Apple GPU / Metal" if expected else "Allocation unavailable",
+        "slots": slots, "state": state, "managed": False,
+    }], []
+
+
+def publish(host, sample, oldest=None):
+    now = time.monotonic()
+    health, rows, gpus = sample
+    with LOCK:
+        previous = SNAPSHOTS.get(host)
+        history = previous["counters"] if previous and 0 <= now - previous["at"] <= STALE else {}
+        counters, models = {}, []
+        for row in rows:
+            row = dict(row)
+            slots = row.pop("slots", None)
+            identity = row.pop("id")
+            if row["model"] in RETIRED:
+                continue
+            rate = None
+            if row["state"] is None:
+                row["state"], rate, counters[identity] = phases(slots, history.get(identity, {}), now)
+            models.append({**row, "rate": rate})
+        SNAPSHOTS[host] = {"at": oldest if oldest is not None else now,
+                           "health": health, "models": models, "gpus": gpus, "counters": counters}
+
+
+def poll(host, sample):
+    while True:
+        start = time.monotonic()
+        try:
+            result = sample()
+        except (ConnectionRefusedError, TimeoutError, socket.gaierror):
+            result = ("offline", [], [])
+        except Exception:
+            result = ("unavailable", [], [])
+        publish(host, result, start)
+        time.sleep(max(0.05, INTERVAL - (time.monotonic() - start)))
+
+
+def disconnected_mini(machine):
+    """Distinguish a missing endpoint from an SSH/telemetry-path failure."""
+    try:
+        origin = machine["worker"]["base_url"].removesuffix("/v1")
+        request_json(origin, "/health")
+    except (ConnectionRefusedError, TimeoutError, socket.gaierror, ConnectionResetError):
+        return "offline", [], []
+    except (OSError, ValueError, http.client.HTTPException):
+        pass
+    return "unavailable", [], []
+
+
+def poll_mini():
+    """One SSH reader using the existing MagicDNS route, with bounded reconnects."""
+    while True:
+        try:
+            machine = registry_machine("mini-pc")
+            probe = Path(__file__).with_name("mini-runtime-probe.py").read_bytes()
+            blob = base64.b64encode(probe).decode("ascii")
+            cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
+                   "-o", "ServerAliveInterval=2", "-o", "ServerAliveCountMax=2",
+                   "-o", f"HostName={machine['fqdn']}", "herdr-mini-pc",
+                   f"""python -c "exec(__import__('base64').b64decode('{blob}'))" """]
+            with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
+                buffer = b""
+                try:
+                    while select.select([proc.stdout], [], [], STALE)[0]:
+                        chunk = os.read(proc.stdout.fileno(), 16384)
+                        received = time.monotonic()
+                        if not chunk:
+                            break
+                        buffer += chunk
+                        if len(buffer) > 65536:
+                            raise ValueError("oversized Mini telemetry")
+                        lines = buffer.split(b"\n")
+                        buffer = lines.pop()
+                        if lines:
+                            duration, captured_at, result = json.loads(lines[-1])
+                            delay = time.time() - captured_at
+                            if (not math.isfinite(duration) or not 0 <= duration <= STALE or
+                                    not math.isfinite(delay) or not -0.5 <= delay <= STALE):
+                                publish("mini-pc", ("unavailable", [], []))
+                                continue
+                            publish("mini-pc", result, received - duration - max(delay, 0))
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+                proc.wait(timeout=1)
+                publish("mini-pc", disconnected_mini(machine))
+        except Exception:
+            publish("mini-pc", ("unavailable", [], []))
+        time.sleep(3)
+
+
+def fleet_payload():
+    now = time.monotonic()
+    hosts = []
+    with LOCK:
+        for key, (label, hardware) in HOSTS.items():
+            snap = SNAPSHOTS.get(key)
+            age = now - snap["at"] if snap else None
+            fresh = age is not None and 0 <= age <= STALE
+            hosts.append({"key": key, "label": label, "hardware": hardware,
+                          "health": snap["health"] if fresh else "unavailable",
+                          "models": snap["models"] if fresh else [],
+                          "gpus": snap["gpus"] if fresh else []})
+    return {"hosts": hosts, "active": [
+        {"host": host["label"], "model": row["model"], "allocation": row["allocation"],
+         "rate": row["rate"]}
+        for host in hosts for row in host["models"] if row["rate"] is not None
+    ]}
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>What's really running</title>
 <style>
@@ -329,62 +445,49 @@ h2{margin:0 0 4px}.sub{opacity:.65;margin-bottom:16px}
 .ok{background:#14532d;color:#bbf7d0}.bad{background:#7f1d1d;color:#fecaca}.warn{background:#713f12;color:#fde68a}.mut{background:#2a2f3a;color:#cbd5e1}
 .k{opacity:.6;min-width:92px;display:inline-block}.mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
 .bar{height:8px;background:#2a2f3a;border-radius:6px;overflow:hidden;margin:6px 0}.bar>div{height:100%;background:#4f8cff}
-.rb{border:1px solid #2a2f3a;background:transparent;color:inherit;border-radius:6px;padding:3px 9px;margin-left:6px;cursor:pointer;font-size:12px}
-.rb.on{background:#4f8cff;color:#fff;border-color:#4f8cff}
-.tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.tt th{text-align:left;opacity:.6;font-weight:500}.tt td,.tt th{padding:3px 10px 3px 0}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-</style></head><body><h2>What's really running</h2><div class="sub" id="sum">loading…</div><div class="card"><div class="row"><span class="name">Tokens per second</span><span id="range" style="margin-left:auto"></span></div>
-<canvas id="tpsChart" style="width:100%;height:180px;display:block;margin-top:8px"></canvas><div id="tpsStats"></div></div>
-<div id="gpus"></div><div id="srv"></div>
+.tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.tt th{text-align:left;opacity:.75;font-weight:500}.tt td,.tt th{padding:6px 12px 6px 0}
+h3{margin:20px 0 8px}.empty{margin:8px 0 0;opacity:.8}
+</style></head><body><h2>What's really running</h2><div class="sub" id="sum">Connecting to fleet telemetry…</div>
+<section class="card"><div class="name">Tokens per second</div><div id="tpsStats" class="empty">Waiting for telemetry…</div></section>
+<h3>What's Running</h3><div id="srv"></div><div id="gpus"></div>
 <script>
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gb=m=>(m/1024).toFixed(1)+' GB';
-const up=s=>s<3600?Math.round(s/60)+' min':(s/3600).toFixed(1)+' h';
-async function tick(){try{
-const r=await (await fetch('/_reality/status')).json();
-document.getElementById('sum').textContent=r.summary+' · updated '+new Date(r.time*1000).toLocaleTimeString();
-document.getElementById('gpus').innerHTML=r.gpus.map(g=>`<div class="card"><div class="row"><span class="name">GPU ${g.index}</span><span>${g.name}</span><span class="pill mut">${g.util}% load</span><span class="pill mut">${g.power_w==null?'?':Math.round(g.power_w)} W${g.power_limit_w?' / '+Math.round(g.power_limit_w)+' W':''}</span><span class="pill mut">${g.temp_c==null?'?':Math.round(g.temp_c)}&deg;C</span></div>
-<div class="bar"><div style="width:${100*g.used_mib/g.total_mib}%"></div></div>${gb(g.used_mib)} / ${gb(g.total_mib)} memory
-<div class="bar"><div style="width:${g.power_limit_w?Math.min(100,100*g.power_w/g.power_limit_w):0}%;background:#f59e0b"></div></div>power draw</div>`).join('');
-document.getElementById('srv').innerHTML=r.servers.map(s=>{
-const gm=Object.entries(s.gpu_mib).map(([i,m])=>`GPU${i} ${gb(m)}`).join(', ')||(s.cpu_only?'CPU only':'none');
-const h=s.health===200?'<span class="pill ok">HEALTHY</span>':'<span class="pill bad">NO HEALTH</span>';
-const o=s.managed_by_llama_swap?'<span class="pill ok">managed by llama-swap</span>':'<span class="pill warn">external: '+s.owner+'</span>';
-return `<div class="card"><div class="row"><span class="name">${s.alias||'(no alias)'}</span>${h}${o}</div>
-<div><span class="k">Port</span>${s.port||'?'} &nbsp; <span class="k">PID</span>${s.pid} &nbsp; <span class="k">Up</span>${up(s.uptime_s)}</div>
-<div><span class="k">Memory</span>${gm}</div><div><span class="k">Model file</span><span class="mono">${s.model_file||'?'}</span></div></div>`}).join('')||'<div class="card">No llama-server processes found.</div>';
-}catch(e){document.getElementById('sum').textContent='status error: '+e}}
-const WINS=[[30,'Live 30s'],[60,'1 min'],[120,'2 min'],[300,'5 min'],[600,'10 min'],[1800,'30 min']];
-let W=120;try{W=+localStorage.getItem('tpsW')||120}catch(e){}
-const COLORS=['#4f8cff','#f59e0b','#22c55e','#ef4444','#a78bfa','#14b8a6'];
-const f1=v=>v==null?'–':v.toFixed(1);
-function renderRange(){document.getElementById('range').innerHTML=WINS.map(([s,l])=>`<button class="rb${s===W?' on':''}" onclick="setW(${s})">${l}</button>`).join('')}
-function setW(s){W=s;try{localStorage.setItem('tpsW',s)}catch(e){}renderRange();tpsTick()}
-function draw(d){
- const cv=document.getElementById('tpsChart'),dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=180;
- cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const c=cv.getContext('2d');c.scale(dpr,dpr);
- const names=Object.keys(d.series).sort();let peak=10;
- names.concat(['__t']).forEach(n=>(n==='__t'?d.total:d.series[n]).forEach(p=>{if(p[1]>peak)peak=p[1]}));
- const ymax=[10,25,50,100,150,200,250,300,400,500,750,1000,1500].find(x=>x>=peak*1.05)||Math.ceil(peak*1.05);
- const L=42,R=8,T=8,B=20,pw=w-L-R,ph=h-T-B,t1=d.now,t0=t1-d.window,fg=getComputedStyle(document.body).color;
- const X=t=>L+pw*(t-t0)/d.window,Y=v=>T+ph*(1-v/ymax);
- c.font='11px system-ui';c.fillStyle=fg;c.strokeStyle='rgba(128,128,128,.25)';c.lineWidth=1;
- for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.fillText(String(Math.round(v)),4,y+4)}
- c.fillText('-'+(d.window>=60?(d.window/60)+' min':d.window+' s'),L,h-5);c.fillText('now',w-R-22,h-5);
- const line=(pts,col,lw)=>{if(!pts.length)return;c.strokeStyle=col;c.lineWidth=lw;c.beginPath();pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};
- names.forEach((n,i)=>line(d.series[n],COLORS[i%COLORS.length],1.6));
- if(names.length>1)line(d.total,fg,2.2);
+const states={idle:'Loaded · idle',prefill:'Prompt processing',generating:'Generating tokens',
+  loading:'Loading',unloading:'Unloading',offline:'Offline',unavailable:'Telemetry unavailable',online:'Online'};
+const by=id=>document.getElementById(id);
+const table=(headers,rows)=>'<table class="tt"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function render(d){
+  by('sum').textContent=d.hosts.length ? 'Live fleet telemetry' : 'Telemetry unavailable';
+  by('tpsStats').innerHTML=d.active.length ?
+    table(['Host','GPU allocation','Model','Tokens/s'],d.active.map(a=>[a.host,a.allocation,a.model,a.rate.toFixed(1)])) :
+    'No active token generation measured.';
+  by('srv').innerHTML=d.hosts.map(h=>`<section class="card"><div class="row">
+      <span class="name">${esc(h.label)}</span><span>${esc(h.hardware)}</span>
+      <span class="pill ${h.health==='online'?'ok':h.health==='offline'?'bad':'warn'}">${esc(states[h.health])}</span></div>
+      ${h.models.length?table(['Model','Allocation','Runtime state'],h.models.map(m=>[m.model,m.allocation,states[m.state]])):
+        h.health==='online'?'<p class="empty">No loaded models.</p>':''}</section>`).join('');
+  by('gpus').innerHTML=d.hosts.flatMap(h=>h.gpus.map(g=>`<div class="card"><div class="row">
+    <span class="name">${esc(h.label)} · GPU ${esc(g.index)}</span><span>${esc(g.name)}</span>
+    <span class="pill mut">${esc(g.util)}% load</span>
+    <span class="pill mut">${g.power_w==null?'?':Math.round(g.power_w)} W</span>
+    <span class="pill mut">${g.temp_c==null?'?':Math.round(g.temp_c)}&deg;C</span></div>
+    <div class="bar"><div style="width:${100*g.used_mib/g.total_mib}%"></div></div>
+    ${gb(g.used_mib)} / ${gb(g.total_mib)} memory</div>`)).join('');
 }
-function statsHtml(d){
- const names=Object.keys(d.series).sort();
- const row=(label,st,col)=>`<tr><td><span class="sw" style="background:${col}"></span>${label}</td><td>${f1(st.now)}</td><td>${f1(st.avg)}</td><td>${f1(st.peak)}</td><td>${st.tokens==null?'–':st.tokens}</td></tr>`;
- let h='<table class="tt"><tr><th>Model</th><th>Now t/s</th><th>Avg t/s (while generating)</th><th>Peak t/s</th><th>Tokens in window</th></tr>';
- h+=names.map((n,i)=>row(n,d.stats[n]||{},COLORS[i%COLORS.length])).join('');
- if(names.length>1)h+=row('All models',d.stats.__total__||{},'currentColor');
- return h+'</table>'+(names.length?'':'<div class="sub">No data yet.</div>');
+async function tick(){
+  try {
+    const response=await fetch('/_reality/status',{cache:'no-store',signal:AbortSignal.timeout(900)});
+    if(!response.ok)throw new Error(response.status);
+    render(await response.json());
+  } catch {
+    render({hosts:[],active:[]});
+  } finally {
+    setTimeout(tick,350);
+  }
 }
-async function tpsTick(){try{const d=await (await fetch('/_reality/tps?window='+W)).json();draw(d);document.getElementById('tpsStats').innerHTML=statsHtml(d)}catch(e){}}
-renderRange();tpsTick();setInterval(tpsTick,1000);
-tick();setInterval(tick,3000);
+tick();
 </script></body></html>"""
 
 INJECT_JS = r"""(function(){
@@ -419,8 +522,13 @@ document.addEventListener('click',e=>{
   if(open&&a&&a.id!=='reality-tab'&&a.closest('nav,aside,[data-sidebar],ul,div')){open=false;setTimeout(sync,0);}
 },true);
 new MutationObserver(()=>{if(!document.getElementById('reality-tab'))sync();}).observe(document.documentElement,{childList:true,subtree:true});
+const retired=__RETIRED__;
+const styles=document.createElement('style');
+styles.textContent=retired.map(model=>'li:has(> a[href="#/models/'+CSS.escape(model)+'"])').join(',')+
+  '{display:none!important}';
+document.head.appendChild(styles);
 sync();
-})();"""
+})();""".replace("__RETIRED__", json.dumps(RETIRED))
 
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.0"
@@ -433,13 +541,13 @@ class H(BaseHTTPRequestHandler):
     do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = do_HEAD = do_GET
     def handle_any(self):
         p = self.path.split("?")[0]
-        if p == "/_reality/tps":
-            q = parse_qs(urlparse(self.path).query)
-            try: w = int((q.get("window") or ["120"])[0])
-            except ValueError: w = 120
-            return self._send(200, json.dumps(tps_payload(w)).encode(), "application/json")
-        if p == "/_reality/status":
-            return self._send(200, json.dumps(status()).encode(), "application/json")
+        if p in ("/_reality/tps", "/_reality/status"):
+            if self.command != "GET":
+                return self._send(405, b"GET required", "text/plain")
+            data = fleet_payload()
+            if p.endswith("/tps"):
+                data = {"active": data["active"]}
+            return self._send(200, json.dumps(data).encode(), "application/json")
         if p in ("/_reality", "/_reality/"):
             return self._send(200, PAGE.encode(), "text/html; charset=utf-8")
         if p == "/_reality/inject.js":
@@ -485,5 +593,7 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--status":
         print(json.dumps(status(), indent=2)); sys.exit(0)
-    threading.Thread(target=sampler, daemon=True).start()
+    for name, sample in (("5090fe", local_sample), ("mac-air", mac_sample)):
+        threading.Thread(target=poll, args=(name, sample), daemon=True).start()
+    threading.Thread(target=poll_mini, daemon=True).start()
     ThreadingHTTPServer(LISTEN, H).serve_forever()
