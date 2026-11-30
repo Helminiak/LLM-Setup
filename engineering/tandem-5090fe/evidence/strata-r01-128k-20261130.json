@@ -1,0 +1,304 @@
+{
+  "model": "Qwen3.8 Flash-Next GSQ-RCO IQ3_XXS (Strata R01)",
+  "status": "FAIL_ENGINEERING_ACCURACY",
+  "context_tokens": 131072,
+  "startup": {
+    "status": "PASS_128K_STARTUP_AND_SHORT_COMPLETION",
+    "source_revision": "8db8753d55850a1e36cf61db19faf8f08fa90f30",
+    "reported_build": "Strata 0.1.70",
+    "shards": [
+      {
+        "path": "/home/joe/models/bakeoff/flash-iq3/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "bytes": 47039860096
+      },
+      {
+        "path": "/home/joe/models/bakeoff/flash-iq3/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf",
+        "bytes": 28800138432
+      }
+    ],
+    "converter_receipt": "/home/joe/.local/state/strata-5090fe/r01/compat-owned-4.json",
+    "health": {
+      "status": "ok",
+      "max_context": 131072,
+      "model": "strata-r01-iq3-128k",
+      "family": null,
+      "images": false,
+      "api_key": false,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "completion": {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "R01_OK"
+      },
+      "finish_reason": "stop"
+    },
+    "usage": {
+      "prompt_tokens": 23,
+      "completion_tokens": 5,
+      "total_tokens": 28,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 23,
+      "prompt_ms": 11657.9,
+      "prompt_per_token_ms": 506.865,
+      "prompt_per_second": 2.0,
+      "predicted_n": 5,
+      "predicted_ms": 1722.8,
+      "predicted_per_token_ms": 344.56,
+      "predicted_per_second": 2.9,
+      "draft_n": 0,
+      "draft_n_accepted": 0
+    },
+    "engine_argv": [
+      "/home/joe/engines/strata-5090fe/development-8db8753d5585/strata",
+      "--serve",
+      "--pack",
+      "/home/joe/engines/strata-5090fe/packs/iq3-xxs-r01",
+      "--native",
+      "/home/joe/models/bakeoff/flash-iq3/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+      "--ple-gguf",
+      "/home/joe/models/bakeoff/flash-iq3/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf",
+      "--kv",
+      "fp16",
+      "--max-context",
+      "131072",
+      "--mmap-experts",
+      "--resident-budget-gib",
+      "4",
+      "--expert-profile",
+      "/home/joe/engines/strata-5090fe/packs/iq3-xxs-r01/r01-uniform-profile.bin",
+      "--expert-cache",
+      "auto",
+      "--adapt-async",
+      "0",
+      "--vram-reserve-mib",
+      "20000",
+      "--vram-reserve-later-mib",
+      "20000",
+      "--conversation-cache-mib",
+      "0",
+      "--suffix-draft",
+      "0",
+      "--lookup-max-t",
+      "0",
+      "--lookup-chain",
+      "0",
+      "--dump-routing",
+      "/home/joe/.local/state/strata-5090fe/128k-20261130/routing.bin",
+      "--spec",
+      "2",
+      "--prefill",
+      "256",
+      "--layer-split",
+      "auto"
+    ],
+    "engine_fidelity_env": {
+      "STRATA_PREFILL_NVFP4": "0",
+      "STRATA_ROUTE_TAIL_SKIP": "0",
+      "STRATA_ROUTE_PRIOR": "0",
+      "STRATA_ROUTE_TAIL_RENORM": "0",
+      "STRATA_ROUTE_RESIDENT_MTP": "0",
+      "STRATA_NO_AUTO_CONVERSATION_CACHE": "1",
+      "STRATA_EXPERT_NIBBLE": "0",
+      "STRATA_HC_REQ8": "0",
+      "STRATA_ROUTE_RESIDENT": "0",
+      "STRATA_STAGE_PIN": "0",
+      "STRATA_HC_Q8_INJECT": "0",
+      "STRATA_HC_Q8": "0"
+    },
+    "tool_capability_advertised": true,
+    "tool_invocation_tested": false,
+    "vision_capability_advertised": false,
+    "routing_trace": {
+      "kind": "route selection only; no completion trace for each selected expert",
+      "prefix_records": 1296,
+      "prefix_sha256": "b1f70517b9c390928d4de62e275de8f1884b88a7e760b7869c8d91e0afe183a9",
+      "layers": 48,
+      "records_per_layer": 27,
+      "unique_native_top_k_per_record": 10,
+      "expert_id_domain": [
+        0,
+        511
+      ]
+    },
+    "live_production_config_sha256": "cfdfde4c01b211077a5a2d495f5fb35255328f734dc59a112ff56c099ea3f048",
+    "loaded_sample_gpu": {
+      "used_mib": [
+        12382,
+        12284
+      ],
+      "free_mib": [
+        19730,
+        19828
+      ],
+      "power_watts": [
+        111.05,
+        101.4
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "engineering_tolerance",
+      "status": "FAIL",
+      "prompt_sha256": "558d202865688e5951d51cc6a202b7fdbd261355376c6e9043049f7676180357",
+      "expected": {
+        "accepted": [
+          "B",
+          "C"
+        ],
+        "max_abs_error_mv": 8
+      },
+      "actual": {
+        "accepted": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "max_abs_error_mv": 8
+      },
+      "elapsed_seconds": 14.553,
+      "usage": {
+        "prompt_tokens": 127,
+        "completion_tokens": 31,
+        "total_tokens": 158,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "name": "coding_half_open_overlap",
+      "status": "PASS",
+      "prompt_sha256": "49e7af4a3ae17d03d9fdac62c3c44cebb8b912ca1a60cea170cd0eccd361c21a",
+      "expected": {
+        "expression": "max(0, min(a_end, b_end) - max(a_start, b_start))"
+      },
+      "actual": {
+        "expression": "max(0, min(a_end, b_end) - max(a_start, b_start))"
+      },
+      "elapsed_seconds": 4.515,
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 30,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "name": "reasoning_dependency_graph",
+      "status": "FAIL",
+      "prompt_sha256": "4fa8fb17c5659b23ee71621eb4ba79bf8f0542dbe9c1a7633e6e3eba9d2b7a36",
+      "expected": {
+        "D_finish": 9,
+        "all_finish": 12
+      },
+      "actual": {
+        "D_finish": 11,
+        "all_finish": 12
+      },
+      "elapsed_seconds": 3.327,
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 23,
+        "total_tokens": 137,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "name": "near_full_context",
+      "status": "FAIL",
+      "prompt_sha256": "eaf5025105eb16d026e407c7a0c036f107ba4f180e5ba36b0df6b69ec77db62d",
+      "expected": {
+        "total": 1244,
+        "delta": 330
+      },
+      "actual": {
+        "total": 1244,
+        "delta": 330
+      },
+      "elapsed_seconds": 362.498,
+      "usage": {
+        "prompt_tokens": 130007,
+        "completion_tokens": 24,
+        "total_tokens": 130031,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "token_count_route": "Anthropic messages count_tokens",
+      "calibration_tokens": 130047,
+      "context_retrieval": "PASS",
+      "same_template_token_accounting": "UNVERIFIED",
+      "engine_log_processed_tokens": 130007,
+      "engine_log_cached_tokens": 0,
+      "engine_prefill_tokens_per_second": 359.1
+    }
+  ],
+  "telemetry": {
+    "gpu_only_energy_wh": 23.422435612222557,
+    "gpu_memory_peak_mib": {
+      "0": 12442.0,
+      "1": 12344.0
+    },
+    "gpu_temperature_peak_c": {
+      "0": 53.0,
+      "1": 44.0
+    },
+    "wall_power": "UNAVAILABLE",
+    "energy_scope": "GPU-only sampled during matched requests after startup; excludes CPU/system energy"
+  },
+  "systemd_memory_peak_gib": 47.3,
+  "first_engineering_failure": "ADC accepted all four channels; only B and C are in tolerance.",
+  "expert_integrity": "Approximate routing disabled. Native routed-ID trace and cache statistics do not prove completed selected-versus-executed equality.",
+  "vision": "UNSUPPORTED by this backend",
+  "tools": "Advertised. Actual invocation pending.",
+  "hermes": "Not registered in production.",
+  "raw_evidence_sha256": {
+    "matched.json": "c1c330af6bb3381aa507307d051848ad4fccbf8a7d274cc94f57903f680c27b9",
+    "engine.log": "859844fa40628dfd587d8791eeedd481571009b892a1047961ab5943b347a191",
+    "routing.bin": "62f2a89321e4d816d4380a17978899b47661b16e8b6db16c3b263801d76904a4",
+    "startup-receipt.json": "2bf39d531877364b286dfdd574ec8a5b871c8793e752c6046e69743963630301"
+  },
+  "independent_review": {
+    "oracle_confirmed": [
+      "engineering_tolerance",
+      "reasoning_dependency_graph"
+    ],
+    "context": "Engine log and response agree on 130007 uncached tokens; 40-token cross-renderer difference is not evidence of truncation.",
+    "routing_trace": "1296 planning records, 48 layers, 10 unique IDs per record in 0..511; completed expert execution unproven.",
+    "verdict": "No promotion"
+  }
+}

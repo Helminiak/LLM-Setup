@@ -21,9 +21,9 @@ import time
 import urllib.request
 
 
-def scored_chat(alias, content, expected, timeout=120):
+def scored_chat(alias, content, expected, timeout=120, base_url='http://127.0.0.1:18161'):
     request = urllib.request.Request(
-        'http://127.0.0.1:18161/v1/chat/completions',
+        base_url + '/v1/chat/completions',
         data=json.dumps({
             'model': alias, 'messages': [{'role': 'user', 'content': content}],
             'temperature': 0, 'max_tokens': 128, 'response_format': {'type': 'json_object'},
@@ -74,7 +74,7 @@ def coding_smoke(alias):
     return result
 
 
-def vision_smoke(alias):
+def vision_smoke(alias, base_url='http://127.0.0.1:18161'):
     from PIL import Image
 
     fixture = Image.new('RGB', (128, 128), 'red')
@@ -87,7 +87,7 @@ def vision_smoke(alias):
         {'type': 'text', 'text': 'Name the colors of the left and right halves. '
                                  'Return only JSON with keys left and right and lowercase color names.'},
     ]
-    return scored_chat(alias, content, {'left': 'red', 'right': 'blue'}, timeout=180)
+    return scored_chat(alias, content, {'left': 'red', 'right': 'blue'}, timeout=180, base_url=base_url)
 
 
 def main():

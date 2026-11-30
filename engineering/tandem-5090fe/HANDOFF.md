@@ -1,5 +1,10 @@
 # Persistent Tandem commissioning handoff
 
+The broader continuation uses 128K only. See the
+[model commissioning ledger](MODEL-COMMISSIONING-128K.md) for authorized
+downloads, per-model evidence, and the remaining work. Existing 256K results
+are historical evidence. No new 256K tests are scheduled.
+
 ## 2026-11-30 cache comparison and resumed deployment
 
 - The matched 256K replay completed. Both arms processed the same 261,121
