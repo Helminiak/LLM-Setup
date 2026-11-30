@@ -12,11 +12,18 @@ the recovered owner-approved queue proceed to launch.
 | DeepSeek V4.1 Flash 1017 IQ2_XXS | Pinned weights, Engram and BF16 projector verified. Existing 128K retrieval, Hermes tool, coding smoke, still-image and live lifecycle receipts are retained. Matched short champion comparison remains. |
 | Strata on the existing Healed Coder checkpoint | The strict import gate rejects the embedded MTP geometry and nine draft tensors. The target-only CPU prototype preserves the target inventory, with runtime fidelity still unverified. No repeat of the rejected import. |
 | Strata R01 on owned Flash-Next GSQ-RCO IQ3_XXS | Startup and isolated llama-swap completion passed at 128K. Engineering accuracy failed. See the evidence below. |
-| BASALT Flash-Next UD-IQ4_XS and UD-Q4_K_XL | Previously authorized and absent locally. Both pinned packs are queued for verified restoration. Vision and the native draft payload are built into the selected packs. |
+| BASALT Flash-Next UD-IQ4_XS and UD-Q4_K_XL | Previously installed. The later November 21 owner directive says to leave BASALT retired. A restore began before that directive was recovered. IQ4_XS passed SHA-256 and Q4_K_XL is partial. The restore stopped, and the files remain isolated from all launch profiles. |
 | Signal 3.8 Flash-Next AP-IQ4_XS | Previously authorized. The original exact-size download failed publisher SHA-256 and was quarantined. A clean copy and matching BF16 projector are queued at the original pinned revision. |
 | Tiel Coder and Qwen Turbo | Prior engineering comparison rejected promotion. Tiel already passed the near-full 128K context test. Preserve the existing candidate records. |
 | Qwen3-Coder-30B-A3B Q5_K_M | Prior 128K engineering qualification scored below the Healed Coder champion. Preserve the existing result. |
+| Ultimate Heretic 2.1ARA Q8_0 | Existing 128K FP16 launch, native tools and vision, and scored engineering package. Preserve its result and limitations. |
+| DaisyRose vs. DavidAU | The prior 64K tournament closed without a supported winner. The record specifies not to restart it automatically. |
 | HF scout suggestions and November 11 intake proposals | Discovery feed and pending proposals. No owner approval or exact selected transfer was found for these entries. |
+
+The BASALT restore left one verified 97,645,345,884-byte IQ4_XS pack and
+81,386,246,144 transferred bytes of Q4_K_XL in the isolated staging directory.
+Neither was loaded or registered. The resumed qualification queue excludes
+both BASALT packs.
 
 Primary records are the [Tandem checkpoint](https://github.com/Helminiak/LLM-Setup/pull/33#issuecomment-7270395888), [Strata screen](https://github.com/Helminiak/LLM-Setup/pull/32), [Signal admission](https://github.com/Helminiak/LLM-Setup/blob/42bf9acfa34766865cb30c5ff2351ee84e6131ba/docs/signal/integrity-admission-2026-11-15.md), [Tiel and Qwen Turbo comparison](https://github.com/Helminiak/LLM-Setup/blob/87499514cc649ebdd406f578bad0cf9e9ecaae2a/results/candidates-2026-11-22-tiel-qwen-mtp/REPORT.md), and [P7 model research](https://github.com/Helminiak/LLM-Setup/issues/19).
 

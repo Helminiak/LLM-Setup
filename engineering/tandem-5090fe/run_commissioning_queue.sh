@@ -17,7 +17,7 @@ for unit in commissioning-basalt-download-20261130 commissioning-signal-download
   done
 done
 
-for role in gsq-coder gyro-l-abl deepseek basalt-iq4-xs basalt-q4-k-xl signal strata; do
+for role in gsq-coder gyro-l-abl deepseek signal strata; do
   if [[ -e "$root/$role" ]]; then
     printf 'Existing receipt directory preserved: %s\n' "$root/$role"
     continue
