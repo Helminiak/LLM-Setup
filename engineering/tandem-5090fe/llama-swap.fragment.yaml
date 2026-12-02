@@ -1,0 +1,17 @@
+# HISTORICAL 8K smoke profile; below the owner's 96K worker minimum.
+# Reproduction only. Use the separately staged long-context worker fragment.
+deepseek-v41-flash-tandem:
+  name: '[EXPERIMENTAL] DeepSeek-V4.1-Flash IQ2_XXS (tandem.cpp v0.5.2)'
+  description: >-
+    Historical 8K smoke profile on GPU0 with a 12 GiB prefill safety margin;
+    763.2B parameters, 384 routed experts, native top-6 routing, complete
+    unpruned IQ2_XXS backbone plus IQ4_NL Engram. Not a default agent model.
+  cmd: /home/joe/tandem-commissioning/engineering/tandem-5090fe/run_tandem.sh ${PORT} 8192 1,1 gpu0 12288
+  proxy: http://127.0.0.1:${PORT}
+  checkEndpoint: /health
+  ttl: 900
+  unloadTimeout: 120
+  metadata:
+    catalog_id: deepseek-v41-flash-tandem
+    launch_ready: false
+    qualification: HISTORICAL SMOKE ONLY - below 96K worker context minimum

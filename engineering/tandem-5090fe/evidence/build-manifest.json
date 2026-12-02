@@ -1,0 +1,35 @@
+{
+  "engine": "tandem.cpp",
+  "release": "v0.5.2",
+  "source_commit": "8d077f9fac33cc5f5646c56115d956fb260e4090",
+  "base_commit": "f5222f25c",
+  "build": 11962,
+  "source": "https://github.com/ewhacc/tandem.cpp",
+  "installed_directory": "/home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120",
+  "cuda": "13.4.92",
+  "compiler": "GNU 15.2.0",
+  "architecture": "sm_120a",
+  "driver": "595.99.02",
+  "nccl": false,
+  "files": {
+    "llama-server": "5ec9e853daa32868cd6f6dbb5a32d6c784619ca221f816a81fb18818fc474eb0",
+    "libggml-cuda.so": "5851adc20458a00825fdb9c5829e009375ae4f3f037809754f8d3fc46e352ef1"
+  },
+  "model_revision": "65d53bc8be65123e255ff02f3ded958b6dbf54fd",
+  "model_bytes": 248834257920,
+  "weights_changed_by_context_screen": false,
+  "kv_precision": "f16",
+  "speculation": "none",
+  "tail_skip": 0,
+  "gpu_cache_mib": 24576,
+  "ram_expert_cache_mib": 0,
+  "context_ladder": [
+    262144,
+    131072,
+    65536
+  ],
+  "minimum_worker_context": 98304,
+  "published_engine_checksums": "No independent published binary checksum; isolated local build hashed here",
+  "expert_execution_counters": "UNAVAILABLE; complete selected/executed equality not proven",
+  "upstream_pr5": "Excluded; unmerged and reported cold-prefill regression. Do not rebuild unchanged commit."
+}

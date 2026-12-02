@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "model": "deepseek-v41-flash-tandem-256k",
+  "configured_context": 262144,
+  "targets_repeated_words": [
+    7000,
+    30000,
+    60000,
+    120000,
+    240000
+  ],
+  "results": [
+    {
+      "target": 7000,
+      "status": "FAIL",
+      "elapsed_seconds": 5.456302901002346,
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ],
+  "qualification_scope": "prompt acceptance and one-token decode; not comprehensive long-context quality",
+  "elapsed_seconds": 5.457119444999989
+}

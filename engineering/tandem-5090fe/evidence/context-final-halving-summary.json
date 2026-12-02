@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "contexts": [
+    {
+      "configured_context": 262144,
+      "status": "PASS",
+      "actual_prompt_tokens": 261121,
+      "raw_prompt_tokens": 261117,
+      "startup_seconds": 23.8834104330017,
+      "near_full_elapsed_seconds": 2744.251418078995,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 261121,
+        "prompt_ms": 2742688.272,
+        "prompt_per_token_ms": 10.503514738377993,
+        "prompt_per_second": 95.20622619266446,
+        "predicted_n": 11,
+        "predicted_ms": 1406.981,
+        "predicted_per_token_ms": 140.6981,
+        "predicted_per_second": 7.107416518062433
+      },
+      "expected": {
+        "total": 1244,
+        "delta": 330
+      },
+      "actual": {
+        "total": 1244,
+        "delta": 330
+      },
+      "error": null,
+      "ubatch": 128,
+      "receipt_sha256": "153dc8757c75f7ec10733b5bea48a93da3b417629a2752a45a1f437704ffb651",
+      "telemetry": {
+        "gpu_only_energy_wh": 145.95333931145566,
+        "gpu_memory_peak_mib": {
+          "0": 18647.0,
+          "1": 17093.0
+        },
+        "gpu_temperature_peak_c": {
+          "0": 40.0,
+          "1": 53.0
+        },
+        "wall_power": "UNAVAILABLE",
+        "energy_scope": "GPU-only telemetry for load plus requests; excludes CPU/system energy"
+      }
+    },
+    {
+      "configured_context": 131072,
+      "status": "PASS",
+      "actual_prompt_tokens": 130049,
+      "raw_prompt_tokens": 130045,
+      "startup_seconds": 15.891377448999265,
+      "near_full_elapsed_seconds": 912.4635692230004,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 130049,
+        "prompt_ms": 910995.216,
+        "prompt_per_token_ms": 7.005015155825881,
+        "prompt_per_second": 142.75486601457632,
+        "predicted_n": 11,
+        "predicted_ms": 1394.107,
+        "predicted_per_token_ms": 139.4107,
+        "predicted_per_second": 7.173050562116108
+      },
+      "expected": {
+        "total": 1244,
+        "delta": 330
+      },
+      "actual": {
+        "total": 1244,
+        "delta": 330
+      },
+      "error": null,
+      "ubatch": 256,
+      "receipt_sha256": "56338aa8b209869fd916732c140e8fa77e850cbb244c03698f1f6182a2871a03",
+      "telemetry": {
+        "gpu_only_energy_wh": 48.7020888212585,
+        "gpu_memory_peak_mib": {
+          "0": 18267.0,
+          "1": 16801.0
+        },
+        "gpu_temperature_peak_c": {
+          "0": 41.0,
+          "1": 42.0
+        },
+        "wall_power": "UNAVAILABLE",
+        "energy_scope": "GPU-only telemetry for load plus requests; excludes CPU/system energy"
+      }
+    },
+    {
+      "configured_context": 65536,
+      "status": "PASS",
+      "actual_prompt_tokens": 64513,
+      "raw_prompt_tokens": 64509,
+      "startup_seconds": 23.165197087000706,
+      "near_full_elapsed_seconds": 326.78868531199987,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 64513,
+        "prompt_ms": 325048.226,
+        "prompt_per_token_ms": 5.038491869855688,
+        "prompt_per_second": 198.4720876464651,
+        "predicted_n": 14,
+        "predicted_ms": 1696.273,
+        "predicted_per_token_ms": 130.48253846153847,
+        "predicted_per_second": 7.66386071110016
+      },
+      "expected": {
+        "total": 1244,
+        "delta": 330
+      },
+      "actual": {
+        "total": 1244,
+        "delta": 330
+      },
+      "error": null,
+      "ubatch": 512,
+      "receipt_sha256": "00a6a9a6824c9fd3f83194a931dc76555a5f874a985e20d47b68ee26059aa323",
+      "telemetry": {
+        "gpu_only_energy_wh": 18.872631314934495,
+        "gpu_memory_peak_mib": {
+          "0": 18135.0,
+          "1": 16803.0
+        },
+        "gpu_temperature_peak_c": {
+          "0": 42.0,
+          "1": 42.0
+        },
+        "wall_power": "UNAVAILABLE",
+        "energy_scope": "GPU-only telemetry for load plus requests; excludes CPU/system energy"
+      }
+    }
+  ],
+  "largest_actual_prompt_pass": 262144,
+  "worker_minimum": 98304,
+  "hermes_compatibility_floor": 65536,
+  "worker_context_gate": "PASS",
+  "scope": "Near-full context retrieval and arithmetic; not complete engineering-agent qualification"
+}

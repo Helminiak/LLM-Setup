@@ -1,0 +1,40 @@
+healthCheckTimeout: 1200
+models:
+  deepseek-v41-flash-tandem-256k-worker:
+    name: 'DeepSeek V4.1 Flash 256K Extended'
+    description: Opt-in extended text context with the original IQ2_XXS weights,
+      FP16 KV, fixed 24 GiB total expert cache, and both GPUs. Near-full
+      retrieval and Hermes grounding verified.
+    cmd: /home/joe/tandem-commissioning/engineering/tandem-5090fe/run_long_context.sh
+      ${PORT} 262144 deepseek-v41-flash-tandem-256k-worker
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 900
+    unloadTimeout: 120
+    metadata:
+      catalog_id: deepseek-v41-flash-tandem-256k-worker
+      launch_ready: true
+      qualification: 'Experimental: near-full retrieval and Hermes grounding PASS'
+  deepseek-v41-flash-tandem-128k-worker:
+    name: 'DeepSeek V4.1 Flash 128K Engineering'
+    description: Default in the dedicated DeepSeek Hermes profile. Original
+      IQ2_XXS weights, FP16 KV, fixed 24 GiB total expert cache, both GPUs,
+      and the pinned BF16 vision projector.
+    cmd: /home/joe/tandem-commissioning/engineering/tandem-5090fe/run_long_context.sh
+      ${PORT} 131072 deepseek-v41-flash-tandem-128k-worker
+      /home/joe/models/tandem/deepseek-v41-flash-iq2-xxs/mmproj-DeepSeek-V4.1-Flash-1017-BF16.gguf
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 900
+    unloadTimeout: 120
+    metadata:
+      catalog_id: deepseek-v41-flash-tandem-128k-worker
+      launch_ready: true
+      qualification: 'Experimental: near-full text retrieval, coding, Hermes grounding, and still-image input PASS'
+groups:
+  tandem-context-candidates:
+    swap: true
+    exclusive: true
+    members:
+    - deepseek-v41-flash-tandem-256k-worker
+    - deepseek-v41-flash-tandem-128k-worker

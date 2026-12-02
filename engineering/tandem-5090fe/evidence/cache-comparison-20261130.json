@@ -1,0 +1,151 @@
+{
+  "context": 262144,
+  "24_gib": {
+    "receipt_sha256": "153dc8757c75f7ec10733b5bea48a93da3b417629a2752a45a1f437704ffb651",
+    "status": "PASS",
+    "error": null,
+    "prompt_sha256": "ac729968960a190d1f3f8c09959c1c601fb7a8f7c86975871ca24cdb0a2f8883",
+    "actual": {
+      "total": 1244,
+      "delta": 330
+    },
+    "expected": {
+      "total": 1244,
+      "delta": 330
+    },
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 261121,
+      "total_tokens": 261132,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 261121,
+      "prompt_ms": 2742688.272,
+      "prompt_per_token_ms": 10.503514738377993,
+      "prompt_per_second": 95.20622619266446,
+      "predicted_n": 11,
+      "predicted_ms": 1406.981,
+      "predicted_per_token_ms": 140.6981,
+      "predicted_per_second": 7.107416518062433
+    },
+    "elapsed_seconds": 2744.251418078995,
+    "startup_seconds": 23.8834104330017,
+    "sample_count": 2623,
+    "telemetry": {
+      "gpu_only_energy_wh": 145.95333931145566,
+      "gpu_memory_peak_mib": {
+        "0": 18647.0,
+        "1": 17093.0
+      },
+      "gpu_temperature_peak_c": {
+        "0": 40.0,
+        "1": 53.0
+      },
+      "wall_power": "UNAVAILABLE",
+      "energy_scope": "GPU-only telemetry for load plus requests; excludes CPU/system energy"
+    },
+    "arena": {
+      "calls": 100599,
+      "hits": 870085,
+      "reads": 1313391,
+      "hit_percent": 39.8,
+      "not_placed": 0,
+      "failed": 0
+    },
+    "suspected_allocation_or_approximation_log_lines": []
+  },
+  "36_gib": {
+    "receipt_sha256": "6267be8bb59c43cd4475f306fd6de57d79e6ff46462a2429b69f09e3e7fcc50b",
+    "status": "PASS",
+    "error": null,
+    "prompt_sha256": "ac729968960a190d1f3f8c09959c1c601fb7a8f7c86975871ca24cdb0a2f8883",
+    "actual": {
+      "total": 1244,
+      "delta": 330
+    },
+    "expected": {
+      "total": 1244,
+      "delta": 330
+    },
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 261121,
+      "total_tokens": 261132,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 261121,
+      "prompt_ms": 2666291.195,
+      "prompt_per_token_ms": 10.210941268607273,
+      "prompt_per_second": 97.93416431396197,
+      "predicted_n": 11,
+      "predicted_ms": 1424.475,
+      "predicted_per_token_ms": 142.4475,
+      "predicted_per_second": 7.020130223415645
+    },
+    "elapsed_seconds": 2667.8358864529873,
+    "startup_seconds": 22.11311334600032,
+    "sample_count": 2552,
+    "telemetry": {
+      "gpu_only_energy_wh": 145.3562866161688,
+      "gpu_memory_peak_mib": {
+        "0": 24790.0,
+        "1": 23206.0
+      },
+      "gpu_temperature_peak_c": {
+        "0": 52.0,
+        "1": 53.0
+      },
+      "wall_power": "UNAVAILABLE",
+      "energy_scope": "GPU-only telemetry for load plus requests; excludes CPU/system energy"
+    },
+    "arena": {
+      "calls": 100599,
+      "hits": 875147,
+      "reads": 1285604,
+      "hit_percent": 40.5,
+      "not_placed": 0,
+      "failed": 0
+    },
+    "suspected_allocation_or_approximation_log_lines": []
+  },
+  "gates": {
+    "only_expert_cache_differs_in_argv": true,
+    "same_engine_build_and_model_path": true,
+    "identical_prompt": true,
+    "full_uncached_261121_token_prompt": true,
+    "exact_retrieval_and_normal_stop": true,
+    "no_observed_allocation_or_approximation_warning": true,
+    "arena_no_unplaced_or_failed_reads": true,
+    "sampled_vram_headroom_at_least_6144_mib_per_gpu": true,
+    "system_config_unchanged_during_replay": true
+  },
+  "functional_cache_gate": "PASS",
+  "sampled_36_gib_vram_headroom_mib": {
+    "0": 7320.0,
+    "1": 8904.0
+  },
+  "vram_headroom_basis": "32110 MiB CUDA-usable total minus 1-second telemetry peak. Transient peaks may be missed.",
+  "expert_execution_equality": "NOT PROVEN: pinned engine has no routed-versus-executed counters.",
+  "performance_scope": "One matched prompt and launch configuration per arm. OS/storage cache and ambient I/O uncontrolled.",
+  "operational_selection": {
+    "gpu_expert_cache_mib": 24576,
+    "reason": "36 GiB passed the functional replay. A single observed 2.9% prefill improvement with uncontrolled OS/storage cache and background I/O does not justify using 12 GiB more VRAM."
+  },
+  "interrupted_attempt": {
+    "lineage": "cache36-20261130/engine-262144.log",
+    "last_observed_prompt_tokens": 28672,
+    "status": "INCOMPLETE",
+    "completed_retrieval": false,
+    "engine_log_sha256": "34acc5516b38666de59047cac8ccd2a005f652a366382ae0af3306484c07df8e"
+  }
+}

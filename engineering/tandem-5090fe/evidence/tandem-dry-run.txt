@@ -1,0 +1,23 @@
+== Hardware ==
+  GPU    NVIDIA GeForce RTX 5090 #0, 32 GiB, sm_120, PCIe gen5 x16
+  CPU    24 physical cores (13th Gen Intel(R) Core(TM) i9-13900K)
+  RAM    61 GiB
+  disk   234 GiB free
+  kernel 7.0.0-44-generic
+== Model ==
+  generic MoE rules (not in the registry)
+  /home/joe/models/tandem/deepseek-v41-flash-iq2-xxs/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00006.gguf  (231.7 GiB)
+  server build: new
+== Plan ==
+  -m /home/joe/models/tandem/deepseek-v41-flash-iq2-xxs/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00006.gguf model (generic rules, no registry entry; arch deepseek41, 384 experts)
+  -ngl 99                                          all layers on the GPU; the expert cache does the placement
+  -cmoe --moe-cache-mib auto                       experts stay in RAM; leftover VRAM becomes the expert cache
+  -np 1                                            one conversation (default would open 4 slots sharing a small context)
+  -c 8192                                          context
+  (no -lm none)                                    RAM 61 GiB < model 232 + 12 GiB: file stays mapped
+  --cache-ram 0                                    RAM 61 GiB < model 232 + 8 GiB: the 8 GiB prompt cache would evict experts
+  --port 8080 --host 127.0.0.1                     listen address
+  WARNING: RAM (61 GiB) is much smaller than the model (232 GiB): most experts are streamed from the SSD, so the drive sets the speed (DeepSeek-V4.1 on 64 GB: ~12 tok/s from a PCIe 4.0 drive, ~8 from a DRAM-less one).
+== Calibration: nothing to calibrate for this plan (no switchable candidates) ==
+== Command ==
+  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 /home/joe/engines/tandem.cpp/v0.5.2-8d077f9fac33-sm120/llama-server -m /home/joe/models/tandem/deepseek-v41-flash-iq2-xxs/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00006.gguf -ngl 99 -cmoe --moe-cache-mib auto -np 1 -c 8192 --cache-ram 0 --port 8080 --host 127.0.0.1
