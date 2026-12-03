@@ -1,0 +1,28 @@
+group,path,bytes,gib,classification,evidence,notes
+bakeoff/flash-ud-q4-k-xl,/home/joe/models/bakeoff/flash-ud-q4-k-xl,111334654784,103.7,TESTING,downloaded 2026-12-02; BASALT Q4_K_XL source,recent; complete 4-shard GGUF
+bakeoff/flash-iq3,/home/joe/models/bakeoff/flash-iq3,75839998528,70.6,TESTING,P7 131K 9/11; llama-swap nr-gsq-iq3xxs label 'superseded',conflicting evidence; Strata pack iq3_xxs depends on this quant family
+bakeoff/flash (Q2_0),/home/joe/models/bakeoff/flash,66423878624,61.9,UNKNOWN,"llama-swap nr-gsq-q2_0 'test quant only, unvalidated'",Strata owned-models registry lists it
+bakeoff/q27b Q6_K,/home/joe/models/bakeoff/q27b,21983677344,20.5,DOWNGRADED-HELD,llama-swap ready-q27b-q6k 'not a winner'; superseded by 27B Q8 (2026-11-30),sha256 c9c2068... does not match any HF revision; exact recoverability unverified -> retained
+bakeoff/flash-sidecar,/home/joe/models/bakeoff/flash-sidecar,6923997568,6.4,QUALIFIED-SUPPORT,MTP draft heads used by g12_hold/p7 harness,shared dependency
+gyro-l (abliterated),/home/joe/models/gyro-l,108323559904,100.9,QUALIFIED,llama-swap ready-gyro-l-abl,profile/provider dependency
+gyro-l-tq3_0,/home/joe/models/gyro-l-tq3_0,111020999900,103.4,QUALIFIED,llama-swap ready-gyro-l; rev 257c9570,MTP draft retained
+gyro-coder-l,/home/joe/models/gyro-coder-l,58375517485,54.4,TESTING,llama-swap nr-gyro-coder-l: degenerate output under current config; needs --model-ple,both files exact-match HF; held for valid re-test
+qwen3-coder-next-q5km,/home/joe/models/qwen3-coder-next-q5km,35293091796,32.9,UNKNOWN,"llama-swap comparison entry, launch_ready false","2 of 4 shards local, 2 symlinked to /mnt/llm"
+DaisyRose-27B-BF16,/home/joe/models/DaisyRose-27B-BF16,111174945351,103.5,TESTING,"hermes-daisyrose-quality profile (staged, port 18180)",no rejection evidence
+Ultimate-Heretic-2.1ARA,/home/joe/models/Ultimate-Heretic-2.1ARA,29978470080,27.9,TESTING,llama-swap [STAGED] owner-review candidate,
+Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL,/home/joe/models/Tiel-Coder-35B-A3B-MTP-UD-Q8_K_XL.gguf,38840606560,36.2,UNKNOWN,downloaded 2026-11-20; no evaluation record,Q8; owner-protected recent download
+inkling-standard,/home/joe/models/inkling-standard,20020788504,18.6,PRODUCTION,owner: both approved Inkling lanes,
+inkling-abliterated,/home/joe/models/inkling-abliterated,20009412878,18.6,PRODUCTION,owner: both approved Inkling lanes,
+tandem/deepseek-v41-flash-iq2-xxs,/home/joe/models/tandem,249806519384,232.7,PRODUCTION,"owner: recent DeepSeek download, do not delete/re-download",llama-swap + deepseek-tandem-worker profile
+production support (vision/projectors/cpu/Qwen3-4B/mmproj),/home/joe/models/vision,3268331296,3.0,PRODUCTION,"llama-swap vision-q25vl, hindsight-extract, cpu-supervisor",
+basalt engine+config,/home/joe/models/basalt,411642984,0.4,HELD,"eng control #61 'Basalt held, nothing deployed'",engine retained; model files absent from configured path
+commissioning/basalt IQ4_XS .basalt,/home/joe/models/commissioning/basalt,97645345884,90.9,PRODUCTION-UNIQUE,only copy of BASALT IQ4_XS artifact; not HF-recoverable,configured path /home/joe/models/basalt/models is empty
+/mnt/llm q35a3b-copy,/mnt/llm/model-candidates/q35a3b-copy,26456194113,24.6,PRODUCTION,all worker profiles default q35-gpu0/gpu1,
+/mnt/llm gsq-copy,/mnt/llm/model-candidates/gsq-copy,59394625312,55.3,QUALIFIED,llama-swap ready-gsq-coder (provisional precision worker),"shard1 sha 12f42543 (local HEALED build, HF main is da8431f1)"
+/mnt/llm ornith-q8,/mnt/llm/model-candidates/ornith-q8,37802149597,35.2,UNKNOWN,downloaded 2026-11-30; no evaluation record,Q8; recent
+/mnt/llm qwen38-27b-q8,/mnt/llm/model-candidates/qwen38-27b-q8,31457991995,29.3,UNKNOWN,downloaded 2026-11-30; supersedes 27B Q6,Q8; recent
+/mnt/llm qwen3-coder-next shards 3-4,/mnt/llm/qwen3-coder-next-q5km,21417281120,19.9,UNKNOWN,companion shards to /home copy,
+/mnt/llm archive/models q35a3b-mtp Q8_0,/mnt/llm/archive/models,37801097504,35.2,UNKNOWN,llama-swap nr-q35-q8 alternative quant,
+Documents cleyesode-mtp (DR100 prod recovery),/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/cleyesode-mtp,29786178752,27.7,PRODUCTION-RECOVERY,systemd dr100-model.service --model path (shard1) + symlinked shard2,unique non-HF artifact (sha 12f42543)
+Documents cleyesode-mtp-trunk20261019,/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/cleyesode-mtp-trunk20261019,29608446753,27.6,PRODUCTION-RECOVERY,systemd dr100-model.service -m path,
+.lmstudio mmproj,/home/joe/.lmstudio/models,907543008,0.8,PRODUCTION-SUPPORT,dr100-model.service --mmproj path,
