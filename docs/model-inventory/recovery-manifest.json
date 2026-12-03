@@ -1,0 +1,121 @@
+{
+  "manifest_version": "1.0",
+  "generated_utc": "2026-12-03T20:14:29+00:00",
+  "host": "5090FE",
+  "operator": "hermes-supervisor (SOL)",
+  "directive": "LLM inventory cleanup and storage reclamation, owner-issued 2026-12-03",
+  "verification_method": "HF REST API metadata (repo sha, tree size, LFS oid) + local sha256 comparison; no full model downloads",
+  "deleted": [
+    {
+      "id": "D1",
+      "classification": "DUPLICATE",
+      "description": "Complete duplicate copy of ISTA-DASLab Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS (2 shards); identical bytes to the retained copy at /home/joe/models/bakeoff/flash-iq3",
+      "deleted_paths": [
+        {
+          "path": "/mnt/llm/strata-r01-iq3-xxs/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+          "bytes": 47039860096,
+          "sha256": "219ea929900dfa9ef091f3aa473fdba6874b65fcb36526d7d851ac9e95856d15"
+        },
+        {
+          "path": "/mnt/llm/strata-r01-iq3-xxs/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf.r01-partial",
+          "bytes": 28800138432,
+          "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113",
+          "note": "named .r01-partial but byte-identical to the complete HF shard"
+        }
+      ],
+      "hf_repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "hf_revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+      "urls": [
+        "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/resolve/ed59f92082b1e93c0e96d60a8b11aab089b52f09/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/resolve/ed59f92082b1e93c0e96d60a8b11aab089b52f09/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"
+      ],
+      "restore": "mkdir -p /mnt/llm/strata-r01-iq3-xxs && cd /mnt/llm/strata-r01-iq3-xxs && for f in 00001 00002; do curl -L -O \"https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/resolve/ed59f92082b1e93c0e96d60a8b11aab089b52f09/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-$f-of-00002.gguf\"; done && sha256sum *.gguf",
+      "reclaim_bytes_allocated": 75839998528
+    },
+    {
+      "id": "D2",
+      "classification": "ABANDONED PARTIAL (conversion artifact)",
+      "description": "Incomplete BASALT conversion output (81.39 GB of a ~104 GB target), idle since 2026-11-30, not referenced by any config. Source GGUF retained locally, so recoverable by re-running the BASALT conversion.",
+      "deleted_paths": [
+        {
+          "path": "/home/joe/models/commissioning/basalt/Qwen3.8-FN-UD-Q4_K_XL.basalt.partial",
+          "bytes": 81386246144,
+          "sha256": null
+        }
+      ],
+      "source_artifact": {
+        "local": "/home/joe/models/bakeoff/flash-ud-q4-k-xl/Qwen3.8-Flash-Next-UD-Q4_K_XL-0000{1..4}-of-00004.gguf",
+        "hf_repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+        "hf_revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+        "hf_file": "Qwen3.8-Flash-Next-UD-Q4_K_XL.gguf (4 shards)"
+      },
+      "restore": "re-run the BASALT converter against the retained UD-Q4_K_XL GGUF shards into /home/joe/models/basalt/models/Qwen3.8-FN-UD-Q4_K_XL.basalt (engine: /home/joe/models/basalt/engine/basalt-v0.4.1-linux-x64/bin/basalt). No HF download required.",
+      "reclaim_bytes_allocated": 81386246144
+    },
+    {
+      "id": "D3",
+      "classification": "ABANDONED PARTIAL DOWNLOAD",
+      "description": "Unfinished Hermes cached download, last write 2026-10-17, no owning process, no model identity resolvable from the partial. Range metadata preserved at 169c1d38...ranges (expected sha256 76b9d90a30128aedd438a2239b9b3867e877687223a9bf8c55eff5314e3a1473, total 16,464,440,224 B).",
+      "deleted_paths": [
+        {
+          "path": "/home/joe/.hermes/cache/partials/169c1d38e52033988a63bd6d3c8ecc39ad791a44c69af98bad252b478755595e.part",
+          "bytes": 16464440224,
+          "sha256": null
+        }
+      ],
+      "hf_repo": null,
+      "hf_revision": null,
+      "restore": "identity unknown; re-issue the original download if the artifact is still needed",
+      "reclaim_bytes_allocated": 1090000000
+    },
+    {
+      "id": "D4",
+      "classification": "ABANDONED PARTIAL DOWNLOADS",
+      "description": "Two Chrome .crdownload fragments and one .zip.part from 2026-10-31/11-01, no owning process; the corresponding complete .zip files were retained.",
+      "deleted_paths": [
+        {
+          "path": "/mnt/llm/archive/downloads/2026-10-31/Unconfirmed 666103.crdownload",
+          "bytes": 17765367808
+        },
+        {
+          "path": "/mnt/llm/archive/downloads/2026-10-31/Unconfirmed 754781.crdownload",
+          "bytes": 11014242304
+        },
+        {
+          "path": "/mnt/llm/archive/downloads/2026-10-31/bfb20a0f...-2026-10-31-13-28-56-df7f96488024484a90e92237a28a0bcc(1).m9Dnyc2r.zip.part",
+          "bytes": 4740055396
+        }
+      ],
+      "hf_repo": null,
+      "hf_revision": null,
+      "restore": "re-issue original download; complete .zip files retained in the same directory",
+      "reclaim_bytes_allocated": 33519665508
+    }
+  ],
+  "retained_protected": [
+    {
+      "path": "/home/joe/models/tandem/deepseek-v41-flash-iq2-xxs",
+      "reason": "owner instruction: recent DeepSeek download must not be deleted or re-downloaded"
+    },
+    {
+      "path": "/mnt/llm/model-candidates/q35a3b-copy",
+      "reason": "default worker model for all Hermes worker profiles"
+    },
+    {
+      "path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/cleyesode-mtp*",
+      "reason": "DR100 production recovery unit dr100-model.service; unique non-HF artifact"
+    },
+    {
+      "path": "/home/joe/models/inkling-standard",
+      "reason": "approved Inkling lane"
+    },
+    {
+      "path": "/home/joe/models/inkling-abliterated",
+      "reason": "approved Inkling lane"
+    },
+    {
+      "path": "/home/joe/bakeoff-db",
+      "reason": "benchmark results database (evidence)"
+    }
+  ]
+}
