@@ -42,7 +42,8 @@
   },
   "looped_or_recurrent_repos": 52,
   "engineering_relevant_gguf_loras": 1,
-  "finding": "Of 1369 repos only ONE adapter is both engineering-oriented and GGUF-LoRA loadable (dymoo Pi-Hermes Concise). The 52 looped/recurrent repos are a separate compatibility class requiring a modified engine, not conventional LoRA loading."
+  "finding": "Of 1369 repos only ONE adapter is both engineering-oriented and GGUF-LoRA loadable (dymoo Pi-Hermes Concise). The 52 looped/recurrent repos are a separate compatibility class requiring a modified engine, not conventional LoRA loading.",
+  "qualification_note": "dymoo Pi-Hermes Concise moved COMPATIBLE -> REJECTED on 2026-12-06 after a real runtime attempt. The earlier COMPATIBLE status rested on an architecture metadata match, which the experiment proved insufficient."
  },
  "candidates": [
   {
@@ -107,20 +108,24 @@
     "benchmarks": null
    },
    "local_reproduction": {
-    "arch_match": "base GGUF general.architecture=qwen4exp == adapter qwen4exp  (VERIFIED)",
-    "note": "metadata-level compatibility only; no inference run yet - needs a lane restart with --lora-init-without-apply to test loading, scaling and KV invalidation"
+    "arch_match": "qwen4exp == qwen4exp (necessary, NOT sufficient)",
+    "tensor_check": "250 targets, 190 present, 60 missing",
+    "runtime_attempt": "GPU1 restarted with --lora --lora-init-without-apply; server exited with a model loading error; incumbent restored",
+    "verdict": "NOT runtime-compatible with the fused quant"
    },
    "known_regressions": [
-    "earlier comparison claimed a speed advantage that was invalidated by unequal completion/reasoning budgets",
-    "matched incumbent accuracy but no reliable engineering gain on the earlier ledger"
+    "FAILS TO LOAD on the incumbent base: 'LoRA tensor blk.0.attn_gate.weight does not exist in base model'",
+    "60 of 250 adapter target tensors absent: attn_qkv and attn_gate for all 30 layers",
+    "cause is quantisation fusion - our UD-IQ4_XS stores blk.N.attn_qkv_gate.weight (fused) while the adapter targets separate attn_qkv and attn_gate; general.architecture matches (qwen4exp) so this is NOT a model-family mismatch"
    ],
-   "status": "COMPATIBLE",
+   "status": "REJECTED",
    "approved_task_categories": [],
    "last_evaluated": "2026-12-06",
    "evidence": [
     "earlier qualification note; needs a matched-budget rerun",
     "GGUF header parse of both files (base + adapter), 2026-12-06"
-   ]
+   ],
+   "compatibility_class": "requires an unfused base artifact (separate attn_qkv/attn_gate) or a PEFT-capable runtime on the original safetensors base; PEFT-to-GGUF conversion would hit the same fusion problem"
   },
   {
    "id": "sliderforthewin/Looped-Qwen4-35B-A3B",
