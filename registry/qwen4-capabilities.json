@@ -1,0 +1,283 @@
+{
+ "schema": 1,
+ "registry": "qwen4-capability",
+ "base_model": "Qwen/Qwen4-35B-A3B",
+ "generated": "2026-12-06",
+ "lifecycle_states": [
+  "DISCOVERED",
+  "SCREENED",
+  "COMPATIBLE",
+  "TESTING",
+  "QUALIFIED",
+  "PRODUCTION",
+  "REJECTED",
+  "SUPERSEDED"
+ ],
+ "engine": {
+  "engine": "llama.cpp",
+  "commit": "72a780e6a",
+  "build": "b1-72a780e",
+  "adapter_support": {
+   "flags": [
+    "--lora (multiple, comma-separated)",
+    "--lora-scaled F:SCALE",
+    "--lora-init-without-apply"
+   ],
+   "runtime_endpoint": "POST/GET /lora-adapters",
+   "observed": "GET /lora-adapters -> 200 [] on the live lane; endpoint present, no adapters loaded",
+   "constraint": "lanes were started without --lora; runtime selection requires a restart with --lora-init-without-apply, so it is a bounded experiment at an authorised boundary"
+  }
+ },
+ "ecosystem_snapshot": {
+  "enumerated": "2026-12-06",
+  "method": "HuggingFace API search + filter=base_model:Qwen/Qwen4-35B-A3B",
+  "unique_repos": 1369,
+  "note": "three of four queries returned exactly 1000 rows, so the inventory is CAPPED, not complete",
+  "classes": {
+   "quant/gguf": 426,
+   "quant/other": 456,
+   "other": 413,
+   "lora/adapter": 71,
+   "merge": 3
+  },
+  "looped_or_recurrent_repos": 52,
+  "engineering_relevant_gguf_loras": 1,
+  "finding": "Of 1369 repos only ONE adapter is both engineering-oriented and GGUF-LoRA loadable (dymoo Pi-Hermes Concise). The 52 looped/recurrent repos are a separate compatibility class requiring a modified engine, not conventional LoRA loading."
+ },
+ "candidates": [
+  {
+   "id": "unsloth/Qwen4-35B-A3B-GGUF",
+   "revision": "local: IQ4_XS shard 00001-of-00002",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "quantisation (UD-IQ4_XS 4.25bpw) + shared UD-Q8_K_XL Engram via --ple",
+   "runtime": "llama.cpp 72a780e6a",
+   "hardware": "1x RTX 5090 (32607 MiB), ctx 131072 FP16 KV",
+   "training_purpose": "incumbent engineering worker",
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": {
+    "bounded_engineering_ledger": "18/18 at both 2048 and 16384 reasoning budgets",
+    "numerical_ledger": "8/8 unique tasks at 16384; 5/8 at 2048",
+    "throughput": "~165-170 tok/s median effective",
+    "vram_headroom": "7888-8034 MiB free"
+   },
+   "known_regressions": [],
+   "status": "PRODUCTION",
+   "approved_task_categories": [
+    "general-engineering",
+    "python",
+    "long-context"
+   ],
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "num_results.jsonl",
+    "results.jsonl"
+   ]
+  },
+  {
+   "id": "dymoo/Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA",
+   "revision": "lastModified 2026-12-05T18:10:09Z",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {
+    "files": [
+     "Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA-f16.gguf",
+     "Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA-unmerged-f16.gguf",
+     "adapter_model.safetensors",
+     "adapter_config.json",
+     "eval_report.json"
+    ],
+    "downloads": 580
+   },
+   "modification_type": "LoRA (PEFT/QLoRA), ships f16 GGUF LoRA (merged + unmerged)",
+   "runtime": "llama.cpp via --lora (GGUF)",
+   "hardware": "same base, +adapter VRAM",
+   "training_purpose": "concise agentic/pi-hermes behaviour",
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "earlier comparison claimed a speed advantage that was invalidated by unequal completion/reasoning budgets",
+    "matched incumbent accuracy but no reliable engineering gain on the earlier ledger"
+   ],
+   "status": "SCREENED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": [
+    "earlier qualification note; needs a matched-budget rerun"
+   ]
+  },
+  {
+   "id": "sliderforthewin/Looped-Qwen4-35B-A3B",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "looped/recurrent-depth adapter",
+   "runtime": "requires recurrent-capable engine",
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "not loadable as conventional LoRA"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": [
+    "separate compatibility class"
+   ]
+  },
+  {
+   "id": "SargeDev/Qwen4-35B-A3B-Looped-2X-adapter",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "looped 2X depth adapter",
+   "runtime": "requires recurrent-capable engine",
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "not conventional LoRA"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": []
+  },
+  {
+   "id": "xupremix/Looped-Qwen4-35B-A3B",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "looped adapter",
+   "runtime": "requires recurrent-capable engine",
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "not conventional LoRA"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": []
+  },
+  {
+   "id": "halofx/Qwen4-35B-A3B-Looping-Adapter",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "looping adapter",
+   "runtime": "requires recurrent-capable engine",
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "not conventional LoRA"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": []
+  },
+  {
+   "id": "Qwen4-35B-A3B Q5_K_S (local)",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "quantisation",
+   "runtime": null,
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "~4.6 GiB more VRAM",
+    "~2% slower",
+    "6/10 vs 8/10 on the hard-task ledger"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": []
+  },
+  {
+   "id": "DFlash2 speculative pack",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "speculative decoding",
+   "runtime": null,
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "hard-task regressions"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": []
+  },
+  {
+   "id": "jamesarslan Pi-Agent / KL-DPOP",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "agent adaptation",
+   "runtime": null,
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [
+    "rejected on earlier evidence"
+   ],
+   "status": "REJECTED",
+   "approved_task_categories": [],
+   "last_evaluated": "2026-12-05",
+   "evidence": []
+  },
+  {
+   "id": "unsloth/UQ4_K_XL and UD-Q5_K_XL",
+   "revision": null,
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "artifact": {},
+   "modification_type": "quantisation candidates",
+   "runtime": null,
+   "hardware": null,
+   "training_purpose": null,
+   "published": {
+    "benchmarks": null
+   },
+   "local_reproduction": null,
+   "known_regressions": [],
+   "status": "DISCOVERED",
+   "approved_task_categories": [],
+   "last_evaluated": null,
+   "evidence": []
+  }
+ ]
+}
