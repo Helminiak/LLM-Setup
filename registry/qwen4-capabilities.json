@@ -88,7 +88,16 @@
      "adapter_config.json",
      "eval_report.json"
     ],
-    "downloads": 580
+    "downloads": 580,
+    "downloaded": "/home/joe/models/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf",
+    "sha256": "017e35fd7c0659c898496ac9e05b7582016eebe2d6c8f456a00f5762611d3073",
+    "bytes": 76713152,
+    "gguf_version": 3,
+    "tensors": 500,
+    "tensor_types": "all F16 (ggml type 1)",
+    "adapter_type": "lora",
+    "lora_alpha": 64.0,
+    "architecture": "qwen4exp (general.type=adapter)"
    },
    "modification_type": "LoRA (PEFT/QLoRA), ships f16 GGUF LoRA (merged + unmerged)",
    "runtime": "llama.cpp via --lora (GGUF)",
@@ -97,16 +106,20 @@
    "published": {
     "benchmarks": null
    },
-   "local_reproduction": null,
+   "local_reproduction": {
+    "arch_match": "base GGUF general.architecture=qwen4exp == adapter qwen4exp  (VERIFIED)",
+    "note": "metadata-level compatibility only; no inference run yet - needs a lane restart with --lora-init-without-apply to test loading, scaling and KV invalidation"
+   },
    "known_regressions": [
     "earlier comparison claimed a speed advantage that was invalidated by unequal completion/reasoning budgets",
     "matched incumbent accuracy but no reliable engineering gain on the earlier ledger"
    ],
-   "status": "SCREENED",
+   "status": "COMPATIBLE",
    "approved_task_categories": [],
-   "last_evaluated": "2026-12-05",
+   "last_evaluated": "2026-12-06",
    "evidence": [
-    "earlier qualification note; needs a matched-budget rerun"
+    "earlier qualification note; needs a matched-budget rerun",
+    "GGUF header parse of both files (base + adapter), 2026-12-06"
    ]
   },
   {
