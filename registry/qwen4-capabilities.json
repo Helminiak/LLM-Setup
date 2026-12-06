@@ -79,29 +79,22 @@
   },
   {
    "id": "dymoo/Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA",
-   "revision": "lastModified 2026-12-05T18:10:09Z",
+   "revision": "23d0a25a239bac33597a28826e2bcc0bbf802e0f",
    "base_lineage": "Qwen/Qwen4-35B-A3B",
    "artifact": {
-    "files": [
+    "gguf_lora": true,
+    "safetensors": true,
+    "tensor_count": 500,
+    "files_sample": [
      "Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA-f16.gguf",
      "Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA-unmerged-f16.gguf",
-     "adapter_model.safetensors",
      "adapter_config.json",
+     "adapter_model.safetensors",
      "eval_report.json"
-    ],
-    "downloads": 580,
-    "downloaded": "/home/joe/models/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf",
-    "sha256": "017e35fd7c0659c898496ac9e05b7582016eebe2d6c8f456a00f5762611d3073",
-    "bytes": 76713152,
-    "gguf_version": 3,
-    "tensors": 500,
-    "tensor_types": "all F16 (ggml type 1)",
-    "adapter_type": "lora",
-    "lora_alpha": 64.0,
-    "architecture": "qwen4exp (general.type=adapter)"
+    ]
    },
-   "modification_type": "LoRA (PEFT/QLoRA), ships f16 GGUF LoRA (merged + unmerged)",
-   "runtime": "llama.cpp via --lora (GGUF)",
+   "modification_type": "LoRA (PEFT/QLoRA), ships f16 GGUF LoRA",
+   "runtime": "llama.cpp 72a780e6a",
    "hardware": "same base, +adapter VRAM",
    "training_purpose": "concise agentic/pi-hermes behaviour",
    "published": {
@@ -113,19 +106,37 @@
     "runtime_attempt": "GPU1 restarted with --lora --lora-init-without-apply; server exited with a model loading error; incumbent restored",
     "verdict": "NOT runtime-compatible with the fused quant"
    },
-   "known_regressions": [
-    "FAILS TO LOAD on the incumbent base: 'LoRA tensor blk.0.attn_gate.weight does not exist in base model'",
-    "60 of 250 adapter target tensors absent: attn_qkv and attn_gate for all 30 layers",
-    "cause is quantisation fusion - our UD-IQ4_XS stores blk.N.attn_qkv_gate.weight (fused) while the adapter targets separate attn_qkv and attn_gate; general.architecture matches (qwen4exp) so this is NOT a model-family mismatch"
-   ],
+   "known_regressions": [],
    "status": "REJECTED",
    "approved_task_categories": [],
    "last_evaluated": "2026-12-06",
    "evidence": [
-    "earlier qualification note; needs a matched-budget rerun",
-    "GGUF header parse of both files (base + adapter), 2026-12-06"
+    "adapter-screen/eight_qualification_receipts.json"
    ],
-   "compatibility_class": "requires an unfused base artifact (separate attn_qkv/attn_gate) or a PEFT-capable runtime on the original safetensors base; PEFT-to-GGUF conversion would hit the same fusion problem"
+   "compatibility_class": "requires an unfused base artifact (separate attn_qkv/attn_gate) or a PEFT-capable runtime on the original safetensors base; PEFT-to-GGUF conversion would hit the same fusion problem",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "down_proj",
+     "gate_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "k_proj",
+     "o_proj",
+     "out_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "RUNTIME-TESTED. Server exited: 'blk.0.attn_gate.weight does not exist in base model'. 60 of 250 target tensors missing (attn_qkv + attn_gate across 30 layers).",
+   "integration_route": "unfused GGUF or PEFT runtime",
+   "inference_executed": true,
+   "blocked_reason": null
   },
   {
    "id": "sliderforthewin/Looped-Qwen4-35B-A3B",
@@ -296,6 +307,339 @@
    "approved_task_categories": [],
    "last_evaluated": null,
    "evidence": []
+  },
+  {
+   "id": "wolfiesch/Qwen4-35B-A3B-rft-public-lora",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "448836836fb481cf257e1de53d53025b710c0340",
+   "modification_type": "LoRA, ships GGUF LoRA",
+   "artifact": {
+    "gguf_lora": true,
+    "safetensors": true,
+    "tensor_count": 500,
+    "files_sample": [
+     "Qwen4-35B-A3B-rft-public-lora-f16.gguf",
+     "adapter_config.json",
+     "adapter_model.safetensors"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "down_proj",
+     "gate_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "k_proj",
+     "o_proj",
+     "out_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. Targets full attention+FFN (q/k/v/gate_proj, o_proj, MLP); the fused quant cannot express separate q/k/v/gate, so predicted to fail identically to dymoo.",
+   "integration_route": "unfused GGUF or PEFT runtime",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
+  },
+  {
+   "id": "AtomicChat/Qwen4-35B-A3B-Pi-LoRA",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "1b7a84435433988c1184d876bbcdc3df0b30b095",
+   "modification_type": "LoRA, 4 tensors (q_proj,v_proj), ships GGUF LoRA",
+   "artifact": {
+    "gguf_lora": true,
+    "safetensors": true,
+    "tensor_count": 4,
+    "files_sample": [
+     "Qwen4-35B-A3B-Pi-AD-IQ4_XS.gguf",
+     "adapter.gguf",
+     "adapter_config.json",
+     "adapter_model.safetensors"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "q_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. Smallest candidate: 4 tensors (q_proj, v_proj). Still targets the fused attention projection, so predicted to fail on the incumbent quant.",
+   "integration_route": "unfused GGUF or PEFT runtime",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
+  },
+  {
+   "id": "AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "5a15f0e55fe66e6c2babc61d2d656c0d1cc6db42",
+   "modification_type": "LoRA over GDN/linear-attention modules only",
+   "artifact": {
+    "gguf_lora": true,
+    "safetensors": true,
+    "tensor_count": 300,
+    "files_sample": [
+     "adapter_config.json",
+     "adapter_model.safetensors",
+     "gdn_lora_cycle_10.gguf"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": false,
+    "lora_modules": [
+     "in_proj_a",
+     "in_proj_b",
+     "in_proj_qkv",
+     "in_proj_z",
+     "out_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. Targets ONLY GDN/linear-attention modules (in_proj_a/b/qkv/z, out_proj), no q/k/v. Best-shaped candidate for the incumbent IF in_proj_* map onto our ssm_* tensors; that mapping is unverified and llama.cpp requires exact GGUF tensor names.",
+   "integration_route": "verify in_proj_* <-> ssm_* mapping first",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
+  },
+  {
+   "id": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "4cff14407f436e697b65262d7918591f6a84996f",
+   "modification_type": "LoRA, GDN + attention, ships GGUF LoRA",
+   "artifact": {
+    "gguf_lora": true,
+    "safetensors": true,
+    "tensor_count": 380,
+    "files_sample": [
+     "Qwen4-35B-A3B-Pi-Agent-KL-DPOP-LoRA-F16.gguf",
+     "Qwen4-35B-A3B-Pi-Agent-LoRA-F16.gguf",
+     "Qwen4-35B-A3B-Pi-Agent-v2-LoRA-F16.gguf",
+     "adapter_config.json",
+     "adapter_model.safetensors",
+     "frozen_tables.json",
+     "kl-dpop-peft/adapter_config.json",
+     "kl-dpop-peft/adapter_model.safetensors"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "in_proj_a",
+     "in_proj_b",
+     "in_proj_qkv",
+     "in_proj_z",
+     "k_proj",
+     "o_proj",
+     "out_proj",
+     "q_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. 380 tensors spanning GDN + attention. This revision (4cff14407f) differs materially from the previously rejected artifact and is recorded as a new candidate, but its attention targets still conflict with the fused quant.",
+   "integration_route": "unfused GGUF or PEFT runtime",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
+  },
+  {
+   "id": "micic-mihajlo/Qwen4-35B-A3B-pi-lora",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "b882ae9dd70e5f8457cc88920cbc7ee792548037",
+   "modification_type": "LoRA, full attention+FFN, no GGUF artifact",
+   "artifact": {
+    "gguf_lora": false,
+    "safetensors": true,
+    "tensor_count": 500,
+    "files_sample": [
+     "adapter_config.json",
+     "adapter_model.safetensors",
+     "tokenizer_config.json"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "down_proj",
+     "gate_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "k_proj",
+     "o_proj",
+     "out_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. Full attention+FFN set and ships no GGUF LoRA; PEFT-to-GGUF conversion would hit the same fused-tensor problem unless projections are split.",
+   "integration_route": "conversion blocked by fusion",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
+  },
+  {
+   "id": "EphAsad/SatellaCortex-35B-A3B-v0.1-Adapter",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "8a5b105f86de4b860d4d0d3f49cd62aff5467cf3",
+   "modification_type": "LoRA, 620 tensors, GDN+attention+FFN, no GGUF",
+   "artifact": {
+    "gguf_lora": false,
+    "safetensors": true,
+    "tensor_count": 620,
+    "files_sample": [
+     "adapter_config.json",
+     "adapter_model.safetensors",
+     "dataset_manifest.json",
+     "router_audit.json",
+     "training_config.json",
+     "training_metrics.json"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "down_proj",
+     "gate_proj",
+     "in_proj_a",
+     "in_proj_b",
+     "in_proj_qkv",
+     "in_proj_z",
+     "k_proj",
+     "o_proj",
+     "out_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. Largest adapter (620 tensors) spanning GDN + attention + FFN; no GGUF artifact. Widest surface, same fused-tensor blocker.",
+   "integration_route": "unfused GGUF or PEFT runtime",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
+  },
+  {
+   "id": "colesmcintosh/Qwen4-35B-A3B-Decision",
+   "base_lineage": "Qwen/Qwen4-35B-A3B",
+   "approved_task_categories": [],
+   "revision": "0c5beac62b3029011c7d22364897cdba824a3ec9",
+   "modification_type": "LoRA, full attention+FFN, no GGUF artifact",
+   "artifact": {
+    "gguf_lora": false,
+    "safetensors": true,
+    "tensor_count": 500,
+    "files_sample": [
+     "adapter_config.json",
+     "adapter_model.safetensors",
+     "decision.json"
+    ]
+   },
+   "runtime": "llama.cpp 72a780e6a",
+   "license": "apache-2.0",
+   "tensor_screening": {
+    "targets_fused_attention": true,
+    "lora_modules": [
+     "down_proj",
+     "gate_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "k_proj",
+     "o_proj",
+     "out_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    "base_fused_attn_qkv_gate": true,
+    "base_separate_attn_qkv": false,
+    "base_separate_attn_gate": false
+   },
+   "tensor_compatibility": "Not runtime-tested. Full attention+FFN set; no GGUF artifact.",
+   "integration_route": "unfused GGUF or PEFT runtime",
+   "inference_executed": false,
+   "known_regressions": [],
+   "status": "SCREENED",
+   "blocked_reason": "incumbent quant fuses qkv+gate; needs unfused base or conversion",
+   "last_evaluated": "2026-12-06",
+   "evidence": [
+    "adapter-screen/eight_qualification_receipts.json"
+   ]
   }
- ]
+ ],
+ "cross_references": {
+  "chatgpt_lora_intelligence_registry": {
+   "url": "https://github.com/Helminiak/LLM-Setup/pull/39",
+   "relationship": "independent research record; this registry records LOCAL qualification results only and does not modify or restate its findings"
+  }
+ },
+ "screening_gate": "MANDATORY: every adapter must pass an offline tensor-name diff against the actual base GGUF before any runtime attempt. An architecture metadata match (general.architecture) is necessary but NOT sufficient - the dymoo attempt proved that."
 }
