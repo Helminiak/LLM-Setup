@@ -491,5 +491,111 @@ class Endpoints(unittest.TestCase):
         self.assertIn(json.dumps(lr.RETIRED), lr.INJECT_JS)
 
 
+# ---------------------------------------------------------------------------------------------
+# Cycle 2: remote process replacement must not inherit counters (review of 446f683).
+# ---------------------------------------------------------------------------------------------
+class RemoteRestart(unittest.TestCase):
+    def setUp(self):
+        m.SNAPSHOTS.clear()
+        mini.ALLOCATION.clear()
+
+    # --- MacBook Air: HTTP exposes no process identity, so continuity is never trusted ---------
+    def _mac(self, count, task=7):
+        machine = {"worker": {"base_url": "http://mac.test/v1", "model": "qm", "loaded_file": "qm.gguf"}}
+        with patch.object(m, "registry_machine", return_value=machine), \
+             patch.object(m, "request_json", return_value=(200, {"data": [{"id": "qm"}]})), \
+             patch.object(m, "backend_sample", return_value=([slot(count, task=task)], None)):
+            return m.mac_sample()
+
+    def test_mac_restart_with_reused_task_reports_no_rate(self):
+        # Reviewer repro: 5 -> 50 one second apart, same task id, across a restart.
+        with patch.object(m.time, "monotonic", return_value=10):
+            m.publish("mac-air", self._mac(5))
+        with patch.object(m.time, "monotonic", return_value=11):
+            m.publish("mac-air", self._mac(50))
+            payload = m.fleet_payload()
+        self.assertEqual(payload["active"], [])
+        mac = next(h for h in payload["hosts"] if h["key"] == "mac-air")
+        self.assertEqual((mac["models"][0]["state"], mac["models"][0]["rate"]), ("generating", None))
+        self.assertEqual(m.SNAPSHOTS["mac-air"]["counters"], {})
+
+    def test_unverified_identity_never_carries_counters(self):
+        row = {"model": "x", "id": None, "allocation": "GPU 0", "state": None}
+        for t, n in ((10, [slot(5)]), (11, [slot(50)]), (12, [slot(60)])):
+            with patch.object(m.time, "monotonic", return_value=t):
+                m.publish("mini-pc", ("online", [dict(row, slots=n)], []))
+        with patch.object(m.time, "monotonic", return_value=12):
+            self.assertEqual(m.fleet_payload()["active"], [])
+
+    # --- MINI-PC: identity = listener PID + creation time, re-verified around every read -------
+    def _mini(self, count, before, after=None, task=7):
+        """before/after: (pid, start) seen before and after the /slots read."""
+        after = before if after is None else after
+        seq = {"pid": [before[0], after[0]], "start": [before[1], after[1]]}
+        def read(port, path, bearer):
+            if path == "/running":
+                return {"running": [{"model": "x", "state": "ready", "proxy": "http://127.0.0.1:9000"}]}
+            return [slot(count, task=task)]
+        with patch.object(mini.Path, "read_text", return_value='{"model_key":"DUMMY"}'), \
+             patch.object(mini, "read", side_effect=read), \
+             patch.object(mini, "listener_pid", side_effect=lambda port: seq["pid"].pop(0)), \
+             patch.object(mini, "process_start", side_effect=lambda pid: seq["start"].pop(0)), \
+             patch.object(mini, "gpu_label", return_value="GPU 0"):
+            return mini.sample()
+
+    def _rates(self, samples):
+        for t, sample in enumerate(samples, start=10):
+            with patch.object(m.time, "monotonic", return_value=t):
+                m.publish("mini-pc", sample)
+        with patch.object(m.time, "monotonic", return_value=10 + len(samples) - 1):
+            return [a["rate"] for a in m.fleet_payload()["active"]]
+
+    def test_mini_stable_instance_is_measured(self):
+        # Positive control: the restart tests below are not passing trivially.
+        self.assertEqual(self._rates([self._mini(5, ("100", 111)), self._mini(15, ("100", 111))]), [10.0])
+
+    def test_mini_restart_new_pid_reports_no_rate(self):
+        self.assertEqual(self._rates([self._mini(5, ("100", 111)), self._mini(50, ("200", 222))]), [])
+
+    def test_mini_restart_reused_pid_new_start_reports_no_rate(self):
+        self.assertEqual(self._rates([self._mini(5, ("100", 111)), self._mini(50, ("100", 333))]), [])
+
+    def test_mini_replacement_during_read_invalidates_sample(self):
+        first = self._mini(5, ("100", 111))
+        torn = self._mini(50, ("100", 111), after=("200", 222))
+        self.assertIsNone(torn[1][0]["id"])
+        self.assertEqual(self._rates([first, torn]), [])
+        # The torn sample also dropped the baseline: the next verified sample starts fresh.
+        with patch.object(m.time, "monotonic", return_value=12):
+            m.publish("mini-pc", self._mini(60, ("100", 111)))
+            self.assertEqual(m.fleet_payload()["active"], [])
+
+    def test_mini_unverifiable_start_time_reports_no_rate(self):
+        self.assertEqual(self._rates([self._mini(5, ("100", None)), self._mini(50, ("100", None))]), [])
+
+    def test_mini_pid_is_never_served_from_cache(self):
+        pids = iter(["100", "200"])
+        with patch.object(mini, "listener_pid", side_effect=lambda port: next(pids)), \
+             patch.object(mini, "gpu_label", return_value="GPU 0"):
+            self.assertEqual(mini.allocation(9000)[0], "100")
+            self.assertEqual(mini.allocation(9000)[0], "200")
+
+    def test_mini_process_start_fails_closed_off_windows(self):
+        if mini.os.name != "nt":
+            self.assertIsNone(mini.process_start("100"))
+
+    # --- 5090FE: a managed runtime with no matched process has no verified identity -------------
+    def test_local_unmatched_managed_runtime_reports_no_rate(self):
+        running = [{"model": "q", "state": "ready", "proxy": "http://127.0.0.1:9000"}]
+        for t, n in ((10, 5), (11, 50)):
+            with patch.object(m.time, "monotonic", return_value=t), \
+                 patch.object(m, "backend_sample", return_value=([slot(n)], None)):
+                sample = m.local_sample(_meta([], running))
+                self.assertIsNone(sample[1][0]["id"])
+                m.publish("5090fe", sample)
+        with patch.object(m.time, "monotonic", return_value=11):
+            self.assertEqual(m.fleet_payload()["active"], [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

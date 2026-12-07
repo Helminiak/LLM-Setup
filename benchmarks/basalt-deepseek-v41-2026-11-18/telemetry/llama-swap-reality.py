@@ -531,9 +531,10 @@ def local_sample(meta=None):
             port = None
         server = by_port.pop(port, None)
         row = row_for_swap(runtime, allocation(server))
-        if server:
-            # PID + start time in the identity: a replaced process never inherits counters.
-            row["id"] += f"/{server['pid']}/{server['since']}"
+        # PID + start time in the identity, re-read from /proc every round: a replaced process never
+        # inherits counters. Without a matched process there is no verified identity (None), and
+        # publish() then refuses counter continuity.
+        row["id"] = row["id"] + f"/{server['pid']}/{server['since']}" if server else None
         rows.append(row)
     for port, server in by_port.items():
         if server["managed_by_llama_swap"]:
@@ -560,8 +561,11 @@ def mac_sample():
     loaded = worker.get("loaded_file") or ""
     expected = identity == worker["model"] or bool(loaded and identity.endswith("/" + loaded))
     slots, state = backend_sample(origin)
+    # The Mac is reached over HTTP only. llama.cpp's /health, /slots, /props and /v1/models expose
+    # no PID or process start time, and the model ID survives a restart, so no process-instance
+    # identity can be verified: id None. State is still reported; a rate is never computed.
     return "online", [{
-        "id": identity, "model": worker["model"] if expected else os.path.basename(identity),
+        "id": None, "model": worker["model"] if expected else os.path.basename(identity),
         "allocation": "Apple GPU / Metal" if expected else "Allocation unavailable",
         "slots": slots, "state": state, "managed": False,
     }], []
@@ -582,7 +586,11 @@ def publish(host, sample, oldest=None):
                 continue
             rate = None
             if row["state"] is None:
-                row["state"], rate, counters[identity] = phases(slots, history.get(identity, {}), now)
+                if identity is None:
+                    # No verified process instance: phase only, never counter continuity.
+                    row["state"] = phases(slots, {}, now)[0]
+                else:
+                    row["state"], rate, counters[identity] = phases(slots, history.get(identity, {}), now)
             models.append({**row, "rate": rate})
         # Any identity not re-observed this round (failed read, lifecycle state, removed) loses
         # its baseline: counters only carries identities just observed generating.

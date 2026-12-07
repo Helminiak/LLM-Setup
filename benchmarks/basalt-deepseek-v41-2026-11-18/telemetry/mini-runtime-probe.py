@@ -1,13 +1,16 @@
 """Read Mini telemetry over the existing SSH connection. Output only allowlisted data."""
+import ctypes
 import http.client
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
 KEY = Path(r"C:\AI\mini-supervisor\data\secrets.json")
-ALLOCATION = {}
+ALLOCATION = {}  # port -> (monotonic time, pid, GPU label); a GPU-label cache only, never identity
+STILL_ACTIVE = 259
 
 
 def read(port, path, bearer):
@@ -22,41 +25,84 @@ def read(port, path, bearer):
         with_connection.close()
 
 
+def listener_pid(port):
+    """PID listening on the loopback port, read fresh on every call (never cached)."""
+    listeners = subprocess.check_output(["netstat", "-ano", "-p", "tcp"], text=True, timeout=0.65)
+    for line in listeners.splitlines():
+        row = line.split()
+        if len(row) == 5 and row[1].endswith(f":{port}") and row[3] == "LISTENING" and row[4].isdecimal():
+            return row[4]
+    return ""
+
+
+def process_start(pid):
+    """Creation time (FILETIME ticks) of a live process, or None if it cannot be verified."""
+    if os.name != "nt" or not str(pid).isdecimal():
+        return None
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    handle = kernel32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return None
+    try:
+        created, exited, kernel, user = (ctypes.c_ulonglong() for _ in range(4))
+        code = ctypes.c_ulong()
+        if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != STILL_ACTIVE:
+            return None
+        if not kernel32.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(exited),
+                                        ctypes.byref(kernel), ctypes.byref(user)):
+            return None
+        return created.value or None
+    finally:
+        kernel32.CloseHandle(handle)
+
+
+def gpu_label(pid):
+    label = "Allocation unavailable"
+    apps = subprocess.check_output(
+        ["nvidia-smi", "--query-compute-apps=pid,gpu_uuid", "--format=csv,noheader"],
+        text=True, timeout=0.65)
+    uuids = set()
+    for line in apps.splitlines():
+        fields = [field.strip() for field in line.split(",")]
+        if len(fields) == 2 and fields[0] == pid:
+            uuids.add(fields[1])
+    devices = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"],
+        text=True, timeout=0.65)
+    gpus = []
+    for line in devices.splitlines():
+        index, uuid = [field.strip() for field in line.split(",", 1)]
+        if uuid in uuids and index.isdecimal():
+            gpus.append(f"GPU {index}")
+    if gpus:
+        label = " + ".join(sorted(gpus))
+    return label
+
+
 def allocation(port):
-    now = time.monotonic()
-    cached = ALLOCATION.get(port)
-    if cached and now - cached[0] < 3:
-        return cached[1:]
+    """(pid, GPU label). The listener PID is re-read on every call; only the GPU label is cached,
+    and only while the same PID holds the port."""
     pid, label = "", "Allocation unavailable"
     try:
-        listeners = subprocess.check_output(["netstat", "-ano", "-p", "tcp"], text=True, timeout=0.65)
-        for line in listeners.splitlines():
-            row = line.split()
-            if len(row) == 5 and row[1].endswith(f":{port}") and row[3] == "LISTENING":
-                pid = row[4]
-                break
-        apps = subprocess.check_output(
-            ["nvidia-smi", "--query-compute-apps=pid,gpu_uuid", "--format=csv,noheader"],
-            text=True, timeout=0.65)
-        uuids = set()
-        for line in apps.splitlines():
-            fields = [field.strip() for field in line.split(",")]
-            if len(fields) == 2 and fields[0] == pid:
-                uuids.add(fields[1])
-        devices = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"],
-            text=True, timeout=0.65)
-        gpus = []
-        for line in devices.splitlines():
-            index, uuid = [field.strip() for field in line.split(",", 1)]
-            if uuid in uuids and index.isdecimal():
-                gpus.append(f"GPU {index}")
-        if gpus:
-            label = " + ".join(sorted(gpus))
-    except (OSError, ValueError, subprocess.SubprocessError):
-        pass
-    ALLOCATION[port] = now, pid, label
+        pid = listener_pid(port)
+        cached = ALLOCATION.get(port)
+        now = time.monotonic()
+        if cached and pid and cached[1] == pid and now - cached[0] < 3:
+            return pid, cached[2]
+        if pid:
+            label = gpu_label(pid)
+        ALLOCATION[port] = now, pid, label
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+        ALLOCATION.pop(port, None)
     return pid, label
+
+
+def verified_instance(port, pid, start):
+    """True only if the same live process (PID + creation time) still holds the port."""
+    try:
+        return start is not None and process_start(pid) == start and listener_pid(port) == pid
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+        return False
 
 
 def sample():
@@ -77,10 +123,19 @@ def sample():
                 url.path not in ("", "/") or url.query or url.fragment or url.port == 8080):
             continue
         live_ports.add(url.port)
+        # Identity is established before the counter read and re-verified after it. Unless the same
+        # live process (PID + creation time) holds the port on both sides, id stays None and the
+        # monitor computes no rate for this sample.
         pid, row["allocation"] = allocation(url.port)
-        row["id"] = f"{model}/{url.port}/{pid}"
+        try:
+            start = process_start(pid) if pid else None
+        except (OSError, ValueError, AttributeError):
+            start = None
+        row["id"] = None
         try:
             slots = read(url.port, "/slots?metrics_only=1", bearer)
+            if verified_instance(url.port, pid, start):
+                row["id"] = f"{model}/{url.port}/{pid}/{start}"
             if not isinstance(slots, list):
                 continue
             row["slots"] = []

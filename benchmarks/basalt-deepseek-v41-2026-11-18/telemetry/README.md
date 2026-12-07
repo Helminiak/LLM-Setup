@@ -56,8 +56,20 @@ clients remains a separate operational gate.
   there. The probe reads authenticated loopback `/running` and `/slots`. It outputs only allowlisted
   fields (no prompts, generations or bearer key). Each line is validated by `mini_line()` (numeric,
   finite, at most 2.5 s old, not in the future, well-formed) before it is published.
-- **MacBook Air** identity and slots come from the registered worker endpoint. An unrecognised model
-  reports unknown allocation.
+  - **Process identity.** The identity is the listener PID (from `netstat`, read fresh on every
+    sample and never cached) plus the process creation time (`GetProcessTimes`, live processes only).
+  - **Verification.** The identity is read before each `/slots` read and checked again after it. If
+    the same live process does not hold the port on both sides, or the creation time cannot be read,
+    the row's `id` is `null` and no rate is computed. Only the GPU label is cached (3 s, same PID only).
+- **MacBook Air** state and slots come from the registered worker endpoint over HTTP. llama.cpp's
+  `/health`, `/slots`, `/props` and `/v1/models` expose no PID or start time, and the model ID
+  survives a restart. No process instance can be verified, so the Mac reports its runtime state
+  (idle, prefill, generating and so on) but **never a tokens/s rate**. PR #34 did show Mac rates, but
+  they could span two processes. Restoring them needs a host-side identity source, such as a Mini-style
+  probe, which is not part of this build. An unrecognised model reports unknown allocation.
+- **Identity rule (all hosts).** `publish()` uses and stores counter history only for a row with a
+  verified identity. A row with `id: null` (Mac, an unverified Mini sample, or a managed 5090FE runtime
+  with no matching process) reports a phase but no rate, and leaves no baseline behind.
 - **States**: `idle`, `prefill` (prompt processing), `generating`, `loading`, `unloading`, `offline`,
   `unavailable`.
 - **Rates.** A rate requires a positive counter delta on the same slot and the same task within 2.5 s.
@@ -66,9 +78,17 @@ clients remains a separate operational gate.
   excluded from the fleet view and hidden in the injected llama-swap navigation. The local sampler and
   `/_reality/tps` still report anything that is actually running.
 
-Probe load: the local sampler (about 4 Hz) and the 5090FE fleet poll (about 2.5 Hz) both read
-backend `/slots`. The fleet poll also runs `status()`, which calls `nvidia-smi` and scans `/proc`, on
-each round.
+Probe load (estimated from the loop intervals, **not measured**):
+- **5090FE.** The local sampler (about 4 reads/s) and the fleet poll (about 2.5 reads/s) both read
+  each backend's `/slots`, so per-backend slot polling rises from about 4 to about 6.5 reads/s. Each
+  fleet round (about 2.5/s) also runs `status()`: two `nvidia-smi` calls plus `/proc` scans, and
+  `/health` (llama.cpp) or `/health` and `/slots` (BASALT) per server.
+- **MINI-PC.** Per ready backend per round (about 2.5/s): one `/slots` read and two `netstat` calls
+  (before and after), two process-time lookups, and two `nvidia-smi` calls at most every 3 s.
+
+Residual (5090FE): the local identity (PID and `/proc` start time) is re-read every round by
+`status()`, but it is not re-checked after the slot read. A replacement inside that window of a few
+milliseconds is not detected within that one round.
 
 ## Reconciliation note: main's corrections in the merged file
 
@@ -77,10 +97,10 @@ Line numbers refer to `llama-swap-reality.py` at this commit.
 | Main correction | Where it lives | Applied to the fleet layer as |
 |---|---|---|
 | `get_slots` returns `None` unless HTTP 200 with a JSON list | `get_slots()` L234–243 (L238, L241), unchanged | `backend_sample()` L472–488: the same rule, plus each row must be an object (L476) |
-| `PORT_OWNER` resets slot state, `ACC`, `LAST`, `LAST_T` on PID or alias change | `sample_once()` L253–263, unchanged | `local_sample()` L536: the runtime identity includes PID and start time, so a replacement never inherits counters |
+| `PORT_OWNER` resets slot state, `ACC`, `LAST`, `LAST_T` on PID or alias change | `sample_once()` L253–263, unchanged | Verified process-instance identity: 5090FE `local_sample()` L537 (PID and start time, `null` if no matched process); MINI-PC probe PID and creation time checked before and after each read; Mac `null`. `publish()` L589–591 trusts history only for a non-null identity |
 | `managed_ancestor()` bounded ancestry for wrapped servers | `ancestors()` L72, `managed_ancestor()` L84, used in `status()` L176 | `local_sample()` takes `managed_by_llama_swap` from `status()`. PR #34's inline `swap_pid in ancestors()` is not used |
-| `sample_once()` extracted; a failed read clears baselines | `sample_once()` L250, failed read L272–276, expiry L302 | `publish()` L570–590: `counters` holds only identities just observed generating, so a failed read drops the baseline |
-| Stale versus zero distinguished | `tps_payload()` L344 (stale gives `null`), L353 (the total sums fresh models only) | `fleet_payload()` L674: a stale or future snapshot gives `unavailable` with no models or rates |
+| `sample_once()` extracted; a failed read clears baselines | `sample_once()` L250, failed read L272–276, expiry L302 | `publish()` L574–598: `counters` holds only identities just observed generating, so a failed read drops the baseline |
+| Stale versus zero distinguished | `tps_payload()` L344 (stale gives `null`), L353 (the total sums fresh models only) | `fleet_payload()` L682: a stale or future snapshot gives `unavailable` with no models or rates |
 | `_RETRACT`-style helpers | Not part of the telemetry file. `_RETRACT` / `_RETRACT_ANY` are in `bench/bench_basalt.py`, which this reconciliation does not change. PR #34's branch predates them, and none of its bench deletions were taken | n/a |
 
 Further tightening in this build: `status()` now reads `/running` through the strict `get_running()`
@@ -92,7 +112,7 @@ rows that are not objects and no longer matches on an empty `loaded_file`.
 Re-executed here (offline, stdlib `unittest`, mocks and fixtures only; no network, GPU or live
 service):
 
-- `test_reality_basalt.py`, 52 tests:
+- `test_reality_basalt.py`, 62 tests:
   - main's original 22 tests, unmodified;
   - PR #34's 20 fleet acceptance tests, re-run against this merged module (its 6 detection and
     attribution tests duplicate main's and were not copied twice);
@@ -100,8 +120,16 @@ service):
     baseline clearing, the `get_slots` acceptance rule in the fleet layer, `local_sample` inventory
     rules, strict `/running` in `status()`, Mini line validation, Mac identity handling, the endpoint
     layout, GET-only telemetry, and retired-alias injection.
-- Mutation spot checks: weakening each of the following made the suite fail: the PID identity, the
-  slot HTTP-200 rule (main and fleet), strict `/running`, GET-only, and Mini line validation.
+  - 10 cycle-2 remote-restart tests. Mac restart with a reused task ID (counters 5 to 50): no rate.
+    Mini: a new PID, a reused PID with a new start time, a replacement during the read, and an
+    unverifiable start time each give no rate. Also covered: no PID from cache, fail-closed
+    `process_start` off Windows, and a 5090FE runtime with no matched process gives no rate. A stable
+    Mini instance is measured (10.0 tok/s), which shows the restart tests do not pass trivially.
+- Mutation spot checks (bytecode cache cleared per run): weakening each of the following made the suite
+  fail: the PID identity, the slot HTTP-200 rule (main and fleet), strict `/running`, GET-only, Mini
+  line validation, the Mac null identity, the null-identity guard in `publish()`, the Mini post-read
+  verification, the start time in the Mini identity, the Mini PID taken from cache, and the unmatched
+  5090FE identity. The cycle-2 tests fail against `446f683` (3 failures, 7 errors).
 
 Historical (not re-executed here, produced against PR #34's **pre-reconciliation** monitor at
 `067f6d0`, before main's corrections were merged in):
