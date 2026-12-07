@@ -135,12 +135,15 @@ INCOMPLETE_REASONS = {"length", "content_filter"}
 COMPLETE_REASONS = {"stop", "tool_calls", "function_call", "end_turn", "eos"}
 CALL_REASONS = {"tool_calls", "function_call"}   # reasons that assert a call was made
 
-# Substance is an allow-list: letters, numbers, punctuation, symbols. Separators (Z), controls and
-# format characters (C: ZWSP, ZWJ, ZWNJ, BOM) and bare combining marks (M) are therefore excluded
-# without being listed. The set below is the few code points Unicode files under L or S that
-# nevertheless render blank (Hangul fillers, blank braille pattern).
-_VISIBLE_CATEGORIES = frozenset("LNPS")
-_BLANK_LOOKALIKES = frozenset("\u115f\u1160\u3164\uffa0\u2800")
+# Substance is an allow-list: letters, marks, numbers, punctuation, symbols. Separators (Z) and
+# controls/format characters (C: ZWSP, ZWJ, ZWNJ, BOM) are therefore excluded without being listed.
+# The set below is the code points Unicode files under an allowed category that nevertheless render
+# blank: Hangul fillers, blank braille pattern, and the invisible marks (combining grapheme joiner,
+# Khmer inherent vowels, Mongolian and general variation selectors).
+_VISIBLE_CATEGORIES = frozenset("LMNPS")
+_BLANK_LOOKALIKES = frozenset(
+    "ᅟᅠㅤﾠ⠀͏឴឵᠋᠌᠍᠏"
+    + "".join(map(chr, (*range(0xfe00, 0xfe10), *range(0xe0100, 0xe01f0)))))
 
 
 def _substance(text):
@@ -189,6 +192,39 @@ def _has_tool_calls(msg):
     return _is_call({"function": msg.get("function_call")})
 
 
+def _call_readable(call):
+    """Whether a call, or a streamed fragment of one, has only fields of the expected types."""
+    if not isinstance(call, dict):
+        return False
+    fn = call.get("function")
+    if fn is not None and not isinstance(fn, dict):
+        return False
+    return all(v is None or isinstance(v, str)
+               for v in (call.get("id"), (fn or {}).get("name"), (fn or {}).get("arguments")))
+
+
+def _call_fragments(msg, state):
+    """Yield (key, fragment) for each readable call entry in a message; doubt the rest."""
+    tc = msg.get("tool_calls")
+    if tc is not None and not isinstance(tc, list):
+        _spoil(state, "unreadable_tool_calls")
+        tc = None
+    seen = {}
+    for position, call in enumerate(tc or []):
+        index = call.get("index", position) if isinstance(call, dict) else position
+        if type(index) is not int or not _call_readable(call):
+            _spoil(state, "unreadable_tool_calls")
+            continue
+        seen[index] = seen.get(index, -1) + 1
+        yield (index, seen[index]), call
+    legacy = msg.get("function_call")
+    if legacy is not None:
+        if _call_readable({"function": legacy}):
+            yield "function_call", {"function": legacy}
+        else:
+            _spoil(state, "unreadable_tool_calls")
+
+
 def _mark(fr, ct, content_chars=None, has_tool_calls=False):
     """The predicate: (finish_reason, completion_tokens, incomplete, why) for one finish signal.
 
@@ -214,7 +250,8 @@ def _mark(fr, ct, content_chars=None, has_tool_calls=False):
 
 
 def _new_choice():
-    return {"reasons": [], "substance": 0, "tool_calls": False, "seen": False}
+    return {"reasons": [], "substance": 0, "tool_calls": False, "seen": False,
+            "calls": {}}     # call key -> whether any fragment of it carried an id or name
 
 
 def _doubt(state, why):
@@ -222,23 +259,33 @@ def _doubt(state, why):
     state["unreadable"] = state["unreadable"] or why
 
 
+def _spoil(state, why):
+    """Record a present-but-unreadable refusal or call field. It rules out "complete" only: such a
+    field is not output, so a message with nothing else in it is still empty."""
+    state["spoiled"] = state["spoiled"] or why
+
+
 def _observe(obj, state, by_position=False):
     """Collect evidence from one response object (a whole JSON body, or one SSE event).
 
     by_position: a JSON body lists each choice once, so its list position identifies it. Stream
-    events carry fragments, which are joined on `index`.
+    events carry fragments, which are joined across events on `index`; entries that share an index
+    WITHIN one event are separate choices and are judged separately.
     """
     if obj.get("error") is not None:
         _doubt(state, "error_in_response")
     u = obj.get("usage")
     if isinstance(u, dict) and u.get("completion_tokens") is not None:
-        state["completion_tokens"] = u["completion_tokens"]
+        prev = state["completion_tokens"]
+        if prev is None or (type(prev) is int and prev > 0):     # a contradicting report sticks
+            state["completion_tokens"] = u["completion_tokens"]
     choices = obj.get("choices")
     if choices is None:
         return
     if not isinstance(choices, list):
         _doubt(state, "unreadable_choice")
         return
+    seen = {}
     for position, ch in enumerate(choices):
         if not isinstance(ch, dict):
             _doubt(state, "unreadable_choice")
@@ -247,7 +294,8 @@ def _observe(obj, state, by_position=False):
         if type(key) is not int:
             _doubt(state, "unreadable_choice")
             continue
-        rec = state["choices"].setdefault(key, _new_choice())
+        seen[key] = seen.get(key, -1) + 1
+        rec = state["choices"].setdefault((key, seen[key]), _new_choice())
         fr = ch.get("finish_reason")
         if fr is not None:
             fr = fr if isinstance(fr, str) else repr(fr)
@@ -264,10 +312,15 @@ def _observe(obj, state, by_position=False):
             texts, readable = _text_parts(msg.get("content"))
             if not readable:
                 _doubt(state, "unreadable_content")
-            if isinstance(msg.get("refusal"), str):    # a refusal is an answer, by the same rule
-                texts = texts + [msg["refusal"]]
+            refusal = msg.get("refusal")
+            if isinstance(refusal, str):               # a refusal is an answer, by the same rule
+                texts = texts + [refusal]
+            elif refusal is not None:
+                _spoil(state, "unreadable_refusal")
             state["chars"] += sum(len(t) for t in texts)       # emitted, decoded characters
             rec["substance"] += sum(_substance(t) for t in texts)
+            for call_key, call in _call_fragments(msg, state):
+                rec["calls"][call_key] = rec["calls"].get(call_key, False) or _is_call(call)
             if _has_tool_calls(msg):
                 rec["tool_calls"] = state["tool_calls"] = True
 
@@ -293,6 +346,12 @@ def _verdict(state, content_chars=None, has_tool_calls=False):
     fr, ct, inc, why = min(results, key=lambda r: {True: 0, None: 1, False: 2}[r[2]])
     if inc is not True and unreadable:
         inc, why = None, unreadable
+    elif inc is False:
+        spoiled = state["spoiled"]
+        if not all(ok for rec in state["choices"].values() for ok in rec["calls"].values()):
+            spoiled = spoiled or "unidentified_tool_call"
+        if spoiled:
+            inc, why = None, spoiled
     elif inc is None and not state["choices"]:
         why = "no_choices"
     return fr, ct, inc, why
@@ -329,7 +388,7 @@ _LINE_END = _re.compile(rb"\r\n|\r|\n")
 
 
 def _new_stream_state():
-    return {"chars": 0, "tool_calls": False, "choices": {}, "unreadable": None,
+    return {"chars": 0, "tool_calls": False, "choices": {}, "unreadable": None, "spoiled": None,
             "completion_tokens": None, "overflow": False,
             "_line": bytearray(),    # unfinished line (kept only while not discarding)
             "_line_len": 0,          # length of the unfinished line, even when its bytes are dropped

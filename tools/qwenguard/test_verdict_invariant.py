@@ -15,7 +15,7 @@ COMPLETE, INCOMPLETE, UNKNOWN = False, True, None
 
 CALL = {"index": 0, "id": "c1", "type": "function", "function": {"name": "f", "arguments": "{}"}}
 INVISIBLE = ["", " \n\t ", "​", "‌", "‍", "﻿", " ", "⁠", "­",
-             "‎", "ㅤ", "⠀", "️", "́", "\x00", " ​‍﻿ "]
+             "‎", "ㅤ", "⠀", "️", "\x00", " ​‍﻿ "]
 NOT_CALLS = ["not a list", {"id": "x"}, [], [[]], [{}], ["x"], [None], [{"foo": "bar"}],
              [{"index": 0}], [{"id": ""}], [{"id": "  "}], [{"id": "​"}], [{"id": 7}],
              [{"function": {}}], [{"function": {"name": ""}}], [{"function": "f"}]]
@@ -68,6 +68,27 @@ CASES += [(f"malformed refusal {v!r}", {"content": None, "refusal": v}, ["stop"]
           for v in (True, 1, ["no"], {"a": 1})]
 CASES += [(f"not a call {v!r}", {"content": None, "tool_calls": v}, ["stop"], None, INCOMPLETE)
           for v in NOT_CALLS]
+
+
+# F2: marks are visible text; the invisible ones are not
+MARKS = ["\u093e", "\u0301", "\u20dd", "\u093e\u093f"]
+CASES += [(f"mark {v!r}", {"content": v}, ["stop"], 1, COMPLETE) for v in MARKS]
+CASES += [(f"invisible mark {v!r}", {"content": v}, ["stop"], None, INCOMPLETE)
+          for v in ("\u034f", "\u17b4", "\u180b", "\ufe00", "\U000e0100")]
+
+# F3: valid text does not outvote an output field that cannot be read
+CASES += [(f"text + bad refusal {v!r}", {"content": "a", "refusal": v}, ["stop"], 9, UNKNOWN)
+          for v in (True, 0, 1, [], ["no"], {})]
+CASES += [(f"text + bad tool_calls {v!r}", {"content": "a", "tool_calls": v}, ["stop"], 9, UNKNOWN)
+          for v in NOT_CALLS + ["", 0, {}, [CALL, "x"], [{**CALL, "index": "0"}],
+                                [{"id": "c", "function": {"name": "f", "arguments": 5}}],
+                                [CALL, {"index": 1, "function": {"arguments": "{}"}}]]
+          if v != []]
+CASES += [(f"text + bad function_call {v!r}", {"content": "a", "function_call": v}, ["stop"], 9,
+           UNKNOWN) for v in ("f", [], {}, {"name": 7})]
+CASES += [("text + empty tool_calls", {"content": "a", "tool_calls": []}, ["stop"], 9, COMPLETE),
+          ("text + null fields", {"content": "a", "tool_calls": None, "refusal": None,
+                                  "function_call": None}, ["stop"], 9, COMPLETE)]
 
 
 def via_json(message, reasons, ct):
@@ -139,9 +160,9 @@ class TestProperty(unittest.TestCase):
             with self.subTest(output=name, reasons=frs, ct=ct):
                 self.assertIs(via_stream(msg, frs, ct)[2], want)
 
-    def test_no_separator_control_format_or_mark_is_substance(self):
+    def test_no_separator_or_control_or_format_is_substance(self):
         wrong = [hex(i) for i in range(sys.maxunicode + 1)
-                 if unicodedata.category(chr(i))[0] in "ZCM" and qg._substance(chr(i))]
+                 if unicodedata.category(chr(i))[0] in "ZC" and qg._substance(chr(i))]
         self.assertEqual(wrong, [])
 
     def test_one_bad_choice_prevents_complete_in_either_order(self):
@@ -170,6 +191,47 @@ class TestProperty(unittest.TestCase):
                 with self.subTest(raw=raw):
                     self.assertIs(score_stream(raw)[2], UNKNOWN)
                     self.assertIs(qg._scan_stream(raw)[2], UNKNOWN)
+
+    def test_choices_sharing_an_index_are_judged_separately(self):
+        a = {"content": "a"}
+        for second, reason, want in [({"content": ""}, "stop", INCOMPLETE),
+                                     (a, "length", INCOMPLETE), (a, None, UNKNOWN),
+                                     (a, "stop", COMPLETE)]:
+            for pair in ([(a, "stop"), (second, reason)], [(second, reason), (a, "stop")]):
+                with self.subTest(pair=pair):
+                    stream = {"choices": [{"index": 0, "delta": d, "finish_reason": f}
+                                          for d, f in pair]}
+                    body = {"choices": [{"index": 0, "message": d, "finish_reason": f}
+                                        for d, f in pair]}
+                    self.assertIs(score_stream(sse(stream))[2], want)
+                    self.assertIs(qg._scan_json(body)[2], want)
+
+    def test_unreadable_field_in_any_choice_prevents_complete(self):
+        good = event({"content": "a"}, "stop", 0)
+        bad = event({"content": "a", "tool_calls": "x"}, "stop", 1)
+        for pair in ([good, bad], [bad, good]):
+            with self.subTest(pair=pair):
+                self.assertIs(score_stream(sse(*pair))[2], UNKNOWN)
+
+    def test_tool_call_split_across_deltas(self):
+        head = {"index": 0, "id": "c1", "function": {"name": "f", "arguments": ""}}
+        tail = {"index": 0, "function": {"arguments": "{}"}}
+        for frags in ([head, tail], [tail, head]):
+            raw = sse(*[event({"tool_calls": [f]}) for f in frags], event(fr="tool_calls"))
+            with self.subTest(frags=frags):
+                self.assertIs(score_stream(raw)[2], COMPLETE)
+
+    def test_no_later_usage_report_hides_a_contradicting_one(self):
+        def usage(n):
+            return {"choices": [], "usage": {"completion_tokens": n}}
+        text = event({"content": "a"}, "stop")
+        for reports, want in [((0, 5), UNKNOWN), ((5, 0), UNKNOWN), ((0, 0, 5), UNKNOWN),
+                              ((-1, 5), UNKNOWN), (("0", 5), UNKNOWN), ((3, 5), COMPLETE)]:
+            events = [usage(n) for n in reports]
+            for raw in (sse(text, *events), sse(*events, text), sse(events[0], text, *events[1:])):
+                with self.subTest(reports=reports, raw=raw):
+                    self.assertIs(score_stream(raw)[2], want)
+                    self.assertIs(qg._scan_stream(raw)[2], want)
 
     def test_response_without_a_message_is_unknown(self):
         # e.g. /v1/completions, whose choices carry `text`: not read, so neither verdict is earned

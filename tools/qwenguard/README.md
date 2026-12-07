@@ -192,9 +192,12 @@ guard  :19097 (fix)    : http=200  finish=tool_calls prompt_tokens=24930
 | incomplete | `true` | positive evidence: `length` / `content_filter`, or a successful finish on a fully read, empty message |
 | unknown | `null` | everything else |
 
-Substantive means at least one visible character (letter, number, punctuation or symbol) in content
-or refusal, or a tool call carrying a non-empty id or function name. Contradictions are output with
-`completion_tokens` of 0 (or not a positive integer), and a `tool_calls` finish with no tool call.
+Substantive means at least one visible character (letter, mark, number, punctuation or symbol) in
+content or refusal, or a tool call carrying a non-empty id or function name. Contradictions are output
+with any usage report whose `completion_tokens` is 0 (or not a positive integer), and a `tool_calls`
+finish with no tool call. A malformed `refusal`, `tool_calls` or `function_call`, or a call that never
+gets an id or name, rules out complete (an otherwise empty message is still incomplete). Every choice
+is judged on its own, including choices that share an `index` within one stream event.
 A truncating finish reason is never overwritten by a later `stop`. JSON and streaming responses
 share one evidence collector and one predicate. `test_verdict_invariant.py` pins this.
 
