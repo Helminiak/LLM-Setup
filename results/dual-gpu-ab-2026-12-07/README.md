@@ -449,6 +449,29 @@ cost exceeds the bandwidth saved on this hardware. The 1.36 GiB it frees is not 
 runs at 24.1 GB of a 32.6 GB card with 126,943 tokens of demonstrated context. f16 KV restored and
 verified (23,942 MiB, alias `qwen4-iq4xs-q8engram-gpu0-qualification`).
 
+## 20. The recommended operating bundle, validated end-to-end
+
+The recommendation in §12 was validated as a *bundle* rather than case by case: Model B with MTP
+depth 2, `cache_prompt=true`, `a1`/`a2` at 24,576 and `h1`/`h2` at 16,384, everything else at the
+default 16,384.
+
+| result | value |
+|---|---:|
+| cases passed | **13/14** |
+| truncations | **0** |
+| decode median | 242.8 tok/s |
+| TTFT median (cached) | ~95 ms |
+| total wall | 133.0 s |
+
+The single failure was `c2_frame_split` (2/4 assertions) — a genuine stochastic miss, consistent
+with its 93/95 endurance rate. Nothing about enabling prompt caching degraded correctness.
+
+An earlier attempt at this same check returned 9/14 and was **discarded as my own bug**: the ad-hoc
+script did not decode the suite's `__b64__` byte arguments, so the byte-oriented cases received
+dicts instead of `bytes`. The validated runner in `runners/suite_runner.py` does decode them. This is
+recorded because the difference between "caching broke correctness" and "my grader was wrong" is
+exactly the kind of conclusion that must not be reported on the first number that appears.
+
 ## 16. Governance notes
 
 - The loaded DR100 policy bundle (profile `2062d542…`, control `a8f866a`) mandates DR100

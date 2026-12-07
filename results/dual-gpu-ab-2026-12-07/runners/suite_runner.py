@@ -89,12 +89,12 @@ def post(port, model, body, timeout):
         d = json.load(r)
     return d, time.monotonic() - t0
 
-def build(case, cat, budget):
+def build(case, cat, budget, cache=False):
     body = {"model": None, "temperature": 1.0, "top_p": 0.95,
             "top_k": 20, "min_p": 0.0, "max_tokens": budget,
             "reasoning_effort": "xhigh",
             "chat_template_kwargs": {"preserve_thinking": True},
-            "stream": False, "cache_prompt": False}
+            "stream": False, "cache_prompt": bool(cache)}
     if cat == "vision":
         body["messages"] = [{"role": "user", "content": [
             {"type": "text", "text": "What single digit is shown in this image? Reply with the digit only."},
@@ -115,6 +115,8 @@ def main():
     ap.add_argument("--rep", type=int, default=0)
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--only", default=None, help="comma-separated case ids")
+    ap.add_argument("--cache-prompt", action="store_true",
+                    help="enable prompt caching (recommended for agentic multi-turn)")
     ap.add_argument("--budget-override", type=int, default=None,
                     help="force this completion budget for every case (single-variable tests)")
     a = ap.parse_args()
@@ -131,7 +133,7 @@ def main():
             if only and cid not in only:
                 continue
             budget = a.budget_override if a.budget_override else case.get("max_tokens", DEFAULT_BUDGET)
-            body = build(case, cat, budget)
+            body = build(case, cat, budget, a.cache_prompt)
             body["model"] = a.model
             row = {"label": a.label, "rep": a.rep, "case": cid, "cat": cat,
                    "ts": round(time.time(), 1), "port": a.port, "model": a.model,
