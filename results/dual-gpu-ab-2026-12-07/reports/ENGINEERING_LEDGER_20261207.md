@@ -105,3 +105,52 @@ ENG01, 6,048 on ENG02) that inflate its tail.
 Practical consequence: there is no engineering-accuracy basis for preferring either model, so the
 choice should be made on operational grounds — IQ3_XXS's 1,026 MiB VRAM saving, or which lane is
 free — rather than on a quality claim the data does not support.
+
+## ENG03 — diagnose and fix a touching-range merge defect in existing code
+
+Different skill from ENG01/ENG02: read unfamiliar code, reproduce a failure, fix the module, and
+**do not touch the tests**. The injected defect is the same one both models failed in the overnight
+`c4_merge_intervals` case — a strict-overlap condition (`lo < prev_hi`) that leaves touching
+half-open ranges unmerged.
+
+Fixture was validated before use: the buggy module fails exactly 2 of the 10 provided tests, a
+corrected reference passes 10/10 provided and 13/13 hidden.
+
+The provided test file is hashed (`7a09aa85…`) and the hidden suite asserts it is unchanged, so
+"fix the code, not the test" is enforced mechanically rather than trusted.
+
+| | GPU0 — IQ4_XS + Q8 engram | GPU1 — IQ3_S |
+|---|---|---|
+| provided tests | **10/10 pass** | **10/10 pass** |
+| hidden tests | **13/13** | **13/13** |
+| provided test file unmodified | yes (`7a09aa85…`) | yes (`7a09aa85…`) |
+| corrective attempts | 0 | 0 |
+| turns | 7 | 7 |
+| generation tokens | 3,353 | 2,329 |
+| wall clock | 50 s | 22 s |
+
+## Three-task qualification result
+
+| task | skill under test | GPU0 | GPU1 | gen tokens GPU0 / GPU1 |
+|---|---|---|---|---|
+| ENG01 | spec → two numeric/algorithmic functions | 21/21 | 21/21 | 19,684 / 8,757 |
+| ENG02 | wire format: framing, CRC32, batch packing | 17/17 | 17/17 | 8,715 / 11,765 |
+| ENG03 | read + debug existing code, don't weaken tests | 13/13 | 13/13 | 3,353 / 2,329 |
+| **total** | | **51/51** | **51/51** | **31,752 / 22,851** |
+
+**Both configurations: 51 of 51 acceptance assertions, 100 % first-pass, zero corrective attempts,
+zero external assistance, on three distinct real engineering tasks.** Nothing needed Codex or
+Claude. That is the strongest statement the data supports, and it is a genuinely good result for
+both lanes.
+
+What the data does **not** support:
+
+- any accuracy ranking between the two models (identical scores);
+- a stable token-efficiency ranking. GPU1 is cheaper in 2 of 3 tasks and 28 % cheaper in total,
+  but that total is dominated by one 15,618-token outlier turn on GPU0's ENG01. Per-task medians are
+  close, and the ordering flips between tasks.
+- an accepted-tasks-per-hour ranking: wall-clock differences (ENG03 50 s vs 22 s) are confounded by
+  the two lanes running concurrently and by queueing on the shared host.
+
+Both remain **SPECIALIZED WORKER ONLY**. Neither is promoted, and there is no engineering-accuracy
+reason to prefer either; choose on operational grounds (VRAM headroom, lane availability).
