@@ -363,6 +363,25 @@ memory, item 7 is an unresolved speculation interaction. Deferred opportunity re
 `b13039`–`b13043` only in a future mission, because changing engine mid-qualification would
 invalidate every number here.
 
+
+## 18. Remediation experiment — spec-check prompting on the dominant false-completion case
+
+`c4_merge_intervals` is the largest single source of false completions (20 of A's 45). A controlled
+variant restates the adjacency clause explicitly and asks the model to check the spec clause by
+clause (`fixtures/c4_speccheck_variant.json`, sha256 `b5fe0d61…`, **tests unchanged**), 8 repetitions
+per arm per lane:
+
+| arm | A | B |
+|---|---|---|
+| frozen prompt | 7/8 | 8/8 |
+| spec-check prompt | 8/8 | 8/8 |
+
+**Result: no remediation is demonstrated, and this experiment is underpowered.** At n=8 the 95 %
+interval around the endurance rate (A 75.6 %, n=82) spans 7/8 comfortably, so the apparent gain is
+not distinguishable from sampling noise; B is at ceiling in both arms. Claiming an improvement here
+would be unfounded. A ≥50-repetition arm per condition would detect a 10-point change and is the
+correct next experiment if this path is pursued. Recorded as a bounded negative, not a win.
+
 ## 16. Governance notes
 
 - The loaded DR100 policy bundle (profile `2062d542…`, control `a8f866a`) mandates DR100
