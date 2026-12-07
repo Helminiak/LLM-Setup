@@ -37,7 +37,7 @@ it in one 15,618-token turn — a single very long generation rather than a seri
 steps. That is the concrete explanation for why GPU0 felt slower despite an equal outcome.
 
 Note this is one task. It is evidence of a token-efficiency difference on this workload, not proof
-of a general rule; the earlier suite work also showed the two models trading individual cases.
+of a general rule — see ENG02 below, where the ordering reverses.
 
 ## WP01 — lane audit receipt (GPU0)
 
@@ -64,3 +64,44 @@ Codex's contribution was substantive rather than cosmetic: it caught a large cli
 bypassing a nearly-full context window, a 256-token budget yielding zero answer space, `0`/negative
 budgets being silently replaced with a much larger one, and empty `stop` responses being recorded as
 successful completions. Three of those are in the mission's mandatory control list.
+
+## ENG02 — wire-format codec: framing, CRC32, batch packing
+
+Spec: `encode_frame` / `decode_frames` / `split_batch` with a 4-byte big-endian length prefix, a
+4-byte big-endian zlib CRC32 trailer, truncated-buffer-tolerated decoding, 16 MiB length limit, and
+greedy batch packing that rejects an individually oversized payload.
+
+Acceptance: **17 hidden tests**, validated against a reference implementation first (one of my own
+fixture expectations was wrong — it generated a payload larger than the limit it was testing — and
+was fixed before either model ran).
+
+| | GPU0 — IQ4_XS + Q8 engram | GPU1 — IQ3_S (new build) |
+|---|---|---|
+| first-pass result | **17/17** | **17/17** |
+| accepted | yes, Level 0 | yes, Level 0 |
+| corrective attempts | 0 | 0 |
+| model turns | 12 | 9 |
+| prompt tokens | 267,013 | 198,515 |
+| generation tokens | **8,715** | **11,765** |
+| largest single turn | 2,867 | 6,048 |
+
+## What two tasks actually show
+
+| task | GPU0 gen tokens | GPU1 gen tokens | cheaper | acceptance |
+|---|---|---|---|---|
+| ENG01 liquidity/aggressor | 19,684 | 8,757 | GPU1 by **2.25×** | both 21/21 |
+| ENG02 frame codec | 8,715 | 11,765 | GPU0 by **1.35×** | both 17/17 |
+
+**The ordering reverses between tasks.** Both models produced accepted work on the first attempt in
+both tasks — 38/38 acceptance assertions across the pair, zero corrective attempts, zero external
+assistance — and neither is consistently cheaper.
+
+This corrects a claim I made after ENG01 alone: that GPU0 costs 2.26× the tokens for the same
+result. That was one task. With two tasks the ratio is task-dependent, and the honest statement is
+that there is **no demonstrated token-efficiency difference between these two configurations**, only
+per-task variance, with GPU0 showing occasional very long single generations (15,618 tokens on
+ENG01, 6,048 on ENG02) that inflate its tail.
+
+Practical consequence: there is no engineering-accuracy basis for preferring either model, so the
+choice should be made on operational grounds — IQ3_XXS's 1,026 MiB VRAM saving, or which lane is
+free — rather than on a quality claim the data does not support.
