@@ -115,6 +115,8 @@ def main():
     ap.add_argument("--rep", type=int, default=0)
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--only", default=None, help="comma-separated case ids")
+    ap.add_argument("--budget-override", type=int, default=None,
+                    help="force this completion budget for every case (single-variable tests)")
     a = ap.parse_args()
 
     suite = json.load(open(SUITE))
@@ -128,12 +130,14 @@ def main():
             cid = case["id"]
             if only and cid not in only:
                 continue
-            budget = case.get("max_tokens", DEFAULT_BUDGET)
+            budget = a.budget_override if a.budget_override else case.get("max_tokens", DEFAULT_BUDGET)
             body = build(case, cat, budget)
             body["model"] = a.model
             row = {"label": a.label, "rep": a.rep, "case": cid, "cat": cat,
                    "ts": round(time.time(), 1), "port": a.port, "model": a.model,
-                   "budget_requested": budget, "budget_reduction": None,
+                   "budget_requested": budget,
+                   "budget_override": a.budget_override,
+                   "budget_reduction": None,
                    "ok": False, "deterministic": cat != "engineering",
                    "passed": None, "n": None, "grade_error": None,
                    "gpu": gpu_snapshot()}

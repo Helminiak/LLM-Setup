@@ -1,16 +1,19 @@
-# Dual-RTX-5090 real-world A/B — interim evidence record (2026-12-07)
+# Dual-RTX-5090 real-world A/B qualification — final record, 2026-12-07
 
-Status: **IN PROGRESS** — 4.5-hour concurrent endurance soak running; this file is committed
-early so the measured findings survive a session failure. Final record replaces the IN PROGRESS
-sections after the soak completes.
+Mission window: 02:35–12:00 ET. Every number below is measured on this host; none is inferred
+from a model card, a config file or a prior report. Raw evidence is in `results/`, `telemetry/`
+and `fixtures/`.
 
-Everything below is measured on this host. Nothing is inferred from a model card, a config file
-or a prior report.
+**Outcome: neither configuration is QUALIFIED. Both are SPECIALIZED WORKER ONLY.**
+The endurance gate fails on three criteria, each with an identified cause. This is recorded as a
+failure, not reconciled away.
 
-## 1. The two configurations actually loaded
+---
 
-Neither identity was assumed. Both were read from the live process command line, `/props` and
-`systemctl --user show`.
+## 1. Exact identities
+
+Read from the live process command line, `/props`, and `systemctl --user show` — not assumed.
+Full record with byte sizes and cgroup limits: `baseline_manifest.json`.
 
 | | **A** | **B** |
 |---|---|---|
@@ -19,128 +22,344 @@ Neither identity was assumed. Both were read from the live process command line,
 | engram (`--ple`) | `UD-Q8_K_XL` shard 2 | `ngram-BF16` (40.96 GB) |
 | mmproj | F16 | BF16 |
 | ctx | 131,072 | 262,144 |
-| KV | f16/f16, flash-attn on | f16/f16, flash-attn on |
-| batching | 2048 / 512 | 2048 / 512 |
-| speculation | none | MTP depth 2 |
-| reasoning arg | `high` | `xhigh` |
+| KV / attn | f16/f16, flash-attn on | f16/f16, flash-attn on |
+| batch / ubatch | 2048 / 512 | 2048 / 512 |
+| speculation | none | **MTP depth 2** |
+| `--reasoning-effort` (server) | `high` | `xhigh` |
+| per-request effort used in tests | `xhigh` (both) | `xhigh` (both) |
 | offload | `-ot per_layer_token_embd=CPU` | none |
-| runtime | `b1-72a780e` | `b1-72a780e` |
-| GPU | 0 (PCIe Gen5 **x8**) | 1 (PCIe Gen5 **x4**) |
-| systemd unit | `qwen4-lane-gpu0.service` | `gsq-iq3s-262144.service` |
-| artifact storage | SATA `/mnt/llm` | NVMe `/home/joe/models` |
+| runtime | `b1-72a780e` (`72a780e6a`) | `b1-72a780e` (`72a780e6a`) |
+| GPU | 0 — PCIe Gen5 **x8** | 1 — PCIe Gen5 **x4** |
+| unit | `qwen4-lane-gpu0.service` | `gsq-iq3s-262144.service` |
+| storage | SATA `/mnt/llm` (90 % full) | NVMe `/home/joe/models` |
+| VRAM resident | 23,942 MiB | 24,830 MiB |
 
-Full record including byte sizes, cgroup limits and effective template parameters:
-`baseline_manifest.json`.
-
-Template as reported by `/props`: `chat_format=Content-only`, `reasoning_format=none`, yet
-`reasoning_content` **is** populated on the wire. Both lanes behave identically here.
-
-## 2. Defect found in the as-loaded state (fixed)
-
-GPU0's server had been launched at 22:47 by a Hermes Kanban worker and therefore inherited that
-worker's **4 GiB cgroup**:
+Verified artifact sha256 (`results/artifact_hashes.txt`):
 
 ```
-memory.max            4294967296
-memory.peak           4295016448
-memory.events max     184791        # sustained reclaim pressure
-MemorySwapCurrent     6147694592
+A foundation 513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c   == recorded
+A mmproj     3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6   == recorded
+A engram     956c19e0708cbe6a69d994483f11fdf167c9fede806643d23e93c4a9973e3f05   != recorded 537fac73…
+B model      8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e   == HF LFS oid
+B ngram      7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49   == HF LFS oid
+B mmproj     93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a   == HF LFS oid
+runtime      3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4   == recorded
 ```
 
-This is the defect the 01:42Z checkpoint flagged as still open on the production lane. It was
-reproduced live and corrected by moving the identical argument vector onto the installed
-`qwen4-lane-gpu0.service` (`memory.max = max`).
+**Provenance defect:** A's recorded engram fingerprint `537fac733dd303…` matches **neither** shard
+now on disk (shard 1 `fd55f4db710a8b48…`, shard 2 `956c19e0…`). Three of four A fingerprints match,
+so this is isolated to the engram record. A's configuration is therefore reproducible only by the
+measured hash above, not by the recorded one. See HOLD-07.
 
-**Honest result: no throughput regression was demonstrated from the cap.**
-Single-variable test, same request both sides:
+Template reported by `/props`: `chat_format=Content-only`, `reasoning_format=none`, yet
+`reasoning_content` **is** populated on the wire and preserved across turns.
 
-| condition | prefill tok/s | decode tok/s | note |
-|---|---:|---:|---|
-| capped 4 GiB | 8,341 | 186.1 | 517 completion tokens, natural stop |
-| uncapped | 6,478 | 189.2 | 3,094 completion tokens, natural stop |
+## 2. Initial versus optimized configuration
 
-The prefill dip is cold page cache after the reload, not the cap. What the cap demonstrably cost
-was **host swap**: releasing it dropped swap use 21.08 → 17.1 GB. Recorded as an environment
-correction, not as a performance win.
+Only one configuration change was made, and it was an environment correction rather than a tuning
+change:
 
-## 3. Frozen 17-case suite A/B (concurrent, both lanes)
+| | initial | final | effect |
+|---|---|---|---|
+| A's execution context | Hermes worker scope, `memory.max = 4 GiB` | `qwen4-lane-gpu0.service`, uncapped | swap 21.08 → 17.1 GB |
+| A's arguments | unchanged | unchanged | — |
+| B | unchanged | unchanged | — |
 
-Suite `suite_v2.json` sha256 `9c77afb8…` — verified equal to the hash in the existing ledger.
-Budget: per-case declared `max_tokens`, else **16384**. `reasoning_effort=xhigh`,
-`preserve_thinking=true`. No reasoning cap was observed: the longest single response was 11,309
-completion tokens with `finish=stop`.
+The measured cost of the 4 GiB cap was **not** throughput. Single-variable, identical request:
 
-| | A (IQ4_XS) | B (GSQ IQ3_S) |
+| condition | prefill tok/s | decode tok/s |
 |---|---:|---:|
-| deterministic cases | **15/16** | **16/16** |
-| completion tokens | 38,366 | 34,285 |
-| wall (concurrent) | 230.4 s | 189.2 s |
-| tokens per accepted case | 2,558 | 2,143 |
-| truncations | 0 | 0 |
-| tool-call case | pass | pass |
-| vision case | pass | pass |
-| 123K retrieval (3 needles) | 3/3 | 3/3 |
-| 123K 5-needle | 5/5 | 5/5 |
+| capped | 8,341 | 186.1 |
+| uncapped | 6,478 | 189.2 |
 
-## 4. The prior verdict was wrong, and this is the correction
+The prefill dip is cold page cache after reload. The cap's real cost was memory pressure:
+`memory.events max 184,791`, `MemorySwapCurrent 6.1 GB`, peak pinned at 4.295 GB. Recorded as an
+environment fix, **not** as a performance win.
 
-The existing record (issue #36, comment 7474675066) attributed GSQ's 16/17 to a
-"`COUNT` derived-field handling" regression and treated it as candidate-specific. Re-running
-shows the reverse and shows the case is flaky on **both** models:
+## 3. First-pass and final accuracy
+
+Frozen suite `suite_v2.json`, sha256 `9c77afb8…` (verified equal to the ledger's recorded hash).
+16 deterministic cases + 1 rubric case (`e1_accept_timeout`, excluded from every denominator and
+reported separately). Budget: per-case declared `max_tokens` else 16384; no reasoning cap.
+
+Single concurrent A/B:
+
+| | A | B |
+|---|---:|---:|
+| deterministic cases | 15/16 | **16/16** |
+| completion tokens | 29,372 | 26,211 |
+| wall | 183.4 s | 151.4 s |
+| tasks / hour | 294.4 | 380.5 |
+| tokens per accepted task | 1,958 | 1,638 |
+
+Endurance, 4.47 h, 82 (A) and 95 (B) complete repetitions:
+
+| | A | B |
+|---|---:|---:|
+| graded tasks | 1,312 | 1,520 |
+| **first-pass accuracy, as specified** | **94.89 %** | **95.66 %** |
+| accuracy excluding the instrument-defective `a1_exact` | 96.50 % | **97.54 %** |
+| tasks / hour | 319.5 | **366.8** |
+| tokens per accepted task | 1,798 | **1,635** |
+| decode median | 196.8 tok/s | **237.2 tok/s** |
+| prefill median | **1,481 tok/s** | 1,238 tok/s |
+| TTFT median | **78 ms** | 95 ms |
+| tool-call reliability | 82/82 = 100 % | 95/95 = 100 % |
+| vision | 82/82 = 100 % | 95/95 = 100 % |
+| 123 K retrieval (3-needle) | 82/82 = 100 % | 95/95 = 100 % |
+| 123 K 5-needle | 82/82 = 100 % | 95/95 = 100 % |
+
+B is **+14.8 % accepted tasks/hour** and **−9.1 % tokens per accepted task**.
+
+Per-case differences, endurance:
+
+| case | A | B | reading |
+|---|---|---|---|
+| `a1_exact` | 58/82 (70.7 %) | 64/95 (67.4 %) | instrument defect, both — §5 |
+| `c4_merge_intervals` | 62/82 (75.6 %) | 80/95 (84.2 %) | **real**: adjacency-merging clause missed |
+| `h1_ledger_parse` | 67/82 (81.7 %) | 83/95 (87.4 %) | **real**: `COUNT` and empty-section handling |
+| `c3_parse_ts_ns` | 79/82 | 90/95 | real, both minor |
+| `c2_frame_split` | 81/82 | 93/95 | real, both minor |
+| everything else | 82/82 | 95/95 | clean |
+
+## 4. The prior verdict was wrong — correction
+
+The existing record attributed the candidate's 16/17 to a "`COUNT` derived-field handling"
+regression and treated it as GSQ-specific, from **one paired run**. Repetition inverts it and shows
+the case is flaky on both models:
 
 | observation | A (IQ4_XS) | B (GSQ) |
 |---|---|---|
-| this A/B | 9/10 **fail** | 10/10 |
-| h1 repeats | 10/10, 10/10, 10/10, **7/10** | 10/10 ×5 |
-| crossover run | 9/10 (GPU0) | 10/10 (GPU1) |
-| prior record | 10/10 | 9/10 **fail** |
-| pooled | 46/50 (92 %) | 69/70 (98.6 %) |
+| first A/B | 9/10 fail | 10/10 |
+| targeted repeats | 10,10,10,**7**/10 | 10/10 ×5 |
+| crossover | 9/10 | 10/10 |
+| prior record | 10/10 | 9/10 fail |
+| endurance | 67/82 (81.7 %) | 83/95 (87.4 %) |
 
-The A failure mode is specific and reproducible: `KeyError: ''` — the empty/default section name
-in the ledger spec is not initialized. The 7/10 sample failed four assertions on that branch.
-`h1_ledger_parse` is therefore a **shared stochastic boundary at T=1.0**, and a single paired run
-cannot rank the models on it.
+A's specific failure mode is `KeyError: ''` (empty/default section never initialised). The
+endurance data shows the dominant real failure is `COUNT` returning 3 where the spec requires 2 —
+which **is** the symptom the prior record described, but it is shared, not candidate-specific.
 
-## 5. GPU crossover — PCIe is not the confounder
+## 5. `a1_exact`: the ledger's "~96 % non-determinism" was budget truncation
+
+Under the frozen 12,000-token budget the model often emits no answer at all:
+
+| | truncations / attempts | wrong integers | correct |
+|---|---:|---:|---:|
+| A | 20 / 82 (24.4 %) | 4 | 58 |
+| B | 24 / 95 (25.3 %) | 7 | 64 |
+
+Controlled escalation, one variable (`max_tokens`):
+
+| budget | A | B |
+|---|---|---|
+| 12,000 | 20/82 truncate | 24/95 truncate |
+| 16,384 | 1/2 truncate (ct 16,384) | 0/2 |
+| 24,576 | **0/2**, ct 9,648 / 11,755 | **0/2**, ct 3,747 / 12,251 |
+
+Reasoning length is bimodal: short (~2–7 K) or a heavy tail at 11–16 K+. A 12,000 cap sits on the
+shoulder of that distribution. This is the third correction to this fixture's budget
+(1,200 → 12,000 → ≥24,576) and it also violates the mission's own 16,384-token minimum. The
+remaining genuine capability statement is the **wrong-integer rate: 4/82 (4.9 %) for A, 7/95 (7.4 %)
+for B** — B is worse at exact combinatorics while being faster overall.
+
+## 6. GPU crossover — PCIe is not the confounder
 
 Both configs were reloaded onto the opposite GPU (20 s) and re-run on the same 15-case subset.
 
-| condition | decode median tok/s | prefill median tok/s |
+| condition | decode median | prefill median |
 |---|---:|---:|
 | A on GPU0 (x8) native | 194.7 | 1,227 |
 | A on GPU1 (x4) cross | 193.0 | 1,170 |
 | B on GPU1 (x4) native | 228.6 | 1,229 |
 | B on GPU0 (x8) cross | 230.5 | 1,262 |
 
-- Same model across links: A −0.9 % decode, B +0.8 %. **Gen5 x8 vs x4 has no measurable effect**
-  on steady-state decode or prefill for a fully VRAM-resident model.
-- Same GPU across models: **B is +18.4 % decode on both GPUs** — identical on x8 and x4, so the
-  difference is model/speculation-attributable, not GPU-attributable.
+- Same model across links: **A −0.9 %, B +0.8 %** decode, prefill within ±5 %.
+- Same GPU across models: **B +18.4 % on both links**, identical on x8 and x4.
 
-An unresolved point is stated rather than papered over: in the two concurrent runs, the lane on
-GPU0 recorded a failure both times (A: h1; B: c4_merge_intervals) and the lane on GPU1 passed
-both times. With n=1 per cell that is not attributable — the endurance soak exists to settle it.
+Conclusion: **Gen5 x8 vs x4 has no measurable effect** on steady-state decode or prefill for a fully
+VRAM-resident model on this host. All model differences are model/speculation-attributable.
+The only link-sensitive operation observed is model load: 55.7 s (A, SATA, x8) vs 19.7 s
+(B, NVMe, x4) — storage, not PCIe.
 
-## 6. Reproduce
+## 7. Endurance — gate status (the mission's binding criterion)
+
+Criteria are the reviewer's verbatim intent from issue #25 comment 7450623999. Window 4.47 h,
+135 telemetry samples, max sample gap 2.0 min.
+
+| criterion | A | B |
+|---|---|---|
+| ≥4 h continuous, both lanes serving | **PASS** (0 non-200 samples) | **PASS** (0 non-200) |
+| ≥20 independently graded tasks | **PASS** (1,312) | **PASS** (1,520) |
+| ≥100 inference requests | **PASS** (1,394) | **PASS** (1,615) |
+| ≥90 % pass per lane | **PASS** (94.89 %) | **PASS** (95.66 %) |
+| no silent truncation | **FAIL** — 22, all `a1_exact` at cap | **FAIL** — 24, all `a1_exact` |
+| every self-reported completion true | **FAIL** — 45 false completions | **FAIL** — 42 |
+| GPU memory drift ≤1 GiB (30-min windows) | **PASS** (+0 MiB; 24,224 → 24,224) | **PASS** (+0; 25,238 → 25,238) |
+| swap growth ≤1 GiB | **FAIL** (+1.13 GB, host-shared) | **FAIL** (+1.13 GB, host-shared) |
+| restart ≤60 s with pinned fingerprint | **PASS** (55.7 s, `b1-72a780e`) | **PASS** (19.7 s) |
+| telemetry ≤5 min | **PASS** (max 2.0 min) | **PASS** |
+
+**Gate result: FAIL for both configurations, on 3 of 10 criteria.** Neither is promoted.
+
+Resource envelope over the whole run: VRAM flat (A 23,942–24,230 MiB, B 24,830–25,244 MiB),
+host RAM available never below 36 GB, swap 21–22 GB of 63 GB, GPU temps A median 58 °C / max 67 °C,
+B median 62 °C / max 70 °C, package power A median 290 W / max 509.5 W, B median 287 W / max 481 W.
+Both lanes stayed at or below ~291 W sustained; the >480 W samples are brief transients.
+
+## 8. Cause of every material failure
+
+| # | failure | cause | evidence |
+|---|---|---|---|
+| 1 | `a1_exact` no answer | **D + L** insufficient completion budget / fixture | truncates at exactly the 12,000 cap; 0/2 at 24,576 |
+| 2 | `a1_exact` wrong integer (4.9 % A / 7.4 % B) | **A** fundamental capability | 142894, 142880, 142753 vs 142879 with `finish=stop` |
+| 3 | `c4_merge_intervals` (A 24 %, B 16 %) | **A** capability, spec-precision | returns `[(1,2),(3,4)]` for input that must merge to `[(1,4)]` — adjacency clause ignored |
+| 4 | `h1_ledger_parse` (A 18 %, B 13 %) | **A** capability | `COUNT: 3` vs required 2; `KeyError: ''` on empty section |
+| 5 | `c3_parse_ts_ns`, `c2_frame_split`, `c8` rare | **A** capability, long tail | deterministic grader, real mismatches |
+| 6 | swap +1.13 GB over 4.47 h | **J** memory placement / host pressure | two engram tables + SATA-backed A lane |
+| 7 | B decode collapse on UTF-8 | **I** runtime/speculation interaction, **root cause unresolved** | §9 |
+| 8 | GPU0 lane under 4 GiB cgroup | **J** + tooling | inherited from launching Hermes worker scope |
+| 9 | A engram hash unreconcilable | provenance record defect | §1 |
+
+Rejected hypotheses, with the measurement that refuted them:
+
+- *"GSQ-specific `COUNT` regression"* — refuted; the case fails on the incumbent too.
+- *"PCIe x4 explains GPU1's behaviour"* — refuted by crossover (±1 %).
+- *"The 4 GiB cgroup caused the GPU0 prefill deficit"* — refuted; uncapped prefill was not higher.
+- *"`a1_exact` failure is non-determinism"* — refuted; it is deterministic cap exhaustion.
+- *"`rw2_delta_report` is a model failure"* — refuted; it was my ambiguous spec (§10).
+- *"MTP breaks UTF-8 output"* — refuted on this runtime; 12/12 assertions pass with MTP on.
+
+## 9. UTF-8 integrity passes; MTP costs ~2× decode on multibyte output
+
+`utf8_suite.json` sha256 `33fa9bbe…`, 11 assertions: **A 3/3 cases, B 3/3 cases, both 12/12
+assertions.** MTP depth 2 on `build-sm120` does **not** reproduce the historical `utf8_truncate`
+defect (which was a `build-mtp` binary fault, failing 0/6 *with speculation disabled*). That
+historical block is closed for this runtime.
+
+But B's decode on multibyte-heavy generation collapses, reproducibly, 3 trials each:
+
+| | trial 1 | trial 2 | trial 3 |
+|---|---:|---:|---:|
+| A | 197.7 | 195.2 | 201.7 tok/s |
+| B | 101.1 | 126.0 | 94.3 tok/s |
+
+Draft acceptance during those runs stayed in its normal 0.58–0.70 band, so acceptance collapse is
+**not** the mechanism. Candidate explanations (verification cost per accepted token rising for rare
+multibyte tokens) are untested. Classified **ROOT_CAUSE_UNRESOLVED**, and treated as a real
+role-assignment constraint: B is roughly 2× slower whenever output is non-ASCII-dense.
+
+## 10. Real-world Flow42 / NinjaScript workload
+
+Fixture built from the actual open defects in `ninjatrader-forensics` PR #39 (head `124cbc02`) and
+PR #40 (head `032f577d`), read-only. Nine tasks, 31 assertions, every one proven satisfiable by a
+reference implementation before use. Domains: bar-time pairing, delta-distinctness reporting,
+time-weighted average liquidity, aggressor classification, NinjaScript sibling-read guard,
+Level II book reconstruction, historical-vs-replay provenance, queue reliability, ns timestamp
+alignment.
+
+| fixture | A | B |
+|---|---|---|
+| v1 (`afef6b76…`) single rep | 8/9 cases, 30/31 assertions | 7/9, 28/31 |
+| **v2 (`bb976fab…`) 3 reps each** | **27/27 cases, 93/93 assertions** | **27/27 cases, 93/93 assertions** |
+
+The v1 failures were **my** defect, not the models': `rw2_delta_report` left the empty-input
+`constant_offset_possible` value ambiguous, and both models reasonably chose `False` against my
+vacuous `True`. v2 states the edge case explicitly and changes **no test and no expected value**.
+`rw9_align_ns` (B, v1) did not recur in 3 v2 repetitions.
+
+B runs the same block roughly 2× faster (34.8 s vs 75.0 s per rep).
+
+## 11. Throughput, latency and the largest productivity lever
+
+| | A | B |
+|---|---:|---:|
+| decode median (endurance) | 196.8 tok/s | 237.2 tok/s |
+| prefill median (endurance) | 1,481 tok/s | 1,238 tok/s |
+| TTFT median (cold prefill) | 78 ms | 95 ms |
+| 126,943-token prefill | 15.1 s @ 8,540 tok/s | — |
+| 255,097-token prefill | — | 41.8 s @ 6,133 tok/s |
+
+**Maximum demonstrated context capacity: A 126,943 tokens (96.9 % of 131,072);
+B 255,097 tokens (97.3 % of 262,144).** Both retrieved a unique needle placed at 97 % depth and
+echoed it exactly.
+
+Prompt caching is the single largest lever found, and it is model-independent:
+
+| | cold TTFT | cached TTFT | improvement |
+|---|---:|---:|---:|
+| A (23,428-token context) | 2,460 ms | 104 ms | **23.7×** |
+| B (23,428-token context) | 3,002 ms | 131 ms | **22.9×** |
+
+All A/B figures in this record were measured with `cache_prompt=false`, so the comparison is cold
+and fair. Any agentic deployment should enable caching; the two lanes behave equivalently.
+
+## 12. Recommendations
+
+- **GPU0 → Model B** (`GSQ-RCO IQ3_S` + BF16 n-gram, MTP depth 2, ctx 262,144). Best throughput,
+  best accuracy on non-defective cases, best context, fastest restart, and it sits on the x8 link
+  where its higher prefill demand is best served.
+- **GPU1 → Model A** (`UD-IQ4_XS` + Q8 engram, no speculation, ctx 131,072). Retained for two
+  measured reasons: it holds 197–202 tok/s on multibyte-dense generation where B collapses to
+  94–126, and its exact-integer error rate is lower (4.9 % vs 7.4 %). It is also the verified
+  rollback incumbent.
+- **Both: SPECIALIZED WORKER ONLY.** Neither is promoted. Mandatory operating rules:
+  deterministic code computes every exact arithmetic/aggregation result (the model proposes, code
+  computes); `a1`-style tasks get ≥24,576 completion tokens; `cache_prompt=true` for multi-turn;
+  treat any claimed completion as unverified until an executable check passes.
+- Do **not** force both GPUs onto Model B: A's multibyte advantage is real and measured.
+
+## 13. Reproduce
 
 ```
-configs/lane-A.sh 0 18997            # Model A on GPU0
-configs/lane-B.sh 1 18999 262144     # Model B on GPU1 with MTP depth 2
+configs/lane-A.sh 0 18997                 # Model A on GPU0
+configs/lane-B.sh 1 18999 262144          # Model B on GPU1, MTP depth 2
 runners/suite_runner.py --port 18997 --model qwen4-iq4xs-q8engram-gpu0-qualification \
     --label A --out ab_A.jsonl
-runners/rw_runner.py --port 18997 --model qwen4-iq4xs-q8engram-gpu0-qualification \
-    --label A-rw --out rw_A.jsonl
+runners/rw_runner.py  --port 18999 --model gsq-iq3s-candidate \
+    --suite fixtures/realworld_suite_v2.json --label B-rw --out rw_B.jsonl
+runners/ctx_capacity.py 18999 gsq-iq3s-candidate 255000 B3-COBALT-8821 ctx.jsonl
+runners/telemetry.py telemetry.csv 120 <end_epoch>
 ```
 
-`configs/lane-A.sh` / `configs/lane-B.sh` take `(cuda_device, port)` and reproduce the exact
-launch. The prior `lane-gpu0-ROLLBACK.sh` in `qwen4-p0-20261206/converter/` is **misnamed** — its
-contents are the GPU1 script; `lane-gpu0-incumbent.sh` beside it is the correct GPU0 launcher.
+Rollback to the pre-mission state: start `qwen4-lane-gpu0.service` and
+`gsq-iq3s-262144.service` (both unchanged), or run
+`qwen4-p0-20261206/converter/lane-gpu0-incumbent.sh` directly.
+**`lane-gpu0-ROLLBACK.sh` is misnamed — its contents are the GPU1 launch** (HOLD-05).
 
-## 7. Not yet established
+## 14. Unresolved defects and HOLDs
 
-- Endurance: ≥4 h concurrent, ≥20 graded tasks and ≥100 requests per lane, telemetry ≤5 min,
-  pinned restart ≤60 s, VRAM/swap drift windows. **Running.**
-- Re-verification of model artifact sha256 (deferred so the hashing I/O does not pollute the
-  endurance I/O measurements).
-- Real-world Flow42/NinjaScript task block (fixture frozen at sha256 `afef6b76…`, 9 tasks /
-  31 assertions, all proven satisfiable by reference implementations).
+See `reports/HOLD_REGISTER.md`. Highest operational impact first: HOLD-03 (worker-scope 4 GiB
+inheritance), HOLD-02 (`a1` budget), HOLD-07 (A engram hash), HOLD-01 (A exactness boundary),
+HOLD-06 (B multibyte decode), HOLD-04 (absent research jobs), HOLD-05 (misnamed rollback).
+
+## 15. Frontier reconciliation
+
+The two scheduled jobs named in the directive — "Daily LLM Frontier Review" and "Qwen4 LoRA
+Intelligence" — **do not exist** in either profile's cron store (HOLD-04). 10 jobs exist in
+`hermes-supervisor`; none matches. The equivalent reconciliation was performed by hand: upstream
+llama.cpp has pre-releases through `b13043` (2026-12-07 04:43Z) while the qualified runtime is the
+pinned fork build `72a780e` / `b1-72a780e`.
+
+**No new experiment is warranted.** No newly published model or engine release addresses any
+demonstrated failure above: items 1–5 are model-capability or instrument limits, item 6 is host
+memory, item 7 is an unresolved speculation interaction. Deferred opportunity recorded: evaluate
+`b13039`–`b13043` only in a future mission, because changing engine mid-qualification would
+invalidate every number here.
+
+## 16. Governance notes
+
+- The loaded DR100 policy bundle (profile `2062d542…`, control `a8f866a`) mandates DR100
+  **single-worker v2.0** — "two physical GPUs do not provide two independent worker slots". This
+  mission ran two lanes because the owner directive explicitly authorised a two-worker A/B plus
+  isolated crossover reloads. The conflict is recorded rather than silently resolved. Scope
+  separation: the DR100 rule governs DR100 dispatch; this work is LLM-Setup qualification.
+- No INFERENCE change was made to any production lane outside this mission's two dedicated
+  ports (18997/18999). No Flow42, MINI-PC, Hindsight or gateway component was touched.
+- No model was downloaded, activated or promoted. No LoRA, no recurrence, no metered fallback.
+- Final production promotion remains owner-only.
+
+## 17. Evidence
+
+Commit: `results/dual-gpu-ab-2026-12-07/` on branch `qualification/gsq-iq3s-20261207`.
+Issue updates: Helminiak/LLM-Setup #36 and #25.

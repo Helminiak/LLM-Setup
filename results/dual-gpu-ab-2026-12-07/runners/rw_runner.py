@@ -46,8 +46,9 @@ def main():
     ap.add_argument("--port",type=int,required=True); ap.add_argument("--model",required=True)
     ap.add_argument("--label",required=True); ap.add_argument("--out",required=True)
     ap.add_argument("--rep",type=int,default=0); ap.add_argument("--budget",type=int,default=16384)
+    ap.add_argument("--suite",default=FIX)
     a=ap.parse_args()
-    suite=json.load(open(FIX))
+    suite=json.load(open(a.suite))
     rows=[]
     for case in suite:
         body={"model":a.model,"messages":[{"role":"user","content":case["prompt"]}],
@@ -68,7 +69,12 @@ def main():
         ch=dd["choices"][0]; m=ch.get("message") or {}; u=dd.get("usage") or {}
         au=dd.get("timings") or {}
         content=m.get("content") or ""
-        p,n,err=grade(case,content)
+        if case.get("expect_exact") is not None:
+            got = content.strip()
+            ok = (got == case["expect_exact"].strip())
+            p, n, err = int(ok), 1, (None if ok else f"echo mismatch len {len(got)} vs {len(case['expect_exact'])}")
+        else:
+            p,n,err=grade(case,content)
         row={"label":a.label,"rep":a.rep,"case":case["id"],"ok":(p==n),"passed":p,"n":n,
              "grade_error":err,"finish":ch.get("finish_reason"),
              "prompt_tokens":u.get("prompt_tokens"),"completion_tokens":u.get("completion_tokens"),
