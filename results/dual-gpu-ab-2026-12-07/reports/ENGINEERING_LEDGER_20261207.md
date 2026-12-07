@@ -192,3 +192,55 @@ applied to them.
 
 If this were worth pursuing, the right experiment is a set of tasks graded blind by a reviewer on
 maintainability with correctness held fixed — not more of the same pass/fail suites.
+
+## ENG04 — exact integer aggregation, the discriminating task
+
+Built specifically because ENG01–03 were passed by both models and therefore had no discriminating
+power. The task requires `exact_sum`, `exact_sum_squares`, `variance_numerator` and a reduced
+fraction mean over integers up to `10**15`, with "no float" stated explicitly. Validated before use
+by confirming that a float-based implementation fails it by 3 tests (`10**30` squares, the variance
+at `10**15`, and the non-integer rejection) while a correct integer reference passes 21/21.
+
+| | GPU0 — IQ4_XS + Q8 engram | GPU1 — IQ3_S |
+|---|---|---|
+| hidden tests | **21/21** | **21/21** |
+| turns | 9 | 8 |
+| prompt tokens | 145,359 | 220,340 |
+| generation tokens | **3,271** | **15,603** |
+| largest single turn | 1,173 | **11,424** |
+| wall clock | 37 s | 118 s |
+
+**It did not discriminate.** Both models avoided float and computed exactly. That is the useful
+result rather than a disappointment: it locates the earlier `a1_exact` failures precisely. The models
+*can* do exact big-integer arithmetic when the requirement is explicit; `a1_exact` failed because
+nothing in that task signalled that float precision mattered. The defect is in how the requirement
+was communicated, not in the models' arithmetic.
+
+It also produced the fourth cost crossover, in the opposite direction to GPU1's usual advantage — one
+11,424-token turn made GPU1 4.8× more expensive here.
+
+## Four-task totals — the answer to the A/B question
+
+| task | skill | GPU0 | GPU1 | gen tokens GPU0 / GPU1 |
+|---|---|---|---|---|
+| ENG01 | spec → TWAL + aggressor | 21/21 | 21/21 | 19,684 / 8,757 |
+| ENG02 | wire format: framing, CRC32, batching | 17/17 | 17/17 | 8,715 / 11,765 |
+| ENG03 | debug touching-range merge, don't weaken tests | 13/13 | 13/13 | 3,353 / 2,329 |
+| ENG04 | exact integer aggregation, no float | 21/21 | 21/21 | 3,271 / 15,603 |
+| **total** | | **72/72** | **72/72** | **35,023 / 38,454** |
+
+**Both configurations: 72 of 72 acceptance assertions across four tasks, all first-pass, zero
+corrective attempts, zero external assistance.**
+
+Cost ordering by task: GPU1 cheaper, GPU0 cheaper, GPU1 cheaper, GPU0 cheaper. Two each. Totals are
+within 10 % of one another (35.0k vs 38.5k generation tokens) and dominated by single outlier turns
+in both directions (19,684 on GPU0/ENG01; 15,603 on GPU1/ENG04).
+
+**Conclusion, and it is the same one the variance work pointed to:** there is no measurable
+difference in engineering capability between these two configurations on bounded, spec-driven work,
+and no stable difference in token cost. The only difference that repeated across measurement windows
+is throughput — GPU1 decodes ~24 % faster under concurrent load (203.8 vs 163.8 t/s median over
+~4,000 endurance requests).
+
+That is a productivity difference worth having, and it is the one to act on operationally. It is not
+an accuracy difference, and it does not justify promoting either model.
