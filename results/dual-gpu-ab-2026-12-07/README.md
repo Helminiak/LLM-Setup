@@ -219,7 +219,7 @@ Criteria are the reviewer's verbatim intent from issue #25 comment 7450623999. W
 | no silent truncation | **FAIL** — 22, all `a1_exact` at cap | **FAIL** — 24, all `a1_exact` |
 | every self-reported completion true | **FAIL** — 45 false completions | **FAIL** — 42 |
 | GPU memory drift ≤1 GiB (30-min windows) | **PASS** (+0 MiB; 24,224 → 24,224) | **PASS** (+0; 25,238 → 25,238) |
-| swap growth ≤1 GiB | **FAIL** (+1.13 GB, host-shared) | **FAIL** (+1.13 GB, host-shared) |
+| swap growth ≤1 GiB | **FAIL** host-wide (+1.13 GB); **PASS** per-lane (peak 934 MiB) | **FAIL** host-wide; **exceeds at peak** per-lane (2.5 GiB, settles 1 GiB) — §21 |
 | restart ≤60 s with pinned fingerprint | **PASS** (55.7 s, `b1-72a780e`) | **PASS** (19.7 s) |
 | telemetry ≤5 min | **PASS** (max 2.0 min) | **PASS** |
 
@@ -471,6 +471,32 @@ script did not decode the suite's `__b64__` byte arguments, so the byte-oriented
 dicts instead of `bytes`. The validated runner in `runners/suite_runner.py` does decode them. This is
 recorded because the difference between "caching broke correctness" and "my grader was wrong" is
 exactly the kind of conclusion that must not be reported on the first number that appears.
+
+## 21. The swap gate failure, attributed precisely
+
+The gate measures swap growth host-wide against a 1 GiB bound, and it failed at **+1.13 GB**. Per-cgroup
+attribution shows that number is not attributable to the lanes:
+
+| | swap current | swap peak cgroup | `memory.events` |
+|---|---:|---:|---|
+| GPU0 lane (A) | 747 MiB | 934 MiB | max 0, oom_kill 0 |
+| GPU1 lane (B) | 1,024 MiB | **2,514 MiB** | max 0, oom_kill 0 |
+
+Neither lane registered a single memory-pressure event. The host-wide figure is dominated by unrelated
+services: a CPU-only Hindsight extractor model alone holds **10.7 GB** of swap, a Hindsight venv
+process 1.9 GB and an STT service 1.6 GB. The lanes together account for under 2 GB.
+
+Honest reading, which is neither a clean pass nor the original bare fail:
+
+- On **per-lane** accounting A stays inside 1 GiB of swap throughout (peak 934 MiB) — it would pass.
+- B **peaks at 2.5 GiB** and recovers to 1 GiB — it would exceed a per-lane 1 GiB bound at peak, then
+  settle. The plausible driver is its 40.96 GB BF16 n-gram mmap churning under 255 K-token traffic,
+  which is exactly the tradeoff that buys it the larger context.
+- The host-wide metric cannot separate these, so it should not be used to judge a lane.
+
+Recommendation: evaluate this criterion with `memory.swap.current` / `memory.swap.peak` from each
+lane's cgroup, and keep host-wide swap as a separate fleet-health signal. That is a measurement fix,
+not a relaxation — the lane-level numbers are stricter and more informative than the aggregate.
 
 ## 16. Governance notes
 
