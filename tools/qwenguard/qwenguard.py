@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""qwenguard - context-aware reasoning/completion allocator for Qwen4 llama-server.
+
+Sits in front of one llama-server. Before forwarding a chat completion it:
+  1. asks the server for the exact input token count via
+     POST /v1/chat/completions/input_tokens (no estimation, no local tokenising)
+  3. sizes reasoning_budget_tokens and max_tokens from real remaining context
+  4. fails closed (413) when the window cannot hold a meaningful continuation
+  5. logs one JSONL metrics record per request
+
+Transparent for everything else. Never restarts or reconfigures the server.
+"""
+import http.server, json, socketserver, sys, threading, time, urllib.request, urllib.error, os
+
+UPSTREAM = os.environ.get("QG_UPSTREAM", "http://127.0.0.1:18998")
+LISTEN_PORT = int(os.environ.get("QG_PORT", "19099"))
+METRICS = os.environ.get("QG_METRICS", "/home/joe/.local/state/inference-research/qwen4-p0-20261206/qwenguard.jsonl")
+
+
+def log_record(rec):
+    """Append one JSONL metrics record. Never raises into the request path."""
+    try:
+        d = os.path.dirname(METRICS)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        with open(METRICS, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except Exception:
+        pass
+
+RESERVE_ANSWER = int(os.environ.get("QG_RESERVE_ANSWER", "8192"))
+RESERVE_TOOLCALL = int(os.environ.get("QG_RESERVE_TOOLCALL", "1024"))
+MIN_VIABLE = int(os.environ.get("QG_MIN_VIABLE", "256"))
+MAX_REASONING = int(os.environ.get("QG_MAX_REASONING", "16384"))
+MIN_REASONING = int(os.environ.get("QG_MIN_REASONING", "256"))
+MAX_COMPLETION = (int(os.environ["QG_MAX_COMPLETION"])
+                  if os.environ.get("QG_MAX_COMPLETION") else None)  # None = window is the only cap
+
+
+def _post(path, payload, timeout=60):
+    req = urllib.request.Request(
+        UPSTREAM + path, data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def _ctx_size():
+    try:
+        with urllib.request.urlopen(UPSTREAM + "/props", timeout=20) as r:
+            d = json.load(r)
+        n = (d.get("default_generation_settings") or {}).get("n_ctx")
+        if isinstance(n, int) and n > 0:
+            return n
+    except Exception:
+        pass
+    return None
+
+
+def count_prompt_tokens(body):
+    """Exact prompt token count via the worker's own chat-completions counter.
+
+    Uses POST /v1/chat/completions/input_tokens: the server applies the real chat
+    template and counts messages + tools + template kwargs exactly as generation will.
+    Avoids the template/tokenize mismatch of rendering the prompt ourselves.
+    Verified against this build: returns 2310 where usage.prompt_tokens was 2310.
+    """
+    # Forward EVERY template-affecting field, not a hand-picked subset: omitting one
+    # (e.g. reasoning_effort) makes the count disagree with what generation will see.
+    TEMPLATE_AFFECTING = (
+        "messages", "tools", "chat_template_kwargs", "add_generation_prompt",
+        "tool_choice", "reasoning_effort", "enable_thinking", "thinking_budget",
+        "parallel_tool_calls", "response_format",
+    )
+    req = {k: body[k] for k in TEMPLATE_AFFECTING if k in body}
+    if not isinstance(req.get("messages"), list) or not req["messages"]:
+        return None, "no messages"
+    if body.get("model"):
+        req["model"] = body["model"]
+    try:
+        out = _post("/v1/chat/completions/input_tokens", req, timeout=60)
+    except Exception as e:
+        return None, f"input_tokens failed: {e}"
+    n = out.get("input_tokens") if isinstance(out, dict) else None
+    if not isinstance(n, int) or n < 0:
+        return None, "input_tokens returned no count"
+    return n, None
+
+
+import re as _re
+
+INCOMPLETE_REASONS = {"length", "content_filter"}
+
+
+def _mark(fr, ct):
+    """(finish_reason, completion_tokens, incomplete). Missing finish_reason is unknown, not success."""
+    if fr is None:
+        return fr, ct, None
+    return fr, ct, fr in INCOMPLETE_REASONS
+
+
+def _scan_json(obj):
+    try:
+        ch = (obj.get("choices") or [{}])[0]
+        u = obj.get("usage") or {}
+        return _mark(ch.get("finish_reason"), u.get("completion_tokens"))
+    except Exception:
+        return None, None, None
+
+
+def _scan_stream(tail):
+    """Reconstruct finish_reason/completion_tokens from the tail of an SSE stream."""
+    text = tail.decode("utf-8", "ignore")
+    fr = None
+    ct = None
+    for m in _re.finditer(r'"finish_reason"\s*:\s*"([a-z_]+)"', text):
+        fr = m.group(1)
+    for m in _re.finditer(r'"completion_tokens"\s*:\s*(\d+)', text):
+        ct = int(m.group(1))
+    return _mark(fr, ct)
+
+
+import alloc as _alloc
+
+
+def payload_shape(body):
+    """Compact description of a chat-completions payload, enough to diagnose
+    tokeniser/template rejections without storing prompt text.
+
+    Records role sequence, content-part types, image-part count, total text
+    length, tool count and the client's requested max_tokens.
+    """
+    msgs = body.get("messages") or []
+    roles, parts = [], {}
+    n_image = 0
+    text_chars = 0
+    n_lists = 0
+    for m in msgs:
+        if not isinstance(m, dict):
+            continue
+        roles.append(m.get("role"))
+        c = m.get("content")
+        if isinstance(c, list):
+            n_lists += 1
+            for p in c:
+                if isinstance(p, dict):
+                    t = p.get("type") or "unknown"
+                    parts[t] = parts.get(t, 0) + 1
+                    if t in ("image_url", "image", "input_image"):
+                        n_image += 1
+                    if isinstance(p.get("text"), str):
+                        text_chars += len(p["text"])
+                else:
+                    parts["raw"] = parts.get("raw", 0) + 1
+        elif isinstance(c, str):
+            text_chars += len(c)
+    return {"roles": roles, "content_parts": parts, "n_content_lists": n_lists,
+            "n_image_parts": n_image, "text_chars": text_chars,
+            "n_tools": len(body.get("tools") or []),
+            "max_tokens_in": body.get("max_tokens")}
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, payload):
+        data = json.dumps(payload).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _forward(self, body_bytes, streaming):
+        """Proxy upstream. Returns (finish_reason, completion_tokens, incomplete)."""
+        req = urllib.request.Request(UPSTREAM + self.path, data=body_bytes,
+                                     method="POST")
+        req.add_header("Content-Type", "application/json")
+        with urllib.request.urlopen(req, timeout=3600) as r:
+            self.send_response(r.status)
+            ct = r.headers.get("Content-Type", "application/json")
+            self.send_header("Content-Type", ct)
+            if streaming or "event-stream" in ct:
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                tail = b""
+                while True:
+                    chunk = r.read1(65536) if hasattr(r, "read1") else r.read(65536)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    self.wfile.flush()
+                    tail = (tail + chunk)[-8192:]
+                return _scan_stream(tail)
+            data = r.read()
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            try:
+                return _scan_json(json.loads(data))
+            except Exception:
+                return None, None, None
+
+    def _finish(self, action, base, res=None, fin=None):
+        fr, ct, incomplete = fin if fin else (None, None, None)
+        rec = {**base, "action": action, "finish_reason": fr,
+               "completion_tokens": ct, "incomplete": incomplete}
+        if res:
+            rec.update({"reasoning_budget": res.get("reasoning_budget"),
+                        "max_tokens": res.get("max_tokens"),
+                        "answer_space": res.get("answer_space"),
+                        "detail": res.get("detail")})
+        log_record(rec)
+
+    def handle_one_request(self):
+        """Absorb client disconnects. A reset mid-request is normal client behaviour
+        (health probe, cancelled turn), not a server fault - do not dump a traceback."""
+        try:
+            super().handle_one_request()
+        except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+            self.close_connection = True
+
+    def do_GET(self):
+        try:
+            with urllib.request.urlopen(UPSTREAM + self.path, timeout=60) as r:
+                data = r.read()
+                self.send_response(r.status)
+                self.send_header("Content-Type", r.headers.get("Content-Type", "application/json"))
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+        except urllib.error.HTTPError as e:
+            data = e.read()
+            self.send_response(e.code)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        except Exception as e:
+            self._send(502, {"error": f"upstream unavailable: {e}"})
+
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(n) if n else b""
+        if "/chat/completions" not in self.path or "/input_tokens" in self.path:
+            self._safe_forward(raw, False); return
+        try:
+            body = json.loads(raw)
+        except Exception:
+            body = None
+        if not isinstance(body, dict):
+            self._safe_forward(raw, False); return
+
+        streaming = bool(body.get("stream"))
+        requested = body.get("reasoning_budget_tokens")
+        base = {"ts": time.time(), "port": LISTEN_PORT,
+                "requested_reasoning": requested,
+                "has_tools": bool(body.get("tools")), "stream": streaming,
+                "model": body.get("model"),
+                **payload_shape(body)}
+
+        ctx = _ctx_size()
+        prompt_tokens, why = count_prompt_tokens(body)
+        if prompt_tokens is None:
+            # Counting unavailable: do not block inference, but record loudly.
+            base["count_failed"] = why
+            fin = self._safe_forward(raw, streaming)
+            self._finish("passthrough_no_count", base, None, fin)
+            return
+
+        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx})
+        res = _alloc.allocate(ctx, prompt_tokens, requested, bool(body.get("tools")),
+                              reserve_answer=RESERVE_ANSWER, reserve_toolcall=RESERVE_TOOLCALL,
+                              min_reasoning=MIN_VIABLE, max_reasoning=MAX_REASONING,
+                              max_completion=MAX_COMPLETION,
+                              client_max_tokens=body.get("max_tokens"))
+
+        if not res.get("ok"):
+            log_record({**base, "action": "reject", "detail": res.get("detail"),
+                        "incomplete": None})
+            self._send(413, {"error": {"type": "insufficient_context",
+                                       "message": res.get("detail"),
+                                       "hint": "compact or checkpoint the session before continuing"}})
+            return
+
+        body["reasoning_budget_tokens"] = res["reasoning_budget"]
+        body["max_tokens"] = res["max_tokens"]
+        fin = self._safe_forward(json.dumps(body).encode(), streaming)
+        self._finish(res["action"], base, res, fin)
+
+    def _safe_forward(self, body_bytes, streaming):
+        try:
+            return self._forward(body_bytes, streaming)
+        except urllib.error.HTTPError as e:
+            d = e.read(); self.send_response(e.code)
+            self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
+            return None, None, None
+        except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+            return None, None, None
+        except Exception as e:
+            try:
+                self._send(502, {"error": {"type": "upstream_failure", "message": str(e)}})
+            except Exception:
+                pass
+            return None, None, None
+
+
+class Server(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+def main():
+    ctx = _ctx_size()
+    print(f"qwenguard :{LISTEN_PORT} -> {UPSTREAM} ctx={ctx}", flush=True)
+    with Server(("127.0.0.1", LISTEN_PORT), Handler) as srv:
+        srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
