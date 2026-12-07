@@ -52,7 +52,7 @@ def post(lane, payload, timeout=1800):
         content = msg.get("content") or ""
         u = d.get("usage") or {}
         ct = u.get("completion_tokens")
-        return dict(http=200, wall_s=round(wall, 2), finish=ch.get("finish_reason"),
+        return dict(_content=content, http=200, wall_s=round(wall, 2), finish=ch.get("finish_reason"),
                     prompt_tokens=u.get("prompt_tokens"), completion_tokens=ct,
                     content_chars=len(content), has_tool_calls=bool(msg.get("tool_calls")),
                     decode_tps=round(ct / wall, 1) if ct and wall else None)
@@ -93,15 +93,23 @@ def wl_tools(lane):
                                    "required": ["expr"]}}}])
 
 
+NEEDLE = "QX-7741-KM"
+
+
 def wl_long(lane):
-    """Near-context-window retrieval: needles buried in bulk text."""
+    """Near-context-window retrieval: a needle buried in bulk text.
+
+    The runner records whether the needle actually came back. Checking only that the response
+    was non-empty would score a confidently wrong answer as a pass - the exact failure mode this
+    whole exercise exists to detect. (The first 4-hour run did NOT check this; noted in the report.)
+    """
     # ~4 characters per token; build half the budget, then use the body twice.
     target_tokens = int(lane["ctx"] * 0.70)
     target_chars = target_tokens * 4
     unit = "lorem ipsum dolor sit amet consectetur adipiscing elit "
     half = max(1, (target_chars // 2) // len(unit))
     body = unit * half
-    msg = (f"{body}\n\nIMPORTANT: the access code is QX-7741-KM. Remember it.\n\n{body}"
+    msg = (f"{body}\n\nIMPORTANT: the access code is {NEEDLE}. Remember it.\n\n{body}"
            "\n\nWhat is the access code? Reply with it exactly.")
     return dict(messages=[{"role": "user", "content": msg}], max_tokens=4096, temperature=0.0)
 
@@ -122,10 +130,15 @@ def lane_worker(lane, deadline):
         payload["model"] = lane["model"]
         payload["stream"] = False
         r = post(lane, payload)
+        if name == "longctx":
+            r["needle_found"] = (NEEDLE in (r.pop("_content", "") or ""))
         # A pure tool-call turn legitimately carries no assistant text, so "no content"
         # only counts as a failure when there were no tool calls either.
         ok = (r.get("http") == 200 and r.get("finish") in ("stop", "tool_calls")
               and ((r.get("content_chars") or 0) > 0 or r.get("has_tool_calls")))
+        # For the retrieval probe, non-empty output is not enough: the needle must be present.
+        if ok and name == "longctx":
+            ok = r.get("needle_found") is True
         emit(dict(kind="req", lane=lane["name"], workload=name, ok=ok, ts=time.time(), **r))
         time.sleep(1)
 
