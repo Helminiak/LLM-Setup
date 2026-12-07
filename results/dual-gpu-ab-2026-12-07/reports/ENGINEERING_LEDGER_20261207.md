@@ -1,0 +1,66 @@
+# Engineering qualification ledger — 2026-12-07
+
+Real work packages executed by the local workers under the collaborative escalation SOP. Every
+result here is an **independently executed acceptance test**, not a self-report: "the response ended
+with finish_reason=stop" is never treated as completion.
+
+Both workers run behind `qwenguard` (systemd units `qwenguard-gpu0` :19097→:18997 and
+`qwenguard-gpu1` :19098→:18999), so every turn is counted, budgeted and integrity-checked.
+
+## ENG01 — deterministic liquidity + aggressor classification
+
+Spec: implement `twa_resting_liquidity()` and `classify_aggressor()` exactly as specified
+(step-function carry-forward, half-open window, `ValueError` on inverted/non-int bounds,
+price-before-side rule ordering, `None` handling, crossed-book rule precedence).
+
+Acceptance: **21 hidden tests** the workers never saw, derived from the spec and validated against a
+reference implementation before use (two of my own initial expectations were wrong and were fixed —
+a broken fixture would have failed both models for nothing).
+
+| | GPU0 — IQ4_XS + Q8 engram | GPU1 — IQ3_S (new build) |
+|---|---|---|
+| first-pass result | **21/21** | **21/21** |
+| accepted | yes, Level 0 | yes, Level 0 |
+| external assistance | none | none |
+| corrective attempts | 0 | 0 |
+| model turns | 8 | 12 |
+| prompt tokens (total) | 239,331 | 276,209 |
+| **generation tokens (total)** | **19,684** | **8,699** |
+| largest single turn | **15,618** tokens | < 3,000 tokens |
+| tokens per accepted task | 19,684 | 8,699 |
+| wall clock | ~12 min | ~12 min |
+| extra artifacts | own `test_liquidity.py` (7.8 KB) + `check_import.py` | `liquidity.py` only |
+
+Both produced correct, accepted engineering output on the first attempt. The difference is **cost,
+not correctness**: GPU0 spent **2.26×** the generation tokens for the same accepted result, and did
+it in one 15,618-token turn — a single very long generation rather than a series of smaller tool
+steps. That is the concrete explanation for why GPU0 felt slower despite an equal outcome.
+
+Note this is one task. It is evidence of a token-efficiency difference on this workload, not proof
+of a general rule; the earlier suite work also showed the two models trading individual cases.
+
+## WP01 — lane audit receipt (GPU0)
+
+First successful Level-0 worker run of the day, after the 400 regression was fixed.
+
+Acceptance: `verify_lane_audit.py` → 21 live checks, `LANE AUDIT OK 2/2`, exit 0.
+
+The card was written as **consistency invariants** (health, `/v1/models` alias vs `/props`,
+`/proc/<pid>` cgroup, `--ctx-size` read from the real cmdline, cross-lane build parity) rather than a
+snapshot of expected model names. It therefore stayed valid when the lane under it changed, and the
+worker correctly reported the current alias `gsq-iq3s-new-candidate` instead of an older hardcoded
+one. Snapshot-style cards rot; invariant-style cards do not.
+
+## Escalation levels actually used
+
+| level | used | note |
+|---|---|---|
+| 0 — local worker | yes, both models | 2 accepted tasks, 0 corrective attempts |
+| 1 — Codex | yes | 4 review rounds on QwenGuard, found 4 real defects in my own work |
+| 2 — Claude | not yet this session | reserved for the next unresolved defect |
+| 3 — HOLD | not needed yet | — |
+
+Codex's contribution was substantive rather than cosmetic: it caught a large client cap silently
+bypassing a nearly-full context window, a 256-token budget yielding zero answer space, `0`/negative
+budgets being silently replaced with a much larger one, and empty `stop` responses being recorded as
+successful completions. Three of those are in the mission's mandatory control list.
