@@ -127,10 +127,11 @@ def _scan_json(obj):
         msg = ch.get("message") or {}
         content = msg.get("content")
         n = len(content) if isinstance(content, str) else (0 if content is None else 1)
-        return _mark(ch.get("finish_reason"), u.get("completion_tokens"),
-                     n, bool(msg.get("tool_calls")))
+        fr_, ct_, inc_, why_ = _mark(ch.get("finish_reason"), u.get("completion_tokens"),
+                                     n, bool(msg.get("tool_calls")))
+        return fr_, ct_, inc_, why_, n
     except Exception:
-        return None, None, None, None
+        return None, None, None, None, None
 
 
 def _scan_stream(tail, content_chars=None, has_tool_calls=False):
@@ -146,7 +147,8 @@ def _scan_stream(tail, content_chars=None, has_tool_calls=False):
         fr = m.group(1)
     for m in _re.finditer(r'"completion_tokens"\s*:\s*(\d+)', text):
         ct = int(m.group(1))
-    return _mark(fr, ct, content_chars, has_tool_calls)
+    fr_, ct_, inc_, why_ = _mark(fr, ct, content_chars, has_tool_calls)
+    return fr_, ct_, inc_, why_, content_chars
 
 
 _DELTA_CONTENT = _re.compile(r'"content"\s*:\s*"((?:[^"\\]|\\.)*)"')
@@ -316,7 +318,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     self.wfile.flush()
                     _accumulate(chunk, state)
                     tail = (tail + chunk)[-8192:]
-                return _scan_stream(tail, state["chars"], state["tool_calls"])
+                r = _scan_stream(tail, state["chars"], state["tool_calls"])
+                return r
             data = r.read()
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
@@ -324,13 +327,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             try:
                 return _scan_json(json.loads(data))
             except Exception:
-                return None, None, None, None
+                return None, None, None, None, None
 
     def _finish(self, action, base, res=None, fin=None):
-        fr, ct, incomplete, why = fin if fin else (None, None, None, None)
+        fr, ct, incomplete, why, chars = fin if fin else (None, None, None, None, None)
         rec = {**base, "action": action, "finish_reason": fr,
                "completion_tokens": ct, "incomplete": incomplete,
-               "incomplete_reason": why}
+               "incomplete_reason": why,
+               # Streaming responses omit usage unless the client asks for it, so
+               # completion_tokens can legitimately be None. Emitted character count is
+               # always available and is recorded rather than inventing a token number.
+               "emitted_chars": chars}
         if res:
             rec.update({"reasoning_budget": res.get("reasoning_budget"),
                         "max_tokens": res.get("max_tokens"),
@@ -438,15 +445,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except urllib.error.HTTPError as e:
             d = e.read(); self.send_response(e.code)
             self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
-            return None, None, None, None
+            return None, None, None, None, None
         except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
-            return None, None, None, None
+            return None, None, None, None, None
         except Exception as e:
             try:
                 self._send(502, {"error": {"type": "upstream_failure", "message": str(e)}})
             except Exception:
                 pass
-            return None, None, None, None
+            return None, None, None, None, None
 
 
 class Server(socketserver.ThreadingTCPServer):

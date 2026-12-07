@@ -65,45 +65,45 @@ class TestScanJson(unittest.TestCase):
                 "usage": {"completion_tokens": 7}}
 
     def test_empty_content_stop(self):
-        _, _, inc, why = qg._scan_json(self._resp(""))
+        _, _, inc, why, _c = qg._scan_json(self._resp(""))
         self.assertTrue(inc)
         self.assertEqual(why, "empty_final_content")
 
     def test_null_content_stop(self):
-        _, _, inc, why = qg._scan_json(self._resp(None))
+        _, _, inc, why, _c = qg._scan_json(self._resp(None))
         self.assertTrue(inc)
         self.assertEqual(why, "empty_final_content")
 
     def test_normal_content(self):
-        _, _, inc, why = qg._scan_json(self._resp("done"))
+        _, _, inc, why, _c = qg._scan_json(self._resp("done"))
         self.assertFalse(inc)
         self.assertIsNone(why)
 
     def test_tool_call_only_turn(self):
-        _, _, inc, why = qg._scan_json(
+        _, _, inc, why, _c = qg._scan_json(
             self._resp(None, tool_calls=[{"id": "c1", "function": {"name": "f"}}]))
         self.assertFalse(inc)
 
     def test_malformed_payload_is_unknown(self):
-        fr, ct, inc, why = qg._scan_json({"choices": "not-a-list"})
+        fr, ct, inc, why, _c = qg._scan_json({"choices": "not-a-list"})
         self.assertEqual((fr, ct, inc, why), (None, None, None, None))
 
 
 class TestScanStream(unittest.TestCase):
     def test_accumulated_content_then_stop_is_complete(self):
         tail = b'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n'
-        _, _, inc, why = qg._scan_stream(tail, content_chars=120, has_tool_calls=False)
+        _, _, inc, why, _c = qg._scan_stream(tail, content_chars=120, has_tool_calls=False)
         self.assertFalse(inc)
 
     def test_no_content_at_all_is_incomplete(self):
         tail = b'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n'
-        _, _, inc, why = qg._scan_stream(tail, content_chars=0, has_tool_calls=False)
+        _, _, inc, why, _c = qg._scan_stream(tail, content_chars=0, has_tool_calls=False)
         self.assertTrue(inc)
         self.assertEqual(why, "empty_final_content")
 
     def test_length_stream_is_incomplete(self):
         tail = b'data: {"choices":[{"delta":{},"finish_reason":"length"}]}\n\n'
-        _, _, inc, why = qg._scan_stream(tail, content_chars=500, has_tool_calls=False)
+        _, _, inc, why, _c = qg._scan_stream(tail, content_chars=500, has_tool_calls=False)
         self.assertTrue(inc)
         self.assertEqual(why, "finish_reason=length")
 
