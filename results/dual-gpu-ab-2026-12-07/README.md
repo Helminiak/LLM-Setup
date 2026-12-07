@@ -117,7 +117,7 @@ Per-case differences, endurance:
 |---|---|---|---|
 | `a1_exact` | 58/82 (70.7 %) | 64/95 (67.4 %) | instrument defect, both — §5 |
 | `c4_merge_intervals` | 62/82 (75.6 %) | 80/95 (84.2 %) | **real**: adjacency-merging clause missed |
-| `h1_ledger_parse` | 67/82 (81.7 %) | 83/95 (87.4 %) | **real**: `COUNT` and empty-section handling |
+| `h1_ledger_parse` | 67/82 (81.7 %; 83.8 % excluding 2 truncated) | 83/95 (87.4 %) | **real**: `COUNT`, missing sections, format slips |
 | `c3_parse_ts_ns` | 79/82 | 90/95 | real, both minor |
 | `c2_frame_split` | 81/82 | 93/95 | real, both minor |
 | everything else | 82/82 | 95/95 | clean |
@@ -170,11 +170,21 @@ stop with zero truncation:**
 | A | **7/8** (one confident wrong integer: 142857 vs 142879) | 702 – 6,647 |
 | B | **8/8** | 2,680 – 15,548 |
 
-So the honest capability statement is that exact combinatorics sits at roughly **87–100 % for both
-models and the two cannot be ranked at n=8** — the earlier "wrong-integer rate 4.9 % vs 7.4 %"
-derived from truncated endurance runs is superseded by this cleaner measurement and does **not**
-support a claim that either model is more exact. The operating rule is unchanged and non-negotiable:
-exact arithmetic is computed by deterministic code, not asserted by the model.
+**Pooled over every adequate-budget observation (n=20 each, zero truncations):**
+
+| case | A | B |
+|---|---:|---:|
+| `a1_exact` | 18/20 (90.0 %) | **20/20 (100 %)** |
+| `a2` + `h1` + `h2` at adequate budget | **35/36 (97.2 %)** | 33/36 (91.7 %) |
+
+The two models trade cases rather than one dominating: B is cleaner on exact combinatorics, A on the
+ledger/window reductions. Both are too small to rank firmly, and the earlier "wrong-integer rate
+4.9 % vs 7.4 %" derived from truncated endurance runs is superseded. What is unambiguous is the
+operating rule: **exact arithmetic is computed by deterministic code, not asserted by the model.**
+
+**Completion budget is the single most common proximate cause of apparent model failure in this
+mission** — it appeared three separate times: `a1_exact` at the frozen 12,000; `h1` under the
+verification instruction at 8,000; and `a1` still truncating at the mission's own 16,384 floor.
 
 ## 6. GPU crossover — PCIe is not the confounder
 
