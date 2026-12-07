@@ -13,11 +13,13 @@ RESERVE_TOOLCALL = 1024
 MIN_REASONING = 256
 MAX_REASONING = 16384
 MAX_COMPLETION = None  # None = do not impose a cap beyond the remaining window
+MIN_ANSWER = 512       # refuse to return an allocation that cannot emit a usable reply
 
 
 def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
              reserve_answer=None, reserve_toolcall=None, min_reasoning=None,
-             max_reasoning=None, max_completion=None, client_max_tokens=None):
+             max_reasoning=None, max_completion=None, client_max_tokens=None,
+             min_answer=None):
     """Size reasoning and total-generation budget from real remaining context.
 
     Returns {ok, reasoning_budget, max_tokens, answer_space, action, detail}.
@@ -27,6 +29,7 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
     reserve_toolcall = RESERVE_TOOLCALL if reserve_toolcall is None else reserve_toolcall
     min_reasoning = MIN_REASONING if min_reasoning is None else min_reasoning
     max_reasoning = MAX_REASONING if max_reasoning is None else max_reasoning
+    min_answer = MIN_ANSWER if min_answer is None else min_answer
     if not isinstance(ctx, int) or ctx <= 0:
         return {"ok": False, "detail": "unknown context size"}
     if not isinstance(prompt_tokens, int) or prompt_tokens < 0:
@@ -42,18 +45,21 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
     # tokens, so any fixed ceiling below that would truncate work that currently succeeds.
     window_cap = remaining if max_completion is None else min(max_completion, remaining)
 
-    # Two different constraints must not be conflated:
-    #   - window-constrained: the remaining context is the limit, so keep the full answer
-    #     reserve to protect the reply from being starved by thinking.
-    #   - client-constrained: the caller asked for a small budget on purpose. Honour it
-    #     (never raise it) and bound the reserve by that budget, otherwise a legitimate
-    #     short turn (e.g. max_tokens=2048 with 131k of context free) is rejected.
-    client_budget = client_max_tokens if isinstance(client_max_tokens, int) and client_max_tokens > 0 else None
-    if client_budget is not None:
-        max_tokens = min(window_cap, client_budget)
-        reserve = min(reserve, max(0, max_tokens - min_reasoning))
-    else:
-        max_tokens = window_cap
+    # A supplied client budget must be honoured exactly: never raised, never silently
+    # treated as absent. Zero/negative/invalid values are a caller error, not "no cap".
+    if client_max_tokens is not None:
+        if not isinstance(client_max_tokens, int) or isinstance(client_max_tokens, bool) \
+                or client_max_tokens <= 0:
+            return {"ok": False, "detail": f"invalid client max_tokens {client_max_tokens!r}"}
+
+    max_tokens = window_cap if client_max_tokens is None else min(window_cap, client_max_tokens)
+
+    # The answer reserve exists to stop thinking from starving the reply when the WINDOW is
+    # the binding constraint. It must not be applied as a floor on a caller who deliberately
+    # asked for a small turn, and it must not be relaxed just because the caller passed a
+    # large cap that the window itself already overrides.
+    if client_max_tokens is not None and client_max_tokens < reserve + min_reasoning:
+        reserve = max(0, max_tokens - min_reasoning)
 
     reasoning_ceiling = max_tokens - reserve
     if reasoning_ceiling < min_reasoning:
@@ -65,6 +71,12 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
     want = requested_reasoning if isinstance(requested_reasoning, int) else max_reasoning
     reasoning = max(min_reasoning, min(want, max_reasoning, reasoning_ceiling))
     answer_space = max_tokens - reasoning
+    # A "successful" allocation with no room for a reply is a failure, not a pass: the caller
+    # would receive finish_reason=length with empty content. Codex review finding, 2026-12-07.
+    if answer_space < min_answer:
+        return {"ok": False, "detail": (
+            f"no answer space: ctx={ctx} prompt={prompt_tokens} max_tokens={max_tokens} "
+            f"reasoning={reasoning} answer_space={answer_space} min_answer={min_answer}")}
 
     return {"ok": True,
             "reasoning_budget": reasoning,

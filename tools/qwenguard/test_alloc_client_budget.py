@@ -29,10 +29,12 @@ class TestClientBudgetNotRejected(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertIn("insufficient context", r["detail"])
 
-    def test_window_constrained_with_large_client_budget_clamps(self):
+    def test_window_constrained_with_large_client_budget_fails_closed(self):
+        # Corrected after independent review: this originally asserted ok=True, which encoded
+        # the inconsistency that a large client cap could turn window exhaustion into a pass.
         r = allocate(20000, 19000, None, False, client_max_tokens=24576)
-        self.assertTrue(r["ok"], r.get("detail"))
-        self.assertLessEqual(r["max_tokens"], 1000)    # clamped to the window
+        self.assertFalse(r["ok"])
+        self.assertIn("insufficient context", r.get("detail", ""))
 
     def test_no_client_budget_uses_window(self):
         r = allocate(131072, 1000, None, False)
@@ -43,6 +45,45 @@ class TestClientBudgetNotRejected(unittest.TestCase):
         r = allocate(131072, 27, None, True, client_max_tokens=2048)
         self.assertTrue(r["ok"], r.get("detail"))
         self.assertEqual(r["reasoning_budget"] + r["answer_space"], r["max_tokens"])
+
+
+class TestCodexReview20261207(unittest.TestCase):
+    """Regression tests for the three findings in the independent review of fe9a6b9.
+
+    Each case was demonstrated by the reviewer with an executable probe.
+    """
+
+    def test_large_client_cap_does_not_convert_window_exhaustion_into_a_pass(self):
+        # 1000 tokens remain, so the window is the binding constraint. A large client cap must
+        # not relax the answer reserve and turn a fail-closed case into a success.
+        without = allocate(20000, 19000, None, False)
+        with_cap = allocate(20000, 19000, None, False, client_max_tokens=24576)
+        self.assertFalse(without["ok"])
+        self.assertFalse(with_cap["ok"], "large client cap must not bypass window exhaustion")
+
+    def test_no_allocation_with_empty_answer_space(self):
+        # Reasoning must never consume the entire budget: a "successful" allocation that cannot
+        # emit a reply is a failure (would surface as finish_reason=length with empty content).
+        r = allocate(131072, 27, None, False, client_max_tokens=256)
+        self.assertFalse(r["ok"])
+        self.assertIn("no answer space", r.get("detail", ""))
+
+    def test_answer_space_floor_respected_when_accepted(self):
+        r = allocate(131072, 27, None, False, client_max_tokens=2048)
+        self.assertTrue(r["ok"], r.get("detail"))
+        self.assertGreaterEqual(r["answer_space"], 512)
+
+    def test_zero_and_negative_client_caps_are_rejected_not_ignored(self):
+        for bad in (0, -1, -2048, True, "2048", 1.5):
+            r = allocate(131072, 27, None, False, client_max_tokens=bad)
+            self.assertFalse(r["ok"], f"client_max_tokens={bad!r} must be rejected")
+            self.assertIn("invalid client max_tokens", r.get("detail", ""))
+
+    def test_client_cap_is_never_raised(self):
+        for cap in (2048, 4096, 8192, 16384):
+            r = allocate(131072, 27, None, False, client_max_tokens=cap)
+            self.assertTrue(r["ok"], r.get("detail"))
+            self.assertLessEqual(r["max_tokens"], cap)
 
 
 if __name__ == "__main__":
