@@ -382,6 +382,24 @@ not distinguishable from sampling noise; B is at ceiling in both arms. Claiming 
 would be unfounded. A ≥50-repetition arm per condition would detect a 10-point change and is the
 correct next experiment if this path is pursued. Recorded as a bounded negative, not a win.
 
+
+## 19. KV cache precision — q8_0 rejected, f16 stands
+
+Single variable on Model A (`--cache-type-k/v` only), same 15-case subset as the crossover baseline:
+
+| | f16 (current) | q8_0 | delta |
+|---|---:|---:|---:|
+| VRAM resident | 24,082 MiB | 22,724 MiB | **−1,358 MiB** |
+| decode median | 194.7 tok/s | 189.0 tok/s | **−2.9 %** |
+| decode at 123 K context | 163.1 / 165.8 tok/s | 118.7 / 120.0 tok/s | **−27.3 / −27.6 %** |
+| prefill median | 1,227 tok/s | 1,167 tok/s | −4.9 % |
+| quality, 15 cases | 14/15 | 15/15 | not separable (the f16 miss was the stochastic `h1`) |
+
+**Rejected.** q8_0 KV is slower everywhere and severely slower at long context, where dequantisation
+cost exceeds the bandwidth saved on this hardware. The 1.36 GiB it frees is not needed: A already
+runs at 24.1 GB of a 32.6 GB card with 126,943 tokens of demonstrated context. f16 KV restored and
+verified (23,942 MiB, alias `qwen4-iq4xs-q8engram-gpu0-qualification`).
+
 ## 16. Governance notes
 
 - The loaded DR100 policy bundle (profile `2062d542…`, control `a8f866a`) mandates DR100
