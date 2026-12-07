@@ -107,11 +107,18 @@ Plus WP01 (lane audit receipt): 21 live checks, `LANE AUDIT OK 2/2`.
 attempts, zero Codex/Claude intervention.** That is the fleet-productivity headline: the local models
 did not need the escalation ladder for ordinary bounded engineering work.
 
+**Read that as "both models can do this work", not as a success rate.** It is one run of three tasks
+per model. The lanes sample at `temp 1.0` with no seed, and a control experiment showed the same
+model and config scoring 4/4, then 0/4, then 4/4 five times on one assertion set, with token cost
+varying 3.1× for the identical prompt (`reports/SAMPLING_VARIANCE_20261207.md`). Reliability has not
+been measured; only capability on one draw each.
+
 ## 8. IQ3_S vs IQ3_XXS
 
 Single-variable (same upstream revision, same everything else):
 
-- real-world suite: **both 9/9 cases, 31/31 assertions**, identical per-case
+- real-world suite: **both 9/9 cases, 31/31 assertions**, identical per-case — but single runs,
+  and see the variance caveat: one draw each cannot establish equality, only failure to separate
 - deterministic suite: tied 14/16 deterministic cases (the 17th is rubric-pending), differing only on two, and re-running them removed one
   difference (`h1` came back 10/10 for IQ3_S) and left the other as a single unrepeated observation
   (`v1_digit` vision)

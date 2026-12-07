@@ -139,7 +139,14 @@ The provided test file is hashed (`7a09aa85…`) and the hidden suite asserts it
 | **total** | | **51/51** | **51/51** | **31,752 / 22,851** |
 
 **Both configurations: 51 of 51 acceptance assertions, 100 % first-pass, zero corrective attempts,
-zero external assistance, on three distinct real engineering tasks.** Nothing needed Codex or
+zero external assistance, on three distinct real engineering tasks.**
+
+**Scope of that claim:** one run per task per model. These are structural tasks (produce a file that
+passes a hidden suite), so they are far more robust to sampling than single-shot Q&A — a correct
+implementation passes regardless of the token path taken to it. But they are still single draws, and
+a control experiment on the same lanes showed a frozen-suite case going 4/4 → 0/4 → 4/4×5 with 3.1×
+token spread on identical input (`SAMPLING_VARIANCE_20261207.md`). "Both models can do this work" is
+supported. A success *rate* is not. Nothing needed Codex or
 Claude. That is the strongest statement the data supports, and it is a genuinely good result for
 both lanes.
 
