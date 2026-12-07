@@ -85,3 +85,8 @@ QUALIFIED · APPROVED FOR PRODUCTION · DEPLOYED · REJECTED · HOLD.
 2. Independent review of the guard controls by Codex / Claude.
 3. Engineering acceptance re-run at interval close.
 4. Owner authorisation for any promotion.
+
+Dispatch tick (`scripts/kanban_dispatch_tick.sh`): **not installed**, no timer enabled. When run it
+serialises ticks with `flock` and re-checks the qualification lease immediately before dispatch; it
+cannot stop a dispatch that is already in flight when a lease is created. See
+`tools/qwenguard/README.md`.

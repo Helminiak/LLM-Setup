@@ -135,32 +135,127 @@ def _scan_json(obj):
 
 
 def _scan_stream(tail, content_chars=None, has_tool_calls=False):
-    """Reconstruct finish_reason/completion_tokens from the tail of an SSE stream.
+    """finish_reason/completion_tokens from a complete SSE byte sequence, parsed event by event.
 
-    content_chars/has_tool_calls must be accumulated over the WHOLE stream by the caller:
-    the tail is capped at 8 KiB, so a long answer would otherwise look empty.
+    Uses the same event parser as the live handler (_accumulate). content_chars/has_tool_calls are
+    supplied by the caller, which accumulated them over the whole stream.
     """
-    text = tail.decode("utf-8", "ignore")
-    fr = None
-    ct = None
-    for m in _re.finditer(r'"finish_reason"\s*:\s*"([a-z_]+)"', text):
-        fr = m.group(1)
-    for m in _re.finditer(r'"completion_tokens"\s*:\s*(\d+)', text):
-        ct = int(m.group(1))
-    fr_, ct_, inc_, why_ = _mark(fr, ct, content_chars, has_tool_calls)
+    st = _new_stream_state()
+    _accumulate(tail, st)
+    _accumulate_finish(st)
+    fr_, ct_, inc_, why_ = _mark(st["finish_reason"], st["completion_tokens"],
+                                 content_chars, has_tool_calls)
     return fr_, ct_, inc_, why_, content_chars
 
 
-_DELTA_CONTENT = _re.compile(r'"content"\s*:\s*"((?:[^"\\]|\\.)*)"')
+# Largest single SSE event we will buffer while looking for its terminating blank line. A real
+# chat-completions delta is a few hundred bytes; anything past this is not a stream we can score.
+MAX_SSE_EVENT_BYTES = 16 * 1024 * 1024
+
+
+def _new_stream_state():
+    return {"chars": 0, "tool_calls": False, "finish_reason": None,
+            "completion_tokens": None, "_buf": b"", "_data": [], "overflow": False}
+
+
+def _apply_event(data_lines, state):
+    """Score one complete SSE event: parse its JSON and count only what the payload means."""
+    if not data_lines:
+        return
+    payload = "\n".join(data_lines).strip()
+    if not payload or payload == "[DONE]":
+        return
+    try:
+        obj = json.loads(payload)
+    except Exception:
+        return
+    if not isinstance(obj, dict):
+        return
+    u = obj.get("usage")
+    if isinstance(u, dict) and isinstance(u.get("completion_tokens"), int):
+        state["completion_tokens"] = u["completion_tokens"]
+    choices = obj.get("choices")
+    if not isinstance(choices, list):
+        return
+    for ch in choices:
+        if not isinstance(ch, dict):
+            continue
+        fr = ch.get("finish_reason")
+        if isinstance(fr, str) and fr:
+            state["finish_reason"] = fr
+        for key in ("delta", "message"):
+            d = ch.get(key)
+            if not isinstance(d, dict):
+                continue
+            c = d.get("content")
+            if isinstance(c, str):
+                state["chars"] += len(c)          # decoded text, not escaped JSON bytes
+            tc = d.get("tool_calls")
+            if isinstance(tc, list) and len(tc) > 0:  # "tool_calls": [] is not a tool call
+                state["tool_calls"] = True
+
+
+def _feed_line(line, state):
+    if line.endswith(b"\r"):
+        line = line[:-1]
+    if not line:                                   # blank line terminates the event
+        _apply_event(state["_data"], state)
+        state["_data"] = []
+        return
+    if line.startswith(b":"):                      # SSE comment
+        return
+    text = line.decode("utf-8", "replace")         # a complete line: no split multibyte sequence
+    field, _, value = text.partition(":")
+    if field == "data":
+        state["_data"].append(value[1:] if value.startswith(" ") else value)
 
 
 def _accumulate(chunk, state):
-    """Count emitted content characters and tool calls across stream chunks."""
-    d = chunk.decode("utf-8", "ignore")
-    if '"tool_calls"' in d:
-        state["tool_calls"] = True
-    for m in _DELTA_CONTENT.finditer(d):
-        state["chars"] += len(m.group(1))
+    """Score streamed output independently of transport chunk boundaries.
+
+    Bytes are buffered and only complete lines are decoded, so a chunk boundary inside a JSON
+    escape, a multibyte UTF-8 sequence or a JSON string cannot change the count. Each complete
+    SSE event is parsed as JSON; content is counted as decoded text and a tool call is recorded
+    only for a non-empty tool_calls array.
+    """
+    if "_buf" not in state:
+        for k, v in _new_stream_state().items():
+            state.setdefault(k, v)
+    buf = state["_buf"] + chunk
+    while True:
+        i = buf.find(b"\n")
+        if i < 0:
+            break
+        _feed_line(buf[:i], state)
+        buf = buf[i + 1:]
+    if len(buf) > MAX_SSE_EVENT_BYTES:
+        state["overflow"] = True
+        buf = b""
+    state["_buf"] = buf
+
+
+def _accumulate_finish(state):
+    """Flush a final event the upstream did not terminate with a blank line."""
+    if "_buf" not in state:
+        for k, v in _new_stream_state().items():
+            state.setdefault(k, v)
+    if state["_buf"]:
+        _feed_line(state["_buf"], state)
+        state["_buf"] = b""
+    _apply_event(state["_data"], state)
+    state["_data"] = []
+
+
+def _stream_result(state):
+    """(finish_reason, completion_tokens, incomplete, why, emitted_chars) for a scored stream.
+
+    If an event overflowed the buffer, content length is unobservable and is reported as None so
+    no incompleteness is invented.
+    """
+    chars = None if state.get("overflow") else state["chars"]
+    fr_, ct_, inc_, why_ = _mark(state["finish_reason"], state["completion_tokens"],
+                                 chars, state["tool_calls"])
+    return fr_, ct_, inc_, why_, chars
 
 
 import alloc as _alloc
@@ -224,6 +319,11 @@ def sanitise_special_tokens(body):
                     if isinstance(part, dict) and isinstance(part.get("text"), str):
                         part["text"] = fix(part["text"])
     return body, n
+
+
+def _serialise(body):
+    """The one serialisation used for every forwarded chat-completions body."""
+    return json.dumps(body).encode()
 
 
 def _dump_failed(body_bytes, code):
@@ -308,8 +408,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if streaming or "event-stream" in ct:
                 self.send_header("Cache-Control", "no-cache")
                 self.end_headers()
-                tail = b""
-                state = {"chars": 0, "tool_calls": False}
+                state = _new_stream_state()
                 while True:
                     chunk = r.read1(65536) if hasattr(r, "read1") else r.read(65536)
                     if not chunk:
@@ -317,9 +416,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     self.wfile.write(chunk)
                     self.wfile.flush()
                     _accumulate(chunk, state)
-                    tail = (tail + chunk)[-8192:]
-                r = _scan_stream(tail, state["chars"], state["tool_calls"])
-                return r
+                _accumulate_finish(state)
+                return _stream_result(state)
             data = r.read()
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
@@ -413,9 +511,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         ctx = _ctx_size()
         prompt_tokens, why = count_prompt_tokens(body)
         if prompt_tokens is None:
-            # Counting unavailable: do not block inference, but record loudly.
+            # Counting unavailable: do not block inference, but record loudly. Forward the
+            # SANITISED body, never `raw`: the original bytes still carry <|image_pad|> and
+            # media markers and would reproduce the upstream 400 on exactly this path.
             base["count_failed"] = why
-            fin = self._safe_forward(raw, streaming)
+            fin = self._safe_forward(_serialise(body), streaming)
             self._finish("passthrough_no_count", base, None, fin)
             return
 
@@ -436,7 +536,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
         body["reasoning_budget_tokens"] = res["reasoning_budget"]
         body["max_tokens"] = res["max_tokens"]
-        fin = self._safe_forward(json.dumps(body).encode(), streaming)
+        fin = self._safe_forward(_serialise(body), streaming)
         self._finish(res["action"], base, res, fin)
 
     def _safe_forward(self, body_bytes, streaming):

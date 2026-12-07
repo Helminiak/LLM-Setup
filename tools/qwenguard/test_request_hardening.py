@@ -21,7 +21,10 @@ class TestContentLengthHandling(unittest.TestCase):
     def setUpClass(cls):
         # A guard pointed at a port with nothing listening: any accepted request will fail
         # upstream, but header validation happens first, which is what we are testing.
-        os.environ["QG_UPSTREAM"] = "http://127.0.0.1:59999"
+        # QG_UPSTREAM is read at import, so setting the env var here has no effect: patch the
+        # module constant, otherwise the missing-Content-Length case reaches the live lane.
+        cls._saved_upstream = qg.UPSTREAM
+        qg.UPSTREAM = "http://127.0.0.1:59999"
         cls.srv = qg.Server(("127.0.0.1", 0), qg.Handler)
         cls.port = cls.srv.server_address[1]
         import threading
@@ -32,6 +35,7 @@ class TestContentLengthHandling(unittest.TestCase):
     def tearDownClass(cls):
         cls.srv.shutdown()
         cls.srv.server_close()
+        qg.UPSTREAM = cls._saved_upstream
 
     def _raw_post(self, headers, body=b""):
         s = socket.create_connection(("127.0.0.1", self.port), timeout=5)

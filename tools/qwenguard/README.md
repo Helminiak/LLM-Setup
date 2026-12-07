@@ -70,7 +70,8 @@ build: `2310 == usage.prompt_tokens`; `38 == 38`.
 
 ## Policy choice
 
-- Tokenizer/template failure → passthrough unchanged and logged loudly (availability): breaking
+- Tokenizer/template failure → passthrough of the sanitised body, no budget enforcement, logged
+  loudly (availability): breaking
   inference on a transient upstream hiccup is worse than skipping one enforcement.
 - Insufficient context → fail closed (the whole point).
 - Negotiation failure (`input_tokens` unreachable) → passthrough with `count_failed` recorded, never
@@ -82,11 +83,13 @@ QG_UPSTREAM=http://127.0.0.1:18998 QG_PORT=19099 python3 qwenguard.py
 ```
 
 ## Tests
+From the repository root (isolated mode, every file is a discoverable unittest module):
 ```
-python3 -m unittest test_alloc test_alloc_client_budget test_payload_shape \
-    test_incomplete_detection test_token_injection test_stream_replay \
-    test_metrics_concurrency test_request_hardening
+/usr/bin/python3 -I -m unittest discover -s tools/qwenguard -p 'test_*.py'
 ```
+`test_alloc.py` and `test_stream_replay.py` also still run standalone (`python3 test_alloc.py`) and
+exit non-zero on failure. No test contacts a live lane: the hardening test points the module at a
+dead port, and the dispatch-tick test uses a fake `hermes` and a temporary state directory.
 Verified against the real server: guard computed `prompt_tokens=2310`, llama-server reported
 `usage.prompt_tokens == 2310` (exact), answer returned, `finish=stop`.
 
@@ -158,8 +161,21 @@ bytes) and contained two things that llama.cpp's tokeniser treats as structure:
 <__media_H__>    ->  (media:H)       # hash preserved, so evidence is not destroyed
 ```
 
-The **system prompt and tool schemas are never rewritten** — Hermes owns those. Every metrics record
-carries `special_tokens_escaped`.
+The **system prompt, tool schemas and assistant `tool_calls` objects are never rewritten** — Hermes
+owns those. Every metrics record carries `special_tokens_escaped`.
+
+**The escape is lossy for literal text.** Message content that legitimately contains `<|x|>` (for
+example a user pasting a chat template, or source code that documents special tokens) reaches the
+model as `<\|x\|>`, and `<__media_H__>` as `(media:H)`. The rewrite is not reversed on the way
+back, and a string that was already written as `<\|x\|>` is indistinguishable afterwards from one
+the guard escaped. This is deliberate: text in a message must never be able to become a control
+token. Special-token strings inside tool-call *arguments* are left untouched by the same rule that
+keeps tool-call objects byte-identical.
+
+**The sanitised body is forwarded on every path**, including when the token counter fails
+(`passthrough_no_count`). An earlier revision forwarded the original request bytes on that path, so
+the 400 reappeared whenever `input_tokens` was unavailable (review finding, PR #42;
+`test_count_failure_forward.py`).
 
 Proof, replaying the exact rejected payload (`replay_rejected_payload.py`):
 
@@ -171,8 +187,14 @@ guard  :19097 (fix)    : http=200  finish=tool_calls prompt_tokens=24930
 ### 4. Empty final responses no longer count as successful turns
 
 `finish_reason=stop` with no content and no tool call is recorded `incomplete`,
-reason `empty_final_content`. Content length is accumulated over the **whole** stream, because the
-SSE tail is capped at 8 KiB and a long answer would otherwise look empty. A pure tool-call turn
+reason `empty_final_content`. Content length is accumulated over the **whole** stream.
+
+Streams are scored independently of transport chunking: bytes are buffered, split on SSE line and
+event boundaries, and each complete `data:` payload is parsed as JSON. `emitted_chars` counts
+decoded content characters (`"\u00e9\n"` is 2, not 8), a tool call is recorded only for a non-empty
+`tool_calls` array (`"tool_calls": []` is not a call), and a `"content"` key inside tool-call
+arguments is not counted. `test_stream_scoring.py` checks every case at every single split point,
+including mid-escape and mid-multibyte splits. A pure tool-call turn
 legitimately carries no text and stays complete. `finish_reason=length` / `content_filter` are
 incomplete; a missing `finish_reason` is unknown, never success.
 
@@ -189,3 +211,18 @@ incomplete; a missing `finish_reason` is unknown, never success.
 It does not restart or reconfigure the server, does not touch model files, and does not enforce
 anything when it cannot count tokens — in that case it forwards and records `count_failed` so the
 gap is visible rather than hidden.
+
+## Kanban dispatch tick (`scripts/kanban_dispatch_tick.sh`)
+
+Not installed by this repository; no timer is enabled. When run, it:
+
+- takes a non-blocking `flock` on `$QG_STATE_DIR/dispatch-tick.flock`, so overlapping ticks skip
+  (the kernel drops the lock if a tick dies, so there is no stale-lock state; child commands run
+  with the lock fd closed);
+- checks the qualification lease at start **and again immediately before dispatch**;
+- dispatches only when the ready listing succeeded and produced one validated count > 0;
+- runs every command under `timeout`, always exits 0, and logs one line per SKIP/DISPATCH.
+
+It does **not** guarantee that qualification cannot be disturbed: a lease created while `dispatch`
+is already running cannot stop that dispatch. A qualification harness that needs certainty should
+create the lease and then acquire the same flock (blocking) before freezing.
