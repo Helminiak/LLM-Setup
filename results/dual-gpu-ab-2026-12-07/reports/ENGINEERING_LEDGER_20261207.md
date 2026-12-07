@@ -244,3 +244,36 @@ is throughput — GPU1 decodes ~24 % faster under concurrent load (203.8 vs 163.
 
 That is a productivity difference worth having, and it is the one to act on operationally. It is not
 an accuracy difference, and it does not justify promoting either model.
+
+## Reliability: ten graded runs per model, all passed
+
+The four-task result above was one draw per task. Repeated to ten graded runs per model
+(`runners/grade_rounds.py`, every run graded by the hidden suite, not self-reported):
+
+| worker | graded runs | fully passed | assertions | wall clock |
+|---|---|---|---|---|
+| GPU0 IQ4_XS + Q8 engram | 10 | **10 (100 %)** | 198 | 37–137 s, median ~110 s |
+| GPU1 IQ3_S | 10 | **10 (100 %)** | 198 | 22–262 s, median ~110 s |
+
+Composition per worker: ENG01 ×5, ENG04 ×3, ENG02 ×1, ENG03 ×1.
+
+**396 acceptance assertions, zero failures, zero corrective attempts, zero escalation.**
+
+Two things this establishes that the single-draw table could not:
+
+1. **Reliability on bounded engineering work is high for both.** 10/10 fully-passing runs gives a 95 %
+   lower confidence bound around 72 % on the per-run pass probability — not proof of perfection, but
+   far from the "one lucky draw" concern.
+2. **Wall-clock is not a discriminator.** The spread runs 22 s to **262 s** across runs of the same
+   task on the same model — a 12× range, larger than any difference between the two models. Any
+   "accepted tasks per hour" figure from a handful of runs would be measuring scheduler noise.
+
+This is the strongest statement the data supports, and it is a good result for both lanes.
+
+### What remains unmeasured
+
+- Reliability at `temp 0` (deterministic mode) was not run; the fleet operates at `temp 1.0`.
+- The IQ3_XXS reliability comparison was not completed in this window (the frozen-suite comparison
+  stands: one draw each, no separation).
+- Cost per accepted task across the ten runs was not aggregated; the per-task crossovers make it
+  likely to be a wash, but that is an expectation, not a measurement.
