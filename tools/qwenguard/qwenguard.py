@@ -167,6 +167,7 @@ import alloc as _alloc
 # rejected request can be inspected offline. Off by default; this is diagnostic, not a log of
 # normal traffic. Needed because "Failed to tokenize prompt" is otherwise undebuggable.
 DUMP_ON_FAIL = os.environ.get("QG_DUMP_ON_FAIL") or None
+MAX_BODY_BYTES = int(os.environ.get("QG_MAX_BODY_BYTES", str(64 * 1024 * 1024)))
 
 # Literal special-token strings that must never travel as ordinary text. llama.cpp renders the
 # chat template and then tokenises; a string like "<|image_pad|>" appearing inside a TOOL RESULT
@@ -364,7 +365,23 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(502, {"error": f"upstream unavailable: {e}"})
 
     def do_POST(self):
-        n = int(self.headers.get("Content-Length") or 0)
+        # Parse defensively: a malformed or hostile Content-Length must not raise into the
+        # request path, and an unbounded value must not be read into memory. 64 MiB is far
+        # above any legitimate 262k-token prompt (those arrive as ~1-4 MiB of JSON).
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except (TypeError, ValueError):
+            self._send(411, {"error": {"type": "bad_request",
+                                      "message": "invalid Content-Length"}})
+            return
+        if n < 0:
+            self._send(411, {"error": {"type": "bad_request",
+                                      "message": "negative Content-Length"}})
+            return
+        if n > MAX_BODY_BYTES:
+            self._send(413, {"error": {"type": "payload_too_large",
+                                      "message": f"request body {n} exceeds {MAX_BODY_BYTES}"}})
+            return
         raw = self.rfile.read(n) if n else b""
         if "/chat/completions" not in self.path or "/input_tokens" in self.path:
             self._safe_forward(raw, False); return
