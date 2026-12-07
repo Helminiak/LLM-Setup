@@ -133,7 +133,11 @@ def _has_tool_calls(msg):
     agree with it instead of using bare truthiness.
     """
     tc = (msg or {}).get("tool_calls")
-    return isinstance(tc, list) and len(tc) > 0
+    if not isinstance(tc, list):
+        return False
+    # A non-empty list is not enough: [[]], [{}], ["x"] are malformed, not tool calls. Require at
+    # least one non-empty dict, which is what a real call looks like.
+    return any(isinstance(x, dict) and bool(x) for x in tc)
 
 
 def _mark(fr, ct, content_chars=None, has_tool_calls=False):
@@ -165,17 +169,20 @@ def _content_len(content):
     an empty array look like one character of output, which is how a blank response could be scored
     complete.
     """
+    # Whitespace is not an answer. A model that returns " \n" with finish_reason=stop has emitted
+    # nothing substantive, and counting the raw length let that pass as a completed turn - a
+    # false-complete path independent of the empty-content case.
     if isinstance(content, str):
-        return len(content)
+        return len(content.strip())
     if isinstance(content, list):
         total = 0
         for part in content:
             if isinstance(part, str):
-                total += len(part)
+                total += len(part.strip())
             elif isinstance(part, dict):
                 t = part.get("text")
                 if isinstance(t, str):
-                    total += len(t)
+                    total += len(t.strip())
         return total
     return 0
 
@@ -300,8 +307,8 @@ def _apply_event(data_lines, state):
             c = d.get("content")
             if isinstance(c, str):
                 state["chars"] += len(c)          # decoded text, not escaped JSON bytes
-            tc = d.get("tool_calls")
-            if isinstance(tc, list) and len(tc) > 0:  # "tool_calls": [] is not a tool call
+            # Same rule as the JSON path: a non-empty list of empty/malformed members is not a call.
+            if _has_tool_calls(d):
                 state["tool_calls"] = True
 
 

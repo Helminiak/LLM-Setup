@@ -95,7 +95,36 @@ class TestMalformedToolCalls(unittest.TestCase):
         fr, ct, inc, why, n = scan([{"finish_reason": "stop",
                                      "message": {"content": None,
                                                  "tool_calls": [{"id": "1", "type": "function"}]}}])
-        self.assertFalse(inc, "a genuine non-empty tool_calls list is a complete turn")
+        # assertIs, not assertFalse: assertFalse also passes for None ("unknown"), which would let a
+        # regression that downgraded complete to unknown slip through.
+        self.assertIs(inc, False, "a genuine non-empty tool_calls list is a verified complete turn")
+
+    def test_malformed_members_of_a_nonempty_list(self):
+        for bad in ([[]], [{}], ["x"], [None]):
+            fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                         "message": {"content": None, "tool_calls": bad}}])
+            self.assertIs(inc, True,
+                          "tool_calls=%r contains no real call and must be treated as empty output"
+                          % (bad,))
+
+
+class TestWhitespaceIsNotContent(unittest.TestCase):
+    """Review round 5: whitespace-only text had positive length, so it passed as complete."""
+
+    def test_whitespace_only_string_is_incomplete(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop", "message": {"content": " \n\t "}}])
+        self.assertIs(inc, True, "whitespace is not an answer")
+        self.assertEqual(why, "empty_final_content")
+
+    def test_whitespace_only_text_parts_are_incomplete(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                     "message": {"content": [{"type": "text", "text": "  \n "}]}}])
+        self.assertIs(inc, True)
+
+    def test_real_text_with_surrounding_whitespace_is_complete(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                     "message": {"content": "  answer  "}}])
+        self.assertIs(inc, False)
 
 
 class TestSanitiseStillWorks(unittest.TestCase):
