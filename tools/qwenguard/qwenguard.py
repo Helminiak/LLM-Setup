@@ -17,14 +17,25 @@ LISTEN_PORT = int(os.environ.get("QG_PORT", "19099"))
 METRICS = os.environ.get("QG_METRICS", "/home/joe/.local/state/inference-research/qwen4-p0-20261206/qwenguard.jsonl")
 
 
+_METRICS_LOCK = threading.Lock()
+
+
 def log_record(rec):
-    """Append one JSONL metrics record. Never raises into the request path."""
+    """Append one JSONL metrics record. Never raises into the request path.
+
+    The server is a ThreadingTCPServer, so concurrent requests can reach this at the same time.
+    Held under a lock: a torn line in the metrics file would silently destroy the evidence this
+    whole control exists to produce, and that failure would look like missing telemetry rather
+    than a bug. See test_metrics_concurrency.py.
+    """
     try:
         d = os.path.dirname(METRICS)
         if d:
             os.makedirs(d, exist_ok=True)
-        with open(METRICS, "a") as f:
-            f.write(json.dumps(rec) + "\n")
+        line = json.dumps(rec) + "\n"
+        with _METRICS_LOCK:
+            with open(METRICS, "a") as f:
+                f.write(line)
     except Exception:
         pass
 
