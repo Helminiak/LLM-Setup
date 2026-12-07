@@ -120,16 +120,55 @@ def _mark(fr, ct, content_chars=None, has_tool_calls=False):
     return fr, ct, False, None
 
 
+def _content_len(content):
+    """Substantive text length of a message content field.
+
+    A list of parts is the multimodal form. len(list) is NOT its character count: an empty list is
+    zero content, and a list of empty text parts is also zero content. Counting the list itself made
+    an empty array look like one character of output, which is how a blank response could be scored
+    complete.
+    """
+    if isinstance(content, str):
+        return len(content)
+    if isinstance(content, list):
+        total = 0
+        for part in content:
+            if isinstance(part, str):
+                total += len(part)
+            elif isinstance(part, dict):
+                t = part.get("text")
+                if isinstance(t, str):
+                    total += len(t)
+        return total
+    return 0
+
+
 def _scan_json(obj):
     try:
-        ch = (obj.get("choices") or [{}])[0]
         u = obj.get("usage") or {}
-        msg = ch.get("message") or {}
-        content = msg.get("content")
-        n = len(content) if isinstance(content, str) else (0 if content is None else 1)
-        fr_, ct_, inc_, why_ = _mark(ch.get("finish_reason"), u.get("completion_tokens"),
-                                     n, bool(msg.get("tool_calls")))
-        return fr_, ct_, inc_, why_, n
+        choices = obj.get("choices") or [{}]
+        # Inspect every choice, not only the first: a truncated later choice is still a truncated
+        # response, and grading only choices[0] would report success for it.
+        worst = None
+        n_out = 0
+        for ch in choices:
+            msg = ch.get("message") or {}
+            n = _content_len(msg.get("content"))
+            # A refusal is a substantive answer even though content is null.
+            if msg.get("refusal"):
+                n = max(n, len(str(msg.get("refusal"))))
+            n_out = max(n_out, n)
+            fr_, ct_, inc_, why_ = _mark(ch.get("finish_reason"), u.get("completion_tokens"),
+                                         n, bool(msg.get("tool_calls")))
+            if inc_ and worst is None:
+                worst = (fr_, ct_, inc_, why_)
+        if worst is not None:
+            fr_, ct_, inc_, why_ = worst
+        else:
+            fr_, ct_, inc_, why_ = _mark(choices[0].get("finish_reason"),
+                                         u.get("completion_tokens"), n_out,
+                                         bool((choices[0].get("message") or {}).get("tool_calls")))
+        return fr_, ct_, inc_, why_, n_out
     except Exception:
         return None, None, None, None, None
 

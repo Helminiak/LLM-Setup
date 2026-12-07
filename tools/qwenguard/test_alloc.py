@@ -12,30 +12,27 @@ allocation are therefore:
     reasoning_budget >= min_reasoning (256)
 A turn is refused only when fewer than MIN_ANSWER tokens can be reserved for the reply.
 """
-import os
 import sys
-import unittest
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from alloc import allocate
 
 CTX = 131072
 RESERVE_A = 8192
 RESERVE_T = 1024
-fails = []
 
 
-def check(name, cond, detail=""):
-    if cond:
-        print(f"PASS {name}")
-    else:
-        print(f"FAIL {name} :: {detail}")
-        fails.append(name)
+def main():
+    """Run the allocation invariant checks; return a process exit code."""
+    fails = []
 
 
-def run_checks():
-    """Run every allocation check; returns the list of failed check names."""
-    del fails[:]
+    def check(name, cond, detail=""):
+        if cond:
+            print(f"PASS {name}")
+        else:
+            print(f"FAIL {name} :: {detail}")
+            fails.append(name)
+
+
     # 1. ordinary: reasoning honoured, answer space >= reserve
     r = allocate(CTX, 10_000, 16384, has_tools=True)
     check("ordinary/ok", r["ok"] is True, r)
@@ -115,17 +112,14 @@ def run_checks():
     # 11. unknown context refused
     check("unknown_ctx/refused", allocate(None, 1000, 16384, False)["ok"] is False)
     check("bad_prompt_count/refused", allocate(CTX, -1, 16384, False)["ok"] is False)
-    return list(fails)
 
-
-class TestAllocationBoundaries(unittest.TestCase):
-    def test_all_allocation_checks_pass(self):
-        failed = run_checks()
-        self.assertEqual(failed, [], f"failed checks: {failed}")
+    print()
+    print(f"{len(fails)} failure(s)" if fails else "ALL ALLOCATION TESTS PASSED")
+    return 1 if fails else 0
 
 
 if __name__ == "__main__":
-    failed = run_checks()
-    print()
-    print(f"{len(failed)} failure(s)" if failed else "ALL ALLOCATION TESTS PASSED")
-    sys.exit(1 if failed else 0)
+    # Only execute when run as a script. Executing at import time made
+    # `python -m unittest test_alloc <others>` exit during import with status 0, so every later
+    # module was silently skipped while the command still looked green.
+    sys.exit(main())
