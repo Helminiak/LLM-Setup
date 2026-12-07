@@ -15,9 +15,26 @@ normalised patterns.
 | `models/loras/kvlink_glue_dpo_v4_nomoe.gguf` | 424 | 16 (100 tensors) and 8 (112) | 16.0 | 1.000 and 2.000 | 0 |
 | `models/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf` | 500 | 32 | 64.0 | 2.000 | 0 |
 
-## KVLink Glue DPO v4 (nomoe) — name-compatible
+## Exact-target result (authoritative)
 
-All 11 target modules exist in the base, including the `hc_attn_*` tensors, which are real
+The first version of this note matched **normalised** names (`blk.<n>.` collapsed to `blk.N.`),
+which is not the rule llama.cpp applies. llama.cpp resolves each exact numbered target and fails
+the adapter load on a missing one, so the check was redone against all 911 base tensor names.
+
+    base: 911 exact tensor names, blocks 0..40 (41 blocks)
+
+    KVLink Glue DPO v4   212 distinct exact targets, 212 present, 0 missing
+    Pi/Hermes concise    250 distinct exact targets, 190 present, 60 missing
+                         missing: attn_gate.weight x30, attn_qkv.weight x30, across 30 of 41 blocks
+
+The normalised check gave KVLink 11/11 and Pi 8/10 and named only two missing modules; the exact
+check shows the Pi adapter misses 60 individual tensors. Both say "cannot be applied whole", but
+only the exact numbers say how much would be silently dropped, and a loader that skipped rather
+than failed would drop a quarter of it.
+
+## KVLink Glue DPO v4 (nomoe) — name-compatible, exactly
+
+All 212 targets resolve. That includes the `hc_attn_*` tensors, which are real
 (`blk.N.hc_attn_down_inject.weight`, `blk.N.hc_attn_up.weight`, `blk.N.hc_attn_norm.weight`,
 and the `hc_ffn_*` family).
 
@@ -36,9 +53,10 @@ Two things matter before it is loaded:
 
 `general.name = Qwen/Qwen4-35B-A3B`, architecture matches, rank 32 / alpha 64 / scale 2.000.
 
-**Two of ten target modules do not exist in the base artifact:**
+**60 of its 250 exact targets do not exist in the base artifact:**
 
-    absent: blk.N.attn_qkv.weight      absent: blk.N.attn_gate.weight
+    absent: blk.<n>.attn_qkv.weight   (30 blocks)
+    absent: blk.<n>.attn_gate.weight  (30 blocks)
 
 The base carries the **fused** `blk.N.attn_qkv_gate.weight` instead. The adapter was trained
 against an unfused Qwen4 layout; this GGUF build fused those two projections. The other eight
@@ -68,8 +86,10 @@ the routed experts.
 
 ## Not yet determined
 
-- Whether llama.cpp's LoRA loader hard-fails or silently skips an unmatched target. This needs a
-  bounded load test on an idle lane, which is not available during the frozen interval.
+- Whether **this fork** hard-fails or silently skips an unmatched target. Upstream llama.cpp
+  validates every target and fails the load (llama-adapter.cpp, reviewed 2026-12-07), but the
+  installed `build-sm120` is a Qwen4 fork and its behaviour is unverified. A bounded load test on
+  an idle lane is required; none is available during the frozen interval.
 - Whether either adapter's `general.name`/base metadata pins an exact base revision. KVLink
   declares no base model at all beyond the architecture, so its provenance rests on the
   publisher, not on the file.

@@ -87,29 +87,51 @@ def cmdline(pid):
         return []
 
 
-def argv_value(argv, flag):
-    """Return the EFFECTIVE value of `flag`, i.e. the LAST occurrence.
+# llama.cpp accepts short aliases for several launch flags. Checking only the long spelling
+# is a false-pass path: `-b 1` sets the same option as `--batch-size 1`.
+ALIASES = {
+    "--batch-size": ["-b"],
+    "--ubatch-size": ["-ub"],
+    "--ctx-size": ["-c"],
+    "--flash-attn": ["-fa"],
+    "--parallel": ["-np"],
+}
 
-    CLI parsers take the last occurrence, so checking the first one is a false-pass path:
-    `--batch-size 2048 --batch-size 1` would verify as 2048. Also report duplicates so the
-    caller can reject them.
+
+def _spellings(flag):
+    return [flag] + ALIASES.get(flag, [])
+
+
+def argv_value(argv, flag):
+    """Return the EFFECTIVE value of `flag` (last occurrence, across all its aliases).
+
+    CLI parsers take the last occurrence, so checking the first is a false-pass path:
+    `--batch-size 2048 --batch-size 1` would verify as 2048. Aliases count as the same flag.
     """
     hits = []
     for i, a in enumerate(argv):
-        if a == flag:
-            if i + 1 < len(argv):
-                hits.append(argv[i + 1])
-        elif a.startswith(flag + "="):
-            hits.append(a.split("=", 1)[1])
+        for sp in _spellings(flag):
+            if a == sp:
+                if i + 1 < len(argv):
+                    hits.append(argv[i + 1])
+                break
+            if a.startswith(sp + "="):
+                hits.append(a.split("=", 1)[1])
+                break
     return (hits[-1] if hits else None), len(hits)
 
 
 def argv_count(argv, flag):
     n = 0
     for a in argv:
-        if a == flag or a.startswith(flag + "="):
+        if any(a == sp or a.startswith(sp + "=") for sp in _spellings(flag)):
             n += 1
     return n
+
+
+def argv_present(argv, flag):
+    """True if a boolean flag appears in any spelling."""
+    return any(a == sp for sp in _spellings(flag) for a in argv)
 
 
 def proc_environ(pid):
@@ -205,7 +227,13 @@ def main():
         results.append(("serving.pid", "PASS", str(pid)))
         try:
             exe = os.path.realpath(f"/proc/{pid}/exe")
-            exe_sha = sha256(exe)
+            # Hash through the live descriptor: hashing the resolved pathname would follow a
+            # file replaced on disk after the process started.
+            h = hashlib.sha256()
+            with open(f"/proc/{pid}/exe", "rb") as fx:
+                for chunk in iter(lambda: fx.read(4 << 20), b""):
+                    h.update(chunk)
+            exe_sha = h.hexdigest()
         except (OSError, PermissionError) as e:
             exe, exe_sha = None, None
             chk("serving.exe.readable", False, f"{exe or f'/proc/{pid}/exe'}: {e}")
@@ -254,7 +282,14 @@ def main():
             ("split_mode", av("--split-mode"), "none"),
             ("device", av("--device"), "CUDA0"),
             ("ngl", av("-ngl"), "999"),
+            ("fit", av("--fit"), "off"),
+            ("reasoning_effort", av("--reasoning-effort"), "xhigh"),
+            ("alias", av("--alias"), m["service"].get("alias", av("--alias"))),
         ]
+        # boolean flags carry no value, so they are checked by presence
+        chk("argv.no_context_shift", argv_present(argv, "--no-context-shift"),
+            "missing --no-context-shift: prompt cache can shift context under you")
+        chk("argv.jinja", argv_present(argv, "--jinja"), "missing --jinja")
         for name, got, want in expect:
             chk(f"argv.{name}", got == want, f"{got!r} vs {want!r}")
 
@@ -265,7 +300,9 @@ def main():
         chk("argv.no_duplicate_flags", not dup, f"duplicated: {dup}" if dup else "")
 
         # an adapter must not appear when the baseline declares none
-        lora_flags = [f for f in ("--lora", "--lora-scaled", "--control-vector") if argv_count(argv, f)]
+        lora_flags = [f for f in ("--lora", "--lora-scaled", "--control-vector",
+                                  "--control-vector-scaled", "--control-vector-layer-range")
+                      if argv_count(argv, f)]
         if not eff.get("lora"):
             chk("argv.no_unapproved_adapter", not lora_flags, f"found {lora_flags}" if lora_flags else "")
         else:
@@ -286,7 +323,9 @@ def main():
         # silently OOM-killed this model was "readable" too.
         limits = cgroup_limits(pid) if pid else []
         if not limits:
-            results.append(("cgroup.memory_max", "WARN", "unreadable"))
+            # Absence of evidence is not evidence of headroom. An unreadable hierarchy could be
+            # hiding exactly the 4 GiB cap that OOM-killed this model before.
+            chk("cgroup.readable", False, "cannot read any memory.max in the cgroup hierarchy")
         else:
             nearest_path, nearest = limits[0]
             floor_gib = 8  # sustained ~240K-token traffic needs ~8 GiB
@@ -298,6 +337,42 @@ def main():
                         if v != "max" and (v.isdigit() and int(v) < floor_gib * 1024**3)]
             chk("cgroup.ancestors_not_stricter", not stricter, f"{stricter}" if stricter else "")
 
+
+    # ---- 3b. artifacts must be the ones this process actually maps ---------
+    # Hashing a file on disk says nothing about what a running process loaded. Compare the
+    # mapped inode for each artifact against the inode on disk.
+    if pid and os.path.exists(f"/proc/{pid}/maps"):
+        try:
+            maps = open(f"/proc/{pid}/maps").read()
+        except OSError:
+            maps = ""
+        for key, spec in m["model"]["files"].items():
+            path = spec["path"]
+            try:
+                ino = os.stat(path).st_ino
+            except OSError:
+                continue
+            mapped = any(str(ino) in line for line in maps.splitlines())
+            if key == "mmproj" and not mapped:
+                # The vision projector is read into memory and closed during load; it is not
+                # expected in maps. Runtime evidence for it is the advertised capability.
+                caps = []
+                try:
+                    with urllib.request.urlopen(
+                            f"http://127.0.0.1:{a.port}/v1/models", timeout=8) as r:
+                        doc = json.loads(r.read())
+                    # llama.cpp reports capabilities on its own model objects, not on data[]
+                    for holder in (doc.get("models") or [{}])[0], (doc.get("data") or [{}])[0]:
+                        caps += list(holder.get("capabilities") or [])
+                except Exception:
+                    pass
+                caps = [str(c).lower() for c in caps]
+                chk("mmproj.vision_capability", any(c in caps for c in ("multimodal", "vision")),
+                    f"mmproj is not mapped (normal) and capabilities={caps}")
+            else:
+                chk(f"mapped.{key}", mapped,
+                    f"inode {ino} of {os.path.basename(path)} "
+                    f"{'found' if mapped else 'NOT found'} in /proc/{pid}/maps")
 
     # ---- 4. live sampler contract ------------------------------------------
     p = props(a.port)
@@ -337,6 +412,11 @@ def main():
     if fails:
         print(f"RESULT: FAIL  ({len(fails)} checks failed, {len(warns)} warnings)")
         return 1
+    if a.allow_pid_mismatch:
+        # An explicit identity exception is never a clean pass, whatever else verified.
+        print(f"RESULT: EXCEPTION  binary identity was waived by --allow-pid-mismatch "
+              f"({len(warns)} warnings); this is not a verification of the recorded binary")
+        return 3
     if skips:
         print(f"RESULT: PARTIAL  artifact hashes not verified ({len(skips)}); "
               f"re-run with --rehash for a full verdict. {len(warns)} warnings")

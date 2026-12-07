@@ -1,6 +1,6 @@
 {
  "manifest_id": "BASE-GSQ-001",
- "manifest_version": "1.1.0",
+ "manifest_version": "1.1.2",
  "kind": "immutable-engineering-baseline",
  "frozen_utc": "2026-12-07T22:10:00+00:00",
  "frozen_et": "2026-12-07T17:10:00-05:00",
@@ -44,13 +44,14 @@
      "completeness_evidence": {
       "gguf_version": 3,
       "n_tensors": 911,
-      "n_kv": 68,
-      "split_kv_keys_present": [],
-      "split_kv_keys_note": "llama.cpp writes split.no/split.count only for sharded artifacts; none are present, so this file declares no multi-part model",
-      "architecture": "qwen4exp",
-      "bytes_match_full_model": true,
-      "load_evidence": "this exact inode is loaded and serving 262144 context with vision and MTP depth 2 on :18999 as of 2026-12-07T22:20Z",
-      "method": "GGUF header read on host + live /props on the serving process"
+      "split_no": 0,
+      "split_count": 2,
+      "split_tensors_count": 912,
+      "engram_split_no": 1,
+      "engram_tensor": "per_layer_token_embd.weight",
+      "note": "The artifact IS a two-part split, and both parts are present: shard 0 carries the 911 foundation tensors, shard 1 is the engram table (1 tensor, per_layer_token_embd.weight) supplied via --ple. 911 + 1 = 912 = split.tensors.count. An earlier version of this record claimed 'no split keys present'; that was wrong and came from scanning only the first 2 MB of the header, where the split keys sit after the large tokenizer arrays.",
+      "verified_by": "GGUF header read with tools/gguf_inspect.py on both files, plus live /props on the serving process",
+      "no_second_foundation_shard_needed": true
      }
     }
    },
@@ -157,7 +158,8 @@
   ],
   "env": {
    "CUDA_VISIBLE_DEVICES": "1"
-  }
+  },
+  "argv_contract_note": "The verifier asserts this full set, not a subset: model, --ple, --mmproj, --alias, --ctx-size, cache-type-k/v, --flash-attn, --spec-type, --spec-draft-n-max, --batch-size, --ubatch-size, --parallel, --split-mode, --device, -ngl, --fit off, --no-context-shift, --reasoning-effort xhigh, --repeat-penalty, --repeat-last-n, and the absence of any adapter. Short aliases (-b, -ub, -c, -fa, -np) are canonicalised before comparison, because a duplicate expressed through an alias is the same defect."
  },
  "configuration": {
   "context": 262144,
@@ -242,7 +244,8 @@
   "worker_profile": "gsq-worker-gpu1 (base_url http://127.0.0.1:19098/v1, default_model gsq-iq3s-candidate)",
   "MemoryMax_observed": "infinity",
   "MemoryMax_proposed_relaunch": "16G memory and 16G swap, enforced by launch.sh",
-  "MemoryMax_note": "The lane that produced the frozen measurements ran unbounded. The relaunch path deliberately imposes 16G after a 4 GiB worker-scope cgroup silently OOM-killed this model. Observed and proposed are different on purpose and must not be quoted interchangeably."
+  "MemoryMax_note": "The lane that produced the frozen measurements ran unbounded. The relaunch path deliberately imposes 16G after a 4 GiB worker-scope cgroup silently OOM-killed this model. Observed and proposed are different on purpose and must not be quoted interchangeably.",
+  "alias": "gsq-iq3s-candidate"
  },
  "rollback": {
   "target": "IQ4_XS reference configuration (recoverable, not the experiment comparator)",
@@ -324,6 +327,13 @@
    "detail": "the previous verify.sh hashed the binary on disk and read /props, but never linked either to the listening pid, and never checked argv. A correct binary on disk with a differently configured process could PASS.",
    "impact": "false confidence in configuration identity",
    "disposition": "fixed: verify.py resolves the pid from the port, hashes /proc/<pid>/exe, and asserts the argv contract"
+  },
+  {
+   "id": "DIV-06",
+   "item": "wrong completeness evidence in v1.1.1",
+   "detail": "The record claimed no split.* keys were present. The file declares split.count=2, split.no=0, split.tensors.count=912, and the engram file declares split.no=1 with the single per_layer_token_embd tensor. The claim came from a 2 MB substring scan; the keys sit after the tokenizer arrays.",
+   "impact": "the both-parts-present conclusion was right, the stated evidence was false",
+   "disposition": "fixed in v1.1.2 with per-file header reads of both parts"
   }
  ],
  "qualification_interval": {
@@ -340,7 +350,7 @@
   "excluded_run": "the 1.07 h 13:06-14:10 run is explicitly NOT counted",
   "grading": "post-run, at interval close; no retroactive gate changes"
  },
- "revision_note": "v1.1.0 corrects defects found by independent review (Codex, MacBook Air, codex-cli 0.174.0, 2026-12-07): stale MANIFEST.sha256 after a launcher edit, a verifier that checked files on disk rather than the serving process, an unqualified PASS when hashes were skipped, a grader whose denominator collapsed on a crash, a test suite that could not tell HALF-EVEN from HALF-UP, an unarchived rollback dependency, and unlabelled provenance.",
+ "revision_note": "v1.1.0 corrects defects found by independent review (Codex, MacBook Air, codex-cli 0.174.0, 2026-12-07): stale MANIFEST.sha256 after a launcher edit, a verifier that checked files on disk rather than the serving process, an unqualified PASS when hashes were skipped, a grader whose denominator collapsed on a crash, a test suite that could not tell HALF-EVEN from HALF-UP, an unarchived rollback dependency, and unlabelled provenance. v1.1.2 corrects a false completeness assertion (split keys), records the verified 911+1=912 split structure, and extends the argv contract to the full frozen flag set.",
  "record_chronology": "This record was written mid-interval at 17:10 ET, after the qualification started at 15:56:26 ET. The interval start is taken from the first record in the ledger, not from the time this file was written. Writing this file did not alter either lane.",
  "archived_dependencies": {
   "units/qwen4-lane-gpu0-nvme.service": "1032d0c4f5d37baaade671fdb8864ef2561951bc1c61b8b54f88c37785ad92e5",
