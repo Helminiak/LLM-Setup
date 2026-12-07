@@ -4,31 +4,30 @@
 Usage: python3 -I bench_basalt.py LABEL OUTFILE [INTENDED_CONFIG_JSON]
 All inference goes to http://127.0.0.1:8080 (Llama Swap). Nothing here talks to the engine directly.
 
-Revision R1 (2026-12-07). The historical results in ../results were produced by the
+Revision R2 (2026-12-07). The historical results in ../results were produced by the
 earlier revision, whose checks were weak substring/key predicates applied to output
 truncated to 160 characters. Those results are predicate passes only; see README.
 This revision, for future runs:
 - stores the full response text, finish_reason, usage and raw timings per run;
 - requires finish_reason == "stop" (truncated answers fail);
 - checks the exact JSON contract (keys, types and values, no surrounding prose);
-- checks the reasoning answer as the first stated clock time, rejecting negation and
-  stray clock times;
-- checks merge_intervals by behaviour, using a constrained evaluator: the code must pass
-  a static AST allowlist (no imports, no dunder/private attributes, only allowlisted
-  builtins), then runs in a separate `python3 -I -S` process with an empty environment,
-  a temporary working directory, CPU/memory/file-size/fd/process rlimits, a wall timeout
-  and a reduced builtins table. This is a constrained evaluator, not an OS sandbox
-  (no network or filesystem namespace isolation); code outside the allowlist is never
-  executed and fails closed.
+- checks the reasoning answer with a LIMITED lexical predicate (first stated clock time
+  must be 12:00, no retraction of it, no stray clock times); it is not a proof of
+  correctness;
+- checks the coding answer STRUCTURALLY ONLY: one extractable code block, exactly one
+  top-level merge_intervals definition, allowlisted syntax and names. Candidate code is
+  NEVER executed and coding behaviour is recorded as UNVERIFIED. Automatic execution of
+  model-generated code was removed in R2 because an in-process or child-process runner
+  without filesystem/network isolation is not an established security boundary;
 - may record the intended config file (sha256 + content). That is the INTENDED config;
   it is not proof of the effective engine configuration.
 """
-import ast, datetime, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import ast, datetime, hashlib, json, re, subprocess, sys, time, urllib.request
 
 GATEWAY = "http://127.0.0.1:8080/v1/chat/completions"
 MODEL = "basalt-deepseek-v41"
 TEMP = 0
-HARNESS_REVISION = "R1-2026-12-07"
+HARNESS_REVISION = "R2-2026-12-07"
 
 # ---------------------------------------------------------------- structured JSON
 
@@ -64,6 +63,11 @@ def check_structured(text):
 
 _TIME = re.compile(r"\b(\d{1,2}):(\d{2})(?:\s*([ap])\.?\s*m\.?\b)?|\b(noon|midday|midnight)\b", re.I)
 _NEG = re.compile(r"\b(not|never|no|isn't|wasn't|won't|doesn't|cannot|can't|wrong|incorrect|false)\b|n't\b", re.I)
+# A retraction of the stated catch-up time, within a bounded window around it.
+_RETRACT = re.compile(r"\b(?:is|was)\s+(?:not\s+)?(?:incorrect|wrong|false)"
+                      r"|\bnot\s+(?:at\s+)?12:00\b|\bisn't\s+12:00\b|\bno,\s*it\s+isn't\b", re.I)
+# A retraction statement placed after the time (e.g. "12:00. That is incorrect.").
+_TRAILING_RETRACT = re.compile(r"(?:incorrect|wrong|false|not\s+the\s+answer)", re.I)
 _PROMPT_TIMES = {(9, 0), (10, 0)}
 
 
@@ -80,6 +84,7 @@ def _to_24h(m):
 
 
 def check_reasoning(text):
+    """LIMITED lexical answer predicate. It is not a proof of correctness."""
     times = list(_TIME.finditer(text))
     if not times:
         return False, "no clock time stated"
@@ -91,25 +96,18 @@ def check_reasoning(text):
     sentence = text[start:min(ends) if ends else len(text)]
     if _NEG.search(sentence):
         return False, "answer sentence negates or disputes 12:00"
+    # Retraction stated inside a bounded window around the time, including the sentence
+    # that follows it ("12:00. That answer is incorrect.").
+    lo, hi = max(0, first.start() - 60), min(len(text), first.end() + 90)
+    if _RETRACT.search(text[lo:hi]) or _TRAILING_RETRACT.search(text[first.end():hi]):
+        return False, "answer retracts or disputes 12:00"
     stray = sorted({m.group(0) for m in times[1:] if _to_24h(m) not in _PROMPT_TIMES | {(12, 0)}})
     if stray:
         return False, "other clock times stated: %s" % stray
-    return True, "first stated time 12:00, no negation, no stray times"
+    return True, "limited predicate: first stated time 12:00, no negation, no stray times"
 
 
-# ---------------------------------------------------------------- coding (behavioural)
-
-MERGE_CASES = [
-    ([], []),
-    ([[1, 3], [2, 6], [8, 10], [15, 18]], [[1, 6], [8, 10], [15, 18]]),
-    ([[1, 4], [4, 5]], [[1, 5]]),                      # closed intervals touch -> merge
-    ([[8, 10], [1, 3], [2, 6]], [[1, 6], [8, 10]]),    # unsorted input
-    ([[1, 10], [2, 3], [4, 5]], [[1, 10]]),            # nested
-    ([[5, 5]], [[5, 5]]),                              # single point
-    ([[1, 2], [3, 4]], [[1, 2], [3, 4]]),              # adjacent but disjoint
-    ([[-5, -1], [-3, 2], [10, 11]], [[-5, 2], [10, 11]]),
-    ([[2, 3], [2, 3]], [[2, 3]]),                      # duplicates
-]
+# ---------------------------------------------------------------- coding (structural only)
 
 _ALLOWED_BUILTINS = ("sorted", "len", "list", "tuple", "max", "min", "range", "enumerate",
                      "abs", "isinstance", "int", "float", "bool", "reversed", "zip", "any", "all",
@@ -126,6 +124,10 @@ _ALLOWED_NODES = (
 _ALLOWED_METHODS = {"append", "sort", "extend", "pop", "copy", "insert", "index", "count", "items",
                     "keys", "values", "get"}
 _TYPING_NAMES = {"List", "Tuple", "Sequence", "Iterable", "Optional", "Any"}
+# Names that must never be introduced as parameters or bindings by a candidate answer.
+_DENY_NAMES = {"open", "eval", "exec", "compile", "input", "getattr", "setattr", "delattr",
+               "globals", "locals", "vars", "__import__", "breakpoint", "type", "super",
+               "object", "memoryview", "help", "exit", "quit"}
 
 
 def _parse_without_typing_imports(code):
@@ -150,6 +152,17 @@ def static_check(code):
     defs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "merge_intervals"]
     if len(defs) != 1:
         return "exactly one top-level def merge_intervals required"
+    for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]:
+        if fn.name.startswith("_"):
+            return "function name not allowed: %s" % fn.name
+        a = fn.args
+        for arg in a.args + a.kwonlyargs + a.posonlyargs + [x for x in (a.vararg, a.kwarg) if x]:
+            if arg.arg.startswith("_") or arg.arg in _ALLOWED_BUILTINS or arg.arg in _DENY_NAMES:
+                return "parameter name not allowed: %s" % arg.arg
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            if node.id in _DENY_NAMES:
+                return "bound name not allowed: %s" % node.id
     for n in tree.body:
         if not isinstance(n, (ast.FunctionDef, ast.Expr)) or (
                 isinstance(n, ast.Expr) and not isinstance(n.value, ast.Constant)):
@@ -178,38 +191,6 @@ def static_check(code):
     return None
 
 
-_RUNNER = r"""
-import json, sys
-spec = json.loads(sys.stdin.read())
-allowed = spec["builtins"]
-src_builtins = __builtins__ if isinstance(__builtins__, dict) else vars(__builtins__)
-safe = {k: src_builtins[k] for k in allowed}
-g = {"__builtins__": safe}
-for t in spec["typing"]:
-    g[t] = list
-exec(compile(spec["code"], "<candidate>", "exec"), g)
-f = g["merge_intervals"]
-out = []
-for args, _ in spec["cases"]:
-    try:
-        r = f([list(x) for x in args])
-        out.append({"ok": True, "value": [list(x) for x in r]})
-    except Exception as e:
-        out.append({"ok": False, "error": type(e).__name__})
-sys.stdout.write(json.dumps(out))
-"""
-
-
-def _limits():
-    import resource
-    resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
-    resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
-    resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
-    resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    os.setsid()
-
-
 def extract_code(text):
     t = text.strip()
     blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", t, re.S)
@@ -218,35 +199,22 @@ def extract_code(text):
     return t
 
 
-def check_coding(text, timeout=10):
+def check_coding(text):
+    """Structural check only. Candidate code is NEVER executed.
+
+    R2 removed behavioural evaluation of model-generated code: executing it in-process,
+    or in a child process without filesystem/network namespace isolation, is not an
+    established security boundary. Coding BEHAVIOUR is therefore UNVERIFIED; this
+    predicate only reports that an answer is well formed and within the allowlist.
+    """
     code = extract_code(text)
     if code is None:
         return False, "multiple code blocks; ambiguous"
     reason = static_check(code)
     if reason:
-        return False, "not executed (static allowlist): " + reason
-    code = ast.unparse(_parse_without_typing_imports(code))
-    spec = json.dumps({"code": code, "cases": MERGE_CASES, "builtins": list(_ALLOWED_BUILTINS),
-                       "typing": sorted(_TYPING_NAMES)})
-    with tempfile.TemporaryDirectory(prefix="basalt-eval-") as wd:
-        try:
-            r = subprocess.run([sys.executable, "-I", "-S", "-c", _RUNNER], input=spec, text=True,
-                               capture_output=True, timeout=timeout, cwd=wd, env={},
-                               preexec_fn=_limits)
-        except subprocess.TimeoutExpired:
-            return False, "evaluator timeout"
-    if r.returncode != 0:
-        return False, "evaluator exit %d: %s" % (r.returncode, r.stderr.strip().splitlines()[-1:] or "")
-    try:
-        got = json.loads(r.stdout)
-    except ValueError:
-        return False, "evaluator produced no result"
-    for (args, want), res in zip(MERGE_CASES, got):
-        if not res.get("ok"):
-            return False, "raised %s on %s" % (res.get("error"), args)
-        if res["value"] != want:
-            return False, "merge_intervals(%s) -> %s, expected %s" % (args, res["value"], want)
-    return True, "%d behavioural cases pass" % len(MERGE_CASES)
+        return False, "coding structure rejected: " + reason
+    return True, ("structural only: single merge_intervals definition, allowlisted syntax; "
+                  "coding behaviour UNVERIFIED (code not executed)")
 
 
 # ---------------------------------------------------------------- fixtures
@@ -255,7 +223,8 @@ FIXTURES = [
     {
         "id": "coding",
         "prompt": "Write a Python function merge_intervals(intervals) that merges overlapping closed intervals and returns them sorted. Output only code.",
-        # Historical runs used 200 and every coding answer stopped at the cap (finish by length).
+        # Historical runs used 200 tokens and every coding answer reached that cap; whether it
+        # finished by length was not recorded. This revision allows 512 and requires stop.
         "max_tokens": 512,
         "check": check_coding,
     },
@@ -319,7 +288,8 @@ def call(prompt, max_tokens):
 
 
 def intended_config(path):
-    data = open(path, "rb").read()
+    with open(path, "rb") as fh:
+        data = fh.read()
     return {"path": path, "sha256": hashlib.sha256(data).hexdigest(), "content": json.loads(data),
             "note": "intended config file only; not proof of effective engine arguments"}
 

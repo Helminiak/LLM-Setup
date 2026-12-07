@@ -23,7 +23,7 @@ Fixtures: coding (merge_intervals, 200 tokens), structured JSON (96 tokens), rea
 | B speculation --spec 3 | 9/9 | 31.66 | 24.5-41.7 | 466.3 | 368 | 910 | some avg10=0.00 avg60=0.06 avg300=0.04 |
 | C RAM reserve 6144 (spec default) | 9/9 | 30.90 | 23.7-36.7 | 413.3 | 3358 | 338 | some avg10=1.60 avg60=0.80 avg300=0.24 |
 
-## Correctness status of the historical results (corrected 2026-12-07, PR #29 review R1)
+## Correctness status of the historical results (corrected 2026-12-07, PR #29 reviews R1-R2)
 
 The JSON files in `results/` are kept exactly as recorded. Their `correct` field comes from the earlier harness revision, whose checks were weak predicates:
 
@@ -36,9 +36,9 @@ The historical runs also kept only the first 160 characters of output and no `fi
 - **Historical 9/9 per candidate (27/27) = predicate passes only.** Coding behaviour is **UNVERIFIED**. Structured and reasoning answers are also unverified against the strict checks. None of these runs is relabelled as failed.
 - Decode, prefill and swap measurements are unaffected by this correction. An independent recomputation from the JSON gives mean decode tok/s of A 31.05556, B 31.65556 and C 30.90000.
 
-The harness (`bench/bench_basalt.py`, revision R1-2026-12-07) is fixed for future runs only. It stores the full response text, `finish_reason`, usage and raw timings, and requires `finish_reason == "stop"`. It checks the exact JSON contract (keys, types and values, no prose). It checks the reasoning answer as the first stated clock time, with no negation and no stray times. It checks `merge_intervals` by behaviour on 9 cases (empty, overlap, touching closed intervals, unsorted, nested, point, disjoint, negative, duplicates).
+The harness (`bench/bench_basalt.py`, revision R2-2026-12-07) is fixed for future runs only. It stores the full response text, `finish_reason`, usage and raw timings, and requires `finish_reason == "stop"`, so a truncated answer fails. It checks the exact JSON contract (keys, types and values, no prose). It checks the reasoning answer with a **limited lexical predicate**: the first stated clock time must be 12:00, with no retraction of it and no stray clock times. That predicate is not a proof of correctness.
 
-Code runs only after a static AST allowlist check (no imports, attributes outside an allowlist, dunder names or non-allowlisted builtins). It then runs in a separate `python3 -I -S` process with an empty environment, a temporary working directory, CPU, memory, file-size and fd rlimits, a wall timeout and reduced builtins. This is a constrained evaluator, not an OS sandbox: code outside the allowlist is never executed and fails closed. The coding fixture's `max_tokens` is raised from 200 to 512 so answers are not structurally truncated. Offline tests are in `tests/`. No new benchmark was run for this correction.
+Coding answers are checked **structurally only**: one extractable code block, exactly one top-level `merge_intervals` definition, allowlisted syntax and names, and no builtin-shadowing or dunder bindings. Candidate code is **never executed**, so coding behaviour is recorded as UNVERIFIED. R2 removed the earlier behavioural evaluator: running model-generated code in-process, or in a child process without filesystem/network isolation, is not an established security boundary. The coding fixture's `max_tokens` is raised from 200 to 512 so answers are not structurally truncated. Offline tests are in `tests/`. No new benchmark was run for these corrections.
 
 ## Findings
 

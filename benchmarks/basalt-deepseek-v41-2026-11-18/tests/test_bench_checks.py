@@ -3,6 +3,7 @@
 Importing the module performs no network or host calls; only check functions are exercised.
 """
 import importlib.util, json, unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +63,13 @@ class Reasoning(unittest.TestCase):
         self.assertTrue(self.ok("At 12:00 PM. The gap of 60 km closes at 30 km/h in 2 hours."))
         self.assertTrue(self.ok("Noon. Gap 60 km / 30 km/h = 2 h after 10:00."))
 
+    def test_explicit_retraction_after_time_fails(self):
+        # R1 review LOW: "12:00. That answer is incorrect." was accepted.
+        self.assertFalse(self.ok("12:00. That answer is incorrect."))
+        self.assertFalse(self.ok("12:00. That is wrong; it is 13:00."))
+        self.assertFalse(self.ok("The catch-up time is 12:00, which is incorrect."))
+        self.assertTrue(self.ok("12:00. The second train closes the 60 km gap in two hours."))
+
     def test_denial_and_wrong_fail(self):
         self.assertFalse(self.ok("It is not 12:00; the second train catches up at 13:00."))
         self.assertFalse(self.ok("12:00 is wrong. It catches up at 13:00."))
@@ -76,35 +84,60 @@ class Reasoning(unittest.TestCase):
 
 
 class Coding(unittest.TestCase):
+    """Coding answers are checked STRUCTURALLY only; candidate code is never executed."""
+
     def ok(self, t):
         return bb.check_coding(t)
 
-    def test_correct_passes(self):
-        r = self.ok(GOOD_CODE)
-        self.assertTrue(r[0], r[1])
+    def test_good_code_passes_but_is_labelled_unverified(self):
+        ok, detail = self.ok(GOOD_CODE)
+        self.assertTrue(ok, detail)
+        self.assertIn("UNVERIFIED", detail)
+        self.assertIn("not executed", detail)
         self.assertTrue(self.ok("```python\n" + GOOD_CODE + "```")[0])
 
     def test_typing_import_and_annotations_pass(self):
         code = "from typing import List\n\n" + GOOD_CODE.replace(
-            "def merge_intervals(intervals):", "def merge_intervals(intervals: List[List[int]]) -> List[List[int]]:")
+            "def merge_intervals(intervals):",
+            "def merge_intervals(intervals: List[List[int]]) -> List[List[int]]:")
         r = self.ok(code)
         self.assertTrue(r[0], r[1])
 
-    def test_always_empty_fails(self):
-        self.assertFalse(self.ok("def merge_intervals(intervals):\n    return []")[0])
+    def test_candidate_code_is_never_executed(self):
+        # R2: no process is spawned and no candidate code runs. A call to subprocess.run
+        # from check_coding would raise AssertionError and fail this test.
+        with mock.patch.object(bb.subprocess, "run", side_effect=AssertionError("process spawned")), \
+                mock.patch.object(bb.subprocess, "Popen", side_effect=AssertionError("process spawned")):
+            ok, detail = self.ok(GOOD_CODE)
+        self.assertTrue(ok, detail)
+        self.assertNotIn("behavioural cases pass", detail)
 
-    def test_unsorted_or_open_interval_semantics_fail(self):
-        no_sort = GOOD_CODE.replace("sorted(intervals, key=lambda x: x[0])", "list(intervals)")
-        self.assertFalse(self.ok(no_sort)[0])
-        open_iv = GOOD_CODE.replace("start <= merged[-1][1]", "start < merged[-1][1]")
-        self.assertFalse(self.ok(open_iv)[0])
-        no_max = GOOD_CODE.replace("max(merged[-1][1], end)", "end")
-        self.assertFalse(self.ok(no_max)[0])
+    def test_semantically_wrong_code_is_not_reported_correct(self):
+        # Structurally valid but behaviourally wrong code must not be called correct.
+        ok, detail = self.ok("def merge_intervals(intervals):\n    return []")
+        self.assertIn("UNVERIFIED", detail)
+        self.assertFalse("behaviour" in detail and "pass" in detail and "UNVERIFIED" not in detail)
 
-    def test_truncated_code_fails(self):
-        self.assertFalse(self.ok(GOOD_CODE[:160])[0])
+    def test_reviewer_reproduction_refused(self):
+        # R1 review: allowed names were collected across every scope, so a shadowing
+        # parameter passed static validation.
+        code = ("def unrelated(open):\n    return []\n"
+                "def merge_intervals(i):\n    return []")
+        ok, detail = self.ok(code)
+        self.assertFalse(ok)
+        self.assertIn("parameter name not allowed", detail)
+        # Dunder function names are refused as well.
+        dunder = ("def __hidden(i):\n    return []\n"
+                  "def merge_intervals(i):\n    return []")
+        self.assertFalse(self.ok(dunder)[0])
 
-    def test_unsafe_code_not_executed(self):
+    def test_syntax_fragment_fails(self):
+        # A syntactically incomplete answer is refused structurally. Semantic
+        # truncation of a valid fragment is caught by finish_reason != "stop"
+        # (see FinishReasonAndRecord), not by this structural predicate.
+        self.assertFalse(self.ok("def merge_intervals(intervals):\n    if not intervals:\n")[0])
+
+    def test_unsafe_syntax_rejected(self):
         for code in [
             "import os\ndef merge_intervals(i):\n    return []",
             "def merge_intervals(i):\n    open('/tmp/x','w')\n    return []",
@@ -120,18 +153,7 @@ class Coding(unittest.TestCase):
         ]:
             ok, detail = self.ok(code)
             self.assertFalse(ok, code)
-            self.assertIn("not executed", detail, code)
-
-    def test_resource_bound(self):
-        loop = "def merge_intervals(i):\n    while True:\n        pass\n"
-        ok, detail = self.ok(loop)
-        self.assertFalse(ok)
-        mem = "def merge_intervals(i):\n    x = [0] * (10 ** 10)\n    return []\n"
-        self.assertFalse(self.ok(mem)[0])
-
-    def test_wrong_return_shape_fails(self):
-        self.assertFalse(self.ok("def merge_intervals(i):\n    return 5")[0])
-        self.assertFalse(self.ok("def merge_intervals(i):\n    return None")[0])
+            self.assertIn("coding structure rejected", detail, code)
 
     def test_two_code_blocks_ambiguous(self):
         t = "```python\n" + GOOD_CODE + "```\n```python\n" + GOOD_CODE + "```"
