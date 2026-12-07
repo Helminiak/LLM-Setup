@@ -152,6 +152,77 @@ def _accumulate(chunk, state):
 
 import alloc as _alloc
 
+# Optional: when set, a payload the upstream REJECTS (4xx/5xx) is written here verbatim so the
+# rejected request can be inspected offline. Off by default; this is diagnostic, not a log of
+# normal traffic. Needed because "Failed to tokenize prompt" is otherwise undebuggable.
+DUMP_ON_FAIL = os.environ.get("QG_DUMP_ON_FAIL") or None
+
+# Literal special-token strings that must never travel as ordinary text. llama.cpp renders the
+# chat template and then tokenises; a string like "<|image_pad|>" appearing inside a TOOL RESULT
+# is tokenised as a real image-pad marker, so the multimodal tokeniser reports image tokens with
+# zero bitmaps and rejects the whole request with "Failed to tokenize prompt".
+#
+# This is not hypothetical: a worker asked to read /props received the entire chat_template as
+# tool output, and the next request died with HTTP 400 exactly this way (payload captured in
+# /tmp/qg_fail.json, 98,354 bytes, 2026-12-07).
+SPECIAL_TOKEN_RE = _re.compile(r"<\|([A-Za-z0-9_]+)\|>")
+
+# Hermes replaces inline tool media with placeholders of the form <__media_<hash>__>. llama.cpp's
+# multimodal tokeniser treats that exact shape as a MEDIA MARKER, so a placeholder arriving inside
+# a tool result makes the server report "image tokens: N, bitmaps: 0" and reject the whole request
+# with "Failed to tokenize prompt" - even though no image was ever sent.
+#
+# This was the actual cause of the worker 400s: the worker read /props, whose chat_template text
+# contained these placeholders, and every subsequent turn in that conversation was rejected.
+MEDIA_MARKER_RE = _re.compile(r"<__media_([A-Za-z0-9]+)__>")
+
+
+def sanitise_special_tokens(body):
+    """Escape special-token strings in message CONTENT (never in the system prompt or tools).
+
+    Tool output is data, not instruction: it must not be able to inject control tokens into the
+    template. Escaping `<|x|>` to `<\\|x\\|>` keeps the text visibly intact and legible to the
+    model while making it impossible for the tokeniser to treat it as a control token.
+    Returns (body, n_escaped).
+    """
+    n = 0
+
+    def fix(t):
+        nonlocal n
+        if not isinstance(t, str):
+            return t
+        new, k = SPECIAL_TOKEN_RE.subn(lambda m: "<\\|" + m.group(1) + "\\|>", t)
+        n += k
+        new, k2 = MEDIA_MARKER_RE.subn(lambda m: "(media:" + m.group(1) + ")", new)
+        n += k2
+        return new
+
+    msgs = body.get("messages")
+    if isinstance(msgs, list):
+        for m in msgs:
+            if not isinstance(m, dict) or m.get("role") == "system":
+                continue
+            c = m.get("content")
+            if isinstance(c, str):
+                m["content"] = fix(c)
+            elif isinstance(c, list):
+                for part in c:
+                    if isinstance(part, dict) and isinstance(part.get("text"), str):
+                        part["text"] = fix(part["text"])
+    return body, n
+
+
+def _dump_failed(body_bytes, code):
+    if not DUMP_ON_FAIL:
+        return
+    try:
+        with open(DUMP_ON_FAIL, "wb") as f:
+            f.write(body_bytes)
+        with open(DUMP_ON_FAIL + ".meta", "w") as f:
+            f.write(f"http_status={code}\nbytes={len(body_bytes)}\n")
+    except Exception:
+        pass
+
 
 def payload_shape(body):
     """Compact description of a chat-completions payload, enough to diagnose
@@ -209,6 +280,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         req = urllib.request.Request(UPSTREAM + self.path, data=body_bytes,
                                      method="POST")
         req.add_header("Content-Type", "application/json")
+        try:
+            return self._forward_inner(req, streaming)
+        except urllib.error.HTTPError as e:
+            _dump_failed(body_bytes, e.code)
+            raise
+
+    def _forward_inner(self, req, streaming):
         with urllib.request.urlopen(req, timeout=3600) as r:
             self.send_response(r.status)
             ct = r.headers.get("Content-Type", "application/json")
@@ -286,12 +364,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not isinstance(body, dict):
             self._safe_forward(raw, False); return
 
+        body, n_escaped = sanitise_special_tokens(body)
+
         streaming = bool(body.get("stream"))
         requested = body.get("reasoning_budget_tokens")
         base = {"ts": time.time(), "port": LISTEN_PORT,
                 "requested_reasoning": requested,
                 "has_tools": bool(body.get("tools")), "stream": streaming,
                 "model": body.get("model"),
+                "special_tokens_escaped": n_escaped,
                 **payload_shape(body)}
 
         ctx = _ctx_size()
