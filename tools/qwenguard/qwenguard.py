@@ -92,24 +92,42 @@ import re as _re
 INCOMPLETE_REASONS = {"length", "content_filter"}
 
 
-def _mark(fr, ct):
-    """(finish_reason, completion_tokens, incomplete). Missing finish_reason is unknown, not success."""
+def _mark(fr, ct, content_chars=None, has_tool_calls=False):
+    """(finish_reason, completion_tokens, incomplete, why).
+
+    Missing finish_reason is unknown, not success. A turn that stops having emitted no
+    content and no tool call is also not success: it is an empty final response, which is
+    indistinguishable from a completed turn if you trust finish_reason alone. Independent
+    review (Codex, 2026-12-07) reproduced exactly that on the response scanner.
+    """
     if fr is None:
-        return fr, ct, None
-    return fr, ct, fr in INCOMPLETE_REASONS
+        return fr, ct, None, None
+    if fr in INCOMPLETE_REASONS:
+        return fr, ct, True, f"finish_reason={fr}"
+    if not has_tool_calls and content_chars is not None and content_chars == 0:
+        return fr, ct, True, "empty_final_content"
+    return fr, ct, False, None
 
 
 def _scan_json(obj):
     try:
         ch = (obj.get("choices") or [{}])[0]
         u = obj.get("usage") or {}
-        return _mark(ch.get("finish_reason"), u.get("completion_tokens"))
+        msg = ch.get("message") or {}
+        content = msg.get("content")
+        n = len(content) if isinstance(content, str) else (0 if content is None else 1)
+        return _mark(ch.get("finish_reason"), u.get("completion_tokens"),
+                     n, bool(msg.get("tool_calls")))
     except Exception:
-        return None, None, None
+        return None, None, None, None
 
 
-def _scan_stream(tail):
-    """Reconstruct finish_reason/completion_tokens from the tail of an SSE stream."""
+def _scan_stream(tail, content_chars=None, has_tool_calls=False):
+    """Reconstruct finish_reason/completion_tokens from the tail of an SSE stream.
+
+    content_chars/has_tool_calls must be accumulated over the WHOLE stream by the caller:
+    the tail is capped at 8 KiB, so a long answer would otherwise look empty.
+    """
     text = tail.decode("utf-8", "ignore")
     fr = None
     ct = None
@@ -117,7 +135,19 @@ def _scan_stream(tail):
         fr = m.group(1)
     for m in _re.finditer(r'"completion_tokens"\s*:\s*(\d+)', text):
         ct = int(m.group(1))
-    return _mark(fr, ct)
+    return _mark(fr, ct, content_chars, has_tool_calls)
+
+
+_DELTA_CONTENT = _re.compile(r'"content"\s*:\s*"((?:[^"\\]|\\.)*)"')
+
+
+def _accumulate(chunk, state):
+    """Count emitted content characters and tool calls across stream chunks."""
+    d = chunk.decode("utf-8", "ignore")
+    if '"tool_calls"' in d:
+        state["tool_calls"] = True
+    for m in _DELTA_CONTENT.finditer(d):
+        state["chars"] += len(m.group(1))
 
 
 import alloc as _alloc
@@ -187,14 +217,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self.send_header("Cache-Control", "no-cache")
                 self.end_headers()
                 tail = b""
+                state = {"chars": 0, "tool_calls": False}
                 while True:
                     chunk = r.read1(65536) if hasattr(r, "read1") else r.read(65536)
                     if not chunk:
                         break
                     self.wfile.write(chunk)
                     self.wfile.flush()
+                    _accumulate(chunk, state)
                     tail = (tail + chunk)[-8192:]
-                return _scan_stream(tail)
+                return _scan_stream(tail, state["chars"], state["tool_calls"])
             data = r.read()
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
@@ -202,12 +234,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             try:
                 return _scan_json(json.loads(data))
             except Exception:
-                return None, None, None
+                return None, None, None, None
 
     def _finish(self, action, base, res=None, fin=None):
-        fr, ct, incomplete = fin if fin else (None, None, None)
+        fr, ct, incomplete, why = fin if fin else (None, None, None, None)
         rec = {**base, "action": action, "finish_reason": fr,
-               "completion_tokens": ct, "incomplete": incomplete}
+               "completion_tokens": ct, "incomplete": incomplete,
+               "incomplete_reason": why}
         if res:
             rec.update({"reasoning_budget": res.get("reasoning_budget"),
                         "max_tokens": res.get("max_tokens"),
@@ -296,15 +329,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except urllib.error.HTTPError as e:
             d = e.read(); self.send_response(e.code)
             self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
-            return None, None, None
+            return None, None, None, None
         except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
-            return None, None, None
+            return None, None, None, None
         except Exception as e:
             try:
                 self._send(502, {"error": {"type": "upstream_failure", "message": str(e)}})
             except Exception:
                 pass
-            return None, None, None
+            return None, None, None, None
 
 
 class Server(socketserver.ThreadingTCPServer):

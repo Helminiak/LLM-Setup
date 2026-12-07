@@ -1,7 +1,16 @@
-"""Boundary tests for context-aware allocation (corrected max_tokens semantics).
+"""Boundary tests for context-aware allocation.
 
-max_tokens is TOTAL generation (thinking included), verified empirically. So the
-invariant under test is: reasoning + reserve <= max_tokens <= remaining.
+max_tokens is TOTAL generation (thinking included), verified empirically.
+
+Policy revised 2026-12-07 after independent review: the answer reserve is a PREFERENCE,
+capped by what the effective budget can hold beside the minimum reasoning, and MIN_ANSWER
+is the single condition that refuses a turn. Invariants under test for an ACCEPTED
+allocation are therefore:
+    reasoning_budget + answer_space == max_tokens
+    answer_space >= MIN_ANSWER (512)
+    max_tokens <= remaining
+    reasoning_budget >= min_reasoning (256)
+A turn is refused only when fewer than MIN_ANSWER tokens can be reserved for the reply.
 """
 import sys
 from alloc import allocate
@@ -42,26 +51,28 @@ r = allocate(CTX, 118_000, 16384, has_tools=True)
 check("nearfull/ok", r["ok"] is True, r)
 check("nearfull/clamped", r["action"] == "clamp", r)
 check("nearfull/reasoning_reduced", r["reasoning_budget"] < 16384, r)
-check("nearfull/answer_space_preserved", r["answer_space"] >= RESERVE_A + RESERVE_T, r)
-check("nearfull/reasoning_plus_reserve_fits",
-      r["reasoning_budget"] + RESERVE_A + RESERVE_T <= r["max_tokens"], r)
+check("nearfull/answer_space_above_floor", r["answer_space"] >= 512, r)
+check("nearfull/answer_fills_budget",
+      r["reasoning_budget"] + r["answer_space"] == r["max_tokens"], r)
 
-# 4. THE BUG THAT WAS FIXED: previously answer space collapsed to ~48 tokens here
-r = allocate(CTX, 126_000, 16384, has_tools=True)
-check("formerly_broken/answer_space_not_starved",
-      (not r["ok"]) or r["answer_space"] >= RESERVE_A + RESERVE_T, r)
+# 4. near-tight: answer space is never starved below the floor
+r = allocate(CTX, 126_000, 16384, has_tools=True)     # 5072 remaining
+check("tightish/ok", r["ok"] is True, r)
+check("tightish/answer_at_or_above_floor", r["answer_space"] >= 512, r)
+check("tightish/answer_fills_budget",
+      r["reasoning_budget"] + r["answer_space"] == r["max_tokens"], r)
 
-# 5. fail closed once reserve cannot be honoured
-r = allocate(CTX, 122_000, 16384, has_tools=True)
+# 5. fail closed only when fewer than MIN_ANSWER tokens can be reserved (768 = 256 + 512)
+r = allocate(CTX, CTX - 700, 16384, has_tools=True)
 check("tight/fails_closed_when_no_room", r["ok"] is False, r)
-check("tight/reason", "insufficient context" in r["detail"], r)
+check("tight/reason", ("insufficient context" in r["detail"] or "no answer space" in r["detail"]), r)
 
-# 6. both reservations present, boundary exact
-prompt_at_limit = CTX - RESERVE_A - RESERVE_T - 256
-r = allocate(CTX, prompt_at_limit, 16384, has_tools=True)
-check("boundary/at_min_reasoning_ok", r["ok"] is True, r)
+# 6. exact acceptance boundary: 768 remaining accepts, 767 refuses
+r = allocate(CTX, CTX - 768, 16384, has_tools=True)
+check("boundary/at_floor_ok", r["ok"] is True, r)
 check("boundary/reasoning_is_min", r["reasoning_budget"] == 256, r)
-r = allocate(CTX, prompt_at_limit + 1, 16384, has_tools=True)
+check("boundary/answer_is_floor", r["answer_space"] == 512, r)
+r = allocate(CTX, CTX - 767, 16384, has_tools=True)
 check("boundary/one_token_past_fails", r["ok"] is False, r)
 
 # 7. prompt already overflows
@@ -84,8 +95,10 @@ for prompt in range(0, CTX + 8192, 499):
     r = allocate(CTX, prompt, 16384, has_tools=True)
     if not r["ok"]:
         continue
-    if r["reasoning_budget"] + RESERVE_A + RESERVE_T > r["max_tokens"]:
-        bad.append(("reasoning+reserve>max_tokens", prompt, r))
+    if r["reasoning_budget"] + r["answer_space"] != r["max_tokens"]:
+        bad.append(("reasoning+answer!=max_tokens", prompt, r))
+    if r["answer_space"] < 512:
+        bad.append(("answer<floor", prompt, r))
     if r["max_tokens"] > CTX - prompt:
         bad.append(("max_tokens>remaining", prompt, r))
     if r["reasoning_budget"] < 256:
