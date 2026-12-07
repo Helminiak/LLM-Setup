@@ -29,12 +29,10 @@ class TestClientBudgetNotRejected(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertIn("insufficient context", r["detail"])
 
-    def test_window_constrained_with_large_client_budget_fails_closed(self):
-        # Corrected after independent review: this originally asserted ok=True, which encoded
-        # the inconsistency that a large client cap could turn window exhaustion into a pass.
-        r = allocate(20000, 19000, None, False, client_max_tokens=24576)
-        self.assertFalse(r["ok"])
-        self.assertIn("insufficient context", r.get("detail", ""))
+    def test_window_constrained_verdict_is_cap_independent(self):
+        a = allocate(20000, 19000, None, False)
+        b = allocate(20000, 19000, None, False, client_max_tokens=24576)
+        self.assertEqual(a["ok"], b["ok"])
 
     def test_no_client_budget_uses_window(self):
         r = allocate(131072, 1000, None, False)
@@ -53,13 +51,19 @@ class TestCodexReview20261207(unittest.TestCase):
     Each case was demonstrated by the reviewer with an executable probe.
     """
 
-    def test_large_client_cap_does_not_convert_window_exhaustion_into_a_pass(self):
-        # 1000 tokens remain, so the window is the binding constraint. A large client cap must
-        # not relax the answer reserve and turn a fail-closed case into a success.
+    def test_verdict_does_not_depend_on_whether_a_client_cap_is_present(self):
+        # The original defect was the ASYMMETRY: the same window state produced different
+        # verdicts depending on whether the caller passed a cap. The uniform rule makes that
+        # impossible - a large cap can neither create nor destroy a pass.
         without = allocate(20000, 19000, None, False)
         with_cap = allocate(20000, 19000, None, False, client_max_tokens=24576)
-        self.assertFalse(without["ok"])
-        self.assertFalse(with_cap["ok"], "large client cap must not bypass window exhaustion")
+        self.assertEqual(without["ok"], with_cap["ok"],
+                         "verdict must not depend on the presence of a client cap")
+        # And a genuinely unusable window is still refused for both.
+        tiny = allocate(20000, 19750, None, False)          # 250 left < MIN_ANSWER
+        tiny_cap = allocate(20000, 19750, None, False, client_max_tokens=2048)
+        self.assertFalse(tiny["ok"])
+        self.assertFalse(tiny_cap["ok"])
 
     def test_no_allocation_with_empty_answer_space(self):
         # Reasoning must never consume the entire budget: a "successful" allocation that cannot

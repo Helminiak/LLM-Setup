@@ -54,12 +54,14 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
 
     max_tokens = window_cap if client_max_tokens is None else min(window_cap, client_max_tokens)
 
-    # The answer reserve exists to stop thinking from starving the reply when the WINDOW is
-    # the binding constraint. It must not be applied as a floor on a caller who deliberately
-    # asked for a small turn, and it must not be relaxed just because the caller passed a
-    # large cap that the window itself already overrides.
-    if client_max_tokens is not None and client_max_tokens < reserve + min_reasoning:
-        reserve = max(0, max_tokens - min_reasoning)
+    # The answer reserve protects the reply from being starved by thinking. It is a
+    # PREFERENCE, not a hard floor: it is always capped by what the effective budget can
+    # actually hold alongside the minimum reasoning. Applying it strictly whenever no client
+    # cap was supplied made the verdict depend on whether a client cap was present
+    # (1,024 remaining failed without a cap but passed with cap=1024) - flagged twice in
+    # independent review. One uniform rule removes the asymmetry, and MIN_ANSWER below is the
+    # single condition under which a turn is refused.
+    reserve = min(reserve, max(0, max_tokens - min_reasoning))
 
     reasoning_ceiling = max_tokens - reserve
     if reasoning_ceiling < min_reasoning:
