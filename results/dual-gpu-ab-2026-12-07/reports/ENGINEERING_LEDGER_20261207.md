@@ -277,3 +277,31 @@ This is the strongest statement the data supports, and it is a good result for b
   stands: one draw each, no separation).
 - Cost per accepted task across the ten runs was not aggregated; the per-task crossovers make it
   likely to be a wash, but that is an expectation, not a measurement.
+
+## Correction: the cost picture after repetition (supersedes the four-task version)
+
+The earlier claim "no stable cost difference" was based on one run per task. With matched repetitions
+(`runners/closed_loop.py`, records in `results/closed_loop_records.jsonl`):
+
+| task | IQ4_XS n | median gen tokens | IQ3_S n | median gen tokens | ratio |
+|---|---|---|---|---|---|
+| ENG01 | 5 | 11,539 | 5 | 16,755 | **1.45×** |
+| ENG04 | 3 | 7,896 | 3 | 8,396 | 1.06× |
+
+**IQ3_S spends materially more tokens on ENG01** (the multi-file spec task) and the same on ENG04.
+But the distributions overlap heavily — IQ3_S ranged 8,757–35,365 while IQ4_XS ranged 9,562–19,684, so
+IQ3_S's *best* run is cheaper than IQ4_XS's *median*. With n=5 this is a direction, not an established
+effect, and the 4× internal spread is larger than the between-model difference.
+
+What matters operationally is that **median wall-clock is the same anyway**: 111 s vs 121 s on ENG01
+and 79 s vs 90 s on ENG04. IQ3_S emits more tokens but decodes faster (203.8 vs 163.8 t/s measured over
+~4,000 endurance requests), and the two effects cancel.
+
+So the corrected statement is:
+
+> The configurations differ in token efficiency but not in wall-clock cost per accepted task. IQ3_S
+> uses more tokens on multi-file work; it decodes proportionally faster. Neither difference is large
+> enough, at the repetitions available, to justify ranking them on cost.
+
+A cost claim from a single run remains unsupportable — the four-task pass produced two crossovers and
+the repeated pass produced one clear direction plus one wash.
