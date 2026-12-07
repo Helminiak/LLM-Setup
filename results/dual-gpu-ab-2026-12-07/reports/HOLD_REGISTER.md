@@ -209,3 +209,23 @@ exists and the defect is not closed. Nothing here is a waiver of an acceptance g
 - **Recommended next experiment:** none needed for measurement. The operational answer is
   enforcement, already the documented rule: no accepted output without an executable check.
 - **Owner decision required:** none; this is an operating constraint on admission.
+
+---
+
+## Reconciliation — 2026-12-07 (closures with evidence)
+
+| HOLD | previous class | status now | evidence |
+|---|---|---|---|
+| HOLD-01 | MODEL_CAPABILITY | **OPEN** | still a real exact-aggregation boundary on A; no new evidence either way |
+| HOLD-02 | ACCEPTANCE_FIXTURE_DEFECT | **CLOSED** | `a1_exact` declared `max_tokens 12000`, which truncated both models (`finish=length`). Both pass when given the §11 minimum: IQ3_XXS 7,348 tokens, IQ3_S 4,168 tokens, both natural `stop`. Fixed properly in **`fixtures/suite_v3.json`** (a1 budget 24576, sha256 `185f6a40eaad688244802e8b406dde5c9db9d7f0ce86116588687d9e819aefdf`) rather than by re-running with an override and leaving the defect in the frozen file. |
+| HOLD-03 | TOOLING_FAILURE | **CLOSED** | live check: `:18997` pid 2273519 `memory.max=max`, `:18999` pid 2512176 `memory.max=max`. Both lanes now run in systemd scopes without the 4 GiB cap that caused 6.1 GiB of page-in thrash. |
+| HOLD-04 | EXTERNAL_DEPENDENCY | closed previously | owner clarified the research jobs are ChatGPT automations |
+| HOLD-05 | TOOLING_FAILURE (rollback hazard) | **CLOSED** | the misnamed `lane-gpu0-ROLLBACK.sh` (GPU0 in the name, GPU1 config inside: `CUDA_VISIBLE_DEVICES=1`, port 18998) still existed next to the corrected `lane-gpu0-incumbent.sh`. Moved to `converter/attic/MISNAMED-DO-NOT-RUN-…` with a README stating what it really does. Kept rather than deleted so the evidence survives; the correct per-lane launchers are now the only runnable ones. |
+| HOLD-06 | INFERENCE_CONFIGURATION | closed previously | MTP depth 2 costs ~42 % decode on multibyte generation |
+| HOLD-07 | invalid finding | **RETRACTED** | engram matches upstream; my single hash reading was wrong. See `UPSTREAM_VERIFICATION_20261207.md`. |
+| HOLD-08 | MODEL_CAPABILITY | **PARTIALLY CONTROLLED** | both models still assert completion on work they have failed. A control now exists rather than a fix: the guard records `incomplete` / `incomplete_reason` and treats an empty `stop` as a failed turn, and every acceptance decision in this mission is made by executing a test, never by trusting `finish_reason`. The underlying tendency is unchanged and remains an operating rule, not a solved defect. |
+
+HOLD-02's correction is worth stating plainly: the honest fix for a fixture budget defect is to
+change the fixture and record a new hash, not to keep a per-run `--budget-override` and leave the
+frozen artifact wrong. The override is how the defect was *diagnosed*; `suite_v3.json` is how it was
+*fixed*.
