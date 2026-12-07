@@ -51,19 +51,32 @@ def sha256(path, limit=None):
 
 
 def pid_for_port(port):
+    """Resolve the pid that owns the listening socket on 127.0.0.1:port.
+
+    Exact address match only: a substring test on `--port <n>` would let `--port 189990`
+    satisfy a request for 18999, and two lanes can advertise the same port on different
+    addresses. Returns (pid, error).
+    """
     ss = sh("ss -lntpH 2>/dev/null")
+    owners = set()
+    want = f"127.0.0.1:{port}"
     for line in ss.splitlines():
-        if f":{port} " in line and "pid=" in line:
+        fields = line.split()
+        if len(fields) < 4:
+            continue
+        local = fields[3]
+        if local != want:
+            continue
+        for tok in line.split("pid=")[1:]:
             try:
-                return int(line.split("pid=")[1].split(",")[0])
-            except (IndexError, ValueError):
+                owners.add(int(tok.split(",")[0]))
+            except ValueError:
                 continue
-    # fall back: any llama-server whose cmdline names this port
-    out = sh("pgrep -a llama-server")
-    for line in out.splitlines():
-        if f"--port {port}" in line:
-            return int(line.split()[0])
-    return None
+    if not owners:
+        return None, f"no listener owns {want}"
+    if len(owners) > 1:
+        return None, f"{want} has multiple owners {sorted(owners)}"
+    return owners.pop(), None
 
 
 def cmdline(pid):
@@ -75,29 +88,64 @@ def cmdline(pid):
 
 
 def argv_value(argv, flag):
-    """Return the token following `flag`, or None. Handles --flag=value."""
+    """Return the EFFECTIVE value of `flag`, i.e. the LAST occurrence.
+
+    CLI parsers take the last occurrence, so checking the first one is a false-pass path:
+    `--batch-size 2048 --batch-size 1` would verify as 2048. Also report duplicates so the
+    caller can reject them.
+    """
+    hits = []
     for i, a in enumerate(argv):
         if a == flag:
-            return argv[i + 1] if i + 1 < len(argv) else None
-        if a.startswith(flag + "="):
-            return a.split("=", 1)[1]
-    return None
+            if i + 1 < len(argv):
+                hits.append(argv[i + 1])
+        elif a.startswith(flag + "="):
+            hits.append(a.split("=", 1)[1])
+    return (hits[-1] if hits else None), len(hits)
 
 
-def cgroup_memory_max(pid):
+def argv_count(argv, flag):
+    n = 0
+    for a in argv:
+        if a == flag or a.startswith(flag + "="):
+            n += 1
+    return n
+
+
+def proc_environ(pid):
+    try:
+        with open(f"/proc/{pid}/environ", "rb") as f:
+            raw = f.read().split(b"\0")
+    except OSError:
+        return {}
+    out = {}
+    for kv in raw:
+        if b"=" in kv:
+            k, v = kv.split(b"=", 1)
+            out[k.decode()] = v.decode("utf-8", "replace")
+    return out
+
+
+def cgroup_limits(pid):
+    """Walk the cgroup hierarchy and return every memory.max, nearest first."""
     try:
         with open(f"/proc/{pid}/cgroup") as f:
             rel = f.read().strip().split("::", 1)[-1]
     except OSError:
-        return None
-    for base in ("/sys/fs/cgroup",):
-        p = os.path.join(base, rel.lstrip("/"), "memory.max")
+        return []
+    out = []
+    path = rel.lstrip("/")
+    parts = path.split("/") if path else []
+    for depth in range(len(parts), -1, -1):
+        sub = "/".join(parts[:depth])
+        p = os.path.join("/sys/fs/cgroup", sub, "memory.max")
         if os.path.exists(p):
             try:
-                return open(p).read().strip()
+                out.append((sub or "/", open(p).read().strip()))
             except OSError:
-                return None
-    return None
+                pass
+    return out
+
 
 
 def props(port):
@@ -138,57 +186,95 @@ def main():
             results.append((f"{key}.sha256", "SKIP", spec["sha256"][:16] + "… (use --rehash)"))
 
     # ---- 2. serving process identity ---------------------------------------
-    pid = a.pid or pid_for_port(a.port)
-    if not pid or not os.path.exists(f"/proc/{pid}"):
-        chk("serving.pid", False, f"no listener resolved for :{a.port}")
+    pid_resolved, pid_err = pid_for_port(a.port)
+    pid_trusted = True
+    if a.pid is not None:
+        pid = a.pid
+        pid_trusted = (pid == pid_resolved)
+        chk("serving.pid_owns_socket", pid_trusted,
+            f"--pid {pid} vs socket owner {pid_resolved} ({pid_err or 'ok'})")
+        if not pid_trusted:
+            # An unowned pid is not this lane's identity; do not hash it and claim a verdict.
+            pid = None
+    else:
+        pid = pid_resolved
+    if pid is None or not os.path.exists(f"/proc/{pid}"):
+        chk("serving.pid", False, pid_err or f"no listener resolved for :{a.port}")
         argv = []
     else:
         results.append(("serving.pid", "PASS", str(pid)))
         try:
             exe = os.path.realpath(f"/proc/{pid}/exe")
-        except OSError:
-            exe = None
+            exe_sha = sha256(exe)
+        except (OSError, PermissionError) as e:
+            exe, exe_sha = None, None
+            chk("serving.exe.readable", False, f"{exe or f'/proc/{pid}/exe'}: {e}")
         want_bin = m["runtime"]["binary"]["sha256"]
-        if not exe:
-            chk("serving.exe", False, "cannot read /proc/<pid>/exe (permission)")
-        elif a.allow_pid_mismatch:
+        if exe_sha and a.allow_pid_mismatch:
+            # An identity exception must never read as a clean PASS.
             results.append(("serving.exe", "WARN",
-                            f"{exe} sha {sha256(exe)[:16]}… (mismatch allowed)"))
-        else:
-            got = sha256(exe)
-            chk("serving.exe.sha256", got == want_bin, f"{exe} -> {got[:16]}… vs {want_bin[:16]}…")
+                            f"{exe} sha {exe_sha[:16]}… (mismatch allowed by flag)"))
+        elif exe_sha:
+            chk("serving.exe.sha256", exe_sha == want_bin,
+                f"{exe} -> {exe_sha[:16]}… vs {want_bin[:16]}…")
+
         argv = cmdline(pid)
         chk("serving.argv.present", bool(argv), f"{len(argv)} tokens")
+
+        # device binding: both lanes run `--device CUDA0`, so the ONLY thing that separates
+        # them is CUDA_VISIBLE_DEVICES. Checking argv alone cannot see it.
+        want_env = (m["runtime"].get("env") or {}).get("CUDA_VISIBLE_DEVICES")
+        if want_env is not None:
+            got_env = proc_environ(pid).get("CUDA_VISIBLE_DEVICES")
+            chk("serving.env.CUDA_VISIBLE_DEVICES", got_env == want_env,
+                f"{got_env!r} vs {want_env!r}")
+
 
     # ---- 3. argv contract ---------------------------------------------------
     if argv:
         eff = m["configuration"]
         runtime = m["runtime"]
+
+        def av(flag):
+            return argv_value(argv, flag)[0]
+
         expect = [
-            ("model", argv_value(argv, "-m"), m["model"]["files"]["foundation"]["path"]),
-            ("ple", argv_value(argv, "--ple"), m["model"]["files"]["engram_ple"]["path"]),
-            ("mmproj", argv_value(argv, "--mmproj"), m["model"]["files"]["mmproj"]["path"]),
-            ("ctx", argv_value(argv, "--ctx-size"), str(eff["context"])),
-            ("cache_k", argv_value(argv, "--cache-type-k"), "f16"),
-            ("cache_v", argv_value(argv, "--cache-type-v"), "f16"),
-            ("flash_attn", argv_value(argv, "--flash-attn"), "on"),
-            ("spec_type", argv_value(argv, "--spec-type"), eff["mtp"]["type"]),
-            ("spec_depth", argv_value(argv, "--spec-draft-n-max"), str(eff["mtp"]["depth"])),
-            ("batch", argv_value(argv, "--batch-size"), str(eff["batch"])),
-            ("ubatch", argv_value(argv, "--ubatch-size"), str(eff["micro_batch"])),
-            ("parallel", argv_value(argv, "--parallel"), str(eff["slots"])),
-            ("split_mode", argv_value(argv, "--split-mode"), "none"),
-            ("ngl", argv_value(argv, "-ngl"), "999"),
+            ("model", av("-m"), m["model"]["files"]["foundation"]["path"]),
+            ("ple", av("--ple"), m["model"]["files"]["engram_ple"]["path"]),
+            ("mmproj", av("--mmproj"), m["model"]["files"]["mmproj"]["path"]),
+            ("ctx", av("--ctx-size"), str(eff["context"])),
+            ("cache_k", av("--cache-type-k"), "f16"),
+            ("cache_v", av("--cache-type-v"), "f16"),
+            ("flash_attn", av("--flash-attn"), "on"),
+            ("spec_type", av("--spec-type"), eff["mtp"]["type"]),
+            ("spec_depth", av("--spec-draft-n-max"), str(eff["mtp"]["depth"])),
+            ("batch", av("--batch-size"), str(eff["batch"])),
+            ("ubatch", av("--ubatch-size"), str(eff["micro_batch"])),
+            ("parallel", av("--parallel"), str(eff["slots"])),
+            ("split_mode", av("--split-mode"), "none"),
+            ("device", av("--device"), "CUDA0"),
+            ("ngl", av("-ngl"), "999"),
         ]
-        if eff.get("lora"):
-            expect.append(("lora", argv_value(argv, "--lora"), str(eff["lora"])))
         for name, got, want in expect:
             chk(f"argv.{name}", got == want, f"{got!r} vs {want!r}")
 
+        # duplicate launch flags are a false-pass path (last occurrence wins in the parser)
+        dup = [f for f in ("-m", "--ctx-size", "--cache-type-k", "--cache-type-v", "--batch-size",
+                           "--ubatch-size", "--spec-type", "--spec-draft-n-max", "--device", "-ngl")
+               if argv_count(argv, f) > 1]
+        chk("argv.no_duplicate_flags", not dup, f"duplicated: {dup}" if dup else "")
+
+        # an adapter must not appear when the baseline declares none
+        lora_flags = [f for f in ("--lora", "--lora-scaled", "--control-vector") if argv_count(argv, f)]
+        if not eff.get("lora"):
+            chk("argv.no_unapproved_adapter", not lora_flags, f"found {lora_flags}" if lora_flags else "")
+        else:
+            chk("argv.lora", av("--lora") == str(eff["lora"]), f"{av('--lora')!r} vs {eff['lora']!r}")
+
         # penalties must be explicit: a rebuild that changes a default must not silently
         # change sampling. Absent flag is a WARN on the frozen lane, FAIL on a relaunch.
-        rp = argv_value(argv, "--repeat-penalty")
-        rln = argv_value(argv, "--repeat-last-n")
+        rp = av("--repeat-penalty")
+        rln = av("--repeat-last-n")
         results.append(("argv.repeat_penalty",
                         "PASS" if rp else "WARN",
                         rp or "not passed; relying on build default (this build: 1.00)"))
@@ -196,9 +282,22 @@ def main():
                         "PASS" if rln else "WARN",
                         rln or "not passed; relying on build default (64)"))
 
-        mm = cgroup_memory_max(pid) if pid else None
-        results.append(("cgroup.memory_max", "PASS" if mm else "WARN",
-                        mm or "unreadable"))
+        # cgroup: a readable limit is not a sufficient limit. The 4 GiB worker scope that
+        # silently OOM-killed this model was "readable" too.
+        limits = cgroup_limits(pid) if pid else []
+        if not limits:
+            results.append(("cgroup.memory_max", "WARN", "unreadable"))
+        else:
+            nearest_path, nearest = limits[0]
+            floor_gib = 8  # sustained ~240K-token traffic needs ~8 GiB
+            val = nearest
+            ok = val == "max" or (val.isdigit() and int(val) >= floor_gib * 1024**3)
+            chk("cgroup.memory_max_floor", ok, f"{nearest_path} = {val} (floor {floor_gib} GiB)")
+            results.append(("cgroup.memory_max", "PASS", f"{nearest_path} = {nearest}"))
+            stricter = [(p, v) for p, v in limits[1:]
+                        if v != "max" and (v.isdigit() and int(v) < floor_gib * 1024**3)]
+            chk("cgroup.ancestors_not_stricter", not stricter, f"{stricter}" if stricter else "")
+
 
     # ---- 4. live sampler contract ------------------------------------------
     p = props(a.port)

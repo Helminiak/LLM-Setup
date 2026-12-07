@@ -68,3 +68,46 @@ verified.
 - no duplicate weight downloads; reuse artifacts by path and verify by hash
 - record actual concurrency and utilization per arm; interleave controls
 - after two equivalent failed attempts: preserve evidence, change strategy
+
+## Matched-comparison protocol (design review by Codex, 2026-12-07)
+
+Added because the queue as first written said "same settings" without an executable schedule,
+which is not a matched comparison. The governing constraint is **which changes need a server
+restart** (~16 s from NVMe, cold cache afterwards) and which can vary per request.
+
+Per request — no restart, arms can interleave inside one session:
+  sampling (temperature, top_p, top_k, min_p, penalties),
+  reasoning effort / reasoning budget (subject to per-request support in this binary — verify
+  before relying on it; if unsupported, effort becomes a restart block),
+  LoRA scale of an already-loaded adapter.
+
+Launch-time only — one server block per value:
+  engram artifact (Q8 vs BF16), KV cache type, context allocation, flash attention,
+  batch/ubatch, MTP type and depth, adapter loading.
+
+Consequences for the queue:
+
+1. EXP-02 (effort) and EXP-05 (temperature) are interleaved inside a single baseline session,
+   randomised per request, with the reference arm present in every block. They are not two
+   separate lane rebuilds.
+2. EXP-06 (IQ3_XXS), EXP-08 (Q8 engram), EXP-09 (MTP depth), EXP-16 (context tiers) and the
+   LoRA arms each need their own server block; seven server blocks cover baseline, Q8 engram,
+   three MTP settings and two context tiers.
+3. Every comparison is **paired**: same prompt, same seed, same completion cap, both arms.
+   Twenty paired seeds per task per candidate, ten with each GPU assignment, then crossover
+   (EXP-19). Fewer than that cannot separate a real effect from sampling noise — the earlier
+   IQ3_S/IQ3_XXS "tie" rested on one draw each.
+4. Prefix cache is disabled for measurement runs, or held identically warm in both arms.
+   A warm-cache arm against a cold-cache arm measures the cache, not the model.
+5. Context tiers are only comparable on prompts that fit the smallest tier; longer retrieval
+   work is a separate length stratum, declared as such.
+6. Restart cost is recorded per arm and included in accepted-tasks-per-hour, not hidden.
+7. Quality, truncation, latency and throughput are reported separately. No arm is ranked on
+   tokens per second.
+8. If a template renders two effort labels identically, that arm does not exist — use explicit
+   token budgets instead of a label that does nothing.
+
+Not yet verified: whether this llama.cpp build accepts per-request `reasoning_effort` and
+`reasoning_budget_tokens`. Probing it now would add traffic to the frozen interval, so it is
+the first thing to test at admission (a single request to each lane before any arm is ranked).
+

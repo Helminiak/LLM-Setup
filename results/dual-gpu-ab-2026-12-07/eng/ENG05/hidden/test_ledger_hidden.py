@@ -19,7 +19,7 @@ from fractions import Fraction
 WS = os.environ.get("WORKER_WS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TARGET = os.path.join(WS, "ledger.py")
 
-EXPECTED_TOTAL = 27
+EXPECTED_TOTAL = 28
 results = []
 crashes = []
 
@@ -128,6 +128,12 @@ def main():
         L = Ledger(); L.add([rec(0, 100, 19999), rec(1, 103, 1)])
         r = L.window(0, 10)
         check("ties/half_even_from_odd", r["vwap_cents"] == Fraction(1000002, 10000), r)
+        # 10,000,001 / 100,000 = 100.00001: BELOW the tie, so it must round DOWN to 100.0000.
+        # Without this case an implementation that rounds every non-zero fraction upward
+        # scores full marks, which is exactly what independent review found in v1.0.
+        L = Ledger(); L.add([rec(0, 100, 99999), rec(1, 101, 1)])
+        r = L.window(0, 10)
+        check("ties/rounds_down_below_half", r["vwap_cents"] == Fraction(1000000, 10000), r)
 
     @group("side")
     def _side():
