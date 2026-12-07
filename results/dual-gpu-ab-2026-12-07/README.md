@@ -527,3 +527,42 @@ not a relaxation — the lane-level numbers are stricter and more informative th
 
 Commit: `results/dual-gpu-ab-2026-12-07/` on branch `qualification/gsq-iq3s-20261207`.
 Issue updates: Helminiak/LLM-Setup #36 and #25.
+
+---
+
+## 22. Continuous-engineering session, 2026-12-07 (afternoon) — index
+
+This section indexes the work done after the overnight report above was published. The overnight
+numbers in §1–§21 still stand except where explicitly corrected here.
+
+| document | what it settles |
+|---|---|
+| `reports/OWNER_PACKAGE_20261207.md` | the consolidated checkpoint: closed defects, controls, gate status, ranked HOLDs, decisions needed |
+| `reports/ENGINEERING_LEDGER_20261207.md` | three real work packages, hidden-suite graded: **both models 51/51, 100 % first-pass**; per-task token costs and why the ranking flips |
+| `reports/UPSTREAM_VERIFICATION_20261207.md` | Dec 7 MTP update verified against the publisher's manifest; the IQ3_S "fingerprint drift" explained as an old build, not corruption |
+| `reports/IQ3S_VS_IQ3XXS_20261207.md` | single-variable comparison at matched revision: **tie**, 31/31 both |
+| `reports/LORA_V4_20261207.md` | MATLOWAI v4 verified, applied, accuracy-neutral, token savings real on one suite and noise on the other — **not adopted** |
+| `reports/MAC_FEASIBILITY_20261207.md` | 16 GB M3: malformed IQ2_S artifact **and** insufficient memory — incumbent retained |
+| `reports/STORAGE_MIGRATION_20261207.md` | A moved to NVMe: **3.6× faster restarts**, no throughput change |
+| `reports/RESEARCH_RECONCILIATION_20261207.md` | what research input was actually available (not the ChatGPT reports) and what was verified directly |
+| `reports/HOLD_REGISTER.md` | HOLD-02/03/05 closed with evidence, HOLD-07 retracted, HOLD-08 partially controlled |
+| `reports/frozen_config_20261207.json` | exact frozen lane configuration and model hashes |
+| `dataset/MANIFEST.json` | accepted engineering solutions, hidden suites deliberately excluded |
+
+### Corrections to the overnight report
+
+1. **The engram fingerprint "defect" was mine, not the model's.** A's engram hashes to
+   `537fac73…`, matching both the recorded fingerprint and the upstream LFS oid. My single
+   `956c19e0…` reading was unreproducible measurement error. Retracted in §1, in the HOLD list and
+   on the issues.
+2. **`a1_exact`'s budget was a fixture defect, not an accuracy difference.** Both models pass at
+   24,576. Fixed in `fixtures/suite_v3.json` rather than by a per-run override.
+3. **The `HTTP 400 Failed to tokenize prompt` was never a model problem.** `<__media_<hash>__>`
+   placeholders and literal `<|im_start|>` strings from `/props` were being tokenised as control
+   tokens. Fixed in the guard; both models then completed real engineering work first pass.
+
+### Controls now in front of both lanes
+
+`tools/qwenguard/` runs as `qwenguard-gpu0` (:19097→:18997) and `qwenguard-gpu1`
+(:19098→:18999) and enforces budget allocation, payload-shape recording, truncation and
+empty-response detection, and control-token neutralisation. Seven test modules, all passing.
