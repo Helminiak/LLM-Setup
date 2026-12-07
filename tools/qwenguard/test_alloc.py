@@ -15,7 +15,7 @@ A turn is refused only when fewer than MIN_ANSWER tokens can be reserved for the
 import sys
 import unittest
 
-from alloc import allocate
+from alloc import allocate, MAX_REASONING
 
 CTX = 131072
 RESERVE_A = 8192
@@ -93,7 +93,22 @@ def main():
 
     # 9. requested None -> max reasoning
     r = allocate(CTX, 10_000, None, has_tools=False)
-    check("none_request/max", r["reasoning_budget"] == 16384, r)
+    check("none_request/max", r["reasoning_budget"] == MAX_REASONING, r)
+
+    # 9b. an explicit client budget above the policy default is honoured, not capped
+    r = allocate(CTX, 10_000, 32768, has_tools=False)
+    check("client_budget_gt_default/pass", r["action"] == "pass", r)
+    check("client_budget_gt_default/value", r["reasoning_budget"] == 32768, r)
+    check("client_budget_gt_default/invariant",
+          r["reasoning_budget"] + r["answer_space"] == r["max_tokens"], r)
+
+    # 9c. ...but the window still bounds it
+    r = allocate(CTX, CTX - 5000, 32768, has_tools=False)
+    check("client_budget_window_bound/value", r["reasoning_budget"] <= 5000, r)
+
+    # 9d. a zero budget is absent, not "no cap"
+    r = allocate(CTX, 1000, 0, False)
+    check("client_budget_zero/treated_as_absent", r["reasoning_budget"] == MAX_REASONING, r)
 
     # 10. global invariant sweep
     bad = []
