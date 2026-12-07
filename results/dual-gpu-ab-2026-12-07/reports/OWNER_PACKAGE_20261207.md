@@ -112,7 +112,7 @@ did not need the escalation ladder for ordinary bounded engineering work.
 Single-variable (same upstream revision, same everything else):
 
 - real-world suite: **both 9/9 cases, 31/31 assertions**, identical per-case
-- deterministic suite: tied 14/17, differing only on two cases, and re-running them removed one
+- deterministic suite: tied 14/16 deterministic cases (the 17th is rubric-pending), differing only on two, and re-running them removed one
   difference (`h1` came back 10/10 for IQ3_S) and left the other as a single unrepeated observation
   (`v1_digit` vision)
 - IQ3_XXS uses 1,026 MiB less VRAM
