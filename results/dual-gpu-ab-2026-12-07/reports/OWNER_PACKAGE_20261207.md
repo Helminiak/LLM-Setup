@@ -211,9 +211,13 @@ nothing is self-certified.
 
 ## Fleet health
 
-GPU0 :18997 healthy (24,082 MiB, NVMe), GPU1 :18999 healthy (24,830 MiB), guards :19097/:19098
-healthy, Hindsight :8091 healthy, llama-swap :8080 healthy. No production lane, DR100 or Flow42
-resource was touched. No live trading, no merges to protected branches, no spending changes.
+GPU0 :18997 healthy (~24.1 GiB resident, NVMe storage), GPU1 :18999 healthy (~25.2 GiB), guards
+:19097/:19098 healthy, Hindsight :8091 healthy, llama-swap :8080 healthy. GPU temps 43/46 °C,
+power 126/132 W at last sample.
+
+**No command was issued against any DR100 or Flow42 unit or resource this session** — that is a
+statement about my actions, not an assertion about the whole system. Five dr100/flow42 units are
+active and were not touched. No live trading, no merges to protected branches, no spending changes.
 
 One fleet item worth the owner's attention: a `hermes update` ran at 10:52 and could not pause the
 gateway because this supervisor session was live work; it proceeded without the pause after ~31
