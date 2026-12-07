@@ -158,10 +158,23 @@ Controlled escalation, one variable (`max_tokens`):
 | 24,576 | **0/2**, ct 9,648 / 11,755 | **0/2**, ct 3,747 / 12,251 |
 
 Reasoning length is bimodal: short (~2–7 K) or a heavy tail at 11–16 K+. A 12,000 cap sits on the
-shoulder of that distribution. This is the third correction to this fixture's budget
-(1,200 → 12,000 → ≥24,576) and it also violates the mission's own 16,384-token minimum. The
-remaining genuine capability statement is the **wrong-integer rate: 4/82 (4.9 %) for A, 7/95 (7.4 %)
-for B** — B is worse at exact combinatorics while being faster overall.
+shoulder of that distribution, and 16,384 is *still* marginal — B's longest natural completion at
+24,576 was **15,548 tokens**. This is the third correction to this fixture's budget
+(1,200 → 12,000 → ≥24,576) and the 12,000 setting also violates the mission's own 16,384-token floor.
+
+**Direct measurement at an adequate budget (24,576), 8 repetitions per lane, every run a natural
+stop with zero truncation:**
+
+| | result | completion-token range |
+|---|---|---|
+| A | **7/8** (one confident wrong integer: 142857 vs 142879) | 702 – 6,647 |
+| B | **8/8** | 2,680 – 15,548 |
+
+So the honest capability statement is that exact combinatorics sits at roughly **87–100 % for both
+models and the two cannot be ranked at n=8** — the earlier "wrong-integer rate 4.9 % vs 7.4 %"
+derived from truncated endurance runs is superseded by this cleaner measurement and does **not**
+support a claim that either model is more exact. The operating rule is unchanged and non-negotiable:
+exact arithmetic is computed by deterministic code, not asserted by the model.
 
 ## 6. GPU crossover — PCIe is not the confounder
 
@@ -212,7 +225,7 @@ Both lanes stayed at or below ~291 W sustained; the >480 W samples are brief tra
 | # | failure | cause | evidence |
 |---|---|---|---|
 | 1 | `a1_exact` no answer | **D + L** insufficient completion budget / fixture | truncates at exactly the 12,000 cap; 0/2 at 24,576 |
-| 2 | `a1_exact` wrong integer (4.9 % A / 7.4 % B) | **A** fundamental capability | 142894, 142880, 142753 vs 142879 with `finish=stop` |
+| 2 | `a1_exact` wrong integer | **A** fundamental capability | at adequate budget 1/8 wrong (142857 vs 142879); endurance also produced 142894, 142880, 142753. Both models ~87–100 %, unranked at n=8 |
 | 3 | `c4_merge_intervals` (A 24 %, B 16 %) | **A** capability, spec-precision | returns `[(1,2),(3,4)]` for input that must merge to `[(1,4)]` — adjacency clause ignored |
 | 4 | `h1_ledger_parse` (A 18 %, B 13 %) | **A** capability | `COUNT: 3` vs required 2; `KeyError: ''` on empty section |
 | 5 | `c3_parse_ts_ns`, `c2_frame_split`, `c8` rare | **A** capability, long tail | deterministic grader, real mismatches |
@@ -311,16 +324,18 @@ and fair. Any agentic deployment should enable caching; the two lanes behave equ
 - **GPU0 → Model B** (`GSQ-RCO IQ3_S` + BF16 n-gram, ctx 262,144) **with MTP depth 2 for
   code/English work**. Best throughput (+14.8 % tasks/hour), best accuracy on non-defective cases
   (97.54 %), best context (255 K), fastest restart (19.7 s), and it sits on the x8 link.
-- **GPU1 → Model A** (`UD-IQ4_XS` + Q8 engram, no speculation, ctx 131,072). Retained for three
-  measured reasons: it holds 197–202 tok/s on multibyte-dense generation (B without MTP reaches
-  ~183, B with MTP collapses to ~107); its exact-integer error rate is lower (4.9 % vs 7.4 %); and
-  it is the verified rollback incumbent.
+- **GPU1 → Model A** (`UD-IQ4_XS` + Q8 engram, no speculation, ctx 131,072). Retained for two
+  measured reasons: it holds 197–202 tok/s on multibyte-dense generation with speculative decoding
+  entirely absent (B without MTP reaches ~183, B with MTP collapses to ~107); and it is the verified
+  rollback incumbent. **Exactness is *not* a differentiator** — at an adequate budget A scored 7/8
+  and B 8/8, which does not rank them.
 - **MTP is conditional, not default.** Same model, same GPU: +28 % on ASCII/code, −42 % on
   multibyte. Any lane that emits non-ASCII text should run without `--spec-type draft-mtp`
   (see `configs/lane-B-nomtp.sh`). This is the single most actionable configuration finding.
 - **Both: SPECIALIZED WORKER ONLY.** Neither is promoted. Mandatory operating rules:
   deterministic code computes every exact arithmetic/aggregation result (the model proposes, code
-  computes); `a1`-class tasks get ≥24,576 completion tokens; `cache_prompt=true` for multi-turn
+  computes) — neither model is reliable enough to assert an exact integer; `a1`-class tasks get
+  ≥24,576 completion tokens (16,384 still truncates); `cache_prompt=true` for multi-turn
   (TTFT improves ~23×); treat any claimed completion as unverified until an executable check passes.
 - Do **not** force both GPUs onto one configuration: A's multibyte advantage and B's ASCII advantage
   are both measured, and MTP should be switched per workload rather than per machine.
