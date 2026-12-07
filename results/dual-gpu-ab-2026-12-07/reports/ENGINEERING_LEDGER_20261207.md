@@ -154,3 +154,34 @@ What the data does **not** support:
 
 Both remain **SPECIALIZED WORKER ONLY**. Neither is promoted, and there is no engineering-accuracy
 reason to prefer either; choose on operational grounds (VRAM headroom, lane availability).
+
+## Qualitative note: code quality where both pass
+
+Pass/fail cannot separate two models that both score 100 %. Reading what they actually wrote can,
+cautiously. On ENG01 the two `liquidity.py` files differ in a way worth recording:
+
+- **GPU1 (IQ3_S)** extracted a single `_require_int(value, name)` helper used by every validation
+  path, and its error messages carry the offending value's type (`f"{name} must be an int, got
+  {type(value).__name__}"`). 3,407 bytes.
+- **GPU0 (IQ4_XS + Q8 engram)** repeated the `isinstance(..., bool) or not isinstance(..., int)`
+  check inline at each site and restated the specification in long docstrings. 4,386 bytes.
+
+By ordinary readability and DRY standards GPU1's version is the better artifact — it is also the one
+that took fewer tokens (2,329 vs 3,353 on ENG03; 3,407 vs 4,386 bytes on ENG01).
+
+ENG03 reverses the impression, which is why it is not a finding:
+
+- Both applied the **identical one-character fix** (`lo < prev_hi` -> `lo <= prev_hi`).
+- **GPU0** added a comment explaining *why* half-open touching ranges must merge, and wrote 14 extra
+  tests. **GPU1** made the same fix with no comment and 8 extra tests.
+- Both independently wrote an "input is not mutated" test without being asked.
+
+So GPU0 documented better on ENG03 and GPU1 factored better on ENG01. Neither pattern repeats.
+
+This is **two files across two tasks**. It is recorded as an observation for the next experiment to
+test, not as a finding: a couple of files say nothing about whether either model produces more
+maintainable code in general, and both implementations are correct by every acceptance criterion
+applied to them.
+
+If this were worth pursuing, the right experiment is a set of tasks graded blind by a reviewer on
+maintainability with correctness held fixed — not more of the same pass/fail suites.
