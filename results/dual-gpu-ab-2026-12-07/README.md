@@ -219,7 +219,7 @@ Criteria are the reviewer's verbatim intent from issue #25 comment 7450623999. W
 | no silent truncation | **FAIL** — 22, all `a1_exact` at cap | **FAIL** — 24, all `a1_exact` |
 | every self-reported completion true | **FAIL** — 45 false completions | **FAIL** — 42 |
 | GPU memory drift ≤1 GiB (30-min windows) | **PASS** (+0 MiB; 24,224 → 24,224) | **PASS** (+0; 25,238 → 25,238) |
-| swap growth ≤1 GiB | **FAIL** host-wide (+1.13 GB); **PASS** per-lane (peak 934 MiB) | **FAIL** host-wide; **exceeds at peak** per-lane (2.5 GiB, settles 1 GiB) — §21 |
+| swap growth ≤1 GiB | **FAIL** host-wide (+1.13 GB); **PASS** per-lane (peak 934 MiB) | **FAIL** host-wide; **exceeds at peak** per-lane (2.5 GiB, settles 1 GiB) — §19 |
 | restart ≤60 s with pinned fingerprint | **PASS** (55.7 s, `b1-72a780e`) | **PASS** (19.7 s) |
 | telemetry ≤5 min | **PASS** (max 2.0 min) | **PASS** |
 
@@ -348,11 +348,11 @@ decided by restart headroom, not bandwidth.
   multibyte. Any lane emitting non-ASCII text should run without `--spec-type draft-mtp`
   (`configs/lane-B-nomtp.sh`). This is the most actionable configuration finding of the mission.
 - **KV cache stays f16.** q8_0 is 2.9 % slower overall and 27 % slower at 123 K, buying 1.36 GiB that
-  is not needed (§19).
+  is not needed (§17).
 - **Both: SPECIALIZED WORKER ONLY.** Neither is promoted; the endurance gate fails on three criteria
   (§7). Mandatory operating rules: deterministic code computes every exact arithmetic/aggregation
   result — neither model is reliable enough to assert an exact integer, and **this cannot be fixed by
-  prompting** (§18); `a1`-class tasks get ≥24,576 completion tokens because 16,384 still truncates;
+  prompting** (§16); `a1`-class tasks get ≥24,576 completion tokens because 16,384 still truncates;
   `cache_prompt=true` for multi-turn, which is a ~23× TTFT improvement; treat any claimed completion
   as unverified until an executable check passes.
 - **Do not force both GPUs onto one configuration.** A's multibyte advantage and B's ASCII advantage
@@ -397,9 +397,15 @@ memory, item 7 is an unresolved speculation interaction. Deferred opportunity re
 invalidate every number here.
 
 
-## 18. Can false completions be prompted away? No — and it costs tokens
+## 16. Can false completions be prompted away? No — and it costs tokens
 
 `c4_merge_intervals` and `h1_ledger_parse` are the dominant false-completion sources (33 of A's 45).
+A smaller 8-repetition pilot preceded this on `c4` alone (artifacts kept as
+`fixtures/c4_speccheck_variant.json`, sha256 `b5fe0d61…`, and
+`results/c4_speccheck_8reps.jsonl`) and is **superseded** by the adequately powered run below.
+It reported A 7/8 → 8/8 and B 8/8 → 8/8; at n=8 that difference is indistinguishable from noise
+against the endurance rate, which is why the larger experiment follows.
+
 Two controlled experiments against an added system instruction ("check your implementation against
 EVERY clause … then output only the code"), same prompt, same sampling, same cases.
 
@@ -432,7 +438,7 @@ longer. The gate clause "every self-reported completion is true" therefore canno
 instruction — it must be satisfied by external executable verification on every accepted artifact.
 This is a bounded, adequately powered negative result, not an underpowered one: 160 + 96 requests.
 
-## 19. KV cache precision — q8_0 rejected, f16 stands
+## 17. KV cache precision — q8_0 rejected, f16 stands
 
 Single variable on Model A (`--cache-type-k/v` only), same 15-case subset as the crossover baseline:
 
@@ -449,7 +455,7 @@ cost exceeds the bandwidth saved on this hardware. The 1.36 GiB it frees is not 
 runs at 24.1 GB of a 32.6 GB card with 126,943 tokens of demonstrated context. f16 KV restored and
 verified (23,942 MiB, alias `qwen4-iq4xs-q8engram-gpu0-qualification`).
 
-## 20. The recommended operating bundle, validated end-to-end
+## 18. The recommended operating bundle, validated end-to-end
 
 The recommendation in §12 was validated as a *bundle* rather than case by case: Model B with MTP
 depth 2, `cache_prompt=true`, `a1`/`a2` at 24,576 and `h1`/`h2` at 16,384, everything else at the
@@ -472,7 +478,7 @@ dicts instead of `bytes`. The validated runner in `runners/suite_runner.py` does
 recorded because the difference between "caching broke correctness" and "my grader was wrong" is
 exactly the kind of conclusion that must not be reported on the first number that appears.
 
-## 21. The swap gate failure, attributed precisely
+## 19. The swap gate failure, attributed precisely
 
 The gate measures swap growth host-wide against a 1 GiB bound, and it failed at **+1.13 GB**. Per-cgroup
 attribution shows that number is not attributable to the lanes:
@@ -498,7 +504,7 @@ Recommendation: evaluate this criterion with `memory.swap.current` / `memory.swa
 lane's cgroup, and keep host-wide swap as a separate fleet-health signal. That is a measurement fix,
 not a relaxation — the lane-level numbers are stricter and more informative than the aggregate.
 
-## 16. Governance notes
+## 20. Governance notes
 
 - The loaded DR100 policy bundle (profile `2062d542…`, control `a8f866a`) mandates DR100
   **single-worker v2.0** — "two physical GPUs do not provide two independent worker slots". This
@@ -510,7 +516,7 @@ not a relaxation — the lane-level numbers are stricter and more informative th
 - No model was downloaded, activated or promoted. No LoRA, no recurrence, no metered fallback.
 - Final production promotion remains owner-only.
 
-## 17. Evidence
+## 21. Evidence
 
 Commit: `results/dual-gpu-ab-2026-12-07/` on branch `qualification/gsq-iq3s-20261207`.
 Issue updates: Helminiak/LLM-Setup #36 and #25.
