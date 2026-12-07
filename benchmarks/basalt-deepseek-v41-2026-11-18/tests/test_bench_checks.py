@@ -64,11 +64,18 @@ class Reasoning(unittest.TestCase):
         self.assertTrue(self.ok("Noon. Gap 60 km / 30 km/h = 2 h after 10:00."))
 
     def test_explicit_retraction_after_time_fails(self):
-        # R1 review LOW: "12:00. That answer is incorrect." was accepted.
+        # R1/R2 review LOW: "12:00. That answer is incorrect." was accepted.
         self.assertFalse(self.ok("12:00. That answer is incorrect."))
         self.assertFalse(self.ok("12:00. That is wrong; it is 13:00."))
         self.assertFalse(self.ok("The catch-up time is 12:00, which is incorrect."))
         self.assertTrue(self.ok("12:00. The second train closes the 60 km gap in two hours."))
+
+    def test_retraction_beyond_the_near_window_fails(self):
+        # R2 review LOW: a retraction stated far after the time was accepted because the
+        # earlier check only looked at a bounded window.
+        self.assertFalse(self.ok("12:00. " + "The gap closes at 30 km/h. " * 8 + "I retract that answer."))
+        self.assertFalse(self.ok("12:00. " + "Padding sentence here. " * 10 + "That answer is incorrect."))
+        self.assertFalse(self.ok("12:00. I take that back."))
 
     def test_denial_and_wrong_fail(self):
         self.assertFalse(self.ok("It is not 12:00; the second train catches up at 13:00."))
@@ -130,6 +137,19 @@ class Coding(unittest.TestCase):
         dunder = ("def __hidden(i):\n    return []\n"
                   "def merge_intervals(i):\n    return []")
         self.assertFalse(self.ok(dunder)[0])
+
+    def test_all_binding_forms_are_checked(self):
+        # R2 review LOW: assignment targets, lambda parameters and helper function names
+        # shadowing builtins were not checked.
+        for code in [
+            "sorted = 0\ndef merge_intervals(i):\n    return []",
+            "def merge_intervals(i):\n    f = lambda open: []\n    return f(i)",
+            "def open():\n    return None\ndef merge_intervals(i):\n    return []",
+            "def merge_intervals(i):\n    len = 0\n    return []",
+        ]:
+            ok, detail = self.ok(code)
+            self.assertFalse(ok, code)
+            self.assertIn("not allowed", detail, code)
 
     def test_syntax_fragment_fails(self):
         # A syntactically incomplete answer is refused structurally. Semantic

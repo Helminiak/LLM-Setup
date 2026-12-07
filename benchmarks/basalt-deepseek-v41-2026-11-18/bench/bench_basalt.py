@@ -12,10 +12,11 @@ This revision, for future runs:
 - requires finish_reason == "stop" (truncated answers fail);
 - checks the exact JSON contract (keys, types and values, no surrounding prose);
 - checks the reasoning answer with a LIMITED lexical predicate (first stated clock time
-  must be 12:00, no retraction of it, no stray clock times); it is not a proof of
-  correctness;
+  must be 12:00, no retraction marker anywhere after it, no stray clock times); it is not
+  a proof of correctness;
 - checks the coding answer STRUCTURALLY ONLY: one extractable code block, exactly one
-  top-level merge_intervals definition, allowlisted syntax and names. Candidate code is
+  top-level merge_intervals definition, allowlisted syntax, and no binding that shadows a
+  reserved name (function names, def/lambda parameters, assignment targets). Candidate code is
   NEVER executed and coding behaviour is recorded as UNVERIFIED. Automatic execution of
   model-generated code was removed in R2 because an in-process or child-process runner
   without filesystem/network isolation is not an established security boundary;
@@ -66,8 +67,10 @@ _NEG = re.compile(r"\b(not|never|no|isn't|wasn't|won't|doesn't|cannot|can't|wron
 # A retraction of the stated catch-up time, within a bounded window around it.
 _RETRACT = re.compile(r"\b(?:is|was)\s+(?:not\s+)?(?:incorrect|wrong|false)"
                       r"|\bnot\s+(?:at\s+)?12:00\b|\bisn't\s+12:00\b|\bno,\s*it\s+isn't\b", re.I)
-# A retraction statement placed after the time (e.g. "12:00. That is incorrect.").
-_TRAILING_RETRACT = re.compile(r"(?:incorrect|wrong|false|not\s+the\s+answer)", re.I)
+# Any retraction marker appearing after the stated time (e.g. "12:00. I retract that.",
+# "12:00 ... that answer is incorrect", "12:00 is wrong").
+_RETRACT_ANY = re.compile(r"\b(?:retract(?:s|ed|ing)?|take\s+(?:that|it)\s+back|mistaken"
+                          r"|incorrect|wrong|false|not\s+(?:at\s+)?12:00|isn't\s+12:00)\b", re.I)
 _PROMPT_TIMES = {(9, 0), (10, 0)}
 
 
@@ -96,10 +99,9 @@ def check_reasoning(text):
     sentence = text[start:min(ends) if ends else len(text)]
     if _NEG.search(sentence):
         return False, "answer sentence negates or disputes 12:00"
-    # Retraction stated inside a bounded window around the time, including the sentence
-    # that follows it ("12:00. That answer is incorrect.").
-    lo, hi = max(0, first.start() - 60), min(len(text), first.end() + 90)
-    if _RETRACT.search(text[lo:hi]) or _TRAILING_RETRACT.search(text[first.end():hi]):
+    # Any retraction marker anywhere after the stated time. This is deliberately broad:
+    # the predicate is a limited lexical screen, not a proof of correctness.
+    if _RETRACT.search(text) or _RETRACT_ANY.search(text[first.start():]):
         return False, "answer retracts or disputes 12:00"
     stray = sorted({m.group(0) for m in times[1:] if _to_24h(m) not in _PROMPT_TIMES | {(12, 0)}})
     if stray:
@@ -152,16 +154,18 @@ def static_check(code):
     defs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "merge_intervals"]
     if len(defs) != 1:
         return "exactly one top-level def merge_intervals required"
-    for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]:
-        if fn.name.startswith("_"):
-            return "function name not allowed: %s" % fn.name
-        a = fn.args
-        for arg in a.args + a.kwonlyargs + a.posonlyargs + [x for x in (a.vararg, a.kwarg) if x]:
-            if arg.arg.startswith("_") or arg.arg in _ALLOWED_BUILTINS or arg.arg in _DENY_NAMES:
-                return "parameter name not allowed: %s" % arg.arg
+    reserved = _ALLOWED_BUILTINS + tuple(_DENY_NAMES)
     for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.Lambda)):
+            if isinstance(node, ast.FunctionDef) and (
+                    node.name.startswith("_") or node.name in reserved):
+                return "function name not allowed: %s" % node.name
+            a = node.args
+            for arg in a.args + a.kwonlyargs + a.posonlyargs + [x for x in (a.vararg, a.kwarg) if x]:
+                if arg.arg.startswith("_") or arg.arg in reserved:
+                    return "parameter name not allowed: %s" % arg.arg
         if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
-            if node.id in _DENY_NAMES:
+            if node.id in reserved or node.id.startswith("__"):
                 return "bound name not allowed: %s" % node.id
     for n in tree.body:
         if not isinstance(n, (ast.FunctionDef, ast.Expr)) or (
