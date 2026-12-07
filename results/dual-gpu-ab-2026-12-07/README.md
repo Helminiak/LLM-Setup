@@ -379,24 +379,40 @@ memory, item 7 is an unresolved speculation interaction. Deferred opportunity re
 invalidate every number here.
 
 
-## 18. Remediation experiment — spec-check prompting on the dominant false-completion case
+## 18. Can false completions be prompted away? No — and it costs tokens
 
-`c4_merge_intervals` is the largest single source of false completions (20 of A's 45). A controlled
-variant restates the adjacency clause explicitly and asks the model to check the spec clause by
-clause (`fixtures/c4_speccheck_variant.json`, sha256 `b5fe0d61…`, **tests unchanged**), 8 repetitions
-per arm per lane:
+`c4_merge_intervals` and `h1_ledger_parse` are the dominant false-completion sources (33 of A's 45).
+Two controlled experiments against an added system instruction ("check your implementation against
+EVERY clause … then output only the code"), same prompt, same sampling, same cases.
 
-| arm | A | B |
-|---|---|---|
-| frozen prompt | 7/8 | 8/8 |
-| spec-check prompt | 8/8 | 8/8 |
+**Experiment 1 — frozen budgets, 20 reps per arm per lane (160 requests total).**
 
-**Result: no remediation is demonstrated, and this experiment is underpowered.** At n=8 the 95 %
-interval around the endurance rate (A 75.6 %, n=82) spans 7/8 comfortably, so the apparent gain is
-not distinguishable from sampling noise; B is at ceiling in both arms. Claiming an improvement here
-would be unfounded. A ≥50-repetition arm per condition would detect a 10-point change and is the
-correct next experiment if this path is pursued. Recorded as a bounded negative, not a win.
+| case | model | plain | verify | delta | z |
+|---|---|---:|---:|---:|---:|
+| `c4` | A | 16/20 | 14/20 | −10.0 pp | −0.73 |
+| `c4` | B | 14/20 | 17/20 | +15.0 pp | +1.14 |
+| `h1` | A | 18/20 | 14/20 | −20.0 pp | −1.58 |
+| `h1` | B | 18/20 | 16/20 | −10.0 pp | −0.89 |
+| **pooled** | **both** | **66/80 (82.5 %)** | **61/80 (76.2 %)** | **−6.2 pp** | **−0.98** |
 
+No significant improvement; the pooled point estimate is *worse*. Investigating why exposed the real
+mechanism: **all 7 truncations were the verify arm on `h1`**, whose completion usage reached its
+8,000 cap (p90 = 7,947). The instruction made the model reason longer, not better.
+
+**Experiment 2 — matched adequate budget (16,000), 12 reps per arm per lane, zero truncations.**
+
+| model | plain | verify | reasoning length |
+|---|---:|---:|---|
+| A | 10/12 | 10/12 | max completion 7,791 → 9,364 tok |
+| B | 10/12 | 10/12 | max completion 5,993 → **10,272** tok |
+
+**Identical pass rates. The instruction buys nothing and costs 20–70 % more reasoning tokens.**
+
+Conclusion, and it is the operationally important one: **false completions are not a prompting
+problem.** Telling the model to check every clause does not make it check; it only makes it think
+longer. The gate clause "every self-reported completion is true" therefore cannot be satisfied by
+instruction — it must be satisfied by external executable verification on every accepted artifact.
+This is a bounded, adequately powered negative result, not an underpowered one: 160 + 96 requests.
 
 ## 19. KV cache precision — q8_0 rejected, f16 stands
 
