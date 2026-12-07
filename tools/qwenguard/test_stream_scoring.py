@@ -203,8 +203,11 @@ class EventSizeBound(unittest.TestCase):
             (fr, ct, inc, why, chars), peak, st = self.peak_score(s, chunk, limit)
             self.assertTrue(st["overflow"], chunk)
             self.assertLessEqual(peak, limit, chunk)
-            # content is unobservable, not zero; the event after the boundary still scores
-            self.assertEqual((fr, ct, inc, why, chars), ("stop", None, False, None, None), chunk)
+            # content is unobservable, not zero; the event after the boundary is still read, but a
+            # response with a discarded event was not fully inspected, so it is not complete
+            self.assertEqual((fr, ct, inc, why, chars),
+                             ("stop", None, None, "oversized_event", None), chunk)
+            self.assertIs(inc, None, chunk)
 
     def test_every_data_line_small_but_event_large(self):
         # The reviewer's shape: each completed data: line is far below the bound.

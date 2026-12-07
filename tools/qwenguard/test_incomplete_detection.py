@@ -52,7 +52,7 @@ class TestMark(unittest.TestCase):
     def test_unknown_content_count_does_not_invent_incompleteness(self):
         # When content length is unobservable we must not claim a failure we cannot prove.
         _, _, inc, why = qg._mark("stop", 10, content_chars=None, has_tool_calls=False)
-        self.assertFalse(inc)
+        self.assertIs(inc, None)          # nor claim a success: unobserved is unknown
         self.assertIsNone(why)
 
 

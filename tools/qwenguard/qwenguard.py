@@ -116,144 +116,208 @@ def count_prompt_tokens(body):
 
 
 import re as _re
+import unicodedata as _ud
 
+# ---------------------------------------------------------------------------------------------------
+# Turn classification.  THE INVARIANT:
+#
+#   False (complete)  only if EVERY choice was positively observed to have (a) a recognised successful
+#                     finish reason and no other kind, and (b) substantive output, AND nothing in the
+#                     response was unreadable or contradicted (a) or (b).
+#   True (incomplete) only on positive evidence: a truncating finish reason, or a successful finish
+#                     reason on a message we read in full and found empty.
+#   None (unknown)    everything else. Unknown is the default; both verdicts have to be earned.
+#
+# Both the JSON and the streaming path only COLLECT evidence (_observe) and then ask one function
+# (_verdict, which applies _mark). Do not add verdict logic to either path.
+# ---------------------------------------------------------------------------------------------------
 INCOMPLETE_REASONS = {"length", "content_filter"}
-# Reasons that DO mean a normal, complete turn. Anything outside both sets is treated as unknown
-# rather than complete: a finish_reason we do not recognise is not evidence that the turn finished.
 COMPLETE_REASONS = {"stop", "tool_calls", "function_call", "end_turn", "eos"}
+CALL_REASONS = {"tool_calls", "function_call"}   # reasons that assert a call was made
+
+# Substance is an allow-list: letters, numbers, punctuation, symbols. Separators (Z), controls and
+# format characters (C: ZWSP, ZWJ, ZWNJ, BOM) and bare combining marks (M) are therefore excluded
+# without being listed. The set below is the few code points Unicode files under L or S that
+# nevertheless render blank (Hangul fillers, blank braille pattern).
+_VISIBLE_CATEGORIES = frozenset("LNPS")
+_BLANK_LOOKALIKES = frozenset("\u115f\u1160\u3164\uffa0\u2800")
 
 
-def _has_tool_calls(msg):
-    """True only for a NON-EMPTY LIST of tool calls.
-
-    A truthy non-list - the string "not a list", a dict, a number - is malformed data, not evidence
-    that the model called a tool. Treating it as a tool call lets a response carrying no text and no
-    real tool call pass as complete, which is the false-success class this guard exists to prevent.
-    The streaming path already tested `isinstance(tc, list) and len(tc) > 0`; this makes the JSON path
-    agree with it instead of using bare truthiness.
-    """
-    tc = (msg or {}).get("tool_calls")
-    if not isinstance(tc, list):
-        return False
-    # A non-empty list is not enough: [[]], [{}], ["x"] are malformed, not tool calls. Require at
-    # least one non-empty dict, which is what a real call looks like.
-    return any(isinstance(x, dict) and bool(x) for x in tc)
+def _substance(text):
+    """Number of visible characters; 0 for anything that is not a string. Additive over chunks."""
+    if not isinstance(text, str):
+        return 0
+    return sum(1 for c in text
+               if _ud.category(c)[0] in _VISIBLE_CATEGORIES and c not in _BLANK_LOOKALIKES)
 
 
-def _mark(fr, ct, content_chars=None, has_tool_calls=False):
-    """(finish_reason, completion_tokens, incomplete, why).
-
-    Missing finish_reason is unknown, not success. A turn that stops having emitted no
-    content and no tool call is also not success: it is an empty final response, which is
-    indistinguishable from a completed turn if you trust finish_reason alone. Independent
-    review (Codex, 2026-12-07) reproduced exactly that on the response scanner.
-    """
-    if fr is None:
-        return fr, ct, None, None
-    if fr in INCOMPLETE_REASONS:
-        return fr, ct, True, f"finish_reason={fr}"
-    if not has_tool_calls and content_chars is not None and content_chars == 0:
-        return fr, ct, True, "empty_final_content"
-    if fr in COMPLETE_REASONS:
-        return fr, ct, False, None
-    # Recognised as neither a completion nor a truncation. Reporting success here would mean
-    # asserting a turn finished on the strength of a token we do not understand.
-    return fr, ct, None, f"unrecognised_finish_reason={fr}"
+def _text_parts(content):
+    """(strings carried by a content field, whether all of it was readable)."""
+    if content is None:
+        return [], True
+    if isinstance(content, str):
+        return [content], True
+    if not isinstance(content, list):
+        return [], False
+    texts = [p if isinstance(p, str) else p.get("text") if isinstance(p, dict) else None
+             for p in content]
+    return ([t for t in texts if isinstance(t, str)],
+            all(isinstance(t, str) for t in texts))
 
 
 def _content_len(content):
-    """Substantive text length of a message content field.
+    """Substantive length of a message content field (string or list of parts)."""
+    return sum(_substance(t) for t in _text_parts(content)[0])
 
-    A list of parts is the multimodal form. len(list) is NOT its character count: an empty list is
-    zero content, and a list of empty text parts is also zero content. Counting the list itself made
-    an empty array look like one character of output, which is how a blank response could be scored
-    complete.
+
+def _is_call(call):
+    """A structurally plausible call: a dict carrying a substantive id or function name."""
+    if not isinstance(call, dict):
+        return False
+    fn = call.get("function")
+    return bool(_substance(call.get("id"))
+                or (isinstance(fn, dict) and _substance(fn.get("name"))))
+
+
+def _has_tool_calls(msg):
+    """True only if the message carries at least one plausible tool call (or legacy function_call)."""
+    if not isinstance(msg, dict):
+        return False
+    tc = msg.get("tool_calls")
+    if isinstance(tc, list) and any(_is_call(c) for c in tc):
+        return True
+    return _is_call({"function": msg.get("function_call")})
+
+
+def _mark(fr, ct, content_chars=None, has_tool_calls=False):
+    """The predicate: (finish_reason, completion_tokens, incomplete, why) for one finish signal.
+
+    content_chars is the SUBSTANTIVE character count; None means output could not be observed.
+    ct is usage.completion_tokens; None means the server did not report it.
     """
-    # Whitespace is not an answer. A model that returns " \n" with finish_reason=stop has emitted
-    # nothing substantive, and counting the raw length let that pass as a completed turn - a
-    # false-complete path independent of the empty-content case.
-    if isinstance(content, str):
-        return len(content.strip())
-    if isinstance(content, list):
-        total = 0
-        for part in content:
-            if isinstance(part, str):
-                total += len(part.strip())
-            elif isinstance(part, dict):
-                t = part.get("text")
-                if isinstance(t, str):
-                    total += len(t.strip())
-        return total
-    return 0
+    if fr is None:
+        return fr, ct, None, None
+    if not isinstance(fr, str) or fr not in INCOMPLETE_REASONS | COMPLETE_REASONS:
+        return fr, ct, None, f"unrecognised_finish_reason={fr}"
+    if fr in INCOMPLETE_REASONS:
+        return fr, ct, True, f"finish_reason={fr}"
+    if not (has_tool_calls or (content_chars or 0) > 0):
+        if content_chars is None:
+            return fr, ct, None, None
+        return fr, ct, True, "empty_final_content"
+    # Output was observed. It still has to agree with the rest of the evidence.
+    if ct is not None and not (type(ct) is int and ct > 0):
+        return fr, ct, None, "completion_tokens_contradicts_output"
+    if fr in CALL_REASONS and not has_tool_calls:
+        return fr, ct, None, "finish_reason_without_tool_call"
+    return fr, ct, False, None
+
+
+def _new_choice():
+    return {"reasons": [], "substance": 0, "tool_calls": False, "seen": False}
+
+
+def _doubt(state, why):
+    """Record that part of the response could not be interpreted. The first cause is kept."""
+    state["unreadable"] = state["unreadable"] or why
+
+
+def _observe(obj, state, by_position=False):
+    """Collect evidence from one response object (a whole JSON body, or one SSE event).
+
+    by_position: a JSON body lists each choice once, so its list position identifies it. Stream
+    events carry fragments, which are joined on `index`.
+    """
+    if obj.get("error") is not None:
+        _doubt(state, "error_in_response")
+    u = obj.get("usage")
+    if isinstance(u, dict) and u.get("completion_tokens") is not None:
+        state["completion_tokens"] = u["completion_tokens"]
+    choices = obj.get("choices")
+    if choices is None:
+        return
+    if not isinstance(choices, list):
+        _doubt(state, "unreadable_choice")
+        return
+    for position, ch in enumerate(choices):
+        if not isinstance(ch, dict):
+            _doubt(state, "unreadable_choice")
+            continue
+        key = position if by_position else ch.get("index", 0)
+        if type(key) is not int:
+            _doubt(state, "unreadable_choice")
+            continue
+        rec = state["choices"].setdefault(key, _new_choice())
+        fr = ch.get("finish_reason")
+        if fr is not None:
+            fr = fr if isinstance(fr, str) else repr(fr)
+            if fr not in rec["reasons"]:           # every distinct reason is kept: none overwrites
+                rec["reasons"].append(fr)
+        for field in ("delta", "message"):
+            msg = ch.get(field)
+            if msg is None:
+                continue
+            if not isinstance(msg, dict):
+                _doubt(state, "unreadable_message")
+                continue
+            rec["seen"] = True
+            texts, readable = _text_parts(msg.get("content"))
+            if not readable:
+                _doubt(state, "unreadable_content")
+            if isinstance(msg.get("refusal"), str):    # a refusal is an answer, by the same rule
+                texts = texts + [msg["refusal"]]
+            state["chars"] += sum(len(t) for t in texts)       # emitted, decoded characters
+            rec["substance"] += sum(_substance(t) for t in texts)
+            if _has_tool_calls(msg):
+                rec["tool_calls"] = state["tool_calls"] = True
+
+
+def _verdict(state, content_chars=None, has_tool_calls=False):
+    """(finish_reason, completion_tokens, incomplete, why) for all the evidence; worst wins.
+
+    content_chars/has_tool_calls let a caller of _scan_stream supply output it observed itself.
+    """
+    unreadable = "oversized_event" if state["overflow"] else state["unreadable"]
+    results = []
+    for rec in list(state["choices"].values()) or [_new_choice()]:
+        if content_chars is not None:
+            n = content_chars
+        elif rec["substance"]:
+            n = rec["substance"]
+        else:
+            # "Empty" is a positive claim: we must have read a message, and all of the response.
+            n = 0 if rec["seen"] and not unreadable else None
+        for fr in rec["reasons"] or [None]:
+            results.append(_mark(fr, state["completion_tokens"], n,
+                                 rec["tool_calls"] or has_tool_calls))
+    fr, ct, inc, why = min(results, key=lambda r: {True: 0, None: 1, False: 2}[r[2]])
+    if inc is not True and unreadable:
+        inc, why = None, unreadable
+    elif inc is None and not state["choices"]:
+        why = "no_choices"
+    return fr, ct, inc, why
 
 
 def _scan_json(obj):
-    """Return (finish_reason, completion_tokens, incomplete, why, content_chars).
-
-    `incomplete` is three-valued for the whole response, and the WORST verdict wins:
-
-        True   some choice is definitive evidence of an incomplete turn (length, filter, empty)
-        None   no choice is definitively incomplete, but some choice could not be judged at all
-               (missing or unrecognised finish reason, unreadable choice) - not verified complete
-        False  every choice was inspected and judged complete
-
-    Precedence matters: taking the first choice's verdict (or only tracking `True`) lets a clean first
-    choice mask an unjudged later one and report "false", i.e. verified complete, on the strength of a
-    different choice. That is the false-success class this guard exists to prevent.
-    """
+    """Return (finish_reason, completion_tokens, incomplete, why, content_chars)."""
     try:
-        u = obj.get("usage") or {}
         choices = obj.get("choices")
+        state = _new_stream_state()
+        _observe(obj, state, by_position=True)
         if not isinstance(choices, list) or not choices:
-            return None, u.get("completion_tokens"), None, "no_choices", 0
-        incomplete_v = None
-        unknown_v = None
-        verdicts = []
-        n_out = 0
-        for ch in choices:
-            if not isinstance(ch, dict):
-                unknown_v = unknown_v or (None, None, None, "unreadable_choice")
-                continue
-            msg = ch.get("message")
-            if not isinstance(msg, dict):
-                msg = {}
-            n = _content_len(msg.get("content"))
-            # A refusal is a substantive answer even though content is null.
-            if msg.get("refusal"):
-                n = max(n, len(str(msg.get("refusal"))))
-            n_out = max(n_out, n)
-            fr_, ct_, inc_, why_ = _mark(ch.get("finish_reason"), u.get("completion_tokens"),
-                                         n, _has_tool_calls(msg))
-            verdicts.append((fr_, ct_, inc_, why_))
-            if inc_ is True and incomplete_v is None:
-                incomplete_v = (fr_, ct_, True, why_)
-            elif inc_ is None and unknown_v is None:
-                unknown_v = (fr_, ct_, None, why_)
-        if incomplete_v is not None:
-            chosen = incomplete_v
-        elif unknown_v is not None:
-            chosen = unknown_v
-        elif verdicts:
-            chosen = verdicts[0]
-        else:
-            chosen = (None, None, None, "unreadable_choice")
-        return chosen[0], chosen[1], chosen[2], chosen[3], n_out
+            return None, state["completion_tokens"], None, "no_choices", 0
+        return (*_verdict(state), state["chars"])
     except Exception:
         return None, None, None, None, None
 
 
 def _scan_stream(tail, content_chars=None, has_tool_calls=False):
-    """finish_reason/completion_tokens from a complete SSE byte sequence, parsed event by event.
-
-    Uses the same event parser as the live handler (_accumulate). content_chars/has_tool_calls are
-    supplied by the caller, which accumulated them over the whole stream.
-    """
+    """Score a complete SSE byte sequence with the same parser and predicate as the live handler."""
     st = _new_stream_state()
     _accumulate(tail, st)
     _accumulate_finish(st)
-    fr_, ct_, inc_, why_ = _mark(st["finish_reason"], st["completion_tokens"],
-                                 content_chars, has_tool_calls)
-    return fr_, ct_, inc_, why_, content_chars
+    chars = content_chars if content_chars is not None else (None if st["overflow"] else st["chars"])
+    return (*_verdict(st, content_chars, has_tool_calls), chars)
 
 
 # Largest single SSE event we will hold while looking for its terminating blank line, counted as
@@ -265,7 +329,7 @@ _LINE_END = _re.compile(rb"\r\n|\r|\n")
 
 
 def _new_stream_state():
-    return {"chars": 0, "tool_calls": False, "finish_reason": None,
+    return {"chars": 0, "tool_calls": False, "choices": {}, "unreadable": None,
             "completion_tokens": None, "overflow": False,
             "_line": bytearray(),    # unfinished line (kept only while not discarding)
             "_line_len": 0,          # length of the unfinished line, even when its bytes are dropped
@@ -285,31 +349,11 @@ def _apply_event(data_lines, state):
     try:
         obj = json.loads(payload)
     except Exception:
-        return
+        obj = None
     if not isinstance(obj, dict):
+        _doubt(state, "unreadable_event")
         return
-    u = obj.get("usage")
-    if isinstance(u, dict) and isinstance(u.get("completion_tokens"), int):
-        state["completion_tokens"] = u["completion_tokens"]
-    choices = obj.get("choices")
-    if not isinstance(choices, list):
-        return
-    for ch in choices:
-        if not isinstance(ch, dict):
-            continue
-        fr = ch.get("finish_reason")
-        if isinstance(fr, str) and fr:
-            state["finish_reason"] = fr
-        for key in ("delta", "message"):
-            d = ch.get(key)
-            if not isinstance(d, dict):
-                continue
-            c = d.get("content")
-            if isinstance(c, str):
-                state["chars"] += len(c)          # decoded text, not escaped JSON bytes
-            # Same rule as the JSON path: a non-empty list of empty/malformed members is not a call.
-            if _has_tool_calls(d):
-                state["tool_calls"] = True
+    _observe(obj, state)
 
 
 def _ensure_state(state):
@@ -349,7 +393,11 @@ def _complete_line(state):
     state["_event_bytes"] += n
     if line.startswith(b":"):                      # SSE comment
         return
-    text = line.decode("utf-8", "replace")         # a complete line: no split multibyte sequence
+    try:
+        text = line.decode("utf-8")                # a complete line: no split multibyte sequence
+    except UnicodeDecodeError:
+        _doubt(state, "unreadable_event")          # the JSON path rejects such a body too
+        return
     field, _, value = text.partition(":")
     if field == "data":
         state["_data"].append(value[1:] if value.startswith(" ") else value)
@@ -409,13 +457,10 @@ def _accumulate_finish(state):
 def _stream_result(state):
     """(finish_reason, completion_tokens, incomplete, why, emitted_chars) for a scored stream.
 
-    If an event overflowed the buffer, content length is unobservable and is reported as None so
-    no incompleteness is invented.
+    emitted_chars is None when an event overflowed the buffer: the length is unobservable.
     """
-    chars = None if state.get("overflow") else state["chars"]
-    fr_, ct_, inc_, why_ = _mark(state["finish_reason"], state["completion_tokens"],
-                                 chars, state["tool_calls"])
-    return fr_, ct_, inc_, why_, chars
+    chars = None if state["overflow"] else state["chars"]
+    return (*_verdict(state), chars)
 
 
 import alloc as _alloc
