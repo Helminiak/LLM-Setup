@@ -45,5 +45,6 @@ exec systemd-run --user --unit="$UNIT" \
     --fit off --no-context-shift --jinja \
     --reasoning-effort xhigh \
     --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
+    --repeat-penalty 1.0 --repeat-last-n 64 \
     --image-min-tokens 1024 \
     --spec-type draft-mtp --spec-draft-n-max 2

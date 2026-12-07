@@ -55,12 +55,29 @@ Sustained ~240K-token traffic needs ~8 GiB host resident.
 
 ## Verify
 
-    configs/baselines/BASE-GSQ-001/verify.sh [port]
+    configs/baselines/BASE-GSQ-001/verify.sh [port] [--rehash]
 
-Checks binary hash, foundation/engram/mmproj sizes, llama.cpp commit, and the live
-`/props` sampler contract. Full 57 GB re-hash runs only outside a frozen measurement
-interval (`verify.sh --rehash`) — reading 57 GB from NVMe during a latency qualification
-contaminates its disk-read and decode-rate numbers.
+`verify.py` (called by the wrapper) resolves the pid listening on the port, hashes
+`/proc/<pid>/exe`, reads `/proc/<pid>/cmdline` and asserts the full argv contract, then
+checks the live `/props` sampler and the serving cgroup. Files on disk are not evidence
+that the running process matches them — the first version of this verifier checked only
+disk and could PASS a differently configured process.
+
+Exit codes: **0 PASS** (everything, including artifact hashes, verified), **2 PARTIAL**
+(structural, argv, sampler and process checks pass but the 57 GB hashes were skipped),
+**1 FAIL**. A PARTIAL is not a PASS: same-size corruption is invisible without a hash.
+
+`--rehash` reads 57 GB, so it runs only outside a frozen measurement interval — that IO
+contaminates latency and disk-read numbers.
+
+Archived launch dependencies live in `units/` (the IQ4_XS rollback unit, the GPU1 guard
+unit, and the lane launcher) and are checksummed in `MANIFEST.sha256`, so rollback no
+longer depends on untracked state.
+
+Note on penalties: this llama.cpp build defaults to `repeat_penalty 1.00` and
+`repeat_last_n 64`, which is why the frozen lane reports 1.0 without passing the flags.
+`launch.sh` now passes both explicitly — a rebuild that changed those defaults would
+otherwise silently change sampling.
 
 ## Rollback
 
@@ -72,17 +89,27 @@ is deliberately **not** the default experiment comparator.
 
 ## Known divergences at freeze
 
-1. **DIV-01 — guard reasoning ceiling.** `tools/qwenguard/qwenguard.py` overwrites
-   `reasoning_budget_tokens` on every proxied request with the allocator's value;
-   `QG_MAX_REASONING` defaults to 16384. Requests that do not name a budget are therefore
-   ceiling-ed at 16384 reasoning tokens even though live completions have reached 42,244.
-   This contradicts "no artificial reasoning cap" for demanding tasks. The fix is prepared
-   but **not applied during the frozen interval** — restarting either guard changes the
-   frozen configuration and invalidates the run.
+Recorded in `manifest.json` under `known_open_divergences`; found by independent review or by
+this session's verification. v1.1.0 corrects DIV-04 and DIV-05.
+
+1. **DIV-01 — guard reasoning ceiling.** `qwenguard.py` overwrote `reasoning_budget_tokens`
+   on every proxied request with the allocator's value; `QG_MAX_REASONING` defaulted to
+   16384, and 141 of 4,633 proxied requests were pinned exactly at that ceiling. This
+   contradicts "no artificial reasoning cap" for demanding tasks. What is *not* established
+   is that any specific accepted task was truncated by it — a completion-token total cannot
+   prove a reasoning ceiling bound; that needs a matched run at a higher budget. Fixed in
+   `tools/qwenguard` (PR #45) but **not applied to the running guards**, because a restart
+   changes the frozen configuration.
 2. **DIV-02 — open correctness regression.** `h1_ledger_parse` subtest 3 returns
    `COUNT: 3` where 2 is correct. Reproduced. Baseline designation does not close it;
    production acceptance stays withheld.
 3. **DIV-03 — full re-hash outstanding** (deferred for IO-contamination reasons, above).
+4. **DIV-04 — stale frozen checksum (fixed).** `launch.sh` was edited after `MANIFEST.sha256`
+   was generated, so the recorded launcher hash did not match the file. Found by independent
+   review, confirmed by recomputation, and corrected by regenerating the checksums.
+5. **DIV-05 — verifier did not check the serving process (fixed).** The previous `verify.sh`
+   hashed the binary on disk and read `/props` without linking either to the listening pid.
+   `verify.py` now does.
 
 ## Changing this baseline
 
