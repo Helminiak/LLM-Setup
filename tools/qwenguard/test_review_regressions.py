@@ -68,6 +68,36 @@ class TestAllChoicesInspected(unittest.TestCase):
         self.assertIn("length", str(why))
 
 
+class TestMalformedToolCalls(unittest.TestCase):
+    """Review round 4: truthiness on tool_calls let a malformed field fake a tool call.
+
+    `bool(msg.get("tool_calls"))` is True for the string "not a list" or a non-empty dict, so a
+    response with no text and no real tool call was scored complete.
+    """
+
+    def test_string_tool_calls_does_not_count(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                     "message": {"content": None, "tool_calls": "not a list"}}])
+        self.assertTrue(inc, "a string in tool_calls is malformed data, not a tool call")
+        self.assertEqual(why, "empty_final_content")
+
+    def test_dict_tool_calls_does_not_count(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                     "message": {"content": None, "tool_calls": {"id": "x"}}}])
+        self.assertTrue(inc, "a dict in tool_calls is malformed data, not a tool call")
+
+    def test_empty_list_tool_calls_does_not_count(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                     "message": {"content": None, "tool_calls": []}}])
+        self.assertTrue(inc, "an empty tool_calls list is not a tool call")
+
+    def test_real_tool_call_is_complete(self):
+        fr, ct, inc, why, n = scan([{"finish_reason": "stop",
+                                     "message": {"content": None,
+                                                 "tool_calls": [{"id": "1", "type": "function"}]}}])
+        self.assertFalse(inc, "a genuine non-empty tool_calls list is a complete turn")
+
+
 class TestSanitiseStillWorks(unittest.TestCase):
     """Guard against a regression in the escaping itself while fixing the passthrough path."""
 

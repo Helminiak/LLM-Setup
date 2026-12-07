@@ -123,6 +123,19 @@ INCOMPLETE_REASONS = {"length", "content_filter"}
 COMPLETE_REASONS = {"stop", "tool_calls", "function_call", "end_turn", "eos"}
 
 
+def _has_tool_calls(msg):
+    """True only for a NON-EMPTY LIST of tool calls.
+
+    A truthy non-list - the string "not a list", a dict, a number - is malformed data, not evidence
+    that the model called a tool. Treating it as a tool call lets a response carrying no text and no
+    real tool call pass as complete, which is the false-success class this guard exists to prevent.
+    The streaming path already tested `isinstance(tc, list) and len(tc) > 0`; this makes the JSON path
+    agree with it instead of using bare truthiness.
+    """
+    tc = (msg or {}).get("tool_calls")
+    return isinstance(tc, list) and len(tc) > 0
+
+
 def _mark(fr, ct, content_chars=None, has_tool_calls=False):
     """(finish_reason, completion_tokens, incomplete, why).
 
@@ -203,7 +216,7 @@ def _scan_json(obj):
                 n = max(n, len(str(msg.get("refusal"))))
             n_out = max(n_out, n)
             fr_, ct_, inc_, why_ = _mark(ch.get("finish_reason"), u.get("completion_tokens"),
-                                         n, bool(msg.get("tool_calls")))
+                                         n, _has_tool_calls(msg))
             verdicts.append((fr_, ct_, inc_, why_))
             if inc_ is True and incomplete_v is None:
                 incomplete_v = (fr_, ct_, True, why_)
