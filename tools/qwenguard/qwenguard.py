@@ -18,6 +18,9 @@ METRICS = os.environ.get("QG_METRICS", "/home/joe/.local/state/inference-researc
 
 
 _METRICS_LOCK = threading.Lock()
+# Timestamp of the last stderr report for a failed metrics write (0 = never), used to throttle the
+# fallback so an unwritable metrics path cannot flood the journal or block the serving thread.
+_METRICS_FAIL_LAST = 0.0
 
 
 def log_record(rec):
@@ -38,11 +41,21 @@ def log_record(rec):
                 f.write(line)
     except Exception as e:
         # Dropping this silently loses the only record of an incomplete verdict, which is exactly the
-        # evidence an operator would later need. Fall back to stderr so it is at least visible in the
-        # service journal; a failing metrics path must never change the inference result itself.
+        # evidence an operator would later need. Fall back to stderr so it lands in the service journal.
+        # Include the salient part of the record, otherwise the log says "metrics failed" but not what
+        # was lost. Throttled so a persistently unwritable path cannot flood or block on stderr, and a
+        # metrics failure must never alter the inference result.
         try:
-            sys.stderr.write("qwenguard: metrics write failed (%s): %s\n" % (type(e).__name__, e))
-            sys.stderr.flush()
+            global _METRICS_FAIL_LAST
+            now = time.time()
+            if now - _METRICS_FAIL_LAST >= 60.0:
+                _METRICS_FAIL_LAST = now
+                kept = {k: rec.get(k) for k in
+                        ("action", "incomplete", "incomplete_reason", "finish_reason", "model")
+                        if k in rec}
+                sys.stderr.write("qwenguard: metrics write failed (%s): %s | lost %s\n"
+                                 % (type(e).__name__, e, json.dumps(kept, sort_keys=True)))
+                sys.stderr.flush()
         except Exception:
             pass
 
@@ -531,7 +544,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             # working, but a monitor or test can now see a truncated turn without reading our log
             # and without trusting it.
             _fr, _ct, _inc, _why, _n = res
-            self.send_header("X-QG-Incomplete", str(_why) if _inc else "false")
+            # Three states, not two. An unknown verdict (unparseable body, empty body, no choices)
+            # must NEVER be presented as "false", because that would tell the client a response was
+            # verified complete when it was not inspected at all. Absence of evidence is not evidence
+            # of completeness - that is the whole failure class this guard exists to prevent.
+            if _inc is None:
+                _flag = "unknown"
+            elif _inc:
+                _flag = str(_why or "incomplete")
+            else:
+                _flag = "false"
+            self.send_header("X-QG-Incomplete", _flag)
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
