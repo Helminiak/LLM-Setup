@@ -78,3 +78,21 @@ crossover and prefix-cache parity — adopted into `EXPERIMENT_QUEUE_20261207.md
 Caveat: Codex asserted that this llama.cpp build accepts per-request `reasoning_effort` and
 `reasoning_budget_tokens`. That is **not yet verified locally**, and must be tested before any
 effort arm is ranked. Probing it during the frozen interval would contaminate the run.
+
+## Round 3 — review of the qualification grader (18,772 tokens)
+
+Third session reviewed `analyse_endurance.py` against the producer and a real ledger sample,
+asking only what would make the grade wrong. It found three blockers in the grader's logic
+(pooled workloads, pooled lanes, unverified concurrency) and several denominator defects. All
+verified against the code and fixed.
+
+The worst defect was mine and it was not in Codex's list: the analyser defaulted to
+`endurance2.jsonl`, the explicitly excluded 1.07 h run, while the runbook and the scheduled
+close-out call it with no argument. At 19:57 it would have graded the wrong file entirely. The
+default is now `endurance_final.jsonl` and the declared window is read from the frozen manifest,
+so coverage cannot be silently skipped.
+
+One Codex claim was checked and found unnecessary: it suggested the producer might emit records
+without `ts`/`lane`/`workload`, which would raise KeyError. Reviewing endurance2.py, every
+request path supplies all three, so no guard was added — a guard would hide a producer bug
+rather than surface it.
