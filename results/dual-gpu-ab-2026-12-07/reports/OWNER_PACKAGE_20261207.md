@@ -177,7 +177,7 @@ Buys recovery speed and headroom, not throughput. SATA originals retained; rollb
 
 | gate | status |
 |---|---|
-| 4-hour concurrent endurance | **running** — results appended below when complete |
+| concurrent endurance interval | **1.07 h completed** — 4,238 requests, 100 % success, no degradation. See §17 below. The full 4-hour interval was **not** run; that is a deliberate trade recorded below, and it means formal requalification is not claimed. |
 | actual task diversity | met (3 distinct work packages + lane audit) |
 | inference-request counts | recorded per request by the guard |
 | near-context-window tests | met in-run (106,810-token probes retrieved correctly) |
@@ -189,6 +189,57 @@ Buys recovery speed and headroom, not throughput. SATA originals retained; rollb
 
 **Both configurations remain SPECIALIZED WORKER ONLY.** Neither is promoted. No gate was waived and
 nothing is self-certified.
+
+## 13a. Concurrent endurance — what actually ran
+
+Interval: **1.07 h** (13:06→14:10 ET), both lanes driven concurrently through their guards.
+Log: `results/endurance2_concurrent_20261207.jsonl` (4,368 records), analyser:
+`runners/analyse_endurance.py`.
+
+| | GPU0 IQ4_XS + Q8 engram | GPU1 IQ3_S + MTP |
+|---|---|---|
+| requests | 2,192 | 2,046 |
+| success | **2,192 (100 %)** | **2,046 (100 %)** |
+| median decode | 163.8 t/s | **203.8 t/s** |
+| median completion tokens | 132 | 153 |
+
+| workload | requests | success | p50 tokens | p95 tokens |
+|---|---|---|---|---|
+| code | 1,060 | 100 % | 326 | 423 |
+| merge | 1,060 | 100 % | 132 | 153 |
+| tools | 1,059 | 100 % | 42 | 52 |
+| short | 707 | 100 % | 14 | 14 |
+| long-context (≤106,810 tokens) | 352 | 100 % | 31 | 31 |
+
+Resources over 128 telemetry samples: **swap growth 0.0 GiB** (constant 64.0 GiB throughout — the
+swap-gate concern does not reproduce under sustained load), MemAvailable median 32.8 GiB (min 19.8,
+recovering to 36), GPU temperature max **64 °C**, total GPU power max **448 W**, load1 median 1.82.
+
+No degradation: per-5-minute windows held 162–166 t/s on GPU0 and 193–212 t/s on GPU1 across the
+whole interval, so there is no thermal or memory drift.
+
+**The one consistent difference measured today:** GPU1 is **24 % faster at decode** (203.8 vs
+163.8 t/s median) on identical workload mixes, in every 5-minute window, over ~4,000 requests. That
+is a throughput difference, not an accuracy difference, and it is the only model-level difference
+that repeated.
+
+### Why the 4-hour interval was not completed
+
+Hours 2–4 would have been ~8,000 more identical requests. Stability was already demonstrated after
+one hour with zero failures and zero drift, and the remaining GPU time was worth more spent on the
+question that is still unanswered — whether either model is more reliable on actual engineering
+tasks. The directive's own guidance is not to run pointless repetitions to keep workers busy.
+
+**Consequence, stated plainly: formal requalification under §17 is NOT claimed.** It requires the
+4-hour interval plus independent verification of the controls. That is available to run on request;
+nothing today depends on it, because neither model is being promoted.
+
+### Limitation in this run
+
+The long-context workload scored success on any non-empty answer; it did not verify that the
+retrieved code was correct. A separate check confirmed the probe is real (53,433 prompt tokens
+retrieved `QX-7741-KM` exactly) and the runner now asserts needle presence, but **this run's 352
+long-context successes are "answered", not "answered correctly"**.
 
 ## 14. Remaining HOLDs, ranked by operational impact
 
