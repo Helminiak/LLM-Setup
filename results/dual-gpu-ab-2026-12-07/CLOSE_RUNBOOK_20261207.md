@@ -67,19 +67,21 @@ Gate: both guards 200, and one probe request through :19098 returns
 
 ```
 BASE_GSQ_ALIAS=base-gsq-001-gpu0 \
-  /home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/launch.sh 0 18999 262144
-# wait for load, then:
-curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/health
+  /home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/launch.sh 0 18997 262144
+```
+
+Use **18997** for the GPU0 copy. GPU1 owns 18999; an earlier draft of this runbook also showed
+18999 for GPU0 "if GPU1 is stopped first", which invites a port collision. Do not stop GPU1's
+lane to free a port — start the second lane on its own port instead.
+
+Confirm load, then run the smoke test against both guard ports:
+
+```
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18997/health
 python3 runners/dual_gsq_smoke.py --lanes 19097,19098 --rounds 5 --label dual-gsq-001
 ```
 
-Note GPU0 reuses port 18999 only if GPU1's lane is stopped first. Preferred: run GPU1's
-lane as the baseline on 18999 and put GPU0's copy on **18997**:
-
-```
-BASE_GSQ_ALIAS=base-gsq-001-gpu0 \
-  /home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/launch.sh 0 18997 262144
-```
+The verifier now resolves each guard's upstream itself, so no manual port mapping is needed.
 
 Gate (all must hold, from the receipt's `checks`):
 - 10/10 concurrent requests OK across both lanes
