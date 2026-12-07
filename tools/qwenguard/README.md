@@ -33,30 +33,48 @@ returned `finish=length`, `completion_tokens=2048`, empty content - the entire b
 thinking. So reasoning must be carved OUT of `max_tokens`, never added to it. An earlier revision
 of this guard got that wrong and would have starved the answer to ~48 tokens near the limit.
 
-## Allocation rule
+## Allocation rule (current)
 
-There is **no fixed completion ceiling**. Observed live completions reach 42,244 tokens; any
-ceiling below that would truncate turns the incumbent currently completes. A client-supplied
-`max_tokens` is clamped downward to the window and never raised.
+There is **no fixed completion ceiling**. Observed live completions reach 42,244 tokens; any ceiling
+below that truncates turns the incumbent currently completes. A client-supplied `max_tokens` is
+honoured exactly — clamped downward to the window, **never raised**, and never silently ignored.
+
 ```
-remaining = ctx - prompt_tokens
-reserve   = 8192 (answer) + 1024 (tool call, only when tools present)
-max_tokens = min(32768, remaining)
-if max_tokens - reserve < 256            -> 413 fail closed
+remaining  = ctx - prompt_tokens
+max_tokens = min(remaining, client_max_tokens) if client_max_tokens else remaining
+reserve    = 8192 (answer) + 1024 (tool call, only when tools present)
+reserve    = min(reserve, max(0, max_tokens - 256))     # a preference, capped by reality
 reasoning  = clamp(requested or 16384, 256, min(16384, max_tokens - reserve))
-answer_space = max_tokens - reasoning    # always >= reserve
+answer_space = max_tokens - reasoning
 ```
-Invariants (swept over all prompt sizes in tests):
-`reasoning + reserve <= max_tokens <= remaining`.
 
-Prompt tokens are obtained from `POST /v1/chat/completions/input_tokens`, which applies the real
-chat template and counts messages + tools + template kwargs exactly as generation will. Verified on
-this build: 2310 == usage.prompt_tokens; 38 == 38.
+Refusal is one condition: `answer_space < MIN_ANSWER (512)` → 413. Invalid client caps
+(`<= 0`, `bool`, `str`, `float`) are rejected outright rather than treated as "no cap".
+
+Invariants for an **accepted** allocation (swept over all prompt sizes):
+
+```
+reasoning_budget + answer_space == max_tokens
+answer_space     >= 512
+max_tokens       <= remaining
+reasoning_budget >= 256
+```
+
+An earlier version treated the answer reserve as a hard floor whenever the caller supplied no cap,
+which made the verdict depend on whether a cap was present — the same window state failed without a
+cap and passed with one. One uniform rule removed that. See "2026-12-07" below.
+
+Prompt tokens come from `POST /v1/chat/completions/input_tokens`, which applies the real chat
+template and counts messages + tools + template kwargs exactly as generation will. Verified on this
+build: `2310 == usage.prompt_tokens`; `38 == 38`.
 
 ## Policy choice
-Tokenizer/template failure => passthrough unchanged and logged loudly (availability), because
-breaking inference on a transient upstream hiccup is worse than skipping one enforcement.
-Insufficient context => fail closed (the whole point).
+
+- Tokenizer/template failure → passthrough unchanged and logged loudly (availability): breaking
+  inference on a transient upstream hiccup is worse than skipping one enforcement.
+- Insufficient context → fail closed (the whole point).
+- Negotiation failure (`input_tokens` unreachable) → passthrough with `count_failed` recorded, never
+  a silent allow.
 
 ## Run
 ```
@@ -65,8 +83,9 @@ QG_UPSTREAM=http://127.0.0.1:18998 QG_PORT=19099 python3 qwenguard.py
 
 ## Tests
 ```
-python3 test_alloc.py     # 26 boundary/unit assertions incl. full-context sweep
-python3 test_server.py    # 23 end-to-end assertions against a mock llama-server
+python3 -m unittest test_alloc test_alloc_client_budget test_payload_shape \
+    test_incomplete_detection test_token_injection test_stream_replay \
+    test_metrics_concurrency test_request_hardening
 ```
 Verified against the real server: guard computed `prompt_tokens=2310`, llama-server reported
 `usage.prompt_tokens == 2310` (exact), answer returned, `finish=stop`.
@@ -113,3 +132,60 @@ Verified live through the proxy: `max_tokens=2048` now passes with
 `action=clamp, reasoning_budget=256, answer_space=1792, finish=stop, incomplete=false`.
 A genuinely impossible budget (`max_tokens=16`) is still rejected, and window exhaustion still fails
 closed. `test_alloc_client_budget.py` pins all seven behaviours, including the regression.
+
+### 3. Tool output could inject control tokens — this was the real cause of `HTTP 400 Failed to tokenize prompt`
+
+Every local Hermes worker had been failing with:
+
+```
+qwen4-local rejected this request as malformed ... Provider said: HTTP 400: Failed to tokenize prompt
+```
+
+It was not the model, the quantization or the runtime. A rejected request was captured (98,354
+bytes) and contained two things that llama.cpp's tokeniser treats as structure:
+
+- **`<__media_<hash>__>`** — Hermes writes these placeholders for inline tool media. The
+  multimodal tokeniser reads that shape as a real media marker, so the server reports
+  `image tokens: N, bitmaps: 0` and rejects the request even though no image was ever sent.
+- **literal `<|im_start|>`, `<|vision_start|>`, `<|image_pad|>`** — a worker asked to read `/props`
+  received the server's entire chat template, and those strings were then tokenised as control
+  tokens on every subsequent turn.
+
+`sanitise_special_tokens()` now neutralises both in message content before counting and forwarding:
+
+```
+<|x|>            ->  <\|x\|>        # still legible, no longer a control token
+<__media_H__>    ->  (media:H)       # hash preserved, so evidence is not destroyed
+```
+
+The **system prompt and tool schemas are never rewritten** — Hermes owns those. Every metrics record
+carries `special_tokens_escaped`.
+
+Proof, replaying the exact rejected payload (`replay_rejected_payload.py`):
+
+```
+direct :18997 (control): http=400  Failed to tokenize prompt
+guard  :19097 (fix)    : http=200  finish=tool_calls prompt_tokens=24930
+```
+
+### 4. Empty final responses no longer count as successful turns
+
+`finish_reason=stop` with no content and no tool call is recorded `incomplete`,
+reason `empty_final_content`. Content length is accumulated over the **whole** stream, because the
+SSE tail is capped at 8 KiB and a long answer would otherwise look empty. A pure tool-call turn
+legitimately carries no text and stays complete. `finish_reason=length` / `content_filter` are
+incomplete; a missing `finish_reason` is unknown, never success.
+
+### 5. Robustness in the request path
+
+- The metrics writer is locked: it is a threaded server, and a torn JSONL line would destroy the
+  evidence this tool exists to produce, while looking like missing telemetry rather than a bug.
+- `Content-Length` is parsed defensively: malformed or negative → `411`, larger than
+  `QG_MAX_BODY_BYTES` (64 MiB) → `413` before reading, missing → empty. Previously `int()` on a bad
+  header raised into the request path.
+
+### What this tool does *not* do
+
+It does not restart or reconfigure the server, does not touch model files, and does not enforce
+anything when it cannot count tokens — in that case it forwards and records `count_failed` so the
+gap is visible rather than hidden.
