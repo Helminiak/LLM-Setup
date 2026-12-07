@@ -92,23 +92,26 @@ exists and the defect is not closed. Nothing here is a waiver of an acceptance g
 
 ---
 
-## HOLD-04 — The scheduled "Daily LLM Frontier Review" and "Qwen4 LoRA Intelligence" jobs do not exist
+## HOLD-04 — RESOLVED. The two research jobs are ChatGPT automations, not local cron
 
-- **Class:** EXTERNAL_DEPENDENCY
+- **Class:** EXTERNAL_DEPENDENCY — resolved by owner clarification, no local change required
 - **Defect id:** `HOLD-04-RESEARCH-JOBS-ABSENT`
-- **Reproduction:** scanned both profile cron stores (`hermes-supervisor`, default) at 2026-12-07
-  03:12 ET. 10 jobs exist in `hermes-supervisor`; none matches either name, and the default profile
-  has no `jobs.json`.
-- **Evidence:** `cron/jobs.json` enumerates: DR100 queue/gate/attempt-cap/runtime-cap/P0 jobs,
-  sabr-hourly-handoff, sabrtrader-hourly-github-update, sabrtrader-heartbeat-60s-v2,
-  Herdr bridge keepalive. No frontier or LoRA job.
-- **Confirmed facts:** the two jobs named in the mission directive are absent from this host.
-- **Rejected hypotheses:** "the jobs exist but produced no output" — no job definition exists to run.
-- **Remaining hypotheses:** they live on a different host, or were removed after the checkpoint was written.
-- **Blocking dependency:** owner knowledge of where those jobs actually run.
-- **Recommended next experiment:** none until located; the equivalent reconciliation was performed
-  manually (see report §Frontier reconciliation).
-- **Owner decision required:** yes — confirm whether these jobs should be recreated on 5090FE.
+- **Original finding:** scanning both profile cron stores found 10 jobs in `hermes-supervisor` and no
+  `jobs.json` in the default profile; none matched "Daily LLM Frontier Review" or "Qwen4 LoRA
+  Intelligence". I recorded this as an unresolved dependency and asked whether to recreate them.
+- **Resolution (owner directive, 2026-12-07, issue #36 comment 7487297656):** these are **existing
+  ChatGPT scheduled automations, not local Hermes cron jobs. Do not recreate duplicate jobs.**
+  Retrieve their outputs through authorized GitHub records or owner-supplied excerpts; if the full
+  reports are unavailable, document the limitation and verify upstream facts directly.
+- **Action taken:** no job was created. The absence from local cron is now the expected state, not a
+  defect. The 03:12 ET scan result stands as the verified evidence for that absence.
+- **Remaining obligation:** obtain the Dec-7 outputs through an authorized route. Not available from
+  this host at time of writing; recorded as a documentation limitation below rather than fabricated.
+- **Downstream consequence:** every research lead in the directive (IQ3_XXS, the Dec-7 MTP weight
+  update, AntonDziuin GDN-SAPO v3 Cycle 15, MATLOWAI KVLink Glue DPO v4, Brisk) remains
+  **unverified** until checked directly against upstream revisions, hashes and model cards. Prior
+  chat-sourced claims are hypotheses, not evidence.
+- **Owner decision required:** none.
 
 ---
 
@@ -157,23 +160,37 @@ exists and the defect is not closed. Nothing here is a waiver of an acceptance g
 
 ---
 
-## HOLD-07 — Model A's recorded engram fingerprint matches no file on disk
+## HOLD-07 — RETRACTED. There is no engram fingerprint defect; my measurement was wrong
 
-- **Class:** EXTERNAL_DEPENDENCY (provenance record defect)
-- **Defect id:** `HOLD-07-A-ENGRAM-HASH`
-- **Reproduction:** `sha256sum` both `UD-Q8_K_XL` shards.
-- **Evidence:** recorded `537fac733dd303202d4d…`; actual shard 2 `956c19e0708cbe6a…`,
-  shard 1 `fd55f4db710a8b48…`. Neither match. Foundation, mmproj and runtime **do** match their
-  recorded fingerprints, so the defect is isolated to one record.
-- **Confirmed facts:** the file on disk predates the record (mtime 2026-12-04 01:09); it loads and
-  behaves as a functioning engram, and A performs within 1 % of B on most cases.
-- **Rejected hypotheses:** "wrong shard was recorded" — both shards were hashed.
-- **Remaining hypotheses:** the record was transcribed from a different artifact, or the file was
-  replaced/re-fetched before the record was written.
-- **Last verified working configuration:** the measured hash above is now authoritative.
-- **Recommended next experiment:** re-derive the engram fingerprint from the pinned HF revision and
-  either confirm `956c19e0…` or re-fetch a verified artifact.
-- **Owner decision required:** only if the engram must be re-fetched; no action taken this mission.
+- **Class:** invalid finding — withdrawn by the author on re-measurement
+- **Defect id:** `HOLD-07-A-ENGRAM-HASH` (**closed: no defect exists**)
+- **What I originally claimed:** A's recorded engram fingerprint `537fac733dd303…` matched neither
+  shard on disk, and I reported actual shard 2 as `956c19e0708cbe6a…`, treating it as a provenance
+  defect requiring a re-fetch.
+- **What is actually true (verified three independent ways):**
+  1. Re-running `sha256sum` on
+     `/mnt/llm/…/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf` gives
+     **`537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e`** — run twice, identical.
+  2. That value equals the HuggingFace LFS oid for that exact path in `unsloth/Qwen4-35B-A3B-GGUF`
+     (`537fac733dd303202d4d13e517fd27eb0726b4e6`), and is byte-identical to the same file published
+     by ISTA-DASLab as `ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf`. The recorded fingerprint was right all
+     along.
+  3. The inode's `ctime` equals its `mtime` (2026-12-04 01:09:45) and is unchanged since creation, so
+     the file cannot have been rewritten between the two readings.
+- **Root cause of my error:** I published a defect claim from a **single** hash reading taken in a
+  backgrounded batch, without cross-checking the value against the upstream oid. The earlier value
+  `956c19e0…` is not reproducible and I cannot reconstruct how it was produced. The lesson is the
+  obvious one: a fingerprint disagreement is a measurement dispute until BOTH sides are re-derived
+  independently.
+- **Corrections published:** `results/artifact_hashes.txt` regenerated with an upstream cross-check
+  column, README §1 rewritten, README failure table row struck, HOLD list updated, and correction
+  comments posted to issues #25 and #36.
+- **Residual, genuinely open (downgraded, not a defect):** A's **foundation** file hashes to
+  `513d029c…`, matching the project's recorded fingerprint but **not** the oid currently published at
+  the same path on unsloth `main` (`9ac1d6d2…`, identical byte size). That is revision drift between
+  our download and current upstream HEAD. Resolving it needs the exact upstream revision SHA used for
+  the original download; treating it as corruption would repeat the mistake above.
+- **Owner decision required:** none.
 
 ---
 

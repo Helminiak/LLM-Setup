@@ -39,17 +39,24 @@ Verified artifact sha256 (`results/artifact_hashes.txt`):
 ```
 A foundation 513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c   == recorded
 A mmproj     3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6   == recorded
-A engram     956c19e0708cbe6a69d994483f11fdf167c9fede806643d23e93c4a9973e3f05   != recorded 537fac73…
+A engram     537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e   == recorded
 B model      8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e   == HF LFS oid
 B ngram      7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49   == HF LFS oid
 B mmproj     93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a   == HF LFS oid
 runtime      3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4   == recorded
 ```
 
-**Provenance defect:** A's recorded engram fingerprint `537fac733dd303…` matches **neither** shard
-now on disk (shard 1 `fd55f4db710a8b48…`, shard 2 `956c19e0…`). Three of four A fingerprints match,
-so this is isolated to the engram record. A's configuration is therefore reproducible only by the
-measured hash above, not by the recorded one. See HOLD-07.
+**Provenance — corrected.** An earlier revision of this report claimed A's engram fingerprint
+matched no file on disk (`956c19e0…`). **That was wrong and is retracted.** Re-measurement gives
+`537fac733dd303…`, which equals both the project's recorded fingerprint and the HuggingFace LFS oid
+for `UD-Q8_K_XL-…-00002-of-00002.gguf`; the inode's `ctime` is unchanged since creation, so the file
+never changed. The error was a single unreliable hash reading that I published without cross-checking
+upstream — the exact failure mode the mission asks me to avoid.
+
+One genuine, lower-severity provenance question remains: A's **foundation** file matches the
+project's recorded fingerprint `513d029c…` but **not** the oid currently published at that path on
+unsloth `main` (`9ac1d6d2…`, identical size). That is revision drift between our download and current
+upstream HEAD, not corruption. Resolving it needs the exact upstream revision SHA we downloaded from.
 
 Template reported by `/props`: `chat_format=Content-only`, `reasoning_format=none`, yet
 `reasoning_content` **is** populated on the wire and preserved across turns.
@@ -242,7 +249,7 @@ Both lanes stayed at or below ~291 W sustained; the >480 W samples are brief tra
 | 6 | swap +1.13 GB over 4.47 h | **J** memory placement / host pressure | two engram tables + SATA-backed A lane |
 | 7 | B decode collapse on UTF-8 | **I** runtime/speculation interaction — **resolved: caused by MTP** | §9, MTP on/off control |
 | 8 | GPU0 lane under 4 GiB cgroup | **J** + tooling | inherited from launching Hermes worker scope |
-| 9 | A engram hash unreconcilable | provenance record defect | §1 |
+| 9 | ~~A engram hash unreconcilable~~ | **retracted — my measurement error; engram matches upstream** | §1 |
 
 Rejected hypotheses, with the measurement that refuted them:
 
@@ -379,7 +386,7 @@ Rollback to the pre-mission state: start `qwen4-lane-gpu0.service` and
 ## 14. Unresolved defects and HOLDs
 
 See `reports/HOLD_REGISTER.md`. Highest operational impact first: HOLD-03 (worker-scope 4 GiB
-inheritance), HOLD-02 (`a1` budget), HOLD-07 (A engram hash), HOLD-01 (A exactness boundary),
+inheritance), HOLD-02 (`a1` budget), HOLD-01 (A exactness boundary),
 HOLD-06 (B multibyte decode), HOLD-04 (absent research jobs), HOLD-05 (misnamed rollback).
 
 ## 15. Frontier reconciliation
