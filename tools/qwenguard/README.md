@@ -184,10 +184,24 @@ direct :18997 (control): http=400  Failed to tokenize prompt
 guard  :19097 (fix)    : http=200  finish=tool_calls prompt_tokens=24930
 ```
 
-### 4. Empty final responses no longer count as successful turns
+### 4. When a turn may be reported complete
 
-`finish_reason=stop` with no content and no tool call is recorded `incomplete`,
-reason `empty_final_content`. Content length is accumulated over the **whole** stream.
+| verdict | `incomplete` | requires |
+|---|---|---|
+| complete | `false` | every choice has a successful finish reason (and no other kind) **and** substantive output, with nothing unreadable or contradictory |
+| incomplete | `true` | positive evidence: `length` / `content_filter`, or a successful finish on a fully read, empty message |
+| unknown | `null` | everything else |
+
+Substantive means at least one visible character (letter, mark, number, punctuation or symbol) in
+content or refusal, or a tool call carrying a non-empty id or function name. Contradictions are output
+with any usage report whose `completion_tokens` is 0 (or not a positive integer), and a `tool_calls`
+finish with no tool call. A malformed `refusal`, `tool_calls` or `function_call`, or a call that never
+gets an id or name, rules out complete (an otherwise empty message is still incomplete). Every choice
+is judged on its own, including choices that share an `index` within one stream event.
+A truncating finish reason is never overwritten by a later `stop`. JSON and streaming responses
+share one evidence collector and one predicate. `test_verdict_invariant.py` pins this.
+
+`emitted_chars` counts decoded content and refusal characters, whitespace included.
 
 Streams are scored independently of transport chunking: bytes are buffered, split into lines at
 LF, CRLF or CR (all three are valid SSE; a CRLF split across chunks counts once), grouped into
@@ -200,8 +214,7 @@ decoded content characters (`"\u00e9\n"` is 2, not 8), a tool call is recorded o
 `tool_calls` array (`"tool_calls": []` is not a call), and a `"content"` key inside tool-call
 arguments is not counted. `test_stream_scoring.py` checks every case at every single split point,
 including mid-escape and mid-multibyte splits. A pure tool-call turn
-legitimately carries no text and stays complete. `finish_reason=length` / `content_filter` are
-incomplete; a missing `finish_reason` is unknown, never success.
+legitimately carries no text and stays complete.
 
 ### 5. Robustness in the request path
 

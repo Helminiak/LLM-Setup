@@ -31,7 +31,7 @@ def run_checks():
     ck("empty_tail_not_success", fr4 is None and inc4 is None, f"fr={fr4}")
     MULTI=b"""data: {\"choices\":[{\"finish_reason\":null}]}\n\ndata: {\"choices\":[{\"finish_reason\":\"length\"}]}\n\ndata: {\"choices\":[{\"finish_reason\":\"stop\"}],\"usage\":{\"completion_tokens\":7}}\n\n"""
     f5,c5,i5,why5,_c=_scan_stream(MULTI, content_chars=7)
-    ck("last_finish_reason_wins", f5=="stop" and i5 is False and c5==7, f"fr={f5} ct={c5}")
+    ck("later_stop_does_not_overwrite_length", f5=="length" and i5 is True and c5==7, f"fr={f5} ct={c5}")
 
     # A stream that ends with stop but emitted nothing is NOT success (see test_incomplete_detection).
     EMPTY_SSE=b"""data: {\"choices\":[{\"finish_reason\":\"stop\"}],\"usage\":{\"completion_tokens\":0}}\n\n"""

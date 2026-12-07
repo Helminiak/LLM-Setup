@@ -52,7 +52,7 @@ class TestMark(unittest.TestCase):
     def test_unknown_content_count_does_not_invent_incompleteness(self):
         # When content length is unobservable we must not claim a failure we cannot prove.
         _, _, inc, why = qg._mark("stop", 10, content_chars=None, has_tool_calls=False)
-        self.assertFalse(inc)
+        self.assertIs(inc, None)          # nor claim a success: unobserved is unknown
         self.assertIsNone(why)
 
 
@@ -86,7 +86,12 @@ class TestScanJson(unittest.TestCase):
 
     def test_malformed_payload_is_unknown(self):
         fr, ct, inc, why, _c = qg._scan_json({"choices": "not-a-list"})
-        self.assertEqual((fr, ct, inc, why), (None, None, None, None))
+        # The property that matters is that a payload we cannot read is never reported complete
+        # (False) nor incomplete (True) - it is unknown. The reason is now explicit rather than
+        # absent, which is a stricter assertion than the original "why is None".
+        self.assertIsNone(inc, "an unreadable payload must be unknown, not a verdict")
+        self.assertEqual((fr, ct), (None, None))
+        self.assertEqual(why, "no_choices")
 
 
 class TestScanStream(unittest.TestCase):
