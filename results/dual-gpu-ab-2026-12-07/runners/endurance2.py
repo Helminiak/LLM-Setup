@@ -114,6 +114,68 @@ def wl_long(lane):
     return dict(messages=[{"role": "user", "content": msg}], max_tokens=4096, temperature=0.0)
 
 
+
+def post_stream(lane, payload, timeout=1800):
+    """SSE streaming probe: verify the response arrives incrementally and terminates properly.
+
+    Response integrity under streaming is a separate contract from non-streaming: the client must
+    get incremental deltas, a finish_reason and a [DONE] sentinel. A truncated stream that still
+    returns HTTP 200 is exactly the silent-truncation failure this gate exists to catch.
+    """
+    payload = dict(payload); payload["stream"] = True
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{lane['port']}/v1/chat/completions",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"})
+    t0 = time.time()
+    chunks = 0
+    chars = 0
+    finish = None
+    saw_done = False
+    ct = None
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            if r.status != 200:
+                return dict(http=r.status, wall_s=round(time.time()-t0, 2), error="non-200 stream")
+            for raw in r:
+                line = raw.decode("utf-8", "replace").strip()
+                if not line or not line.startswith("data:"):
+                    continue
+                body = line[5:].strip()
+                if body == "[DONE]":
+                    saw_done = True
+                    break
+                try:
+                    d = json.loads(body)
+                except Exception:
+                    continue
+                chunks += 1
+                u = d.get("usage") or {}
+                if u.get("completion_tokens") is not None:
+                    ct = u["completion_tokens"]
+                for ch in (d.get("choices") or []):
+                    delta = ch.get("delta") or {}
+                    piece = delta.get("content") or ""
+                    if piece:
+                        chars += len(piece)
+                    if ch.get("finish_reason"):
+                        finish = ch["finish_reason"]
+        wall = time.time() - t0
+        return dict(http=200, wall_s=round(wall, 2), finish=finish, stream_chunks=chunks,
+                    content_chars=chars, saw_done=saw_done, completion_tokens=ct,
+                    has_tool_calls=False,
+                    decode_tps=round(ct/wall, 1) if ct and wall else None)
+    except Exception as e:
+        return dict(http=None, wall_s=round(time.time()-t0, 2), saw_done=saw_done,
+                    stream_chunks=chunks, content_chars=chars,
+                    error=f"{type(e).__name__}: {e}")
+
+
+def wl_stream(lane):
+    return dict(messages=[{"role": "user", "content":
+                           "List the integers 1 to 5, comma separated, then the word DONE."}],
+                max_tokens=2048, temperature=0.0)
+
 WORKLOADS = [("short", wl_short), ("code", wl_code), ("merge", wl_merge), ("tools", wl_tools)]
 
 
@@ -124,10 +186,21 @@ def lane_worker(lane, deadline):
         # every 12th request is a long-context probe
         if i % 12 == 0:
             name, payload = "longctx", wl_long(lane)
+        elif i % 7 == 0:
+            name, payload = "stream", wl_stream(lane)
         else:
             name, fn = WORKLOADS[i % len(WORKLOADS)]
             payload = fn(lane)
         payload["model"] = lane["model"]
+        if name == "stream":
+            r = post_stream(lane, payload)
+            # integrity: got deltas, a finish reason, and the [DONE] sentinel
+            ok = (r.get("http") == 200 and r.get("saw_done") is True
+                  and (r.get("content_chars") or 0) > 0
+                  and r.get("finish") in ("stop", "length", "tool_calls"))
+            emit(dict(kind="req", lane=lane["name"], workload=name, ok=ok, ts=time.time(), **r))
+            time.sleep(1)
+            continue
         payload["stream"] = False
         r = post(lane, payload)
         if name == "longctx":
