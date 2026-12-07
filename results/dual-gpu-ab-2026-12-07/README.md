@@ -321,23 +321,31 @@ and fair. Any agentic deployment should enable caching; the two lanes behave equ
 
 ## 12. Recommendations
 
-- **GPU0 → Model B** (`GSQ-RCO IQ3_S` + BF16 n-gram, ctx 262,144) **with MTP depth 2 for
-  code/English work**. Best throughput (+14.8 % tasks/hour), best accuracy on non-defective cases
-  (97.54 %), best context (255 K), fastest restart (19.7 s), and it sits on the x8 link.
-- **GPU1 → Model A** (`UD-IQ4_XS` + Q8 engram, no speculation, ctx 131,072). Retained for two
-  measured reasons: it holds 197–202 tok/s on multibyte-dense generation with speculative decoding
-  entirely absent (B without MTP reaches ~183, B with MTP collapses to ~107); and it is the verified
-  rollback incumbent. **Exactness is *not* a differentiator** — at an adequate budget A scored 7/8
-  and B 8/8, which does not rank them.
+**Placement is throughput-neutral, and that is measured, not assumed.** The crossover shows decode
+and prefill are independent of Gen5 x8 vs x4 (±1 %, §6). So there is no performance argument for
+putting either model on a particular GPU. The only GPU-linked difference found is *load time*, and
+that is storage-bound: 19.7 s for B (NVMe) versus 55.7 s for A (SATA). Placement should therefore be
+decided by restart headroom, not bandwidth.
+
+- **Primary engineering worker → Model B** (`GSQ-RCO IQ3_S` + BF16 n-gram, ctx 262,144).
+  Best throughput (+14.8 % accepted tasks/hour), best accuracy on non-defective cases (97.54 %),
+  largest context (255 K demonstrated), fastest restart (19.7 s). Keep it on **GPU1/NVMe**.
+- **Secondary → Model A** (`UD-IQ4_XS` + Q8 engram, ctx 131,072), **GPU0**. Two measured reasons:
+  it holds 197–202 tok/s on multibyte-dense output where B with MTP collapses to ~107, and it is the
+  verified rollback incumbent. Its 55.7 s restart is inside the 60 s gate but has little margin —
+  **moving A's artifacts off SATA `/mnt/llm` to NVMe is the single cheapest reliability fix available.**
 - **MTP is conditional, not default.** Same model, same GPU: +28 % on ASCII/code, −42 % on
-  multibyte. Any lane that emits non-ASCII text should run without `--spec-type draft-mtp`
-  (see `configs/lane-B-nomtp.sh`). This is the single most actionable configuration finding.
-- **Both: SPECIALIZED WORKER ONLY.** Neither is promoted. Mandatory operating rules:
-  deterministic code computes every exact arithmetic/aggregation result (the model proposes, code
-  computes) — neither model is reliable enough to assert an exact integer; `a1`-class tasks get
-  ≥24,576 completion tokens (16,384 still truncates); `cache_prompt=true` for multi-turn
-  (TTFT improves ~23×); treat any claimed completion as unverified until an executable check passes.
-- Do **not** force both GPUs onto one configuration: A's multibyte advantage and B's ASCII advantage
+  multibyte. Any lane emitting non-ASCII text should run without `--spec-type draft-mtp`
+  (`configs/lane-B-nomtp.sh`). This is the most actionable configuration finding of the mission.
+- **KV cache stays f16.** q8_0 is 2.9 % slower overall and 27 % slower at 123 K, buying 1.36 GiB that
+  is not needed (§19).
+- **Both: SPECIALIZED WORKER ONLY.** Neither is promoted; the endurance gate fails on three criteria
+  (§7). Mandatory operating rules: deterministic code computes every exact arithmetic/aggregation
+  result — neither model is reliable enough to assert an exact integer, and **this cannot be fixed by
+  prompting** (§18); `a1`-class tasks get ≥24,576 completion tokens because 16,384 still truncates;
+  `cache_prompt=true` for multi-turn, which is a ~23× TTFT improvement; treat any claimed completion
+  as unverified until an executable check passes.
+- **Do not force both GPUs onto one configuration.** A's multibyte advantage and B's ASCII advantage
   are both measured, and MTP should be switched per workload rather than per machine.
 
 ## 13. Reproduce
