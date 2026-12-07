@@ -148,14 +148,23 @@ def _scan_stream(tail, content_chars=None, has_tool_calls=False):
     return fr_, ct_, inc_, why_, content_chars
 
 
-# Largest single SSE event we will buffer while looking for its terminating blank line. A real
+# Largest single SSE event we will hold while looking for its terminating blank line, counted as
+# the bytes of ALL its lines (completed and unfinished, terminators excluded). A real
 # chat-completions delta is a few hundred bytes; anything past this is not a stream we can score.
 MAX_SSE_EVENT_BYTES = 16 * 1024 * 1024
+
+_LINE_END = _re.compile(rb"\r\n|\r|\n")
 
 
 def _new_stream_state():
     return {"chars": 0, "tool_calls": False, "finish_reason": None,
-            "completion_tokens": None, "_buf": b"", "_data": [], "overflow": False}
+            "completion_tokens": None, "overflow": False,
+            "_line": bytearray(),    # unfinished line (kept only while not discarding)
+            "_line_len": 0,          # length of the unfinished line, even when its bytes are dropped
+            "_data": [],             # completed data: values of the current event
+            "_event_bytes": 0,       # bytes of the current event's COMPLETED lines
+            "_skip_lf": False,       # previous chunk ended on CR: a leading LF is its CRLF partner
+            "_discard": False}       # inside an oversized event: drop everything to its blank line
 
 
 def _apply_event(data_lines, state):
@@ -195,13 +204,41 @@ def _apply_event(data_lines, state):
                 state["tool_calls"] = True
 
 
-def _feed_line(line, state):
-    if line.endswith(b"\r"):
-        line = line[:-1]
-    if not line:                                   # blank line terminates the event
+def _ensure_state(state):
+    if "_line" not in state:
+        for k, v in _new_stream_state().items():
+            state.setdefault(k, v)
+
+
+def _overflow(state):
+    """Abandon the current event; resume only after its terminating blank line."""
+    state["overflow"] = True
+    state["_discard"] = True
+    state["_data"] = []
+    state["_line"] = bytearray()
+    state["_event_bytes"] = 0
+
+
+def _end_event(state):
+    if not state["_discard"]:
         _apply_event(state["_data"], state)
-        state["_data"] = []
+    state["_data"] = []
+    state["_event_bytes"] = 0
+    state["_discard"] = False
+
+
+def _complete_line(state):
+    """Called at each line terminator with the line held in state."""
+    n = state["_line_len"]
+    line = bytes(state["_line"])
+    state["_line"] = bytearray()
+    state["_line_len"] = 0
+    if n == 0:                                     # blank line terminates the event
+        _end_event(state)
         return
+    if state["_discard"]:
+        return
+    state["_event_bytes"] += n
     if line.startswith(b":"):                      # SSE comment
         return
     text = line.decode("utf-8", "replace")         # a complete line: no split multibyte sequence
@@ -210,40 +247,55 @@ def _feed_line(line, state):
         state["_data"].append(value[1:] if value.startswith(" ") else value)
 
 
+def _append_to_line(piece, state):
+    if not piece:
+        return
+    state["_line_len"] += len(piece)
+    if state["_discard"]:
+        return
+    if state["_event_bytes"] + state["_line_len"] > MAX_SSE_EVENT_BYTES:
+        _overflow(state)                           # never hold more than the bound
+        return
+    state["_line"] += piece
+
+
 def _accumulate(chunk, state):
     """Score streamed output independently of transport chunk boundaries.
 
-    Bytes are buffered and only complete lines are decoded, so a chunk boundary inside a JSON
-    escape, a multibyte UTF-8 sequence or a JSON string cannot change the count. Each complete
-    SSE event is parsed as JSON; content is counted as decoded text and a tool call is recorded
-    only for a non-empty tool_calls array.
+    Lines end at LF, CRLF or CR (the SSE spec allows all three), recognised across chunk
+    boundaries: a CR at the end of one chunk ends the line, and a leading LF in the next chunk is
+    treated as the second half of that CRLF. Only complete lines are decoded, so a chunk boundary
+    inside a JSON escape, a multibyte UTF-8 sequence or a JSON string cannot change the count.
+    Each complete event is parsed as JSON; content is counted as decoded text and a tool call is
+    recorded only for a non-empty tool_calls array.
+
+    An event whose lines together exceed MAX_SSE_EVENT_BYTES is abandoned: content becomes
+    unobservable (overflow) and everything up to that event's blank line is discarded.
     """
-    if "_buf" not in state:
-        for k, v in _new_stream_state().items():
-            state.setdefault(k, v)
-    buf = state["_buf"] + chunk
-    while True:
-        i = buf.find(b"\n")
-        if i < 0:
-            break
-        _feed_line(buf[:i], state)
-        buf = buf[i + 1:]
-    if len(buf) > MAX_SSE_EVENT_BYTES:
-        state["overflow"] = True
-        buf = b""
-    state["_buf"] = buf
+    _ensure_state(state)
+    if not chunk:
+        return
+    start = 0
+    if state["_skip_lf"]:
+        state["_skip_lf"] = False
+        if chunk[:1] == b"\n":
+            start = 1
+    for m in _LINE_END.finditer(chunk, start):
+        _append_to_line(chunk[start:m.start()], state)
+        _complete_line(state)
+        start = m.end()
+    if start < len(chunk):
+        _append_to_line(chunk[start:], state)
+    elif start > 0 and chunk[-1:] == b"\r":
+        state["_skip_lf"] = True
 
 
 def _accumulate_finish(state):
-    """Flush a final event the upstream did not terminate with a blank line."""
-    if "_buf" not in state:
-        for k, v in _new_stream_state().items():
-            state.setdefault(k, v)
-    if state["_buf"]:
-        _feed_line(state["_buf"], state)
-        state["_buf"] = b""
-    _apply_event(state["_data"], state)
-    state["_data"] = []
+    """Flush a final line/event the upstream did not terminate."""
+    _ensure_state(state)
+    if state["_line_len"]:
+        _complete_line(state)
+    _end_event(state)
 
 
 def _stream_result(state):

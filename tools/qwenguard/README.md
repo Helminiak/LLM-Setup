@@ -189,8 +189,13 @@ guard  :19097 (fix)    : http=200  finish=tool_calls prompt_tokens=24930
 `finish_reason=stop` with no content and no tool call is recorded `incomplete`,
 reason `empty_final_content`. Content length is accumulated over the **whole** stream.
 
-Streams are scored independently of transport chunking: bytes are buffered, split on SSE line and
-event boundaries, and each complete `data:` payload is parsed as JSON. `emitted_chars` counts
+Streams are scored independently of transport chunking: bytes are buffered, split into lines at
+LF, CRLF or CR (all three are valid SSE; a CRLF split across chunks counts once), grouped into
+events at blank lines, and each complete event's `data:` payload is parsed as JSON. One event may
+hold at most `MAX_SSE_EVENT_BYTES` (16 MiB) across **all** its lines, completed and unfinished; a
+larger event is discarded through its terminating blank line (never re-parsed from the middle),
+and the turn's `emitted_chars` becomes unknown (`null`) rather than a false `0`.
+`completion_tokens` stays `null` when the stream carries no `usage`. `emitted_chars` counts
 decoded content characters (`"\u00e9\n"` is 2, not 8), a tool call is recorded only for a non-empty
 `tool_calls` array (`"tool_calls": []` is not a call), and a `"content"` key inside tool-call
 arguments is not counted. `test_stream_scoring.py` checks every case at every single split point,
