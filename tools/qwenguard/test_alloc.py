@@ -13,6 +13,8 @@ allocation are therefore:
 A turn is refused only when fewer than MIN_ANSWER tokens can be reserved for the reply.
 """
 import sys
+import unittest
+
 from alloc import allocate
 
 CTX = 131072
@@ -116,6 +118,18 @@ def main():
     print()
     print(f"{len(fails)} failure(s)" if fails else "ALL ALLOCATION TESTS PASSED")
     return 1 if fails else 0
+
+
+class TestAllocationChecks(unittest.TestCase):
+    """Discoverable wrapper: unittest discovery must exercise every allocation check.
+
+    The import-time sys.exit() removal was correct, but it left this module with zero
+    discoverable tests, so `unittest discover` silently stopped covering the allocation
+    invariants. This wrapper keeps the import safe and the coverage real.
+    """
+
+    def test_all_allocation_checks_pass(self):
+        self.assertEqual(main(), 0, "allocation checks reported failures; see captured output")
 
 
 if __name__ == "__main__":
