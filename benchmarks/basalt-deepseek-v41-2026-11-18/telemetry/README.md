@@ -1,6 +1,6 @@
 # llama-swap "What's really running": BASALT telemetry adapter
 
-This adapter lets the existing read-only monitoring sidecar (`llama-swap-reality.py`) recognise a
+This adapter lets the existing monitoring sidecar (`llama-swap-reality.py`) recognise a
 BASALT model server alongside llama.cpp servers. The sidecar keeps serving the same page and
 endpoints; nothing was replaced.
 
@@ -34,11 +34,13 @@ endpoints; nothing was replaced.
 | `GET /v1/status` | `last_timings.predicted_n`, `prompt_n`, `at` | last request size and time |
 | llama-swap `GET /running` | `model`, `proxy` port, `state` | model ID and backend port |
 
-## Read-only guarantees
+## Monitoring request scope
 
-Only `GET` requests are made to the BASALT backend (`/health`, `/slots`, `/v1/status`). Those endpoints do
-not load or swap models. llama-swap's `/running` is read the same way. Inference requests are never made by
-the sidecar.
+The sidecar's own telemetry probes use GET only. Its front-door proxy transparently forwards
+other HTTP methods to llama-swap and is **not** a read-only authorization boundary. No inference
+or model mutation is initiated by the monitoring sampler; access control for proxy clients
+remains an independent operational gate.
+
 
 ## Known differences
 
@@ -49,7 +51,7 @@ the sidecar.
 
 ## Validation
 
-- Unit tests: `test_reality_basalt.py` (12 tests, no network or GPU).
+- Unit tests: `test_reality_basalt.py` (22 tests, no network or GPU).
 - Live check on 5090FE: the loaded `basalt-deepseek-v41` showed as `basalt`, owner `llama-swap`, state
   `loaded`, with per-GPU VRAM summing to the `nvidia-smi` totals within about 90 MiB. During a 220-token
   generation the live rate rose to about 39 tok/s (peak 42.4) and returned to 0.0 afterwards. The last

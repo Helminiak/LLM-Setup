@@ -152,6 +152,48 @@ class SamplingFreshness(unittest.TestCase):
         self.assertEqual(out["stats"]["__total__"]["now"], 5.0)
         self.assertEqual(out["stats"]["__total__"]["tokens"], 35)
 
+    def test_http_errors_and_invalid_schema_are_unavailable(self):
+        server = {"alias": "model", "port": 10100, "basalt": False}
+        class Response:
+            def __init__(self, status, body): self.status, self.body = status, body
+            def read(self): return self.body
+        class Conn:
+            def __init__(self, *args, **kwargs): pass
+            def request(self, method, path): self.method = method
+            def getresponse(self): return response
+            def close(self): pass
+        cases = [(503, b'{"error":"loading"}', None), (503, b'[]', None),
+                 (200, b'{"error":"disabled"}', None), (200, b'invalid', None), (200, b'[]', [])]
+        with mock.patch.object(lr.http.client, "HTTPConnection", Conn):
+            for code, body, expected in cases:
+                response = Response(code, body)
+                with self.subTest(code=code, body=body):
+                    self.assertEqual(lr.get_slots(10100), expected)
+                    lr.ACC["model"] = [time.time() - 2, 0.0, 0.0]
+                    lr.SLOT_STATE[(10100, 0)] = ("basalt", 100, time.time() - 1)
+                    lr.SAMPLES.clear()
+                    lr.sample_once([server])
+                    if expected is None:
+                        self.assertNotIn("model", lr.SAMPLES)
+                        self.assertNotIn((10100, 0), lr.SLOT_STATE)
+                    else:
+                        self.assertEqual(lr.tps_payload(30)["stats"]["model"]["now"], 0.0)
+
+    def test_all_stale_total_has_no_current_rate(self):
+        from collections import deque
+        lr.SAMPLES["stale"] = deque([(time.time() - 3, 30.0, 30.0, 1.0)])
+        out = lr.tps_payload(30)
+        self.assertIsNone(out["stats"]["stale"]["now"])
+        self.assertIsNone(out["stats"]["__total__"]["now"])
+
+    def test_process_replacement_clears_last_request(self):
+        lr.PORT_OWNER[10100] = (21, "same")
+        lr.LAST["same"] = {"predicted_per_second": 40.9}
+        server = {"alias": "same", "port": 10100, "pid": 22, "basalt": False}
+        with mock.patch.object(lr, "get_slots", return_value=[]):
+            lr.sample_once([server])
+        self.assertNotIn("same", lr.LAST)
+
 class Ownership(unittest.TestCase):
     def test_direct_wrapped_and_unrelated_parentage(self):
         with mock.patch.object(lr, "ancestors", side_effect=lambda pid: {21: [10], 22: [11, 10], 23: [12, 1]}[pid]):

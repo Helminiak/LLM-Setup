@@ -231,8 +231,11 @@ def light_servers():
 def get_slots(port):
     try:
         c = http.client.HTTPConnection("127.0.0.1", port, timeout=1.5)
-        c.request("GET", "/slots"); r = c.getresponse(); d = json.loads(r.read()); c.close()
-        return d if isinstance(d, list) else []
+        c.request("GET", "/slots"); r = c.getresponse(); body = r.read(); code = r.status; c.close()
+        if code != 200:
+            return None
+        d = json.loads(body)
+        return d if isinstance(d, list) else None
     except Exception:
         return None
 
@@ -251,6 +254,7 @@ def sample_once(servers=None):
                 if key[0] == port:
                     SLOT_STATE.pop(key, None)
             ACC.pop(owner[1], None)
+            LAST.pop(owner[1], None)
             LAST_T.pop(port, None)
             PORT_OWNER.pop(port, None)
     PORT_OWNER.update(current)
