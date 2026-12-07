@@ -11,10 +11,11 @@ from urllib.parse import urlsplit
 KEY = Path(r"C:\AI\mini-supervisor\data\secrets.json")
 ALLOCATION = {}  # port -> (monotonic time, pid, GPU label); a GPU-label cache only, never identity
 STILL_ACTIVE = 259
+PROBE_HOST = "127.0.0.1"  # the only address read() connects to; listener identity is resolved for it
 
 
 def read(port, path, bearer):
-    with_connection = http.client.HTTPConnection("127.0.0.1", port, timeout=0.55)
+    with_connection = http.client.HTTPConnection(PROBE_HOST, port, timeout=0.55)
     try:
         with_connection.request("GET", path, headers={"Authorization": "Bearer " + bearer})
         response = with_connection.getresponse()
@@ -25,14 +26,35 @@ def read(port, path, bearer):
         with_connection.close()
 
 
-def listener_pid(port):
-    """PID listening on the loopback port, read fresh on every call (never cached)."""
-    listeners = subprocess.check_output(["netstat", "-ano", "-p", "tcp"], text=True, timeout=0.65)
-    for line in listeners.splitlines():
+def parse_listener(netstat_text, host, port):
+    """PID that serves host:port (IPv4) according to `netstat -ano -p tcp` text, or "".
+
+    Only IPv4 TCP LISTENING rows on exactly this port count. A listener bound to exactly `host` wins
+    (the most specific binding serves the connection). Without one, a 0.0.0.0 wildcard listener is
+    accepted only when exactly one PID holds it. Listeners on other addresses (for example a LAN IP)
+    never serve `host` and are ignored. Two or more distinct PIDs at the deciding level are ambiguous,
+    so the result is "", and the caller then leaves the identity unverified.
+    """
+    exact, wildcard = set(), set()
+    for line in netstat_text.splitlines():
         row = line.split()
-        if len(row) == 5 and row[1].endswith(f":{port}") and row[3] == "LISTENING" and row[4].isdecimal():
-            return row[4]
-    return ""
+        if len(row) != 5 or row[0].upper() != "TCP" or row[3] != "LISTENING" or not row[4].isdecimal():
+            continue
+        address, sep, bound_port = row[1].rpartition(":")
+        if not sep or bound_port != str(port) or row[4] == "0":
+            continue
+        if address == host:
+            exact.add(row[4])
+        elif address == "0.0.0.0":
+            wildcard.add(row[4])
+    chosen = exact or wildcard
+    return next(iter(chosen)) if len(chosen) == 1 else ""
+
+
+def listener_pid(port):
+    """PID serving PROBE_HOST:port, read fresh on every call (never cached)."""
+    listeners = subprocess.check_output(["netstat", "-ano", "-p", "tcp"], text=True, timeout=0.65)
+    return parse_listener(listeners, PROBE_HOST, port)
 
 
 def process_start(pid):

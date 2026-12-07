@@ -597,5 +597,105 @@ class RemoteRestart(unittest.TestCase):
             self.assertEqual(m.fleet_payload()["active"], [])
 
 
+# ---------------------------------------------------------------------------------------------
+# Cycle 3: listener identity must come from the probed address, through the REAL parser.
+# Only `netstat` output text and the Windows-only creation-time lookup are faked.
+# ---------------------------------------------------------------------------------------------
+def netstat(*listeners):
+    head = "\nActive Connections\n\n  Proto  Local Address          Foreign Address        State           PID\n"
+    rows = [f"  TCP    {addr:<22} 0.0.0.0:0              LISTENING       {pid}" for addr, pid in listeners]
+    rows.append("  TCP    127.0.0.1:9000         127.0.0.1:50123        ESTABLISHED     999")
+    return head + "\n".join(rows) + "\n"
+
+
+class MiniListenerIdentity(unittest.TestCase):
+    STARTS = {"100": 1001, "200": 2002, "300": 3003, "400": 4004}
+
+    def setUp(self):
+        m.SNAPSHOTS.clear()
+        mini.ALLOCATION.clear()
+
+    def _sample(self, count, before, after=None, task=7):
+        """before/after: netstat text served before and after the /slots read (real parser)."""
+        texts = [before, before if after is None else after]
+        def check_output(cmd, **kwargs):
+            self.assertEqual(cmd[0], "netstat")
+            return texts.pop(0) if len(texts) > 1 else texts[0]
+        def read(port, path, bearer):
+            if path == "/running":
+                return {"running": [{"model": "x", "state": "ready", "proxy": "http://127.0.0.1:9000"}]}
+            return [slot(count, task=task)]
+        with patch.object(mini.Path, "read_text", return_value='{"model_key":"DUMMY"}'), \
+             patch.object(mini, "read", side_effect=read), \
+             patch.object(mini.subprocess, "check_output", side_effect=check_output), \
+             patch.object(mini, "process_start", side_effect=lambda pid: self.STARTS.get(pid)), \
+             patch.object(mini, "gpu_label", return_value="GPU 0"):
+            return mini.sample()
+
+    def _rates(self, samples):
+        for t, sample in enumerate(samples, start=10):
+            with patch.object(m.time, "monotonic", return_value=t):
+                m.publish("mini-pc", sample)
+        with patch.object(m.time, "monotonic", return_value=10 + len(samples) - 1):
+            return [a["rate"] for a in m.fleet_payload()["active"]]
+
+    def test_reviewer_repro_lan_listener_does_not_mask_loopback_replacement(self):
+        # 192.168.1.20:9000 -> PID 100 (listed first); 127.0.0.1:9000 changes PID 200 -> 300.
+        one = self._sample(5, netstat(("192.168.1.20:9000", 100), ("127.0.0.1:9000", 200)))
+        two = self._sample(50, netstat(("192.168.1.20:9000", 100), ("127.0.0.1:9000", 300)))
+        self.assertEqual(one[1][0]["id"], "x/9000/200/2002")
+        self.assertEqual(two[1][0]["id"], "x/9000/300/3003")
+        self.assertEqual(self._rates([one, two]), [])
+
+    def test_stable_loopback_listener_is_measured(self):
+        text = netstat(("192.168.1.20:9000", 100), ("127.0.0.1:9000", 200))
+        self.assertEqual(self._rates([self._sample(5, text), self._sample(15, text)]), [10.0])
+
+    def test_unique_wildcard_listener_is_accepted(self):
+        text = netstat(("0.0.0.0:9000", 400))
+        self.assertEqual(self._rates([self._sample(5, text), self._sample(15, text)]), [10.0])
+
+    def test_exact_loopback_binding_takes_precedence_over_wildcard(self):
+        self.assertEqual(mini.parse_listener(netstat(("0.0.0.0:9000", 100), ("127.0.0.1:9000", 200)),
+                                             "127.0.0.1", 9000), "200")
+
+    def test_ambiguous_or_foreign_listeners_leave_identity_unverified(self):
+        for text in (netstat(("0.0.0.0:9000", 100), ("0.0.0.0:9000", 200)),
+                     netstat(("127.0.0.1:9000", 100), ("127.0.0.1:9000", 200)),
+                     netstat(("192.168.1.20:9000", 100)),
+                     netstat(("127.0.0.2:9000", 100)),
+                     netstat(("127.0.0.1:19000", 100), ("127.0.0.1:900", 200)),
+                     "  TCPv6  [::]:9000              [::]:0                 LISTENING       100\n",
+                     netstat()):
+            with self.subTest(text=text):
+                self.assertEqual(mini.parse_listener(text, "127.0.0.1", 9000), "")
+                self.assertIsNone(self._sample(5, text)[1][0]["id"])
+
+    def test_loopback_replacement_during_read_is_unverified(self):
+        torn = self._sample(50, netstat(("192.168.1.20:9000", 100), ("127.0.0.1:9000", 200)),
+                            after=netstat(("192.168.1.20:9000", 100), ("127.0.0.1:9000", 300)))
+        self.assertIsNone(torn[1][0]["id"])
+
+    def test_same_pid_on_exact_and_wildcard_is_unambiguous(self):
+        text = netstat(("0.0.0.0:9000", 200), ("127.0.0.1:9000", 200))
+        self.assertEqual(mini.parse_listener(text, "127.0.0.1", 9000), "200")
+
+    def test_probe_reads_the_address_identity_is_resolved_for(self):
+        self.assertEqual(mini.PROBE_HOST, "127.0.0.1")
+        seen = {}
+        class Conn:
+            def __init__(self, host, port, timeout): seen["host"] = host
+            def request(self, *a, **k): pass
+            def getresponse(self):
+                class R:
+                    status = 200
+                    def read(self, n): return b"[]"
+                return R()
+            def close(self): pass
+        with patch.object(mini.http.client, "HTTPConnection", Conn):
+            mini.read(9000, "/slots?metrics_only=1", "k")
+        self.assertEqual(seen["host"], mini.PROBE_HOST)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

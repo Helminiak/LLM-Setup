@@ -58,6 +58,12 @@ clients remains a separate operational gate.
   finite, at most 2.5 s old, not in the future, well-formed) before it is published.
   - **Process identity.** The identity is the listener PID (from `netstat`, read fresh on every
     sample and never cached) plus the process creation time (`GetProcessTimes`, live processes only).
+  - **Listener resolution.** `parse_listener()` resolves the PID for the exact address the probe
+    reads, `PROBE_HOST` = `127.0.0.1`, which `read()` also uses. Only IPv4 TCP `LISTENING` rows on
+    exactly that port count. A listener bound to `127.0.0.1` itself wins. Without one, a `0.0.0.0`
+    wildcard is accepted only if a single PID holds it. Listeners on other addresses (a LAN IP,
+    `127.0.0.2`) are ignored. Two or more PIDs at the deciding level are ambiguous and leave the
+    identity unverified.
   - **Verification.** The identity is read before each `/slots` read and checked again after it. If
     the same live process does not hold the port on both sides, or the creation time cannot be read,
     the row's `id` is `null` and no rate is computed. Only the GPU label is cached (3 s, same PID only).
@@ -112,7 +118,7 @@ rows that are not objects and no longer matches on an empty `loaded_file`.
 Re-executed here (offline, stdlib `unittest`, mocks and fixtures only; no network, GPU or live
 service):
 
-- `test_reality_basalt.py`, 62 tests:
+- `test_reality_basalt.py`, 70 tests:
   - main's original 22 tests, unmodified;
   - PR #34's 20 fleet acceptance tests, re-run against this merged module (its 6 detection and
     attribution tests duplicate main's and were not copied twice);
@@ -125,11 +131,24 @@ service):
     unverifiable start time each give no rate. Also covered: no PID from cache, fail-closed
     `process_start` off Windows, and a 5090FE runtime with no matched process gives no rate. A stable
     Mini instance is measured (10.0 tok/s), which shows the restart tests do not pass trivially.
+  - 8 cycle-3 listener tests through the **real** `listener_pid()` / `parse_listener()`. Only the
+    `netstat` text and the Windows-only start-time lookup are faked. They cover the reviewer's repro
+    (LAN listener PID 100 listed first, loopback PID 200 to 300 with a reused task: no rate), a stable
+    loopback listener (measured) and a unique wildcard (measured). Also covered: an exact binding wins
+    over a wildcard, and ambiguous or foreign listeners leave the identity unverified (two wildcards,
+    two exact, LAN only, `127.0.0.2`, a port prefix or suffix, TCPv6, none). Finally: a replacement
+    during the read, the same PID on exact and wildcard, and `read()` targeting `PROBE_HOST`. The
+    cycle-2 restart tests mock `listener_pid` and cover only the identity logic around it.
 - Mutation spot checks (bytecode cache cleared per run): weakening each of the following made the suite
   fail: the PID identity, the slot HTTP-200 rule (main and fleet), strict `/running`, GET-only, Mini
   line validation, the Mac null identity, the null-identity guard in `publish()`, the Mini post-read
   verification, the start time in the Mini identity, the Mini PID taken from cache, and the unmatched
   5090FE identity. The cycle-2 tests fail against `446f683` (3 failures, 7 errors).
+  Cycle-3 parser mutants were also caught: any address treated as wildcard, exact and wildcard
+  merged, ambiguity resolved by picking one, a loose port match, and `read()` on another host. The
+  TCPv6 filter mutant survives because `[::]` never matches either accepted address, so that check
+  is defence in depth. Against `d7c3ec3`'s probe the reviewer repro fails: it binds
+  `x/9000/100/1001`, the LAN listener.
 
 Historical (not re-executed here, produced against PR #34's **pre-reconciliation** monitor at
 `067f6d0`, before main's corrections were merged in):
