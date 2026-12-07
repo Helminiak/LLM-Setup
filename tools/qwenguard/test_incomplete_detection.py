@@ -86,7 +86,12 @@ class TestScanJson(unittest.TestCase):
 
     def test_malformed_payload_is_unknown(self):
         fr, ct, inc, why, _c = qg._scan_json({"choices": "not-a-list"})
-        self.assertEqual((fr, ct, inc, why), (None, None, None, None))
+        # The property that matters is that a payload we cannot read is never reported complete
+        # (False) nor incomplete (True) - it is unknown. The reason is now explicit rather than
+        # absent, which is a stricter assertion than the original "why is None".
+        self.assertIsNone(inc, "an unreadable payload must be unknown, not a verdict")
+        self.assertEqual((fr, ct), (None, None))
+        self.assertEqual(why, "no_choices")
 
 
 class TestScanStream(unittest.TestCase):

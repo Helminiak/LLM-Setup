@@ -18,9 +18,6 @@ METRICS = os.environ.get("QG_METRICS", "/home/joe/.local/state/inference-researc
 
 
 _METRICS_LOCK = threading.Lock()
-# Timestamp of the last stderr report for a failed metrics write (0 = never), used to throttle the
-# fallback so an unwritable metrics path cannot flood the journal or block the serving thread.
-_METRICS_FAIL_LAST = 0.0
 
 
 def log_record(rec):
@@ -41,21 +38,21 @@ def log_record(rec):
                 f.write(line)
     except Exception as e:
         # Dropping this silently loses the only record of an incomplete verdict, which is exactly the
-        # evidence an operator would later need. Fall back to stderr so it lands in the service journal.
-        # Include the salient part of the record, otherwise the log says "metrics failed" but not what
-        # was lost. Throttled so a persistently unwritable path cannot flood or block on stderr, and a
-        # metrics failure must never alter the inference result.
+        # evidence an operator would later need. Fall back to stderr so it lands in the service journal,
+        # including the salient part of the record - otherwise the log says "metrics failed" but not
+        # what was lost.
+        #
+        # Deliberately NOT time-throttled: this is a single-slot service, so at most one request is in
+        # flight and the volume cannot flood anything; journald already rate-limits. Suppressing a
+        # distinct verdict for 60 s to save a handful of lines would trade away the evidence that
+        # matters most. A metrics failure still must never alter the inference result.
         try:
-            global _METRICS_FAIL_LAST
-            now = time.time()
-            if now - _METRICS_FAIL_LAST >= 60.0:
-                _METRICS_FAIL_LAST = now
-                kept = {k: rec.get(k) for k in
-                        ("action", "incomplete", "incomplete_reason", "finish_reason", "model")
-                        if k in rec}
-                sys.stderr.write("qwenguard: metrics write failed (%s): %s | lost %s\n"
-                                 % (type(e).__name__, e, json.dumps(kept, sort_keys=True)))
-                sys.stderr.flush()
+            kept = {k: rec.get(k) for k in
+                    ("action", "incomplete", "incomplete_reason", "finish_reason", "model")
+                    if k in rec}
+            sys.stderr.write("qwenguard: metrics write failed (%s): %s | lost %s\n"
+                             % (type(e).__name__, e, json.dumps(kept, sort_keys=True)))
+            sys.stderr.flush()
         except Exception:
             pass
 
@@ -121,6 +118,9 @@ def count_prompt_tokens(body):
 import re as _re
 
 INCOMPLETE_REASONS = {"length", "content_filter"}
+# Reasons that DO mean a normal, complete turn. Anything outside both sets is treated as unknown
+# rather than complete: a finish_reason we do not recognise is not evidence that the turn finished.
+COMPLETE_REASONS = {"stop", "tool_calls", "function_call", "end_turn", "eos"}
 
 
 def _mark(fr, ct, content_chars=None, has_tool_calls=False):
@@ -137,7 +137,11 @@ def _mark(fr, ct, content_chars=None, has_tool_calls=False):
         return fr, ct, True, f"finish_reason={fr}"
     if not has_tool_calls and content_chars is not None and content_chars == 0:
         return fr, ct, True, "empty_final_content"
-    return fr, ct, False, None
+    if fr in COMPLETE_REASONS:
+        return fr, ct, False, None
+    # Recognised as neither a completion nor a truncation. Reporting success here would mean
+    # asserting a turn finished on the strength of a token we do not understand.
+    return fr, ct, None, f"unrecognised_finish_reason={fr}"
 
 
 def _content_len(content):
@@ -164,15 +168,35 @@ def _content_len(content):
 
 
 def _scan_json(obj):
+    """Return (finish_reason, completion_tokens, incomplete, why, content_chars).
+
+    `incomplete` is three-valued for the whole response, and the WORST verdict wins:
+
+        True   some choice is definitive evidence of an incomplete turn (length, filter, empty)
+        None   no choice is definitively incomplete, but some choice could not be judged at all
+               (missing or unrecognised finish reason, unreadable choice) - not verified complete
+        False  every choice was inspected and judged complete
+
+    Precedence matters: taking the first choice's verdict (or only tracking `True`) lets a clean first
+    choice mask an unjudged later one and report "false", i.e. verified complete, on the strength of a
+    different choice. That is the false-success class this guard exists to prevent.
+    """
     try:
         u = obj.get("usage") or {}
-        choices = obj.get("choices") or [{}]
-        # Inspect every choice, not only the first: a truncated later choice is still a truncated
-        # response, and grading only choices[0] would report success for it.
-        worst = None
+        choices = obj.get("choices")
+        if not isinstance(choices, list) or not choices:
+            return None, u.get("completion_tokens"), None, "no_choices", 0
+        incomplete_v = None
+        unknown_v = None
+        verdicts = []
         n_out = 0
         for ch in choices:
-            msg = ch.get("message") or {}
+            if not isinstance(ch, dict):
+                unknown_v = unknown_v or (None, None, None, "unreadable_choice")
+                continue
+            msg = ch.get("message")
+            if not isinstance(msg, dict):
+                msg = {}
             n = _content_len(msg.get("content"))
             # A refusal is a substantive answer even though content is null.
             if msg.get("refusal"):
@@ -180,15 +204,20 @@ def _scan_json(obj):
             n_out = max(n_out, n)
             fr_, ct_, inc_, why_ = _mark(ch.get("finish_reason"), u.get("completion_tokens"),
                                          n, bool(msg.get("tool_calls")))
-            if inc_ and worst is None:
-                worst = (fr_, ct_, inc_, why_)
-        if worst is not None:
-            fr_, ct_, inc_, why_ = worst
+            verdicts.append((fr_, ct_, inc_, why_))
+            if inc_ is True and incomplete_v is None:
+                incomplete_v = (fr_, ct_, True, why_)
+            elif inc_ is None and unknown_v is None:
+                unknown_v = (fr_, ct_, None, why_)
+        if incomplete_v is not None:
+            chosen = incomplete_v
+        elif unknown_v is not None:
+            chosen = unknown_v
+        elif verdicts:
+            chosen = verdicts[0]
         else:
-            fr_, ct_, inc_, why_ = _mark(choices[0].get("finish_reason"),
-                                         u.get("completion_tokens"), n_out,
-                                         bool((choices[0].get("message") or {}).get("tool_calls")))
-        return fr_, ct_, inc_, why_, n_out
+            chosen = (None, None, None, "unreadable_choice")
+        return chosen[0], chosen[1], chosen[2], chosen[3], n_out
     except Exception:
         return None, None, None, None, None
 
