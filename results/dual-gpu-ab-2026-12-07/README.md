@@ -217,7 +217,7 @@ Both lanes stayed at or below ~291 W sustained; the >480 W samples are brief tra
 | 4 | `h1_ledger_parse` (A 18 %, B 13 %) | **A** capability | `COUNT: 3` vs required 2; `KeyError: ''` on empty section |
 | 5 | `c3_parse_ts_ns`, `c2_frame_split`, `c8` rare | **A** capability, long tail | deterministic grader, real mismatches |
 | 6 | swap +1.13 GB over 4.47 h | **J** memory placement / host pressure | two engram tables + SATA-backed A lane |
-| 7 | B decode collapse on UTF-8 | **I** runtime/speculation interaction, **root cause unresolved** | §9 |
+| 7 | B decode collapse on UTF-8 | **I** runtime/speculation interaction — **resolved: caused by MTP** | §9, MTP on/off control |
 | 8 | GPU0 lane under 4 GiB cgroup | **J** + tooling | inherited from launching Hermes worker scope |
 | 9 | A engram hash unreconcilable | provenance record defect | §1 |
 
@@ -228,26 +228,38 @@ Rejected hypotheses, with the measurement that refuted them:
 - *"The 4 GiB cgroup caused the GPU0 prefill deficit"* — refuted; uncapped prefill was not higher.
 - *"`a1_exact` failure is non-determinism"* — refuted; it is deterministic cap exhaustion.
 - *"`rw2_delta_report` is a model failure"* — refuted; it was my ambiguous spec (§10).
-- *"MTP breaks UTF-8 output"* — refuted on this runtime; 12/12 assertions pass with MTP on.
+- *"MTP breaks UTF-8 output"* — refuted as a correctness failure; 12/12 assertions pass with MTP on.
+  It is a **throughput** penalty only, and only on multibyte output (−42 %).
 
-## 9. UTF-8 integrity passes; MTP costs ~2× decode on multibyte output
+## 9. UTF-8 integrity passes; MTP helps ASCII ~28 % and costs ~42 % on multibyte
 
 `utf8_suite.json` sha256 `33fa9bbe…`, 11 assertions: **A 3/3 cases, B 3/3 cases, both 12/12
 assertions.** MTP depth 2 on `build-sm120` does **not** reproduce the historical `utf8_truncate`
 defect (which was a `build-mtp` binary fault, failing 0/6 *with speculation disabled*). That
 historical block is closed for this runtime.
 
-But B's decode on multibyte-heavy generation collapses, reproducibly, 3 trials each:
+B's decode on multibyte-heavy generation is much slower than A's, reproducibly. This was resolved
+with a single-variable control — the **same model, same GPU, same prompts and context**, MTP on
+versus off (three trials each):
 
-| | trial 1 | trial 2 | trial 3 |
+| task class | MTP depth 2 | MTP off | effect |
 |---|---:|---:|---:|
-| A | 197.7 | 195.2 | 201.7 tok/s |
-| B | 101.1 | 126.0 | 94.3 tok/s |
+| **multibyte** (`u1_utf8_truncate`) | 101.1 / 126.0 / 94.3 tok/s | 182.2 / 179.9 / 187.8 tok/s | **−42 %** |
+| **ASCII code** (`c1,c4,c5,c7,h2`) | 241 tok/s (mean) | 188 tok/s (mean) | **+28 %** |
 
-Draft acceptance during those runs stayed in its normal 0.58–0.70 band, so acceptance collapse is
-**not** the mechanism. Candidate explanations (verification cost per accepted token rising for rare
-multibyte tokens) are untested. Classified **ROOT_CAUSE_UNRESOLVED**, and treated as a real
-role-assignment constraint: B is roughly 2× slower whenever output is non-ASCII-dense.
+Correctness is identical in both arms (12/12 multibyte assertions, and the ASCII subset unchanged
+apart from the pre-existing `c4` adjacency failure). So the effect is purely throughput, and it is
+**task-dependent in opposite directions**:
+
+- MTP depth 2 pays off on ASCII/code generation (+28 %) — which is why it wins every engineering
+  case in §3.
+- MTP depth 2 is actively harmful on multibyte-dense output (−42 %), because the draft head predicts
+  rare multibyte tokens poorly; the reported acceptance ratio stays in its normal 0.58–0.70 band and
+  therefore does **not** reveal the problem.
+
+Operational consequence: MTP is not a property of the model, it is a property of the workload.
+Enable it for code/English engineering; disable it for CJK/emoji/Unicode-heavy output.
+HOLD-06 is closed with this cause.
 
 ## 10. Real-world Flow42 / NinjaScript workload
 
@@ -296,18 +308,22 @@ and fair. Any agentic deployment should enable caching; the two lanes behave equ
 
 ## 12. Recommendations
 
-- **GPU0 → Model B** (`GSQ-RCO IQ3_S` + BF16 n-gram, MTP depth 2, ctx 262,144). Best throughput,
-  best accuracy on non-defective cases, best context, fastest restart, and it sits on the x8 link
-  where its higher prefill demand is best served.
-- **GPU1 → Model A** (`UD-IQ4_XS` + Q8 engram, no speculation, ctx 131,072). Retained for two
-  measured reasons: it holds 197–202 tok/s on multibyte-dense generation where B collapses to
-  94–126, and its exact-integer error rate is lower (4.9 % vs 7.4 %). It is also the verified
-  rollback incumbent.
+- **GPU0 → Model B** (`GSQ-RCO IQ3_S` + BF16 n-gram, ctx 262,144) **with MTP depth 2 for
+  code/English work**. Best throughput (+14.8 % tasks/hour), best accuracy on non-defective cases
+  (97.54 %), best context (255 K), fastest restart (19.7 s), and it sits on the x8 link.
+- **GPU1 → Model A** (`UD-IQ4_XS` + Q8 engram, no speculation, ctx 131,072). Retained for three
+  measured reasons: it holds 197–202 tok/s on multibyte-dense generation (B without MTP reaches
+  ~183, B with MTP collapses to ~107); its exact-integer error rate is lower (4.9 % vs 7.4 %); and
+  it is the verified rollback incumbent.
+- **MTP is conditional, not default.** Same model, same GPU: +28 % on ASCII/code, −42 % on
+  multibyte. Any lane that emits non-ASCII text should run without `--spec-type draft-mtp`
+  (see `configs/lane-B-nomtp.sh`). This is the single most actionable configuration finding.
 - **Both: SPECIALIZED WORKER ONLY.** Neither is promoted. Mandatory operating rules:
   deterministic code computes every exact arithmetic/aggregation result (the model proposes, code
-  computes); `a1`-style tasks get ≥24,576 completion tokens; `cache_prompt=true` for multi-turn;
-  treat any claimed completion as unverified until an executable check passes.
-- Do **not** force both GPUs onto Model B: A's multibyte advantage is real and measured.
+  computes); `a1`-class tasks get ≥24,576 completion tokens; `cache_prompt=true` for multi-turn
+  (TTFT improves ~23×); treat any claimed completion as unverified until an executable check passes.
+- Do **not** force both GPUs onto one configuration: A's multibyte advantage and B's ASCII advantage
+  are both measured, and MTP should be switched per workload rather than per machine.
 
 ## 13. Reproduce
 

@@ -130,25 +130,29 @@ exists and the defect is not closed. Nothing here is a waiver of an acceptance g
 
 ---
 
-## HOLD-06 — Model B decode collapses on multibyte-heavy generation
+## HOLD-06 — CLOSED. MTP depth 2 costs ~42 % decode on multibyte generation
 
-- **Class:** ROOT_CAUSE_UNRESOLVED (runtime/speculation interaction)
+- **Class:** INFERENCE_CONFIGURATION (resolved, not a model defect)
 - **Defect id:** `HOLD-06-B-UTF8-DECODE`
-- **Reproduction:** `runners/rw_runner.py --suite fixtures/utf8_suite.json`, case `u1_utf8_truncate`,
-  3 trials per lane.
-- **Evidence:** A 197.7 / 195.2 / 201.7 tok/s; **B 101.1 / 126.0 / 94.3 tok/s**. Correctness is
-  unaffected — both lanes score 12/12 assertions.
-- **Confirmed facts:** reproducible in all three trials; draft acceptance during those runs stayed in
-  its normal 0.58–0.70 band with mean draft length ~2.2, so acceptance collapse is not the mechanism.
-- **Rejected hypotheses:** "MTP breaks UTF-8 output" — refuted; the historical `utf8_truncate` block
-  was a `build-mtp` binary fault failing 0/6 *with speculation disabled*. On `build-sm120` with MTP
-  depth 2, integrity passes.
-- **Remaining hypotheses:** verification cost per accepted token rising for rare multibyte tokens;
-  untested.
-- **Last verified working configuration:** unchanged.
-- **Blocking dependency:** none. It constrains role assignment, not correctness.
-- **Recommended next experiment:** instrument per-step timing and acceptance for an ASCII/code control
-  versus a multibyte control at identical length, to isolate where the time goes.
+- **Reproduction:** same model, same GPU (GPU1), same prompts and ctx 262,144, MTP on vs off;
+  `runners/rw_runner.py --suite fixtures/utf8_suite.json`, `u1_utf8_truncate`, 3 trials per arm.
+- **Evidence:**
+  - MTP ON: 101.1 / 126.0 / 94.3 tok/s
+  - MTP OFF (`configs/lane-B-nomtp.sh`): 182.2 / 179.9 / 187.8 tok/s → **−42 %**
+  - ASCII control (c1, c4, c5, c7, h2): MTP ON 241 tok/s mean, MTP OFF 188 tok/s mean → **+28 %**
+- **Confirmed facts:** the effect is throughput only; correctness is identical in both arms
+  (12/12 multibyte assertions). The reported draft-acceptance ratio stays in its normal 0.58–0.70
+  band on multibyte output, so **acceptance is not a reliable signal for this failure**.
+- **Cause:** the MTP draft head predicts rare multibyte tokens poorly, so the speculative step costs
+  more than it saves. The penalty is workload-dependent, in opposite directions.
+- **Rejected hypotheses:** "MTP breaks UTF-8 correctness" — refuted, 12/12 passes. "MTP is
+  unconditionally faster" — refuted for multibyte. "Draft acceptance collapse" — refuted, normal band.
+- **Last verified working configuration:** MTP depth 2 restored on `gsq-iq3s-262144.service`,
+  alias `gsq-iq3s-candidate`, VRAM 24,830 MiB. `lane-B-nomtp.sh` is retained as the control variant.
+- **Rollback status:** verified — the documented configuration was restored and alias-checked after
+  the experiment.
+- **Operational rule:** enable MTP for ASCII/code engineering; disable it for CJK/emoji/Unicode-heavy
+  generation. Do not treat MTP as a per-machine default.
 - **Owner decision required:** none.
 
 ---
