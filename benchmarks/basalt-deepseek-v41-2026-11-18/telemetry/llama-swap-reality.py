@@ -224,7 +224,7 @@ def light_servers():
         i = proc_info(int(pid))
         if i and i["port"]:
             alias = (names.get(i["port"]) or {}).get("model") or i["alias"] or f"port {i['port']}"
-            out.append({"alias": alias, "port": i["port"], "basalt": is_basalt_server(int(pid))})
+            out.append({"alias": alias, "port": i["port"], "pid": i["pid"], "basalt": is_basalt_server(int(pid))})
     SRV_CACHE["t"] = now; SRV_CACHE["list"] = out
     return out
 
@@ -239,10 +239,21 @@ def get_slots(port):
 ACC = {}  # alias -> [bucket_start, tokens, active_seconds]
 LAST = {}   # alias -> last completed request's timings (BASALT)
 LAST_T = {} # port -> last /v1/status poll time
+PORT_OWNER = {} # port -> (pid, alias); reset counters when process or alias changes
 
 def sample_once(servers=None):
     # Only a successful /slots observation may produce an idle (zero) sample.
     servers = light_servers() if servers is None else servers
+    current = {s["port"]: (s.get("pid"), s["alias"]) for s in servers}
+    for port, owner in list(PORT_OWNER.items()):
+        if current.get(port) != owner:
+            for key in list(SLOT_STATE):
+                if key[0] == port:
+                    SLOT_STATE.pop(key, None)
+            ACC.pop(owner[1], None)
+            LAST_T.pop(port, None)
+            PORT_OWNER.pop(port, None)
+    PORT_OWNER.update(current)
     observed = set()
     for s in servers:
         if s["basalt"] and time.time() - LAST_T.get(s["port"], 0) >= 5:
@@ -332,8 +343,8 @@ def tps_payload(window):
             b[0] += r; b[1] += tk; b[2] = max(b[2], ac)
     total = [(float(t), v[0], v[1], v[2]) for t, v in sorted(buckets.items())]
     stats["__total__"] = summ(total)
-    if not any(st["now"] is not None for alias, st in stats.items() if alias != "__total__"):
-        stats["__total__"]["now"] = None
+    fresh = [st["now"] for alias, st in stats.items() if alias != "__total__" and st["now"] is not None]
+    stats["__total__"]["now"] = round(sum(fresh), 1) if fresh else None
     return {"now": now, "window": window, "series": series, "total": down(total), "stats": stats}
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>What's really running</title>

@@ -92,7 +92,7 @@ class Payload(unittest.TestCase):
 
 class SamplingFreshness(unittest.TestCase):
     def setUp(self):
-        lr.ACC.clear(); lr.SLOT_STATE.clear(); lr.SAMPLES.clear(); lr.LAST.clear(); lr.LAST_T.clear()
+        lr.ACC.clear(); lr.SLOT_STATE.clear(); lr.SAMPLES.clear(); lr.LAST.clear(); lr.LAST_T.clear(); lr.PORT_OWNER.clear()
 
     def test_failed_read_does_not_create_zero_or_reuse_slot_counter(self):
         server = {"alias": "model", "port": 10100, "basalt": False}
@@ -119,6 +119,38 @@ class SamplingFreshness(unittest.TestCase):
         lr.SAMPLES["idle"].append((time.time() - 3, 0.0, 0.0, 0.0))
         lr.SAMPLES["idle"].popleft()
         self.assertIsNone(lr.tps_payload(30)["stats"]["idle"]["now"])
+
+    def test_removed_port_resets_counters_before_replacement(self):
+        old = {"alias": "old", "port": 10100, "pid": 21, "basalt": False}
+        new = {"alias": "new", "port": 10100, "pid": 22, "basalt": True}
+        with mock.patch.object(lr, "get_slots", return_value=[{"id": 0, "state": "decoding", "generated": 100}]):
+            lr.sample_once([old])
+        self.assertIn((10100, 0), lr.SLOT_STATE)
+        lr.sample_once([])
+        self.assertNotIn((10100, 0), lr.SLOT_STATE)
+        with mock.patch.object(lr, "get_slots", return_value=[{"id": 0, "state": "decoding", "generated": 3}]), mock.patch.object(lr, "basalt_last", return_value=None):
+            lr.sample_once([new])
+        self.assertEqual(lr.ACC["new"][1], 0.0)
+        self.assertNotIn("old", lr.ACC)
+
+    def test_same_port_new_process_resets_counters(self):
+        lr.PORT_OWNER[10100] = (21, "same")
+        lr.SLOT_STATE[(10100, 0)] = ("basalt", 100, time.time() - 1)
+        server = {"alias": "same", "port": 10100, "pid": 22, "basalt": False}
+        with mock.patch.object(lr, "get_slots", return_value=[{"id": 0, "state": "decoding", "generated": 3}]):
+            lr.sample_once([server])
+        self.assertEqual(lr.ACC["same"][1], 0.0)
+
+    def test_mixed_fresh_stale_total_excludes_stale_now(self):
+        from collections import deque
+        now = time.time()
+        lr.SAMPLES["stale"] = deque([(now - 3, 30.0, 30.0, 1.0)])
+        lr.SAMPLES["fresh"] = deque([(now - 0.5, 5.0, 5.0, 1.0)])
+        out = lr.tps_payload(30)
+        self.assertIsNone(out["stats"]["stale"]["now"])
+        self.assertEqual(out["stats"]["fresh"]["now"], 5.0)
+        self.assertEqual(out["stats"]["__total__"]["now"], 5.0)
+        self.assertEqual(out["stats"]["__total__"]["tokens"], 35)
 
 class Ownership(unittest.TestCase):
     def test_direct_wrapped_and_unrelated_parentage(self):
