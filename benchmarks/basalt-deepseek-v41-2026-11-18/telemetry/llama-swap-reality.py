@@ -78,6 +78,9 @@ def ancestors(pid, depth=12):
         out.append(cur)
     return out
 
+def managed_ancestor(pid, swap_pid):
+    return swap_pid is not None and swap_pid in ancestors(pid)
+
 def attribute_gpu(server_pids, gpu_by_pid):
     # Each GPU compute process counts once, under the model server that is it or one of its ancestors.
     out = {}
@@ -167,7 +170,7 @@ def status():
     attributed = attribute_gpu(set(infos), gpu_mem)
     for pid, i in infos.items():
         basalt = is_basalt_server(pid)
-        managed = (i["ppid"] == swap_pid)
+        managed = managed_ancestor(pid, swap_pid)
         i["backend"] = "basalt" if basalt else "llama.cpp"
         i["owner"] = "llama-swap" if managed else (i["unit"] or "unknown (not llama-swap)")
         i["managed_by_llama_swap"] = managed
@@ -237,47 +240,59 @@ ACC = {}  # alias -> [bucket_start, tokens, active_seconds]
 LAST = {}   # alias -> last completed request's timings (BASALT)
 LAST_T = {} # port -> last /v1/status poll time
 
+def sample_once(servers=None):
+    # Only a successful /slots observation may produce an idle (zero) sample.
+    servers = light_servers() if servers is None else servers
+    observed = set()
+    for s in servers:
+        if s["basalt"] and time.time() - LAST_T.get(s["port"], 0) >= 5:
+            LAST_T[s["port"]] = time.time()
+            t = basalt_last(s["port"])
+            if t:
+                LAST[s["alias"]] = {k: t.get(k) for k in ("predicted_per_second", "prompt_per_second", "predicted_n", "prompt_n", "at")}
+        d = get_slots(s["port"])
+        if d is None:
+            for key in list(SLOT_STATE):
+                if key[0] == s["port"]:
+                    SLOT_STATE.pop(key, None)
+            continue
+        observed.add(s["alias"])
+        tok = 0.0; act = 0.0
+        for sl in d:
+            key = (s["port"], sl.get("id"))
+            now = time.time()
+            if "generated" in sl and "state" in sl:
+                dn, dt, nxt = basalt_slot_step(SLOT_STATE.get(key), sl, now)
+                SLOT_STATE[key] = nxt
+                if dn > 0:
+                    tok += dn; act = max(act, dt)
+                continue
+            nd = None
+            if sl.get("is_processing"):
+                nt = sl.get("next_token") or []
+                if isinstance(nt, list) and nt and isinstance(nt[0], dict):
+                    nd = nt[0].get("n_decoded")
+            prev = SLOT_STATE.get(key); tid = sl.get("id_task")
+            if nd is not None and prev and prev[0] == tid and nd >= prev[1] and now > prev[2]:
+                dn = nd - prev[1]
+                if dn > 0:
+                    tok += dn; act = max(act, now - prev[2])
+            SLOT_STATE[key] = (tid, nd, now) if nd is not None else None
+        a = ACC.setdefault(s["alias"], [time.time(), 0.0, 0.0]); a[1] += tok; a[2] += act
+    now = time.time()
+    for alias, a in list(ACC.items()):
+        if alias not in observed:
+            ACC.pop(alias, None)
+        elif now - a[0] >= 1.0:
+            with LOCK:
+                SAMPLES.setdefault(alias, collections.deque(maxlen=MAXPTS)).append((now, a[1] / (now - a[0]), a[1], a[2]))
+            ACC[alias] = [now, 0.0, 0.0]
+
 def sampler():
     while True:
         t0 = time.time()
         try:
-            for s in light_servers():
-                if s["basalt"] and time.time() - LAST_T.get(s["port"], 0) >= 5:
-                    LAST_T[s["port"]] = time.time()
-                    t = basalt_last(s["port"])
-                    if t:
-                        LAST[s["alias"]] = {k: t.get(k) for k in ("predicted_per_second", "prompt_per_second", "predicted_n", "prompt_n", "at")}
-                d = get_slots(s["port"])
-                if d is None:
-                    continue
-                tok = 0.0; act = 0.0
-                for sl in d:
-                    key = (s["port"], sl.get("id"))
-                    now = time.time()
-                    if "generated" in sl and "state" in sl:          # BASALT slot row
-                        dn, dt, nxt = basalt_slot_step(SLOT_STATE.get(key), sl, now)
-                        SLOT_STATE[key] = nxt
-                        if dn > 0:
-                            tok += dn; act = max(act, dt)
-                        continue
-                    nd = None
-                    if sl.get("is_processing"):
-                        nt = sl.get("next_token") or []
-                        if isinstance(nt, list) and nt and isinstance(nt[0], dict):
-                            nd = nt[0].get("n_decoded")
-                    prev = SLOT_STATE.get(key); tid = sl.get("id_task")
-                    if nd is not None and prev and prev[0] == tid and nd >= prev[1] and now > prev[2]:
-                        dn = nd - prev[1]
-                        if dn > 0:
-                            tok += dn; act = max(act, now - prev[2])
-                    SLOT_STATE[key] = (tid, nd, now) if nd is not None else None
-                a = ACC.setdefault(s["alias"], [time.time(), 0.0, 0.0]); a[1] += tok; a[2] += act
-            now = time.time()
-            for alias, a in list(ACC.items()):
-                if now - a[0] >= 1.0:
-                    with LOCK:
-                        SAMPLES.setdefault(alias, collections.deque(maxlen=MAXPTS)).append((now, a[1] / (now - a[0]), a[1], a[2]))
-                    ACC[alias] = [now, 0.0, 0.0]
+            sample_once()
         except Exception:
             pass
         time.sleep(max(0.02, 0.25 - (time.time() - t0)))
@@ -308,6 +323,8 @@ def tps_payload(window):
         if not p:
             continue
         series[alias] = down(p); stats[alias] = summ(p)
+        if now - p[-1][0] > 2:
+            stats[alias]["now"] = None
         if alias in LAST:
             stats[alias]["last"] = LAST[alias]
         for t, r, tk, ac in p:
@@ -315,6 +332,8 @@ def tps_payload(window):
             b[0] += r; b[1] += tk; b[2] = max(b[2], ac)
     total = [(float(t), v[0], v[1], v[2]) for t, v in sorted(buckets.items())]
     stats["__total__"] = summ(total)
+    if not any(st["now"] is not None for alias, st in stats.items() if alias != "__total__"):
+        stats["__total__"]["now"] = None
     return {"now": now, "window": window, "series": series, "total": down(total), "stats": stats}
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>What's really running</title>

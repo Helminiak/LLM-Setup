@@ -1,8 +1,9 @@
 """Unit tests for the BASALT adapter in llama-swap-reality. No network, no GPU, no service access."""
 import importlib.util, json, sys, time, unittest
+from pathlib import Path
 from unittest import mock
 
-spec = importlib.util.spec_from_file_location("lr", "/home/joe/bin/dev/llama-swap-reality.py")
+spec = importlib.util.spec_from_file_location("lr", str(Path(__file__).with_name("llama-swap-reality.py")))
 lr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lr)
 
@@ -88,6 +89,44 @@ class Payload(unittest.TestCase):
         self.assertEqual(out["stats"]["basalt-deepseek-v41"]["last"]["predicted_per_second"], 31.1)
         self.assertNotIn("basalt-deepseek-v41", [k for k in out["stats"] if k == "absent"])
 
+
+class SamplingFreshness(unittest.TestCase):
+    def setUp(self):
+        lr.ACC.clear(); lr.SLOT_STATE.clear(); lr.SAMPLES.clear(); lr.LAST.clear(); lr.LAST_T.clear()
+
+    def test_failed_read_does_not_create_zero_or_reuse_slot_counter(self):
+        server = {"alias": "model", "port": 10100, "basalt": False}
+        lr.ACC["model"] = [time.time() - 2, 0.0, 0.0]
+        lr.SLOT_STATE[(10100, 0)] = ("basalt", 17, time.time() - 1)
+        with mock.patch.object(lr, "get_slots", return_value=None):
+            lr.sample_once([server])
+        self.assertNotIn("model", lr.ACC)
+        self.assertNotIn((10100, 0), lr.SLOT_STATE)
+        self.assertNotIn("model", lr.SAMPLES)
+
+    def test_removed_server_expires_accumulator(self):
+        lr.ACC["removed"] = [time.time() - 2, 0.0, 0.0]
+        lr.sample_once([])
+        self.assertNotIn("removed", lr.ACC)
+        self.assertNotIn("removed", lr.SAMPLES)
+
+    def test_observed_idle_is_zero_but_stale_is_unavailable(self):
+        server = {"alias": "idle", "port": 10100, "basalt": False}
+        lr.ACC["idle"] = [time.time() - 2, 0.0, 0.0]
+        with mock.patch.object(lr, "get_slots", return_value=[]):
+            lr.sample_once([server])
+        self.assertEqual(lr.tps_payload(30)["stats"]["idle"]["now"], 0.0)
+        lr.SAMPLES["idle"].append((time.time() - 3, 0.0, 0.0, 0.0))
+        lr.SAMPLES["idle"].popleft()
+        self.assertIsNone(lr.tps_payload(30)["stats"]["idle"]["now"])
+
+class Ownership(unittest.TestCase):
+    def test_direct_wrapped_and_unrelated_parentage(self):
+        with mock.patch.object(lr, "ancestors", side_effect=lambda pid: {21: [10], 22: [11, 10], 23: [12, 1]}[pid]):
+            self.assertTrue(lr.managed_ancestor(21, 10))
+            self.assertTrue(lr.managed_ancestor(22, 10))
+            self.assertFalse(lr.managed_ancestor(23, 10))
+            self.assertFalse(lr.managed_ancestor(22, None))
 
 class SwapMap(unittest.TestCase):
     def test_port_to_model_mapping(self):
