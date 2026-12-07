@@ -36,8 +36,15 @@ def log_record(rec):
         with _METRICS_LOCK:
             with open(METRICS, "a") as f:
                 f.write(line)
-    except Exception:
-        pass
+    except Exception as e:
+        # Dropping this silently loses the only record of an incomplete verdict, which is exactly the
+        # evidence an operator would later need. Fall back to stderr so it is at least visible in the
+        # service journal; a failing metrics path must never change the inference result itself.
+        try:
+            sys.stderr.write("qwenguard: metrics write failed (%s): %s\n" % (type(e).__name__, e))
+            sys.stderr.flush()
+        except Exception:
+            pass
 
 RESERVE_ANSWER = int(os.environ.get("QG_RESERVE_ANSWER", "8192"))
 RESERVE_TOOLCALL = int(os.environ.get("QG_RESERVE_TOOLCALL", "1024"))
@@ -493,10 +500,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def _forward_inner(self, req, streaming):
         with urllib.request.urlopen(req, timeout=3600) as r:
-            self.send_response(r.status)
             ct = r.headers.get("Content-Type", "application/json")
-            self.send_header("Content-Type", ct)
+            # Non-streaming responses are inspected BEFORE the status line goes out, so a turn the
+            # guard has judged truncated is no longer reported as an unqualified 200. Streaming
+            # cannot do this - headers must precede the first byte - so for streams the verdict is
+            # recorded server-side and in metrics only. That asymmetry is deliberate and documented.
             if streaming or "event-stream" in ct:
+                self.send_response(r.status)
+                self.send_header("Content-Type", ct)
                 self.send_header("Cache-Control", "no-cache")
                 self.end_headers()
                 state = _new_stream_state()
@@ -510,13 +521,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 _accumulate_finish(state)
                 return _stream_result(state)
             data = r.read()
+            try:
+                res = _scan_json(json.loads(data))
+            except Exception:
+                res = (None, None, None, None, None)
+            self.send_response(r.status)
+            self.send_header("Content-Type", ct)
+            # Carry the verdict on the response. Status and body are unchanged so clients keep
+            # working, but a monitor or test can now see a truncated turn without reading our log
+            # and without trusting it.
+            _fr, _ct, _inc, _why, _n = res
+            self.send_header("X-QG-Incomplete", str(_why) if _inc else "false")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
-            try:
-                return _scan_json(json.loads(data))
-            except Exception:
-                return None, None, None, None, None
+            return res
 
     def _finish(self, action, base, res=None, fin=None):
         fr, ct, incomplete, why, chars = fin if fin else (None, None, None, None, None)
