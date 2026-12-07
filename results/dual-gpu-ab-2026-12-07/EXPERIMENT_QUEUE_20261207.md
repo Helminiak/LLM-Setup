@@ -19,7 +19,7 @@ dual-GSQ admission.
 
 | EXP | lane | variable | arms | control | status |
 |---|---|---|---|---|---|
-| EXP-02 | GPU0 | reasoning effort | low / medium / high / xhigh (only modes the build accepts) | BASE-GSQ-001 at xhigh, same budget | QUEUED |
+| EXP-02 | GPU0 | reasoning effort | **low / high / xhigh only** — see measured capabilities below | BASE-GSQ-001 at xhigh, same budget | QUEUED, corrected |
 | EXP-01 | GPU1 | Pi-Agent v3.0 adapter | off vs on, original author scale | BASE-GSQ-001 adapter-free | QUEUED — revision + GDN offsets/rank/alpha/base must be verified before load |
 | ENG05 | both | engineering acceptance | one card per lane, hidden 24-assertion suite | matched pair | QUEUED (`t_3a296271` A, `t_00e99f5c` B) |
 
@@ -107,7 +107,26 @@ Consequences for the queue:
 8. If a template renders two effort labels identically, that arm does not exist — use explicit
    token budgets instead of a label that does nothing.
 
-Not yet verified: whether this llama.cpp build accepts per-request `reasoning_effort` and
-`reasoning_budget_tokens`. Probing it now would add traffic to the frozen interval, so it is
-the first thing to test at admission (a single request to each lane before any arm is ranked).
+## Measured capabilities of this build (GET /props, no generation traffic)
+
+Both controls are per-request, confirmed from the fork's own source rather than from upstream
+docs: `server-common.cpp:1654` parses `reasoning_effort` and `server-common.cpp:1685` parses
+`reasoning_budget_tokens`, with the latter also declared in `server-schema.cpp:355`. So the effort
+and budget arms do not need a server block.
+
+The template also publishes which levels it accepts:
+
+    chat_template_caps.reasoning_effort_levels    = ["low", "high", "xhigh"]
+    chat_template_caps.reasoning_effort_rejected  = ["minimal", "medium", "max"]
+    supports_reasoning_effort = true   supports_preserve_reasoning = true
+
+**EXP-02 is therefore three arms, not four.** "medium" is rejected by this template. Running it
+anyway would produce a data point that is either an error or a silent fallback to a default, and
+in neither case an effort measurement. The same applies to any directive that lists "medium" as
+an effort level — it is not available here, and that is a property of the chat template, not of
+the sampler.
+
+Still to verify at admission with real traffic (deliberately not done during the frozen
+interval): that a per-request budget actually changes generated reasoning length, and that
+`reasoning_effort_rejected` values are refused loudly rather than silently substituted.
 
