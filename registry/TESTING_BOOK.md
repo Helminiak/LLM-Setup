@@ -1120,3 +1120,84 @@ Remaining blocker, measured rather than guessed: **the converter reads HF safete
 `.ninfer` artifact means obtaining an HF-format checkpoint (hundreds of GB for 35B), which is an owner decision
 about bandwidth and disk, not a dependency that can be installed. The smoke test therefore cannot run beside the
 live engineering lanes and was not started.
+
+## O. Gateway disconnect defect — mechanism, upstream applicability, fix set (2026-12-08)
+
+Installed: `v0.23.6+3526.g7151a32` (upstream `fd383f04`), `/home/joe/.hermes/hermes-agent` @ `7151a32`.
+
+### O1. Mechanism, established from source plus logs rather than inference
+
+- Gateway process never failed: MainPID 8420, `NRestarts=0` across the 18:23:04 event.
+- The server did not close those sockets. Starlette reports `WebSocketDisconnect error=` with an **empty**
+  message when uvicorn hands it `ClientDisconnected(OSError)`; a server-initiated close would read
+  `Cannot call "send" once a close message has been sent`. The journal has no `ws send deadline exceeded` line,
+  so the 30 s deadline path (`tui_gateway/ws.py:94,303`) did not fire either.
+- **The client closed, because its own keepalive timed out.** The server deliberately sends **no** protocol
+  pings on a loopback bind (`hermes_cli/web_server_keepalive.py:78-79`, rationale: pings run on the agent event
+  loop, which a GIL-holding call can starve), but the Python client still dials with `websockets`' 20 s/20 s
+  defaults (`hermes_cli/gateway_client.py:390`) and has no `gateway.ping` fallback. When the loop stalls, the
+  client stops receiving pong and closes with 1006 — which the user sees as "turn outcome is unknown".
+- Corroborating gap: the once-a-minute housekeeping tick is missing between 18:21:06 and 18:23:05, and there are
+  no gateway log lines in that window. (Caveat: that tick runs on its own thread, so it is corroboration, not
+  proof of a loop stall.)
+- **The turn is not lost.** The read loop ends, the in-flight handler completes, and
+  `authority_connection.close()` → `AuthorityConnection._teardown` (`gateway/session_controls.py:1081-1104`)
+  only detaches the connection from the session's subscriber set. ACP sessions go through
+  `end_idle_acp_session`; other local sessions arm `sessions.orphan_end_grace_s` (default 300 s).
+
+### O2. Upstream applicability — checked in our tree, not assumed
+
+| issue | state | in our tree? |
+|---|---|---|
+| #154910 | closed 2026-12-07, `2bd378ed1b8d` | **absent** — no `ping_interval` in `gateway_client.py` |
+| #145215 | closed, `bf0203a794` | **present** — 8 MiB default frame |
+| #96948 | open | **present** — `_WS_WRITE_TIMEOUT_S = 10.0`; did not fire here |
+| #145062 | closed | **fix present** — `kanban_owner_recovery.py` |
+| #141971 | open | matches the symptom; **no upstream fix** |
+
+### O3. Reconciliation already exists server-side; the gap is the client
+
+`session_admissions` (state.db) carries `admission_id`, `status` ∈ queued/started/terminal/unknown, `outcome`,
+with a uniqueness constraint on `(principal_id, target_session_id, request_id)`. `prompt.receipt`
+(`gateway/session_controls.py:969` → `gateway/session_authority.py:1030`) returns the status, and with
+`include_result: true` the stored result via `admission_result`. `session.events.since` replays events, and
+`prompt.resolve_unknown` exists for genuinely unknown turns. The **ACP adapter** raises `_lost_failure`
+immediately (`acp_adapter/gateway_server.py:716-720`) without ever calling `prompt.receipt` — that is why a
+recoverable turn is reported as unknown.
+
+### O4. Fix set (source patches need the coordinated window; none applied)
+
+1. **Client keepalive on loopback** — `gateway_client.py:390`: pass `ping_interval=None, ping_timeout=None`
+   when the host is `127.0.0.1`/`::1`/`localhost`, matching the server's own loopback policy. Half-open sockets
+   are impossible on loopback, so this only removes a false-positive close path.
+2. **Classify the post-send disconnect** — `tui_gateway/ws.py:708-714`: starlette's `WebSocketDisconnected` is a
+   `RuntimeError` and is not caught as a disconnect, so it falls through to the generic handler and emits the
+   ERROR traceback seen in the journal. Catch it and set `disconnect_reason="client_disconnect(after_send_failure)"`.
+3. **Reconcile instead of declaring unknown** — `acp_adapter/gateway_server.py:716`: before raising
+   `_lost_failure`, poll `prompt.receipt(include_result=True)` for up to ~120 s; terminal → return the outcome,
+   `unknown` → existing recovery, queued/started → keep waiting. Restructuring note: the poll must run outside
+   `async with self._changed`.
+4. Tests required per AGENTS.md: an E2E that drops the socket mid-turn and asserts the prompt resolves to
+   `end_turn`, and one that a loopback `connect_gateway` survives a 60 s server-loop stall.
+
+### O5. Operational pattern — qualified now, needs no restart
+
+Durability matrix from source: cron records each attempt in `cron/executions.db` before dispatch; Kanban keeps
+`tasks`/`task_runs` as durable rows; `terminal(background=true, persist_on_release=true)` is explicitly skipped
+by lifecycle cleanup (`terminal_backends/process_registry.py:2094`); the admission queue stores queued and
+terminal work in `session_admissions`. `GET /v1/runs/{run_id}/events` is SSE with `Last-Event-ID` replay,
+independent of the interactive socket.
+
+Acceptance actually executed:
+
+| check | result |
+|---|---|
+| 120 s job dispatched with `persist_on_release` | ran in its own scope `hermes-worker-proc_421b5ea925dd.scope`, `elapsed:120`, `runs:1` |
+| duplicate dispatch with a stable idempotency key | `hermes kanban create --idempotency-key acc-20261208-ws-proof` twice → **same id `t_657bc397`** both times, then archived |
+| gateway health across both | PID 8420, `NRestarts=0` |
+
+So supervisory continuity no longer needs a multi-hour interactive turn held open by 540 s sleeps: put the unit
+on a Kanban card with `--goal` and a stable `--idempotency-key`, let the dispatcher own execution, and reconcile
+via `prompt.receipt` / `kanban show` / the SSE feed. Not executed: a deliberate socket-kill against the
+production gateway (endpoint not identified without more probing; refused to cut a live client's connection
+while cards held the lanes) — that belongs in the coordinated window on `hermes serve --isolated`.
