@@ -21,7 +21,22 @@ A persistent unit keeps every property across `restart`, which is what makes rol
 
 Properties preserved by the unit: executable path, complete argv (via `--config`), working
 directory, `CUDA_VISIBLE_DEVICES=0`, `MemoryMax`/`MemorySwapMax` 48 GiB, `LimitMEMLOCK=infinity`,
-`Restart=on-failure`, `TimeoutStopSec=90`, and a 180-second health wait on start.
+`Restart=on-failure` bounded by `StartLimitIntervalSec=300` / `StartLimitBurst=3` (so a failing
+load retries three times in five minutes rather than forever), `TimeoutStopSec=90`, and a
+180-second health wait on start.
+
+## What the manager refuses to assume
+
+- **A failed port probe is a failure, not "free".** `ss` errors are errors; `stop` exits non-zero if
+  it cannot prove `:19297` was released.
+- **Health is parsed, not grepped.** HTTP 200, JSON body, `model == qwen4-35b-a3b`,
+  `loaded == true`, and the listener's PID must equal the unit's `MainPID`, so an unrelated
+  listener cannot be reported as this unit being healthy.
+- **`install` will not start a second engine.** If anything else owns the port it refuses;
+  if this unit is already active it refreshes the unit file and says so rather than restarting
+  implicitly.
+- **`restart` refuses a stale unit.** If the installed unit differs from the repository copy it
+  stops and asks for `install`, instead of restarting into old settings.
 
 The 48 GiB cgroup ceiling is not arbitrary: the 35B NVFP4 pack plus its PLE working set does not
 load inside a small budget — a 4 GiB limit OOM-kills it mid-load.

@@ -472,7 +472,7 @@ costs. Three experiments, all on the live GPU0 engine, and the first two cannot 
    0.5 arm and produced 20–25 s outliers, so its timings measured contention, not the flag.
 3. **The valid comparison** — restart with the flag absent vs 0.5, six cache-defeating prompts
    (fixed nonces, so neither arm can be served from the prompt/conversation cache), identical seeds,
-   900 completion tokens each, both arms under the same concurrent load on GPU1:
+   900 completion tokens each:
 
 | metric | exact (flag absent) | relaxed 0.5 |
 |---|---|---|
@@ -480,17 +480,25 @@ costs. Three experiments, all on the live GPU0 engine, and the first two cannot 
 | mean wall per request | 8.61 s | 6.00 s |
 | throughput | 104.5 t/s | 150.0 t/s (**+44 %**) |
 
+Concurrency caveat, stated rather than assumed: GPU1 was serving a live engineering card
+(`t_eb2e050f`, FLOW42 reader) throughout the window, observed at 79–99 % utilisation immediately
+before and after each arm, but the arm files themselves record only wall time, token counts, ids and
+seeds — no GPU1 utilisation per request. Treat the arms as "measured with the second GPU busy", not
+as an instrumented concurrency control.
+
 **Treatment evidence, not assertion.** The engine prints its effective configuration and a warning
 on every start, and the journal from this run shows both states:
 
     prefill=auto ple-io=direct relaxed-drafting=0.5  …  (3 starts, 3 × "warning: lossy flags enabled")
     prefill=auto ple-io=direct                      …  (the exact arm: field absent, no lossy warning)
 
-**Disposition: keep `relaxed-drafting 0.5`.** Across 52 paired samples (36 per-request + 10 earlier
-restart + 6 cache-defeating) it changed no output, while disabling it costs ~30 % throughput. The
-owner's rule — adopt the correctness-preserving setting when it carries no material productivity
-penalty — is satisfied in the negative here: the penalty is material and no correctness gain was
-observed. The engine's documentation remains correct that the flag *can* change a sampled token;
+**Disposition: keep `relaxed-drafting 0.5`.** Valid paired evidence is **16 samples**: the 6
+cache-defeating pairs above plus 10 earlier restart pairs. The 36 per-request pairs are *not*
+counted as treatment evidence — that field did not act as a control, so those samples compare 0.5
+against 0.5. Within the valid 16, the flag changed no output while disabling it costs ~30 %
+throughput. The owner's rule — adopt the correctness-preserving setting when it carries no material
+productivity penalty — is satisfied in the negative here: the penalty is material and no correctness
+gain was observed. The engine's documentation remains correct that the flag *can* change a sampled token;
 this workload has not produced such a case, and a workload that does (long creative sampling)
 should be re-tested rather than assumed either way.
 
@@ -553,7 +561,21 @@ Result: `/` went from 95 G free (95 % used) to 459 G free (75 % used).
 
 Both measured **while serving**, which matters: at full idle GPU0 reports `link.gen.current = 1`
 (the link downclocks), so an idle sample would have recorded a false Gen1 link. Any future
-placement measurement must sample during generation and take the maximum observed generation.
+placement measurement must sample during generation and take the maximum observed generation — the
+resource sampler in `scratch/pcie/sampler.py` now reports `pcie_max_observed` as well as the last
+sample for exactly this reason.
+
+Receipt (2026-12-08 11:33–11:34 ET, GPU0 under a 900-token generation at 99 % / 360 W / 48 °C;
+GPU1 serving its engineering card at 78 % / 279 W / 60 °C):
+
+    $ nvidia-smi --query-gpu=index,utilization.gpu,power.draw,temperature.gpu,pcie.link.gen.current,pcie.link.width.current --format=csv,noheader
+    0, 99 %, 359.93 W, 48, 5, 8
+    1, 78 %, 278.72 W, 60, 5, 4
+    (idle follow-up on GPU0: 0 %, 78 W, 39 C, gen 5, width 8 — and in one earlier fully-idle
+     sample the same card reported gen 1, which is the downclock, not a degraded link)
+
+This is a receipt of one observation window, not an independently re-verifiable live claim: a
+reviewer sandbox without NVIDIA driver access cannot reproduce it.
 
 Not available on this host: per-device PCIe TX/RX byte counters (no nvidia-smi or sysfs source);
 host-memory bandwidth is not probed inside an engineering window. Both are recorded as unavailable
@@ -565,10 +587,17 @@ rather than estimated.
 `:19297` (backup `qwenguard-gpu0.service.bak-pre-basalt`). A live request through `:19097` returns
 200 with `X-QG-Incomplete: false`, correct content, and a metrics row.
 
-It does **not** enforce budgets on Basalt, and the reason is specific:
+It does **not** enforce budgets on Basalt, and the reason is specific. Receipt (2026-12-08 11:31 ET,
+request through `:19097` for `qwen4-35b-a3b`, `max_tokens` 300, temperature 0):
 
-    action: passthrough_no_count
-    count_failed: "input_tokens failed: HTTP Error 404: Not Found"
+    HTTP/1.1 200 OK
+    X-QG-Incomplete: false
+    content: 'GUARD-BASALT-OK'   usage: prompt 33, completion 73
+    metrics: action=passthrough_no_count  count_failed="input_tokens failed: HTTP Error 404: Not Found"
+    $ curl -X POST :19297/v1/chat/completions/input_tokens
+      {"error":{"type":"invalid_request_error","code":"unknown_url","message":"Invalid URL"}}
+    $ curl -X POST :19297/tokenize -d '{"content":"hello world","parse_special":true}'
+      {"tokens":[14556,1814,11,411,369,264,44424,21059]}
 
 Basalt does not implement `/v1/chat/completions/input_tokens`, which is the exact template-rendered
 count the guard uses before allocating. It does implement `/tokenize` (returns token ids), but a
@@ -587,10 +616,16 @@ persistent unit plus a manager script (`configs/engines/`, this PR):
 
     manage.sh install | restart | status | stop | uninstall
 
-Verified: install → health `"loaded": true` in ~20 s; `restart` → back to healthy with
-`MemoryMax=51539607552`, `MemorySwapMax`, `WorkingDirectory` and `CUDA_VISIBLE_DEVICES=0` all
-retained, which is precisely what the transient unit lost. `stop` proves the port is released
-before returning. Config hash unchanged across the cutover (`2ca51927…`).
+Verified on this host: install → health in ~20 s; `restart` → healthy in 16 s with
+`MemoryMax=51539607552`, `MemorySwapMax`, `WorkingDirectory`, `CUDA_VISIBLE_DEVICES=0`,
+`StartLimitIntervalSec=5min` and `StartLimitBurst=3` all in effect, which is precisely what the
+transient unit lost; config hash unchanged (`2ca51927…`). A deliberately staled installed unit made
+`restart` **refuse** with "installed unit differs from the repository copy; run 'install' first",
+so a restart cannot silently run old settings.
+
+Scope: this fixes restart and rollback. It is not crash-loop protection — the unit now bounds
+retries (3 per 5 minutes) rather than preventing a crash, and a launch failure still requires
+`journalctl --user -u basalt-gpu0` to diagnose.
 
 ## L. Open items after this session
 
@@ -608,7 +643,8 @@ before returning. Config hash unchanged across the cutover (`2ca51927…`).
 
 ## J. Recommended next operational changes
 
-1. ~~Disable `--relaxed-drafting` for a bounded correctness comparison~~ — done, no measurable cost
+1. ~~Disable `--relaxed-drafting` for a bounded correctness comparison~~ — done and **rejected**:
+   disabling changed no output in 16 valid paired samples and cost ~30 % throughput, so 0.5 stays
    (K3). Restore point: `/home/joe/engines/basalt-gpu0.json.bak-20261208`, sha256 `2ca51927…`.
 2. Deploy QwenGuard from a reviewed `main` (post-#50, with #52 decided) in a coordinated window,
    then prove the reasoning-budget ceiling on a live request and put GPU0 behind the same guard.

@@ -2,6 +2,9 @@
 Description=Basalt 0.7.1 — Qwen4-35B-A3B NVFP4 on GPU0 (:19297)
 Documentation=file:///home/joe/engines/llmsetup-main/configs/engines/README.md
 After=network.target
+# A failing load must not retry forever and must not look healthy between attempts.
+StartLimitIntervalSec=300
+StartLimitBurst=3
 
 [Service]
 Type=simple
