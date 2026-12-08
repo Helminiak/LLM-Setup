@@ -489,8 +489,10 @@ requests after each restart, so it carries the cold-start penalty. Repeating the
 | exact (flag absent) | 104.5 t/s | 372.7 t/s |
 | relaxed 0.5 | 150.0 t/s | 456.1 t/s (515.8 t/s in a second warm sample) |
 
-Two things follow. First, the direction is stable across warmth: 0.5 is 1.22–1.38× faster warm and
-1.44× faster cold, so the disposition does not depend on the cold-start artefact. Second — and this
+Two things follow. First, the direction is stable across warmth: the matched warm pair is **1.22×**
+(456.1 / 372.7) and the matched cold pair is 1.44×, so the disposition does not depend on the
+cold-start artefact. The 515.8 t/s figure is a second relaxed sample with no matched exact arm and
+is reported as an observation, not used as a ratio. Second — and this
 matters for every future comparison on this engine — **the cold-start penalty is 3–4×**: a
 restart-and-measure design understates Basalt by that factor, and any placement or configuration arm
 must be measured warm, or at least matched in warmth.
@@ -661,8 +663,8 @@ retries (3 per 5 minutes) rather than preventing a crash, and a launch failure s
 ## J. Recommended next operational changes
 
 1. ~~Disable `--relaxed-drafting` for a bounded correctness comparison~~ — done and **rejected**:
-   disabling changed no output in 16 valid paired samples and cost ~30 % throughput, so 0.5 stays
-   (K3). Restore point: `/home/joe/engines/basalt-gpu0.json.bak-20261208`, sha256 `2ca51927…`.
+   disabling changed no output in the 6 valid paired samples and cost ~30 % throughput (cold
+   matched pair), so 0.5 stays (K3). Restore point: `/home/joe/engines/basalt-gpu0.json.bak-20261208`, sha256 `2ca51927…`.
 2. Deploy QwenGuard from a reviewed `main` (post-#50, with #52 decided) in a coordinated window,
    then prove the reasoning-budget ceiling on a live request and put GPU0 behind the same guard.
 3. Keep BASE-GSQ-001 on GPU1 as the incumbent until a corrected suite re-measures section B; do not

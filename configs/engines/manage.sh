@@ -38,16 +38,25 @@ die() { say "FAILED: $*"; exit 1; }
 # as unknown by callers. (Under `set -o pipefail` a grep miss returns 1, which is why the match is
 # captured and `|| true`-ed rather than left as the function's status.)
 port_owner_pids() {
-  local out pids
+  local out rows pids
   out=$(ss -ltnpH "sport = :${PORT}" 2>&1) || { say "port probe failed: $out"; return 1; }
+  rows=$(printf '%s' "$out" | grep -c . || true)
   pids=$(printf '%s' "$out" | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)
+  # A listener row with no pid (process info unavailable, e.g. another user or a restricted
+  # kernel) is OCCUPIED-BUT-UNIDENTIFIED, not free. Returning empty here would let `stop` claim
+  # release and let `install` start a second engine on a held port.
+  if [ "${rows:-0}" -gt 0 ] && [ -z "$pids" ]; then
+    say "listener present on :${PORT} but no pid could be extracted" >&2
+    return 3
+  fi
   printf '%s' "$pids"
 }
 
 # 0 = free, 1 = occupied, 2 = unknown (caller must treat unknown as failure, never as free)
 port_is_free() {
-  local pids
-  pids=$(port_owner_pids) || return 2
+  local pids rc
+  pids=$(port_owner_pids); rc=$?
+  [ "$rc" = 0 ] || return 2          # probe failed (1) or unidentified listener (3) -> unknown
   [ -z "$pids" ] && return 0
   return 1
 }
