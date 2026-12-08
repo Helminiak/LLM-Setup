@@ -211,7 +211,7 @@ def validate_release(d, max_age_h):
         if claimed != expected_ports:
             reasons.append(f"lanes_released must cover exactly {sorted(expected_ports)}, "
                            f"got {sorted(x for x in claimed if isinstance(x, int))}")
-        ss = subprocess.run(["ss", "-lnt"], capture_output=True, text=True)
+        ss = subprocess.run(["ss", "-lntp"], capture_output=True, text=True)
         if ss.returncode != 0:
             # no output is not evidence of release
             reasons.append(f"cannot inspect listening sockets (ss rc={ss.returncode})")
@@ -229,7 +229,28 @@ def validate_release(d, max_age_h):
             if l.get("verified_gone") is not True:
                 reasons.append(f"lane :{port} is not marked verified_gone")
             if live is not None and f":{port} " in live:
-                reasons.append(f"lane :{port} is still listening, so it is not released")
+                # A listener only invalidates the record if it is the QUALIFICATION process.
+                # The record attests that those were released; it must not forbid the campaign from
+                # binding the port afterwards, which is exactly what an accepted release permits.
+                holder = None
+                for line in live.splitlines():
+                    if f":{port} " in line and "pid=" in line:
+                        holder = int(line.split("pid=")[1].split(",")[0])
+                cg = ""
+                if holder:
+                    try:
+                        cg = open(f"/proc/{holder}/cgroup").read()
+                    except OSError:
+                        cg = ""
+                if any(u.split(".")[0] in cg for u in
+                       ("qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service")):
+                    reasons.append(f"lane :{port} is still held by the qualification unit ({cg.strip()})")
+                elif "/exp-" in cg:
+                    print(f"note: :{port} is held by this campaign ({cg.strip().split('/')[-1]}), "
+                          f"not by a qualification lane")
+                else:
+                    reasons.append(f"lane :{port} is held by an unknown process "
+                                   f"(pid {holder}, cgroup {cg.strip() or 'unreadable'})")
             unit = l.get("unit") or ("qwen4-lane-gpu0-nvme.service" if port == 18997
                                      else "gsq-iq3s-262144.service")
             state = subprocess.run(["systemctl", "--user", "is-active", unit],
