@@ -32,6 +32,9 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from checkrun import run_check  # noqa: E402  (sys.path is set above)
+
 LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
 GUARD = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh"
 STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
@@ -303,13 +306,9 @@ def run_task(port, task, sampling, workdir=None):
         # isolate the grading directory per arm, task and repeat
         chk = dict(chk, workdir=workdir)
     if chk:
-        wd = chk.get("workdir", "/tmp")
-        os.makedirs(wd, exist_ok=True)
-        if "write" in chk:
-            with open(os.path.join(wd, chk["write"]["path"]), "w") as f:
-                f.write(text)
-        p = subprocess.run(chk["cmd"], shell=True, cwd=wd, capture_output=True, text=True,
-                           timeout=chk.get("timeout", 300))
+        # one resolution path for the runner and the suite validator: ${CAMPAIGN_CHECKS} and
+        # ${CAMPAIGN_WORKDIR} are expanded here, so a check never depends on where the clone lives
+        p, wd = run_check(chk, text=text, workdir=workdir)
         out["check_rc"] = p.returncode
         out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]
         out["accepted"] = p.returncode == 0
