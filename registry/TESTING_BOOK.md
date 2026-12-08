@@ -646,12 +646,69 @@ Scope: this fixes restart and rollback. It is not crash-loop protection — the 
 retries (3 per 5 minutes) rather than preventing a crash, and a launch failure still requires
 `journalctl --user -u basalt-gpu0` to diagnose.
 
+### K10. PCIe placement crossover: no large penalty detected, 4–9 % effects unresolved
+
+Bounded crossover at an idle boundary. Design, stated so its limits are visible: one sequential
+request stream per engine (the two run in parallel for the concurrent cells); `max_tokens` 900 as a
+**cap** (several responses ended at `stop` earlier); a unique nonce on every request so nothing is
+served from a prompt cache; six measured requests per cell; warm-up before each cell — **two to
+four** requests per engine depending on the cell (3 for each of the four isolated cells and for the
+slow concurrent cell; 4 and 2 for the two warm concurrent A runs; 2 for concurrent B); links sampled
+under load, GPU0 `0000:01:00.0` Gen5 x8 and GPU1 `0000:02:00.0` Gen5 x4.
+
+| engine | isolated GPU0 (x8) | isolated GPU1 (x4) | concurrent A | concurrent B |
+|---|---|---|---|---|
+| Basalt NVFP4 | 516.5 t/s | 495.2 t/s | 526.8 / 531.7 t/s | 527.4 t/s |
+| BASE-GSQ-001 | 199.4 t/s | 218.5 t/s | 200.7 / 200.7 t/s | 204.6 t/s |
+
+Aggregates: isolated A 735.0 t/s, isolated B 694.6 t/s, concurrent A 727.5 and 732.4 t/s,
+concurrent B 732.0 t/s.
+
+**What these data support.** No *large* placement effect and no *large* warm two-stream penalty were
+detected. Basalt measured 4.3 % faster on the wider link, GSQ 9.6 % faster on the narrower one — the
+opposite direction — and the warm concurrent totals sit within ~1 % of the isolated A total, with
+GSQ about 8 % lower under concurrency (218.5 → 200.7). Nothing here justifies moving either engine.
+
+**What they do not support.** They do not establish that a 4–9 % effect is absent or immaterial, and
+they do not isolate link width from GPU identity, run order, clock state or other host conditions:
+each cell is six requests inside one placement period. The spreads of paired log-rate differences
+are about 6.2 % (Basalt) and 9.8 % (GSQ); a planning calculation for two-sided 5 % testing at 80 % power puts n ≈ 20 paired
+requests for a 4 % Basalt effect and n ≈ 11 for a 9 % GSQ effect, and those are optimistic because a
+whole cell shares one placement period. A repeatable 4–9 % claim needs multiple independently
+repeated, counterbalanced A/B cycles with a predeclared practical threshold; a claim of "no material
+effect" additionally needs an equivalence margin with a confidence interval inside it. Neither is
+claimed here.
+
+**The slow concurrent episode, stated at the strength of its evidence.** The first concurrent run
+recorded Basalt 101.2 t/s and GSQ 59.5 t/s **despite three warm-up requests per engine**, so warm-up
+was attempted and did not prevent it. Host-wide counters over that 119-second window coincide with
+the slowdown: NVMe reads +4,152.2 MiB, `pswpout` +45,231 pages, `pgmajfault` +3,852, `io pressure
+some` peaking at 65.07 % (62.65 % at the final sample), and GPU mean utilisation 63.3 % / 27.7 %.
+The later warm runs recovered to 526.8–531.7 / 200.7 t/s. Cold page-cache faulting of the
+host-resident tables is therefore a **likely contributor**, not an established exclusive cause:
+these counters are host-wide, they do not attribute faults to a particular table, they do not
+exclude concurrent memory pressure, and swap-out is not swap-in. The first number was not used; the
+retraction is recorded because a convenient 5× contention story would have been wrong.
+
+**Operational lesson from the failed config-B attempt.** The first swap failed to start Basalt at
+all: the model's `gpu` field indexes the *visible device set*, not the physical GPU, so `gpu: "1"`
+with `CUDA_VISIBLE_DEVICES=1` asked for a second device that the process could not see. Correct is
+`gpu: "0"` plus `CUDA_VISIBLE_DEVICES=1`. The service hit its start limit after two retries, which
+is the behaviour the unit's `StartLimitBurst=3` was added for — the bound worked and the failure was
+visible rather than silent.
+
+**Capacity claims deliberately withheld.** A two-engine, one-stream-per-engine probe says nothing
+about "four concurrent assignments"; that needs its own four-stream test. The Q8 engram candidate is
+21,760,487,616 B = **20.3 GiB (21.8 GB decimal)**, so it would roughly halve one host-resident table;
+whether that reduces cold-start cost was not measured here. The earlier llama.cpp "<1 % decode
+variation" result and the ~41 GiB table sizes come from prior records, not from these nine files.
+
 ## L. Open items after this session
 
 | priority | item | state |
 |---|---|---|
 | P0 | GPU0 guard budget enforcement | **partly closed** — guard now targets Basalt and records metrics/verdict (K8); enforcement impossible without a template-count endpoint |
-| P0 | PCIe placement crossover (config A vs B) | open — needs both lanes idle; measurements defined, harness written |
+| P0 | PCIe placement crossover (config A vs B) | **done, narrow result** — no large placement or warm two-stream penalty detected; 4–9 % effects unresolved at this n (K10). Cold-start episode retracted as a contention claim |
 | P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only; a Basalt worker card was run on a real DR100 remediation task instead |
 | P1 | Re-measure section B on a corrected `eng-core` | open — `longctx` and `eng05-fresh` still unsound |
 | P1 | NInfer build | blocked — **exact owner command in the report**; 8 dev packages absent, no passwordless sudo |
