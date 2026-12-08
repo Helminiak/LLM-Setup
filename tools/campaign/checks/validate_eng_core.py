@@ -89,8 +89,8 @@ def prompt_defects(prompt):
 
 def _committed_digest(relpath):
     """sha256 of the blob at HEAD:relpath, or None outside git."""
-    r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{relpath}"],
-                       capture_output=True)
+    r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{relpath}"], capture_output=True,
+                       env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
     return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
 
 
