@@ -885,3 +885,19 @@ credential exposure found. MINI-PC answers (HTTP 401 to an unauthenticated probe
   probes is retired. Replacement GPU0 admission evidence is the WP01 lane audit plus K10.
 - **Member A** (`t_3a296271`) superseded by `t_8f66177a`: a **single-lane Basalt** ENG05 qualification, explicitly
   not a matched-model pair with the GSQ member. Engine equivalence is not claimed anywhere.
+
+### M7. Basalt warm-state and concurrency — GPU0 `:19297` (no restart; greedy, 48 completion tokens)
+
+Run in the order 1 → 2 → 4 streams with no warm-up, so the single-stream figure carries the cold-start cost:
+
+| concurrent streams | wall | aggregate t/s | per-request t/s |
+|---|---|---|---|
+| 1 | 8.54 s | 5.6 | 5.6 (cold) |
+| 2 | 2.93 s | 32.8 | 16.9 / 16.4 |
+| 4 | 3.24 s | 59.3 | 14.9 / 14.9 / 14.9 / 14.9 |
+
+Two things are worth recording and one is not. Worth recording: aggregate throughput scales close to linearly
+from 2 to 4 streams (1.8×) with only ~12 % per-request degradation, and the four-stream split is exactly even —
+Basalt batches concurrent requests well. Not worth recording: the 5.6 t/s single-stream number as a throughput
+figure, because it was the first request after a long idle period and includes page-in. This is precisely the
+K10 "warm a lane before measuring" rule; the arm was deliberately not warmed to show why the rule exists.
