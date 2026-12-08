@@ -792,3 +792,96 @@ establishes it. That is a diff for a reviewer, not something a runner can prove 
    what remains is a real-work ROI comparison, not an equivalence test.
 5. Publish the Basalt smoke evidence or re-derive it from one run; do not quote the current numbers
    in any external report.
+
+## M. Session results — 2026-12-08 evening (corrected suite, first arms; owner-authorized concurrent lanes)
+
+Owner authorization received 2026-12-08 for bounded stop/reconfigure/test/restore of both lanes and for
+concurrent testing. The handover guard was re-checked and **authorized** after the GPU1 lane was stopped
+(the refused state recorded in L was a true record, not a stale one). Transfer record:
+`issue #36 comment` (2026-12-08 16:25 ET), rollback `configs/baselines/BASE-GSQ-001/launch.sh 1 18999`.
+
+### M1. First corrected-suite arm — adapter-free control, GPU1 `:18999` (BASE-GSQ-001 IQ3_S)
+
+Artifact: `results/dual-gpu-ab-2026-12-07/experiments/exp-00-baseline-gpu1-20261208T164143.json`.
+Spec: `tools/campaign/specs/exp-00-baseline-gpu1.json` (repeats 4, corrected prompts, 28-assertion ENG05).
+
+| metric | value |
+|---|---|
+| requests / decided attempts | 24 / 21 |
+| accepted (attempted) | 11 / 24 = 45.8 % |
+| first pass of decided | 52.4 % |
+| truncations | 3 (12.5 %) — reported separately, not counted as acceptance |
+| accepted per hour | 40.33 |
+| median wall | 25.8 s |
+| completion tokens | 126,611 (93,001 reasoning; 8,455 reasoning per accepted; 11,510 tokens per accepted) |
+| errors | 0 |
+
+**Contention caveat, recorded rather than smoothed:** a Kanban worker (t_00e99f5c) was serving requests on
+the same lane through the guard for the first ~15 min of this arm. The acceptance and token figures are
+unaffected by that (they are per-attempt), but `accepted_per_hour` and `median_wall` include contention and
+must not be compared to an isolated arm. A clean re-run is the correct input to any ranking.
+
+**Not comparable to the historical table** (baseline 12/24 at 73.76/h): those numbers came from prompts that
+never named the result surface and graders that rejected correct renderings. This arm is the first honest
+denominator; it is a floor, not a regression.
+
+### M2. Real engineering acceptance during the window — GPU1 ENG05 (t_00e99f5c)
+
+The GSQ lane worker fixed the streaming-ledger defect (dead `sorted(...)` line that crashed `window()` on an
+empty ledger; `<` vs `<=` half-open boundary). Supervisor-run hidden acceptance, not self-report:
+`28/28 assertions passed; 28 executed, 0 not reached, 0 group(s) crashed` — `GRADE: 28/28 (required 28)`.
+This is the first accepted engineering result measured on the corrected suite.
+
+### M3. Basalt request-level qualification — GPU0 `:19297` (no restart, live lane)
+
+| probe | result |
+|---|---|
+| multi-turn tool reliability | 3/3 — turn 1 emitted `read_file` with `{"path":"/etc/hostname"}`; turn 2 consumed the tool result and answered `The hostname is **5090FE**.`; turn 3 switched tools and emitted `{"a":"alpha","b":"beta"}` |
+| completion budget | `max_tokens=64` → `finish_reason=length`, `completion_tokens=64` (honoured exactly) |
+| over-budget request | HTTP **400** `request exceeds the context window: prompt (24) + max tokens (528384) exceeds the context (524288); requests are never truncated` — fails loudly |
+| prompt-token accounting | 18,000 chars → `prompt_tokens=4029` (4.47 chars/token), completion 8 |
+| empty completion | none — `finish_reason=stop`, 2 chars |
+
+Two of these are properties worth keeping in the operational baseline: Basalt never truncates silently and it
+refuses an impossible budget instead of clamping it. The tool chain is the first evidence for Basalt native
+tool use; it is n=3 and must not be quoted as a reliability rate.
+
+### M4. QwenGuard Basalt counting — implemented, accepted with corrections pending
+
+`abb7f6f` (Claude, `feat/basalt-input-token-count`): every record now carries `count_status`
+(`counted`/`no_mechanism`/`failed`), `count_precision` and `reasoning_budget_enforced`. `counted` uses the
+upstream `/v1/chat/completions/input_tokens` endpoint and is labelled `upstream_chat_template_count` — it does
+not claim independent exactness. Boolean/string/malformed replies are `failed`, not 1 token; 404/405/501 are
+`no_mechanism`. 17 new tests; **154 tests OK** in the real environment (verified by the supervisor).
+
+Codex's independent pass escalated on its sandbox (socket creation denied: 148 ran, 5 environmental errors) and
+raised three real findings, not yet fixed: (a) "the no-mechanism body is forwarded unchanged" is false — chat
+bodies are sanitized first, so `<|im_end|>` becomes `<\|im_end\|>`; (b) the `count_prompt_tokens` docstring still
+says "Exact … matches generation", wider than the record label; (c) on the counted **reject** branch
+`reasoning_budget_enforced=true` means "enforced by rejecting", not "budget injected". Fix those before this is
+described as production-ready.
+
+### M5. CPU inference reconciliation (read-only; nothing changed)
+
+Answer to "why is a model running on CPU": there is exactly one CPU inference process on 5090FE —
+`pid 3629`, `/home/joe/src/llama-gyro/build/bin/llama-server`, `--device none -ngl 0 -t 12`,
+alias `hindsight-extract`, listening `:8091`, up 9 d 13 h, lifetime average 44.5 % of a core, **idle now**
+(0.3 % sampled). It is the authorized Hindsight fallback, not drift, and it is left alone.
+
+Routing is not drifted either: `hindsight.service` carries `HINDSIGHT_API_LLM_BASE_URL` and
+`RETAIN_LLM_BASE_URL` = `https://mini-pc.taila85ffa.ts.net/v1`, model `bonsai25-27b-pascal` → MINI-PC, with
+`:8091` as the declared local fallback; four `hindsight-mac-llm@*.service` units are **failed**, so the Mac
+route is dead and any fallback lands on this CPU. That is the mechanism behind the CPU activity: extraction
+that could not reach a remote endpoint executed locally. No supervisor overwrite, no endpoint change, and no
+credential exposure found. MINI-PC answers (HTTP 401 to an unauthenticated probe — reachable, auth enforced).
+
+### M6. Blockers that are now precise
+
+- **NInfer**: all eight `-dev` packages are installed; the build failed only because `nvcc` is not on PATH.
+  CUDA 13.4 exists at `/usr/local/cuda-13.4`. Build retried with `-DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.4/bin/nvcc`
+  (no sudo, no package install). If that configure succeeds the previously "blocked" item becomes a build-time
+  question only.
+- **q35-gpu0 admission card** (`t_8eec10f6`) closed as obsolete: no such profile exists on disk and the lane it
+  probes is retired. Replacement GPU0 admission evidence is the WP01 lane audit plus K10.
+- **Member A** (`t_3a296271`) superseded by `t_8f66177a`: a **single-lane Basalt** ENG05 qualification, explicitly
+  not a matched-model pair with the GSQ member. Engine equivalence is not claimed anywhere.
