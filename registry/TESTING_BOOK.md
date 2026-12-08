@@ -26,9 +26,9 @@ carry the honesty of the row:
 - `reasoning_tokens_complete` — false when at least one request in the arm has neither a measured
   count nor an estimate (30 of 33 rows are complete; `exp-01-pi-fused-s1.0` has 23/24 and is
   labelled incomplete).
-- `qualifying` — false when the record cannot carry a promotion decision on its own: withdrawn or
-  duplicated runs, single-task probes, and partial repeat sets. 16 of 33 rows qualify; the other 17
-  are recorded for their evidence but cannot rank a candidate.
+- `qualifying` — true only for a complete frozen-suite run: six tasks, four repeats, 24 requests,
+  no reviewed caveat. 7 of 33 rows qualify — the n=24 arms less the withdrawn/duplicated baseline
+  pair; the other 26 are recorded for their evidence but cannot rank a candidate.
 
 ## Status vocabulary
 

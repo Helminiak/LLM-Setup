@@ -194,11 +194,14 @@ def make_row(record_path: str) -> dict:
         "disposition": known.get("disposition", "TESTED"),
         # qualifying=False marks evidence that cannot carry a promotion decision on its own:
         # a partial repeat set, a single-task probe, or a record with no review behind it.
+        # Qualifying means "can rank a candidate": the frozen six-task suite at four repeats
+        # (24 requests), no reviewed caveat, and summary coverage equal to the row set.
         "qualifying": bool(
             not known.get("caveats")
             and isinstance(summary.get("attempted_acceptance"), int)
             and summary["attempted_acceptance"] == len(rows)
-            and len(per_task) >= 3
+            and len(rows) >= 24
+            and len(per_task) >= 6
         ),
         "caveats": known.get("caveats", []) + DEFAULT_CAVEATS,
         "deployed": False,
