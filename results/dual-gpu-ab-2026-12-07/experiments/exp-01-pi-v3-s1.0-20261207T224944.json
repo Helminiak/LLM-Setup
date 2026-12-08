@@ -1,0 +1,171 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "xhigh",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+  "repeats": 2,
+  "artifacts": {
+   "model": "8f6eca998b30c253",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 1,
+  "port": 18999,
+  "adapter": {
+   "path": "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+   "scale": 1.0
+  },
+  "id": "exp-01-pi-v3-s1.0",
+  "lane": "gpu1",
+  "variable": "Pi-Agent v3 LoRA at scale 1.0",
+  "control": "BASE-GSQ-001",
+  "pre_registered_expectation": "the author reports 1.86x faster completion at equal acceptance (17/20). If acceptance is unchanged and wall time per accepted task falls, this is a real efficiency win; if acceptance drops, the speed claim is bought with correctness. 250/250 targets resolve, no conversion needed; mixed ranks mean scale 1.000 on rank-64 and 2.000 on rank-32",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "mode": "server",
+ "repeats": 2,
+ "started": "2026-12-07T22:49:44-0500",
+ "summary": {
+  "arm": "exp-01-pi-v3-s1.0",
+  "requests": 4,
+  "decided_attempts": 4,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 4,
+  "attempted_acceptance": 4,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 42.46,
+  "truncations": 0,
+  "median_wall_ms": 76064,
+  "completion_tokens": 61448,
+  "reasoning_tokens": 44725,
+  "reasoning_per_accepted": 11181.2,
+  "tokens_per_accepted": 15362.0
+ },
+ "distinct_outputs": 4,
+ "rows": [
+  {
+   "id": "real-01-endurance-analyser",
+   "wall_ms": 47015,
+   "ttft_ms": 657.782,
+   "decode_tps": 177.354701874642,
+   "prefill_tps": 3175.8242092364944,
+   "completion_tokens": 8222,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 5777,
+   "reasoning_chars": 23108,
+   "finish_reason": "stop",
+   "text_sha256": "10baa9b861d85227",
+   "chars": 9235,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "",
+    "11/11 assertions passed",
+    "GRADE: 11/11 (required 11)"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/exp-01-pi-v3-s1.0/real-01-endurance-analyser/rep0",
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "real-02-flow42-validator",
+   "wall_ms": 76064,
+   "ttft_ms": 673.4,
+   "decode_tps": 183.89817875604095,
+   "prefill_tps": 6144.936144936145,
+   "completion_tokens": 13850,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 7705,
+   "reasoning_chars": 30820,
+   "finish_reason": "stop",
+   "text_sha256": "090e64ce75a0fb99",
+   "chars": 20935,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "",
+    "13/13 assertions passed",
+    "GRADE: 13/13 (required 13)"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/exp-01-pi-v3-s1.0/real-02-flow42-validator/rep0",
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "real-01-endurance-analyser",
+   "wall_ms": 26950,
+   "ttft_ms": 373.344,
+   "decode_tps": 189.33293196314096,
+   "prefill_tps": 5557.8769178023485,
+   "completion_tokens": 5010,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 3078,
+   "reasoning_chars": 12313,
+   "finish_reason": "stop",
+   "text_sha256": "a17e1d8e10d8f466",
+   "chars": 6620,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "",
+    "11/11 assertions passed",
+    "GRADE: 11/11 (required 11)"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/exp-01-pi-v3-s1.0/real-01-endurance-analyser/rep1",
+   "ok": true,
+   "repeat": 1
+  },
+  {
+   "id": "real-02-flow42-validator",
+   "wall_ms": 187778,
+   "ttft_ms": 741.901,
+   "decode_tps": 183.83056420614517,
+   "prefill_tps": 5577.563583281328,
+   "completion_tokens": 34366,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 28165,
+   "reasoning_chars": 112659,
+   "finish_reason": "stop",
+   "text_sha256": "89cee458003efa2f",
+   "chars": 17727,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "",
+    "13/13 assertions passed",
+    "GRADE: 13/13 (required 13)"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/exp-01-pi-v3-s1.0/real-02-flow42-validator/rep1",
+   "ok": true,
+   "repeat": 1
+  }
+ ]
+}

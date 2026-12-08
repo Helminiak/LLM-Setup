@@ -1,0 +1,20 @@
+2026-12-07T19:36:40-05:00 waiting for the declared interval end (19:56:00 ET)
+2026-12-07T19:41:45-05:00 waiting for the declared interval end (19:56:00 ET)
+2026-12-07T19:42:09-05:00 waiting for the declared interval end (19:56:00 ET)
+2026-12-07T19:56:30-05:00 interval end passed; running post-run acceptance with full rehash
+}
+interval: 16707 requests, 0 failures, 4.0 h observed, declared ('2026-12-07T15:56', '19:56')
+artifacts: model=ok, engram_bf16=ok, mmproj=ok, engine=ok
+lane 18997: rc=0 RECORDED (intentionally not BASE-GSQ-001)
+lane 18999: rc=0 RESULT: PASS  (all checks verified, 2 warnings)
+written /home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results/POSTRUN-ACCEPTANCE-20261207T195812.json
+2026-12-07T19:58:12-05:00 acceptance accepted
+2026-12-07T19:58:12-05:00 acceptance file: /home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results/POSTRUN-ACCEPTANCE-20261207T195812.json
+2026-12-07T19:58:12-05:00 acquiring released GPUs
+acceptance   POSTRUN-ACCEPTANCE-20261207T195812.json
+interval     16707 requests, 0 failures, 4.0 h
+wrote /home/joe/.local/state/qwenguard/HANDOVER.json (mode 600)
+REFUSED: release record is not sufficient authority
+  - cannot read acceptance securely: /home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results/POSTRUN-ACCEPTANCE-20261207T195812.json: mode 0o664 is group/world writable
+REFUSED: record did not validate; record removed, lock left in place
+2026-12-07T19:58:23-05:00 release refused — stopping, no dispatch

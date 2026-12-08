@@ -1,0 +1,1857 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/rosalandgroves/codex-review/r2/inputs
+model: gpt-6.1-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a25292-8a5f-7592-a39e-6dd34db1a7c8
+--------
+user
+Round 2. You reviewed this baseline earlier and returned 16 findings. I accepted 5 as real defects and fixed them; the rest I recorded as provenance/verifiability limitations rather than fixing. This round has two jobs, in order.
+
+JOB 1 — verify the fixes, do not take my word for them.
+
+- BLOCKER stale checksum: MANIFEST.sha256 now lists launch.sh as c492e211…. Verify every entry in MANIFEST.sha256 actually matches the file in ./inputs. Say OK or name the mismatch.
+- verify.sh: replaced by verify.py (wrapper execs it). Check for NEW false-PASS paths you can still construct: wrong GPU / CUDA_VISIBLE_DEVICES unverified; a process whose argv matches but whose environment or device differs; a port served by an unrelated llama-server build that happens to match the hash; `pid_for_port` fallback matching the wrong process when two lanes advertise the same port string; `argv_value` returning the first match for a flag that legitimately appears twice; cgroup path resolution for nested cgroups; --allow-pid-mismatch misuse. Also check the PARTIAL exit code cannot be mistaken for success by a caller that only tests `!= 0` vs `== 0`.
+- ENG05 grader: denominator fixed at 27, groups isolated. Verify the tie arithmetic by hand again: 2,000,001/20,000 and 2,000,003/20,000 to 4 dp HALF-EVEN. Then state whether any incorrect implementation can now score 27/27, and whether any correct implementation of the stated contract can score less than 27/27. If a wrong implementation still passes, give it.
+- launch.sh/rollback.sh/units: launcher now passes --repeat-penalty 1.0 and --repeat-last-n 64. rollback.sh starts a unit that is now archived under units/. Is the rollback restorable from these files alone? Name anything still missing.
+
+JOB 2 — one design question, answered concretely.
+
+Given: one host, two RTX 5090s, one model family (Qwen4-35B-A3B GSQ-RCO IQ3_S, 262144 ctx, FP16 KV, MTP depth 2), a frozen reference configuration, and a restart cost of ~16 s from NVMe (cold cache, no prefix reuse after restart). Experiments to run: reasoning effort (4 levels), temperature (4 values), engram precision (Q8 vs BF16), MTP depth (off/1/2/3), context (3 tiers), and LoRA adapter on/off with a scale sweep.
+
+Give me the smallest executable schedule that produces interpretable results: what to pin across arms, what to randomise or interleave, how many paired repeats before ranking, and which of these variables can share a lane session without invalidating the comparison because they are per-request rather than per-server. Be specific about which settings are per-request in llama.cpp server (sampling, reasoning budget) versus launch-time only (KV type, MTP depth, context, FA, batch). If any of my planned arms cannot be made matched, say so and give the alternative.
+
+Rules: cite file/field for every JOB 1 finding; severity BLOCKER/MAJOR/MINOR; for each, the minimal fix. Max ~900 words. No preamble, no restating my message.
+
+codex
+I’ll check the files and construct counterexamples for the verifier and grader, then use the server controls to build the experiment schedule.
+exec
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g '*MANIFEST*' -g '*verify*' -g '*launch*' -g '*rollback*' -g '*ENG05*' -g '*.md' -g '*.service' -g '*.py' -g '*.json'" in /Users/rosalandgroves/codex-review/r2/inputs
+ succeeded in 0ms:
+/Users/rosalandgroves/codex-review/r2/inputs
+rollback.sh
+ENG05_hidden_test.py
+verify.py
+manifest.json
+ENG05_ledger.py
+README.md
+verify.sh
+MANIFEST.sha256
+launch.sh
+
+exec
+/bin/zsh -lc 'ls -la && cat MANIFEST.sha256 && cat README.md && cat manifest.json && cat verify.py' in /Users/rosalandgroves/codex-review/r2/inputs
+ succeeded in 0ms:
+total 128
+drwxr-xr-x  11 rosalandgroves  staff    352 Dec  7 17:14 .
+drwxr-xr-x   4 rosalandgroves  staff    128 Dec  7 17:14 ..
+-rw-r--r--   1 rosalandgroves  staff   7215 Dec  7 17:14 ENG05_hidden_test.py
+-rw-r--r--   1 rosalandgroves  staff   2898 Dec  7 17:14 ENG05_ledger.py
+-rw-r--r--   1 rosalandgroves  staff    747 Dec  7 17:14 MANIFEST.sha256
+-rw-r--r--   1 rosalandgroves  staff   6190 Dec  7 17:14 README.md
+-rwxr-xr-x   1 rosalandgroves  staff   2140 Dec  7 17:14 launch.sh
+-rw-r--r--   1 rosalandgroves  staff  15529 Dec  7 17:14 manifest.json
+-rwxr-xr-x   1 rosalandgroves  staff    705 Dec  7 17:14 rollback.sh
+-rwxr-xr-x   1 rosalandgroves  staff  10178 Dec  7 17:14 verify.py
+-rwxr-xr-x   1 rosalandgroves  staff    857 Dec  7 17:14 verify.sh
+a5ec59846d8c85f131b7b6e57bb053c199656f1eaec009eded1f209d175a9d05  manifest.json
+c492e2110a6c44fcbb171897065554d60e27a72035209eaea86715f1ae544040  launch.sh
+43ae0d34458a7d4247e4d55d346d015ddd1055c7d7552a8640906e6e49c964d7  verify.sh
+53a0aa0895c88fa39d8b3a9de758cc06a7f741beca70faa6f2f39f75a428d09a  verify.py
+a8f1b5753c946f756df9cd4614e6319ac02980e6425356ab4ef65ac3cc881397  rollback.sh
+cfb4fe7c48565564c964ecd26066e27f5cc0be9a36021627077c6edabe35a531  README.md
+1032d0c4f5d37baaade671fdb8864ef2561951bc1c61b8b54f88c37785ad92e5  units/qwen4-lane-gpu0-nvme.service
+69b08c9ff1e462d076660f7013feaeb71be9a75c268015dfc7059f1f5c73f434  units/qwenguard-gpu1.service
+14c989131453a33ee3b086e80f8bd529da1f623b4513b212c4df99328049fbb1  units/lane-gsq-iq3s.sh
+# BASE-GSQ-001 — frozen engineering baseline
+
+Immutable, version-controlled, recoverable reference configuration for Qwen4-35B-A3B
+GSQ-RCO IQ3_S on the 5090FE host. Designated by owner directive
+(`OWNER_GSQ_BASELINE_DUAL_GPU_20261207_V3`, issue #36 comment 7497356863).
+
+**This is a comparison reference, not formal production acceptance.** Issue #25 release
+gates and protected HOLDs remain open (§5).
+
+    manifest.json     full machine-readable record (artifacts, runtime, settings, rollback)
+    launch.sh         exact lane launch, parameterised by GPU / port / ctx
+    verify.sh         deterministic readback: hashes, binary, /props, cgroup
+    rollback.sh       restore the IQ4_XS reference lane on GPU0
+    MANIFEST.sha256   checksums of the three files above
+
+## Frozen identity
+
+| field | value |
+|---|---|
+| foundation | IQ3_S, 16,613,949,728 B, sha256 `8f6eca99…eb6e` |
+| engram / PLE | BF16, 40,960,917,696 B, sha256 `7acac59c…ad49` |
+| mmproj | BF16, 902,822,048 B, sha256 `93d26db1…d69a` |
+| engine | llama.cpp `72a780e6a`, `build-sm120`, binary sha256 `3c95726a…c5e4` |
+| context | 262144 |
+| KV | FP16 K/V, flash attention on |
+| MTP | draft-mtp, depth 2 |
+| sampler | temp 1.0, top_p 0.95, top_k 20, min_p 0.0, presence 0, frequency 0, repeat 1.0 |
+| reasoning | xhigh, **no artificial cap** |
+| completion | 16384 floor, 24576 for demanding tasks, higher when the window permits |
+| batch / ubatch | 2048 / 512 |
+| LoRA | none |
+| storage | NVMe (`/home/joe/models`) |
+
+Verified at freeze time from the live server: `GET /props` reported exactly the sampler
+chain and penalties above with `n_ctx=262144`. `repeat_penalty` is 1.0 at runtime and is
+*not* the llama.cpp default of 1.1 — this was read from the server, not assumed.
+
+## Why the file is named `…-00001-of-00002.gguf`
+
+The published artifact is a single 16.61 GB file carrying the complete foundation under a
+sharded-looking name. No `00002` shard exists for the foundation and none is required. The
+40.96 GB BF16 engram table is a separate `--ple` input, not a second shard.
+
+## Launch
+
+    systemd-run --user --unit=gsq-iq3s-262144 \
+      -p MemoryMax=16G -p MemorySwapMax=16G \
+      /home/joe/models/gsq-iq3/lane-gsq-iq3s.sh 262144 \
+        --spec-type draft-mtp --spec-draft-n-max 2
+
+The 16 GiB cgroup is mandatory. A 4 GiB worker-scope cgroup silently OOM-killed this lane
+on 2026-12-07 (kernel journal: `anon-rss 3.90 GB + file-rss 1.12 GB` against
+`memory.max=4294967296`) and the failure initially looked like a VRAM/context defect.
+Sustained ~240K-token traffic needs ~8 GiB host resident.
+
+## Verify
+
+    configs/baselines/BASE-GSQ-001/verify.sh [port] [--rehash]
+
+`verify.py` (called by the wrapper) resolves the pid listening on the port, hashes
+`/proc/<pid>/exe`, reads `/proc/<pid>/cmdline` and asserts the full argv contract, then
+checks the live `/props` sampler and the serving cgroup. Files on disk are not evidence
+that the running process matches them — the first version of this verifier checked only
+disk and could PASS a differently configured process.
+
+Exit codes: **0 PASS** (everything, including artifact hashes, verified), **2 PARTIAL**
+(structural, argv, sampler and process checks pass but the 57 GB hashes were skipped),
+**1 FAIL**. A PARTIAL is not a PASS: same-size corruption is invisible without a hash.
+
+`--rehash` reads 57 GB, so it runs only outside a frozen measurement interval — that IO
+contaminates latency and disk-read numbers.
+
+Archived launch dependencies live in `units/` (the IQ4_XS rollback unit, the GPU1 guard
+unit, and the lane launcher) and are checksummed in `MANIFEST.sha256`, so rollback no
+longer depends on untracked state.
+
+Note on penalties: this llama.cpp build defaults to `repeat_penalty 1.00` and
+`repeat_last_n 64`, which is why the frozen lane reports 1.0 without passing the flags.
+`launch.sh` now passes both explicitly — a rebuild that changed those defaults would
+otherwise silently change sampling.
+
+## Rollback
+
+    configs/baselines/BASE-GSQ-001/rollback.sh
+
+Restores `qwen4-lane-gpu0-nvme.service` (IQ4_XS + Q8 engram, ctx 131072, no speculation)
+with hashes recorded in `manifest.json`. IQ4_XS is retained as the rollback reference and
+is deliberately **not** the default experiment comparator.
+
+## Known divergences at freeze
+
+Recorded in `manifest.json` under `known_open_divergences`; found by independent review or by
+this session's verification. v1.1.0 corrects DIV-04 and DIV-05.
+
+1. **DIV-01 — guard reasoning ceiling.** `qwenguard.py` overwrote `reasoning_budget_tokens`
+   on every proxied request with the allocator's value; `QG_MAX_REASONING` defaulted to
+   16384, and 141 of 4,633 proxied requests were pinned exactly at that ceiling. This
+   contradicts "no artificial reasoning cap" for demanding tasks. What is *not* established
+   is that any specific accepted task was truncated by it — a completion-token total cannot
+   prove a reasoning ceiling bound; that needs a matched run at a higher budget. Fixed in
+   `tools/qwenguard` (PR #45) but **not applied to the running guards**, because a restart
+   changes the frozen configuration.
+2. **DIV-02 — open correctness regression.** `h1_ledger_parse` subtest 3 returns
+   `COUNT: 3` where 2 is correct. Reproduced. Baseline designation does not close it;
+   production acceptance stays withheld.
+3. **DIV-03 — full re-hash outstanding** (deferred for IO-contamination reasons, above).
+4. **DIV-04 — stale frozen checksum (fixed).** `launch.sh` was edited after `MANIFEST.sha256`
+   was generated, so the recorded launcher hash did not match the file. Found by independent
+   review, confirmed by recomputation, and corrected by regenerating the checksums.
+5. **DIV-05 — verifier did not check the serving process (fixed).** The previous `verify.sh`
+   hashed the binary on disk and read `/props` without linking either to the listening pid.
+   `verify.py` now does.
+
+## Changing this baseline
+
+Do not edit this directory to reflect a new configuration. Freeze a new directory
+(`BASE-GSQ-002`, …) with its own checksums and record the transition, so the previous
+baseline stays recoverable and matched comparisons stay meaningful.
+{
+ "manifest_id": "BASE-GSQ-001",
+ "manifest_version": "1.1.0",
+ "kind": "immutable-engineering-baseline",
+ "frozen_utc": "2026-12-07T22:10:00+00:00",
+ "frozen_et": "2026-12-07T17:10:00-05:00",
+ "frozen_by": "hermes-supervisor",
+ "authority": {
+  "owner_directive": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7497356863",
+  "directive_marker": "OWNER_GSQ_BASELINE_DUAL_GPU_20261207_V3",
+  "parent_issue": "https://github.com/Helminiak/LLM-Setup/issues/36",
+  "qualification_issue": "https://github.com/Helminiak/LLM-Setup/issues/25",
+  "scope": "engineering production-intent reference for matched comparisons; NOT formal production acceptance"
+ },
+ "designation": {
+  "status": "BASELINE (comparison reference)",
+  "production_acceptance": "NOT GRANTED — release gates in issue #25 remain open",
+  "supersedes": [
+   "single-experimental-GPU allocation in V2 registry issuecomment-7495378902"
+  ],
+  "superseded_by": null
+ },
+ "model": {
+  "family": "Qwen4-35B-A3B",
+  "variant": "GSQ-RCO",
+  "quantization": "IQ3_S",
+  "provenance": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "hf_revision": "59927ab1c064e8e822557d052bc92023ec7e26c3",
+  "excluded_release": {
+   "note": "the 2026-12-07 re-release is NOT this baseline",
+   "sha256_prefix": "4177fa74"
+  },
+  "files": {
+   "foundation": {
+    "path": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "bytes": 16613949728,
+    "sha256": "8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e",
+    "note": "single-file artifact carrying the full 16.61 GB foundation despite the 1-of-2 name; no 00002 shard exists or is required",
+    "verified": {
+     "method": "sha256sum on host, cross-checked against HF LFS oid",
+     "at_utc": "2026-12-07T07:24:00+00:00",
+     "size_reverified_utc": "2026-12-07T22:00:00+00:00",
+     "rehash_deferred_reason": "full 57 GB re-read was deferred to qualification close to avoid NVMe/IO contention contaminating the in-flight frozen interval's latency and disk-read measurements",
+     "completeness_evidence": {
+      "gguf_version": 3,
+      "n_tensors": 911,
+      "n_kv": 68,
+      "split_kv_keys_present": [],
+      "split_kv_keys_note": "llama.cpp writes split.no/split.count only for sharded artifacts; none are present, so this file declares no multi-part model",
+      "architecture": "qwen4exp",
+      "bytes_match_full_model": true,
+      "load_evidence": "this exact inode is loaded and serving 262144 context with vision and MTP depth 2 on :18999 as of 2026-12-07T22:20Z",
+      "method": "GGUF header read on host + live /props on the serving process"
+     }
+    }
+   },
+   "engram_ple": {
+    "path": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "format": "BF16",
+    "bytes": 40960917696,
+    "sha256": "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49",
+    "verified": {
+     "method": "sha256sum on host, cross-checked against HF LFS oid; memory-map verified via /proc/<pid>/maps",
+     "at_utc": "2026-12-07T07:24:00+00:00",
+     "size_reverified_utc": "2026-12-07T22:00:00+00:00"
+    }
+   },
+   "mmproj": {
+    "path": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "bytes": 902822048,
+    "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+    "verified": {
+     "method": "sha256sum on host, cross-checked against HF LFS oid",
+     "at_utc": "2026-12-07T07:24:00+00:00",
+     "size_reverified_utc": "2026-12-07T22:00:00+00:00"
+    }
+   }
+  },
+  "storage": {
+   "tier": "NVMe",
+   "mount": "/home/joe/models (nvme0n1p2)",
+   "restart_time_s_median": 16.3,
+   "sata_originals_retained": true
+  }
+ },
+ "runtime": {
+  "engine": "llama.cpp",
+  "commit": "72a780e6a6b5e64aee96379f67765760003d7948",
+  "commit_short": "72a780e6a",
+  "commit_date": "2026-12-03T21:54:31-08:00",
+  "commit_subject": "hexagon: CONV_2D/3D Cin chunking and cost-based tile solver (#32989)",
+  "build": "build-sm120",
+  "build_info_reported_by_server": "b1-72a780e",
+  "binary": {
+   "path": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "bytes": 115048264,
+   "sha256": "3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4",
+   "verified_local_readback_utc": "2026-12-07T22:02:00+00:00"
+  },
+  "argv": [
+   "-m",
+   "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+   "--ple",
+   "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "--mmproj",
+   "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "--alias",
+   "gsq-iq3s-candidate",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18999",
+   "-ngl",
+   "999",
+   "--device",
+   "CUDA0",
+   "--split-mode",
+   "none",
+   "--ctx-size",
+   "262144",
+   "--cache-type-k",
+   "f16",
+   "--cache-type-v",
+   "f16",
+   "--flash-attn",
+   "on",
+   "--parallel",
+   "1",
+   "--batch-size",
+   "2048",
+   "--ubatch-size",
+   "512",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "--fit",
+   "off",
+   "--no-context-shift",
+   "--jinja",
+   "--reasoning-effort",
+   "xhigh",
+   "--temp",
+   "1.0",
+   "--top-p",
+   "0.95",
+   "--top-k",
+   "20",
+   "--min-p",
+   "0.0",
+   "--image-min-tokens",
+   "1024",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "CUDA_VISIBLE_DEVICES": "1"
+  }
+ },
+ "configuration": {
+  "context": 262144,
+  "kv_cache": "FP16 (cache-type-k f16, cache-type-v f16)",
+  "flash_attention": "on",
+  "mtp": {
+   "type": "draft-mtp",
+   "depth": 2
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "penalties": {
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repeat_penalty": 1.0,
+   "repeat_last_n": 64
+  },
+  "reasoning_effort": "xhigh",
+  "completion_budget": {
+   "floor": 16384,
+   "demanding_tasks": 24576,
+   "policy": "higher when required and context permits; no fixed ceiling below the remaining window"
+  },
+  "batch": 2048,
+  "micro_batch": 512,
+  "lora": null,
+  "slots": 1,
+  "cache_mode": "pinned per workload; no silent overrides",
+  "artificial_reasoning_cap_intended": "disabled",
+  "artificial_reasoning_cap_effective_at_freeze": {
+   "state": "ceilinged to 16384 reasoning tokens by the QwenGuard proxy for requests that did not name a budget",
+   "evidence": "qwenguard metrics: 4633 proxied requests, 141 pinned exactly at 16384",
+   "not_established": "that any specific accepted task was truncated by this ceiling. High completion-token totals do not prove the reasoning ceiling bound; that needs a matched run at a higher budget.",
+   "fixed_in": "tools/qwenguard (PR #45): client budgets honoured up to the window ceiling, 24576 default for unbudgeted requests",
+   "applied": "NOT applied to the running guards during the frozen interval; a guard restart changes the frozen configuration"
+  }
+ },
+ "verified_effective_settings": {
+  "method": "GET http://127.0.0.1:18999/props (default_generation_settings) while the frozen lane was serving",
+  "at_utc": "2026-12-07T22:05:00+00:00",
+  "observed": {
+   "model_path": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+   "n_ctx": 262144,
+   "temperature": 1.0,
+   "top_p": 0.949999988079071,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repeat_penalty": 1.0,
+   "max_tokens": -1,
+   "samplers": [
+    "penalties",
+    "dry",
+    "top_n_sigma",
+    "top_k",
+    "typ_p",
+    "top_p",
+    "min_p",
+    "xtc",
+    "temperature"
+   ]
+  },
+  "conclusion": "server-side sampler chain and penalties match the declared baseline exactly; repeat_penalty is 1.0 at runtime and is NOT the llama.cpp default 1.1"
+ },
+ "service": {
+  "unit_kind": "systemd --user transient unit (systemd-run), collected on stop",
+  "unit_name": "gsq-iq3s-262144.service",
+  "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/gsq-iq3s-262144.service",
+  "MemoryMax": "infinity",
+  "relaunch": "systemd-run --user --unit=gsq-iq3s-262144 -p MemoryMax=16G -p MemorySwapMax=16G /home/joe/models/gsq-iq3/lane-gsq-iq3s.sh 262144 --spec-type draft-mtp --spec-draft-n-max 2",
+  "launcher_script": "/home/joe/models/gsq-iq3/lane-gsq-iq3s.sh",
+  "guard": {
+   "port": 19098,
+   "upstream": "http://127.0.0.1:18999",
+   "unit": "qwenguard-gpu1.service"
+  },
+  "worker_profile": "gsq-worker-gpu1 (base_url http://127.0.0.1:19098/v1, default_model gsq-iq3s-candidate)",
+  "MemoryMax_observed": "infinity",
+  "MemoryMax_proposed_relaunch": "16G memory and 16G swap, enforced by launch.sh",
+  "MemoryMax_note": "The lane that produced the frozen measurements ran unbounded. The relaunch path deliberately imposes 16G after a 4 GiB worker-scope cgroup silently OOM-killed this model. Observed and proposed are different on purpose and must not be quoted interchangeably."
+ },
+ "rollback": {
+  "target": "IQ4_XS reference configuration (recoverable, not the experiment comparator)",
+  "unit": "qwen4-lane-gpu0-nvme.service",
+  "port": 18997,
+  "guard_port": 19097,
+  "worker_profile": "qwen4-worker-gpu0",
+  "alias": "qwen4-iq4xs-q8engram-gpu0-qualification",
+  "artifacts": {
+   "model": {
+    "path": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "bytes": 20516282464,
+    "sha256": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c"
+   },
+   "engram_q8": {
+    "path": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+    "bytes": 21760487616,
+    "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+   },
+   "mmproj": {
+    "path": "/home/joe/models/uds-a/mmproj-F16.gguf",
+    "bytes": 899283200,
+    "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+   }
+  },
+  "settings": {
+   "ctx": 131072,
+   "kv": "f16",
+   "speculation": "none",
+   "reasoning_effort": "xhigh",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "offload": "per_layer_token_embd=CPU"
+  }
+ },
+ "reference_evidence_not_guarantee": {
+  "historical_decode_tps": 237.2,
+  "historical_prefill_tps": 1238,
+  "historical_first_pass_pct": 95.66,
+  "historical_accepted_executions_per_hour": 325.3,
+  "historical_engineering_assertions": "198/198",
+  "caveat": "reference evidence only; not a guaranteed future baseline and not independent unique-task counts"
+ },
+ "known_open_divergences": [
+  {
+   "id": "DIV-01",
+   "item": "guard-imposed artificial reasoning ceiling",
+   "detail": "qwenguard.py overwrote reasoning_budget_tokens on every proxied request and bounded it by MAX_REASONING (16384). Verified: 4633 proxied requests, 141 pinned exactly at 16384. The directive's 'no artificial reasoning cap' was therefore false for any caller that named a budget, and 24576 was unreachable.",
+   "impact": "every request through :19097/:19098 while the old guard code ran",
+   "disposition": "fixed in tools/qwenguard (PR #45); not applied to the running guards because a restart changes the frozen configuration"
+  },
+  {
+   "id": "DIV-02",
+   "item": "open correctness regression carried into baseline designation",
+   "detail": "h1_ledger_parse subtest 3 (COUNT derived row) returned 3 where 2 is correct; reproduced 2026-12-07",
+   "impact": "baseline is designated as a comparison reference only; production acceptance remains withheld",
+   "disposition": "tracked as HOLD; requires >=20 interleaved repeats per side before any non-inferiority claim"
+  },
+  {
+   "id": "DIV-03",
+   "item": "full artifact re-hash outstanding",
+   "detail": "57 GB re-read deferred to interval close",
+   "disposition": "scheduled immediately after the frozen interval ends; sizes re-verified now"
+  },
+  {
+   "id": "DIV-04",
+   "item": "stale frozen checksum",
+   "detail": "launch.sh was edited to parameterise the alias after MANIFEST.sha256 was generated, so the recorded launcher hash no longer matched the file. Found by independent review; confirmed by recomputation.",
+   "impact": "the baseline would not have verified as frozen",
+   "disposition": "fixed: checksums regenerated, launcher now also passes --repeat-penalty 1.0 and --repeat-last-n 64 explicitly so a rebuild cannot silently change sampling"
+  },
+  {
+   "id": "DIV-05",
+   "item": "verifier did not check the serving process",
+   "detail": "the previous verify.sh hashed the binary on disk and read /props, but never linked either to the listening pid, and never checked argv. A correct binary on disk with a differently configured process could PASS.",
+   "impact": "false confidence in configuration identity",
+   "disposition": "fixed: verify.py resolves the pid from the port, hashes /proc/<pid>/exe, and asserts the argv contract"
+  }
+ ],
+ "qualification_interval": {
+  "state_at_freeze": "IN PROGRESS (not interrupted by this manifest)",
+  "window_et": [
+   "2026-12-07T15:56:00-05:00",
+   "2026-12-07T19:56:00-05:00"
+  ],
+  "required_duration_h": 4.0,
+  "frozen_manifest": "results/dual-gpu-ab-2026-12-07/FROZEN_QUALIFICATION_MANIFEST.json",
+  "runner": "results/dual-gpu-ab-2026-12-07/runners/endurance2.py",
+  "ledger": "/home/joe/.local/state/qwenguard/endurance_final.jsonl",
+  "lock": "/home/joe/.local/state/qwenguard/qualification.lock",
+  "excluded_run": "the 1.07 h 13:06-14:10 run is explicitly NOT counted",
+  "grading": "post-run, at interval close; no retroactive gate changes"
+ },
+ "revision_note": "v1.1.0 corrects defects found by independent review (Codex, MacBook Air, codex-cli 0.174.0, 2026-12-07): stale MANIFEST.sha256 after a launcher edit, a verifier that checked files on disk rather than the serving process, an unqualified PASS when hashes were skipped, a grader whose denominator collapsed on a crash, a test suite that could not tell HALF-EVEN from HALF-UP, an unarchived rollback dependency, and unlabelled provenance.",
+ "record_chronology": "This record was written mid-interval at 17:10 ET, after the qualification started at 15:56:26 ET. The interval start is taken from the first record in the ledger, not from the time this file was written. Writing this file did not alter either lane.",
+ "archived_dependencies": {
+  "units/qwen4-lane-gpu0-nvme.service": "1032d0c4f5d37baaade671fdb8864ef2561951bc1c61b8b54f88c37785ad92e5",
+  "units/qwenguard-gpu1.service": "69b08c9ff1e462d076660f7013feaeb71be9a75c268015dfc7059f1f5c73f434",
+  "units/lane-gsq-iq3s.sh": "14c989131453a33ee3b086e80f8bd529da1f623b4513b212c4df99328049fbb1",
+  "note": "rollback previously depended on an untracked unit; these copies make it self-contained"
+ },
+ "provenance": {
+  "from_owner_directive": [
+   "model identity and hashes",
+   "16.61 GB foundation",
+   "BF16 40.96 GB engram",
+   "262144 context",
+   "FP16 KV",
+   "MTP depth 2",
+   "sampler values",
+   "reasoning xhigh",
+   "no artificial cap",
+   "completion 16384/24576",
+   "batch 2048 / ubatch 512",
+   "flash attention on",
+   "no LoRA",
+   "llama.cpp 72a780e6a",
+   "NVMe storage",
+   "rollback to IQ4_XS"
+  ],
+  "from_live_measurement": [
+   "all /props values",
+   "argv",
+   "serving pid and its exe hash",
+   "cgroup memory.max",
+   "VRAM and PSS",
+   "swap and PSI"
+  ],
+  "from_artifact_metadata": [
+   "GGUF version, tensor count, KV count, architecture, absence of split keys"
+  ],
+  "from_prior_recorded_evidence": [
+   "historical performance figures",
+   "restart timings",
+   "artifact hashes recorded at 07:24Z before this freeze"
+  ],
+  "not_independently_reverified_here": [
+   "HF LFS oid cross-check (recorded 07:24Z)",
+   "the 57 GB full re-hash, deferred until the measurement interval closes"
+  ]
+ }
+}#!/usr/bin/env python3
+"""Verify a live lane against BASE-GSQ-001's manifest.
+
+Design rules learned from independent review (Codex, 2026-12-07):
+  - verify the SERVING process, not just files on disk: a correct binary on disk with a
+    different process running passes a naive check. Resolve the pid from the listening
+    port, hash /proc/<pid>/exe, and read /proc/<pid>/cmdline.
+  - verify argv, because effective behaviour is argv-dependent (KV type, flash attention,
+    MTP depth, batch, penalties, split mode, GPU). /props alone cannot show these.
+  - never claim PASS when hashes were skipped: an unqualified PASS on same-size
+    corruption is worse than no check.
+  - no shell eval of parsed values.
+  - the manifest is the single source of truth, so the verifier cannot drift from it.
+
+Usage:
+    verify.py [port] [--rehash] [--pid PID]
+Exit: 0 PASS, 2 PARTIAL (artifact hashes not verified), 1 FAIL
+"""
+import argparse
+import hashlib
+import json
+import os
+import socket
+import subprocess
+import sys
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MANIFEST = os.path.join(HERE, "manifest.json")
+
+
+def sh(cmd):
+    return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
+
+
+def sha256(path, limit=None):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        remaining = limit
+        while True:
+            n = 4 << 20 if remaining is None else min(4 << 20, remaining)
+            if n <= 0:
+                break
+            b = f.read(n)
+            if not b:
+                break
+            h.update(b)
+            if remaining is not None:
+                remaining -= len(b)
+    return h.hexdigest()
+
+
+def pid_for_port(port):
+    ss = sh("ss -lntpH 2>/dev/null")
+    for line in ss.splitlines():
+        if f":{port} " in line and "pid=" in line:
+            try:
+                return int(line.split("pid=")[1].split(",")[0])
+            except (IndexError, ValueError):
+                continue
+    # fall back: any llama-server whose cmdline names this port
+    out = sh("pgrep -a llama-server")
+    for line in out.splitlines():
+        if f"--port {port}" in line:
+            return int(line.split()[0])
+    return None
+
+
+def cmdline(pid):
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            return [a.decode("utf-8", "replace") for a in f.read().split(b"\0") if a]
+    except OSError:
+        return []
+
+
+def argv_value(argv, flag):
+    """Return the token following `flag`, or None. Handles --flag=value."""
+    for i, a in enumerate(argv):
+        if a == flag:
+            return argv[i + 1] if i + 1 < len(argv) else None
+        if a.startswith(flag + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def cgroup_memory_max(pid):
+    try:
+        with open(f"/proc/{pid}/cgroup") as f:
+            rel = f.read().strip().split("::", 1)[-1]
+    except OSError:
+        return None
+    for base in ("/sys/fs/cgroup",):
+        p = os.path.join(base, rel.lstrip("/"), "memory.max")
+        if os.path.exists(p):
+            try:
+                return open(p).read().strip()
+            except OSError:
+                return None
+    return None
+
+
+def props(port):
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/props", timeout=8) as r:
+            return json.loads(r.read())
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("port", nargs="?", type=int, default=18999)
+    ap.add_argument("--rehash", action="store_true")
+    ap.add_argument("--pid", type=int, default=None)
+    ap.add_argument("--allow-pid-mismatch", action="store_true",
+                    help="verify a lane whose binary is not the manifest binary (experiments)")
+    a = ap.parse_args()
+
+    m = json.load(open(MANIFEST))
+    results = []   # (name, status, detail) status in PASS/FAIL/SKIP/WARN
+
+    def chk(name, ok, detail=""):
+        results.append((name, "PASS" if ok else "FAIL", detail))
+
+    # ---- 1. artifacts -------------------------------------------------------
+    for key, spec in m["model"]["files"].items():
+        path, want_bytes = spec["path"], spec["bytes"]
+        if not os.path.exists(path):
+            chk(f"{key}.exists", False, path)
+            continue
+        got = os.path.getsize(path)
+        chk(f"{key}.size", got == want_bytes, f"{got} vs {want_bytes}")
+        if a.rehash:
+            got_sha = sha256(path)
+            chk(f"{key}.sha256", got_sha == spec["sha256"], got_sha[:16] + "…")
+        else:
+            results.append((f"{key}.sha256", "SKIP", spec["sha256"][:16] + "… (use --rehash)"))
+
+    # ---- 2. serving process identity ---------------------------------------
+    pid = a.pid or pid_for_port(a.port)
+    if not pid or not os.path.exists(f"/proc/{pid}"):
+        chk("serving.pid", False, f"no listener resolved for :{a.port}")
+        argv = []
+    else:
+        results.append(("serving.pid", "PASS", str(pid)))
+        try:
+            exe = os.path.realpath(f"/proc/{pid}/exe")
+        except OSError:
+            exe = None
+        want_bin = m["runtime"]["binary"]["sha256"]
+        if not exe:
+            chk("serving.exe", False, "cannot read /proc/<pid>/exe (permission)")
+        elif a.allow_pid_mismatch:
+            results.append(("serving.exe", "WARN",
+                            f"{exe} sha {sha256(exe)[:16]}… (mismatch allowed)"))
+        else:
+            got = sha256(exe)
+            chk("serving.exe.sha256", got == want_bin, f"{exe} -> {got[:16]}… vs {want_bin[:16]}…")
+        argv = cmdline(pid)
+        chk("serving.argv.present", bool(argv), f"{len(argv)} tokens")
+
+    # ---- 3. argv contract ---------------------------------------------------
+    if argv:
+        eff = m["configuration"]
+        runtime = m["runtime"]
+        expect = [
+            ("model", argv_value(argv, "-m"), m["model"]["files"]["foundation"]["path"]),
+            ("ple", argv_value(argv, "--ple"), m["model"]["files"]["engram_ple"]["path"]),
+            ("mmproj", argv_value(argv, "--mmproj"), m["model"]["files"]["mmproj"]["path"]),
+            ("ctx", argv_value(argv, "--ctx-size"), str(eff["context"])),
+            ("cache_k", argv_value(argv, "--cache-type-k"), "f16"),
+            ("cache_v", argv_value(argv, "--cache-type-v"), "f16"),
+            ("flash_attn", argv_value(argv, "--flash-attn"), "on"),
+            ("spec_type", argv_value(argv, "--spec-type"), eff["mtp"]["type"]),
+            ("spec_depth", argv_value(argv, "--spec-draft-n-max"), str(eff["mtp"]["depth"])),
+            ("batch", argv_value(argv, "--batch-size"), str(eff["batch"])),
+            ("ubatch", argv_value(argv, "--ubatch-size"), str(eff["micro_batch"])),
+            ("parallel", argv_value(argv, "--parallel"), str(eff["slots"])),
+            ("split_mode", argv_value(argv, "--split-mode"), "none"),
+            ("ngl", argv_value(argv, "-ngl"), "999"),
+        ]
+        if eff.get("lora"):
+            expect.append(("lora", argv_value(argv, "--lora"), str(eff["lora"])))
+        for name, got, want in expect:
+            chk(f"argv.{name}", got == want, f"{got!r} vs {want!r}")
+
+        # penalties must be explicit: a rebuild that changes a default must not silently
+        # change sampling. Absent flag is a WARN on the frozen lane, FAIL on a relaunch.
+        rp = argv_value(argv, "--repeat-penalty")
+        rln = argv_value(argv, "--repeat-last-n")
+        results.append(("argv.repeat_penalty",
+                        "PASS" if rp else "WARN",
+                        rp or "not passed; relying on build default (this build: 1.00)"))
+        results.append(("argv.repeat_last_n",
+                        "PASS" if rln else "WARN",
+                        rln or "not passed; relying on build default (64)"))
+
+        mm = cgroup_memory_max(pid) if pid else None
+        results.append(("cgroup.memory_max", "PASS" if mm else "WARN",
+                        mm or "unreadable"))
+
+    # ---- 4. live sampler contract ------------------------------------------
+    p = props(a.port)
+    if not p:
+        chk("props.reachable", False, f"no /props on :{a.port}")
+    else:
+        g = p.get("default_generation_settings") or {}
+        prm = g.get("params") or g
+        expect_props = [
+            ("model_path", p.get("model_path"), m["model"]["files"]["foundation"]["path"]),
+            ("n_ctx", g.get("n_ctx"), m["configuration"]["context"]),
+        ]
+        for name, got, want in expect_props:
+            chk(f"props.{name}", got == want, f"{got!r} vs {want!r}")
+        s = m["configuration"]["sampling"]
+        for name, want, tol in (("temperature", s["temperature"], 1e-6),
+                                ("top_p", s["top_p"], 1e-6),
+                                ("top_k", s["top_k"], 0),
+                                ("min_p", s["min_p"], 1e-6)):
+            got = prm.get(name)
+            ok = isinstance(got, (int, float)) and abs(float(got) - float(want)) <= tol
+            chk(f"props.{name}", ok, f"{got!r} vs {want!r}")
+        pen = m["configuration"]["penalties"]
+        for name in ("presence_penalty", "frequency_penalty", "repeat_penalty"):
+            got = prm.get(name)
+            ok = isinstance(got, (int, float)) and abs(float(got) - float(pen[name])) <= 1e-6
+            chk(f"props.{name}", ok, f"{got!r} vs {pen[name]!r}")
+
+    # ---- verdict ------------------------------------------------------------
+    width = max(len(n) for n, _, _ in results)
+    for name, status, detail in results:
+        print(f"{name:<{width}}  {status:<4}  {detail}")
+    fails = [r for r in results if r[1] == "FAIL"]
+    skips = [r for r in results if r[1] == "SKIP"]
+    warns = [r for r in results if r[1] == "WARN"]
+    print()
+    if fails:
+        print(f"RESULT: FAIL  ({len(fails)} checks failed, {len(warns)} warnings)")
+        return 1
+    if skips:
+        print(f"RESULT: PARTIAL  artifact hashes not verified ({len(skips)}); "
+              f"re-run with --rehash for a full verdict. {len(warns)} warnings")
+        return 2
+    print(f"RESULT: PASS  (all checks verified, {len(warns)} warnings)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+exec
+/bin/zsh -lc 'cat ENG05_hidden_test.py ENG05_ledger.py launch.sh rollback.sh verify.sh && rg --files /Users/rosalandgroves/codex-review/r2' in /Users/rosalandgroves/codex-review/r2/inputs
+ succeeded in 0ms:
+"""Hidden acceptance tests for ENG05. Graded by the supervisor; not shown to the worker.
+
+Expected values are computed from the contract arithmetic inline (exact integers and
+Fractions), never by importing the module under test.
+
+    WORKER_WS=<workspace> python3 test_ledger_hidden.py
+
+Grading rules (revised after independent review, 2026-12-07):
+  - the denominator is FIXED, so a crash cannot masquerade as a smaller test count;
+  - each group is isolated, so one exception does not hide the rest of the evidence;
+  - fourth-decimal ties are present, because without them a HALF-UP implementation passes
+    a HALF-EVEN contract (the first version of this suite could not tell them apart).
+"""
+import importlib.util
+import os
+import sys
+from fractions import Fraction
+
+WS = os.environ.get("WORKER_WS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TARGET = os.path.join(WS, "ledger.py")
+
+EXPECTED_TOTAL = 27
+results = []
+crashes = []
+
+
+def check(name: str, cond, detail: object = "") -> None:
+    results.append((name, bool(cond), detail))
+
+
+def group(name):
+    """Run one test group; an exception is recorded against that group only."""
+    def deco(fn):
+        try:
+            fn()
+        except Exception as e:
+            crashes.append((name, f"{e.__class__.__name__}: {e}"))
+        return fn
+    return deco
+
+
+def load():
+    spec = importlib.util.spec_from_file_location("ledger_under_test", TARGET)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def rec(ts, px, qty, side="B"):
+    return {"ts_ms": ts, "px_cents": px, "qty": qty, "side": side}
+
+
+def main():
+    if not os.path.exists(TARGET):
+        print(f"missing {TARGET}")
+        return 1
+    try:
+        m = load()
+    except Exception as e:
+        print(f"FAIL import: {e.__class__.__name__}: {e}")
+        print(f"\n0/{EXPECTED_TOTAL} assertions passed (module does not import)")
+        return 1
+    Ledger = m.Ledger
+
+    @group("empty")
+    def _empty():
+        L = Ledger()
+        r = L.window(0, 1000)
+        check("empty/no_exception", r["notional_cents"] == 0 and r["volume"] == 0, r)
+        check("empty/vwap_none", r["vwap_cents"] is None, r)
+        check("empty/count_zero", r["count"] == 0, r)
+
+    @group("boundary")
+    def _boundary():
+        L = Ledger()
+        L.add([rec(100, 5000, 10), rec(200, 5100, 5), rec(300, 4900, 7)])
+        r = L.window(100, 200)
+        check("boundary/end_exclusive_count", r["count"] == 1, r)
+        check("boundary/end_exclusive_notional", r["notional_cents"] == 50000, r)
+        check("boundary/start_inclusive", r["volume"] == 10, r)
+        L2 = Ledger()
+        L2.add([rec(1000, 100, 1), rec(2000, 200, 1)])
+        r2 = L2.window(1000, 2000)
+        check("boundary/exact_end_excluded", r2["count"] == 1 and r2["notional_cents"] == 100, r2)
+
+    @group("order")
+    def _order():
+        a = Ledger(); a.add([rec(100, 5000, 10), rec(300, 4900, 7), rec(200, 5100, 5)])
+        b = Ledger(); b.add([rec(200, 5100, 5)]); b.add([rec(100, 5000, 10)]); b.add([rec(300, 4900, 7)])
+        ra, rb = a.window(100, 400), b.window(100, 400)
+        check("order/invariant_notional", ra["notional_cents"] == rb["notional_cents"], (ra, rb))
+        check("order/expected_notional",
+              ra["notional_cents"] == 5000 * 10 + 5100 * 5 + 4900 * 7, ra)
+
+    @group("incremental")
+    def _incremental():
+        L = Ledger()
+        L.add([rec(100, 1000, 2)])
+        first = L.window(0, 500)
+        L.add([rec(200, 3000, 3)])
+        second = L.window(0, 500)
+        check("incremental/first_snapshot", first["notional_cents"] == 2000, first)
+        check("incremental/second_snapshot", second["notional_cents"] == 2000 + 9000, second)
+
+    @group("vwap")
+    def _vwap():
+        L = Ledger(); L.add([rec(10, 100, 3), rec(20, 101, 3)])
+        # 603/6 = 100.5 exactly
+        check("vwap/exact", L.window(0, 100)["vwap_cents"] == Fraction(1005, 10), L.window(0, 100))
+        L = Ledger(); L.add([rec(0, 100, 1), rec(1, 101, 2)])
+        # 302/3 = 100.6666... -> 100.6667
+        check("vwap/rounds_up", L.window(0, 10)["vwap_cents"] == Fraction(1006667, 10000),
+              L.window(0, 10))
+        L = Ledger(); L.add([rec(0, 100, 1), rec(1, 100, 1), rec(2, 101, 1), rec(3, 101, 1)])
+        # 402/4 = 100.5 exact, no rounding needed
+        check("vwap/half_exact", L.window(0, 10)["vwap_cents"] == Fraction(1005, 10),
+              L.window(0, 10))
+
+    @group("ties")
+    def _ties():
+        # 2,000,001 / 20,000 = 100.00005 exactly. The 4th-decimal tie lands on 0 (EVEN), so
+        # HALF-EVEN keeps 100.0000 while HALF-UP wrongly produces 100.0001.
+        L = Ledger(); L.add([rec(0, 100, 19999), rec(1, 101, 1)])
+        r = L.window(0, 10)
+        check("ties/half_even_to_even", r["vwap_cents"] == Fraction(1000000, 10000), r)
+        check("ties/half_even_not_half_up", r["vwap_cents"] != Fraction(1000001, 10000), r)
+        # 2,000,003 / 20,000 = 100.00015: tie on 1 (ODD) rounds UP to 100.0002.
+        L = Ledger(); L.add([rec(0, 100, 19999), rec(1, 103, 1)])
+        r = L.window(0, 10)
+        check("ties/half_even_from_odd", r["vwap_cents"] == Fraction(1000002, 10000), r)
+
+    @group("side")
+    def _side():
+        L = Ledger()
+        L.add([rec(1, 100, 2, "B"), rec(2, 200, 3, "S"), rec(3, 300, 1, "B")])
+        r = L.window(0, 10)
+        check("side/buy", r["only_buy_notional"] == 100 * 2 + 300 * 1, r)
+        check("side/sell", r["only_sell_notional"] == 200 * 3, r)
+        check("side/sum", r["only_buy_notional"] + r["only_sell_notional"] == r["notional_cents"], r)
+
+    @group("degenerate")
+    def _degenerate():
+        L = Ledger(); L.add([rec(5, 100, 1)])
+        check("degenerate/equal_bounds", L.window(5, 5)["count"] == 0, L.window(5, 5))
+        check("degenerate/inverted", L.window(9, 1)["count"] == 0, L.window(9, 1))
+
+    @group("dupes")
+    def _dupes():
+        L = Ledger(); L.add([rec(1, 100, 1), rec(1, 100, 1)])
+        r = L.window(0, 10)
+        check("dupes/counted", r["count"] == 2 and r["volume"] == 2, r)
+
+    @group("precision")
+    def _precision():
+        big = 9_007_199_254_740_993  # 2^53 + 1
+        L = Ledger(); L.add([rec(1, big, 3)])
+        r = L.window(0, 10)
+        check("precision/no_float", r["notional_cents"] == big * 3, r)
+        check("precision/exact_type", isinstance(r["notional_cents"], int), type(r["notional_cents"]))
+
+    @group("outside")
+    def _outside():
+        L = Ledger(); L.add([rec(100, 100, 1)])
+        check("outside/above", L.window(1000, 2000)["count"] == 0, L.window(1000, 2000))
+        check("outside/below", L.window(0, 50)["count"] == 0, L.window(0, 50))
+
+    passed = sum(1 for _, ok, _ in results if ok)
+    for name, ok, detail in results:
+        print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  <- {detail}"))
+    for name, err in crashes:
+        print(f"CRASH group '{name}': {err}")
+    print(f"\n{passed}/{EXPECTED_TOTAL} assertions passed; "
+          f"{len(results)} executed, {EXPECTED_TOTAL - len(results)} not reached, "
+          f"{len(crashes)} group(s) crashed")
+    return 0 if passed == EXPECTED_TOTAL else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+"""Streaming trade ledger aggregator. Contains a real defect. Do not read any hidden tests.
+
+Contract
+--------
+A stream of trade records arrives out of order. `Ledger` must produce, for a query
+window [start_ms, end_ms) inclusive of start and exclusive of end, the aggregated
+notional and the volume-weighted average price (VWAP), and must be exact for
+integer-cent notionals.
+
+Records: {"ts_ms": int, "px_cents": int, "qty": int, "side": "B"|"S"}
+
+Aggregation rules
+-----------------
+1. notional_cents = sum(px_cents * qty) over records with start_ms <= ts_ms < end_ms
+2. volume        = sum(qty) over the same records
+3. vwap_cents    = notional_cents / volume, as a Fraction rounded HALF-EVEN to 4 dp
+4. only_buy_notional / only_sell_notional: same split by side
+5. Records may arrive in any order and `add` may be called after a query; queries must
+   reflect all records added so far and nothing else.
+6. Duplicate records (same ts_ms, px_cents, qty, side) within one add_call are counted
+   once per occurrence - the caller deduplicates upstream, so do not dedupe.
+
+The implementation below is believed to work but has at least one correctness defect on
+out-of-order or boundary input. Find it, fix it, and keep the public signatures unchanged.
+"""
+from fractions import Fraction
+
+
+class Ledger:
+    def __init__(self):
+        self._records = []
+
+    def add(self, records):
+        for r in records:
+            self._records.append((int(r["ts_ms"]), int(r["px_cents"]), int(r["qty"]),
+                                  r["side"]))
+
+    def window(self, start_ms, end_ms):
+        if end_ms <= start_ms:
+            return {"notional_cents": 0, "volume": 0, "vwap_cents": None,
+                    "only_buy_notional": 0, "only_sell_notional": 0, "count": 0}
+
+        lo, hi = sorted(self._records)[0][0], sorted(self._records)[-1][0]
+        sel = [r for r in self._records
+               if r[0] >= start_ms and r[0] <= end_ms]
+
+        notional = sum(px * q for _, px, q, _ in sel)
+        volume = sum(q for _, _, q, _ in sel)
+        buy = sum(px * q for _, px, q, s in sel if s == "B")
+        sell = sum(px * q for _, px, q, s in sel if s == "S")
+        vwap = None
+        if volume:
+            vwap = Fraction(notional, volume)
+        return {"notional_cents": notional, "volume": volume,
+                "vwap_cents": None if vwap is None else round_half_even(vwap, 4),
+                "only_buy_notional": buy, "only_sell_notional": sell, "count": len(sel)}
+
+
+def round_half_even(value, places):
+    """Round a Fraction to `places` decimals, ties to even, returning a Fraction."""
+    scale = 10 ** places
+    scaled = value * scale
+    n, d = scaled.numerator, scaled.denominator
+    floor = n // d
+    frac = n - floor * d
+    twice = 2 * frac
+    if twice > d:
+        floor += 1
+    elif twice == d and floor % 2 == 1:
+        floor += 1
+    return Fraction(floor, scale)
+#!/usr/bin/env bash
+# Launch BASE-GSQ-001 (Qwen4-35B-A3B GSQ-RCO IQ3_S, 262144 ctx, FP16 KV, MTP depth 2).
+#
+# Usage: launch.sh [gpu_index] [port] [ctx]
+#   launch.sh             -> GPU1, :18999, 262144  (the qualified baseline locus)
+#   BASE_GSQ_ALIAS=base-gsq-001-gpu0 launch.sh 0 18997
+#                          -> GPU0 with the same artifacts and settings, for matched
+#                            control runs after the dual-GSQ memory/PCIe smoke test
+#
+# Always launch through systemd-run with an explicit host-memory budget. A 4 GiB cgroup
+# silently OOM-kills this lane (see README).
+set -euo pipefail
+
+GPU="${1:-1}"
+PORT="${2:-18999}"
+CTX="${3:-262144}"
+BUDGET="${BASE_GSQ_MEMORY_MAX:-16G}"
+
+D=/home/joe/models/gsq-iq3
+BIN=/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server
+UNIT="base-gsq-001-gpu${GPU}-${PORT}"
+# Alias must match the consuming worker profile default_model, or requests fail.
+ALIAS="${BASE_GSQ_ALIAS:-gsq-iq3s-candidate}"
+
+if [ ! -x "$BIN" ]; then echo "missing engine binary: $BIN" >&2; exit 1; fi
+for f in "$D/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf" \
+         "$D/ngram/Qwen4-35B-A3B-ngram-BF16.gguf" \
+         "$D/mmproj-Qwen4-35B-A3B-BF16.gguf"; do
+  [ -f "$f" ] || { echo "missing artifact: $f" >&2; exit 1; }
+done
+
+exec systemd-run --user --unit="$UNIT" \
+  -p MemoryMax="$BUDGET" -p MemorySwapMax="$BUDGET" \
+  -E CUDA_VISIBLE_DEVICES="$GPU" \
+  "$BIN" \
+    -m "$D/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf" \
+    --ple "$D/ngram/Qwen4-35B-A3B-ngram-BF16.gguf" \
+    --mmproj "$D/mmproj-Qwen4-35B-A3B-BF16.gguf" \
+    --alias "$ALIAS" \
+    --host 127.0.0.1 --port "$PORT" \
+    -ngl 999 --device CUDA0 --split-mode none \
+    --ctx-size "$CTX" --cache-type-k f16 --cache-type-v f16 --flash-attn on \
+    --parallel 1 --batch-size 2048 --ubatch-size 512 \
+    --load-mode mmap --lazy-mode on \
+    --fit off --no-context-shift --jinja \
+    --reasoning-effort xhigh \
+    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
+    --repeat-penalty 1.0 --repeat-last-n 64 \
+    --image-min-tokens 1024 \
+    --spec-type draft-mtp --spec-draft-n-max 2
+#!/usr/bin/env bash
+# Restore the IQ4_XS reference lane on GPU0 (:18997). Companion to BASE-GSQ-001.
+# The unit file is version-controlled at ~/.config/systemd/user/qwen4-lane-gpu0-nvme.service,
+# so rollback is a unit start, not a rebuild.
+set -euo pipefail
+UNIT=qwen4-lane-gpu0-nvme.service
+
+systemctl --user daemon-reload
+systemctl --user enable --now "$UNIT"
+sleep 5
+for i in $(seq 1 60); do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 4 http://127.0.0.1:18997/health || true)
+  [ "$code" = "200" ] && { echo "IQ4_XS rollback lane healthy on :18997 after ${i}s"; exit 0; }
+  sleep 2
+done
+echo "rollback lane did not become healthy; inspect: journalctl --user -u $UNIT -n 80" >&2
+exit 1
+#!/usr/bin/env bash
+# Entry point for BASE-GSQ-001 verification. Thin wrapper: the logic lives in verify.py so
+# that no parsed value is ever handed to a shell (the previous version built shell
+# assignments from Python %r output and eval'd them, which is not quoting).
+#
+# Usage:
+#   verify.sh                  all checks except artifact hashes -> PARTIAL at best
+#   verify.sh --rehash         everything, including the 57 GB of artifacts -> PASS possible
+#   verify.sh 18997            another port
+#   verify.sh 18997 --rehash
+#
+# Exit codes: 0 PASS, 2 PARTIAL, 1 FAIL.
+#
+# --rehash is opt-in because a full read perturbs NVMe and page cache and contaminates the
+# latency and disk-read measurements of any qualification running at the same time.
+set -uo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$HERE/verify.py" "$@"
+/Users/rosalandgroves/codex-review/r2/inputs/rollback.sh
+/Users/rosalandgroves/codex-review/r2/inputs/ENG05_hidden_test.py
+/Users/rosalandgroves/codex-review/r2/inputs/verify.py
+/Users/rosalandgroves/codex-review/r2/inputs/manifest.json
+/Users/rosalandgroves/codex-review/r2/inputs/ENG05_ledger.py
+/Users/rosalandgroves/codex-review/r2/inputs/README.md
+/Users/rosalandgroves/codex-review/r2/inputs/verify.sh
+/Users/rosalandgroves/codex-review/r2/inputs/MANIFEST.sha256
+/Users/rosalandgroves/codex-review/r2/inputs/launch.sh
+/Users/rosalandgroves/codex-review/r2/taskB.log
+
+web search: 
+web search: https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md
+exec
+/bin/zsh -lc "python3 -B -c 'from pathlib import Path; import hashlib; [(print(p, \"MISSING\" if not Path(p).is_file() else (\"OK\" if hashlib.sha256(Path(p).read_bytes()).hexdigest()==h else \"MISMATCH\"))) for h,p in (line.split(None,1) for line in Path(\"MANIFEST.sha256\").read_text().splitlines())]'" in /Users/rosalandgroves/codex-review/r2/inputs
+ succeeded in 0ms:
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-cJTZfO92' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-3438gwqB' (errno=Operation not permitted)
+manifest.json OK
+launch.sh OK
+verify.sh OK
+verify.py OK
+rollback.sh OK
+README.md OK
+units/qwen4-lane-gpu0-nvme.service MISSING
+units/qwenguard-gpu1.service MISSING
+units/lane-gsq-iq3s.sh MISSING
+
+web search: 
+web search: https://raw.githubusercontent.com/ggml-org/llama.cpp/72a780e6a6b5e64aee96379f67765760003d7948/tools/server/README.md
+codex
+The six supplied files match their checksums, but all three listed `units/` files are missing. The verifier still leaves the GPU/environment unchecked and can select a PID without proving it owns the socket. I’ll test those paths and the grader with in-memory fixtures.
+web search: 
+web search: https://raw.githubusercontent.com/ggml-org/llama.cpp/72a780e6a6b5e64aee96379f67765760003d7948/tools/server/server-task.cpp
+exec
+/bin/zsh -lc 'nl -ba verify.py && nl -ba ENG05_hidden_test.py && nl -ba rollback.sh && nl -ba launch.sh' in /Users/rosalandgroves/codex-review/r2/inputs
+ succeeded in 0ms:
+     1	#!/usr/bin/env python3
+     2	"""Verify a live lane against BASE-GSQ-001's manifest.
+     3	
+     4	Design rules learned from independent review (Codex, 2026-12-07):
+     5	  - verify the SERVING process, not just files on disk: a correct binary on disk with a
+     6	    different process running passes a naive check. Resolve the pid from the listening
+     7	    port, hash /proc/<pid>/exe, and read /proc/<pid>/cmdline.
+     8	  - verify argv, because effective behaviour is argv-dependent (KV type, flash attention,
+     9	    MTP depth, batch, penalties, split mode, GPU). /props alone cannot show these.
+    10	  - never claim PASS when hashes were skipped: an unqualified PASS on same-size
+    11	    corruption is worse than no check.
+    12	  - no shell eval of parsed values.
+    13	  - the manifest is the single source of truth, so the verifier cannot drift from it.
+    14	
+    15	Usage:
+    16	    verify.py [port] [--rehash] [--pid PID]
+    17	Exit: 0 PASS, 2 PARTIAL (artifact hashes not verified), 1 FAIL
+    18	"""
+    19	import argparse
+    20	import hashlib
+    21	import json
+    22	import os
+    23	import socket
+    24	import subprocess
+    25	import sys
+    26	import urllib.request
+    27	
+    28	HERE = os.path.dirname(os.path.abspath(__file__))
+    29	MANIFEST = os.path.join(HERE, "manifest.json")
+    30	
+    31	
+    32	def sh(cmd):
+    33	    return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
+    34	
+    35	
+    36	def sha256(path, limit=None):
+    37	    h = hashlib.sha256()
+    38	    with open(path, "rb") as f:
+    39	        remaining = limit
+    40	        while True:
+    41	            n = 4 << 20 if remaining is None else min(4 << 20, remaining)
+    42	            if n <= 0:
+    43	                break
+    44	            b = f.read(n)
+    45	            if not b:
+    46	                break
+    47	            h.update(b)
+    48	            if remaining is not None:
+    49	                remaining -= len(b)
+    50	    return h.hexdigest()
+    51	
+    52	
+    53	def pid_for_port(port):
+    54	    ss = sh("ss -lntpH 2>/dev/null")
+    55	    for line in ss.splitlines():
+    56	        if f":{port} " in line and "pid=" in line:
+    57	            try:
+    58	                return int(line.split("pid=")[1].split(",")[0])
+    59	            except (IndexError, ValueError):
+    60	                continue
+    61	    # fall back: any llama-server whose cmdline names this port
+    62	    out = sh("pgrep -a llama-server")
+    63	    for line in out.splitlines():
+    64	        if f"--port {port}" in line:
+    65	            return int(line.split()[0])
+    66	    return None
+    67	
+    68	
+    69	def cmdline(pid):
+    70	    try:
+    71	        with open(f"/proc/{pid}/cmdline", "rb") as f:
+    72	            return [a.decode("utf-8", "replace") for a in f.read().split(b"\0") if a]
+    73	    except OSError:
+    74	        return []
+    75	
+    76	
+    77	def argv_value(argv, flag):
+    78	    """Return the token following `flag`, or None. Handles --flag=value."""
+    79	    for i, a in enumerate(argv):
+    80	        if a == flag:
+    81	            return argv[i + 1] if i + 1 < len(argv) else None
+    82	        if a.startswith(flag + "="):
+    83	            return a.split("=", 1)[1]
+    84	    return None
+    85	
+    86	
+    87	def cgroup_memory_max(pid):
+    88	    try:
+    89	        with open(f"/proc/{pid}/cgroup") as f:
+    90	            rel = f.read().strip().split("::", 1)[-1]
+    91	    except OSError:
+    92	        return None
+    93	    for base in ("/sys/fs/cgroup",):
+    94	        p = os.path.join(base, rel.lstrip("/"), "memory.max")
+    95	        if os.path.exists(p):
+    96	            try:
+    97	                return open(p).read().strip()
+    98	            except OSError:
+    99	                return None
+   100	    return None
+   101	
+   102	
+   103	def props(port):
+   104	    try:
+   105	        with urllib.request.urlopen(f"http://127.0.0.1:{port}/props", timeout=8) as r:
+   106	            return json.loads(r.read())
+   107	    except Exception:
+   108	        return None
+   109	
+   110	
+   111	def main():
+   112	    ap = argparse.ArgumentParser()
+   113	    ap.add_argument("port", nargs="?", type=int, default=18999)
+   114	    ap.add_argument("--rehash", action="store_true")
+   115	    ap.add_argument("--pid", type=int, default=None)
+   116	    ap.add_argument("--allow-pid-mismatch", action="store_true",
+   117	                    help="verify a lane whose binary is not the manifest binary (experiments)")
+   118	    a = ap.parse_args()
+   119	
+   120	    m = json.load(open(MANIFEST))
+   121	    results = []   # (name, status, detail) status in PASS/FAIL/SKIP/WARN
+   122	
+   123	    def chk(name, ok, detail=""):
+   124	        results.append((name, "PASS" if ok else "FAIL", detail))
+   125	
+   126	    # ---- 1. artifacts -------------------------------------------------------
+   127	    for key, spec in m["model"]["files"].items():
+   128	        path, want_bytes = spec["path"], spec["bytes"]
+   129	        if not os.path.exists(path):
+   130	            chk(f"{key}.exists", False, path)
+   131	            continue
+   132	        got = os.path.getsize(path)
+   133	        chk(f"{key}.size", got == want_bytes, f"{got} vs {want_bytes}")
+   134	        if a.rehash:
+   135	            got_sha = sha256(path)
+   136	            chk(f"{key}.sha256", got_sha == spec["sha256"], got_sha[:16] + "…")
+   137	        else:
+   138	            results.append((f"{key}.sha256", "SKIP", spec["sha256"][:16] + "… (use --rehash)"))
+   139	
+   140	    # ---- 2. serving process identity ---------------------------------------
+   141	    pid = a.pid or pid_for_port(a.port)
+   142	    if not pid or not os.path.exists(f"/proc/{pid}"):
+   143	        chk("serving.pid", False, f"no listener resolved for :{a.port}")
+   144	        argv = []
+   145	    else:
+   146	        results.append(("serving.pid", "PASS", str(pid)))
+   147	        try:
+   148	            exe = os.path.realpath(f"/proc/{pid}/exe")
+   149	        except OSError:
+   150	            exe = None
+   151	        want_bin = m["runtime"]["binary"]["sha256"]
+   152	        if not exe:
+   153	            chk("serving.exe", False, "cannot read /proc/<pid>/exe (permission)")
+   154	        elif a.allow_pid_mismatch:
+   155	            results.append(("serving.exe", "WARN",
+   156	                            f"{exe} sha {sha256(exe)[:16]}… (mismatch allowed)"))
+   157	        else:
+   158	            got = sha256(exe)
+   159	            chk("serving.exe.sha256", got == want_bin, f"{exe} -> {got[:16]}… vs {want_bin[:16]}…")
+   160	        argv = cmdline(pid)
+   161	        chk("serving.argv.present", bool(argv), f"{len(argv)} tokens")
+   162	
+   163	    # ---- 3. argv contract ---------------------------------------------------
+   164	    if argv:
+   165	        eff = m["configuration"]
+   166	        runtime = m["runtime"]
+   167	        expect = [
+   168	            ("model", argv_value(argv, "-m"), m["model"]["files"]["foundation"]["path"]),
+   169	            ("ple", argv_value(argv, "--ple"), m["model"]["files"]["engram_ple"]["path"]),
+   170	            ("mmproj", argv_value(argv, "--mmproj"), m["model"]["files"]["mmproj"]["path"]),
+   171	            ("ctx", argv_value(argv, "--ctx-size"), str(eff["context"])),
+   172	            ("cache_k", argv_value(argv, "--cache-type-k"), "f16"),
+   173	            ("cache_v", argv_value(argv, "--cache-type-v"), "f16"),
+   174	            ("flash_attn", argv_value(argv, "--flash-attn"), "on"),
+   175	            ("spec_type", argv_value(argv, "--spec-type"), eff["mtp"]["type"]),
+   176	            ("spec_depth", argv_value(argv, "--spec-draft-n-max"), str(eff["mtp"]["depth"])),
+   177	            ("batch", argv_value(argv, "--batch-size"), str(eff["batch"])),
+   178	            ("ubatch", argv_value(argv, "--ubatch-size"), str(eff["micro_batch"])),
+   179	            ("parallel", argv_value(argv, "--parallel"), str(eff["slots"])),
+   180	            ("split_mode", argv_value(argv, "--split-mode"), "none"),
+   181	            ("ngl", argv_value(argv, "-ngl"), "999"),
+   182	        ]
+   183	        if eff.get("lora"):
+   184	            expect.append(("lora", argv_value(argv, "--lora"), str(eff["lora"])))
+   185	        for name, got, want in expect:
+   186	            chk(f"argv.{name}", got == want, f"{got!r} vs {want!r}")
+   187	
+   188	        # penalties must be explicit: a rebuild that changes a default must not silently
+   189	        # change sampling. Absent flag is a WARN on the frozen lane, FAIL on a relaunch.
+   190	        rp = argv_value(argv, "--repeat-penalty")
+   191	        rln = argv_value(argv, "--repeat-last-n")
+   192	        results.append(("argv.repeat_penalty",
+   193	                        "PASS" if rp else "WARN",
+   194	                        rp or "not passed; relying on build default (this build: 1.00)"))
+   195	        results.append(("argv.repeat_last_n",
+   196	                        "PASS" if rln else "WARN",
+   197	                        rln or "not passed; relying on build default (64)"))
+   198	
+   199	        mm = cgroup_memory_max(pid) if pid else None
+   200	        results.append(("cgroup.memory_max", "PASS" if mm else "WARN",
+   201	                        mm or "unreadable"))
+   202	
+   203	    # ---- 4. live sampler contract ------------------------------------------
+   204	    p = props(a.port)
+   205	    if not p:
+   206	        chk("props.reachable", False, f"no /props on :{a.port}")
+   207	    else:
+   208	        g = p.get("default_generation_settings") or {}
+   209	        prm = g.get("params") or g
+   210	        expect_props = [
+   211	            ("model_path", p.get("model_path"), m["model"]["files"]["foundation"]["path"]),
+   212	            ("n_ctx", g.get("n_ctx"), m["configuration"]["context"]),
+   213	        ]
+   214	        for name, got, want in expect_props:
+   215	            chk(f"props.{name}", got == want, f"{got!r} vs {want!r}")
+   216	        s = m["configuration"]["sampling"]
+   217	        for name, want, tol in (("temperature", s["temperature"], 1e-6),
+   218	                                ("top_p", s["top_p"], 1e-6),
+   219	                                ("top_k", s["top_k"], 0),
+   220	                                ("min_p", s["min_p"], 1e-6)):
+   221	            got = prm.get(name)
+   222	            ok = isinstance(got, (int, float)) and abs(float(got) - float(want)) <= tol
+   223	            chk(f"props.{name}", ok, f"{got!r} vs {want!r}")
+   224	        pen = m["configuration"]["penalties"]
+   225	        for name in ("presence_penalty", "frequency_penalty", "repeat_penalty"):
+   226	            got = prm.get(name)
+   227	            ok = isinstance(got, (int, float)) and abs(float(got) - float(pen[name])) <= 1e-6
+   228	            chk(f"props.{name}", ok, f"{got!r} vs {pen[name]!r}")
+   229	
+   230	    # ---- verdict ------------------------------------------------------------
+   231	    width = max(len(n) for n, _, _ in results)
+   232	    for name, status, detail in results:
+   233	        print(f"{name:<{width}}  {status:<4}  {detail}")
+   234	    fails = [r for r in results if r[1] == "FAIL"]
+   235	    skips = [r for r in results if r[1] == "SKIP"]
+   236	    warns = [r for r in results if r[1] == "WARN"]
+   237	    print()
+   238	    if fails:
+   239	        print(f"RESULT: FAIL  ({len(fails)} checks failed, {len(warns)} warnings)")
+   240	        return 1
+   241	    if skips:
+   242	        print(f"RESULT: PARTIAL  artifact hashes not verified ({len(skips)}); "
+   243	              f"re-run with --rehash for a full verdict. {len(warns)} warnings")
+   244	        return 2
+   245	    print(f"RESULT: PASS  (all checks verified, {len(warns)} warnings)")
+   246	    return 0
+   247	
+   248	
+   249	if __name__ == "__main__":
+   250	    sys.exit(main())
+     1	"""Hidden acceptance tests for ENG05. Graded by the supervisor; not shown to the worker.
+     2	
+     3	Expected values are computed from the contract arithmetic inline (exact integers and
+     4	Fractions), never by importing the module under test.
+     5	
+     6	    WORKER_WS=<workspace> python3 test_ledger_hidden.py
+     7	
+     8	Grading rules (revised after independent review, 2026-12-07):
+     9	  - the denominator is FIXED, so a crash cannot masquerade as a smaller test count;
+    10	  - each group is isolated, so one exception does not hide the rest of the evidence;
+    11	  - fourth-decimal ties are present, because without them a HALF-UP implementation passes
+    12	    a HALF-EVEN contract (the first version of this suite could not tell them apart).
+    13	"""
+    14	import importlib.util
+    15	import os
+    16	import sys
+    17	from fractions import Fraction
+    18	
+    19	WS = os.environ.get("WORKER_WS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    20	TARGET = os.path.join(WS, "ledger.py")
+    21	
+    22	EXPECTED_TOTAL = 27
+    23	results = []
+    24	crashes = []
+    25	
+    26	
+    27	def check(name: str, cond, detail: object = "") -> None:
+    28	    results.append((name, bool(cond), detail))
+    29	
+    30	
+    31	def group(name):
+    32	    """Run one test group; an exception is recorded against that group only."""
+    33	    def deco(fn):
+    34	        try:
+    35	            fn()
+    36	        except Exception as e:
+    37	            crashes.append((name, f"{e.__class__.__name__}: {e}"))
+    38	        return fn
+    39	    return deco
+    40	
+    41	
+    42	def load():
+    43	    spec = importlib.util.spec_from_file_location("ledger_under_test", TARGET)
+    44	    mod = importlib.util.module_from_spec(spec)
+    45	    spec.loader.exec_module(mod)
+    46	    return mod
+    47	
+    48	
+    49	def rec(ts, px, qty, side="B"):
+    50	    return {"ts_ms": ts, "px_cents": px, "qty": qty, "side": side}
+    51	
+    52	
+    53	def main():
+    54	    if not os.path.exists(TARGET):
+    55	        print(f"missing {TARGET}")
+    56	        return 1
+    57	    try:
+    58	        m = load()
+    59	    except Exception as e:
+    60	        print(f"FAIL import: {e.__class__.__name__}: {e}")
+    61	        print(f"\n0/{EXPECTED_TOTAL} assertions passed (module does not import)")
+    62	        return 1
+    63	    Ledger = m.Ledger
+    64	
+    65	    @group("empty")
+    66	    def _empty():
+    67	        L = Ledger()
+    68	        r = L.window(0, 1000)
+    69	        check("empty/no_exception", r["notional_cents"] == 0 and r["volume"] == 0, r)
+    70	        check("empty/vwap_none", r["vwap_cents"] is None, r)
+    71	        check("empty/count_zero", r["count"] == 0, r)
+    72	
+    73	    @group("boundary")
+    74	    def _boundary():
+    75	        L = Ledger()
+    76	        L.add([rec(100, 5000, 10), rec(200, 5100, 5), rec(300, 4900, 7)])
+    77	        r = L.window(100, 200)
+    78	        check("boundary/end_exclusive_count", r["count"] == 1, r)
+    79	        check("boundary/end_exclusive_notional", r["notional_cents"] == 50000, r)
+    80	        check("boundary/start_inclusive", r["volume"] == 10, r)
+    81	        L2 = Ledger()
+    82	        L2.add([rec(1000, 100, 1), rec(2000, 200, 1)])
+    83	        r2 = L2.window(1000, 2000)
+    84	        check("boundary/exact_end_excluded", r2["count"] == 1 and r2["notional_cents"] == 100, r2)
+    85	
+    86	    @group("order")
+    87	    def _order():
+    88	        a = Ledger(); a.add([rec(100, 5000, 10), rec(300, 4900, 7), rec(200, 5100, 5)])
+    89	        b = Ledger(); b.add([rec(200, 5100, 5)]); b.add([rec(100, 5000, 10)]); b.add([rec(300, 4900, 7)])
+    90	        ra, rb = a.window(100, 400), b.window(100, 400)
+    91	        check("order/invariant_notional", ra["notional_cents"] == rb["notional_cents"], (ra, rb))
+    92	        check("order/expected_notional",
+    93	              ra["notional_cents"] == 5000 * 10 + 5100 * 5 + 4900 * 7, ra)
+    94	
+    95	    @group("incremental")
+    96	    def _incremental():
+    97	        L = Ledger()
+    98	        L.add([rec(100, 1000, 2)])
+    99	        first = L.window(0, 500)
+   100	        L.add([rec(200, 3000, 3)])
+   101	        second = L.window(0, 500)
+   102	        check("incremental/first_snapshot", first["notional_cents"] == 2000, first)
+   103	        check("incremental/second_snapshot", second["notional_cents"] == 2000 + 9000, second)
+   104	
+   105	    @group("vwap")
+   106	    def _vwap():
+   107	        L = Ledger(); L.add([rec(10, 100, 3), rec(20, 101, 3)])
+   108	        # 603/6 = 100.5 exactly
+   109	        check("vwap/exact", L.window(0, 100)["vwap_cents"] == Fraction(1005, 10), L.window(0, 100))
+   110	        L = Ledger(); L.add([rec(0, 100, 1), rec(1, 101, 2)])
+   111	        # 302/3 = 100.6666... -> 100.6667
+   112	        check("vwap/rounds_up", L.window(0, 10)["vwap_cents"] == Fraction(1006667, 10000),
+   113	              L.window(0, 10))
+   114	        L = Ledger(); L.add([rec(0, 100, 1), rec(1, 100, 1), rec(2, 101, 1), rec(3, 101, 1)])
+   115	        # 402/4 = 100.5 exact, no rounding needed
+   116	        check("vwap/half_exact", L.window(0, 10)["vwap_cents"] == Fraction(1005, 10),
+   117	              L.window(0, 10))
+   118	
+   119	    @group("ties")
+   120	    def _ties():
+   121	        # 2,000,001 / 20,000 = 100.00005 exactly. The 4th-decimal tie lands on 0 (EVEN), so
+   122	        # HALF-EVEN keeps 100.0000 while HALF-UP wrongly produces 100.0001.
+   123	        L = Ledger(); L.add([rec(0, 100, 19999), rec(1, 101, 1)])
+   124	        r = L.window(0, 10)
+   125	        check("ties/half_even_to_even", r["vwap_cents"] == Fraction(1000000, 10000), r)
+   126	        check("ties/half_even_not_half_up", r["vwap_cents"] != Fraction(1000001, 10000), r)
+   127	        # 2,000,003 / 20,000 = 100.00015: tie on 1 (ODD) rounds UP to 100.0002.
+   128	        L = Ledger(); L.add([rec(0, 100, 19999), rec(1, 103, 1)])
+   129	        r = L.window(0, 10)
+   130	        check("ties/half_even_from_odd", r["vwap_cents"] == Fraction(1000002, 10000), r)
+   131	
+   132	    @group("side")
+   133	    def _side():
+   134	        L = Ledger()
+   135	        L.add([rec(1, 100, 2, "B"), rec(2, 200, 3, "S"), rec(3, 300, 1, "B")])
+   136	        r = L.window(0, 10)
+   137	        check("side/buy", r["only_buy_notional"] == 100 * 2 + 300 * 1, r)
+   138	        check("side/sell", r["only_sell_notional"] == 200 * 3, r)
+   139	        check("side/sum", r["only_buy_notional"] + r["only_sell_notional"] == r["notional_cents"], r)
+   140	
+   141	    @group("degenerate")
+   142	    def _degenerate():
+   143	        L = Ledger(); L.add([rec(5, 100, 1)])
+   144	        check("degenerate/equal_bounds", L.window(5, 5)["count"] == 0, L.window(5, 5))
+   145	        check("degenerate/inverted", L.window(9, 1)["count"] == 0, L.window(9, 1))
+   146	
+   147	    @group("dupes")
+   148	    def _dupes():
+   149	        L = Ledger(); L.add([rec(1, 100, 1), rec(1, 100, 1)])
+   150	        r = L.window(0, 10)
+   151	        check("dupes/counted", r["count"] == 2 and r["volume"] == 2, r)
+   152	
+   153	    @group("precision")
+   154	    def _precision():
+   155	        big = 9_007_199_254_740_993  # 2^53 + 1
+   156	        L = Ledger(); L.add([rec(1, big, 3)])
+   157	        r = L.window(0, 10)
+   158	        check("precision/no_float", r["notional_cents"] == big * 3, r)
+   159	        check("precision/exact_type", isinstance(r["notional_cents"], int), type(r["notional_cents"]))
+   160	
+   161	    @group("outside")
+   162	    def _outside():
+   163	        L = Ledger(); L.add([rec(100, 100, 1)])
+   164	        check("outside/above", L.window(1000, 2000)["count"] == 0, L.window(1000, 2000))
+   165	        check("outside/below", L.window(0, 50)["count"] == 0, L.window(0, 50))
+   166	
+   167	    passed = sum(1 for _, ok, _ in results if ok)
+   168	    for name, ok, detail in results:
+   169	        print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  <- {detail}"))
+   170	    for name, err in crashes:
+   171	        print(f"CRASH group '{name}': {err}")
+   172	    print(f"\n{passed}/{EXPECTED_TOTAL} assertions passed; "
+   173	          f"{len(results)} executed, {EXPECTED_TOTAL - len(results)} not reached, "
+   174	          f"{len(crashes)} group(s) crashed")
+   175	    return 0 if passed == EXPECTED_TOTAL else 1
+   176	
+   177	
+   178	if __name__ == "__main__":
+   179	    sys.exit(main())
+     1	#!/usr/bin/env bash
+     2	# Restore the IQ4_XS reference lane on GPU0 (:18997). Companion to BASE-GSQ-001.
+     3	# The unit file is version-controlled at ~/.config/systemd/user/qwen4-lane-gpu0-nvme.service,
+     4	# so rollback is a unit start, not a rebuild.
+     5	set -euo pipefail
+     6	UNIT=qwen4-lane-gpu0-nvme.service
+     7	
+     8	systemctl --user daemon-reload
+     9	systemctl --user enable --now "$UNIT"
+    10	sleep 5
+    11	for i in $(seq 1 60); do
+    12	  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 4 http://127.0.0.1:18997/health || true)
+    13	  [ "$code" = "200" ] && { echo "IQ4_XS rollback lane healthy on :18997 after ${i}s"; exit 0; }
+    14	  sleep 2
+    15	done
+    16	echo "rollback lane did not become healthy; inspect: journalctl --user -u $UNIT -n 80" >&2
+    17	exit 1
+     1	#!/usr/bin/env bash
+     2	# Launch BASE-GSQ-001 (Qwen4-35B-A3B GSQ-RCO IQ3_S, 262144 ctx, FP16 KV, MTP depth 2).
+     3	#
+     4	# Usage: launch.sh [gpu_index] [port] [ctx]
+     5	#   launch.sh             -> GPU1, :18999, 262144  (the qualified baseline locus)
+     6	#   BASE_GSQ_ALIAS=base-gsq-001-gpu0 launch.sh 0 18997
+     7	#                          -> GPU0 with the same artifacts and settings, for matched
+     8	#                            control runs after the dual-GSQ memory/PCIe smoke test
+     9	#
+    10	# Always launch through systemd-run with an explicit host-memory budget. A 4 GiB cgroup
+    11	# silently OOM-kills this lane (see README).
+    12	set -euo pipefail
+    13	
+    14	GPU="${1:-1}"
+    15	PORT="${2:-18999}"
+    16	CTX="${3:-262144}"
+    17	BUDGET="${BASE_GSQ_MEMORY_MAX:-16G}"
+    18	
+    19	D=/home/joe/models/gsq-iq3
+    20	BIN=/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server
+    21	UNIT="base-gsq-001-gpu${GPU}-${PORT}"
+    22	# Alias must match the consuming worker profile default_model, or requests fail.
+    23	ALIAS="${BASE_GSQ_ALIAS:-gsq-iq3s-candidate}"
+    24	
+    25	if [ ! -x "$BIN" ]; then echo "missing engine binary: $BIN" >&2; exit 1; fi
+    26	for f in "$D/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf" \
+    27	         "$D/ngram/Qwen4-35B-A3B-ngram-BF16.gguf" \
+    28	         "$D/mmproj-Qwen4-35B-A3B-BF16.gguf"; do
+    29	  [ -f "$f" ] || { echo "missing artifact: $f" >&2; exit 1; }
+    30	done
+    31	
+    32	exec systemd-run --user --unit="$UNIT" \
+    33	  -p MemoryMax="$BUDGET" -p MemorySwapMax="$BUDGET" \
+    34	  -E CUDA_VISIBLE_DEVICES="$GPU" \
+    35	  "$BIN" \
+    36	    -m "$D/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf" \
+    37	    --ple "$D/ngram/Qwen4-35B-A3B-ngram-BF16.gguf" \
+    38	    --mmproj "$D/mmproj-Qwen4-35B-A3B-BF16.gguf" \
+    39	    --alias "$ALIAS" \
+    40	    --host 127.0.0.1 --port "$PORT" \
+    41	    -ngl 999 --device CUDA0 --split-mode none \
+    42	    --ctx-size "$CTX" --cache-type-k f16 --cache-type-v f16 --flash-attn on \
+    43	    --parallel 1 --batch-size 2048 --ubatch-size 512 \
+    44	    --load-mode mmap --lazy-mode on \
+    45	    --fit off --no-context-shift --jinja \
+    46	    --reasoning-effort xhigh \
+    47	    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
+    48	    --repeat-penalty 1.0 --repeat-last-n 64 \
+    49	    --image-min-tokens 1024 \
+    50	    --spec-type draft-mtp --spec-draft-n-max 2
+
+exec
+/bin/zsh -lc "python3 -B -c 'import types, pathlib, contextlib, io, sys
+from unittest.mock import patch
+def module(name, path):
+ m=types.ModuleType(name); m.__file__=str(pathlib.Path(path).resolve()); exec(compile(pathlib.Path(path).read_text(),path,\"exec\"),m.__dict__); return m
+src=pathlib.Path(\"ENG05_ledger.py\").read_text()
+fixed=src.replace(\"        lo, hi = sorted(self._records)[0][0], sorted(self._records)[-1][0]\\n\",\"\").replace(\"r[0] <= end_ms\",\"r[0] < end_ms\")
+for label,s in [(\"correct\",fixed),(\"wrong ceiling except ties\",fixed.replace(\"if twice > d:\", \"if frac and twice "'!= d:"))]:
+ m=types.ModuleType("candidate"); exec(s,m.__dict__)
+ t=module("grader","ENG05_hidden_test.py"); t.TARGET=__file__ if "__file__" in globals() else "ENG05_ledger.py"; t.TARGET="ENG05_ledger.py"; t.load=lambda:m
+ out=io.StringIO()
+ with contextlib.redirect_stdout(out): rc=t.main()
+ print(label,rc,out.getvalue().splitlines()[-1])
+ if label.startswith("wrong"):
+  from fractions import Fraction
+  print("wrong round(100.00001,4) =",m.round_half_even(Fraction(10000001,100000),4))
+v=module("verifier","verify.py")
+print("duplicate first-value:",v.argv_value(["--batch-size","2048","--batch-size","1"],"--batch-size"))
+v.sh=lambda s: "" if s.startswith("ss ") else "10 llama-server --port 189990'"\\n11 llama-server --port 18999\"
+print(\"fallback prefix wrong PID:\",v.pid_for_port(18999))
+import json
+m=json.loads(pathlib.Path(\"manifest.json\").read_text())
+paths={s[\"path\"]:s for s in m[\"model\"][\"files\"].values()}
+argv=[\"llama-server\"]+m[\"runtime\"][\"argv\"]+[\"--repeat-penalty\",\"1.0\",\"--repeat-last-n\",\"64\"]
+p={\"model_path\":paths[next(iter(paths))][\"path\"],\"default_generation_settings\":{\"n_ctx\":262144,\"params\":dict(m[\"configuration\"][\"sampling\"],**m[\"configuration\"][\"penalties\"])}}
+for label,extra,mm,wrongbin in [
+ (\"unchecked GPU/env + LoRA\",[\"--device\",\"CUDA1\",\"--lora\",\"unapproved.gguf\"],\"17179869184\",False),
+ (\"duplicate batch\",[\"--batch-size\",\"1\"],\"17179869184\",False),
+ (\"4GiB nested limit\",[],\"4294967296\",False),
+ (\"unreadable cgroup\",[],None,False),
+ (\"allow different binary\",[],\"max\",True)]:
+ v.cmdline=lambda pid:argv+extra
+ v.pid_for_port=lambda port:123
+ v.props=lambda port:p
+ v.cgroup_memory_max=lambda pid:mm
+ v.sha256=lambda path: paths[path][\"sha256\"] if path in paths else (\"wronghash\" if wrongbin else m[\"runtime\"][\"binary\"][\"sha256\"])
+ args=[\"verify.py\",\"--rehash\"]+([\"--allow-pid-mismatch\"] if wrongbin else [])
+ out=io.StringIO()
+ with patch.object(sys,\"argv\",args),patch.object(v.os.path,\"exists\",return_value=True),patch.object(v.os.path,\"getsize\",side_effect=lambda path:paths[path][\"bytes\"]),contextlib.redirect_stdout(out):
+  rc=v.main()
+ print(label,rc,out.getvalue().splitlines()[-1])
+'" in /Users/rosalandgroves/codex-review/r2/inputs
+ succeeded in 0ms:
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-LjJ1m6zA' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-z2S0pZfN' (errno=Operation not permitted)
+correct 0 27/27 assertions passed; 27 executed, 0 not reached, 0 group(s) crashed
+wrong ceiling except ties 0 27/27 assertions passed; 27 executed, 0 not reached, 0 group(s) crashed
+wrong round(100.00001,4) = 1000001/10000
+duplicate first-value: 2048
+fallback prefix wrong PID: 10
+unchecked GPU/env + LoRA 0 RESULT: PASS  (all checks verified, 0 warnings)
+duplicate batch 0 RESULT: PASS  (all checks verified, 0 warnings)
+4GiB nested limit 0 RESULT: PASS  (all checks verified, 0 warnings)
+unreadable cgroup 0 RESULT: PASS  (all checks verified, 1 warnings)
+allow different binary 0 RESULT: PASS  (all checks verified, 1 warnings)
+
+web search: 
+web search: 'reasoning_budget'
+web search: 
+web search: https://raw.githubusercontent.com/ggml-org/llama.cpp/72a780e6a6b5e64aee96379f67765760003d7948/tools/server/server-schema.cpp
+web search: 
+web search: https://raw.githubusercontent.com/ggml-org/llama.cpp/72a780e6a6b5e64aee96379f67765760003d7948/tools/server/server-schema.h
+web search: 
+web search: llama.cpp "reasoning_budget_tokens" server ...
+codex
+**JOB 1**
+
+1. **BLOCKER — checksum set incomplete.** Recomputed all entries in [MANIFEST.sha256](/Users/rosalandgroves/codex-review/r2/inputs/MANIFEST.sha256): six supplied files are **OK**, including `launch.sh = c492e211…`. These three entries are **MISSING**:
+   - `units/qwen4-lane-gpu0-nvme.service`
+   - `units/qwenguard-gpu1.service`
+   - `units/lane-gsq-iq3s.sh`
+
+   Minimal fix: include the exact archived files and rerun all nine checks.
+
+2. **MAJOR — GPU/environment and configuration omissions still permit PASS.** [verify.py:167](/Users/rosalandgroves/codex-review/r2/inputs/verify.py:167) never checks `--device`, `/proc/PID/environ`, or `manifest.json:runtime.env.CUDA_VISIBLE_DEVICES`. It also permits LoRA when `configuration.lora=null`. A correct argv subset with `CUDA_VISIBLE_DEVICES=0` instead of `1`, or an added adapter, passes. Minimal fix: verify device selection, environment, physical GPU UUID/process allocation, and reject unapproved configuration additions.
+
+3. **MAJOR — PID need not own the queried socket.** `verify.py:pid_for_port` falls back to argv substring matching; `--port 189990` matches requested `18999`. Two processes advertising the same port on different addresses/namespaces also defeat it. `main:141` trusts arbitrary `--pid`, while `/props` is fetched independently. Minimal fix: require unique ownership of the exact `127.0.0.1:port` listening socket; validate supplied PIDs against it; remove the fallback. An exact executable hash excludes a different executable build absent collision, but does not establish matching shared libraries/backend or socket ownership.
+
+4. **MAJOR — duplicate flags and warnings yield false PASS.** `verify.py:argv_value` returns the first occurrence: `--batch-size 2048 --batch-size 1` passes inspection. Repeat flags are checked only for presence (`190–197`); `repeat_last_n` is absent from live checks. `--allow-pid-mismatch` bypasses the executable hash yet permits exit 0 (`154–156,245–246`). Minimal fix: parse effective semantics, including aliases; collect repeatable flags such as `--ple`; compare actual values; make identity exceptions non-PASS. In-memory fixtures reproduced exit 0 for these paths.
+
+5. **MAJOR — cgroup verification checks readability, not limits.** `verify.py:cgroup_memory_max` handles ordinary unified-v2 nested paths, but ignores stricter ancestor limits and mount/namespace mapping. `199–201` accepts any nonempty value—including 4 GiB—and unreadability merely warns. Minimal fix: resolve the actual cgroup mount, inspect ancestor memory/swap limits, and enforce an explicitly selected frozen-versus-relaunch policy.
+
+6. **PARTIAL handling: OK.** `verify.py:241–244` returns **2**; [verify.sh](/Users/rosalandgroves/codex-review/r2/inputs/verify.sh) propagates it through `exec`. Callers accepting only `rc == 0` reject PARTIAL; `rc != 0` correctly identifies non-success.
+
+7. **MAJOR — grader remains incomplete, although arithmetic/scoring fixes work.** [ENG05_hidden_test.py:119](/Users/rosalandgroves/codex-review/r2/inputs/ENG05_hidden_test.py:119): hand arithmetic gives `100.00005 → 100.0000` and `100.00015 → 100.0002`. There are 27 assertions; denominator/group isolation work. A corrected implementation scored 27/27. So did an incorrect rounder: in `ENG05_ledger.py:round_half_even`, replace `if twice > d:` with `if frac and twice != d:`. This rounds every non-tie upward; `100.00001` incorrectly becomes `100.0001`. Minimal fix: add non-tie downward cases, preferably an independent rational oracle. No contract-correct implementation is rejected by the tested expectations under normal fresh-process execution.
+
+8. **MAJOR — rollback is not self-contained.** [launch.sh:48](/Users/rosalandgroves/codex-review/r2/inputs/launch.sh:48) correctly supplies both repeat flags. But `rollback.sh:8–9` never installs archived units, stops a conflicting lane, or verifies identity; any `/health=200` suffices. Besides missing archives, `manifest.json:rollback.artifacts` supplies hashes/paths, not artifacts or reproducible acquisition instructions. Engine/runtime dependencies and any guard/profile restoration also remain external. Minimal fix: supply dependencies and an install/conflict/identity-check procedure.
+
+**JOB 2**
+
+Use a **reference-centred, one-factor screen**: assuming reference values belong to each sweep, **13 + k unique arms**, where `k` is the number of nonzero LoRA scales. This estimates local effects, not interactions.
+
+Pin artifact hashes, engine/backend libraries, template/tokenizer, prompts, paired seeds, completion limits, sampler chain/penalties, FP16 KV, FA, batch/ubatch, slots, offload, thread placement and power policy. Disable prefix reuse consistently; apply identical warmup. Report quality, truncation, latency and throughput separately; account for ~16-second restarts separately.
+
+| Session sharing | Settings |
+|---|---|
+| Per request | Temperature/other sampling; `reasoning_effort`; supported `reasoning_budget_tokens`; scales of already-loaded LoRAs |
+| Restart/configuration block | Engram artifact, KV types, context allocation, FA, batch/ubatch, MTP type/depth, adapter loading |
+
+These controls are documented in the [server README](https://github.com/ggml-org/llama.cpp/blob/72a780e6a6b5e64aee96379f67765760003d7948/tools/server/README.md) and [request schema](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-schema.cpp); verify support in the pinned binary.
+
+Run **20 paired seeds per task per candidate**, ten with each GPU assignment. Randomise request-arm order; randomise server-block order and cross over GPUs. Serialize measured requests across the host to avoid shared-resource contention. Use paired confidence intervals; retain ties when uncertainty remains.
+
+Seven server configurations cover baseline, Q8, three alternative MTP settings, and two alternative context allocations. Interleave effort/temperature arms within baseline sessions. Use an additional preloaded-adapter session for scale-zero versus scale sweeps; check scale-zero against the unloaded reference.
+
+Four effort labels are valid only if the template renders four distinct behaviours; otherwise use four explicit token budgets. Q8 must derive from the same engram tensors—not the rollback model. Context-allocation comparisons need identical prompts fitting the smallest tier; longer workloads require separate length strata. Smoke-test MTP depth 3 and adapter compatibility; mark unsupported arms unavailable. Confirm combined winners in a subsequent interaction experiment.
+tokens used
+99,010
+**JOB 1**
+
+1. **BLOCKER — checksum set incomplete.** Recomputed all entries in [MANIFEST.sha256](/Users/rosalandgroves/codex-review/r2/inputs/MANIFEST.sha256): six supplied files are **OK**, including `launch.sh = c492e211…`. These three entries are **MISSING**:
+   - `units/qwen4-lane-gpu0-nvme.service`
+   - `units/qwenguard-gpu1.service`
+   - `units/lane-gsq-iq3s.sh`
+
+   Minimal fix: include the exact archived files and rerun all nine checks.
+
+2. **MAJOR — GPU/environment and configuration omissions still permit PASS.** [verify.py:167](/Users/rosalandgroves/codex-review/r2/inputs/verify.py:167) never checks `--device`, `/proc/PID/environ`, or `manifest.json:runtime.env.CUDA_VISIBLE_DEVICES`. It also permits LoRA when `configuration.lora=null`. A correct argv subset with `CUDA_VISIBLE_DEVICES=0` instead of `1`, or an added adapter, passes. Minimal fix: verify device selection, environment, physical GPU UUID/process allocation, and reject unapproved configuration additions.
+
+3. **MAJOR — PID need not own the queried socket.** `verify.py:pid_for_port` falls back to argv substring matching; `--port 189990` matches requested `18999`. Two processes advertising the same port on different addresses/namespaces also defeat it. `main:141` trusts arbitrary `--pid`, while `/props` is fetched independently. Minimal fix: require unique ownership of the exact `127.0.0.1:port` listening socket; validate supplied PIDs against it; remove the fallback. An exact executable hash excludes a different executable build absent collision, but does not establish matching shared libraries/backend or socket ownership.
+
+4. **MAJOR — duplicate flags and warnings yield false PASS.** `verify.py:argv_value` returns the first occurrence: `--batch-size 2048 --batch-size 1` passes inspection. Repeat flags are checked only for presence (`190–197`); `repeat_last_n` is absent from live checks. `--allow-pid-mismatch` bypasses the executable hash yet permits exit 0 (`154–156,245–246`). Minimal fix: parse effective semantics, including aliases; collect repeatable flags such as `--ple`; compare actual values; make identity exceptions non-PASS. In-memory fixtures reproduced exit 0 for these paths.
+
+5. **MAJOR — cgroup verification checks readability, not limits.** `verify.py:cgroup_memory_max` handles ordinary unified-v2 nested paths, but ignores stricter ancestor limits and mount/namespace mapping. `199–201` accepts any nonempty value—including 4 GiB—and unreadability merely warns. Minimal fix: resolve the actual cgroup mount, inspect ancestor memory/swap limits, and enforce an explicitly selected frozen-versus-relaunch policy.
+
+6. **PARTIAL handling: OK.** `verify.py:241–244` returns **2**; [verify.sh](/Users/rosalandgroves/codex-review/r2/inputs/verify.sh) propagates it through `exec`. Callers accepting only `rc == 0` reject PARTIAL; `rc != 0` correctly identifies non-success.
+
+7. **MAJOR — grader remains incomplete, although arithmetic/scoring fixes work.** [ENG05_hidden_test.py:119](/Users/rosalandgroves/codex-review/r2/inputs/ENG05_hidden_test.py:119): hand arithmetic gives `100.00005 → 100.0000` and `100.00015 → 100.0002`. There are 27 assertions; denominator/group isolation work. A corrected implementation scored 27/27. So did an incorrect rounder: in `ENG05_ledger.py:round_half_even`, replace `if twice > d:` with `if frac and twice != d:`. This rounds every non-tie upward; `100.00001` incorrectly becomes `100.0001`. Minimal fix: add non-tie downward cases, preferably an independent rational oracle. No contract-correct implementation is rejected by the tested expectations under normal fresh-process execution.
+
+8. **MAJOR — rollback is not self-contained.** [launch.sh:48](/Users/rosalandgroves/codex-review/r2/inputs/launch.sh:48) correctly supplies both repeat flags. But `rollback.sh:8–9` never installs archived units, stops a conflicting lane, or verifies identity; any `/health=200` suffices. Besides missing archives, `manifest.json:rollback.artifacts` supplies hashes/paths, not artifacts or reproducible acquisition instructions. Engine/runtime dependencies and any guard/profile restoration also remain external. Minimal fix: supply dependencies and an install/conflict/identity-check procedure.
+
+**JOB 2**
+
+Use a **reference-centred, one-factor screen**: assuming reference values belong to each sweep, **13 + k unique arms**, where `k` is the number of nonzero LoRA scales. This estimates local effects, not interactions.
+
+Pin artifact hashes, engine/backend libraries, template/tokenizer, prompts, paired seeds, completion limits, sampler chain/penalties, FP16 KV, FA, batch/ubatch, slots, offload, thread placement and power policy. Disable prefix reuse consistently; apply identical warmup. Report quality, truncation, latency and throughput separately; account for ~16-second restarts separately.
+
+| Session sharing | Settings |
+|---|---|
+| Per request | Temperature/other sampling; `reasoning_effort`; supported `reasoning_budget_tokens`; scales of already-loaded LoRAs |
+| Restart/configuration block | Engram artifact, KV types, context allocation, FA, batch/ubatch, MTP type/depth, adapter loading |
+
+These controls are documented in the [server README](https://github.com/ggml-org/llama.cpp/blob/72a780e6a6b5e64aee96379f67765760003d7948/tools/server/README.md) and [request schema](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-schema.cpp); verify support in the pinned binary.
+
+Run **20 paired seeds per task per candidate**, ten with each GPU assignment. Randomise request-arm order; randomise server-block order and cross over GPUs. Serialize measured requests across the host to avoid shared-resource contention. Use paired confidence intervals; retain ties when uncertainty remains.
+
+Seven server configurations cover baseline, Q8, three alternative MTP settings, and two alternative context allocations. Interleave effort/temperature arms within baseline sessions. Use an additional preloaded-adapter session for scale-zero versus scale sweeps; check scale-zero against the unloaded reference.
+
+Four effort labels are valid only if the template renders four distinct behaviours; otherwise use four explicit token budgets. Q8 must derive from the same engram tensors—not the rollback model. Context-allocation comparisons need identical prompts fitting the smallest tier; longer workloads require separate length strata. Smoke-test MTP depth 3 and adapter compatibility; mark unsupported arms unavailable. Confirm combined winners in a subsequent interaction experiment.

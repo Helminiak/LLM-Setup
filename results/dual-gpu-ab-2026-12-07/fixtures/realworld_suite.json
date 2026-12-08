@@ -1,0 +1,563 @@
+[
+ {
+  "cat": "realworld_align",
+  "fn": "pair_on_time",
+  "id": "rw1_pair_on_time",
+  "prompt": "Implement `pair_on_time(collector_times: list[str], vendor_times: list[str]) -> dict` returning {\"pairs\": list of [collector_idx, vendor_idx], \"dropped\": int}. Pair strictly by equal timestamp string, in order, each vendor index used at most once. Unpairable collector rows are dropped and counted. This is the documented fix for a 100% bar-index mismatch between a collector and vendor indicators. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     [
+      "t0",
+      "t1",
+      "t2",
+      "t3"
+     ]
+    ],
+    {
+     "dropped": 0,
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "t1",
+      "t9"
+     ],
+     [
+      "t1"
+     ]
+    ],
+    {
+     "dropped": 1,
+     "pairs": [
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    [
+     [],
+     []
+    ],
+    {
+     "dropped": 0,
+     "pairs": []
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "a",
+      "a"
+     ]
+    ],
+    {
+     "dropped": 0,
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_diag",
+  "fn": "delta_report",
+  "id": "rw2_delta_report",
+  "prompt": "Implement `delta_report(obs: list[dict]) -> dict` where each obs has integer keys 'bar_index' and 'vendor_currentbar'. Return {\"distinct_deltas\": int, \"deltas\": sorted unique list of (vendor_currentbar - bar_index), \"constant_offset_possible\": bool}. A constant offset is possible only when every observation yields the same delta. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      {
+       "bar_index": 10,
+       "vendor_currentbar": 586
+      },
+      {
+       "bar_index": 11,
+       "vendor_currentbar": 654
+      },
+      {
+       "bar_index": 12,
+       "vendor_currentbar": 3267
+      }
+     ]
+    ],
+    {
+     "constant_offset_possible": false,
+     "deltas": [
+      576,
+      643,
+      3255
+     ],
+     "distinct_deltas": 3
+    }
+   ],
+   [
+    [
+     [
+      {
+       "bar_index": 5,
+       "vendor_currentbar": 8
+      }
+     ]
+    ],
+    {
+     "constant_offset_possible": true,
+     "deltas": [
+      3
+     ],
+     "distinct_deltas": 1
+    }
+   ],
+   [
+    [
+     []
+    ],
+    {
+     "constant_offset_possible": true,
+     "deltas": [],
+     "distinct_deltas": 0
+    }
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_market",
+  "fn": "twal",
+  "id": "rw3_twal",
+  "prompt": "Implement `twal(samples: list[tuple[int,int,int]]) -> dict` computing time-weighted average resting bid and ask size over samples of (t_seconds, bid_size, ask_size) in ascending time. Each sample's sizes hold until the next sample; the value is integrated over [first_t, last_t] and divided by that span. Round to 6 decimals. If fewer than 2 samples or zero span, return {'bid': float(bid0), 'ask': float(ask0)}. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      [
+       0,
+       10,
+       20
+      ],
+      [
+       2,
+       30,
+       40
+      ]
+     ]
+    ],
+    {
+     "ask": 20.0,
+     "bid": 10.0
+    }
+   ],
+   [
+    [
+     [
+      [
+       0,
+       10,
+       20
+      ],
+      [
+       2,
+       30,
+       40
+      ],
+      [
+       4,
+       30,
+       40
+      ]
+     ]
+    ],
+    {
+     "ask": 30.0,
+     "bid": 20.0
+    }
+   ],
+   [
+    [
+     [
+      [
+       5,
+       7,
+       9
+      ]
+     ]
+    ],
+    {
+     "ask": 9.0,
+     "bid": 7.0
+    }
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_market",
+  "fn": "classify_aggressor",
+  "id": "rw4_aggressor",
+  "prompt": "Implement `classify_aggressor(trades: list[tuple[float,int]], best_bid: float, best_ask: float) -> list[str]` returning 'BUY' when trade price >= best_ask, 'SELL' when price <= best_bid, else 'UNKNOWN'. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      [
+       100.5,
+       3
+      ],
+      [
+       100.0,
+       1
+      ],
+      [
+       100.25,
+       2
+      ]
+     ],
+     100.0,
+     100.5
+    ],
+    [
+     "BUY",
+     "SELL",
+     "UNKNOWN"
+    ]
+   ],
+   [
+    [
+     [],
+     100.0,
+     100.5
+    ],
+    []
+   ],
+   [
+    [
+     [
+      [
+       101.0,
+       1
+      ]
+     ],
+     100.0,
+     100.5
+    ],
+    [
+     "BUY"
+    ]
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_ninjascript",
+  "fn": "should_read_sibling",
+  "id": "rw5_sibling_guard",
+  "prompt": "In NinjaScript, reading a sibling indicator's [0] during an intrabar update returns a stale value; the documented safe pattern is to read [1] only at IsFirstTickOfBar and only when IsValidDataPoint. Implement `should_read_sibling(is_first_tick_of_bar: bool, is_valid_data_point: bool) -> bool` returning True only when both hold. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     true,
+     true
+    ],
+    true
+   ],
+   [
+    [
+     true,
+     false
+    ],
+    false
+   ],
+   [
+    [
+     false,
+     true
+    ],
+    false
+   ],
+   [
+    [
+     false,
+     false
+    ],
+    false
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_market",
+  "fn": "rebuild_book",
+  "id": "rw6_book",
+  "prompt": "Implement `rebuild_book(updates: list[tuple[str,float,int]]) -> dict` for Level II depth updates where side is 'B' or 'A', size 0 removes that price level. Return {'bids': [[price,size],...] descending, 'asks': [[price,size],...] ascending}. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      [
+       "B",
+       100.0,
+       5
+      ],
+      [
+       "B",
+       99.5,
+       7
+      ],
+      [
+       "A",
+       100.5,
+       4
+      ],
+      [
+       "A",
+       101.0,
+       9
+      ]
+     ]
+    ],
+    {
+     "asks": [
+      [
+       100.5,
+       4
+      ],
+      [
+       101.0,
+       9
+      ]
+     ],
+     "bids": [
+      [
+       100.0,
+       5
+      ],
+      [
+       99.5,
+       7
+      ]
+     ]
+    }
+   ],
+   [
+    [
+     [
+      [
+       "B",
+       100.0,
+       5
+      ],
+      [
+       "B",
+       100.0,
+       0
+      ],
+      [
+       "A",
+       100.5,
+       3
+      ]
+     ]
+    ],
+    {
+     "asks": [
+      [
+       100.5,
+       3
+      ]
+     ],
+     "bids": []
+    }
+   ],
+   [
+    [
+     []
+    ],
+    {
+     "asks": [],
+     "bids": []
+    }
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_provenance",
+  "fn": "detect_provenance",
+  "id": "rw7_provenance",
+  "prompt": "A collector claims to capture Market Replay but may silently capture historical backfill instead. Implement `detect_provenance(recs: list[dict]) -> list[str]` returning 'HISTORICAL_BACKFILL' when rec['last_bar_time'] < rec['window_start'] or rec['ticks'] == 0, else 'ACTIVE_REPLAY'. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      {
+       "last_bar_time": "2026-11-24T19:43",
+       "ticks": 50,
+       "window_start": "2026-11-30T00:00"
+      }
+     ]
+    ],
+    [
+     "HISTORICAL_BACKFILL"
+    ]
+   ],
+   [
+    [
+     [
+      {
+       "last_bar_time": "2026-12-01T10:00",
+       "ticks": 50,
+       "window_start": "2026-11-30T00:00"
+      }
+     ]
+    ],
+    [
+     "ACTIVE_REPLAY"
+    ]
+   ],
+   [
+    [
+     [
+      {
+       "last_bar_time": "2026-12-01T10:00",
+       "ticks": 0,
+       "window_start": "2026-11-30T00:00"
+      }
+     ]
+    ],
+    [
+     "HISTORICAL_BACKFILL"
+    ]
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_market",
+  "fn": "queue_reliability",
+  "id": "rw8_queue_rel",
+  "prompt": "Implement `queue_reliability(fills: int, cancels: int, resting: int) -> float` returning fills/(fills+cancels) rounded to 6 decimals, and 0.0 when resting <= 0 or the denominator is zero. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     3,
+     1,
+     10
+    ],
+    0.75
+   ],
+   [
+    [
+     0,
+     0,
+     10
+    ],
+    0.0
+   ],
+   [
+    [
+     5,
+     5,
+     0
+    ],
+    0.0
+   ],
+   [
+    [
+     1,
+     2,
+     7
+    ],
+    0.333333
+   ]
+  ]
+ },
+ {
+  "cat": "realworld_align",
+  "fn": "align_ns",
+  "id": "rw9_align_ns",
+  "prompt": "Implement `align_ns(ticks: list[int], anchor_ns: int, tick_ns: int) -> list[int]` mapping monotonic tick counters to absolute nanosecond timestamps anchored at ticks[0] -> anchor_ns, each tick advancing tick_ns. Raise ValueError if ticks is not strictly increasing. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     [
+      10,
+      12,
+      15
+     ],
+     1000,
+     100
+    ],
+    [
+     1000,
+     1200,
+     1500
+    ]
+   ],
+   [
+    [
+     [
+      10
+     ],
+     1000,
+     100
+    ],
+    [
+     1000
+    ]
+   ],
+   [
+    [
+     [
+      10,
+      10
+     ],
+     1000,
+     100
+    ],
+    "ERR"
+   ],
+   [
+    [
+     [
+      5,
+      4
+     ],
+     1000,
+     100
+    ],
+    "ERR"
+   ]
+  ]
+ }
+]

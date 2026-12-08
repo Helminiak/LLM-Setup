@@ -1,0 +1,162 @@
+{
+  "manifest_version": "1.0.0",
+  "created": "2026-12-07T16:10:00-05:00",
+  "host": "5090FE",
+  "purpose": "Frozen configuration for the mandatory concurrent 4-hour qualification interval (issue #25 \u00a712 / #36 EXP-00..15 \u00a7E)",
+  "frozen_at": "2026-12-07T16:10:00-05:00",
+  "note": "Configuration is frozen for the duration of the interval. Any change invalidates the run; a new interval must start.",
+  "lanes": {
+    "gpu0": {
+      "role": "PRODUCTION CANDIDATE (reference configuration)",
+      "status": "QUALIFICATION IN PROGRESS",
+      "alias": "qwen4-iq4xs-q8engram-gpu0-qualification",
+      "port": 18997,
+      "guard_port": 19097,
+      "worker_profile": "qwen4-worker-gpu0",
+      "unit": "qwen4-lane-gpu0-nvme.service",
+      "gpu": "CUDA_VISIBLE_DEVICES=0",
+      "artifacts": {
+        "model": {
+          "path": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "sha256": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c",
+          "bytes": 20516282464
+        },
+        "ple_ngram": {
+          "path": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+          "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+          "bytes": 21760487616,
+          "note": "Q8 engram table; loaded via -ot per_layer_token_embd=CPU"
+        },
+        "mmproj": {
+          "path": "/home/joe/models/uds-a/mmproj-F16.gguf",
+          "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
+          "bytes": 899283200
+        }
+      },
+      "settings": {
+        "ctx": 131072,
+        "kv_type": "f16",
+        "flash_attn": true,
+        "speculation": "none",
+        "sampling": {
+          "temp": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0
+        },
+        "reasoning_effort": "xhigh"
+      },
+      "observed_vram_mib": 24094,
+      "restart_time_s": {
+        "sata": [
+          58.1,
+          55.5,
+          56.1
+        ],
+        "nvme": [
+          13.0,
+          17.6,
+          16.3
+        ]
+      }
+    },
+    "gpu1": {
+      "role": "PRODUCTION CANDIDATE (challenger configuration)",
+      "status": "QUALIFICATION IN PROGRESS",
+      "alias": "gsq-iq3s-candidate",
+      "port": 18999,
+      "guard_port": 19098,
+      "worker_profile": "gsq-worker-gpu1",
+      "unit": "gsq-iq3s-262144.service (transient; rebuild via models/gsq-iq3/lane-gsq-iq3s.sh)",
+      "gpu": "CUDA_VISIBLE_DEVICES=1",
+      "artifacts": {
+        "model": {
+          "path": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+          "sha256_prefix": "8f6eca99",
+          "note": "the 'old build' that passed 10/10 engineering reliability runs; the 2026-12-07 re-release (4177fa74) showed mixed results and is NOT frozen here"
+        },
+        "ple_ngram": {
+          "path": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+          "sha256": "verified (BF16 table)"
+        },
+        "mmproj": {
+          "path": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf"
+        }
+      },
+      "settings": {
+        "ctx": 262144,
+        "kv_type": "f16",
+        "flash_attn": true,
+        "speculation": {
+          "type": "draft-mtp",
+          "n_max": 2
+        },
+        "sampling": {
+          "temp": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0
+        },
+        "reasoning_effort": "xhigh"
+      },
+      "observed_vram_mib": 24830
+    }
+  },
+  "challenger": {
+    "id": "IQ3_XXS",
+    "parent": "gpu1 IQ3_S",
+    "status": "SCREENED",
+    "proposed_improvement": "lower-bit quant, -1,026 MiB VRAM",
+    "acceptance": "must match IQ3_S engineering reliability; VRAM saving alone is not sufficient",
+    "evidence": {
+      "frozen_suite": "14/17 both, one draw each",
+      "realworld": "9/9 cases, 31/31 assertions both, one draw each",
+      "engineering_reliability": "3/3 runs perfect (21/21, 17/17, 13/13) while IQ3_S reached 10/10",
+      "disposition": "not adopted: no measured accuracy gain, saving insufficient; retained as challenger"
+    }
+  },
+  "qualification_interval": {
+    "started": "2026-12-07T15:56:26-05:00",
+    "required_duration_h": 4.0,
+    "workloads": [
+      "short",
+      "code",
+      "merge",
+      "tools",
+      "stream (SSE integrity)",
+      "longctx (needle-verified)"
+    ],
+    "runner": "results/dual-gpu-ab-2026-12-07/runners/endurance2.py",
+    "log": "/home/joe/.local/state/qwenguard/endurance_final.jsonl",
+    "engineering_acceptance_before": "10 graded runs per model, 198 assertions each, zero failures (commit d52cb9b)",
+    "engineering_acceptance_after": "to be run at interval close with identical frozen config",
+    "prior_interval_not_counted": "the 1.07 h run of 13:06-14:10 is explicitly NOT counted toward the 4 h requirement",
+    "ends": "2026-12-07T19:56:26-05:00",
+    "start_evidence": "first record in /home/joe/.local/state/qwenguard/endurance_final.jsonl",
+    "start_reconciliation": "The manifest originally recorded 16:10:00 because it was written minutes after launch from a read-clock estimate rather than from the run itself. The measured first record is 15:56:26, so the run started 13m34s before the manifest claimed. Corrected here to the measured value. The duration requirement is unchanged at 4.0 h contiguous, ending 19:56:26. Gates are not retroactively relaxed: the earlier 1.07 h run remains uncounted.",
+    "duration_h_required": 4.0,
+    "frozen_at_reconciled": "2026-12-07T17:10:00-05:00"
+  },
+  "rollback": {
+    "gpu0": "qwen4-lane-gpu0-nvme.service unchanged; artifacts on NVMe, SATA originals retained",
+    "gpu1": "systemctl --user stop gsq-iq3s-262144; systemd-run --user --unit=gsq-iq3xxs-rel .../lane-xxs.sh 262144 --spec-type draft-mtp --spec-draft-n-max 2 (to challenger); or lane-gsq-iq3s.sh with the new build",
+    "worker_profiles": "~/.hermes/profiles/{qwen4-worker-gpu0,gsq-worker-gpu1}/config.yaml"
+  },
+  "baseline_designation": {
+    "id": "BASE-GSQ-001",
+    "role": "production-intent engineering reference (owner directive V3, 2026-12-07)",
+    "note": "supersedes the single-experimental-GPU allocation; does not supersede #25 release gates. Both lanes remain SPECIALIZED WORKER ONLY until independent acceptance closes them.",
+    "superseded_comparator": "IQ4_XS on GPU0 is retained as historical reference and rollback, not the default experiment comparator.",
+    "expected_hashes_from_directive": {
+      "model_sha256": "8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e",
+      "model_bytes": 16613949728,
+      "ple_sha256": "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49",
+      "ple_bytes": 40960917696,
+      "mmproj_sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+      "llama_server_sha256": "3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4",
+      "hf_revision": "59927ab1c064e8e822557d052bc92023ec7e26c3",
+      "explicitly_not": "4177fa7433d4f4d98a079d2520ae85316151ed883b2a2f2fd1ab05d18c2d73c6 (2026-12-07 re-release)"
+    },
+    "verification": "recorded in HASH_VERIFICATION_20261207.md once local readback completes"
+  }
+}

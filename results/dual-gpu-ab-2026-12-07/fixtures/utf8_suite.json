@@ -1,0 +1,112 @@
+[
+ {
+  "cat": "utf8",
+  "fn": "utf8_truncate",
+  "id": "u1_utf8_truncate",
+  "prompt": "Implement `utf8_truncate(text: str, max_bytes: int) -> str` returning the longest prefix of text whose UTF-8 encoding is at most max_bytes bytes WITHOUT splitting a multi-byte character. Return text unchanged if it already fits. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     "abc\u00e9",
+     4
+    ],
+    "abc"
+   ],
+   [
+    [
+     "abc\u00e9",
+     5
+    ],
+    "abc\u00e9"
+   ],
+   [
+    [
+     "\u65e5\u672c\u8a9e",
+     7
+    ],
+    "\u65e5\u672c"
+   ],
+   [
+    [
+     "\u65e5\u672c\u8a9e",
+     9
+    ],
+    "\u65e5\u672c\u8a9e"
+   ],
+   [
+    [
+     "\ud83d\ude80\ud83d\udcc8",
+     3
+    ],
+    ""
+   ],
+   [
+    [
+     "\ud83d\ude80\ud83d\udcc8",
+     4
+    ],
+    "\ud83d\ude80"
+   ],
+   [
+    [
+     "Caf\u00e9 \u2014 na\u00efve fa\u00e7ade; \u6771\u4eac\u306e\u5e02\u5834\u30c7\u30fc\u30bf; \u2211 depth\u00d7size; \ud83d\ude80\ud83d\udcc8 \u7d42\u5024 1,234.56",
+     40
+    ],
+    "Caf\u00e9 \u2014 na\u00efve fa\u00e7ade; \u6771\u4eac\u306e\u5e02"
+   ],
+   [
+    [
+     "Caf\u00e9 \u2014 na\u00efve fa\u00e7ade; \u6771\u4eac\u306e\u5e02\u5834\u30c7\u30fc\u30bf; \u2211 depth\u00d7size; \ud83d\ude80\ud83d\udcc8 \u7d42\u5024 1,234.56",
+     0
+    ],
+    ""
+   ]
+  ]
+ },
+ {
+  "cat": "utf8",
+  "fn": "utf8_stats",
+  "id": "u2_utf8_stats",
+  "prompt": "Implement `utf8_stats(text: str) -> dict` returning {'bytes': UTF-8 byte length, 'chars': number of Unicode characters, 'codepoints_non_ascii': count of characters with code point > 127}. Output only one ```python block.",
+  "tests": [
+   [
+    [
+     "Caf\u00e9 \u2014 na\u00efve fa\u00e7ade; \u6771\u4eac\u306e\u5e02\u5834\u30c7\u30fc\u30bf; \u2211 depth\u00d7size; \ud83d\ude80\ud83d\udcc8 \u7d42\u5024 1,234.56"
+    ],
+    {
+     "bytes": 93,
+     "chars": 59,
+     "codepoints_non_ascii": 18
+    }
+   ],
+   [
+    [
+     "abc"
+    ],
+    {
+     "bytes": 3,
+     "chars": 3,
+     "codepoints_non_ascii": 0
+    }
+   ],
+   [
+    [
+     ""
+    ],
+    {
+     "bytes": 0,
+     "chars": 0,
+     "codepoints_non_ascii": 0
+    }
+   ]
+  ]
+ },
+ {
+  "cat": "utf8_echo",
+  "expect_exact": "Caf\u00e9 \u2014 na\u00efve fa\u00e7ade; \u6771\u4eac\u306e\u5e02\u5834\u30c7\u30fc\u30bf; \u2211 depth\u00d7size; \ud83d\ude80\ud83d\udcc8 \u7d42\u5024 1,234.56",
+  "fn": null,
+  "id": "u3_echo_exact",
+  "prompt": "Reply with EXACTLY the following text and nothing else, no code block, no explanation:\nCaf\u00e9 \u2014 na\u00efve fa\u00e7ade; \u6771\u4eac\u306e\u5e02\u5834\u30c7\u30fc\u30bf; \u2211 depth\u00d7size; \ud83d\ude80\ud83d\udcc8 \u7d42\u5024 1,234.56",
+  "tests": []
+ }
+]

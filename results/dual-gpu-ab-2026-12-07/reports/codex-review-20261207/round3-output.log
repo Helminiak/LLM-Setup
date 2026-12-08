@@ -1,0 +1,525 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/rosalandgroves/codex-review/r3/inputs
+model: gpt-6.1-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a25297-3923-7b02-b452-03bfd126abe2
+--------
+user
+Round 3, different subject. ./inputs has the script that will grade a four-hour qualification run in about 2.5 hours, plus a small real sample of the ledger it reads. Nobody has reviewed the grader. If it misgrades, the interval is wasted.
+
+Read analyse_endurance.py together with endurance2.py (the producer) and ledger_sample.jsonl (real record shapes), and answer only this: what would make the grade WRONG?
+
+Specifically:
+1. Does every field it aggregates actually exist on every record it reads? In the sample, `finish` appears on some request paths and not others. Name each field it uses that is missing on some records, and state whether the script would silently treat absence as zero, crash, or skip the row. Missing-as-zero is the failure mode that already poisoned an earlier comparison in this project.
+2. Does it compute the interval duration from the ledger, or trust the configured window? If the runner started late or stalled, which does the report show?
+3. Are its medians computed over the right denominator? If a lane has 470 requests and 3 failed, are the failed ones in the latency/throughput distributions? Is wall time computed end-to-end or as a sum of per-request times, and does the difference matter for restart/paging effects?
+4. Does it distinguish the two lanes, or pool them? Pooling a 131072-context IQ4_XS lane with a 262144-context GSQ lane would make any combined median meaningless.
+5. Long-context and streaming records: are they aggregated into the same throughput distribution as short requests? Give the specific line where that happens if so.
+6. Does it verify that the two lanes were actually concurrent, or just that both have records? A lane that was down for an hour still has records.
+7. Anything that would print a number that looks authoritative but is not: unweighted means over unequal counts, percentiles from fewer than N samples, throughput averaged across models, a PASS/FAIL threshold with no variance.
+
+For each finding: line number, what it does, what it should do instead, and severity (BLOCKER/MAJOR/MINOR). If the script is sound on a point, say "sound" and why in one line. Max ~700 words. No preamble. Do not propose rewriting the whole thing; give the minimal correct fix per item.
+
+codex
+I’ll check the grader against the producer and sample records for anything that could produce a wrong grade.
+
+exec
+/bin/zsh -lc "pwd; rg --files -g 'analyse_endurance.py' -g 'endurance2.py' -g 'ledger_sample.jsonl' -g 'AGENTS.md'" in /Users/rosalandgroves/codex-review/r3/inputs
+ succeeded in 0ms:
+/Users/rosalandgroves/codex-review/r3/inputs
+analyse_endurance.py
+ledger_sample.jsonl
+endurance2.py
+
+exec
+/bin/zsh -lc 'nl -ba analyse_endurance.py' in /Users/rosalandgroves/codex-review/r3/inputs
+ succeeded in 0ms:
+     1	"""Analyse an endurance2.py JSONL log into the numbers the qualification gates need.
+     2	
+     3	Usage: python3 analyse_endurance.py [path]
+     4	"""
+     5	import collections
+     6	import json
+     7	import sys
+     8	
+     9	path = sys.argv[1] if len(sys.argv) > 1 else "/home/joe/.local/state/qwenguard/endurance2.jsonl"
+    10	
+    11	reqs, tel, ident, other = [], [], [], []
+    12	for line in open(path):
+    13	    try:
+    14	        r = json.loads(line)
+    15	    except Exception:
+    16	        other.append("unparseable line")
+    17	        continue
+    18	    {"req": reqs, "telemetry": tel, "identity": ident}.get(r.get("kind"), other).append(r)
+    19	
+    20	
+    21	def pct(a, b):
+    22	    return f"{100.0 * a / b:.1f}%" if b else "n/a"
+    23	
+    24	
+    25	def q(vals, p):
+    26	    if not vals:
+    27	        return None
+    28	    vals = sorted(vals)
+    29	    return vals[min(len(vals) - 1, int(p * (len(vals) - 1) + 0.5))]
+    30	
+    31	
+    32	print("=" * 72)
+    33	print(f"ENDURANCE REPORT — {path}")
+    34	print("=" * 72)
+    35	if not reqs:
+    36	    print("no requests recorded")
+    37	    raise SystemExit(1)
+    38	
+    39	span = reqs[-1]["ts"] - reqs[0]["ts"]
+    40	print(f"duration           {span/3600:.2f} h   ({len(reqs)} requests)")
+    41	print(f"throughput         {len(reqs)/(span/3600):.1f} requests/hour")
+    42	
+    43	by_lane = collections.defaultdict(list)
+    44	for r in reqs:
+    45	    by_lane[r["lane"]].append(r)
+    46	
+    47	print("\nper lane")
+    48	print(f"{'lane':26} {'reqs':>6} {'ok':>6} {'ok%':>7} {'med ct':>7} {'med t/s':>8}")
+    49	for lane, rs in sorted(by_lane.items()):
+    50	    ok = sum(1 for r in rs if r.get("ok"))
+    51	    ct = [r["completion_tokens"] for r in rs if r.get("completion_tokens")]
+    52	    tps = [r["decode_tps"] for r in rs if r.get("decode_tps")]
+    53	    print(f"{lane:26} {len(rs):6} {ok:6} {pct(ok,len(rs)):>7} {str(q(ct,0.5)):>7} {str(q(tps,0.5)):>8}")
+    54	
+    55	print("\nby workload")
+    56	print(f"{'workload':12} {'reqs':>6} {'ok':>6} {'ok%':>7} {'p50 ct':>7} {'p95 ct':>7}")
+    57	for wl, rs in sorted(collections.Counter(r["workload"] for r in reqs).items()):
+    58	    sub = [r for r in reqs if r["workload"] == wl]
+    59	    ok = sum(1 for r in sub if r.get("ok"))
+    60	    ct = [r["completion_tokens"] for r in sub if r.get("completion_tokens")]
+    61	    print(f"{wl:12} {len(sub):6} {ok:6} {pct(ok,len(sub)):>7} {str(q(ct,0.5)):>7} {str(q(ct,0.95)):>7}")
+    62	
+    63	print("\nfailures")
+    64	fails = [r for r in reqs if not r.get("ok")]
+    65	if not fails:
+    66	    print("  none")
+    67	else:
+    68	    print("  http codes:", dict(collections.Counter(r.get("http") for r in fails)))
+    69	    print("  finish:", dict(collections.Counter(r.get("finish") for r in fails)))
+    70	    for r in fails[:8]:
+    71	        print(f"    {r['lane'][:20]:20} {r['workload']:8} http={r.get('http')} "
+    72	              f"fin={r.get('finish')} {str(r.get('error'))[:60]}")
+    73	
+    74	if tel:
+    75	    mem = [t["mem_avail_gib"] for t in tel if t.get("mem_avail_gib") is not None]
+    76	    sw = [t["swap_used_gib"] for t in tel if t.get("swap_used_gib") is not None]
+    77	    load = [t["load1"] for t in tel if t.get("load1") is not None]
+    78	    print("\nresources (telemetry)")
+    79	    print(f"  samples            {len(tel)}")
+    80	    if mem:
+    81	        print(f"  MemAvailable GiB   min {min(mem):.1f}  med {q(mem,0.5):.1f}  max {max(mem):.1f}")
+    82	    if sw:
+    83	        print(f"  swap used GiB      min {min(sw):.1f}  med {q(sw,0.5):.1f}  max {max(sw):.1f}  "
+    84	              f"(growth {sw[-1]-sw[0]:+.1f})")
+    85	    if load:
+    86	        print(f"  load1              min {min(load):.2f}  med {q(load,0.5):.2f}  max {max(load):.2f}")
+    87	    temps = [float(g["temp_c"]) for t in tel for g in t.get("gpu", []) if g.get("temp_c")]
+    88	    powers = [float(g["power_w"]) for t in tel for g in t.get("gpu", []) if g.get("power_w")]
+    89	    if temps:
+    90	        print(f"  GPU temp C         max {max(temps):.0f}")
+    91	    if powers:
+    92	        print(f"  GPU power W        max {max(powers):.0f}")
+    93	
+    94	print("\nendpoint identity")
+    95	for i in ident:
+    96	    print(f"  {i.get('lane')}: build={i.get('build')} path={str(i.get('alias'))[:60]}")
+    97	if other:
+    98	    print("\nother records:", collections.Counter(str(o)[:40] for o in other))
+
+exec
+/bin/zsh -lc 'nl -ba endurance2.py' in /Users/rosalandgroves/codex-review/r3/inputs
+ succeeded in 0ms:
+     1	"""Concurrent endurance qualification for both lanes, through their QwenGuard proxies.
+     2	
+     3	Runs two worker threads (one per lane) issuing a rotating mix of workloads for a fixed duration,
+     4	plus a telemetry sampler. Every response is integrity-checked; nothing is scored as success merely
+     5	because the HTTP status was 200.
+     6	
+     7	Records (JSONL, one per event):
+     8	  {"kind":"req", lane, workload, http, finish, prompt_tokens, completion_tokens, wall_s,
+     9	   decode_tps, ok, incomplete, incomplete_reason, escaped, content_chars, ts}
+    10	  {"kind":"telemetry", ts, gpu:[...], mem_used_gib, swap_used_gib, ...}
+    11	  {"kind":"identity", lane, alias, build, model_path, ts}
+    12	"""
+    13	import json
+    14	import os
+    15	import subprocess
+    16	import sys
+    17	import threading
+    18	import time
+    19	import urllib.error
+    20	import urllib.request
+    21	
+    22	DURATION = int(os.environ.get("ENDURANCE_SECONDS", str(4 * 3600)))
+    23	OUT = os.environ.get("ENDURANCE_OUT", "/home/joe/.local/state/qwenguard/endurance2.jsonl")
+    24	LANES = [
+    25	    {"name": "GPU0-IQ4XS-Q8engram", "port": 19097, "model": "qwen4-iq4xs-q8engram-gpu0-qualification",
+    26	     "ctx": 131072},
+    27	    {"name": "GPU1-IQ3S", "port": 19098, "model": "gsq-iq3s-candidate", "ctx": 262144},
+    28	]
+    29	
+    30	_lock = threading.Lock()
+    31	
+    32	
+    33	def emit(rec):
+    34	    with _lock:
+    35	        with open(OUT, "a") as f:
+    36	            f.write(json.dumps(rec) + "\n")
+    37	
+    38	
+    39	def post(lane, payload, timeout=1800):
+    40	    req = urllib.request.Request(
+    41	        f"http://127.0.0.1:{lane['port']}/v1/chat/completions",
+    42	        data=json.dumps(payload).encode(),
+    43	        headers={"Content-Type": "application/json"})
+    44	    t0 = time.time()
+    45	    try:
+    46	        with urllib.request.urlopen(req, timeout=timeout) as r:
+    47	            raw = r.read()
+    48	        wall = time.time() - t0
+    49	        d = json.loads(raw)
+    50	        ch = (d.get("choices") or [{}])[0]
+    51	        msg = ch.get("message") or {}
+    52	        content = msg.get("content") or ""
+    53	        u = d.get("usage") or {}
+    54	        ct = u.get("completion_tokens")
+    55	        return dict(_content=content, http=200, wall_s=round(wall, 2), finish=ch.get("finish_reason"),
+    56	                    prompt_tokens=u.get("prompt_tokens"), completion_tokens=ct,
+    57	                    content_chars=len(content), has_tool_calls=bool(msg.get("tool_calls")),
+    58	                    decode_tps=round(ct / wall, 1) if ct and wall else None)
+    59	    except urllib.error.HTTPError as e:
+    60	        return dict(http=e.code, wall_s=round(time.time() - t0, 2),
+    61	                    error=e.read()[:200].decode("utf-8", "replace"))
+    62	    except Exception as e:
+    63	        return dict(http=None, wall_s=round(time.time() - t0, 2), error=f"{type(e).__name__}: {e}")
+    64	
+    65	
+    66	# --- workload mix -----------------------------------------------------------
+    67	def wl_short(lane):
+    68	    return dict(messages=[{"role": "user", "content": "Reply with exactly one word: READY"}],
+    69	                max_tokens=2048, temperature=0.0)
+    70	
+    71	
+    72	def wl_code(lane):
+    73	    return dict(messages=[{"role": "user", "content":
+    74	                          "Write a Python function `def dedupe(items)` that removes duplicates while "
+    75	                          "preserving first-occurrence order. Return only the code."}],
+    76	                max_tokens=4096, temperature=0.2)
+    77	
+    78	
+    79	def wl_merge(lane):
+    80	    return dict(messages=[{"role": "user", "content":
+    81	                          "Given half-open ranges [(1,3),(3,5),(8,9)], merge overlapping and "
+    82	                          "touching ranges. Return only the resulting list."}],
+    83	                max_tokens=2048, temperature=0.0)
+    84	
+    85	
+    86	def wl_tools(lane):
+    87	    return dict(messages=[{"role": "user", "content": "What is 17 * 23? Reply with the number only."}],
+    88	                max_tokens=2048, temperature=0.0,
+    89	                tools=[{"type": "function", "function": {
+    90	                    "name": "calc", "description": "evaluate arithmetic",
+    91	                    "parameters": {"type": "object",
+    92	                                   "properties": {"expr": {"type": "string"}},
+    93	                                   "required": ["expr"]}}}])
+    94	
+    95	
+    96	NEEDLE = "QX-7741-KM"
+    97	
+    98	
+    99	def wl_long(lane):
+   100	    """Near-context-window retrieval: a needle buried in bulk text.
+   101	
+   102	    The runner records whether the needle actually came back. Checking only that the response
+   103	    was non-empty would score a confidently wrong answer as a pass - the exact failure mode this
+   104	    whole exercise exists to detect. (The first 4-hour run did NOT check this; noted in the report.)
+   105	    """
+   106	    # ~4 characters per token; build half the budget, then use the body twice.
+   107	    target_tokens = int(lane["ctx"] * 0.70)
+   108	    target_chars = target_tokens * 4
+   109	    unit = "lorem ipsum dolor sit amet consectetur adipiscing elit "
+   110	    half = max(1, (target_chars // 2) // len(unit))
+   111	    body = unit * half
+   112	    msg = (f"{body}\n\nIMPORTANT: the access code is {NEEDLE}. Remember it.\n\n{body}"
+   113	           "\n\nWhat is the access code? Reply with it exactly.")
+   114	    return dict(messages=[{"role": "user", "content": msg}], max_tokens=4096, temperature=0.0)
+   115	
+   116	
+   117	
+   118	def post_stream(lane, payload, timeout=1800):
+   119	    """SSE streaming probe: verify the response arrives incrementally and terminates properly.
+   120	
+   121	    Response integrity under streaming is a separate contract from non-streaming: the client must
+   122	    get incremental deltas, a finish_reason and a [DONE] sentinel. A truncated stream that still
+   123	    returns HTTP 200 is exactly the silent-truncation failure this gate exists to catch.
+   124	    """
+   125	    payload = dict(payload); payload["stream"] = True
+   126	    req = urllib.request.Request(
+   127	        f"http://127.0.0.1:{lane['port']}/v1/chat/completions",
+   128	        data=json.dumps(payload).encode(),
+   129	        headers={"Content-Type": "application/json"})
+   130	    t0 = time.time()
+   131	    chunks = 0
+   132	    chars = 0
+   133	    finish = None
+   134	    saw_done = False
+   135	    ct = None
+   136	    try:
+   137	        with urllib.request.urlopen(req, timeout=timeout) as r:
+   138	            if r.status != 200:
+   139	                return dict(http=r.status, wall_s=round(time.time()-t0, 2), error="non-200 stream")
+   140	            for raw in r:
+   141	                line = raw.decode("utf-8", "replace").strip()
+   142	                if not line or not line.startswith("data:"):
+   143	                    continue
+   144	                body = line[5:].strip()
+   145	                if body == "[DONE]":
+   146	                    saw_done = True
+   147	                    break
+   148	                try:
+   149	                    d = json.loads(body)
+   150	                except Exception:
+   151	                    continue
+   152	                chunks += 1
+   153	                u = d.get("usage") or {}
+   154	                if u.get("completion_tokens") is not None:
+   155	                    ct = u["completion_tokens"]
+   156	                for ch in (d.get("choices") or []):
+   157	                    delta = ch.get("delta") or {}
+   158	                    piece = delta.get("content") or ""
+   159	                    if piece:
+   160	                        chars += len(piece)
+   161	                    if ch.get("finish_reason"):
+   162	                        finish = ch["finish_reason"]
+   163	        wall = time.time() - t0
+   164	        return dict(http=200, wall_s=round(wall, 2), finish=finish, stream_chunks=chunks,
+   165	                    content_chars=chars, saw_done=saw_done, completion_tokens=ct,
+   166	                    has_tool_calls=False,
+   167	                    decode_tps=round(ct/wall, 1) if ct and wall else None)
+   168	    except Exception as e:
+   169	        return dict(http=None, wall_s=round(time.time()-t0, 2), saw_done=saw_done,
+   170	                    stream_chunks=chunks, content_chars=chars,
+   171	                    error=f"{type(e).__name__}: {e}")
+   172	
+   173	
+   174	def wl_stream(lane):
+   175	    return dict(messages=[{"role": "user", "content":
+   176	                           "List the integers 1 to 5, comma separated, then the word DONE."}],
+   177	                max_tokens=2048, temperature=0.0)
+   178	
+   179	WORKLOADS = [("short", wl_short), ("code", wl_code), ("merge", wl_merge), ("tools", wl_tools)]
+   180	
+   181	
+   182	def lane_worker(lane, deadline):
+   183	    i = 0
+   184	    while time.time() < deadline:
+   185	        i += 1
+   186	        # every 12th request is a long-context probe
+   187	        if i % 12 == 0:
+   188	            name, payload = "longctx", wl_long(lane)
+   189	        elif i % 7 == 0:
+   190	            name, payload = "stream", wl_stream(lane)
+   191	        else:
+   192	            name, fn = WORKLOADS[i % len(WORKLOADS)]
+   193	            payload = fn(lane)
+   194	        payload["model"] = lane["model"]
+   195	        if name == "stream":
+   196	            r = post_stream(lane, payload)
+   197	            # integrity: got deltas, a finish reason, and the [DONE] sentinel
+   198	            ok = (r.get("http") == 200 and r.get("saw_done") is True
+   199	                  and (r.get("content_chars") or 0) > 0
+   200	                  and r.get("finish") in ("stop", "length", "tool_calls"))
+   201	            emit(dict(kind="req", lane=lane["name"], workload=name, ok=ok, ts=time.time(), **r))
+   202	            time.sleep(1)
+   203	            continue
+   204	        payload["stream"] = False
+   205	        r = post(lane, payload)
+   206	        if name == "longctx":
+   207	            r["needle_found"] = (NEEDLE in (r.pop("_content", "") or ""))
+   208	        # A pure tool-call turn legitimately carries no assistant text, so "no content"
+   209	        # only counts as a failure when there were no tool calls either.
+   210	        ok = (r.get("http") == 200 and r.get("finish") in ("stop", "tool_calls")
+   211	              and ((r.get("content_chars") or 0) > 0 or r.get("has_tool_calls")))
+   212	        # For the retrieval probe, non-empty output is not enough: the needle must be present.
+   213	        if ok and name == "longctx":
+   214	            ok = r.get("needle_found") is True
+   215	        emit(dict(kind="req", lane=lane["name"], workload=name, ok=ok, ts=time.time(), **r))
+   216	        time.sleep(1)
+   217	
+   218	
+   219	def telemetry(deadline):
+   220	    while time.time() < deadline:
+   221	        try:
+   222	            q = subprocess.run(
+   223	                ["nvidia-smi", "--query-gpu=index,memory.used,utilization.gpu,temperature.gpu,power.draw",
+   224	                 "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=20).stdout
+   225	            gpus = [dict(zip(("index", "vram_mib", "util", "temp_c", "power_w"),
+   226	                             [x.strip() for x in line.split(",")]))
+   227	                    for line in q.strip().splitlines() if line.strip()]
+   228	            mi = {}
+   229	            for line in open("/proc/meminfo"):
+   230	                k, v = line.split(":", 1)
+   231	                mi[k] = int(v.split()[0])
+   232	            swap = 0
+   233	            try:
+   234	                for line in open("/proc/swaps").read().splitlines()[1:]:
+   235	                    swap += int(line.split()[2])
+   236	            except Exception:
+   237	                pass
+   238	            emit(dict(kind="telemetry", ts=time.time(),
+   239	                      gpu=gpus,
+   240	                      mem_avail_gib=round(mi.get("MemAvailable", 0) / 1048576, 2),
+   241	                      swap_used_gib=round(swap / 1048576, 2),
+   242	                      load1=round(os.getloadavg()[0], 2)))
+   243	        except Exception as e:
+   244	            emit(dict(kind="telemetry_error", ts=time.time(), error=str(e)))
+   245	        time.sleep(30)
+   246	
+   247	
+   248	def identity_once():
+   249	    for lane in LANES:
+   250	        try:
+   251	            with urllib.request.urlopen(f"http://127.0.0.1:{lane['port']}/props", timeout=15) as r:
+   252	                d = json.load(r)
+   253	            emit(dict(kind="identity", lane=lane["name"], ts=time.time(),
+   254	                      alias=d.get("model_path"), build=d.get("build_info")))
+   255	        except Exception as e:
+   256	            emit(dict(kind="identity_error", lane=lane["name"], ts=time.time(), error=str(e)))
+   257	
+   258	
+   259	def main():
+   260	    deadline = time.time() + DURATION
+   261	    print(f"endurance: {DURATION}s, out={OUT}", flush=True)
+   262	    identity_once()
+   263	    threads = [threading.Thread(target=lane_worker, args=(ln, deadline), daemon=True) for ln in LANES]
+   264	    threads.append(threading.Thread(target=telemetry, args=(deadline,), daemon=True))
+   265	    for t in threads:
+   266	        t.start()
+   267	    for t in threads:
+   268	        t.join()
+   269	    identity_once()
+   270	    print("endurance complete", flush=True)
+   271	
+   272	
+   273	if __name__ == "__main__":
+   274	    main()
+
+exec
+/bin/zsh -lc 'nl -ba ledger_sample.jsonl' in /Users/rosalandgroves/codex-review/r3/inputs
+ succeeded in 0ms:
+     1	{"kind": "identity", "lane": "GPU0-IQ4XS-Q8engram", "ts": 1796676986.222647, "alias": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf", "build": "b1-72a780e"}
+     2	{"kind": "identity", "lane": "GPU1-IQ3S", "ts": 1796676986.2239897, "alias": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf", "build": "b1-72a780e"}
+     3	{"kind": "telemetry", "ts": 1796676986.2732375, "gpu": [{"index": "0", "vram_mib": "24094", "util": "0", "temp_c": "42", "power_w": "45.59"}, {"index": "1", "vram_mib": "25104", "util": "0", "temp_c": "45", "power_w": "33.71"}], "mem_avail_gib": 40.7, "swap_used_gib": 64.0, "load1": 1.81}
+     4	{"kind": "telemetry", "ts": 1796677016.3068717, "gpu": [{"index": "0", "vram_mib": "24094", "util": "94", "temp_c": "48", "power_w": "141.18"}, {"index": "1", "vram_mib": "25104", "util": "82", "temp_c": "49", "power_w": "112.87"}], "mem_avail_gib": 38.65, "swap_used_gib": 64.0, "load1": 1.81}
+     5	{"kind": "telemetry", "ts": 1796677046.3489451, "gpu": [{"index": "0", "vram_mib": "24094", "util": "92", "temp_c": "47", "power_w": "117.10"}, {"index": "1", "vram_mib": "25104", "util": "75", "temp_c": "48", "power_w": "107.72"}], "mem_avail_gib": 41.55, "swap_used_gib": 64.0, "load1": 1.5}
+     6	{"kind": "req", "lane": "GPU1-IQ3S", "workload": "code", "ok": true, "ts": 1796676987.57414, "_content": "```python\ndef dedupe(items):\n    \"\"\"Remove duplicates from an iterable, preserving first-occurrence order.\n\n    Accepts any iterable (lists, tuples, generators, dicts, ...).\n    Returns a list.\n    \"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```", "http": 200, "wall_s": 1.35, "finish": "stop", "prompt_tokens": 49, "completion_tokens": 352, "content_chars": 367, "has_tool_calls": false, "decode_tps": 260.8}
+     7	{"kind": "req", "lane": "GPU0-IQ4XS-Q8engram", "workload": "code", "ok": true, "ts": 1796676987.7667823, "_content": "```python\ndef dedupe(items):\n    \"\"\"Return an iterable's items with duplicates removed,\n    preserving the order of first occurrence.\n\n    Requires items to be hashable.\n    \"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```", "http": 200, "wall_s": 1.54, "finish": "stop", "prompt_tokens": 48, "completion_tokens": 295, "content_chars": 343, "has_tool_calls": false, "decode_tps": 191.3}
+     8	{"kind": "req", "lane": "GPU1-IQ3S", "workload": "merge", "ok": true, "ts": 1796676989.1730158, "_content": "**[(1, 5), (8, 9)]**\n\n- `[1,3)` and `[3,5)` touch at 3 (the end of the first equals the start of the second), so they merge into `[1,5)`.\n- `[8,9)` doesn't touch or overlap either, so it stays separate.", "http": 200, "wall_s": 0.6, "finish": "stop", "prompt_tokens": 52, "completion_tokens": 153, "content_chars": 202, "has_tool_calls": false, "decode_tps": 255.7}
+     9	{"kind": "req", "lane": "GPU0-IQ4XS-Q8engram", "workload": "merge", "ok": true, "ts": 1796676989.4403183, "_content": "**[(1,5), (8,9)]**\n\n- `[1,3)` and `[3,5)` touch at 3, so they merge into `[1,5)`.\n- `[8,9)` doesn't overlap or touch anything, so it stays as is.", "http": 200, "wall_s": 0.67, "finish": "stop", "prompt_tokens": 51, "completion_tokens": 132, "content_chars": 145, "has_tool_calls": false, "decode_tps": 196.1}
+    10	{"kind": "req", "lane": "GPU1-IQ3S", "workload": "tools", "ok": true, "ts": 1796676990.438887, "_content": "", "http": 200, "wall_s": 0.27, "finish": "tool_calls", "prompt_tokens": 178, "completion_tokens": 52, "content_chars": 0, "has_tool_calls": true, "decode_tps": 195.9}
+    11	{"kind": "req", "lane": "GPU0-IQ4XS-Q8engram", "workload": "tools", "ok": true, "ts": 1796676990.6965423, "_content": "", "http": 200, "wall_s": 0.26, "finish": "tool_calls", "prompt_tokens": 177, "completion_tokens": 42, "content_chars": 0, "has_tool_calls": true, "decode_tps": 164.1}
+exec
+/bin/zsh -lc "python3 -c 'import json,collections; rows=[json.loads(s) for s in open(\"ledger_sample.jsonl\")]; fields={\"req\":[\"ts\",\"lane\",\"workload\",\"ok\",\"completion_tokens\",\"decode_tps\",\"http\",\"finish\",\"error\"],\"telemetry\":[\"mem_avail_gib\",\"swap_used_gib\",\"load1\",\"gpu\"],\"identity\":[\"lane\",\"build\",\"alias\"]}; print({k:{f:sum(f not in r for r in rows if r[\"kind\"]==k) for f in fs} for k,fs in fields.items()})'" in /Users/rosalandgroves/codex-review/r3/inputs
+ succeeded in 0ms:
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-87tcVRyi' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-RZ1RACVe' (errno=Operation not permitted)
+{'req': {'ts': 0, 'lane': 0, 'workload': 0, 'ok': 0, 'completion_tokens': 0, 'decode_tps': 0, 'http': 0, 'finish': 0, 'error': 6}, 'telemetry': {'mem_avail_gib': 0, 'swap_used_gib': 0, 'load1': 0, 'gpu': 0}, 'identity': {'lane': 0, 'build': 0, 'alias': 0}}
+
+exec
+/bin/zsh -lc 'python3 analyse_endurance.py ledger_sample.jsonl' in /Users/rosalandgroves/codex-review/r3/inputs
+ succeeded in 0ms:
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-EG5D6QXK' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-xO22kcZv' (errno=Operation not permitted)
+========================================================================
+ENDURANCE REPORT — ledger_sample.jsonl
+========================================================================
+duration           0.00 h   (6 requests)
+throughput         6917.8 requests/hour
+
+per lane
+lane                         reqs     ok     ok%  med ct  med t/s
+GPU0-IQ4XS-Q8engram             3      3  100.0%     132    191.3
+GPU1-IQ3S                       3      3  100.0%     153    255.7
+
+by workload
+workload       reqs     ok     ok%  p50 ct  p95 ct
+code              2      2  100.0%     352     352
+merge             2      2  100.0%     153     153
+tools             2      2  100.0%      52      52
+
+failures
+  none
+
+resources (telemetry)
+  samples            3
+  MemAvailable GiB   min 38.6  med 40.7  max 41.5
+  swap used GiB      min 64.0  med 64.0  max 64.0  (growth +0.0)
+  load1              min 1.50  med 1.81  max 1.81
+  GPU temp C         max 49
+  GPU power W        max 141
+
+endpoint identity
+  GPU0-IQ4XS-Q8engram: build=b1-72a780e path=/home/joe/models/uds-a/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-0000
+  GPU1-IQ3S: build=b1-72a780e path=/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-o
+
+codex
+Line numbers refer to `analyse_endurance.py` unless prefixed **producer**.
+
+1. **MAJOR — Missing fields: L50–52, 60, 68–72.** The supplied sample’s six requests **all have `finish`**; all lack `error`. Producer error paths (L59–63, 138–139, 168–171) omit `finish`, `completion_tokens`, and `decode_tps`. Missing token/rate fields **exclude that observation from the distribution**; missing `finish`, `http`, or `error` becomes `None` in diagnostics. **None is silently replaced with zero.** Missing `ok` counts as failure. Required `ts`, `lane`, and `workload` would raise `KeyError`, though every producer request supplies them. Minimal fix: validate required fields and print measured/missing/zero counts alongside each distribution.
+
+   **Telemetry/identity: L75–88, 96 — sound on absence handling.** Missing memory/swap/load values are excluded; missing `gpu` becomes an empty list; missing GPU temperature/power is excluded; missing identity lane/build/alias prints `None`. Producer supplies these keys on successful records. Print per-metric coverage so missing telemetry cannot masquerade as complete monitoring.
+
+2. **BLOCKER — Duration/run boundaries: L12–18, 39–41.** It uses **last minus first request completion timestamp**, not the configured window. A late start shows a shorter observed span; initial request time and trailing inactivity disappear. Internal stalls count only when later requests arrive. Producer appends to the ledger (L35), so previous runs can inflate duration and counts. One request or equal timestamps causes division by zero. Minimal fix: emit run ID, actual start/end, and intended window; select one run, use explicit boundaries, and reject incomplete qualification coverage.
+
+3. **MAJOR — Denominators: L50–53, 59–61.** With 470 requests and three failures, success percentage uses all 470. Token/rate distributions include **any record with a truthy metric**, regardless of `ok`: transport failures usually disappear; integrity failures with metrics remain. There is **no latency distribution**, and `ct` means completion tokens. Minimal fix: report successful-request distributions explicitly, with sample counts, and failures separately.
+
+   **MAJOR — Time semantics: producer L44–58, 130–167.** `decode_tps` is completion tokens divided by HTTP wall time, including prefill/waiting; it is not isolated decode speed. The analyser neither sums request times nor reports their latency. Its completion-span duration includes internal downtime, while per-request rates omit downtime between calls. Restart/paging effects can therefore vanish from medians. Minimal fix: label this end-to-end request token rate; add wall-time distributions and successful tokens per actual lane elapsed second.
+
+4. **MAJOR — Partial lane separation: L43–53 versus L57–61.** Per-lane medians are **sound**: lanes remain separate. Workload percentiles pool both models/context limits; overall requests/hour also pools lanes and includes failures. Minimal fix: group by `(lane, workload)` and label fleet attempt rate separately. Identity printing at L94–96 does not verify expected models or unchanged identity.
+
+5. **MAJOR — Workload mixing: L52.** This exact line puts every available `decode_tps` in a lane into one distribution, including short, long-context, and streaming requests. Streaming without usage tokens disappears because producer L125 never requests usage reporting. Minimal fix: split rates by lane/workload and report streaming token-metric coverage.
+
+6. **BLOCKER — Concurrency unverified: L43–53.** It only groups observed lanes; even a wholly missing lane is not rejected. An hour-long outage can coexist with healthy-looking medians. Minimal fix: require both expected lanes and validate overlapping timestamped request intervals, heartbeat coverage, and maximum gaps throughout the required window.
+
+7. **MAJOR — Unsupported precision: L25–29, 61.** Quantiles accept even one observation; the median selects one middle value rather than averaging an even pair. The sample’s two code requests produce p50 **352**, versus conventional median **323.5**. Minimal fix: use a conventional median, disclose percentile method and metric sample counts, and suppress qualification percentiles below an explicit minimum. **Sound:** there are no unweighted means, averaged model throughput, PASS/FAIL thresholds, or variance claims—the script produces descriptive output only.
+tokens used
+18,772
+Line numbers refer to `analyse_endurance.py` unless prefixed **producer**.
+
+1. **MAJOR — Missing fields: L50–52, 60, 68–72.** The supplied sample’s six requests **all have `finish`**; all lack `error`. Producer error paths (L59–63, 138–139, 168–171) omit `finish`, `completion_tokens`, and `decode_tps`. Missing token/rate fields **exclude that observation from the distribution**; missing `finish`, `http`, or `error` becomes `None` in diagnostics. **None is silently replaced with zero.** Missing `ok` counts as failure. Required `ts`, `lane`, and `workload` would raise `KeyError`, though every producer request supplies them. Minimal fix: validate required fields and print measured/missing/zero counts alongside each distribution.
+
+   **Telemetry/identity: L75–88, 96 — sound on absence handling.** Missing memory/swap/load values are excluded; missing `gpu` becomes an empty list; missing GPU temperature/power is excluded; missing identity lane/build/alias prints `None`. Producer supplies these keys on successful records. Print per-metric coverage so missing telemetry cannot masquerade as complete monitoring.
+
+2. **BLOCKER — Duration/run boundaries: L12–18, 39–41.** It uses **last minus first request completion timestamp**, not the configured window. A late start shows a shorter observed span; initial request time and trailing inactivity disappear. Internal stalls count only when later requests arrive. Producer appends to the ledger (L35), so previous runs can inflate duration and counts. One request or equal timestamps causes division by zero. Minimal fix: emit run ID, actual start/end, and intended window; select one run, use explicit boundaries, and reject incomplete qualification coverage.
+
+3. **MAJOR — Denominators: L50–53, 59–61.** With 470 requests and three failures, success percentage uses all 470. Token/rate distributions include **any record with a truthy metric**, regardless of `ok`: transport failures usually disappear; integrity failures with metrics remain. There is **no latency distribution**, and `ct` means completion tokens. Minimal fix: report successful-request distributions explicitly, with sample counts, and failures separately.
+
+   **MAJOR — Time semantics: producer L44–58, 130–167.** `decode_tps` is completion tokens divided by HTTP wall time, including prefill/waiting; it is not isolated decode speed. The analyser neither sums request times nor reports their latency. Its completion-span duration includes internal downtime, while per-request rates omit downtime between calls. Restart/paging effects can therefore vanish from medians. Minimal fix: label this end-to-end request token rate; add wall-time distributions and successful tokens per actual lane elapsed second.
+
+4. **MAJOR — Partial lane separation: L43–53 versus L57–61.** Per-lane medians are **sound**: lanes remain separate. Workload percentiles pool both models/context limits; overall requests/hour also pools lanes and includes failures. Minimal fix: group by `(lane, workload)` and label fleet attempt rate separately. Identity printing at L94–96 does not verify expected models or unchanged identity.
+
+5. **MAJOR — Workload mixing: L52.** This exact line puts every available `decode_tps` in a lane into one distribution, including short, long-context, and streaming requests. Streaming without usage tokens disappears because producer L125 never requests usage reporting. Minimal fix: split rates by lane/workload and report streaming token-metric coverage.
+
+6. **BLOCKER — Concurrency unverified: L43–53.** It only groups observed lanes; even a wholly missing lane is not rejected. An hour-long outage can coexist with healthy-looking medians. Minimal fix: require both expected lanes and validate overlapping timestamped request intervals, heartbeat coverage, and maximum gaps throughout the required window.
+
+7. **MAJOR — Unsupported precision: L25–29, 61.** Quantiles accept even one observation; the median selects one middle value rather than averaging an even pair. The sample’s two code requests produce p50 **352**, versus conventional median **323.5**. Minimal fix: use a conventional median, disclose percentile method and metric sample counts, and suppress qualification percentiles below an explicit minimum. **Sound:** there are no unweighted means, averaged model throughput, PASS/FAIL thresholds, or variance claims—the script produces descriptive output only.
