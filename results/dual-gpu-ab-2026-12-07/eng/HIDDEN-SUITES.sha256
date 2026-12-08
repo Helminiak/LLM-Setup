@@ -6,8 +6,12 @@
 # the history of branch baseline/base-gsq-001).
 #
 # To restore a grading checkout:
-#   git checkout baseline/base-gsq-001 -- results/dual-gpu-ab-2026-12-07/eng
+#   git checkout origin/baseline/base-gsq-001 -- results/dual-gpu-ab-2026-12-07/eng
 #   sha256sum -c results/dual-gpu-ab-2026-12-07/eng/HIDDEN-SUITES.sha256
+#
+# In a checkout where the test sources are absent, sha256sum -c reports the five test_*_hidden.py
+# entries as 'FAILED open or read' and exits 1. That is the expected state of main, not a mismatch:
+# the six fixture entries still report OK, and the validator verifies every present file.
 3d11e81f4bd2ca02a6b85bdef625dc5000dce9a282af6e3555e05f1a3d1bf986  results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/delivered_ledger.py
 458c85491b938da4f0d1fe5f72e439ddde389d411c2e1bfc2aadb9f104293c7e  results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/reference_ledger.py
 c10207c350f8a148ae83b7b0264f4fc1f0ef186599c30a57242945c00a3dd1df  results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py

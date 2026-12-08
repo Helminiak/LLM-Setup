@@ -136,7 +136,10 @@ def verify_manifest():
     return manifest
 
 
-def main():
+def main(argv=None):
+    # A checkout without the hidden test sources can only be partly validated (16 of 19 checks).
+    # --require-hidden makes that state a failure, so a green exit never stands in for grading sign-off.
+    require_hidden = "--require-hidden" in (argv if argv is not None else sys.argv[1:])
     tasks = load_suite()
     if len(tasks) != 6:
         fail(f"suite has {len(tasks)} tasks, expected 6")
@@ -151,13 +154,25 @@ def main():
     # 0. Hidden suites: verify what is present against the manifest. The test sources are not in
     #    main, so their absence is reported and the grading checks below are skipped, not failed.
     manifest = verify_manifest()
+    # "complete" means every hidden TEST source the manifest lists, not just ENG05's: a copy missing
+    # ENG06's suite while ENG05's is present used to report full validation.
+    missing_tests = [p for p in manifest
+                     if os.path.basename(p).startswith("test_") and not os.path.exists(os.path.join(ROOT, p))]
+    have_hidden = not missing_tests
     ref = hidden = None
     if os.path.exists(ENG05_TEST):
         ref = open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")).read()
         hidden = open(ENG05_TEST).read()
     else:
-        ok("eng05 grading checks skipped: hidden test source is not in this checkout "
-           f"({len(manifest)} manifest entries; restore from baseline/base-gsq-001 to run them)")
+        msg = ("eng05 grading checks skipped: hidden test source is not in this checkout "
+               f"({len(manifest)} manifest entries; restore from "
+               "origin/baseline/base-gsq-001 to run them)")
+        # a skip is a status line, not a passing check: counting it made the totals differ between
+        # default and --require-hidden runs of the same tree
+        if require_hidden:
+            fail(msg + " — rejected by --require-hidden")
+        else:
+            print("skip " + msg)
 
     # 1. eng05 grader must still discriminate the reference from the delivered defect, through the
     #    suite's own command (not a local shortcut).
@@ -340,11 +355,19 @@ def main():
     else:
         fail("an unset CAMPAIGN_WORKDIR silently produced a workdir instead of raising")
 
+    # completeness is a failure when it is required, and never a "passed check" either way
+    if missing_tests and require_hidden:
+        fail(f"{len(missing_tests)} hidden test source(s) absent: "
+             + ", ".join(os.path.basename(x) for x in missing_tests[:5]))
     for n in notes:
         print("ok   " + n)
     for f in failures:
         print("FAIL " + f)
-    print(f"\n{len(notes)} checks passed, {len(failures)} failed")
+    if missing_tests and not require_hidden:
+        print("PARTIAL: " + ", ".join(os.path.basename(x) for x in missing_tests[:5])
+              + " absent; grading sign-off requires the restored copy (use --require-hidden)")
+    print(f"\n{len(notes)} checks passed, {len(failures)} failed"
+          + ("" if have_hidden else " (PARTIAL: hidden suites absent)"))
     return 1 if failures else 0
 
 

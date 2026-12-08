@@ -14,7 +14,9 @@ import re
 import subprocess
 import sys
 
-HIDDEN = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/REAL03/hidden/test_flow42_parse_hidden.py"
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))))
+HIDDEN = os.path.join(_ROOT, "results", "dual-gpu-ab-2026-12-07", "eng", "REAL03", "hidden", "test_flow42_parse_hidden.py")
 EXPECTED = 12
 
 
