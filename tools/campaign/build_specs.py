@@ -22,6 +22,7 @@ PLE_BF16 = f"{D}/ngram/Qwen4-35B-A3B-ngram-BF16.gguf"
 PLE_Q8 = f"{D}/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"
 KVLINK = "/home/joe/models/loras/kvlink_glue_dpo_v4_nomoe.gguf"
 PI_FUSED = "/home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf"
+PI_V3 = "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf"
 
 
 def base(**kw):
@@ -114,6 +115,12 @@ SPECS = [
          "the converted adapter must load and must not reproduce the unmerged file's behaviour; "
          "scale 0.5 first because the fusion is exact but its effect on quality is unknown",
          mode="server", gpu=1, port=18999, adapter={"path": PI_FUSED, "scale": 0.5}),
+    spec("exp-01-pi-v3-s1.0", "gpu1", "Pi-Agent v3 LoRA at scale 1.0", "BASE-GSQ-001",
+         "the author reports 1.86x faster completion at equal acceptance (17/20). If acceptance is "
+         "unchanged and wall time per accepted task falls, this is a real efficiency win; if "
+         "acceptance drops, the speed claim is bought with correctness. 250/250 targets resolve, "
+         "no conversion needed; mixed ranks mean scale 1.000 on rank-64 and 2.000 on rank-32",
+         mode="server", gpu=1, port=18999, adapter={"path": PI_V3, "scale": 1.0}),
     spec("exp-10-reasoning-efficiency", "gpu1", "reasoning output measured per accepted task",
          "exp-02-effort-xhigh",
          "efficiency arm: same arm, different KPI — reasoning tokens and wall time per accepted "
