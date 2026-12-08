@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """llama-swap 'Reality' tab: front door on :18080 that proxies llama-swap (:8080) unchanged,
 injects one extra sidebar tab, and serves /_reality/ (what is really running on GPUs/ports).
-Read-only: never starts/stops anything."""
+Endpoints: /_reality/status (local servers), /_reality/tps (local token rate history),
+/_reality/fleet (5090FE, MINI-PC and MacBook Air lifecycle and live slot-counter deltas).
+Read-only: never starts/stops anything; telemetry probes are fixed GET paths."""
 import json, os, re, subprocess, sys, time, http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import threading, collections
+import threading, collections, base64, math, select, socket
+from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 LISTEN = ("127.0.0.1", 18080)
@@ -198,9 +201,9 @@ def status():
         i["uptime_s"] = int(time.time() - i["since"])
         servers.append(i)
     try:
-        c = http.client.HTTPConnection(*UPSTREAM, timeout=3); c.request("GET", "/running")
-        running = json.loads(c.getresponse().read()).get("running", [])
-    except Exception:
+        # Strict: HTTP 200 with a {"running": [...]} object, else None.
+        running = get_running("http://%s:%d" % UPSTREAM)
+    except (OSError, ValueError, http.client.HTTPException):
         running = None
     gpu_users = sum(1 for s in servers if s["gpu_mib"])
     return {"time": time.time(), "gpus": gpus, "servers": servers, "llama_swap_running": running,
@@ -351,6 +354,342 @@ def tps_payload(window):
     stats["__total__"]["now"] = round(sum(fresh), 1) if fresh else None
     return {"now": now, "window": window, "series": series, "total": down(total), "stats": stats}
 
+# ---------------------------------------------------------------------------------------------
+# Fleet monitor (PR #34), layered on top of the local sampler above, which is unchanged.
+# The local sampler (sample_once / tps_payload / status) keeps every main correction. The fleet
+# layer adds per-host lifecycle and live slot-counter deltas for 5090FE (GPU 0 / GPU 1), MINI-PC
+# and MacBook Air, published at /_reality/fleet. It applies the same rules as the local sampler:
+#   * only HTTP 200 with a JSON list of objects counts as a slot observation (backend_sample);
+#   * a failed or non-generating read drops that runtime's counter baseline (publish/phases);
+#   * a runtime's identity includes PID and start time, so a replaced process or a new alias on
+#     the same port never inherits the previous counters (local_sample);
+#   * a stale or future host snapshot is reported as unavailable, never as idle (fleet_payload).
+# ---------------------------------------------------------------------------------------------
+
+# No polling goes through llama-swap's model-selecting proxy.
+SLOTS = "/slots?metrics_only=1"
+STALE = 2.5
+INTERVAL = 0.4
+FLEET_LOCK = threading.Lock()
+SNAPSHOTS = {}
+HOSTS = {
+    "5090fe": ("5090FE", "RTX 5090 GPU 0 / GPU 1"),
+    "mini-pc": ("MINI-PC", "GTX 1080 Ti"),
+    "mac-air": ("MacBook Air", "Apple GPU / Metal"),
+}
+# Explicitly retired by the operator. Retained in the production catalog for rollback. Excluded
+# from the fleet view only; the local sampler and /_reality/tps still report whatever is running.
+RETIRED = (
+    "basalt-deepseek-v41",
+    "basalt-qwen38-flash-iq4-vision",
+    "basalt-qwen38-flash-q4kxl-vision",
+)
+TRANSITIONS = {"starting": "loading", "stopping": "unloading"}
+REGISTRY = os.path.expanduser("~/.hermes/registry/machines.json")
+
+
+def registry_machine(host):
+    with open(REGISTRY) as stream:
+        return json.load(stream)["machines"][host]
+
+
+def request_json(base, path, headers=None, timeout=0.65):
+    """Fixed read-only GET paths, bounded body, no redirects or proxy environment."""
+    if path not in ("/running", "/health", SLOTS, "/v1/models"):
+        raise ValueError(path)
+    url = urlparse(base)
+    connection = (http.client.HTTPSConnection if url.scheme == "https"
+                  else http.client.HTTPConnection)(url.hostname, url.port, timeout=timeout)
+    try:
+        connection.request("GET", path, headers=headers or {})
+        response = connection.getresponse()
+        body = response.read(2**20)
+        try:
+            return response.status, json.loads(body)
+        except (ValueError, UnicodeError):
+            return response.status, None
+    finally:
+        connection.close()
+
+
+def loopback_backend(proxy):
+    url = urlparse(proxy)
+    if (url.scheme == "http" and url.port != UPSTREAM[1] and url.netloc in (f"localhost:{url.port}", f"127.0.0.1:{url.port}")
+            and url.port and url.path in ("", "/") and not url.query and not url.fragment):
+        return f"http://127.0.0.1:{url.port}"
+    raise ValueError("backend is not a direct loopback origin")
+
+
+def slot_state(slot):
+    """Normalize only fields that can establish runtime phase and counter continuity."""
+    if "state" in slot:
+        phase = {"idle": "idle", "prefill": "prefill", "decoding": "generating"}.get(slot["state"])
+        task, count = slot.get("request_id", slot.get("id_task")), slot.get("generated")
+    elif slot.get("is_processing") is False:
+        phase, task, count = "idle", None, None
+    elif slot.get("is_processing") is True:
+        tokens = slot.get("next_token")
+        count = tokens[0].get("n_decoded") if tokens and isinstance(tokens[0], dict) else None
+        phase = ("generating" if count > 0 else "prefill") if type(count) is int and count >= 0 else None
+        task = slot.get("id_task")
+    else:
+        phase, task, count = None, None, None
+    return slot.get("id"), phase, task, count
+
+
+def phases(slots, previous, now):
+    """(runtime state, measured tok/s or None, next counter baselines). Fails closed."""
+    if not isinstance(slots, list) or not slots:
+        return "unavailable", None, {}
+    states, recent, rate = set(), {}, 0.0
+    for slot in slots:
+        if not isinstance(slot, dict):
+            return "unavailable", None, {}
+        sid, phase, task, count = slot_state(slot)
+        states.add(phase or "unavailable")
+        if phase != "generating" or sid is None or task is None or type(count) is not int:
+            continue
+        recent[sid] = (task, count, now)
+        old = previous.get(sid)
+        if old and old[0] == task and count > old[1] and 0 < now - old[2] <= STALE:
+            rate += (count - old[1]) / (now - old[2])
+    state = next(s for s in ("generating", "prefill", "unavailable", "idle") if s in states)
+    return state, round(rate, 1) if rate else None, recent
+
+
+def normalize_slot(row):
+    keys = ("id", "id_task", "is_processing", "state", "request_id")
+    reduced = {k: row[k] for k in keys if k in row}
+    count = row.get("generated")
+    if type(count) is int and count >= 0:
+        reduced["generated"] = count
+    tokens = row.get("next_token")
+    if isinstance(tokens, list) and tokens and isinstance(tokens[0], dict):
+        reduced["next_token"] = [{"n_decoded": tokens[0].get("n_decoded")}]
+    return reduced
+
+
+def backend_sample(base, headers=None):
+    """Same acceptance rule as get_slots(): only HTTP 200 with a JSON list (of objects)."""
+    try:
+        code, slots = request_json(base, SLOTS, headers)
+        if code == 200 and isinstance(slots, list) and all(isinstance(row, dict) for row in slots):
+            # Keep prompts, generations and request parameters out of telemetry.
+            return [normalize_slot(row) for row in slots], None
+        code, health = request_json(base, "/health", headers)
+        if code == 503 and isinstance(health, dict):
+            error = health.get("error")
+            if isinstance(error, dict) and "loading model" in str(error.get("message", "")).lower():
+                return None, "loading"
+        if isinstance(health, dict) and health.get("loading") is True:
+            return None, "loading"
+    except (OSError, ValueError, http.client.HTTPException):
+        pass
+    return None, "unavailable"
+
+
+def get_running(base, headers=None):
+    code, body = request_json(base, "/running", headers)
+    if code != 200 or not isinstance(body, dict) or not isinstance(body.get("running"), list):
+        raise ValueError("runtime inventory unavailable")
+    return [r for r in body["running"] if isinstance(r, dict) and isinstance(r.get("model"), str)]
+
+
+def row_for_swap(model, gpu, headers=None):
+    row = {"model": model["model"], "allocation": gpu, "id": model["model"], "managed": True,
+           "state": TRANSITIONS.get(model.get("state"), "unavailable")}
+    if model.get("state") == "ready":
+        try:
+            base = loopback_backend(model.get("proxy", ""))
+            row["id"] = base + "/" + model["model"]
+            row["slots"], row["state"] = backend_sample(base, headers)
+        except ValueError:
+            pass
+    return row
+
+
+def allocation(server):
+    if server and server["gpu_mib"]:
+        return " + ".join(f"GPU {i}" for i in sorted(server["gpu_mib"]) if i >= 0) or "GPU unknown"
+    if server and server["cpu_only"]:
+        return "CPU"
+    return "Allocation unavailable"
+
+
+def local_sample(meta=None):
+    """5090FE rows. Ownership comes from status(), i.e. managed_ancestor() bounded ancestry."""
+    metadata = status() if meta is None else meta
+    runtimes = metadata.get("llama_swap_running")
+    by_port = {s["port"]: s for s in metadata.get("servers", []) if s.get("port")}
+    rows = []
+    for runtime in runtimes or []:
+        if runtime["model"] in RETIRED:
+            continue
+        try:
+            port = urlparse(runtime.get("proxy", "")).port
+        except ValueError:
+            port = None
+        server = by_port.pop(port, None)
+        row = row_for_swap(runtime, allocation(server))
+        # PID + start time in the identity, re-read from /proc every round: a replaced process never
+        # inherits counters. Without a matched process there is no verified identity (None), and
+        # publish() then refuses counter continuity.
+        row["id"] = row["id"] + f"/{server['pid']}/{server['since']}" if server else None
+        rows.append(row)
+    for port, server in by_port.items():
+        if server["managed_by_llama_swap"]:
+            # /running owns managed lifecycle, including its transient states.
+            continue
+        slots, state = backend_sample(f"http://127.0.0.1:{port}")
+        rows.append({"id": f"{port}/{server['pid']}/{server['since']}",
+                     "model": server["alias"] or os.path.basename(server["model_file"] or "") or f"port {port}",
+                     "allocation": allocation(server), "slots": slots, "state": state,
+                     "managed": False})
+    return "online" if runtimes is not None else "unavailable", rows, metadata.get("gpus", [])
+
+
+def mac_sample():
+    worker = registry_machine("mac-air")["worker"]
+    origin = worker["base_url"].removesuffix("/v1")
+    code, body = request_json(origin, "/v1/models")
+    if code != 200 or not isinstance(body, dict) or not isinstance(body.get("data"), list):
+        return "unavailable", [], []
+    ids = [row["id"] for row in body["data"] if isinstance(row, dict) and isinstance(row.get("id"), str)]
+    if len(ids) != 1:
+        return "unavailable", [], []
+    identity = ids[0]
+    loaded = worker.get("loaded_file") or ""
+    expected = identity == worker["model"] or bool(loaded and identity.endswith("/" + loaded))
+    slots, state = backend_sample(origin)
+    # The Mac is reached over HTTP only. llama.cpp's /health, /slots, /props and /v1/models expose
+    # no PID or process start time, and the model ID survives a restart, so no process-instance
+    # identity can be verified: id None. State is still reported; a rate is never computed.
+    return "online", [{
+        "id": None, "model": worker["model"] if expected else os.path.basename(identity),
+        "allocation": "Apple GPU / Metal" if expected else "Allocation unavailable",
+        "slots": slots, "state": state, "managed": False,
+    }], []
+
+
+def publish(host, sample, oldest=None):
+    now = time.monotonic()
+    health, rows, gpus = sample
+    with FLEET_LOCK:
+        previous = SNAPSHOTS.get(host)
+        history = previous["counters"] if previous and 0 <= now - previous["at"] <= STALE else {}
+        counters, models = {}, []
+        for row in rows:
+            row = dict(row)
+            slots = row.pop("slots", None)
+            identity = row.pop("id")
+            if row["model"] in RETIRED:
+                continue
+            rate = None
+            if row["state"] is None:
+                if identity is None:
+                    # No verified process instance: phase only, never counter continuity.
+                    row["state"] = phases(slots, {}, now)[0]
+                else:
+                    row["state"], rate, counters[identity] = phases(slots, history.get(identity, {}), now)
+            models.append({**row, "rate": rate})
+        # Any identity not re-observed this round (failed read, lifecycle state, removed) loses
+        # its baseline: counters only carries identities just observed generating.
+        SNAPSHOTS[host] = {"at": oldest if oldest is not None else now,
+                           "health": health, "models": models, "gpus": gpus, "counters": counters}
+
+
+def poll(host, sample):
+    while True:
+        start = time.monotonic()
+        try:
+            result = sample()
+        except (ConnectionRefusedError, TimeoutError, socket.gaierror):
+            result = ("offline", [], [])
+        except Exception:
+            result = ("unavailable", [], [])
+        publish(host, result, start)
+        time.sleep(max(0.05, INTERVAL - (time.monotonic() - start)))
+
+
+def disconnected_mini(machine):
+    """Distinguish a missing endpoint from an SSH/telemetry-path failure."""
+    try:
+        origin = machine["worker"]["base_url"].removesuffix("/v1")
+        request_json(origin, "/health")
+    except (ConnectionRefusedError, TimeoutError, socket.gaierror, ConnectionResetError):
+        return "offline", [], []
+    except (OSError, ValueError, http.client.HTTPException):
+        pass
+    return "unavailable", [], []
+
+
+def mini_line(line, received, wall=None):
+    """Validate one probe line -> (sample, oldest monotonic time) or an unavailable sample."""
+    duration, captured_at, result = json.loads(line)
+    delay = (time.time() if wall is None else wall) - captured_at
+    if (not isinstance(duration, (int, float)) or not isinstance(captured_at, (int, float))
+            or not math.isfinite(duration) or not 0 <= duration <= STALE
+            or not math.isfinite(delay) or not -0.5 <= delay <= STALE
+            or not isinstance(result, list) or len(result) != 3):
+        return ("unavailable", [], []), None
+    return tuple(result), received - duration - max(delay, 0)
+
+
+def poll_mini():
+    """One SSH reader using the existing MagicDNS route, with bounded reconnects."""
+    while True:
+        try:
+            machine = registry_machine("mini-pc")
+            probe = Path(__file__).with_name("mini-runtime-probe.py").read_bytes()
+            blob = base64.b64encode(probe).decode("ascii")
+            cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
+                   "-o", "ServerAliveInterval=2", "-o", "ServerAliveCountMax=2",
+                   "-o", f"HostName={machine['fqdn']}", "herdr-mini-pc",
+                   f"""python -c "exec(__import__('base64').b64decode('{blob}'))" """]
+            with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
+                buffer = b""
+                try:
+                    while select.select([proc.stdout], [], [], STALE)[0]:
+                        chunk = os.read(proc.stdout.fileno(), 16384)
+                        received = time.monotonic()
+                        if not chunk:
+                            break
+                        buffer += chunk
+                        if len(buffer) > 65536:
+                            raise ValueError("oversized Mini telemetry")
+                        lines = buffer.split(b"\n")
+                        buffer = lines.pop()
+                        if lines:
+                            sample, oldest = mini_line(lines[-1], received)
+                            publish("mini-pc", sample, oldest)
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+                proc.wait(timeout=1)
+                publish("mini-pc", disconnected_mini(machine))
+        except Exception:
+            publish("mini-pc", ("unavailable", [], []))
+        time.sleep(3)
+
+
+def fleet_payload():
+    now = time.monotonic()
+    hosts = []
+    with FLEET_LOCK:
+        for key, (label, hardware) in HOSTS.items():
+            snap = SNAPSHOTS.get(key)
+            age = now - snap["at"] if snap else None
+            fresh = age is not None and 0 <= age <= STALE
+            hosts.append({"key": key, "label": label, "hardware": hardware,
+                          "health": snap["health"] if fresh else "unavailable",
+                          "models": snap["models"] if fresh else [],
+                          "gpus": snap["gpus"] if fresh else []})
+    return {"hosts": hosts, "active": [
+        {"host": host["label"], "model": row["model"], "allocation": row["allocation"],
+         "rate": row["rate"]}
+        for host in hosts for row in host["models"] if row["rate"] is not None
+    ]}
+
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>What's really running</title>
 <style>
 :root{color-scheme:dark light}
@@ -367,7 +706,9 @@ h2{margin:0 0 4px}.sub{opacity:.65;margin-bottom:16px}
 .rb.on{background:#4f8cff;color:#fff;border-color:#4f8cff}
 .tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.tt th{text-align:left;opacity:.6;font-weight:500}.tt td,.tt th{padding:3px 10px 3px 0}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-</style></head><body><h2>What's really running</h2><div class="sub" id="sum">loading…</div><div class="card"><div class="row"><span class="name">Tokens per second</span><span id="range" style="margin-left:auto"></span></div>
+</style></head><body><h2>What's really running</h2><div class="sub" id="sum">loading…</div>
+<div class="card"><div class="name">Fleet: live tokens per second</div><div id="fleetActive" class="sub">Waiting for fleet telemetry…</div><div id="fleetHosts"></div></div>
+<div class="card"><div class="row"><span class="name">Tokens per second</span><span id="range" style="margin-left:auto"></span></div>
 <canvas id="tpsChart" style="width:100%;height:180px;display:block;margin-top:8px"></canvas><div id="tpsStats"></div></div>
 <div id="gpus"></div><div id="srv"></div>
 <script>
@@ -417,6 +758,28 @@ function statsHtml(d){
  return h+'</table>'+(names.length?'':'<div class="sub">No data yet.</div>');
 }
 async function tpsTick(){try{const d=await (await fetch('/_reality/tps?window='+W)).json();draw(d);document.getElementById('tpsStats').innerHTML=statsHtml(d)}catch(e){}}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATES={idle:'Loaded · idle',prefill:'Prompt processing',generating:'Generating tokens',
+  loading:'Loading',unloading:'Unloading',offline:'Offline',unavailable:'Telemetry unavailable',online:'Online'};
+const ftable=(hs,rows)=>'<table class="tt"><thead><tr>'+hs.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function fleetRender(d){
+  document.getElementById('fleetActive').innerHTML=d.active.length?
+    ftable(['Host','GPU allocation','Model','Tokens/s'],d.active.map(a=>[a.host,a.allocation,a.model,a.rate.toFixed(1)])):
+    (d.hosts.length?'No active token generation measured.':'Fleet telemetry unavailable.');
+  document.getElementById('fleetHosts').innerHTML=d.hosts.map(h=>`<div class="row" style="margin-top:10px">
+    <span class="name">${esc(h.label)}</span><span>${esc(h.hardware)}</span>
+    <span class="pill ${h.health==='online'?'ok':h.health==='offline'?'bad':'warn'}">${esc(STATES[h.health]||h.health)}</span></div>
+    ${h.models.length?ftable(['Model','Allocation','Runtime state'],h.models.map(m=>[m.model,m.allocation,STATES[m.state]||m.state])):
+      h.health==='online'?'<div class="sub">No loaded models.</div>':''}`).join('');
+}
+async function fleetTick(){
+  try{const r=await fetch('/_reality/fleet',{cache:'no-store',signal:AbortSignal.timeout(900)});
+    if(!r.ok)throw new Error(r.status);fleetRender(await r.json())}
+  catch(e){fleetRender({hosts:[],active:[]})}
+  finally{setTimeout(fleetTick,350)}
+}
+fleetTick();
 renderRange();tpsTick();setInterval(tpsTick,1000);
 tick();setInterval(tick,3000);
 </script></body></html>"""
@@ -453,8 +816,15 @@ document.addEventListener('click',e=>{
   if(open&&a&&a.id!=='reality-tab'&&a.closest('nav,aside,[data-sidebar],ul,div')){open=false;setTimeout(sync,0);}
 },true);
 new MutationObserver(()=>{if(!document.getElementById('reality-tab'))sync();}).observe(document.documentElement,{childList:true,subtree:true});
+const retired=__RETIRED__;
+const styles=document.createElement('style');
+styles.textContent=retired.map(model=>'li:has(> a[href="#/models/'+CSS.escape(model)+'"])').join(',')+
+  '{display:none!important}';
+document.head.appendChild(styles);
 sync();
-})();"""
+})();""".replace("__RETIRED__", json.dumps(RETIRED))
+
+TELEMETRY_PATHS = ("/_reality/tps", "/_reality/status", "/_reality/fleet")
 
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.0"
@@ -467,6 +837,10 @@ class H(BaseHTTPRequestHandler):
     do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = do_HEAD = do_GET
     def handle_any(self):
         p = self.path.split("?")[0]
+        if p in TELEMETRY_PATHS and self.command != "GET":
+            return self._send(405, b"GET required", "text/plain")
+        if p == "/_reality/fleet":
+            return self._send(200, json.dumps(fleet_payload()).encode(), "application/json")
         if p == "/_reality/tps":
             q = parse_qs(urlparse(self.path).query)
             try: w = int((q.get("window") or ["120"])[0])
@@ -520,4 +894,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--status":
         print(json.dumps(status(), indent=2)); sys.exit(0)
     threading.Thread(target=sampler, daemon=True).start()
+    for name, sample in (("5090fe", local_sample), ("mac-air", mac_sample)):
+        threading.Thread(target=poll, args=(name, sample), daemon=True).start()
+    threading.Thread(target=poll_mini, daemon=True).start()
     ThreadingHTTPServer(LISTEN, H).serve_forever()
