@@ -19,6 +19,15 @@ MMPROJ = f"{D}/mmproj-Qwen4-35B-A3B-BF16.gguf"
 IQ3S = f"{D}/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf"
 XXS = "/home/joe/models/gsq-iq3-xxs/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
 PLE_BF16 = f"{D}/ngram/Qwen4-35B-A3B-ngram-BF16.gguf"
+# Hashes are prefixes, long enough to be identity at this scale. Declaring them matters: HF main
+# now serves an IQ3_S whose oid is 4177fa74…, a later re-release, while BASE-GSQ-001 froze
+# 8f6eca99… from revision 59927ab1. A fresh download from main would silently become a different
+# model, so an arm that cannot re-verify its own artifacts must refuse to run.
+SHA_MODEL = "8f6eca998b30c253"
+SHA_PLE_BF16 = "7acac59cc1bc60d7"
+SHA_PLE_Q8 = "537fac733dd30320"
+SHA_MMPROJ = "93d26db1c905ea7f"
+SHA_MODEL_XXS = "6c9edd5ee7913f23"
 PLE_Q8 = f"{D}/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"
 KVLINK = "/home/joe/models/loras/kvlink_glue_dpo_v4_nomoe.gguf"
 PI_FUSED = "/home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf"
@@ -32,6 +41,7 @@ def base(**kw):
         "cache_k": "f16", "cache_v": "f16", "spec_draft_n_max": 2,
         "reasoning_effort": "xhigh", "memory_max": "16G",
         "suite": SUITE, "repeats": 2,
+        "artifacts": {"model": SHA_MODEL, "ple": SHA_PLE_BF16, "mmproj": SHA_MMPROJ},
         "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0},
     }
     s.update(kw)
@@ -73,10 +83,12 @@ SPECS = [
          mode="request", gpu=0, port=18999, sampling={"temperature": 1.0}),
     spec("exp-08-iq3xxs", "gpu0", "foundation IQ3_XXS instead of IQ3_S", "BASE-GSQ-001",
          "smaller artifact, faster prefill; unacceptable if first-pass rate drops",
-         mode="server", gpu=0, port=18997, model=XXS),
+         mode="server", gpu=0, port=18997, model=XXS,
+         artifacts={"model": SHA_MODEL_XXS, "ple": SHA_PLE_BF16, "mmproj": SHA_MMPROJ}),
     spec("exp-08-q8engram", "gpu0", "engram Q8_0 instead of BF16", "BASE-GSQ-001",
          "half the engram resident set; must not change accepted rate, only memory and swap",
-         mode="server", gpu=0, port=18997, ple=PLE_Q8, memory_max="12G"),
+         mode="server", gpu=0, port=18997, ple=PLE_Q8, memory_max="12G",
+         artifacts={"model": SHA_MODEL, "ple": SHA_PLE_Q8, "mmproj": SHA_MMPROJ}),
     spec("exp-09-mtp-off", "gpu0", "MTP disabled", "exp-09-mtp-d2",
          "isolates the speculative-decoding contribution; slower decode expected", mode="server",
          gpu=0, port=18997, spec_draft_n_max=0),

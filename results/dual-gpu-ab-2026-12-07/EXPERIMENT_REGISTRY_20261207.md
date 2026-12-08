@@ -145,7 +145,37 @@ or replacing Hindsight. No action beyond this disposition.
 
 | artifact | bytes | sha256 / evidence | state |
 |---|---|---|---|
-| `ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf` | 21,760,487,616 | GGUF v3, 1 tensor, split.no=1, split.count=2 | downloaded, verified |
+| `ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf` | 21,760,487,616 | **hash MISMATCH** — first copy had the exact published size but sha256 `15eb832b…` vs publisher `537fac73…`; discarded, re-fetching | NOT verified |
 | `loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf` | 100,302,304 | 220/220 targets, residual 0 | built, verified |
 | `loras/incoming/v3.gguf` (Pi-Agent v3) | 108,416,896 | sha256 `a5f6a4c7c62042cf…` | downloaded, verified |
 | `qwen4_35b_a3b.ninfer` (NInfer) | 34,205,684,228 | `7bc003cc38e087cd…` (published) | **not downloaded** |
+
+## The engram download failed verification, and that changed the harness
+
+The first Q8 engram copy had exactly the published byte count (21,760,487,616) and parsed as a valid
+GGUF v3 with one tensor and `split.no=1` — and was still the wrong file: sha256
+`15eb832bc5f24017…` against the publisher's `537fac733dd30320…`. Size and header were both
+consistent with a good artifact, which is precisely why neither is evidence.
+
+The method was calibrated on a known-good file rather than trusted: the BF16 engram hashes to
+`7acac59cc1bc60d7…`, matching both the frozen manifest and the publisher's oid, so HF's `lfs.oid`
+is the content hash and the comparison is sound.
+
+Consequences, both committed:
+
+- every arm spec declares the sha256 prefix of each artifact it uses, and preflight verifies them
+  **before** any port, GPU or lane check. Tested both ways: a spec declaring the later IQ3_S
+  re-release `4177fa74…` is refused with the hash named, while the frozen `8f6eca99…` passes.
+- this caught a live provenance hazard: **HF main no longer serves our model.** The IQ3_S at `main`
+  is now `4177fa7433d4f4d9…` (the Dec 7 re-release) while BASE-GSQ-001 froze `8f6eca99…` from
+  revision `59927ab1`. Our local copy still verifies, so the baseline is intact — but a future
+  re-download from main would have silently substituted a different model mid-campaign.
+- exp-08-q8engram is blocked until the re-fetch verifies. It stays in the autodispatch first pair
+  on GPU0, where the hash gate refuses the arm rather than running it on a bad engram.
+
+Local artifact verification, all three matching expectations:
+
+    IQ3_S    8f6eca998b30c253…   frozen manifest       (main now serves 4177fa74…)
+    IQ3_XXS  6c9edd5ee7913f23…   current HF oid
+    mmproj   93d26db1c905ea7f…   frozen manifest
+    BF16 ple 7acac59cc1bc60d7…   frozen manifest

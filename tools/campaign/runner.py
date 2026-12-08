@@ -50,6 +50,31 @@ def http_json(url, payload=None, timeout=180):
         return json.loads(r.read())
 
 
+def file_sha256(path):
+    """Content hash, cached by (size, mtime) so a 21 GB artifact is not rehashed every run."""
+    side = path + ".sha256"
+    st = os.stat(path)
+    try:
+        with open(side, "r", encoding="utf-8") as f:
+            sz, mt, digest = f.read().split()
+        if int(sz) == st.st_size and int(mt) == int(st.st_mtime):
+            return digest
+    except Exception:
+        pass
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(8 << 20), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    try:
+        with open(side, "w") as f:
+            f.write(f"{st.st_size} {int(st.st_mtime)} {digest}\n")
+    except OSError:
+        pass
+    return digest
+
+
 def preflight(spec, allow_locked=False):
     """Everything that can make a run invalid, checked before a lane is touched."""
     if os.path.exists(LOCK) and not allow_locked:
@@ -59,6 +84,15 @@ def preflight(spec, allow_locked=False):
     g = subprocess.run([GUARD, "check"], capture_output=True, text=True)
     if g.returncode != 0 and not allow_locked:
         raise Refused("handover guard refuses: " + g.stdout.strip().splitlines()[0])
+
+    # declared artifact hashes first: a right-sized file with wrong content invalidates everything
+    # downstream, and that failure has already happened once on this host
+    for key, want in (spec.get("artifacts") or {}).items():
+        path = spec.get({"model": "model", "ple": "ple", "mmproj": "mmproj"}.get(key, key))
+        actual = file_sha256(path)
+        if not actual.startswith(want[:16]) and actual != want:
+            raise Refused(f"artifact {key} hash {actual[:16]}… does not match declared {want[:16]}… "
+                          f"({os.path.basename(path)})")
 
     if spec["mode"] == "server":
         port = spec["port"]
