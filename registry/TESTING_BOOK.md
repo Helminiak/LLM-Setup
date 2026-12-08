@@ -649,10 +649,12 @@ retries (3 per 5 minutes) rather than preventing a crash, and a launch failure s
 ### K10. PCIe placement crossover: no large penalty detected, 4–9 % effects unresolved
 
 Bounded crossover at an idle boundary. Design, stated so its limits are visible: one sequential
-request stream per engine (the two run in parallel for the concurrent cells), `max_tokens` 900 as a
-**cap** (several responses ended at `stop` earlier), three warm-up requests per engine before each
-cell, a unique nonce on every request so nothing is served from a prompt cache, six measured requests
-per cell, links sampled under load (GPU0 `0000:01:00.0` Gen5 x8, GPU1 `0000:02:00.0` Gen5 x4).
+request stream per engine (the two run in parallel for the concurrent cells); `max_tokens` 900 as a
+**cap** (several responses ended at `stop` earlier); a unique nonce on every request so nothing is
+served from a prompt cache; six measured requests per cell; warm-up before each cell — **two to
+four** requests per engine depending on the cell (3, 3, 3, 3 for the four isolated cells and the slow
+concurrent cell; 4 and 2 for the two warm concurrent A runs; 2 for concurrent B); links sampled under
+load, GPU0 `0000:01:00.0` Gen5 x8 and GPU1 `0000:02:00.0` Gen5 x4.
 
 | engine | isolated GPU0 (x8) | isolated GPU1 (x4) | concurrent A | concurrent B |
 |---|---|---|---|---|
@@ -669,8 +671,8 @@ GSQ about 8 % lower under concurrency (218.5 → 200.7). Nothing here justifies 
 
 **What they do not support.** They do not establish that a 4–9 % effect is absent or immaterial, and
 they do not isolate link width from GPU identity, run order, clock state or other host conditions:
-each cell is six requests inside one placement period. Per-request spreads are about 6.2 % (Basalt)
-and 9.8 % (GSQ); a planning calculation for two-sided 5 % testing at 80 % power puts n ≈ 20 paired
+each cell is six requests inside one placement period. The spreads of paired log-rate differences
+are about 6.2 % (Basalt) and 9.8 % (GSQ); a planning calculation for two-sided 5 % testing at 80 % power puts n ≈ 20 paired
 requests for a 4 % Basalt effect and n ≈ 11 for a 9 % GSQ effect, and those are optimistic because a
 whole cell shares one placement period. A repeatable 4–9 % claim needs multiple independently
 repeated, counterbalanced A/B cycles with a predeclared practical threshold; a claim of "no material
