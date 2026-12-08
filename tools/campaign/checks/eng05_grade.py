@@ -12,7 +12,12 @@ import re
 import subprocess
 import sys
 
-HIDDEN = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py"
+# Resolve the hidden suite relative to this file so the grader works from any checkout, not only
+# the clone it was written in (ENG05_HIDDEN overrides for a relocated evidence tree).
+_DEFAULT_HIDDEN = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+    "results", "dual-gpu-ab-2026-12-07", "eng", "ENG05", "hidden", "test_ledger_hidden.py")
+HIDDEN = os.environ.get("ENG05_HIDDEN", _DEFAULT_HIDDEN)
 EXPECTED = 28
 
 

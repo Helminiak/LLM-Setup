@@ -32,11 +32,21 @@ import time
 import urllib.error
 import urllib.request
 
-LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
-GUARD = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh"
-STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
-RUNS = "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs"
-TOOLS = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/tools"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from checkrun import check_env, expand, run_check  # noqa: E402  (sys.path is set above)
+
+# Everything host-specific is derived from this checkout and can be overridden, so a run from
+# another clone reads that clone's suite and guard instead of this machine's paths.
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LOCK = os.environ.get("CAMPAIGN_LOCK", "/home/joe/.local/state/qwenguard/qualification.lock")
+GUARD = os.environ.get("CAMPAIGN_GUARD",
+                       os.path.join(_ROOT, "configs", "baselines", "BASE-GSQ-001", "handover-guard.sh"))
+STATE = os.environ.get("CAMPAIGN_STATE",
+                       os.path.join(_ROOT, "results", "dual-gpu-ab-2026-12-07", "experiments"))
+TOOLS = os.environ.get("CAMPAIGN_TOOLS",
+                       os.path.join(_ROOT, "configs", "baselines", "BASE-GSQ-001", "tools"))
+RUNS = os.environ.get("CAMPAIGN_RUNS",
+                      os.path.join(os.environ.get("CAMPAIGN_WORKDIR") or "/tmp", "campaign", "runs"))
 
 
 class Refused(Exception):
@@ -303,13 +313,9 @@ def run_task(port, task, sampling, workdir=None):
         # isolate the grading directory per arm, task and repeat
         chk = dict(chk, workdir=workdir)
     if chk:
-        wd = chk.get("workdir", "/tmp")
-        os.makedirs(wd, exist_ok=True)
-        if "write" in chk:
-            with open(os.path.join(wd, chk["write"]["path"]), "w") as f:
-                f.write(text)
-        p = subprocess.run(chk["cmd"], shell=True, cwd=wd, capture_output=True, text=True,
-                           timeout=chk.get("timeout", 300))
+        # one resolution path for the runner and the suite validator: ${CAMPAIGN_CHECKS} and
+        # ${CAMPAIGN_WORKDIR} are expanded here, so a check never depends on where the clone lives
+        p, wd = run_check(chk, text=text, workdir=workdir)
         out["check_rc"] = p.returncode
         out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]
         out["accepted"] = p.returncode == 0
@@ -408,7 +414,8 @@ def main():
     if not pre or pre != "PASS":
         print(f"REFUSED: {pre}")
         return 1
-    tasks = [json.loads(l) for l in open(a.suite or spec["suite"]) if l.strip()]
+    suite_path = a.suite or expand(spec["suite"], check_env())
+    tasks = [json.loads(l) for l in open(suite_path) if l.strip()]
     if len({t["id"] for t in tasks}) != len(tasks):
         raise SystemExit("duplicate task ids in suite")
     print(f"arm {spec['id']}  mode {mode}  tasks {len(tasks)}  repeats {a.repeats}")
