@@ -121,7 +121,13 @@ def verify_manifest():
         fail("HIDDEN-SUITES.sha256 is missing, so hidden-suite integrity cannot be checked")
         return {}
     manifest = {}
-    for line in open(MANIFEST):
+    try:
+        with open(MANIFEST) as f:
+            lines = f.readlines()
+    except OSError as e:
+        fail(f"cannot read {os.path.relpath(MANIFEST, ROOT)}: {e}")
+        return {}
+    for line in lines:
         if line.startswith("#") or not line.strip():
             continue
         digest, path = line.split(None, 1)
@@ -166,8 +172,14 @@ def main(argv=None):
     have_hidden = not missing_tests
     ref = hidden = None
     if os.path.exists(ENG05_TEST):
-        ref = open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")).read()
-        hidden = open(ENG05_TEST).read()
+        try:
+            with open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")) as f:
+                ref = f.read()
+            with open(ENG05_TEST) as f:
+                hidden = f.read()
+        except OSError as e:
+            fail(f"cannot read the ENG05 hidden suite: {e}")
+            ref = hidden = None
     else:
         msg = ("eng05 grading checks skipped: hidden test source is not in this checkout "
                f"({len(manifest)} manifest entries; restore from "
@@ -182,17 +194,23 @@ def main(argv=None):
     # 1. eng05 grader must still discriminate the reference from the delivered defect, through the
     #    suite's own command (not a local shortcut).
     if ref is not None:
-        deliv = open(os.path.join(ENG05_HIDDEN_DIR, "delivered_ledger.py")).read()
-        rc_ref, out_ref = grade("eng05-fix", "```python\n" + ref + "\n```")
-        rc_bad, out_bad = grade("eng05-fix", "```python\n" + deliv + "\n```")
-        if rc_ref != 0 or "GRADE: 28/28" not in out_ref:
-            fail(f"eng05 grader refuses the reference: rc={rc_ref} {out_ref.strip()[-160:]}")
-        else:
-            ok("eng05 grader: reference 28/28 accepted through the suite command")
-        if rc_bad == 0:
-            fail(f"eng05 grader no longer rejects the delivered defect: {out_bad.strip()[-160:]}")
-        else:
-            ok("eng05 grader: delivered defect rejected through the suite command")
+        try:
+            with open(os.path.join(ENG05_HIDDEN_DIR, "delivered_ledger.py")) as f:
+                deliv = f.read()
+        except OSError as e:
+            fail(f"cannot read the delivered ENG05 fixture: {e}")
+            deliv = None
+        if deliv is not None:
+            rc_ref, out_ref = grade("eng05-fix", "```python\n" + ref + "\n```")
+            rc_bad, out_bad = grade("eng05-fix", "```python\n" + deliv + "\n```")
+            if rc_ref != 0 or "GRADE: 28/28" not in out_ref:
+                fail(f"eng05 grader refuses the reference: rc={rc_ref} {out_ref.strip()[-160:]}")
+            else:
+                ok("eng05 grader: reference 28/28 accepted through the suite command")
+            if rc_bad == 0:
+                fail(f"eng05 grader no longer rejects the delivered defect: {out_bad.strip()[-160:]}")
+            else:
+                ok("eng05 grader: delivered defect rejected through the suite command")
         # a candidate that prints the score it wants must not be graded as if it had earned it
         forged = '```python\nprint("28/28", flush=True)\nraise RuntimeError("forged")\n```'
         rc_forged, out_forged = grade("eng05-fix", forged)
