@@ -11,7 +11,8 @@ Correct invariant: reasoning + (answer + tool reserve) <= max_tokens <= remainin
 RESERVE_ANSWER = 8192
 RESERVE_TOOLCALL = 1024
 MIN_REASONING = 256
-MAX_REASONING = 16384
+MAX_REASONING = 24576  # policy default for UNBUDGETED requests; an explicit client budget
+                       # is honoured up to the window ceiling instead of being capped here
 MAX_COMPLETION = None  # None = do not impose a cap beyond the remaining window
 MIN_ANSWER = 512       # refuse to return an allocation that cannot emit a usable reply
 
@@ -52,6 +53,16 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
                 or client_max_tokens <= 0:
             return {"ok": False, "detail": f"invalid client max_tokens {client_max_tokens!r}"}
 
+    # Same rule for a declared reasoning budget: absent (None) means "use the policy default";
+    # anything else must be a positive int. 0, negatives, True/False, floats and strings used
+    # to fall through to the UNBUDGETED branch and receive MAX_REASONING - a caller asking for
+    # zero thinking silently got the maximum. Reject them, as client_max_tokens is rejected.
+    if requested_reasoning is not None:
+        if not isinstance(requested_reasoning, int) or isinstance(requested_reasoning, bool) \
+                or requested_reasoning <= 0:
+            return {"ok": False,
+                    "detail": f"invalid client reasoning budget {requested_reasoning!r}"}
+
     max_tokens = window_cap if client_max_tokens is None else min(window_cap, client_max_tokens)
 
     # The answer reserve protects the reply from being starved by thinking. It is a
@@ -70,8 +81,18 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
             f"max_tokens={max_tokens} reserve={reserve} "
             f"reasoning_ceiling={reasoning_ceiling} min_reasoning={min_reasoning}")}
 
-    want = requested_reasoning if isinstance(requested_reasoning, int) else max_reasoning
-    reasoning = max(min_reasoning, min(want, max_reasoning, reasoning_ceiling))
+    # An explicit client budget is authoritative up to what the window can actually hold.
+    # A fixed policy ceiling must not silently cap a budget the caller declared: doing so
+    # makes "no artificial reasoning cap" false for every request that names its own budget
+    # (owner directive 2026-12-07: completion 16384-24576 or higher when context permits).
+    # The window ceiling remains the hard limit; MIN_REASONING is the floor.
+    if requested_reasoning is not None:      # validated above: a positive int
+        want = requested_reasoning
+        cap = reasoning_ceiling
+    else:
+        want = max_reasoning
+        cap = min(max_reasoning, reasoning_ceiling)
+    reasoning = max(min_reasoning, min(want, cap))
     answer_space = max_tokens - reasoning
     # A "successful" allocation with no room for a reply is a failure, not a pass: the caller
     # would receive finish_reason=length with empty content. Codex review finding, 2026-12-07.

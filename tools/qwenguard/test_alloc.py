@@ -15,7 +15,11 @@ A turn is refused only when fewer than MIN_ANSWER tokens can be reserved for the
 import sys
 import unittest
 
-from alloc import allocate
+import os
+import subprocess
+
+import alloc
+from alloc import allocate, MAX_REASONING
 
 CTX = 131072
 RESERVE_A = 8192
@@ -93,7 +97,38 @@ def main():
 
     # 9. requested None -> max reasoning
     r = allocate(CTX, 10_000, None, has_tools=False)
-    check("none_request/max", r["reasoning_budget"] == 16384, r)
+    check("none_request/max", r["reasoning_budget"] == MAX_REASONING, r)
+
+    # 9b. an explicit client budget above the policy default is honoured, not capped
+    r = allocate(CTX, 10_000, 32768, has_tools=False)
+    check("client_budget_gt_default/pass", r["action"] == "pass", r)
+    check("client_budget_gt_default/value", r["reasoning_budget"] == 32768, r)
+    check("client_budget_gt_default/invariant",
+          r["reasoning_budget"] + r["answer_space"] == r["max_tokens"], r)
+
+    # 9c. the window ceiling still bounds a declared budget. remaining=40000 -> max_tokens
+    # 40000, reserve 8192, reasoning_ceiling 31808: below the 32768 asked for, above the
+    # 24576 unbudgeted default, so the exact value distinguishes "capped by window" from
+    # "capped by policy default" and from "not capped at all".
+    r = allocate(CTX, CTX - 40_000, 32768, has_tools=False)
+    check("client_budget_window_bound/value", r.get("reasoning_budget") == 31808, r)
+    check("client_budget_window_bound/clamp", r.get("action") == "clamp", r)
+    check("client_budget_window_bound/answer", r.get("answer_space") == 8192, r)
+    r = allocate(CTX, CTX - 40_000, None, has_tools=False)
+    check("unbudgeted_window_40k/policy_default", r.get("reasoning_budget") == 24576, r)
+
+    # 9d. zero / negative / bool / non-int declared budgets are caller errors: refused, never
+    # silently promoted to the unbudgeted maximum.
+    for bad_budget in (0, -1, -4096, True, False, 4096.0, "4096"):
+        r = allocate(CTX, 1000, bad_budget, False)
+        check(f"client_budget_invalid/{bad_budget!r}/refused", r.get("ok") is False, r)
+        check(f"client_budget_invalid/{bad_budget!r}/no_budget",
+              "reasoning_budget" not in r, r)
+        check(f"client_budget_invalid/{bad_budget!r}/detail",
+              "invalid client reasoning budget" in r.get("detail", ""), r)
+    # ...while the smallest valid budget still passes and lands on the floor
+    r = allocate(CTX, 1000, 1, False)
+    check("client_budget_one/floor", r.get("ok") is True and r["reasoning_budget"] == 256, r)
 
     # 10. global invariant sweep
     bad = []
@@ -130,6 +165,35 @@ class TestAllocationChecks(unittest.TestCase):
 
     def test_all_allocation_checks_pass(self):
         self.assertEqual(main(), 0, "allocation checks reported failures; see captured output")
+
+
+class TestProxyDefaultWiring(unittest.TestCase):
+    """The proxy passes max_reasoning= explicitly, so alloc.MAX_REASONING only reaches
+    production if qwenguard.py derives its default from it. Checked in a fresh interpreter
+    with QG_MAX_REASONING removed, so neither the test environment nor another test's import
+    of qwenguard can mask a hard-coded default."""
+
+    def _proxy_default(self, extra_env=None):
+        here = os.path.dirname(os.path.abspath(__file__))
+        env = {k: v for k, v in os.environ.items() if not k.startswith("QG_")}
+        env["QG_METRICS"] = os.devnull
+        env.update(extra_env or {})
+        out = subprocess.run(
+            [sys.executable, "-I", "-c",
+             "import sys; sys.path.insert(0, sys.argv[1]); import qwenguard as q; "
+             "print(q.MAX_REASONING)", here],
+            env=env, capture_output=True, text=True, timeout=60, check=True)
+        return int(out.stdout.strip().splitlines()[-1])
+
+    def test_policy_value_is_24576(self):
+        self.assertEqual(alloc.MAX_REASONING, 24576)
+
+    def test_proxy_default_is_alloc_policy_value(self):
+        self.assertEqual(self._proxy_default(), alloc.MAX_REASONING)
+        self.assertEqual(self._proxy_default(), 24576)
+
+    def test_env_override_still_honoured(self):
+        self.assertEqual(self._proxy_default({"QG_MAX_REASONING": "12345"}), 12345)
 
 
 if __name__ == "__main__":
