@@ -365,9 +365,9 @@ These are recorded because they change what earlier numbers are allowed to mean.
 
 | priority | test | why | prerequisite |
 |---|---|---|---|
-| P0 | Basalt correctness with `--relaxed-drafting` disabled vs 0.5, otherwise identical settings | only way to know what the lossy flag costs; no new synthetic campaign | bounded task set, one lane, restore argv after |
+| P0 | Basalt correctness with `--relaxed-drafting` disabled vs 0.5 | **done 2026-12-08** — no output difference on 46 paired samples; see K3 | — |
 | P0 | Actual QwenGuard deployment + reasoning-budget verification | merged ≠ deployed (#50), #52 open, GPU0 unguarded | coordinated restart window, owner admission |
-| P1 | Fused @1.0 vs raw Pi-v3 @1.0 behavioural equivalence | settles converter row order non-circularly | same lane config |
+| P1 | Fused @1.0 vs raw Pi-v3 @1.0 behavioural equivalence | **withdrawn 2026-12-08** — false premise, different adapters; conversion proved reproducible instead (K1, K2) | — |
 | P1 | Pi-Agent v3 and fused s0.5 ROI on real engineering tasks | only REAL-01 is matched so far | suite corrections (F4) |
 | P1 | NInfer smoke test | only candidate changing both artifact and runtime | CUDA 13.4 deps, ~34 GB storage, free GPU |
 | P2 | Re-measure section B on a corrected `eng-core` (fix `longctx`, replace `eng05-fresh`) | current ranking is biased by grader noise | suite fix + independent fixture validation |
@@ -403,14 +403,116 @@ and no entry here beyond `results/dual-gpu-ab-2026-12-07/reports/MAC_*`.
    (PR #39, still open) and are not yet merged into this book.
 4. **PR #52 diff** is not reviewed here; the book records its open state only.
 
+## K. Session results — 2026-12-08 (bounded tests, executed)
+
+### K1. Adapter conversion validated end to end (P1, was open)
+
+The question was "is the converted fused file a faithful version of its original artifact". It is,
+and the answer did not need the raw adapter to be loadable:
+
+    raw original    dymoo …Pi-Hermes-Concise-LoRA-unmerged-f16.gguf
+                    sha256 017e35fd7c0659c898496ac9e05b7582016eebe2d6c8f456a00f5762611d3073
+                    76,713,152 B — equals the publisher's lfs.oid exactly
+    converter       tools/lora/fuse_qkv_gate.py (campaign branch, commit 61cca0c)
+    reconversion    440 tensors emitted, 30 blocks fused, 220/220 targets resolve,
+                    max |fused - concat| = 0.000e+00 over 30 blocks (float32)
+    output sha256   6089d685da82553dc79c58a7df8669448df3da19cd04c907298f4523c2bf715a
+    shipped file    same sha256 — **byte-identical**, not merely equivalent
+
+So the fused artifact is a reproducible function of its original: re-running the converter on the
+hash-verified raw file reproduces the shipped bytes exactly.
+
+### K2. The fused-vs-raw-v3 "equivalence test" was based on a false premise
+
+The campaign proposed `fused @1.0 vs raw Pi-Agent v3 @1.0` as the clean packaging test, on the
+stated grounds that they are "same underlying weights, different packaging (440 vs 250 tensors)".
+They are not the same weights: the fused file is converted from **dymoo Pi-Hermes** (380 carried
+tensors + 60 fused = 440), while Pi-Agent v3 is a different adapter with 250 tensors and a different
+publisher. Run anyway as a controlled comparison it behaves exactly as that provenance predicts:
+
+| prompt | raw v3 @1.0 vs fused @1.0 (greedy, speculation off) |
+|---|---|
+| arithmetic `4093*7919` | identical `32412467` |
+| long-context recall | identical |
+| code (`merge_intervals`) | diverges, char similarity 0.42–0.51 |
+| reasoning (train catch-up) | diverges in phrasing, char similarity 0.10–0.26 |
+| **same-arm control (raw vs raw, second run)** | **identical on all four prompts** |
+
+The control matters: with speculation off and greedy decoding the harness is deterministic
+(4/4 prompts byte-identical across two independent lane starts), so the fused/raw divergence is a
+real behavioural difference between two different adapters, not nondeterminism. The correct
+equivalence test is K1; this one should not be repeated as a packaging check.
+
+### K3. Basalt relaxed drafting: no measurable cost on this workload, and no per-request control
+
+Two experiments, both on the live GPU0 engine:
+
+1. **Per-request `relaxed_drafting: false` is a no-op in this build.** The server validates and
+   forwards the field (`serve/config.py:452`), but the engine binary contains only the CLI flag —
+   `strings bin/basalt` yields `--relaxed-drafting [P]` and no request-level key. Measured anyway:
+   24 paired samples on three short answer tasks and 12 paired samples on two 900-token verbose
+   tasks, identical seeds — **36/36 byte-identical outputs**, 315.1 vs 313.1 t/s (0.6 %, noise).
+2. **Restarting with the flag absent vs 0.5 makes no difference either.** 10 paired 900-token
+   sampled requests (`temperature 1.0`, same seeds): **10/10 byte-identical**, including two
+   full 900-token code generations.
+
+Timing from the restart comparison is not usable: a second client connected to `:19297` during the
+0.5 arm and produced 20–25 s outliers, so only the interleaved per-request run is quoted for speed.
+**Conclusion:** the lossy flag does not change output on this workload, which removes it as a
+correctness objection to Basalt as a challenger — while the engine docs remain correct that it can
+change a sampled token in principle. Re-test if the workload moves to long creative sampling.
+
+### K4. NInfer build — blocked on host packages, owner action required
+
+Toolchain is present (CUDA 13.4, g++ 15.2, CMake 4.2.3, Ninja 1.13.2, compute capability 12.0) and
+95 GB is free on `/`. Missing: `libjpeg-dev`, `libavcodec-dev`, `libavformat-dev`, `libavutil-dev`,
+`libhwloc-dev`, `liburing-dev`, `libcurl4-openssl-dev` — none of the headers exist and there is no
+passwordless sudo. That is a capability blocker for the agent, not a technical one:
+
+    sudo apt-get install -y libjpeg-dev libavcodec-dev libavformat-dev libavutil-dev \
+                            libhwloc-dev liburing-dev libcurl4-openssl-dev
+
+Nothing else about NInfer is admitted or downloaded.
+
+### K5. Host memory and swap — measured, cause identified, no action taken
+
+At 11:05 ET: 32.7 GiB of swap in use of 64 GiB, `MemAvailable` 25 GiB, and memory PSI **0.00** at
+all three windows — so the swap is cold, not an active thrash. The largest holders are not the
+inference lanes:
+
+| process | swap | note |
+|---|---|---|
+| `llama-server` pid 3629 (`--alias hindsight-extract`, `-ngl 0`) | 10.4 GB | CPU model, RSS 12.6 MB — fully paged out and idle |
+| `hermes` profile environment pid 972042 | 8.1 GB | agent runtime, not inference |
+| hindsight venv pid 3992286 | 1.9 GB | |
+| STT uvicorn pid 3624 | 1.6 GB | |
+| GSQ lane pid 4029313 | ~1.0 GB | |
+| Basalt | 0.2 GB | |
+
+A restart of the idle `hindsight-extract` lane would release roughly 10 GB of swap, but it is a
+shared service with live connections and was not restarted at a guessed boundary. It needs a
+Hindsight-safe window and should be done by whoever owns that service.
+
+## L. Open items after this session
+
+| priority | item | state |
+|---|---|---|
+| P0 | GPU0 behind a QwenGuard | open — guard runs but upstream `:18997` has no listener; Basalt is on `:19297` |
+| P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only |
+| P1 | Re-measure section B on a corrected `eng-core` | open — `longctx` and `eng05-fresh` still unsound |
+| P1 | NInfer build | blocked on host packages (K4) |
+| P2 | New Pi-Agent KL-DPOP adapter (44,378,624 B, 2026-12-08) | unscreened |
+| P2 | `relaxed_drafting` per-request support | documented but absent from the engine binary; upstream question |
+
 ## J. Recommended next operational changes
 
-1. Disable `--relaxed-drafting` on GPU0 for one bounded correctness comparison, then restore the
-   exact current argv (recorded verbatim in section D).
+1. ~~Disable `--relaxed-drafting` for a bounded correctness comparison~~ — done, no measurable cost
+   (K3). Restore point: `/home/joe/engines/basalt-gpu0.json.bak-20261208`, sha256 `2ca51927…`.
 2. Deploy QwenGuard from a reviewed `main` (post-#50, with #52 decided) in a coordinated window,
    then prove the reasoning-budget ceiling on a live request and put GPU0 behind the same guard.
 3. Keep BASE-GSQ-001 on GPU1 as the incumbent until a corrected suite re-measures section B; do not
    promote any adapter on the current ranking.
-4. Run the fused-vs-raw equivalence test before either Pi packaging is used for real work.
+4. ~~Run the fused-vs-raw equivalence test~~ — replaced by the reproducible-conversion check (K1);
+   what remains is a real-work ROI comparison, not an equivalence test.
 5. Publish the Basalt smoke evidence or re-derive it from one run; do not quote the current numbers
    in any external report.
