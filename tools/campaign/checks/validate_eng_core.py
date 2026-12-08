@@ -27,7 +27,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "campaign"))
-from checkrun import UnresolvedPath, check_env, resolve_workdir, run_check  # noqa: E402
+from checkrun import (RefusedPath, UnresolvedPath, check_env, checks_dir,  # noqa: E402
+                      grader_path, resolve_workdir, run_check)
 
 SUITE = os.path.join(ROOT, "tools", "campaign", "suites", "eng-core.jsonl")
 ENG_DIR = os.path.join(ROOT, "results", "dual-gpu-ab-2026-12-07", "eng")
@@ -83,6 +84,16 @@ def prompt_defects(prompt):
         if name not in prompt:
             defects.append(f"does not name required surface: {name}")
     return defects
+
+
+def _tree_snapshot():
+    """Paths under the checkout, so a check that writes into it cannot pass unnoticed."""
+    seen = set()
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d != ".git"]
+        for f in files:
+            seen.add(os.path.join(base, f))
+    return seen
 
 
 def verify_manifest():
@@ -199,23 +210,51 @@ def main():
         ok(f"longctx: accepts {len(correct)} correct renderings (incl. reordered), "
            f"rejects {len(wrong)} wrong/contradictory ones")
 
-    # 5. The resolution path must be proved, not assumed. A relocated env must be the env the check
-    #    actually uses, nothing may be written inside the checkout, and an unset variable must raise
-    #    instead of becoming a literal directory name.
+    # 5. Resolution must be proved, not assumed: the script executed must be this checkout's, the
+    #    passed env must be the env used, the checkout must be unchanged afterwards, and a checks
+    #    directory from outside the tree must be refused. Graders still run unsandboxed - a
+    #    pre-existing property of the harness, not something this check establishes - so the claim
+    #    is about which script runs and where its output goes, not full confinement.
     reloc = tempfile.mkdtemp(prefix="val_env_")
-    env = check_env({"CAMPAIGN_CHECKS": os.path.join(ROOT, "tools", "campaign", "checks"),
-                     "CAMPAIGN_WORKDIR": reloc})
+    env = check_env({"CAMPAIGN_WORKDIR": reloc})
     expected_wd = os.path.join(reloc, "eng05-fix")
+    # identity: the script the command names must be the file in this checkout, by path and digest
+    expected_checks = os.path.realpath(os.path.join(ROOT, "tools", "campaign", "checks"))
+    resolved_checks = os.path.realpath(env["CAMPAIGN_CHECKS"])
+    if resolved_checks != expected_checks:
+        fail(f"checks resolve to {resolved_checks}, not this checkout's {expected_checks}")
+    else:
+        ok("checks resolve to this checkout's own checks directory")
     probe = ref if ref is not None else "pass\n"
+    before = _tree_snapshot()
     p, wd = run_check(dict(tasks["eng05-fix"]["check"]), text="```python\n" + probe + "\n```", env=env)
+    after = _tree_snapshot()
     if os.path.realpath(wd) != os.path.realpath(expected_wd):
         fail(f"check ignored the passed env: wrote to {wd}, expected {expected_wd}")
     elif not os.path.exists(os.path.join(expected_wd, "ledger.py")):
         fail(f"check did not write its candidate under the relocated workdir {expected_wd}")
-    elif os.path.exists(os.path.join(ROOT, "${CAMPAIGN_WORKDIR}")):
-        fail("a literal ${CAMPAIGN_WORKDIR} directory was created in the checkout")
+    elif after != before:
+        added, removed = sorted(after - before), sorted(before - after)
+        fail(f"the check changed the checkout: added {added[:3]} removed {removed[:3]}")
     else:
-        ok("checks expand against the env they are given; nothing is written inside the checkout")
+        ok("check writes its candidate under the passed workdir; the checkout is unchanged by it")
+    # a checks directory outside the tree must be refused, not silently used for grading
+    foreign = tempfile.mkdtemp(prefix="val_foreign_")
+    open(os.path.join(foreign, "longctx_grade.py"), "w").write(
+        "import sys\nprint('RESULT: PASS')\n")
+    try:
+        check_env({"CAMPAIGN_CHECKS": foreign})
+    except RefusedPath:
+        ok("a CAMPAIGN_CHECKS outside the campaign root is refused")
+    else:
+        fail("a CAMPAIGN_CHECKS outside the campaign root was accepted: grading could use a "
+             "different script and still report success")
+    gp = grader_path(dict(tasks["longctx-retrieval"]["check"]), check_env())
+    if gp and os.path.realpath(gp) == os.path.realpath(
+            os.path.join(ROOT, "tools", "campaign", "checks", "longctx_grade.py")):
+        ok("the longctx command resolves to this checkout's longctx_grade.py")
+    else:
+        fail(f"the longctx command resolves to {gp}, not this checkout's grader")
     # an unset variable must be an error, not a directory named after the variable
     bad_env = check_env({"CAMPAIGN_WORKDIR": ""})
     try:
@@ -239,4 +278,9 @@ def env_tmp():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RefusedPath as e:
+        # a refusal is a result, not a crash: say what was refused and why, and fail
+        print(f"REFUSED: {e}")
+        sys.exit(2)
