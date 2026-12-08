@@ -928,3 +928,39 @@ which is how a "production" lane can be dead while `systemctl status` on it look
 `nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory` mapped to unit cgroups, not with the unit the operator
 expects to be running. Qwen4 IQ4_XS is superseded by GSQ IQ3_S (GPU1) and Basalt NVFP4 (GPU0); its unit must stay
 disabled unless the owner re-scopes it.
+
+### M9. Second corrected-suite arm — Pi-Agent v3.0 scale 1.0 vs the adapter-free control (GPU1, same lane)
+
+Artifacts: `exp-00-baseline-gpu1-20261208T164143.json` (control, M1) and
+`exp-01-pi-v3-s1.0-20261208T172824.json` (adapter). Both repeats 4, corrected prompts, 28-assertion ENG05.
+
+| metric | control | Pi-Agent v3.0 s1.0 | delta |
+|---|---|---|---|
+| accepted / attempted | 11 / 24 (45.8 %) | **17 / 24 (70.8 %)** | +25.0 pts |
+| first pass of decided | 52.4 % | **81.0 %** | +28.6 pts |
+| truncations | 3 (12.5 %) | 3 (12.5 %) | same, reported separately |
+| completion tokens | 126,611 | 98,903 | −21.9 % |
+| reasoning tokens | 93,001 | 75,507 | −18.8 % |
+| reasoning per accepted | 8,455 | **4,442** | −47.5 % |
+| tokens per accepted | 11,510 | **5,818** | −49.5 % |
+| accepted per hour | 40.33 | 103.76 | see caveat |
+| median wall | 25.8 s | 11.7 s | see caveat |
+| errors | 0 | 0 | — |
+
+Per task (accepted / 4): `eng05-fix` 4, `eng05-fresh` 2, **`eng06-analyser` 0**, `num-half-even` 3,
+`serialize-contract` 4, `longctx-retrieval` 4.
+
+**The ENG06 result independently reproduces the historical signal.** The Monday table had Pi-Agent v3.0 failing
+ENG06 on all four attempts; on the corrected suite, with a different grader path and a 4×-repeated arm, it fails
+0/4 again. That is a replicated per-task finding, not an aggregate artefact — exactly what the owner asked to
+preserve.
+
+**Caveat that limits the productivity columns:** the control arm was contended by a Kanban worker for its first
+~15 minutes (M1); this arm ran clean. Acceptance and token figures are per-attempt and stand; `accepted_per_hour`
+(40.33 vs 103.76) and `median_wall` are **not** a valid ROI comparison until the control is re-run on an idle lane.
+The token deltas (−21.9 % completion, −49.5 % per accepted) are consistent with the historical −31.8 % claim in
+direction and are larger here, which is what a corrected prompt surface would be expected to do: less flailing on
+a task whose result keys are now actually named.
+
+No ranking is published from these two arms. The fused Pi-Hermes arm stays blocked on the independent numerical
+validation now running (M4/§4), and Q8 engram follows once the engram residency question is measurable.
