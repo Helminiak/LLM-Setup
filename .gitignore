@@ -1,2 +1,6 @@
 *.sha256
 __pycache__/
+
+# a literal ${CAMPAIGN_WORKDIR} directory is a resolution bug, never content
+${CAMPAIGN_WORKDIR}/
+__pycache__/

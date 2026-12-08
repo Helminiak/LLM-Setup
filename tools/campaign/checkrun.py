@@ -7,6 +7,7 @@ suite could not run outside the clone it was written in. Both the runner and the
 go through here, so what the validator proves is what a re-measurement executes.
 """
 import os
+import re
 import subprocess
 
 
@@ -29,9 +30,32 @@ def check_env(extra=None):
     return env
 
 
+_VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+
+def expand(value, env):
+    """Expand ${VAR} from the env mapping handed in, never from the parent process.
+
+    os.path.expandvars reads the live process environment, which made a relocated-environment test
+    pass while the check wrote to a literal '${CAMPAIGN_WORKDIR}/...' directory inside the checkout.
+    An unresolved variable is an error, not a directory name.
+    """
+    def sub(m):
+        name = m.group(1)
+        if name not in env or not env[name]:
+            raise UnresolvedPath(f"{name} is not set; run this through tools/campaign/runner.py "
+                                 f"or pass it explicitly")
+        return env[name]
+    return _VAR.sub(sub, value)
+
+
+class UnresolvedPath(RuntimeError):
+    pass
+
+
 def resolve_workdir(chk, env):
-    """Expand ${VAR} in a check's workdir; the runner overrides it per arm anyway."""
-    return os.path.expandvars(chk.get("workdir") or "${CAMPAIGN_WORKDIR}")
+    """Expand ${VAR} in a check's workdir against `env`; the runner overrides it per arm anyway."""
+    return expand(chk.get("workdir") or "${CAMPAIGN_WORKDIR}", env)
 
 
 def run_check(chk, text=None, env=None, workdir=None):

@@ -25,7 +25,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "campaign"))
-from checkrun import check_env, run_check  # noqa: E402
+from checkrun import UnresolvedPath, check_env, resolve_workdir, run_check  # noqa: E402
 
 SUITE = os.path.join(ROOT, "tools", "campaign", "suites", "eng-core.jsonl")
 ENG05_HIDDEN_DIR = os.path.join(ROOT, "results", "dual-gpu-ab-2026-12-07", "eng", "ENG05", "hidden")
@@ -162,15 +162,33 @@ def main():
         ok(f"longctx: accepts {len(correct)} correct renderings (incl. reordered), "
            f"rejects {len(wrong)} wrong/contradictory ones")
 
-    # 5. The resolution path must work from any checkout: run one check with a relocated env.
+    # 5. The resolution path must be proved, not assumed. A relocated env must be the env the check
+    #    actually uses, nothing may be written inside the checkout, and an unset variable must raise
+    #    instead of becoming a literal directory name.
+    reloc = env_tmp()
     env = check_env({"CAMPAIGN_CHECKS": os.path.join(ROOT, "tools", "campaign", "checks"),
-                     "CAMPAIGN_WORKDIR": os.path.join(env_tmp(), "campaign")})
-    p, _ = run_check(dict(tasks["eng05-fix"]["check"]), text="```python\n" + ref + "\n```", env=env)
+                     "CAMPAIGN_WORKDIR": reloc})
+    expected_wd = os.path.join(reloc, "eng05-fix")
+    p, wd = run_check(dict(tasks["eng05-fix"]["check"]), text="```python\n" + ref + "\n```", env=env)
     if p.returncode != 0:
         fail("re-running the eng05 check with an explicit relocated env failed: "
              + (p.stdout + p.stderr).strip()[-160:])
+    elif os.path.realpath(wd) != os.path.realpath(expected_wd):
+        fail(f"check ignored the passed env: wrote to {wd}, expected {expected_wd}")
+    elif not os.path.exists(os.path.join(expected_wd, "ledger.py")):
+        fail(f"check did not write its candidate under the relocated workdir {expected_wd}")
+    elif os.path.exists(os.path.join(ROOT, "${CAMPAIGN_WORKDIR}")):
+        fail("a literal ${CAMPAIGN_WORKDIR} directory was created in the checkout")
     else:
-        ok("checks resolve from ${CAMPAIGN_CHECKS}/${CAMPAIGN_WORKDIR}, not a hardcoded clone path")
+        ok("checks expand against the env they are given; nothing is written inside the checkout")
+    # an unset variable must be an error, not a directory named after the variable
+    bad_env = check_env({"CAMPAIGN_WORKDIR": ""})
+    try:
+        resolve_workdir(dict(tasks["eng05-fix"]["check"]), bad_env)
+    except UnresolvedPath:
+        ok("an unset CAMPAIGN_WORKDIR raises instead of creating a literal directory")
+    else:
+        fail("an unset CAMPAIGN_WORKDIR silently produced a workdir instead of raising")
 
     for n in notes:
         print("ok   " + n)

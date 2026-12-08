@@ -33,13 +33,20 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checkrun import run_check  # noqa: E402  (sys.path is set above)
+from checkrun import check_env, expand, run_check  # noqa: E402  (sys.path is set above)
 
-LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
-GUARD = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh"
-STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
-RUNS = "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs"
-TOOLS = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/tools"
+# Everything host-specific is derived from this checkout and can be overridden, so a run from
+# another clone reads that clone's suite and guard instead of this machine's paths.
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LOCK = os.environ.get("CAMPAIGN_LOCK", "/home/joe/.local/state/qwenguard/qualification.lock")
+GUARD = os.environ.get("CAMPAIGN_GUARD",
+                       os.path.join(_ROOT, "configs", "baselines", "BASE-GSQ-001", "handover-guard.sh"))
+STATE = os.environ.get("CAMPAIGN_STATE",
+                       os.path.join(_ROOT, "results", "dual-gpu-ab-2026-12-07", "experiments"))
+TOOLS = os.environ.get("CAMPAIGN_TOOLS",
+                       os.path.join(_ROOT, "configs", "baselines", "BASE-GSQ-001", "tools"))
+RUNS = os.environ.get("CAMPAIGN_RUNS",
+                      os.path.join(os.environ.get("CAMPAIGN_WORKDIR") or "/tmp", "campaign", "runs"))
 
 
 class Refused(Exception):
@@ -407,7 +414,8 @@ def main():
     if not pre or pre != "PASS":
         print(f"REFUSED: {pre}")
         return 1
-    tasks = [json.loads(l) for l in open(a.suite or spec["suite"]) if l.strip()]
+    suite_path = a.suite or expand(spec["suite"], check_env())
+    tasks = [json.loads(l) for l in open(suite_path) if l.strip()]
     if len({t["id"] for t in tasks}) != len(tasks):
         raise SystemExit("duplicate task ids in suite")
     print(f"arm {spec['id']}  mode {mode}  tasks {len(tasks)}  repeats {a.repeats}")
