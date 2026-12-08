@@ -48,7 +48,10 @@ def _authenticated_manifest():
             raw = f.read()
     except OSError as e:
         raise Refused(f"cannot read {rel}: {e}")
-    r = subprocess.run(["git", "-C", _ROOT, "show", f"HEAD:{rel}"], capture_output=True)
+    # GIT_DIR and friends override -C, so an inherited GIT_DIR pointed this check at another
+    # repository whose manifest blessed a forged suite. Git runs with a sanitised environment.
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    r = subprocess.run(["git", "-C", _ROOT, "show", f"HEAD:{rel}"], capture_output=True, env=clean)
     if r.returncode != 0:
         raise Refused(f"cannot authenticate {rel}: no committed blob at HEAD "
                       f"(not a git checkout, or the manifest is uncommitted)")

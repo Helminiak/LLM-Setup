@@ -99,6 +99,9 @@ def check_env(extra=None):
     for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE",
               "PYTHONEXECUTABLE", "PYTHONINSPECT"):
         env.pop(k, None)
+    # GIT_* variables override -C and were used to point a grader's manifest check at another repo
+    for k in [k for k in env if k.startswith("GIT_")]:
+        env.pop(k, None)
     env["PYTHONNOUSERSITE"] = "1"
     return env
 
