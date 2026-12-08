@@ -157,8 +157,11 @@ def argv_for(spec):
         "--repeat-penalty", "1.0", "--repeat-last-n", "64",
         "--image-min-tokens", "1024",
     ]
-    if spec.get("spec_draft_n_max", 2) > 0:
-        a += ["--spec-type", "draft-mtp", "--spec-draft-n-max", str(spec["spec_draft_n_max"])]
+    # default and use must agree: reading .get() in the guard and subscripting in the body is a
+    # KeyError for any spec that omits the key, which is how this was found
+    n_max = int(spec.get("spec_draft_n_max", 2))
+    if n_max > 0:
+        a += ["--spec-type", "draft-mtp", "--spec-draft-n-max", str(n_max)]
     if spec.get("adapter"):
         a += ["--lora", spec["adapter"]["path"]]
         if spec["adapter"].get("scale") not in (None, 1.0):
