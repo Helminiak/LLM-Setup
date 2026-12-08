@@ -282,7 +282,7 @@ def main():
     for tid, t in tasks.items():
         argv, gp = checks_argv(t["check"], check_env())
         suite_graders.add(os.path.basename(gp))
-        if argv[0] != sys.executable or argv[1] != gp or argv[1].startswith("-"):
+        if argv[0] != sys.executable or argv[1] != "-I" or argv[2] != gp:
             shape_bad.append(tid)
     suite_graders = sorted(suite_graders)
     if shape_bad:
@@ -320,7 +320,7 @@ def main():
     argv, gp = checks_argv(dict(tasks["longctx-retrieval"]["check"]), check_env())
     if os.path.realpath(gp) == os.path.realpath(
             os.path.join(ROOT, "tools", "campaign", "checks", "longctx_grade.py")) \
-            and argv[0] == sys.executable:
+            and argv[0] == sys.executable and argv[1] == "-I":
         ok("the longctx command runs this checkout's longctx_grade.py with this interpreter")
     else:
         fail(f"the longctx command resolves to {gp} via {argv[0]}, not this checkout's grader")

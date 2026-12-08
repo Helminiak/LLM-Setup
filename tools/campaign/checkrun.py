@@ -94,6 +94,12 @@ def check_env(extra=None):
         env.update(extra)
     env.pop("CAMPAIGN_CHECKS", None)
     env["CAMPAIGN_CHECKS"] = checks_dir()
+    # an inherited PYTHONPATH can run arbitrary code before the grader: a sitecustomize.py outside
+    # the tree printed a marker and exited 0, which the runner reads as a PASS
+    for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE",
+              "PYTHONEXECUTABLE", "PYTHONINSPECT"):
+        env.pop(k, None)
+    env["PYTHONNOUSERSITE"] = "1"
     return env
 
 
@@ -134,16 +140,18 @@ def checks_argv(chk, env):
     if not argv:
         raise RefusedPath("empty check command")
     if os.path.basename(argv[0]).startswith("python"):
+        # -I: ignore PYTHON* environment variables and user site, so nothing runs before the grader
         argv[0] = sys.executable
+        argv.insert(1, "-I")
     else:
         raise RefusedPath(f"check command must run a python grader, not {argv[0]!r}")
     # the grader must be the interpreter's script operand, not an argument to an option:
     # `python3 -c "print('PASS')" .../longctx_grade.py .` named a matching grader and never ran it
-    if len(argv) < 2 or argv[1].startswith("-") or not argv[1].endswith(".py"):
-        raise RefusedPath(f"the grader must be the interpreter's first operand, not an option: "
+    if len(argv) < 3 or argv[1] != "-I" or argv[2].startswith("-") or not argv[2].endswith(".py"):
+        raise RefusedPath(f"the grader must be the interpreter's script operand, not an option: "
                           f"{chk['cmd']}")
-    grader = argv[1]
-    if any(a.startswith("-c") or a.startswith("-m") for a in argv[1:]):
+    grader = argv[2]
+    if any(a in ("-c", "-m") or a.startswith("-c") or a.startswith("-m") for a in argv[2:]):
         raise RefusedPath(f"interpreter options that change what runs are not allowed: {chk['cmd']}")
     canonical = os.path.realpath(checks_dir())
     if os.path.dirname(os.path.realpath(grader)) != canonical:
