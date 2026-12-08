@@ -1,0 +1,431 @@
+{
+ "manifest_id": "BASE-GSQ-001",
+ "manifest_version": "1.1.2",
+ "kind": "immutable-engineering-baseline",
+ "frozen_utc": "2026-12-07T22:10:00+00:00",
+ "frozen_et": "2026-12-07T17:10:00-05:00",
+ "frozen_by": "hermes-supervisor",
+ "authority": {
+  "owner_directive": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7497356863",
+  "directive_marker": "OWNER_GSQ_BASELINE_DUAL_GPU_20261207_V3",
+  "parent_issue": "https://github.com/Helminiak/LLM-Setup/issues/36",
+  "qualification_issue": "https://github.com/Helminiak/LLM-Setup/issues/25",
+  "scope": "engineering production-intent reference for matched comparisons; NOT formal production acceptance"
+ },
+ "designation": {
+  "status": "BASELINE (comparison reference)",
+  "production_acceptance": "NOT GRANTED — release gates in issue #25 remain open",
+  "supersedes": [
+   "single-experimental-GPU allocation in V2 registry issuecomment-7495378902"
+  ],
+  "superseded_by": null
+ },
+ "model": {
+  "family": "Qwen4-35B-A3B",
+  "variant": "GSQ-RCO",
+  "quantization": "IQ3_S",
+  "provenance": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "hf_revision": "59927ab1c064e8e822557d052bc92023ec7e26c3",
+  "excluded_release": {
+   "note": "the 2026-12-07 re-release is NOT this baseline",
+   "sha256_prefix": "4177fa74"
+  },
+  "files": {
+   "foundation": {
+    "path": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "bytes": 16613949728,
+    "sha256": "8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e",
+    "note": "single-file artifact carrying the full 16.61 GB foundation despite the 1-of-2 name; no 00002 shard exists or is required",
+    "verified": {
+     "method": "sha256sum on host, cross-checked against HF LFS oid",
+     "at_utc": "2026-12-07T07:24:00+00:00",
+     "size_reverified_utc": "2026-12-07T22:00:00+00:00",
+     "rehash_deferred_reason": "full 57 GB re-read was deferred to qualification close to avoid NVMe/IO contention contaminating the in-flight frozen interval's latency and disk-read measurements",
+     "completeness_evidence": {
+      "gguf_version": 3,
+      "n_tensors": 911,
+      "split_no": 0,
+      "split_count": 2,
+      "split_tensors_count": 912,
+      "engram_split_no": 1,
+      "engram_tensor": "per_layer_token_embd.weight",
+      "note": "The artifact IS a two-part split, and both parts are present: shard 0 carries the 911 foundation tensors, shard 1 is the engram table (1 tensor, per_layer_token_embd.weight) supplied via --ple. 911 + 1 = 912 = split.tensors.count. An earlier version of this record claimed 'no split keys present'; that was wrong and came from scanning only the first 2 MB of the header, where the split keys sit after the large tokenizer arrays.",
+      "verified_by": "GGUF header read with tools/gguf_inspect.py on both files, plus live /props on the serving process",
+      "no_second_foundation_shard_needed": true
+     }
+    }
+   },
+   "engram_ple": {
+    "path": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "format": "BF16",
+    "bytes": 40960917696,
+    "sha256": "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49",
+    "verified": {
+     "method": "sha256sum on host, cross-checked against HF LFS oid; memory-map verified via /proc/<pid>/maps",
+     "at_utc": "2026-12-07T07:24:00+00:00",
+     "size_reverified_utc": "2026-12-07T22:00:00+00:00"
+    }
+   },
+   "mmproj": {
+    "path": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "bytes": 902822048,
+    "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+    "verified": {
+     "method": "sha256sum on host, cross-checked against HF LFS oid",
+     "at_utc": "2026-12-07T07:24:00+00:00",
+     "size_reverified_utc": "2026-12-07T22:00:00+00:00"
+    }
+   }
+  },
+  "storage": {
+   "tier": "NVMe",
+   "mount": "/home/joe/models (nvme0n1p2)",
+   "restart_time_s_median": 16.3,
+   "sata_originals_retained": true
+  }
+ },
+ "runtime": {
+  "engine": "llama.cpp",
+  "commit": "72a780e6a6b5e64aee96379f67765760003d7948",
+  "commit_short": "72a780e6a",
+  "commit_date": "2026-12-03T21:54:31-08:00",
+  "commit_subject": "hexagon: CONV_2D/3D Cin chunking and cost-based tile solver (#32989)",
+  "build": "build-sm120",
+  "build_info_reported_by_server": "b1-72a780e",
+  "binary": {
+   "path": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "bytes": 115048264,
+   "sha256": "3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4",
+   "verified_local_readback_utc": "2026-12-07T22:02:00+00:00"
+  },
+  "argv": [
+   "-m",
+   "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+   "--ple",
+   "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "--mmproj",
+   "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "--alias",
+   "gsq-iq3s-candidate",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18999",
+   "-ngl",
+   "999",
+   "--device",
+   "CUDA0",
+   "--split-mode",
+   "none",
+   "--ctx-size",
+   "262144",
+   "--cache-type-k",
+   "f16",
+   "--cache-type-v",
+   "f16",
+   "--flash-attn",
+   "on",
+   "--parallel",
+   "1",
+   "--batch-size",
+   "2048",
+   "--ubatch-size",
+   "512",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "--fit",
+   "off",
+   "--no-context-shift",
+   "--jinja",
+   "--reasoning-effort",
+   "xhigh",
+   "--temp",
+   "1.0",
+   "--top-p",
+   "0.95",
+   "--top-k",
+   "20",
+   "--min-p",
+   "0.0",
+   "--image-min-tokens",
+   "1024",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "CUDA_VISIBLE_DEVICES": "1"
+  },
+  "argv_contract_note": "verify.py asserts by value: -m, --ple, --mmproj, --alias (per documented mode), --ctx-size, --cache-type-k/v, --flash-attn, --spec-type, --spec-draft-n-max, --batch-size, --ubatch-size, --parallel, --split-mode, --device, -ngl, --fit, --reasoning-effort; by presence: --no-context-shift, --jinja; and the absence of any adapter flag. --repeat-penalty/--repeat-last-n must equal the baseline when passed; when absent the result is WARN only if configuration.penalties.build_default records the same value, else FAIL. NOT asserted in argv: --temp/--top-p/--top-k/--min-p (checked through /props instead), --load-mode, --lazy-mode, --image-min-tokens, --host/--port. Short aliases -b, -ub, -c, -fa, -np are treated as the same flag for value and duplicate checks; long spellings --model and --n-gpu-layers are not recognised as aliases of -m and -ngl.",
+  "documented_modes": [
+   {
+    "gpu": "1",
+    "port": 18999,
+    "alias": "gsq-iq3s-candidate",
+    "launch": "launch.sh 1 18999",
+    "note": "qualified baseline locus"
+   },
+   {
+    "gpu": "0",
+    "port": 18997,
+    "alias": "base-gsq-001-gpu0",
+    "launch": "BASE_GSQ_ALIAS=base-gsq-001-gpu0 launch.sh 0 18997",
+    "note": "matched control on GPU0"
+   }
+  ]
+ },
+ "configuration": {
+  "context": 262144,
+  "kv_cache": "FP16 (cache-type-k f16, cache-type-v f16)",
+  "flash_attention": "on",
+  "mtp": {
+   "type": "draft-mtp",
+   "depth": 2
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "penalties": {
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repeat_penalty": 1.0,
+   "repeat_last_n": 64,
+   "build_default": {
+    "repeat_penalty": 1.0,
+    "repeat_penalty_evidence": "observed: the frozen lane was launched without --repeat-penalty (units/lane-gsq-iq3s.sh) and /props reported 1.0 (verified_effective_settings)",
+    "repeat_last_n": 64,
+    "repeat_last_n_evidence": "not in the /props snapshot; carried from the README build note, not independently observed"
+   }
+  },
+  "reasoning_effort": "xhigh",
+  "completion_budget": {
+   "floor": 16384,
+   "demanding_tasks": 24576,
+   "policy": "higher when required and context permits; no fixed ceiling below the remaining window"
+  },
+  "batch": 2048,
+  "micro_batch": 512,
+  "lora": null,
+  "slots": 1,
+  "cache_mode": "pinned per workload; no silent overrides",
+  "artificial_reasoning_cap_intended": "disabled",
+  "artificial_reasoning_cap_effective_at_freeze": {
+   "state": "ceilinged to 16384 reasoning tokens by the QwenGuard proxy on EVERY proxied request: the allocator's value overwrote reasoning_budget_tokens whether or not the client named a budget, bounded by QG_MAX_REASONING (default 16384)",
+   "evidence": "qwenguard metrics: 4633 proxied requests, 141 pinned exactly at 16384",
+   "not_established": "that any specific accepted task was truncated by this ceiling. High completion-token totals do not prove the reasoning ceiling bound; that needs a matched run at a higher budget.",
+   "fixed_in": "NOT fixed on main. A fix is proposed in open, unmerged PR #45 and its import PR #50 (client budgets honoured up to the window ceiling, 24576 default for unbudgeted requests); state checked 2026-12-08",
+   "applied": "NOT applied to the running guards during the frozen interval; a guard restart changes the frozen configuration"
+  }
+ },
+ "verified_effective_settings": {
+  "method": "GET http://127.0.0.1:18999/props (default_generation_settings) while the frozen lane was serving",
+  "at_utc": "2026-12-07T22:05:00+00:00",
+  "observed": {
+   "model_path": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+   "n_ctx": 262144,
+   "temperature": 1.0,
+   "top_p": 0.949999988079071,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repeat_penalty": 1.0,
+   "max_tokens": -1,
+   "samplers": [
+    "penalties",
+    "dry",
+    "top_n_sigma",
+    "top_k",
+    "typ_p",
+    "top_p",
+    "min_p",
+    "xtc",
+    "temperature"
+   ]
+  },
+  "conclusion": "server-side sampler chain and penalties match the declared baseline; repeat_penalty is 1.0 at runtime without the flag being passed, so this build's effective default is 1.0 (configuration.penalties.build_default). Older upstream llama.cpp defaulted to 1.1; that is not this build."
+ },
+ "service": {
+  "unit_kind": "systemd --user transient unit (systemd-run), collected on stop",
+  "unit_name": "gsq-iq3s-262144.service",
+  "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/gsq-iq3s-262144.service",
+  "MemoryMax": "infinity",
+  "relaunch": "systemd-run --user --unit=gsq-iq3s-262144 -p MemoryMax=16G -p MemorySwapMax=16G /home/joe/models/gsq-iq3/lane-gsq-iq3s.sh 262144 --spec-type draft-mtp --spec-draft-n-max 2",
+  "launcher_script": "/home/joe/models/gsq-iq3/lane-gsq-iq3s.sh",
+  "guard": {
+   "port": 19098,
+   "upstream": "http://127.0.0.1:18999",
+   "unit": "qwenguard-gpu1.service"
+  },
+  "worker_profile": "gsq-worker-gpu1 (base_url http://127.0.0.1:19098/v1, default_model gsq-iq3s-candidate)",
+  "MemoryMax_observed": "infinity",
+  "MemoryMax_proposed_relaunch": "16G memory and 16G swap, enforced by launch.sh",
+  "MemoryMax_note": "The lane that produced the frozen measurements ran unbounded. The relaunch path deliberately imposes 16G after a 4 GiB worker-scope cgroup silently OOM-killed this model. Observed and proposed are different on purpose and must not be quoted interchangeably.",
+  "alias": "gsq-iq3s-candidate"
+ },
+ "rollback": {
+  "target": "IQ4_XS reference configuration (recoverable, not the experiment comparator)",
+  "unit": "qwen4-lane-gpu0-nvme.service",
+  "port": 18997,
+  "guard_port": 19097,
+  "worker_profile": "qwen4-worker-gpu0",
+  "alias": "qwen4-iq4xs-q8engram-gpu0-qualification",
+  "artifacts": {
+   "model": {
+    "path": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "bytes": 20516282464,
+    "sha256": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c"
+   },
+   "engram_q8": {
+    "path": "/home/joe/models/uds-a/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+    "bytes": 21760487616,
+    "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+   },
+   "mmproj": {
+    "path": "/home/joe/models/uds-a/mmproj-F16.gguf",
+    "bytes": 899283200,
+    "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+   }
+  },
+  "settings": {
+   "ctx": 131072,
+   "kv": "f16",
+   "speculation": "none",
+   "reasoning_effort": "high",
+   "sampling": {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "offload": "per_layer_token_embd=CPU",
+   "reasoning_effort_source": "units/qwen4-lane-gpu0-nvme.service ExecStart passes --reasoning-effort high"
+  }
+ },
+ "reference_evidence_not_guarantee": {
+  "historical_decode_tps": 237.2,
+  "historical_prefill_tps": 1238,
+  "historical_first_pass_pct": 95.66,
+  "historical_accepted_executions_per_hour": 325.3,
+  "historical_engineering_assertions": "198/198",
+  "caveat": "reference evidence only; not a guaranteed future baseline and not independent unique-task counts"
+ },
+ "known_open_divergences": [
+  {
+   "id": "DIV-01",
+   "item": "guard-imposed artificial reasoning ceiling",
+   "detail": "qwenguard.py overwrote reasoning_budget_tokens on every proxied request and bounded it by MAX_REASONING (16384). Verified: 4633 proxied requests, 141 pinned exactly at 16384. The directive's 'no artificial reasoning cap' was therefore false for any caller that named a budget, and 24576 was unreachable.",
+   "impact": "every request through :19097/:19098 while the old guard code ran",
+   "disposition": "open: fix proposed in unmerged PR #45 (import PR #50); not on main and not applied to the running guards, because a restart changes the frozen configuration"
+  },
+  {
+   "id": "DIV-02",
+   "item": "open correctness regression carried into baseline designation",
+   "detail": "h1_ledger_parse subtest 3 (COUNT derived row) returned 3 where 2 is correct; reproduced 2026-12-07",
+   "impact": "baseline is designated as a comparison reference only; production acceptance remains withheld",
+   "disposition": "tracked as HOLD; requires >=20 interleaved repeats per side before any non-inferiority claim"
+  },
+  {
+   "id": "DIV-03",
+   "item": "full artifact re-hash outstanding",
+   "detail": "57 GB re-read deferred to interval close",
+   "disposition": "scheduled immediately after the frozen interval ends; sizes re-verified now"
+  },
+  {
+   "id": "DIV-04",
+   "item": "stale frozen checksum",
+   "detail": "launch.sh was edited to parameterise the alias after MANIFEST.sha256 was generated, so the recorded launcher hash no longer matched the file. Found by independent review; confirmed by recomputation.",
+   "impact": "the baseline would not have verified as frozen",
+   "disposition": "fixed: checksums regenerated, launcher now also passes --repeat-penalty 1.0 and --repeat-last-n 64 explicitly so a rebuild cannot silently change sampling"
+  },
+  {
+   "id": "DIV-05",
+   "item": "verifier did not check the serving process",
+   "detail": "the previous verify.sh hashed the binary on disk and read /props, but never linked either to the listening pid, and never checked argv. A correct binary on disk with a differently configured process could PASS.",
+   "impact": "false confidence in configuration identity",
+   "disposition": "fixed: verify.py resolves the pid from the port, hashes /proc/<pid>/exe, and asserts the argv contract"
+  },
+  {
+   "id": "DIV-06",
+   "item": "wrong completeness evidence in v1.1.1",
+   "detail": "The record claimed no split.* keys were present. The file declares split.count=2, split.no=0, split.tensors.count=912, and the engram file declares split.no=1 with the single per_layer_token_embd tensor. The claim came from a 2 MB substring scan; the keys sit after the tokenizer arrays.",
+   "impact": "the both-parts-present conclusion was right, the stated evidence was false",
+   "disposition": "fixed in v1.1.2 with per-file header reads of both parts"
+  },
+  {
+   "id": "DIV-07",
+   "item": "handover guard content postdates the freeze",
+   "detail": "frozen_utc is 2026-12-07T22:10:00Z, but tools/handover_guard.py (and handover-guard.sh) were written and later revised after that instant; the guard was revised again in the cycle-2 rework (max-age bounds, fail-closed unit binding). Its MANIFEST.sha256 entry therefore attests the current file, not a file that existed at freeze.",
+   "impact": "the checksum proves integrity of the shipped guard, not that the guard was part of the frozen configuration",
+   "disposition": "recorded; the guard is tooling around the baseline, not a measured component of it"
+  }
+ ],
+ "qualification_interval": {
+  "state_at_freeze": "IN PROGRESS (not interrupted by this manifest)",
+  "window_et": [
+   "2026-12-07T15:56:00-05:00",
+   "2026-12-07T19:56:00-05:00"
+  ],
+  "required_duration_h": 4.0,
+  "frozen_manifest": "results/dual-gpu-ab-2026-12-07/FROZEN_QUALIFICATION_MANIFEST.json",
+  "runner": "results/dual-gpu-ab-2026-12-07/runners/endurance2.py",
+  "ledger": "/home/joe/.local/state/qwenguard/endurance_final.jsonl",
+  "lock": "/home/joe/.local/state/qwenguard/qualification.lock",
+  "excluded_run": "the 1.07 h 13:06-14:10 run is explicitly NOT counted",
+  "grading": "post-run, at interval close; no retroactive gate changes"
+ },
+ "revision_note": "v1.1.0 corrects defects found by independent review (Codex, MacBook Air, codex-cli 0.174.0, 2026-12-07): stale MANIFEST.sha256 after a launcher edit, a verifier that checked files on disk rather than the serving process, an unqualified PASS when hashes were skipped, a grader whose denominator collapsed on a crash, a test suite that could not tell HALF-EVEN from HALF-UP, an unarchived rollback dependency, and unlabelled provenance. v1.1.2 corrects a false completeness assertion (split keys), records the verified 911+1=912 split structure, and extends the argv contract to the full frozen flag set.",
+ "record_chronology": "This record was written mid-interval at 17:10 ET, after the qualification started at 15:56:26 ET. The interval start is taken from the first record in the ledger, not from the time this file was written. Writing this file did not alter either lane.",
+ "archived_dependencies": {
+  "units/qwen4-lane-gpu0-nvme.service": "1032d0c4f5d37baaade671fdb8864ef2561951bc1c61b8b54f88c37785ad92e5",
+  "units/qwenguard-gpu1.service": "69b08c9ff1e462d076660f7013feaeb71be9a75c268015dfc7059f1f5c73f434",
+  "units/lane-gsq-iq3s.sh": "14c989131453a33ee3b086e80f8bd529da1f623b4513b212c4df99328049fbb1",
+  "note": "rollback previously depended on an untracked unit; these copies make it self-contained"
+ },
+ "provenance": {
+  "from_owner_directive": [
+   "model identity and hashes",
+   "16.61 GB foundation",
+   "BF16 40.96 GB engram",
+   "262144 context",
+   "FP16 KV",
+   "MTP depth 2",
+   "sampler values",
+   "reasoning xhigh",
+   "no artificial cap",
+   "completion 16384/24576",
+   "batch 2048 / ubatch 512",
+   "flash attention on",
+   "no LoRA",
+   "llama.cpp 72a780e6a",
+   "NVMe storage",
+   "rollback to IQ4_XS"
+  ],
+  "from_live_measurement": [
+   "all /props values",
+   "argv",
+   "serving pid and its exe hash",
+   "cgroup memory.max",
+   "VRAM and PSS",
+   "swap and PSI"
+  ],
+  "from_artifact_metadata": [
+   "GGUF version, tensor count, KV count, architecture, split structure (split.count=2, split.tensors.count=912; foundation split.no=0, engram split.no=1) per DIV-06"
+  ],
+  "from_prior_recorded_evidence": [
+   "historical performance figures",
+   "restart timings",
+   "artifact hashes recorded at 07:24Z before this freeze"
+  ],
+  "not_independently_reverified_here": [
+   "HF LFS oid cross-check (recorded 07:24Z)",
+   "the 57 GB full re-hash, deferred until the measurement interval closes"
+  ]
+ }
+}
