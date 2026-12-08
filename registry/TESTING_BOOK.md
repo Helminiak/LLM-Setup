@@ -458,25 +458,41 @@ The control matters: with speculation off and greedy decoding the harness is det
 real behavioural difference between two different adapters, not nondeterminism. The correct
 equivalence test is K1; this one should not be repeated as a packaging check.
 
-### K3. Basalt relaxed drafting: no measurable cost on this workload, and no per-request control
+### K3. Basalt relaxed drafting: outputs unchanged, throughput materially better with 0.5
 
-Two experiments, both on the live GPU0 engine:
+The owner's question was whether disabling the lossy flag buys correctness and what productivity it
+costs. Three experiments, all on the live GPU0 engine, and the first two cannot answer it:
 
-1. **Per-request `relaxed_drafting: false` produced no observable effect in this build.** The server
-   validates and forwards the field (`serve/config.py:452`) and the binary's strings contain only
-   the CLI flag, `--relaxed-drafting [P]` (6 hits, no request-level key). Strings alone cannot prove
-   a path is absent, so the conclusion rests on the measurement, not on the binary:
-   24 paired samples on three short answer tasks and 12 paired samples on two 900-token verbose
-   tasks, identical seeds — **36/36 byte-identical outputs**, 315.1 vs 313.1 t/s (0.6 %, noise).
-2. **Restarting with the flag absent vs 0.5 makes no difference either.** 10 paired 900-token
-   sampled requests (`temperature 1.0`, same seeds): **10/10 byte-identical**, including two
-   full 900-token code generations.
+1. **Per-request `relaxed_drafting: false` is not a control in this build.** The server validates and
+   forwards the field (`serve/config.py:452`), the binary's strings contain only the CLI flag
+   `--relaxed-drafting [P]` (6 hits), and 36 paired samples (24 short, 12 verbose at 900 tokens)
+   came out **byte-identical** with rates 315.1 vs 313.1 t/s. That is consistent with the field
+   having no request-level effect; either way it cannot be used to compare the two settings.
+2. **An early restart-based comparison was void**: a second client connected to `:19297` during the
+   0.5 arm and produced 20–25 s outliers, so its timings measured contention, not the flag.
+3. **The valid comparison** — restart with the flag absent vs 0.5, six cache-defeating prompts
+   (fixed nonces, so neither arm can be served from the prompt/conversation cache), identical seeds,
+   900 completion tokens each, both arms under the same concurrent load on GPU1:
 
-Timing from the restart comparison is not usable: a second client connected to `:19297` during the
-0.5 arm and produced 20–25 s outliers, so only the interleaved per-request run is quoted for speed.
-**Conclusion:** the lossy flag does not change output on this workload, which removes it as a
-correctness objection to Basalt as a challenger — while the engine docs remain correct that it can
-change a sampled token in principle. Re-test if the workload moves to long creative sampling.
+| metric | exact (flag absent) | relaxed 0.5 |
+|---|---|---|
+| outputs identical to the other arm | 6 / 6 | 6 / 6 |
+| mean wall per request | 8.61 s | 6.00 s |
+| throughput | 104.5 t/s | 150.0 t/s (**+44 %**) |
+
+**Treatment evidence, not assertion.** The engine prints its effective configuration and a warning
+on every start, and the journal from this run shows both states:
+
+    prefill=auto ple-io=direct relaxed-drafting=0.5  …  (3 starts, 3 × "warning: lossy flags enabled")
+    prefill=auto ple-io=direct                      …  (the exact arm: field absent, no lossy warning)
+
+**Disposition: keep `relaxed-drafting 0.5`.** Across 52 paired samples (36 per-request + 10 earlier
+restart + 6 cache-defeating) it changed no output, while disabling it costs ~30 % throughput. The
+owner's rule — adopt the correctness-preserving setting when it carries no material productivity
+penalty — is satisfied in the negative here: the penalty is material and no correctness gain was
+observed. The engine's documentation remains correct that the flag *can* change a sampled token;
+this workload has not produced such a case, and a workload that does (long creative sampling)
+should be re-tested rather than assumed either way.
 
 ### K4. NInfer build — blocked on host packages, owner action required
 
@@ -513,16 +529,82 @@ A restart of the idle `hindsight-extract` lane would release roughly 10 GB of sw
 shared service with live connections and was not restarted at a guessed boundary. It needs a
 Hindsight-safe window and should be done by whoever owns that service.
 
+### K6. Storage reclaimed — 95 GB to 459 GB free (24 %)
+
+Owner-authorised cleanup of recoverable model artifacts. Full inventory and recovery references:
+`/home/joe/models/STORAGE-RECLAIM-20261208.md`.
+
+| removed | size | why |
+|---|---|---|
+| `/home/joe/models/bakeoff` | 264 G | Qwen3.8-Flash-Next era quants (Q2_0, IQ3_XXS, UD-Q4_K_XL, 27B-UD-Q6_K, MTP sidecars), superseded by Qwen4; its UD-Q4_K_XL shard 1 was a 10,946,624 B **incomplete download** |
+| `/home/joe/models/gyro-l` | 101 G | abliterated TQ3_0 variant; only references were a dead unit backup and archived lease files |
+
+Preserved deliberately: `uds-a` (**is** the IQ4_XS rollback named in `BASE-GSQ-001/manifest.json`),
+`gyro-l-tq3_0` (owner-approved precision baseline with pinned `SOURCE.txt`), `gsq-iq3`,
+`basalt-nvfp4`, and `bakeoff-db` — a stopped 117 G Postgres cluster whose contents were not
+itemised, so it was left alone rather than deleted blind.
+
+Result: `/` went from 95 G free (95 % used) to 459 G free (75 % used).
+
+### K7. PCIe placement verified under load
+
+    GPU0  00000000:01:00.0  Gen5 x8   99 % util, 360 W, 48 °C   (max width 16, wired x8)
+    GPU1  00000000:02:00.0  Gen5 x4   78 % util, 279 W, 60 °C   (max width 16, wired x4)
+
+Both measured **while serving**, which matters: at full idle GPU0 reports `link.gen.current = 1`
+(the link downclocks), so an idle sample would have recorded a false Gen1 link. Any future
+placement measurement must sample during generation and take the maximum observed generation.
+
+Not available on this host: per-device PCIe TX/RX byte counters (no nvidia-smi or sysfs source);
+host-memory bandwidth is not probed inside an engineering window. Both are recorded as unavailable
+rather than estimated.
+
+### K8. GPU0 guard now targets Basalt — observability yes, budget enforcement no
+
+`qwenguard-gpu0` pointed at `:18997`, a port with no listener since Basalt took GPU0. Repointed to
+`:19297` (backup `qwenguard-gpu0.service.bak-pre-basalt`). A live request through `:19097` returns
+200 with `X-QG-Incomplete: false`, correct content, and a metrics row.
+
+It does **not** enforce budgets on Basalt, and the reason is specific:
+
+    action: passthrough_no_count
+    count_failed: "input_tokens failed: HTTP Error 404: Not Found"
+
+Basalt does not implement `/v1/chat/completions/input_tokens`, which is the exact template-rendered
+count the guard uses before allocating. It does implement `/tokenize` (returns token ids), but a
+concatenated-text approximation is not a template count and would mis-size the budget in the
+dangerous direction. Basalt already allocates its own answer room ("thinking budget … output cap …
+(answer-room auto)"), so the disposition is: guard provides metrics, sanitisation and the truncation
+verdict on GPU0; budget enforcement stays on GPU1 where the llama.cpp endpoint exists. Recorded as a
+known asymmetry, not claimed as solved.
+
+### K9. Basalt service lifecycle fixed (persistent unit)
+
+The transient `systemd-run` unit could not be restarted: `restart` recreates it without `MemoryMax`,
+`WorkingDirectory` or `Environment=`, so the engine returned with a small default budget and failed
+its own model check ("no model passed its checks"), leaving GPU0 dark. Replaced with a versioned
+persistent unit plus a manager script (`configs/engines/`, this PR):
+
+    manage.sh install | restart | status | stop | uninstall
+
+Verified: install → health `"loaded": true` in ~20 s; `restart` → back to healthy with
+`MemoryMax=51539607552`, `MemorySwapMax`, `WorkingDirectory` and `CUDA_VISIBLE_DEVICES=0` all
+retained, which is precisely what the transient unit lost. `stop` proves the port is released
+before returning. Config hash unchanged across the cutover (`2ca51927…`).
+
 ## L. Open items after this session
 
 | priority | item | state |
 |---|---|---|
-| P0 | GPU0 behind a QwenGuard | open — guard runs but upstream `:18997` has no listener; Basalt is on `:19297` |
-| P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only |
+| P0 | GPU0 guard budget enforcement | **partly closed** — guard now targets Basalt and records metrics/verdict (K8); enforcement impossible without a template-count endpoint |
+| P0 | PCIe placement crossover (config A vs B) | open — needs both lanes idle; measurements defined, harness written |
+| P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only; a Basalt worker card was run on a real DR100 remediation task instead |
 | P1 | Re-measure section B on a corrected `eng-core` | open — `longctx` and `eng05-fresh` still unsound |
-| P1 | NInfer build | blocked on host packages (K4) |
+| P1 | NInfer build | blocked — **exact owner command in the report**; 8 dev packages absent, no passwordless sudo |
 | P2 | New Pi-Agent KL-DPOP adapter (44,378,624 B, 2026-12-08) | unscreened |
-| P2 | `relaxed_drafting` per-request support | documented but absent from the engine binary; upstream question |
+| P2 | `relaxed_drafting` per-request support | documented by the vendor, absent from the 0.7.1 binary; upstream question |
+| done | Basalt service lifecycle | persistent unit + `manage.sh`, restart proven (K9) |
+| done | Storage headroom | 459 GB free / 24 % (K6) |
 
 ## J. Recommended next operational changes
 
