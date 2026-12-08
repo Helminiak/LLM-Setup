@@ -71,6 +71,14 @@ def main():
                         f"python3 {CHECKS}/eng05_grade.py .", 0))
     results.append(case("eng05-delivered-buggy", {"model_output.txt": f"```python\n{deliv}\n```"},
                         f"python3 {CHECKS}/eng05_grade.py .", 1))
+    # ENG06: real backlog code. reference passes, the delivered buggy analyser must not.
+    eng6_ref = open("/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/reference_analyse.py").read()
+    eng6_del = open("/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG06/analyse_endurance.py").read()
+    results.append(case("eng06-reference", {"model_output.txt": f"```python\n{eng6_ref}\n```"},
+                        f"python3 {CHECKS}/eng06_grade.py .", 0))
+    results.append(case("eng06-delivered-buggy", {"model_output.txt": f"```python\n{eng6_del}\n```"},
+                        f"python3 {CHECKS}/eng06_grade.py .", 1))
+
     # 3-4: numeric grader
     results.append(case("numeric-halfeven", {"model_output.txt": f"```python\n{NUM_GOOD}\n```"},
                         f"python3 {CHECKS}/numeric_check.py .", 0))

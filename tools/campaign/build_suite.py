@@ -48,6 +48,34 @@ def main():
         "max_tokens": 8192,
         "check": grading("eng05-fresh", "eng05_grade.py"),
     })
+    eng06 = open("/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG06/analyse_endurance.py").read()
+    tasks.append({
+        "id": "eng06-analyser",
+        "category": "debugging/real-backlog-data-analysis",
+        "prompt": (
+            "This is a real analyser from our repository: it turns an endurance journal into the "
+            "numbers a qualification gate reads. It has defects that were found in review, and it "
+            "does not yet support the interface the gate now needs.\n\n"
+            "Required behaviour:\n"
+            "  python3 analyse_endurance.py --json <journal.jsonl> --manifest <manifest.json>\n"
+            "must print one JSON object with:\n"
+            "  source: the journal path it read\n"
+            "  window: {declared_start_utc, declared_end_utc, coverage_fraction} where coverage_fraction "
+            "is the OBSERVED span divided by the DECLARED window duration (not the span over itself)\n"
+            "  lanes: {lane: {workload: {n, failures, p50_wall_ms}}} — per lane and workload, never "
+            "pooled\n"
+            "  p50_method: \"nearest_rank\"\n"
+            "  requests: number of request records\n"
+            "Only records with kind == \"req\" count. Failed requests increment failures and must be "
+            "EXCLUDED from the latency distribution. Percentiles are nearest rank (index "
+            "ceil(p*n)-1), not interpolated.\n\n"
+            "Keep the existing command-line entry point working when no flags are given. Output the "
+            "complete corrected file in one ```python block and nothing else.\n\n```python"
+            + eng06 + "\n```"),
+        "max_tokens": 8192,
+        "check": {"workdir": workdir("eng06-analyser"), "write": {"path": "model_output.txt"},
+                  "cmd": f"python3 {CHECKS}/eng06_grade.py .", "timeout": 420},
+    })
     tasks.append({
         "id": "num-half-even",
         "category": "numerical-precision",
