@@ -1,0 +1,25 @@
+[Unit]
+Description=Basalt 0.7.1 — Qwen4-35B-A3B NVFP4 on GPU0 (:19297)
+Documentation=file:///home/joe/engines/llmsetup-main/configs/engines/README.md
+After=network.target
+# A failing load must not retry forever and must not look healthy between attempts.
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/joe/engines
+Environment=CUDA_VISIBLE_DEVICES=0
+ExecStart=/home/joe/engines/basalt-v0.7.1-linux-x64/bin/basalt serve --config /home/joe/engines/basalt-gpu0.json
+# The 35B NVFP4 pack plus its PLE working set does not fit a small cgroup: a 4 GiB budget
+# OOM-kills it during load. 48 GiB is the measured ceiling that loads reliably on this host.
+MemoryMax=51539607552
+MemorySwapMax=51539607552
+LimitMEMLOCK=infinity
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=default.target
