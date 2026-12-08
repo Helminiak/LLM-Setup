@@ -21,8 +21,9 @@ A persistent unit keeps every property across `restart`, which is what makes rol
 
 Properties preserved by the unit: executable path, complete argv (via `--config`), working
 directory, `CUDA_VISIBLE_DEVICES=0`, `MemoryMax`/`MemorySwapMax` 48 GiB, `LimitMEMLOCK=infinity`,
-`Restart=on-failure` bounded by `StartLimitIntervalSec=300` / `StartLimitBurst=3` (so a failing
-load retries three times in five minutes rather than forever), `TimeoutStopSec=90`, and a
+`Restart=on-failure` bounded by `StartLimitIntervalSec=300` / `StartLimitBurst=3` (three starts
+per five minutes including the initial start, i.e. at most two automatic retries, rather than
+retrying forever), `TimeoutStopSec=90`, and a
 180-second health wait on start.
 
 ## What the manager refuses to assume

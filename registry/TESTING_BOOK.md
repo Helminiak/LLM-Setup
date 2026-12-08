@@ -366,7 +366,7 @@ These are recorded because they change what earlier numbers are allowed to mean.
 
 | priority | test | why | prerequisite |
 |---|---|---|---|
-| P0 | Basalt correctness with `--relaxed-drafting` disabled vs 0.5 | **done 2026-12-08** — no output difference on 46 paired samples; see K3 | — |
+| P0 | Basalt correctness with `--relaxed-drafting` disabled vs 0.5 | **done 2026-12-08** — 6 valid paired samples, byte-identical; 0.5 kept for throughput (K3) | — |
 | P0 | Actual QwenGuard deployment + reasoning-budget verification | merged ≠ deployed (#50), #52 open, GPU0 unguarded | coordinated restart window, owner admission |
 | P1 | Fused @1.0 vs raw Pi-v3 @1.0 behavioural equivalence | **withdrawn 2026-12-08** — false premise, different adapters; conversion proved reproducible instead (K1, K2) | — |
 | P1 | Pi-Agent v3 and fused s0.5 ROI on real engineering tasks | only REAL-01 is matched so far | suite corrections (F4) |
@@ -480,6 +480,21 @@ costs. Three experiments, all on the live GPU0 engine, and the first two cannot 
 | mean wall per request | 8.61 s | 6.00 s |
 | throughput | 104.5 t/s | 150.0 t/s (**+44 %**) |
 
+**Warm re-measurement (added after review).** The six-pair comparison above ran on the first
+requests after each restart, so it carries the cold-start penalty. Repeating the exact arm warm
+(three warm-up generations, then six measured 900-token requests with fresh nonces) gives:
+
+| arm | cold (first requests after restart) | warm |
+|---|---|---|
+| exact (flag absent) | 104.5 t/s | 372.7 t/s |
+| relaxed 0.5 | 150.0 t/s | 456.1 t/s (515.8 t/s in a second warm sample) |
+
+Two things follow. First, the direction is stable across warmth: 0.5 is 1.22–1.38× faster warm and
+1.44× faster cold, so the disposition does not depend on the cold-start artefact. Second — and this
+matters for every future comparison on this engine — **the cold-start penalty is 3–4×**: a
+restart-and-measure design understates Basalt by that factor, and any placement or configuration arm
+must be measured warm, or at least matched in warmth.
+
 Concurrency caveat, stated rather than assumed: GPU1 was serving a live engineering card
 (`t_eb2e050f`, FLOW42 reader) throughout the window, observed at 79–99 % utilisation immediately
 before and after each arm, but the arm files themselves record only wall time, token counts, ids and
@@ -492,13 +507,15 @@ on every start, and the journal from this run shows both states:
     prefill=auto ple-io=direct relaxed-drafting=0.5  …  (3 starts, 3 × "warning: lossy flags enabled")
     prefill=auto ple-io=direct                      …  (the exact arm: field absent, no lossy warning)
 
-**Disposition: keep `relaxed-drafting 0.5`.** Valid paired evidence is **16 samples**: the 6
-cache-defeating pairs above plus 10 earlier restart pairs. The 36 per-request pairs are *not*
-counted as treatment evidence — that field did not act as a control, so those samples compare 0.5
-against 0.5. Within the valid 16, the flag changed no output while disabling it costs ~30 %
-throughput. The owner's rule — adopt the correctness-preserving setting when it carries no material
-productivity penalty — is satisfied in the negative here: the penalty is material and no correctness
-gain was observed. The engine's documentation remains correct that the flag *can* change a sampled token;
+**Disposition: keep `relaxed-drafting 0.5`.** Valid paired evidence is **6 samples** — the
+cache-defeating pairs above, which are the only ones where both the setting was proven applied and
+the load was matched. Two other sets are deliberately excluded from the count: the 36 per-request
+pairs (the request field did not change treatment, so they compare 0.5 with 0.5) and the earlier
+10 restart pairs (contaminated by a concurrent client, which is why experiment 2 above is void).
+Within the 6 valid pairs the flag changed no output while disabling it costs ~30 % throughput. The
+owner's rule — adopt the correctness-preserving setting when it carries no material productivity
+penalty — is satisfied in the negative here: the penalty is material and no correctness gain was
+observed. The engine's documentation remains correct that the flag *can* change a sampled token;
 this workload has not produced such a case, and a workload that does (long creative sampling)
 should be re-tested rather than assumed either way.
 

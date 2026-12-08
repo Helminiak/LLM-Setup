@@ -34,16 +34,22 @@ die() { say "FAILED: $*"; exit 1; }
 
 # Listeners on exactly $PORT. Returns 1 (not 0-with-empty-output) when the probe itself fails,
 # so a sandbox or missing netlink support can never be read as "port free".
+# No listener is a SUCCESS with empty output. A probe that cannot run is rc 1 and must be treated
+# as unknown by callers. (Under `set -o pipefail` a grep miss returns 1, which is why the match is
+# captured and `|| true`-ed rather than left as the function's status.)
 port_owner_pids() {
-  local out
+  local out pids
   out=$(ss -ltnpH "sport = :${PORT}" 2>&1) || { say "port probe failed: $out"; return 1; }
-  printf '%s' "$out" | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u
+  pids=$(printf '%s' "$out" | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)
+  printf '%s' "$pids"
 }
 
+# 0 = free, 1 = occupied, 2 = unknown (caller must treat unknown as failure, never as free)
 port_is_free() {
   local pids
-  pids=$(port_owner_pids) || return 2          # 2 = unknown, caller must treat as failure
-  [ -z "$pids" ]
+  pids=$(port_owner_pids) || return 2
+  [ -z "$pids" ] && return 0
+  return 1
 }
 
 unit_main_pid() { systemctl --user show "$UNIT" -p MainPID --value 2>/dev/null; }
@@ -100,11 +106,9 @@ do_install() {
   [ -x "$ENGINE" ] || die "engine binary missing: $ENGINE"
   [ -f "$CONFIG" ] || die "config missing: $CONFIG"
 
-  local occupied
-  if port_is_free; then
-    :
-  else
-    rc=$?
+  local occupied rc
+  port_is_free; rc=$?
+  if [ "$rc" != "0" ]; then
     [ "$rc" = "2" ] && die "cannot determine who owns :${PORT}; refusing to install"
     occupied=$(port_owner_pids)
     if systemctl --user is-active --quiet "$UNIT" && [ "$occupied" = "$(unit_main_pid)" ]; then
@@ -129,9 +133,11 @@ do_install() {
 
 do_stop() {
   systemctl --user stop "$UNIT" || say "stop returned non-zero (continuing to verify the port)"
+  local rc
   for _ in $(seq 1 60); do
-    if port_is_free; then say "port ${PORT} released"; return 0; fi
-    [ $? = 2 ] && die "cannot determine who owns :${PORT}; treating stop as unverified"
+    port_is_free; rc=$?
+    [ "$rc" = 0 ] && { say "port ${PORT} released"; return 0; }
+    [ "$rc" = 2 ] && die "cannot determine who owns :${PORT}; treating stop as unverified"
     sleep 1
   done
   die "port ${PORT} still held after stop (pids: $(port_owner_pids 2>/dev/null | tr '\n' ' '))"
