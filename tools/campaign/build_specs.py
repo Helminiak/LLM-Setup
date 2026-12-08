@@ -136,6 +136,11 @@ SPECS = [
          "the converted adapter must load and must not reproduce the unmerged file's behaviour; "
          "scale 0.5 first because the fusion is exact but its effect on quality is unknown",
          mode="server", gpu=1, port=18999, adapter={"path": PI_FUSED, "scale": 0.5}),
+    spec("exp-01-pi-fused-s1.0", "gpu1", "Pi/Hermes concise, fused conversion, scale 1.0",
+         "raw pi-v3 @ 1.0",
+         "the row-order test: same weights, different packaging (440 tensors vs 250). Agreement on "
+         "the suite means the fusion is behaving; divergence beyond noise means the rows are wrong",
+         mode="server", gpu=1, port=18999, adapter={"path": PI_FUSED, "scale": 1.0}),
     spec("exp-01-pi-v3-s1.0", "gpu1", "Pi-Agent v3 LoRA at scale 1.0", "BASE-GSQ-001",
          "the author reports 1.86x faster completion at equal acceptance (17/20). If acceptance is "
          "unchanged and wall time per accepted task falls, this is a real efficiency win; if "

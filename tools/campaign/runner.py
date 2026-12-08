@@ -256,16 +256,18 @@ def run_task(port, task, sampling, workdir=None):
     t0 = time.perf_counter()
     try:
         r = http_json(f"http://127.0.0.1:{port}/v1/chat/completions", payload)
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        # a 16k-token generation can outlast a fixed client timeout. That is a lost measurement, not
-        # a reason to tear the lane down and write no results at all, which is what used to happen.
-        return {"id": task["id"], "ok": False, "error": f"request failed: {e}",
-                "wall_ms": int((time.perf_counter() - t0) * 1000),
-                "timed_out": isinstance(e, TimeoutError) or "timed out" in str(e)}
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")[:400]
         return {"id": task["id"], "ok": False, "error": f"HTTP {e.code}: {body}",
                 "wall_ms": int((time.perf_counter() - t0) * 1000)}
+    except (TimeoutError, OSError) as e:
+        # a 16k-token generation can outlast a fixed client timeout. That is a lost measurement, not
+        # a reason to tear the lane down and write no results at all, which is what used to happen.
+        # URLError is handled by the HTTPError clause above only for HTTP status errors; other
+        # URLError subclasses (connection refused, reset) land here.
+        return {"id": task["id"], "ok": False, "error": f"request failed: {e}",
+                "wall_ms": int((time.perf_counter() - t0) * 1000),
+                "timed_out": "timed out" in str(e)}
     wall = (time.perf_counter() - t0) * 1000
     choice = (r.get("choices") or [{}])[0]
     usage = r.get("usage") or {}
@@ -375,6 +377,9 @@ def main():
     ap.add_argument("--serve-only", action="store_true",
                     help="launch the lane, hold it, run nothing: for sweeps on one load")
     ap.add_argument("--sampling", help='JSON merged into the spec sampling, e.g. {"temperature":0.6}')
+    ap.add_argument("--escalate", metavar="EFFORT",
+                    help="retry a decided-rejected task once at this reasoning_effort, and charge "
+                         "the total cost to the arm: tests escalate-on-failure routing")
     ap.add_argument("--allow-locked", action="store_true",
                     help="bypass the lock check (tests only; never for a real arm)")
     a = ap.parse_args()
@@ -443,6 +448,7 @@ def main():
     print(f"serving n_ctx={n_ctx} alias={props.get('model_alias')}")
 
     rows = []
+    port_now = spec["port"] if mode == "server" else int(endpoint.rsplit(':', 1)[1])
     t_run = time.perf_counter()
     try:
         for rep in range(a.repeats):
@@ -451,6 +457,23 @@ def main():
                 r = run_task(spec["port"] if mode == "server" else int(endpoint.rsplit(':', 1)[1]),
                              {**task, "seed": task.get("seed", 1234) + rep},
                              spec.get("sampling", {}), workdir=wd)
+                # escalate-on-failure: a cheap first attempt, a stronger retry only where the
+                # first failed. Cost is charged in full, so the throughput number stays honest.
+                if a.escalate and r.get("ok") and r.get("accepted") is False and not r.get("truncated"):
+                    r2 = run_task(port_now, {**task, "seed": task.get("seed", 1234) + rep},
+                                  {**spec.get("sampling", {}), "reasoning_effort": a.escalate},
+                                  workdir=wd + f"-esc{a.escalate}")
+                    r["escalated"] = True
+                    r["first_attempt"] = {k: r.get(k) for k in
+                                          ("accepted", "completion_tokens", "reasoning_tokens", "wall_ms")}
+                    r["escalation"] = {k: r2.get(k) for k in
+                                       ("accepted", "completion_tokens", "reasoning_tokens", "wall_ms")}
+                    r["accepted_via"] = "escalated" if r2.get("accepted") else "failed_both"
+                    for k in ("completion_tokens", "reasoning_tokens", "reasoning_tokens_est", "wall_ms"):
+                        r[k] = (r.get(k) or 0) + (r2.get(k) or 0)
+                    r["accepted"] = bool(r2.get("accepted"))
+                    if not r["accepted"]:
+                        r["check_tail"] = r2.get("check_tail") or r.get("check_tail")
                 r["repeat"] = rep
                 rows.append(r)
                 mark = {True: "accepted", False: "rejected", None: "unchecked"}[r.get("accepted")] \
