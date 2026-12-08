@@ -43,7 +43,7 @@ class Refused(Exception):
     pass
 
 
-def http_json(url, payload=None, timeout=180):
+def http_json(url, payload=None, timeout=900):
     data = None if payload is None else json.dumps(payload).encode()
     req = urllib.request.Request(url, data=data,
                                  headers={"Content-Type": "application/json"},
@@ -256,6 +256,12 @@ def run_task(port, task, sampling, workdir=None):
     t0 = time.perf_counter()
     try:
         r = http_json(f"http://127.0.0.1:{port}/v1/chat/completions", payload)
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        # a 16k-token generation can outlast a fixed client timeout. That is a lost measurement, not
+        # a reason to tear the lane down and write no results at all, which is what used to happen.
+        return {"id": task["id"], "ok": False, "error": f"request failed: {e}",
+                "wall_ms": int((time.perf_counter() - t0) * 1000),
+                "timed_out": isinstance(e, TimeoutError) or "timed out" in str(e)}
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")[:400]
         return {"id": task["id"], "ok": False, "error": f"HTTP {e.code}: {body}",
@@ -376,7 +382,12 @@ def main():
         raise SystemExit("--spec is required")
     spec = json.load(open(a.spec))
     if a.sampling:
-        spec["sampling"] = {**spec.get("sampling", {}), **json.loads(a.sampling)}
+        override = json.loads(a.sampling)
+        spec["sampling"] = {**spec.get("sampling", {}), **override}
+        # three sweeps against one lane would otherwise all be filed under the same arm name and
+        # become indistinguishable in the comparison; put the treatment in the identity
+        suffix = "-".join(f"{k.replace('_', '')[:6]}={v}" for k, v in sorted(override.items()))
+        spec["id"] = f"{spec['id']}@{suffix}"
     mode = a.mode or spec["mode"]
     if a.repeats is None:
         a.repeats = int(spec.get("repeats", 1))
