@@ -28,8 +28,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "campaign"))
-from checkrun import (RefusedPath, UnresolvedPath, check_env, checks_dir,  # noqa: E402
-                      grader_path, resolve_workdir, run_check)
+from checkrun import (RefusedPath, UnresolvedPath, check_env, checks_argv,  # noqa: E402
+                      checks_dir, manifest as grader_manifest, resolve_workdir, run_check)
 
 SUITE = os.path.join(ROOT, "tools", "campaign", "suites", "eng-core.jsonl")
 ENG_DIR = os.path.join(ROOT, "results", "dual-gpu-ab-2026-12-07", "eng")
@@ -275,24 +275,37 @@ def main():
         else:
             fail(f"a CAMPAIGN_CHECKS {label} was accepted: grading could use a different script "
                  f"and still report success")
-    drifted = []
-    for name in ("eng05_grade.py", "longctx_grade.py", "check_text.py", "numeric_check.py",
-                 "serialize_check.py", "eng06_grade.py"):
+    # the manifest travels with the tree (works without git); the validator additionally pins it to
+    # the committed blobs, so editing a grader and the manifest together shows up here
+    man = grader_manifest()
+    suite_graders = sorted({os.path.basename(checks_argv(t["check"], check_env())[1])
+                            for t in tasks.values()})
+    missing = [g for g in suite_graders if g not in man]
+    if missing:
+        fail(f"graders used by the suite are not in SHA256SUMS: {missing}")
+    else:
+        ok(f"manifest covers every grader the suite names: {', '.join(suite_graders)}")
+    drifted, unpinned = [], []
+    for name in sorted(man):
         rel = os.path.join("tools", "campaign", "checks", name)
         want = _committed_digest(rel)
-        got = hashlib.sha256(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()
-        if want and want != got:
+        if want is None:
+            unpinned.append(name)
+        elif want != man[name]:
             drifted.append(name)
     if drifted:
-        fail(f"canonical graders differ from HEAD: {drifted}")
+        fail(f"checks/SHA256SUMS disagrees with HEAD for: {drifted}")
+    elif unpinned:
+        fail(f"cannot pin SHA256SUMS to HEAD for: {unpinned} (not a git checkout or not committed)")
     else:
-        ok("canonical graders match the committed blobs in HEAD")
-    gp = grader_path(dict(tasks["longctx-retrieval"]["check"]), check_env())
-    if gp and os.path.realpath(gp) == os.path.realpath(
-            os.path.join(ROOT, "tools", "campaign", "checks", "longctx_grade.py")):
-        ok("the longctx command resolves to this checkout's longctx_grade.py")
+        ok(f"checks/SHA256SUMS matches the committed blobs in HEAD ({len(man)} graders)")
+    argv, gp = checks_argv(dict(tasks["longctx-retrieval"]["check"]), check_env())
+    if os.path.realpath(gp) == os.path.realpath(
+            os.path.join(ROOT, "tools", "campaign", "checks", "longctx_grade.py")) \
+            and argv[0] == sys.executable:
+        ok("the longctx command runs this checkout's longctx_grade.py with this interpreter")
     else:
-        fail(f"the longctx command resolves to {gp}, not this checkout's grader")
+        fail(f"the longctx command resolves to {gp} via {argv[0]}, not this checkout's grader")
     # an unset variable must be an error, not a directory named after the variable
     bad_env = check_env({"CAMPAIGN_WORKDIR": ""})
     try:

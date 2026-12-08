@@ -5,10 +5,30 @@ The frozen suite used to hardcode `/home/joe/LLM-Setup/tools/campaign/checks/<gr
 check command, so a corrected grader in any other checkout was never the grader that ran, and the
 suite could not run outside the clone it was written in. Both the runner and the suite validator now
 go through here, so what the validator proves is what a re-measurement executes.
+
+Three rounds of review attacked this module and each attack was real, so the trust model is now
+stated instead of implied:
+
+  * the grader is not a caller setting — there is no override, and a differing inherited
+    CAMPAIGN_CHECKS is refused rather than used or quietly ignored;
+  * the checks directory may not be a symlink, so it cannot be pointed at another worktree;
+  * the command is executed as an argv list without a shell, and the interpreter is this process's
+    own `sys.executable`, so `;`-appended commands, shell functions and a planted `python3` on PATH
+    cannot substitute a different program;
+  * the grader file must hash to the digest recorded in `tools/campaign/checks/SHA256SUMS`, which
+    travels with the tree and works without git. The validator additionally checks that manifest
+    against the committed blobs in HEAD, so a self-consistent edit of both is visible in review.
+
+What this still does not do: graders run unsandboxed, and an operator who edits the suite and the
+manifest and runs it has changed the experiment. Neither is a property a runner can prove about
+itself; both are stated so the guarantee is not overclaimed.
 """
+import hashlib
 import os
 import re
+import shlex
 import subprocess
+import sys
 
 
 def campaign_root():
@@ -16,6 +36,10 @@ def campaign_root():
 
 
 class RefusedPath(RuntimeError):
+    pass
+
+
+class UnresolvedPath(RuntimeError):
     pass
 
 
@@ -28,20 +52,29 @@ def _inside(path, root):
 
 
 def checks_dir():
-    """The one checks directory: `tools/campaign/checks` in this checkout. No override.
-
-    Review showed why confining an override to the tree is not enough: a directory planted inside
-    the checkout was accepted and graded a forged answer as PASS. The graders are part of the
-    experiment, so which script runs may not depend on the caller's environment. CAMPAIGN_CHECKS is
-    ignored, and an inherited value that differs is refused rather than silently used.
-    """
+    """The one checks directory: `tools/campaign/checks` in this checkout, never a symlink."""
     canonical = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks")
     inherited = os.environ.get("CAMPAIGN_CHECKS")
-    if inherited and os.path.realpath(inherited) != os.path.realpath(canonical):
+    if inherited:
         raise RefusedPath(
-            f"CAMPAIGN_CHECKS={inherited} differs from this checkout's canonical checks directory "
-            f"{canonical}; graders are not configurable")
+            f"CAMPAIGN_CHECKS is set to {inherited!r}; graders are not configurable, unset it")
+    if os.path.islink(canonical):
+        raise RefusedPath(f"{canonical} is a symlink; the checks directory must be real")
     return canonical
+
+
+def manifest():
+    """basename -> sha256 from checks/SHA256SUMS (the trust anchor that travels with the tree)."""
+    path = os.path.join(checks_dir(), "SHA256SUMS")
+    out = {}
+    if not os.path.exists(path):
+        raise RefusedPath(f"missing {path}: grader digests are unknown")
+    for line in open(path):
+        if line.startswith("#") or not line.strip():
+            continue
+        digest, name = line.split(None, 1)
+        out[name.strip()] = digest
+    return out
 
 
 def check_env(extra=None):
@@ -53,24 +86,19 @@ def check_env(extra=None):
     """
     env = dict(os.environ)
     env.setdefault("CAMPAIGN_ROOT", campaign_root())
-    env["CAMPAIGN_CHECKS"] = checks_dir()
     env.setdefault("CAMPAIGN_WORKDIR", os.path.join(env.get("TMPDIR") or "/tmp", "campaign"))
     if extra:
         if "CAMPAIGN_CHECKS" in extra:
             raise RefusedPath("CAMPAIGN_CHECKS cannot be overridden: the grader is part of the "
                               "experiment, not a caller setting")
         env.update(extra)
+    env.pop("CAMPAIGN_CHECKS", None)
     env["CAMPAIGN_CHECKS"] = checks_dir()
     return env
 
 
-def grader_path(chk, env):
-    """The exact script a check command will execute, so identity can be asserted."""
-    m = re.search(r'\$\{CAMPAIGN_CHECKS[^}]*\}/([A-Za-z0-9_.-]+\.py)', chk["cmd"])
-    return os.path.join(env["CAMPAIGN_CHECKS"], m.group(1)) if m else None
-
-
-_VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+# ${VAR}, ${VAR:-default} and ${VAR:?message} — the suite uses the :? form to fail loudly
+_VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*)|:\?([^}]*))?\}")
 
 
 def expand(value, env):
@@ -81,16 +109,14 @@ def expand(value, env):
     An unresolved variable is an error, not a directory name.
     """
     def sub(m):
-        name = m.group(1)
-        if name not in env or not env[name]:
-            raise UnresolvedPath(f"{name} is not set; run this through tools/campaign/runner.py "
-                                 f"or pass it explicitly")
-        return env[name]
+        name, default, message = m.group(1), m.group(2), m.group(3)
+        if name in env and env[name]:
+            return env[name]
+        if default is not None:
+            return default
+        raise UnresolvedPath(message or f"{name} is not set; run this through "
+                                        f"tools/campaign/runner.py or pass it explicitly")
     return _VAR.sub(sub, value)
-
-
-class UnresolvedPath(RuntimeError):
-    pass
 
 
 def resolve_workdir(chk, env):
@@ -98,24 +124,54 @@ def resolve_workdir(chk, env):
     return expand(chk.get("workdir") or "${CAMPAIGN_WORKDIR}", env)
 
 
+def checks_argv(chk, env):
+    """The argv a check will execute, with the grader pinned to this checkout's verified file.
+
+    Returns (argv, grader_path). Raises RefusedPath for anything that is not exactly
+    `<python> <checks_dir>/<name>.py ...` with <name>.py matching its recorded digest.
+    """
+    argv = shlex.split(expand(chk["cmd"], env))
+    if not argv:
+        raise RefusedPath("empty check command")
+    if os.path.basename(argv[0]).startswith("python"):
+        argv[0] = sys.executable
+    else:
+        raise RefusedPath(f"check command must run a python grader, not {argv[0]!r}")
+    scripts = [a for a in argv[1:] if a.endswith(".py")]
+    if len(scripts) != 1:
+        raise RefusedPath(f"check command must name exactly one grader script: {chk['cmd']}")
+    grader = scripts[0]
+    canonical = os.path.realpath(checks_dir())
+    if os.path.dirname(os.path.realpath(grader)) != canonical:
+        raise RefusedPath(f"grader {grader} is not in the canonical checks directory {canonical}")
+    if os.path.islink(grader):
+        raise RefusedPath(f"grader {grader} is a symlink")
+    name = os.path.basename(grader)
+    want = manifest().get(name)
+    if want is None:
+        raise RefusedPath(f"{name} is not listed in checks/SHA256SUMS")
+    if not os.path.isfile(grader):
+        raise RefusedPath(f"grader {grader} does not exist")
+    got = hashlib.sha256(open(grader, "rb").read()).hexdigest()
+    if want != got:
+        raise RefusedPath(f"{name} does not match its recorded digest "
+                          f"(recorded {want[:12]}, actual {got[:12]})")
+    return argv, grader
+
+
 def run_check(chk, text=None, env=None, workdir=None):
     """Run one check. Returns (CompletedProcess, workdir used).
 
-    The command must name a grader inside this checkout's canonical checks directory; anything else
-    is refused at execution, so the guarantee does not depend on the validator having been run.
+    Verification happens here, at execution, so the guarantee does not depend on the validator
+    having been run first.
     """
     env = env or check_env()
-    gp = grader_path(chk, env)
-    if gp is None:
-        raise RefusedPath(f"check command does not name a grader via ${{CAMPAIGN_CHECKS}}: {chk['cmd']}")
-    if not _inside(gp, checks_dir()) or os.path.realpath(os.path.dirname(gp)) != \
-            os.path.realpath(checks_dir()):
-        raise RefusedPath(f"grader {gp} is not in the canonical checks directory {checks_dir()}")
+    argv, _ = checks_argv(chk, env)
     wd = workdir or resolve_workdir(chk, env)
     os.makedirs(wd, exist_ok=True)
     if text is not None and "write" in chk:
         with open(os.path.join(wd, chk["write"]["path"]), "w") as f:
             f.write(text)
-    p = subprocess.run(chk["cmd"], shell=True, cwd=wd, capture_output=True, text=True,
+    p = subprocess.run(argv, shell=False, cwd=wd, capture_output=True, text=True,
                        env=env, timeout=chk.get("timeout", 300))
     return p, wd
