@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Verify a fused adapter against the unfused source it claims to reproduce.
+
+The fusion test that matters is not "does the script think it worked" but "do the two FILES
+produce the same projection delta". This reads both files, applies each adapter to the same
+random input at the runtime's own scale rule (alpha/rank), and compares the resulting rows.
+
+Also checks the things a loader would reject: metadata, tensor count, shapes, and that every
+target module name exists in the base model.
+"""
+import argparse
+import sys
+
+import numpy as np
+
+import gguf
+
+BASE = "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf"
+SRC = "/home/joe/models/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf"
+FUSED = "/home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf"
+FUSED_MOD = "attn_qkv_gate"
+
+
+def read(path):
+    r = gguf.GGUFReader(path)
+    kv = {k: f.contents() for k, f in r.fields.items()}
+    t = {x.name: x for x in r.tensors}
+    return kv, t
+
+
+def targets(tensors):
+    return {n.rsplit(".lora_", 1)[0] for n in tensors if n.endswith((".lora_a", ".lora_b"))}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=SRC)
+    ap.add_argument("--fused", default=FUSED)
+    ap.add_argument("--base", default=BASE)
+    a = ap.parse_args()
+    failures = []
+
+    def check(name, ok, detail=""):
+        print(f"{name:34} {'PASS' if ok else 'FAIL'}   {detail}")
+        if not ok:
+            failures.append(name)
+
+    ks, ts = read(a.src)
+    kf, tf = read(a.fused)
+    kb, tb = read(a.base)
+
+    s_alpha, s_rank = float(ks["adapter.lora.alpha"]), None
+    f_alpha = float(kf["adapter.lora.alpha"])
+
+    # ---- metadata ---------------------------------------------------------
+    check("fused.architecture", str(kf["general.architecture"]) == str(ks["general.architecture"]),
+          f"{kf['general.architecture']}")
+    check("fused.adapter.type", str(kf["adapter.type"]) == "lora", str(kf["adapter.type"]))
+    check("fused.general.type", str(kf["general.type"]) == "adapter", str(kf["general.type"]))
+
+    # ---- names ------------------------------------------------------------
+    base_names = set(tb)
+    t_fused = targets(tf)
+    missing = sorted(t for t in t_fused if t not in base_names)
+    check("fused.targets_resolve", not missing,
+          f"{len(t_fused)} targets, {len(missing)} missing")
+    for m in missing[:5]:
+        print(f"    missing {m}")
+    leftover = [n for n in tf if ".attn_qkv.weight.lora" in n or ".attn_gate.weight.lora" in n]
+    check("fused.no_unfused_attn", not leftover, f"{len(leftover)} unfused attn tensors left")
+
+    # ---- per-block equivalence from the two files --------------------------
+    rng = np.random.default_rng(20261207)
+    worst, blocks = 0.0, 0
+    in_f = None
+    for name in sorted(tf):
+        if not name.endswith(f"{FUSED_MOD}.weight.lora_a"):
+            continue
+        blk = name.split(".attn_")[0]
+        qa, qb = f"{blk}.attn_qkv.weight.lora_a", f"{blk}.attn_qkv.weight.lora_b"
+        ga, gb = f"{blk}.attn_gate.weight.lora_a", f"{blk}.attn_gate.weight.lora_b"
+        if not all(n in ts for n in (qa, qb, ga, gb)):
+            continue
+        r_src = ts[qa].data.shape[0]
+        s_old = s_alpha / r_src
+        A = tf[name].data.astype(np.float32)
+        B = tf[name.replace("lora_a", "lora_b")].data.astype(np.float32)
+        s_new = f_alpha / A.shape[0]
+        if in_f is None:
+            in_f = A.shape[1]
+            check("fused.scale_preserved", abs(s_old - s_new) < 1e-6,
+                  f"alpha/rank {s_old:.4f} -> {s_new:.4f}")
+            check("fused.rank_doubled", A.shape[0] == r_src * 2, f"{r_src} -> {A.shape[0]}")
+            # block-diagonal means the qkv rows are blind to the gate rank-half and vice versa.
+            # Asserted directly on the stored factors, not inferred from a product.
+            out_q = ts[qb].data.shape[0]
+            zero_a = float(np.abs(B[:out_q, r_src:]).max())
+            zero_b = float(np.abs(B[out_q:, :r_src]).max())
+            check("fused.offdiag_zero", zero_a == 0.0 and zero_b == 0.0,
+                  f"qkv-half {zero_a:.1e}, gate-half {zero_b:.1e}")
+        x = rng.standard_normal(in_f).astype(np.float32)
+        ref = np.concatenate([
+            s_old * (ts[qb].data.astype(np.float32) @ (ts[qa].data.astype(np.float32) @ x)),
+            s_old * (ts[gb].data.astype(np.float32) @ (ts[ga].data.astype(np.float32) @ x)),
+        ])
+        got = s_new * (B @ (A @ x))
+        worst = max(worst, float(np.abs(got - ref).max()))
+        blocks += 1
+    check("fused.equivalence_all_blocks", worst < 1e-3,
+          f"{blocks} blocks, max |fused-concat| = {worst:.3e}")
+    check("fused.blocks_compared", blocks >= 30, f"{blocks} blocks")
+
+    # ---- passthrough integrity -------------------------------------------
+    pass_names = [n for n in tf if n not in {f"{b}.{FUSED_MOD}.weight.{s}" for b in
+                  {x.split('.attn_')[0] for x in tf if FUSED_MOD in x}
+                  for s in ("lora_a", "lora_b")}]
+    bad = []
+    for n in pass_names:
+        if n not in ts:
+            bad.append(n)
+        elif not np.array_equal(tf[n].data, ts[n].data):
+            bad.append(n)
+    check("fused.passthrough_identical", not bad,
+          f"{len(pass_names)} carried tensors, {len(bad)} differ")
+
+    print()
+    if failures:
+        print(f"RESULT: FAIL ({len(failures)}): {', '.join(failures)}")
+        return 1
+    print(f"RESULT: PASS — fused adapter reproduces the source exactly across {blocks} blocks")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
