@@ -1088,7 +1088,7 @@ uncommitted worktree. Executed against the real artifacts:
 | recomputation of every module | **250 modules bit-exact, max_abs 0.000e+00, max_rel_fro 0.000e+00** |
 | folded scale | 60 fused modules: source scale 2.0 → artifact 1.0 |
 | identity cross-check | residual 7.4e-09 (noise floor) |
-| 14 negative controls (q/k swap, alpha=rank, transposes, head-group order, deinterleaved q/gate) | all FAIL as required |
+| **16 distinct negative controls** (q/k swap; alpha=rank ×3 incl. SSM passthrough and kv-doubled; transposed A, reshaped A, reshaped B; head-group order ×3; deinterleaved q/gate; **gate-before-qkv ordering**; **extra target**; **missing target**; **duplicate destination**; **wrong dtype**) | all FAIL as required |
 | suite | `Ran 7 tests in 48.583s — OK` |
 
 So the fused artifact `6089d685…` **is** the correct conversion of `017e35fd…`, proven independently and
