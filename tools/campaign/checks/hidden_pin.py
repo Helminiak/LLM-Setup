@@ -1,44 +1,83 @@
 #!/usr/bin/env python3
-"""Pin the hidden suite a grader runs, not just the grader itself.
+"""Pin the hidden suite a grader runs, not just the grader that runs it.
 
-checkrun.py refuses to execute a grader that does not match `checks/SHA256SUMS`, but a grader that
-resolves its hidden test through an environment variable can still be pointed at a forged suite — the
-grader file is genuine and the score comes from something else. Review demonstrated exactly that with
-an inherited `ENG05_HIDDEN`.
+checkrun.py refuses to execute a grader that does not match `checks/SHA256SUMS`. That pins the script
+which reads the result, not the suite which computes it, and two review rounds defeated the first
+version of this module because the manifest itself was an unauthenticated file in the working tree:
 
-Every grader therefore calls `verify(path)` before it runs its suite: the file must match the digest
-recorded in `results/dual-gpu-ab-2026-12-07/eng/HIDDEN-SUITES.sha256`, which travels with the tree
-and is itself checked against the committed blobs by the suite validator.
+  * an inherited `ENG05_HIDDEN` pointed eng05_grade at a forged suite (scored 28/28 for a raising
+    candidate);
+  * then, with the environment closed, editing the suite *and* its digest line in
+    `HIDDEN-SUITES.sha256` still scored 28/28 — the manifest was a writable trust root.
+
+The manifest is therefore authenticated against the committed blob in HEAD before it is trusted, and
+it may not be a symlink. A checkout with no git history cannot authenticate it and is refused: fail
+closed, with the reason printed, rather than grade on an unanchored list.
 """
 import hashlib
 import os
+import subprocess
 import sys
 
 MANIFEST_REL = ("results", "dual-gpu-ab-2026-12-07", "eng", "HIDDEN-SUITES.sha256")
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
+_CACHE = {}
 
 
-def manifest():
-    path = os.path.join(_ROOT, *MANIFEST_REL)
+class Refused(Exception):
+    pass
+
+
+def _manifest_path():
+    return os.path.join(_ROOT, *MANIFEST_REL)
+
+
+def _authenticated_manifest():
+    """Parse the manifest only after its own bytes match the committed blob at HEAD."""
+    if "manifest" in _CACHE:
+        return _CACHE["manifest"]
+    path = _manifest_path()
+    rel = "/".join(MANIFEST_REL)
+    if os.path.islink(path):
+        raise Refused(f"{rel} is a symlink; the manifest must be the committed file")
+    if not os.path.isfile(path):
+        raise Refused(f"{rel} is missing; restore it from origin/main")
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+    except OSError as e:
+        raise Refused(f"cannot read {rel}: {e}")
+    r = subprocess.run(["git", "-C", _ROOT, "show", f"HEAD:{rel}"], capture_output=True)
+    if r.returncode != 0:
+        raise Refused(f"cannot authenticate {rel}: no committed blob at HEAD "
+                      f"(not a git checkout, or the manifest is uncommitted)")
+    want = hashlib.sha256(r.stdout).hexdigest()
+    got = hashlib.sha256(raw).hexdigest()
+    if want != got:
+        raise Refused(f"{rel} does not match its committed blob at HEAD "
+                      f"(HEAD {want[:12]}, working tree {got[:12]})")
     out = {}
-    with open(path) as f:
-        for line in f:
-            if line.startswith("#") or not line.strip():
-                continue
-            digest, name = line.split(None, 1)
-            out[os.path.normpath(name.strip())] = digest
+    for line in raw.decode().splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        digest, name = line.split(None, 1)
+        out[os.path.normpath(name.strip())] = digest
+    _CACHE["manifest"] = out
     return out
 
 
 def verify(path):
-    """Return (ok, reason). Refuses a hidden suite that is absent or does not match the manifest."""
+    """Return (ok, reason). Never raises: a refusal is a result, not a crash."""
     p = os.path.normpath(path)
     try:
         rel = os.path.relpath(p, _ROOT)
     except ValueError:
         return False, f"{p} is outside the checkout"
-    entry = manifest().get(rel)
+    try:
+        entry = _authenticated_manifest().get(rel)
+    except Refused as e:
+        return False, str(e)
     if entry is None:
         return False, f"{rel} is not listed in HIDDEN-SUITES.sha256"
     if not os.path.isfile(p):
