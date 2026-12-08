@@ -993,3 +993,39 @@ Findings, stated at the strength the data supports:
 Operational note: the third restart hit systemd's start-limit (`start attempted too often`). The correct recovery
 is `systemctl --user reset-failed basalt-gpu0` then `start`; the sweep now does this itself. A lane that looks
 "failed" after a rapid series of restarts is rate-limited, not broken.
+
+### M11. Q8 engram arm (GPU1 `:18999`, BF16 → Q8_0 engram, repeats 4)
+
+Artifact: `exp-08-q8engram-gpu1-20261208T175540.json`. Control: `exp-00-baseline-gpu1` (BF16, same lane).
+
+| metric | control (BF16) | Pi-Agent v3 s1.0 | Q8 engram |
+|---|---|---|---|
+| accepted / 24 | 11 (45.8 %) | 17 (70.8 %) | 16 (66.7 %) |
+| first pass of decided | 52.4 % | 81.0 % | 80.0 % |
+| truncations | 3 | 3 | **4** |
+| median wall | 25.8 s | 11.7 s | 19.3 s |
+| completion tokens | 126,611 | 98,903 | 128,638 |
+| tokens per accepted | 11,510 | 5,818 | 8,040 |
+
+Per task (accepted / 4) — the useful part, because the failure modes differ:
+
+| task | control | Pi-Agent v3 | Q8 engram |
+|---|---|---|---|
+| eng05-fix | 1 | 4 | 4 |
+| eng05-fresh | 0 | 2 | 2 |
+| eng06-analyser | 1 | **0** | **2** |
+| num-half-even | 1 | 3 | **0** |
+| serialize-contract | 4 | 4 | 4 |
+| longctx-retrieval | 4 | 4 | 4 |
+
+**Two adapters with near-identical aggregate acceptance fail on opposite tasks.** Pi-Agent v3 trades away ENG06
+(0/4, replicating the historical failure) while holding numeric discipline (num-half-even 3/4); Q8 engram keeps
+half of ENG06 but loses num-half-even entirely (0/4). Aggregate "accepted" hides this completely, which is exactly
+why the owner asked for per-task outcomes to be preserved. Neither is a general upgrade; they are different
+failure profiles and the right choice depends on the engineering task category.
+
+**Gap, stated plainly:** this arm's pre-registered claim was about *memory and swap* ("half the engram resident
+set; must not change accepted rate"), and I did **not** capture `/proc` resident/swap figures for the two engrams.
+The acceptance half of the claim is measured; the memory half is not, so the arm does not settle the engram
+residency question it was created for. Re-running with `VmRSS`/`VmSwap` sampled per request is the next step, not
+a new hypothesis.
