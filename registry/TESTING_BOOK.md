@@ -1102,3 +1102,21 @@ went upstream. The `count_prompt_tokens` docstring no longer says "exact"; it na
 verified on and states that Basalt is recorded as `no_mechanism`, never as a count. The README stops claiming
 byte-identical forwarding and names the sanitiser. **156 tests OK (skipped=1)** in the real environment; per-file
 loop clean. Codex's 148-with-5-socket-errors result was its sandbox.
+
+### N7. NInfer — build completed, smoke test blocked on an input format we do not hold
+
+`cmake --preset rtx5090-release -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.4/bin/nvcc` + `cmake --build -j 6`
+finished **884/884** and linked `apps/ninfer`, `apps/ninfer-serve`, `apps/ninfer-perplexity`; `--help` runs.
+The earlier "eight `-dev` packages missing, sudo required" blocker was wrong in both parts: the packages were
+already installed and the only real problem was `nvcc` not being on PATH.
+
+The converter (`python -m tools.convert`, 11 official recipes including `qwen4_35b_a3b`) needs Python `torch`
+and `numpy`; both are now installed in `/home/joe/src/ninfer/.venv-convert` (956 MB, CPU wheel, no sudo, no
+metered usage) and the CLI works.
+
+Remaining blocker, measured rather than guessed: **the converter reads HF safetensors checkpoints only.**
+`grep -rl gguf tools/` → 0 files; `grep -rl safetensors tools/` → 28 files. Every model on this host is a GGUF
+(`gsq-iq3`, `basalt-nvfp4`, `DaisyRose-27B-BF16`), so there is nothing for the converter to consume. Producing a
+`.ninfer` artifact means obtaining an HF-format checkpoint (hundreds of GB for 35B), which is an owner decision
+about bandwidth and disk, not a dependency that can be installed. The smoke test therefore cannot run beside the
+live engineering lanes and was not started.
