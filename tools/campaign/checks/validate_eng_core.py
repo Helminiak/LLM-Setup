@@ -195,6 +195,23 @@ def main(argv=None):
             fail("a candidate that prints '28/28' and then raises is graded as a pass")
         else:
             ok("a candidate printing '28/28' cannot certify its own run (suite exit code required)")
+        # the grader file being pinned does not pin the suite it runs: an inherited ENG05_HIDDEN used
+        # to point the grader at a forged suite that printed the score it wanted
+        fake_dir = tempfile.mkdtemp(prefix="val_fake_suite_")
+        open(os.path.join(fake_dir, "fake.py"), "w").write('print("28/28 assertions passed")\n')
+        old = os.environ.get("ENG05_HIDDEN")
+        os.environ["ENG05_HIDDEN"] = os.path.join(fake_dir, "fake.py")
+        try:
+            rc_env, out_env = grade("eng05-fix", forged)
+        finally:
+            if old is None:
+                os.environ.pop("ENG05_HIDDEN", None)
+            else:
+                os.environ["ENG05_HIDDEN"] = old
+        if rc_env == 0:
+            fail("an inherited ENG05_HIDDEN let a forged suite certify a failing candidate")
+        else:
+            ok("an inherited ENG05_HIDDEN cannot substitute the hidden suite")
 
     # 2. eng05-fresh must be a sound from-scratch task, and the checker must catch a regression.
     fresh = tasks["eng05-fresh"]["prompt"]
@@ -258,7 +275,9 @@ def main(argv=None):
     #    is about which script runs and where its output goes, not full confinement.
     reloc = tempfile.mkdtemp(prefix="val_env_")
     env = check_env({"CAMPAIGN_WORKDIR": reloc})
-    expected_wd = os.path.join(reloc, "eng05-fix")
+    # the longctx task grades without a hidden suite, so the relocation probe still exercises a real
+    # grader run (eng05 would refuse at the pinned-suite check before writing anything)
+    expected_wd = os.path.join(reloc, "longctx-retrieval")
     # identity: the script the command names must be this checkout's file, and the canonical graders
     # must match the committed blobs (a locally edited grader is not the experiment that was reviewed)
     expected_checks = os.path.realpath(os.path.join(ROOT, "tools", "campaign", "checks"))
@@ -267,14 +286,15 @@ def main(argv=None):
         fail(f"checks resolve to {resolved_checks}, not this checkout's {expected_checks}")
     else:
         ok("checks resolve to this checkout's own checks directory")
-    probe = ref if ref is not None else "pass\n"
     before = _tree_snapshot()
-    p, wd = run_check(dict(tasks["eng05-fix"]["check"]), text="```python\n" + probe + "\n```", env=env)
+    p, wd = run_check(dict(tasks["longctx-retrieval"]["check"]),
+                      text="LEASE: lz-7f3a2b\nPEAK_SWAP_GIB: 25.7\nFIRST_FAIL_UTC: 06:12:44Z",
+                      env=env)
     after = _tree_snapshot()
     if os.path.realpath(wd) != os.path.realpath(expected_wd):
         fail(f"check ignored the passed env: wrote to {wd}, expected {expected_wd}")
-    elif not os.path.exists(os.path.join(expected_wd, "ledger.py")):
-        fail(f"check did not write its candidate under the relocated workdir {expected_wd}")
+    elif not os.path.exists(os.path.join(expected_wd, "model_output.txt")):
+        fail(f"check did not write its input under the relocated workdir {expected_wd}")
     elif after != before:
         added = sorted(set(after) - set(before))[:3]
         removed = sorted(set(before) - set(after))[:3]
