@@ -39,7 +39,7 @@ benchmarks and research recommendations are never local qualification.
 | candidate | revision / artifact | status | evidence | deployed |
 |---|---|---|---|---|
 | GSQ-RCO IQ3_S (BASE-GSQ-001) | model `8f6eca998b30c253`, engine `72a780e6a6` | OPERATIONALLY VERIFIED | ENG/REAL ledger, 4 h endurance, live lane `:18999` | yes (GPU1) |
-| Pi-Agent v3.0 LoRA | `jamesarslan/…Pi-Agent-LoRA` @ `08c9142cf20b`, `Qwen4-35B-A3B-Pi-Agent-v3-LoRA-F16.gguf`, sha `a5f6a4c7c62042cf`, 108,416,896 B, alpha 64, ranks {64:60, 32:190} | CANDIDATE | 14/24, 99.02 acc/h, −36 % reasoning; REAL-01 −50 % reasoning | no |
+| Pi-Agent v3.0 LoRA | `jamesarslan/…Pi-Agent-LoRA` `Qwen4-35B-A3B-Pi-Agent-v3-LoRA-F16.gguf`, sha256 `a5f6a4c7c62042cfcba678906e702c0d92411fe4db50f923fc1c94a2500b7117`, 108,416,896 B, alpha 64, ranks {64:60, 32:190} | CANDIDATE | 14/24, 99.02 acc/h, −36 % reasoning; REAL-01 −50 % reasoning | no |
 | Pi-Hermes concise, fused conversion | `loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf`, 100,302,304 B, 440 tensors, 220/220 targets, residual 0 | CANDIDATE | s0.5 15/24 @ 87.74; s1.0 12/24 @ 99.97 | no |
 | KVLink Glue DPO v4 | `loras/kvlink_glue_dpo_v4_nomoe.gguf`, 212/212 targets | TESTED | 14/24 @ 63.74 acc/h | no |
 | Engram Q8_0 | `ngram/…-ngram-Q8_0.gguf` sha `537fac733dd30320`, 21,760,487,616 B | TESTED | 13/24 @ 77.78; ~zero VRAM delta | no |
@@ -54,6 +54,51 @@ benchmarks and research recommendations are never local qualification.
 | Looped Qwen4 | `sliderforthewin` | RESEARCHED | no GGUF; needs conversion | no |
 | Mubit sparse engram | NGram-Memory-512 | DEFERRED | full model, would replace baseline | no |
 | dymoo Pi-Hermes LoRA (raw) | fails tensor compatibility on fused quant | REJECTED | PR #41 screen | no |
+
+### A2. Daily LoRA intelligence, incorporated (PR #39 registry, 2026-12-08 revision)
+
+The daily registry lives on branch `research/qwen4-lora-intelligence` (PR #39, still open):
+`registry/qwen4-lora-intelligence.jsonl` (86 entries) plus
+`registry/qwen4-lora-intelligence-coverage.json`. Its own coverage statement is the important part:
+
+    direct_ui_reported 83, retained_registry 86, newly_seen 28, listing_only 71,
+    api inaccessible, descendant_traversal incomplete, complete: false
+
+So it is a **capped listing, not a complete census**, and 71 of 86 entries were never screened beyond
+the listing. Status distribution: 52 `NEEDS_METADATA`, 9 `LOW_PRIORITY_POLICY_RISK`, 9
+`ALTERNATE_RUNTIME_REQUIRED`, 6 `CONVERSION_CANDIDATE`, 3 `METADATA_COMPATIBLE_PENDING_TENSOR_DIFF`,
+2 `LOCAL_SCREENED_NOT_QUALIFIED`, 2 `NEEDS_EVIDENCE`, 2 `SEPARATE_SPECULATION_CLASS`, 1
+`REJECTED_ON_INCUMBENT_FUSED_BASE`.
+
+Top-ranked entries and what this book does with them:
+
+| score | entry | registry status | book disposition |
+|---|---|---|---|
+| 89 | `jamesarslan/…Pi-Agent-LoRA` (v3) | LOCAL_SCREENED_NOT_QUALIFIED | CANDIDATE (measured, section B) |
+| 84 | `MATLOWAI/kvlink-glue-dpo-qwen4-35b-a3b` v4 | LOCAL_SCREENED_NOT_QUALIFIED | TESTED (14/24) |
+| 82 | `xero0000/qwen4-brisk` | METADATA_COMPATIBLE_PENDING_TENSOR_DIFF | RESEARCHED, not downloaded |
+| 77 | `AntonDziuin/…GDN-SAPO-LoRA` (v3 cycle 15) | METADATA_COMPATIBLE_PENDING_TENSOR_DIFF | RESEARCHED, artifact hash `987ec95f…` recorded, no re-test |
+| 73 | `dymoo/…Pi-Hermes-Concise-LoRA` | REJECTED_ON_INCUMBENT_FUSED_BASE | REJECTED as-is; the fused conversion is the surviving form |
+| 66 | `AtomicChat/…Pi-LoRA`, 64 `micic-mihajlo/…pi-lora` | CONVERSION_CANDIDATE | not adopted |
+
+**Correction this reconciliation produces (registry defect):** the registry pins Pi-Agent to revision
+`4cff14407f436e697b65262d7918591f6a84996f` and notes that "this revision differs materially from the
+previously rejected artifact". Checked against the Hub this session: at `4cff1440` (2026-12-06) the
+repo has **no v3 GGUF at all** — the v3 file first appears at `08c9142c` (2026-12-07T18:52Z) and is
+**byte-identical at both `08c9142c` and current `main` `7a7e38a5` (2026-12-08T15:35Z)**:
+`x-linked-etag a5f6a4c7c62042cf…`, 108,416,896 B, matching the local artifact exactly. Consequences:
+
+- the tested artifact **is** the current v3 artifact — no re-download is warranted on artifact
+  grounds, and the registry's revision pin must be corrected to `08c9142c` (or to the blob hash,
+  which is the only stable identifier here);
+- the "differs materially from the previously rejected artifact" note belongs to the *repo* moving
+  between v2 and v3, not to a new v3 build;
+- a genuinely new artifact appeared on 2026-12-08: `Qwen4-35B-A3B-Pi-Agent-KL-DPOP-LoRA-F16.gguf`,
+  44,378,624 B, unseen by any local screen.
+
+Also corrected by the same check: KVLink v4 is recorded in the intelligence registry with rank 8 and
+alpha 16, while the campaign applied it against 212/212 resolving targets. Rank/alpha and target
+count are different things; the book keeps both rather than treating one as the other.
 
 ## B. Measurement arms — frozen engineering suite, n=4 per task
 
@@ -72,6 +117,12 @@ MTP `draft-mtp` n_max 2, temp 1.0 / top_p 0.95 / top_k 20 / min_p 0.0, single GP
 | exp-03-kvlink s1.0 | 14/24 | 63.74 | 118,999 | 152,511 | — |
 | exp-00 reason=high | 11/24 | 78.83 | 79,347 | 116,384 | — |
 | exp-00 reason=low | 9/24 | 135.53 | 27,844 | 56,712 | — |
+
+Every `reasoning tokens` figure in this table is **estimated**, not measured: the arm records
+carry `reasoning_tokens: null` per row and a character-count estimate instead, so the summary total
+is a sum of estimates (`reasoning_tokens_source: estimated` in the jsonl; two early arms carry no
+estimate at all and are recorded as unavailable). Token *counts* from the server are exact for
+completion tokens; only the reasoning split is derived.
 
 Per-task matrix (accepted / attempts), the part that aggregate scores hide:
 
@@ -96,8 +147,10 @@ What this supports:
   aggregate (15/24)** — recovered performance the raw adapter lost, at half scale.
 - **Fused s1.0 beats raw v3 s1.0 on throughput (99.97 vs 99.02 acc/h) at fewer accepted tasks
   (12 vs 14)**, and needs the fused-vs-raw equivalence test before either packaging is trusted.
-- **Reasoning effort is monotone in accuracy and flat in throughput**: 9 → 11 → 12 accepted from
-  low → high → xhigh. Lowering effort buys tokens, not time.
+- **Reasoning effort is monotone in accuracy and strongly non-monotone in accepted-per-hour**: low
+  9/24 at 135.53 acc/h, high 11/24 at 78.83, xhigh 12/24 at 73.76. The low arm accepts the fewest
+  tasks yet returns accepted work more than twice as fast as xhigh, because it emits a fraction of
+  the reasoning tokens. No causal claim is made here beyond those measured rates.
 
 ## C. Engineering acceptance ledger (real work, not benchmark prompts)
 
@@ -105,11 +158,15 @@ Both lanes behind QwenGuard, acceptance by hidden suites the workers never saw, 
 
 | task | skill | GPU0 IQ4_XS+Q8 | GPU1 IQ3_S | gen tokens 0/1 |
 |---|---|---|---|---|
-| ENG01 | spec → liquidity/aggressor | 21/21 | 21/21 | 19,684 / 8,757 |
+| ENG01 | spec → liquidity/aggressor | 21/21 | 21/21 | 19,684 / 8,699 |
 | ENG02 | framing + CRC32 + batching | 17/17 | 17/17 | 8,715 / 11,765 |
 | ENG03 | debug merge defect, don't weaken tests | 13/13 | 13/13 | 3,353 / 2,329 |
 | ENG04 | exact big-integer aggregation | 21/21 | 21/21 | 3,271 / 15,603 |
 | **total** | | **72/72** | **72/72** | 35,023 / 38,454 |
+
+The ledger is internally inconsistent on ENG01/GPU1: its first table says 8,699 generation tokens,
+its later totals use 8,757. The 51-token difference is recorded rather than silently reconciled —
+the turn record that would decide it is not in the repository.
 
 10 graded runs per model, 198 assertions each, 396 total, zero failures, zero corrective attempts.
 `WP01` lane audit 21 checks PASS. No accuracy ranking between the two; the only repeated difference
@@ -142,6 +199,16 @@ compared to BASE-GSQ-001 on correctness until it is disabled. Integrity class of
 documented in the engine's own `docs/precision/qwen38-flash-next.md`: it changes which token is
 emitted under sampling, and the KLD gate cannot see it.
 
+**Measured in service, 2026-12-08 10:35 ET** (from `journalctl --user -u basalt-gpu0.service`, the
+engine's own per-request lines, three consecutive requests):
+
+    pp=144491/143707c  0.1s   6287 t/s   tg=2229  413.7 t/s  acc=60%  ttft=0.1s
+    pp=146760/146719c  0.1s        -     tg=449   463.2 t/s  acc=67%  ttft=0.1s
+    pp=155622/147423c  0.6s  12698 t/s   tg=939   480.6 t/s  acc=63%  ttft=0.7s
+
+Decode **410–481 t/s** on real traffic, prefill **6,287–12,698 t/s** at ~145k-token prompts. That is
+the range this book treats as Basalt's operating envelope until a controlled run says otherwise.
+
 Claimed smoke numbers (REAL-01 559 t/s 11/11, REAL-02 587 t/s 13/13, REAL-03 561 t/s 12/12, short
 generation 491 t/s, long-prompt prefill ≈28,000 t/s) are **not present in this repository or in any
 local Basalt evidence directory at the revision this book covers** — see section 10 of the
@@ -170,28 +237,57 @@ records**; both mixes are different assignments, so no accuracy comparison can b
 | reasoning | engine default | `--reasoning-effort xhigh` |
 | slot guards | `--max-running 24` | QwenGuard budget/truncation enforcement |
 
-Two deployment findings:
+### Evidence classes
 
-1. **PR #50 is merged (2026-12-08T06:30Z) but not deployed.** The running QwenGuard processes were
-   started before the merge and execute `/home/joe/LLM-Setup/tools/qwenguard/qwenguard.py` from the
-   campaign branch (`262f7eb`), whose `tools/qwenguard/` tree differs from `main` in 12 files /
-   +1,783 lines. Reasoning-budget ceiling behaviour in production is therefore the **pre-#50**
-   behaviour.
-2. **PR #52 is open, not merged** (`fix/qg-reasoning-ceiling`) and carries further corrections. It
-   must not be treated as deployed or as superseding #50.
+Repository facts and live observations are kept apart here, because they are established by different
+means and can disagree. All live values below were captured in one command block at
+**2026-12-08T10:48:19-05:00 on 5090FE**; the raw output is `reviews-20261208/production-receipt-20261208.txt`
+outside this repository and is reproduced in the block below.
 
-GPU0 lane asymmetry: Basalt runs outside the QwenGuard budget guard (`qwenguard :19097` upstream is
-refusing), so GPU0 has no reasoning-budget enforcement or truncation verdict at all. That is the
-single largest observability gap in the current fleet.
+**Repository facts** (`git`, in a clone fetched this session):
+
+- PR #50 merge commit `6c75807` landed **2026-12-08T06:30:24Z**.
+- The `tools/qwenguard/` tree differs between the campaign branch and `main` by 12 files / +1,783 lines
+  (`git diff --stat 262f7eb origin/main -- tools/qwenguard/`).
+- `tools/qwenguard/alloc.py` on the campaign branch reads `MAX_REASONING = 16384` at line 14; on `main`
+  after #50 the constant and the ceiling logic differ.
+- PR #52 (`fix/qg-reasoning-ceiling`, head `a2c276fc165092caef77177912b8ee3d4246baac`) is **open** and
+  based on `8b09964`, i.e. **before** #46 and #50. Merging it unreconciled would not carry main's
+  truncation-verdict path.
+
+**Live observations** (process and service state, timestamped):
+
+    running_qwenguard:
+      2756862 Mon Dec  7 14:10:16 2026 /usr/bin/python3 /home/joe/LLM-Setup/tools/qwenguard/qwenguard.py
+      2756864 Mon Dec  7 14:10:16 2026 /usr/bin/python3 /home/joe/LLM-Setup/tools/qwenguard/qwenguard.py
+    campaign_checkout_head: 262f7ebac3de0ae47c6758ba98f8613cf95f6c4d branch=baseline/base-gsq-001
+    running_file_sha256:    d77961bd8f3b20d3cd3fdac2e8327513ad7c126c58eda4756d5a523fb98147b6
+    gpu0_guard_health: {"error": "upstream unavailable: ... Connection refused"}
+    gpu1_guard_health: {"status":"ok"}
+
+Findings, stated at the strength the evidence supports:
+
+1. **The running guard predates both #50 and #52 and executes the campaign branch.** The processes
+   started 2026-12-07 14:10 ET and their on-disk file is the campaign checkout at `262f7eb`, whose
+   `alloc.py` still reads `MAX_REASONING = 16384`. Python loads the source at start, so the running
+   behaviour is at least as old as that revision. Production reasoning-budget behaviour is therefore
+   **pre-#50**; this is an inference from process start time plus file revision, not a reading of the
+   running process image.
+2. **PR #52 is open and not deployed**, and would need a rebase onto `main` before it could be.
+3. **GPU0 has no guard in front of it**: `qwenguard-gpu0.service` is active but its upstream (`:18997`)
+   refuses, so Basalt is served on `:19297` with no reasoning-budget enforcement and no truncation
+   verdict. GPU1's guard reports healthy.
 
 ## F. Integrity findings and corrections
 
 These are recorded because they change what earlier numbers are allowed to mean.
 
 1. **The n=24 baseline was never repeated.** `exp-00-baseline-20261207T205426.json` and
-   `exp-00-baseline-20261207T211118.json` contain **24/24 identical rows** — identical
-   `text_sha256`, identical completion tokens, identical acceptances — under two start times. They
-   are one sample recorded twice, not two draws. The published claim that "the baseline total is
+   `exp-00-baseline-20261207T211118.json` contain **24/24 identical outputs, token counts and
+   verdicts** (identical `text_sha256`, identical completion tokens, identical acceptances); only
+   the timing fields — wall clock, TTFT, decode rate — differ. Two records of the same answer set
+   are not two independent draws, and the records alone cannot show whether one inference
+   execution was reused. The published claim that "the baseline total is
    reproducible — 12/24 at 20:54 and 12/24 at 21:11, so the noise floor is ±0" does not hold, and
    the +2 accepted delta for Pi-Agent v3 has unknown run-to-run variance. n=24 means 4 draws per
    task, not 8. **No arm in section B has a repeated control.**
