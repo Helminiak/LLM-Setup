@@ -646,12 +646,52 @@ Scope: this fixes restart and rollback. It is not crash-loop protection — the 
 retries (3 per 5 minutes) rather than preventing a crash, and a launch failure still requires
 `journalctl --user -u basalt-gpu0` to diagnose.
 
+### K10. PCIe placement crossover and shared-host contention (2026-12-08)
+
+Bounded crossover at an idle boundary: same engines, same artifacts, same prompts (unique nonce per
+run so nothing is served from a prompt cache), 900 completion tokens, explicit warm-up before every
+measurement. Links verified under load: GPU0 `0000:01:00.0` Gen5 x8, GPU1 `0000:02:00.0` Gen5 x4.
+
+| engine | isolated on GPU0 (x8) | isolated on GPU1 (x4) | concurrent, config A | concurrent, config B |
+|---|---|---|---|---|
+| Basalt | 516.5 t/s | 495.2 t/s | 526.8 / 531.7 t/s | 527.4 t/s |
+| BASE-GSQ-001 | 199.4 t/s | 218.5 t/s | 200.7 / 200.7 t/s | 204.6 t/s |
+
+Three findings, in the order they were established:
+
+1. **No material PCIe placement effect for either engine.** Basalt differs by 4 % between x8 and x4
+   and GSQ by 9 % in the opposite direction — both inside the run-to-run spread. This extends the
+   earlier llama.cpp result (<1 % decode variation across link widths) to Basalt, whose direct PLE
+   I/O was the reason to doubt it. No placement change is justified by these data.
+2. **No measurable shared-host contention between the two engines.** Warm concurrent throughput
+   equals the sum of the isolated numbers (Basalt 527 + GSQ 201 ≈ 728 t/s aggregate), in both
+   configurations.
+3. **The first concurrent measurement looked like a 5× contention penalty and was wrong.** Config A
+   concurrent, measured straight after a long idle period, gave Basalt 101.2 t/s and GSQ 59.5 t/s
+   with `io pressure some avg10 = 62.65 %`, 4,152 MiB of NVMe reads, 45,231 pages swapped out and
+   3,852 major faults in the window, while both GPUs sat at 63 % and 28 % utilisation. Re-measured
+   warm, the same configuration produced 527/201 t/s. The collapse was **cold page-cache faulting**
+   of the two ~41 GiB host-resident tables (Basalt PLE, GSQ BF16 engram) on a 61 GiB host, not
+   contention.
+
+The operational consequence is about warmth, not placement: a lane that has been idle must be
+warmed before it is measured or before it is given a latency-sensitive task, because the first few
+requests pay a 3–5× fault-in penalty. This bit twice in one session — once on Basalt drafting and
+once here — so it is a standing rule for every future comparison, not a footnote. It also means "four concurrent assignments" is achievable for
+generation on this host once both lanes are warm — the limit is cold-start behaviour, not steady
+state.
+
+Candidate remedy measured but not deployed: a Q8 engram on GPU1 halves that table (41 GiB → 21.8 GiB)
+and would cut the cold-start fault-in in half. It scored 13/24 @ 77.78 acc/h against a 12/24
+baseline in the campaign, but that suite is unsound in two tasks and the baseline has no repeated
+control, so it is not deployed without the corrected-suite re-measure and owner sign-off.
+
 ## L. Open items after this session
 
 | priority | item | state |
 |---|---|---|
 | P0 | GPU0 guard budget enforcement | **partly closed** — guard now targets Basalt and records metrics/verdict (K8); enforcement impossible without a template-count endpoint |
-| P0 | PCIe placement crossover (config A vs B) | open — needs both lanes idle; measurements defined, harness written |
+| P0 | PCIe placement crossover (config A vs B) | **done** — no placement effect, no warm contention; the apparent 5× penalty was cold-cache (K10) |
 | P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only; a Basalt worker card was run on a real DR100 remediation task instead |
 | P1 | Re-measure section B on a corrected `eng-core` | open — `longctx` and `eng05-fresh` still unsound |
 | P1 | NInfer build | blocked — **exact owner command in the report**; 8 dev packages absent, no passwordless sudo |
