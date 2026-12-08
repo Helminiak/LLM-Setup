@@ -59,6 +59,13 @@ def spec(sid, lane, variable, control, expect, **kw):
 
 MANIFEST_SHA = hashlib.sha256(open(BASELINE, "rb").read()).hexdigest()
 SPECS = [
+    # ---- control -------------------------------------------------------------------------
+    # Every arm needs this: same artifacts, same argv, no adapter. Without it an "improvement"
+    # cannot be separated from run-to-run variance, and the two arms that just ran differed in two
+    # variables at once (engram AND adapter), which is not a comparison at all.
+    spec("exp-00-baseline", "gpu0", "nothing — the immutable reference run", "n/a",
+         "establishes the noise floor every other arm must beat", mode="server", gpu=0, port=18997),
+
     # ---- GPU0: inference and configuration ------------------------------------------------
     spec("exp-02-effort-low", "gpu0", "reasoning_effort=low (per request)",
          "exp-02-effort-xhigh", "fewer reasoning tokens per accepted task at equal first-pass rate",

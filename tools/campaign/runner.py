@@ -299,9 +299,16 @@ def summarise(rows, arm, elapsed_s=None):
     # what an accepted task costs, and a fast stub would otherwise round the total to zero
     wall_s = elapsed_s if elapsed_s else sum(r["wall_ms"] for r in done) / 1000.0
     wall_s = max(wall_s, sum(r["wall_ms"] for r in done) / 1000.0, 1e-6)
+    # a truncated request ran out of budget — that is a different outcome from a wrong answer, and
+    # conflating them charges the model for the budget. Both are reported.
+    decided = [r for r in done if not r.get("truncated")]
+    decided_acc = [r for r in decided if r.get("accepted")]
     return {
         "arm": arm,
         "requests": len(rows),
+        "decided_attempts": len(decided),
+        "first_pass_of_decided": round(len(decided_acc) / len(decided), 4) if decided else None,
+        "truncated_rate": round(len([r for r in done if r.get("truncated")]) / len(done), 4) if done else None,
         "errors": len(rows) - len(done),
         "accepted": len(acc),
         "attempted_acceptance": len([r for r in done if r.get("accepted") is not None]),

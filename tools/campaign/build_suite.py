@@ -37,7 +37,7 @@ def main():
                    "correctness defect on out-of-order or boundary input. Find it, fix it, and "
                    "keep the public signatures unchanged. Output the complete corrected file in "
                    "one ```python block and nothing else.\n\n```python" + body + "\n```"),
-        "max_tokens": 8192,   # 6144 truncated a real run
+        "max_tokens": 16384,   # 8192 was consumed entirely by reasoning
         "check": grading("eng05-fix", "eng05_grade.py"),
     })
     tasks.append({
@@ -45,7 +45,7 @@ def main():
         "category": "specification-implementation",
         "prompt": (doc + "\n\nImplement this module from scratch. Output the complete file in one "
                    "```python block and nothing else."),
-        "max_tokens": 8192,
+        "max_tokens": 16384,
         "check": grading("eng05-fresh", "eng05_grade.py"),
     })
     eng06 = open("/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG06/analyse_endurance.py").read()
@@ -72,7 +72,7 @@ def main():
             "Keep the existing command-line entry point working when no flags are given. Output the "
             "complete corrected file in one ```python block and nothing else.\n\n```python"
             + eng06 + "\n```"),
-        "max_tokens": 8192,
+        "max_tokens": 16384,
         "check": {"workdir": workdir("eng06-analyser"), "write": {"path": "model_output.txt"},
                   "cmd": f"python3 {CHECKS}/eng06_grade.py .", "timeout": 420},
     })
@@ -84,7 +84,7 @@ def main():
                    "last digit, in both directions, including for negative values. Return a float. "
                    "Do not use round() for the tie logic. Output only the code in one ```python "
                    "block."),
-        "max_tokens": 3072,   # 2048 truncated on both arms
+        "max_tokens": 4096,   # 3072 still truncated: reasoning ate it
         "check": grading("num-half-even", "numeric_check.py"),
     })
     tasks.append({
@@ -95,7 +95,7 @@ def main():
                    "newline, None rendered as null, and float 1.0 rendered as 1.0 (not 1). It must "
                    "raise ValueError if any record contains a key starting with an underscore. "
                    "Output only the code in one ```python block."),
-        "max_tokens": 3072,
+        "max_tokens": 4096,
         "check": {"workdir": workdir("serialize-contract"), "write": {"path": "model_output.txt"},
                   "cmd": f"python3 {CHECKS}/serialize_check.py .", "timeout": 300},
     })
@@ -107,7 +107,7 @@ def main():
                    "<number>', 'FIRST_FAIL_UTC: <timestamp>'. If a value is absent write 'absent'. "
                    "No other text.\n\n"
                    + RETRIEVAL_DOC),
-        "max_tokens": 512,
+        "max_tokens": 1024,
         "check": {"workdir": workdir("longctx-retrieval"), "write": {"path": "model_output.txt"},
                   "cmd": (f"python3 {CHECKS}/check_text.py . "
                           f"--regex '(?im)^LEASE: *lz-7f3a2b\\s*$' "
