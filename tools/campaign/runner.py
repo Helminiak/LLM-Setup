@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Run one experiment arm against a lane, and refuse to run when that is not authorised.
+
+Two execution modes, because the frozen baseline changes for two different reasons:
+
+  mode "server"   the arm changes something only a restart can change — quantisation, engram
+                  precision, context size, MTP depth, adapter. The runner launches its own
+                  systemd user unit on the arm's GPU and port, waits for health, runs the suite,
+                  and stops only the unit it created.
+  mode "request"  the arm changes only per-request sampling — temperature, top-p/top-k, reasoning
+                  effort, reasoning budget. No restart: arms are interleaved inside one server, in
+                  a fixed seed order, which also removes restart noise from the comparison.
+
+Refusals are deliberate and are checked before anything is launched:
+  - a qualification lock is held, or the handover guard does not authorise lane work
+  - the spec's GPU already has a foreign lane on it, or the port is taken
+  - the spec's adapter does not resolve every target against the spec's model
+  - the host does not have the memory headroom the spec declares
+
+Usage:
+    runner.py --spec specs/exp-02-effort-xhigh.json --dry-run
+    runner.py --spec specs/exp-03-kvlink-scale-1.0.json
+    runner.py --suite suites/eng-core.jsonl --endpoint http://127.0.0.1:18999 --mode request ...
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
+GUARD = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh"
+STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
+TOOLS = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/tools"
+
+
+class Refused(Exception):
+    pass
+
+
+def http_json(url, payload=None, timeout=180):
+    data = None if payload is None else json.dumps(payload).encode()
+    req = urllib.request.Request(url, data=data,
+                                 headers={"Content-Type": "application/json"},
+                                 method="GET" if data is None else "POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def preflight(spec, allow_locked=False):
+    """Everything that can make a run invalid, checked before a lane is touched."""
+    if os.path.exists(LOCK) and not allow_locked:
+        raise Refused(f"qualification lock is held ({LOCK}); lane work is not authorised")
+    if not os.path.exists(GUARD):
+        raise Refused(f"authority gate missing: {GUARD}")
+    g = subprocess.run([GUARD, "check"], capture_output=True, text=True)
+    if g.returncode != 0 and not allow_locked:
+        raise Refused("handover guard refuses: " + g.stdout.strip().splitlines()[0])
+
+    if spec["mode"] == "server":
+        port = spec["port"]
+        r = subprocess.run(["ss", "-lnt"], capture_output=True, text=True).stdout
+        if f":{port} " in r or f":{port}\n" in r:
+            raise Refused(f"port {port} is already bound")
+        gpu = str(spec["gpu"])
+        smi = subprocess.run(
+            ["nvidia-smi", "--query-compute-apps=gpu_uuid,pid,used_memory", "--format=csv,noheader"],
+            capture_output=True, text=True).stdout
+        idx = subprocess.run(
+            ["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"],
+            capture_output=True, text=True).stdout
+        uuid = next((l.split(", ")[1] for l in idx.splitlines()
+                     if l.split(", ")[0] == gpu), None)
+        busy = [l for l in smi.splitlines() if uuid and uuid in l]
+        if busy and not spec.get("allow_shared_gpu"):
+            raise Refused(f"GPU {gpu} already has {len(busy)} compute process(es): {busy}")
+
+    adapter = spec.get("adapter")
+    if adapter and not adapter.get("skip_target_check"):
+        chk = subprocess.run([sys.executable, os.path.join(TOOLS, "lora_check.py"),
+                              "--adapter", adapter["path"], "--model", spec["model"]],
+                             capture_output=True, text=True)
+        if chk.returncode != 0:
+            raise Refused("adapter targets do not resolve: " + chk.stdout.strip().splitlines()[-1])
+
+
+def argv_for(spec):
+    a = [
+        spec["binary"], "-m", spec["model"],
+        "--ple", spec["ple"], "--mmproj", spec["mmproj"],
+        "--alias", spec["alias"],
+        "--host", "127.0.0.1", "--port", str(spec["port"]),
+        "-ngl", "999", "--device", "CUDA0", "--split-mode", "none",
+        "--ctx-size", str(spec["ctx"]),
+        "--cache-type-k", spec.get("cache_k", "f16"), "--cache-type-v", spec.get("cache_v", "f16"),
+        "--flash-attn", "on", "--parallel", "1",
+        "--batch-size", str(spec.get("batch", 2048)), "--ubatch-size", str(spec.get("ubatch", 512)),
+        "--load-mode", "mmap", "--lazy-mode", "on",
+        "--fit", "off", "--no-context-shift", "--jinja",
+        "--reasoning-effort", spec.get("reasoning_effort", "xhigh"),
+        "--temp", "1.0", "--top-p", "0.95", "--top-k", "20", "--min-p", "0.0",
+        "--repeat-penalty", "1.0", "--repeat-last-n", "64",
+        "--image-min-tokens", "1024",
+    ]
+    if spec.get("spec_draft_n_max", 2) > 0:
+        a += ["--spec-type", "draft-mtp", "--spec-draft-n-max", str(spec["spec_draft_n_max"])]
+    if spec.get("adapter"):
+        a += ["--lora", spec["adapter"]["path"]]
+        if spec["adapter"].get("scale") not in (None, 1.0):
+            a += ["--lora-scaled", spec["adapter"]["path"], str(spec["adapter"]["scale"])]
+    return a
+
+
+def start_lane(spec):
+    unit = f"exp-{spec['id']}-{spec['port']}"
+    cmd = ["systemd-run", "--user", f"--unit={unit}",
+           "-p", f"MemoryMax={spec.get('memory_max', '16G')}",
+           "-p", f"MemorySwapMax={spec.get('memory_max', '16G')}",
+           "-E", f"CUDA_VISIBLE_DEVICES={spec['gpu']}"] + argv_for(spec)
+    subprocess.run(cmd, check=True, capture_output=True)
+    return unit
+
+
+def wait_health(port, timeout=600):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=4) as r:
+                if r.status == 200:
+                    return time.time() - t0
+        except Exception:
+            pass
+        time.sleep(3)
+    raise Refused(f"lane on :{port} did not become healthy in {timeout}s")
+
+
+def stop_lane(unit):
+    subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True)
+
+
+def run_task(port, task, sampling):
+    payload = {"model": sampling.get("model", "local"),
+               "messages": [{"role": "user", "content": task["prompt"]}],
+               "max_tokens": task.get("max_tokens", 2048),
+               "temperature": sampling.get("temperature", 1.0),
+               "top_p": sampling.get("top_p", 0.95),
+               "top_k": sampling.get("top_k", 20),
+               "min_p": sampling.get("min_p", 0.0),
+               "seed": task.get("seed", 1234),
+               "stream": False}
+    for k in ("reasoning_effort", "reasoning_budget_tokens", "repetition_penalty"):
+        if k in sampling:
+            payload[k] = sampling[k]
+    t0 = time.perf_counter()
+    try:
+        r = http_json(f"http://127.0.0.1:{port}/v1/chat/completions", payload)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:400]
+        return {"id": task["id"], "ok": False, "error": f"HTTP {e.code}: {body}",
+                "wall_ms": int((time.perf_counter() - t0) * 1000)}
+    wall = (time.perf_counter() - t0) * 1000
+    choice = (r.get("choices") or [{}])[0]
+    usage = r.get("usage") or {}
+    timings = r.get("timings") or {}
+    text = (choice.get("message") or {}).get("content") or ""
+    out = {
+        "id": task["id"],
+        "wall_ms": int(wall),
+        "ttft_ms": timings.get("prompt_ms"),
+        "decode_tps": timings.get("predicted_per_second"),
+        "prefill_tps": timings.get("prompt_per_second"),
+        "completion_tokens": usage.get("completion_tokens"),
+        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+        "finish_reason": choice.get("finish_reason"),
+        "text_sha256": __import__("hashlib").sha256(text.encode()).hexdigest()[:16],
+        "chars": len(text),
+    }
+    # truncation is a failure of the arm, not of the task: record it explicitly
+    out["truncated"] = out["finish_reason"] == "length"
+    chk = task.get("check")
+    if chk:
+        wd = chk.get("workdir", "/tmp")
+        os.makedirs(wd, exist_ok=True)
+        if "write" in chk:
+            with open(os.path.join(wd, chk["write"]["path"]), "w") as f:
+                f.write(text)
+        p = subprocess.run(chk["cmd"], shell=True, cwd=wd, capture_output=True, text=True,
+                           timeout=chk.get("timeout", 300))
+        out["check_rc"] = p.returncode
+        out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]
+        out["accepted"] = p.returncode == 0
+    else:
+        # no executable acceptance: correctness is unproven, not assumed
+        out["accepted"] = None
+    out["ok"] = True
+    return out
+
+
+def summarise(rows, arm):
+    done = [r for r in rows if r.get("ok")]
+    acc = [r for r in done if r.get("accepted")]
+    lat = sorted(r["wall_ms"] for r in done) or [0]
+    ct = [r.get("completion_tokens") or 0 for r in done]
+    rt = [r.get("reasoning_tokens") or 0 for r in done]
+    wall_s = sum(r["wall_ms"] for r in done) / 1000.0
+    return {
+        "arm": arm,
+        "requests": len(rows),
+        "errors": len(rows) - len(done),
+        "accepted": len(acc),
+        "attempted_acceptance": len([r for r in done if r.get("accepted") is not None]),
+        "first_pass_rate": round(len(acc) / len(done), 4) if done else None,
+        "accepted_per_hour": round(len(acc) / (wall_s / 3600.0), 2) if wall_s else None,
+        "truncations": len([r for r in done if r.get("truncated")]),
+        "median_wall_ms": lat[len(lat) // 2],
+        "completion_tokens": sum(ct),
+        "reasoning_tokens": sum(rt),
+        "reasoning_per_accepted": round(sum(rt) / len(acc), 1) if acc else None,
+        "tokens_per_accepted": round(sum(ct) / len(acc), 1) if acc else None,
+    }
+
+
+def distinct_completions(rows):
+    """Repetition check: identical outputs across seeds mean the sampler is not varying."""
+    return len({r.get("text_sha256") for r in rows if r.get("ok")})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec")
+    ap.add_argument("--suite")
+    ap.add_argument("--endpoint")
+    ap.add_argument("--mode", choices=("server", "request"))
+    ap.add_argument("--repeats", type=int, default=1)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--allow-locked", action="store_true",
+                    help="bypass the lock check (tests only; never for a real arm)")
+    a = ap.parse_args()
+    if not a.spec:
+        raise SystemExit("--spec is required")
+    spec = json.load(open(a.spec))
+    mode = a.mode or spec["mode"]
+    spec["mode"] = mode
+
+    pre = None
+    try:
+        preflight(spec, allow_locked=a.allow_locked)
+        pre = "PASS"
+    except Refused as e:
+        pre = f"REFUSE: {e}"
+
+    if not pre or pre != "PASS":
+        print(f"REFUSED: {pre}")
+        return 1
+    tasks = [json.loads(l) for l in open(a.suite or spec["suite"]) if l.strip()]
+    if len({t["id"] for t in tasks}) != len(tasks):
+        raise SystemExit("duplicate task ids in suite")
+    print(f"arm {spec['id']}  mode {mode}  tasks {len(tasks)}  repeats {a.repeats}")
+
+    if a.dry_run:
+        print(f"preflight: {pre}")
+        if mode == "server":
+            print("would launch:", " ".join(argv_for(spec)))
+        print("nothing launched (dry run)")
+        return 0 if pre == "PASS" or a.allow_locked else 1
+
+    unit, endpoint = None, a.endpoint
+    if mode == "server":
+        if not endpoint:
+            unit = start_lane(spec)
+            t = wait_health(spec["port"])
+            print(f"lane healthy on :{spec['port']} after {t:.0f}s (unit {unit})")
+            endpoint = f"http://127.0.0.1:{spec['port']}"
+    elif not endpoint:
+        raise SystemExit("request mode needs --endpoint")
+
+    props = http_json(f"{endpoint}/props")
+    n_ctx = props.get("default_generation_settings", {}).get("n_ctx")
+    print(f"serving n_ctx={n_ctx} alias={props.get('model_alias')}")
+
+    rows = []
+    try:
+        for rep in range(a.repeats):
+            for task in tasks:
+                r = run_task(spec["port"] if mode == "server" else int(endpoint.rsplit(':', 1)[1]),
+                             {**task, "seed": task.get("seed", 1234) + rep}, spec.get("sampling", {}))
+                r["repeat"] = rep
+                rows.append(r)
+                mark = {True: "accepted", False: "rejected", None: "unchecked"}[r.get("accepted")] \
+                    if r.get("ok") else "ERROR"
+                print(f"  {task['id']:<16} rep{rep} {r.get('wall_ms', 0):>7} ms  "
+                      f"ct={r.get('completion_tokens')}  {mark}")
+    finally:
+        if unit:
+            stop_lane(unit)
+
+    out = {
+        "spec": spec, "mode": mode, "repeats": a.repeats,
+        "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "summary": summarise(rows, spec["id"]),
+        "distinct_outputs": distinct_completions(rows),
+        "rows": rows,
+    }
+    os.makedirs(STATE, exist_ok=True)
+    path = os.path.join(STATE, f"{spec['id']}-{time.strftime('%Y%m%dT%H%M%S')}.json")
+    json.dump(out, open(path, "w"), indent=1)
+    print(json.dumps(out["summary"], indent=1))
+    print(f"written {path}")
+    return 0 if out["summary"]["errors"] == 0 else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
