@@ -76,7 +76,10 @@ def main():
     name, path, acc = got
     iv = acc.get("interval") or {}
     declared = iv.get("declared") or []
-    if len(declared) == 2:
+    if len(declared) != 2:
+        print("REFUSED: acceptance does not name a declared interval window; cannot gate the release")
+        return 1
+    if True:
         end = datetime.fromisoformat(f"{declared[0][:10]}T{declared[1]}:00")
         if time.time() < end.timestamp():
             left = int((end.timestamp() - time.time()) / 60)
@@ -103,30 +106,39 @@ def main():
         print("dry run — nothing stopped, no record written")
         return 0
 
+    stop_rc = {}
     for unit in QUALIFICATION_UNITS:
-        subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True)
+        p = subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True, text=True)
+        stop_rc[unit] = p.returncode
+    if any(rc != 0 for rc in stop_rc.values()):
+        print(f"REFUSED: stop failed {stop_rc}; no record written, lock left in place")
+        return 1
     # give the ports a moment to close, then verify rather than assume
     time.sleep(6)
     released = []
     for l in lanes:
+        unit = unit_of(l["port"])
         alive_pid = pid_on(l["port"])
-        st = subprocess.run(["systemctl", "--user", "is-active", unit_of(l["port"])],
+        st = subprocess.run(["systemctl", "--user", "is-active", unit],
                             capture_output=True, text=True).stdout.strip()
+        mainpid = subprocess.run(["systemctl", "--user", "show", unit, "-p", "MainPID", "--value"],
+                                 capture_output=True, text=True).stdout.strip()
         released.append({
             "port": l["port"],
+            "unit": unit,
             "pid_at_release": l["pid_at_release"],
             "pid_after": alive_pid,
             "unit_state": st,
-            "verified_gone": alive_pid is None,
+            "main_pid": mainpid,
+            "verified_gone": alive_pid is None and st == "inactive" and mainpid in ("0", ""),
         })
     still_up = [r["port"] for r in released if not r["verified_gone"]]
     if still_up:
-        print(f"REFUSED: lanes still listening after stop: {still_up}; no record written")
+        print(f"REFUSED: not released after stop: {still_up}; no record written, lock left in place")
+        for r in released:
+            print(f"   :{r['port']} pid_after={r['pid_after']} unit={r['unit_state']} "
+                  f"mainpid={r['main_pid']}")
         return 1
-
-    if os.path.exists(LOCK):
-        os.remove(LOCK)
-        print("qualification lock removed (interval accepted, lanes released)")
 
     record = {
         "record": "owner_authorized_release",
@@ -159,10 +171,24 @@ def main():
     os.chmod(tmp, 0o600)
     os.replace(tmp, RECORD)
     print(f"wrote {RECORD} (mode 600)")
+
     g = subprocess.run(["/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh",
                         "check"], capture_output=True, text=True)
     print(g.stdout.strip())
-    return 0 if g.returncode == 0 else 1
+    if g.returncode != 0:
+        # the record did not validate: remove it and keep the lock, so the host is not left in a
+        # state where nothing is authorised and nothing records why
+        try:
+            os.remove(RECORD)
+        except OSError:
+            pass
+        print("REFUSED: record did not validate; record removed, lock left in place")
+        return 1
+
+    if os.path.exists(LOCK):
+        os.remove(LOCK)
+        print("qualification lock removed (interval accepted, lanes released, authority recorded)")
+    return 0
 
 
 def unit_of(port):

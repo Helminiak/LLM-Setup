@@ -166,10 +166,30 @@ def main():
         end_ts = end.timestamp()
         if now < end_ts:
             problems.append(f"declared end {iv['declared'][1]} is still {int((end_ts-now)/60)} min away")
-        elif not iv["observed_end"] or iv["observed_end"] < end_ts - 120:
+        elif not iv["observed_end"] or iv["observed_end"] < end_ts - 5:
             problems.append("journal stops before the declared end")
     if iv["requests"] == 0:
         problems.append("no requests in the journal")
+    # the runner must be gone: a journal still being appended to is not a finished interval
+    runner = subprocess.run(["pgrep", "-af", "endurance"], capture_output=True, text=True).stdout
+    runner = "\n".join(l for l in runner.splitlines() if "endurance" in l)
+    if runner.strip():
+        problems.append(f"endurance runner still alive, journal may still be growing: {runner[:160]}")
+    # coverage: the interval must actually span its declared window, not merely touch its end
+    if iv["declared"] and iv["observed_start"]:
+        from datetime import datetime
+        start = datetime.fromisoformat(f"{iv['declared'][0][:10]}T{iv['declared'][0][11:]}:00")
+        if iv["observed_start"] > start.timestamp() + 300:
+            problems.append(f"journal starts {int((iv['observed_start']-start.timestamp())/60)} min "
+                            f"after the declared start")
+    # no long gap: a hole in the middle is not continuous measurement
+    if os.path.exists(JOURNAL):
+        ts = sorted(json.loads(l)["ts"] for l in open(JOURNAL)
+                    if l.strip() and json.loads(l).get("kind") == "req"
+                    and isinstance(json.loads(l).get("ts"), (int, float)))
+        gaps = [(b - a) for a, b in zip(ts, ts[1:])]
+        if gaps and max(gaps) > 900:
+            problems.append(f"largest gap between requests is {int(max(gaps))} s")
     for k, a in arts.items():
         if not a["ok"]:
             problems.append(f"artifact {k} hash drifted from the frozen value")

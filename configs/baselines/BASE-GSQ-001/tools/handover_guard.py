@@ -65,6 +65,24 @@ def read_marker(path):
         os.close(fd)
 
 
+def read_secure(path, limit=4 << 20):
+    """Read a file once, without following links, owned by us, not group/world writable.
+    Returns bytes or raises. Callers hash and parse the SAME bytes: hashing one open and parsing
+    another lets the file change in between while the recorded hash still validates."""
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            raise OSError("not a regular file")
+        if st.st_uid != os.getuid():
+            raise OSError(f"owned by uid {st.st_uid}, not {os.getuid()}")
+        if st.st_mode & 0o022:
+            raise OSError(f"mode {oct(st.st_mode & 0o777)} is group/world writable")
+        return os.read(fd, limit)
+    finally:
+        os.close(fd)
+
+
 def unit_state(unit):
     try:
         out = subprocess.run(["systemctl", "--user", "show", unit,
@@ -92,12 +110,17 @@ def validate_release(d, max_age_h):
             if not isinstance(v, str) or not v.strip():
                 reasons.append(f"authorization.{k} must name a directive and its digest")
         dp = auth.get("directive_path")
-        if isinstance(dp, str) and dp and os.path.exists(dp):
-            actual = hashlib.sha256(open(dp, "rb").read()).hexdigest()
-            if auth.get("directive_sha256") != actual:
+        if not isinstance(dp, str) or not dp.strip():
+            reasons.append("authorization.directive_path is required; an empty value must not "
+                           "skip verification")
+        else:
+            try:
+                blob = read_secure(dp)
+            except OSError as e:
+                reasons.append(f"cannot read directive securely: {dp}: {e}")
+                blob = None
+            if blob is not None and hashlib.sha256(blob).hexdigest() != auth.get("directive_sha256"):
                 reasons.append("directive_sha256 does not match the stored directive text")
-        elif isinstance(dp, str) and dp:
-            reasons.append(f"authorization.directive_path does not exist: {dp}")
 
     # freshness: a release record from days ago is not authority for today's lane work
     ts = None
@@ -123,22 +146,49 @@ def validate_release(d, max_age_h):
         reasons.append("postrun_acceptance must name the acceptance evidence")
     else:
         p, want = pa.get("path"), pa.get("sha256")
-        if not (isinstance(p, str) and os.path.exists(p)):
-            reasons.append(f"acceptance evidence missing: {p}")
-        elif not isinstance(want, str) or hashlib.sha256(open(p, "rb").read()).hexdigest() != want:
-            reasons.append("acceptance evidence hash does not match the file")
+        rec = None
+        if not (isinstance(p, str) and p.strip()):
+            reasons.append("postrun_acceptance.path is required")
         else:
             try:
-                rec = json.load(open(p))
-                if rec.get("verdict") != "ACCEPTED":
-                    reasons.append(f"acceptance verdict is {rec.get('verdict')!r}, not ACCEPTED")
-                if rec.get("problems"):
-                    reasons.append(f"acceptance still lists problems: {rec['problems']}")
-                iv = rec.get("interval") or {}
-                if not iv.get("requests"):
-                    reasons.append("acceptance reports no interval requests")
-            except Exception as e:
-                reasons.append(f"cannot read acceptance evidence: {e}")
+                blob = read_secure(p)
+            except OSError as e:
+                reasons.append(f"cannot read acceptance securely: {p}: {e}")
+                blob = None
+            if blob is not None:
+                if not isinstance(want, str) or hashlib.sha256(blob).hexdigest() != want:
+                    reasons.append("acceptance evidence hash does not match the file")
+                else:
+                    try:
+                        rec = json.loads(blob)
+                    except Exception as e:
+                        reasons.append(f"cannot parse acceptance evidence: {e}")
+                    if isinstance(rec, dict):
+                        if rec.get("verdict") != "ACCEPTED":
+                            reasons.append(f"acceptance verdict is {rec.get('verdict')!r}, not ACCEPTED")
+                        if rec.get("problems"):
+                            reasons.append(f"acceptance still lists problems: {rec['problems']}")
+                        iv = rec.get("interval") or {}
+                        if not isinstance(iv.get("requests"), int) or iv.get("requests", 0) <= 0:
+                            reasons.append("acceptance reports no interval requests")
+                        if not iv.get("declared"):
+                            reasons.append("acceptance does not name the declared interval window")
+                        # the acceptance must describe the same baseline the record claims
+                        if rec.get("baseline_manifest_sha256") != d.get("baseline_manifest_sha256"):
+                            reasons.append("acceptance was taken against a different baseline digest")
+                        # and it must be recent: a fresh accepted_at over an old file launders it
+                        gen = rec.get("generated_at")
+                        if not isinstance(gen, str):
+                            reasons.append("acceptance has no generated_at")
+                        else:
+                            try:
+                                gts = datetime.datetime.fromisoformat(gen)
+                                now = datetime.datetime.now(gts.tzinfo) if gts.tzinfo \
+                                    else datetime.datetime.now()
+                                if (now - gts).total_seconds() > max_age_h * 3600:
+                                    reasons.append(f"acceptance is older than {max_age_h} h")
+                            except ValueError:
+                                reasons.append(f"acceptance generated_at is not ISO-8601: {gen!r}")
 
     # baseline binding
     want_digest = d.get("baseline_manifest_sha256")
@@ -153,10 +203,21 @@ def validate_release(d, max_age_h):
 
     # lanes: the record claims they are released, so the claim must hold right now
     lanes = d.get("lanes_released")
+    expected_ports = {int(p) for p in (18997, 18999)}
     if not isinstance(lanes, list) or not lanes:
         reasons.append("lanes_released must list each released lane")
     else:
-        live = subprocess.run(["ss", "-lnt"], capture_output=True, text=True).stdout
+        claimed = {l.get("port") for l in lanes if isinstance(l, dict)}
+        if claimed != expected_ports:
+            reasons.append(f"lanes_released must cover exactly {sorted(expected_ports)}, "
+                           f"got {sorted(x for x in claimed if isinstance(x, int))}")
+        ss = subprocess.run(["ss", "-lnt"], capture_output=True, text=True)
+        if ss.returncode != 0:
+            # no output is not evidence of release
+            reasons.append(f"cannot inspect listening sockets (ss rc={ss.returncode})")
+            live = None
+        else:
+            live = ss.stdout
         for l in lanes:
             if not isinstance(l, dict):
                 reasons.append("lanes_released entries must be objects")
@@ -167,8 +228,18 @@ def validate_release(d, max_age_h):
                 continue
             if l.get("verified_gone") is not True:
                 reasons.append(f"lane :{port} is not marked verified_gone")
-            if f":{port} " in live:
+            if live is not None and f":{port} " in live:
                 reasons.append(f"lane :{port} is still listening, so it is not released")
+            unit = l.get("unit") or ("qwen4-lane-gpu0-nvme.service" if port == 18997
+                                     else "gsq-iq3s-262144.service")
+            state = subprocess.run(["systemctl", "--user", "is-active", unit],
+                                   capture_output=True, text=True).stdout.strip()
+            mainpid = subprocess.run(["systemctl", "--user", "show", unit, "-p", "MainPID",
+                                      "--value"], capture_output=True, text=True).stdout.strip()
+            if state != "inactive":
+                reasons.append(f"{unit} is {state!r}, not inactive")
+            if mainpid not in ("0", ""):
+                reasons.append(f"{unit} still has MainPID {mainpid}")
 
     if reasons:
         return fail("release record is not sufficient authority", reasons)

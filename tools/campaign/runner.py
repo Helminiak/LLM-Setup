@@ -87,10 +87,18 @@ def preflight(spec, allow_locked=False):
 
     # declared artifact hashes first: a right-sized file with wrong content invalidates everything
     # downstream, and that failure has already happened once on this host
-    for key, want in (spec.get("artifacts") or {}).items():
+    arts = spec.get("artifacts") or {}
+    missing_keys = [k for k in ("model", "ple", "mmproj") if k not in arts]
+    if missing_keys:
+        raise Refused(f"spec declares no hash for {missing_keys}; an unchecked artifact is not "
+                      f"an admitted artifact")
+    for key, want in arts.items():
+        if not isinstance(want, str) or len(want) < 16:
+            raise Refused(f"declared hash for {key} is too short to be an identity "
+                          f"({want!r}); refusing rather than matching everything")
         path = spec.get({"model": "model", "ple": "ple", "mmproj": "mmproj"}.get(key, key))
         actual = file_sha256(path)
-        if not actual.startswith(want[:16]) and actual != want:
+        if not actual.startswith(want) and actual != want:
             raise Refused(f"artifact {key} hash {actual[:16]}… does not match declared {want[:16]}… "
                           f"({os.path.basename(path)})")
 
