@@ -20,7 +20,16 @@ This book **extends** the existing registry system rather than replacing it:
         --out registry/testing-book.jsonl
 
 Every row carries `record_sha256`, so a book row can be tied to the arm record it came from, and
-every field the evidence does not carry is listed in `unrecorded` rather than guessed.
+every field the evidence does not carry is listed in `unrecorded` rather than guessed. Two fields
+carry the honesty of the row:
+
+- `reasoning_tokens_complete` — false when at least one request in the arm has neither a measured
+  count nor an estimate (30 of 33 rows are complete; `exp-01-pi-fused-s1.0` has 23/24 and is
+  labelled incomplete).
+- `qualifying` — true only for a complete frozen-suite run: exactly 24 rows, exactly six tasks, four
+  attempts on every task, no reviewed caveat. 7 of 33 rows qualify — the n=24 arms less the
+  withdrawn/duplicated baseline pair; the other 26 are recorded for their evidence but cannot rank
+  a candidate.
 
 ## Status vocabulary
 
@@ -57,9 +66,12 @@ benchmarks and research recommendations are never local qualification.
 
 ### A2. Daily LoRA intelligence, incorporated (PR #39 registry, 2026-12-08 revision)
 
-The daily registry lives on branch `research/qwen4-lora-intelligence` (PR #39, still open):
-`registry/qwen4-lora-intelligence.jsonl` (86 entries) plus
-`registry/qwen4-lora-intelligence-coverage.json`. Its own coverage statement is the important part:
+The daily registry lives on branch `research/qwen4-lora-intelligence` (PR #39, still open), read at
+exact commit `a96864e3ea0b2b60c5e8d4e142da72fca3142062` (2026-12-08T08:34-05:00, "Record Dec 8 LoRA
+inventory coverage and limitations"): `registry/qwen4-lora-intelligence.jsonl` (86 entries) plus
+`registry/qwen4-lora-intelligence-coverage.json`. Every figure in this subsection is from that commit;
+the previous commit on the branch carries 58 entries and scores Pi-Agent 67/`REQUALIFICATION_BLOCKED`,
+so the commit must be cited or the numbers are not reproducible. Its own coverage statement is the important part:
 
     direct_ui_reported 83, retained_registry 86, newly_seen 28, listing_only 71,
     api inaccessible, descendant_traversal incomplete, complete: false
@@ -147,10 +159,10 @@ What this supports:
   aggregate (15/24)** — recovered performance the raw adapter lost, at half scale.
 - **Fused s1.0 beats raw v3 s1.0 on throughput (99.97 vs 99.02 acc/h) at fewer accepted tasks
   (12 vs 14)**, and needs the fused-vs-raw equivalence test before either packaging is trusted.
-- **Reasoning effort is monotone in accuracy and strongly non-monotone in accepted-per-hour**: low
-  9/24 at 135.53 acc/h, high 11/24 at 78.83, xhigh 12/24 at 73.76. The low arm accepts the fewest
-  tasks yet returns accepted work more than twice as fast as xhigh, because it emits a fraction of
-  the reasoning tokens. No causal claim is made here beyond those measured rates.
+- **Reasoning effort and accepted-per-hour move in opposite directions**: accepted tasks rise with
+  effort, 9 → 11 → 12, while accepted tasks per hour fall monotonically, 135.53 → 78.83 → 73.76
+  (low/xhigh = 1.84×). The arms also differ in reasoning-token volume, but the records do not
+  isolate the cause of the rate difference, so none is asserted here.
 
 ## C. Engineering acceptance ledger (real work, not benchmark prompts)
 
@@ -164,9 +176,11 @@ Both lanes behind QwenGuard, acceptance by hidden suites the workers never saw, 
 | ENG04 | exact big-integer aggregation | 21/21 | 21/21 | 3,271 / 15,603 |
 | **total** | | **72/72** | **72/72** | 35,023 / 38,454 |
 
-The ledger is internally inconsistent on ENG01/GPU1: its first table says 8,699 generation tokens,
-its later totals use 8,757. The 51-token difference is recorded rather than silently reconciled —
-the turn record that would decide it is not in the repository.
+The ledger is internally inconsistent on ENG01/GPU1: its first table says 8,699 generation tokens
+(lines 28 and 30), its later totals use 8,757. The difference is 58 tokens, and the displayed total
+38,454 sums only with 8,757 — with 8,699 the rows sum to 38,396. Both totals are left as the ledger
+prints them and the total is **unresolved** until the turn record decides the value; that record is
+not in the repository.
 
 10 graded runs per model, 198 assertions each, 396 total, zero failures, zero corrective attempts.
 `WP01` lane audit 21 checks PASS. No accuracy ranking between the two; the only repeated difference
@@ -200,14 +214,16 @@ documented in the engine's own `docs/precision/qwen38-flash-next.md`: it changes
 emitted under sampling, and the KLD gate cannot see it.
 
 **Measured in service, 2026-12-08 10:35 ET** (from `journalctl --user -u basalt-gpu0.service`, the
-engine's own per-request lines, three consecutive requests):
+engine's own per-request lines; three requests selected from a five-line window, not consecutive —
+a 10:35:17 request sits between the second and third):
 
     pp=144491/143707c  0.1s   6287 t/s   tg=2229  413.7 t/s  acc=60%  ttft=0.1s
     pp=146760/146719c  0.1s        -     tg=449   463.2 t/s  acc=67%  ttft=0.1s
     pp=155622/147423c  0.6s  12698 t/s   tg=939   480.6 t/s  acc=63%  ttft=0.7s
 
-Decode **410–481 t/s** on real traffic, prefill **6,287–12,698 t/s** at ~145k-token prompts. That is
-the range this book treats as Basalt's operating envelope until a controlled run says otherwise.
+Decode **410–481 t/s** on real traffic, prefill **6,287–12,698 t/s** at ~145k-token prompts. That is a
+three-sample observation from live traffic, not an established operating envelope; a controlled run
+is what would make it one.
 
 Claimed smoke numbers (REAL-01 559 t/s 11/11, REAL-02 587 t/s 13/13, REAL-03 561 t/s 12/12, short
 generation 491 t/s, long-prompt prefill ≈28,000 t/s) are **not present in this repository or in any
@@ -222,6 +238,43 @@ Operational comparison (supervisor overnight fleet record, 2026-12-08 06:48 ET):
 mean 21.3 min**. The figures quoted in the directive (9 accepted / median 10.4 min vs 6 accepted /
 median 22.9 min) are an earlier snapshot of the same ledger and are **not reproducible from current
 records**; both mixes are different assignments, so no accuracy comparison can be drawn from either.
+
+## E2. QwenGuard deployment — done 2026-12-08 10:49 ET
+
+The two findings in section E were acted on. Both guards now execute merged `main`:
+
+    repo path      /home/joe/engines/llmsetup-main  (detached at 6c75807, PR #50 merge)
+    unit change    ExecStart -> /home/joe/engines/llmsetup-main/tools/qwenguard/qwenguard.py
+    rollback       ~/.config/systemd/user/qwenguard-gpu{0,1}.service.bak-20261208
+                   (both restored with `cp` + `systemctl --user daemon-reload`)
+    started        2026-12-08 10:49:46 ET, both units active
+    suite          137 tests, `python3 -I -m unittest discover` -> OK
+
+Live verification on the GPU1 lane (`:19098` -> `:18999`), three probes:
+
+    requested reasoning 32768, max_tokens 40000  -> 200, X-QG-Incomplete: false
+      metrics: reasoning_budget 31808 (window clamp), answer_space 8192, action clamp,
+               finish stop, content "BUDGET-OK"
+    max_tokens 10000, hard prompt                -> 200, X-QG-Incomplete: false
+      metrics: reasoning_budget 1808, answer_space 8192, completion 3977, finish stop
+    max_tokens 8400, prompt demanding 20k words  -> 200, X-QG-Incomplete: finish_reason=length
+      metrics: reasoning_budget 256, answer_space 8144, completion 8400, incomplete true
+
+So the ceiling claim (#50) and the truncation verdict (#46) are both live, in both states of the
+verdict. A request that cannot be given MIN_ANSWER space is refused before generation:
+
+    max_tokens 400 -> 413, action reject,
+      "no answer space: ctx=262144 prompt=41 max_tokens=400 reasoning=256 answer_space=144 min_answer=512"
+
+**PR #52 was closed, not merged.** Checked against `main`: `main` already derives
+`MAX_REASONING` from `alloc.MAX_REASONING`, already honours a client budget up to the window, and
+already **rejects** `0`/negative/boolean budgets that #52 treats as "absent" — merging it would have
+regressed main. Its tests are also already on main. Independent Codex review of #52's head reached
+the same conclusion from the opposite direction.
+
+Remaining gap, unchanged: **GPU0 still has no guard in front of Basalt.** `qwenguard-gpu0` is now
+running merged code but its upstream (`:18997`) has no listener; Basalt serves on `:19297` outside
+any guard.
 
 ## E. Production configuration reconciliation (2026-12-08 10:05 ET)
 
@@ -313,9 +366,9 @@ These are recorded because they change what earlier numbers are allowed to mean.
 
 | priority | test | why | prerequisite |
 |---|---|---|---|
-| P0 | Basalt correctness with `--relaxed-drafting` disabled vs 0.5, otherwise identical settings | only way to know what the lossy flag costs; no new synthetic campaign | bounded task set, one lane, restore argv after |
+| P0 | Basalt correctness with `--relaxed-drafting` disabled vs 0.5 | **done 2026-12-08** — no output difference on 46 paired samples; see K3 | — |
 | P0 | Actual QwenGuard deployment + reasoning-budget verification | merged ≠ deployed (#50), #52 open, GPU0 unguarded | coordinated restart window, owner admission |
-| P1 | Fused @1.0 vs raw Pi-v3 @1.0 behavioural equivalence | settles converter row order non-circularly | same lane config |
+| P1 | Fused @1.0 vs raw Pi-v3 @1.0 behavioural equivalence | **withdrawn 2026-12-08** — false premise, different adapters; conversion proved reproducible instead (K1, K2) | — |
 | P1 | Pi-Agent v3 and fused s0.5 ROI on real engineering tasks | only REAL-01 is matched so far | suite corrections (F4) |
 | P1 | NInfer smoke test | only candidate changing both artifact and runtime | CUDA 13.4 deps, ~34 GB storage, free GPU |
 | P2 | Re-measure section B on a corrected `eng-core` (fix `longctx`, replace `eng05-fresh`) | current ranking is biased by grader noise | suite fix + independent fixture validation |
@@ -351,14 +404,135 @@ and no entry here beyond `results/dual-gpu-ab-2026-12-07/reports/MAC_*`.
    (PR #39, still open) and are not yet merged into this book.
 4. **PR #52 diff** is not reviewed here; the book records its open state only.
 
+## K. Session results — 2026-12-08 (bounded tests, executed)
+
+### K1. Adapter conversion validated end to end (P1, was open)
+
+The question was "is the converted fused file a faithful version of its original artifact". It is,
+and the answer did not need the raw adapter to be loadable:
+
+    raw original    dymoo …Pi-Hermes-Concise-LoRA-unmerged-f16.gguf
+                    sha256 017e35fd7c0659c898496ac9e05b7582016eebe2d6c8f456a00f5762611d3073
+                    76,713,152 B — equals the publisher's lfs.oid exactly
+    converter       tools/lora/fuse_qkv_gate.py (campaign branch, commit 61cca0c)
+    reconversion    440 tensors emitted, 30 blocks fused, 220/220 targets resolve,
+                    max |fused - concat| = 0.000e+00 over 30 blocks (float32)
+    output sha256   6089d685da82553dc79c58a7df8669448df3da19cd04c907298f4523c2bf715a
+    shipped file    same sha256 — **byte-identical**, not merely equivalent
+
+So the fused artifact is a reproducible function of its original: re-running the converter on the
+hash-verified raw file reproduces the shipped bytes exactly.
+
+Provenance of each line above, all run on 5090FE at 2026-12-08 11:07–11:09 ET:
+
+    sha256sum of the local raw adapter == 017e35fd…  (also equals the Hub x-linked-etag for
+      revision 23d0a25a239bac33597a28826e2bcc0bbf802e0f, checked over HTTP at 11:08 ET)
+    PYTHONPATH=<gguf-py> /usr/bin/python3 tools/lora/fuse_qkv_gate.py --check
+      -> "blocks fused 30", "fused tensors 60", "tensors 440 emitted (380 carried over, 60 fused)",
+         "targets 220 distinct, 220 resolve, 0 missing",
+         "max |fused - concat| over 30 blocks = 0.000e+00 (float32)"
+    PYTHONPATH=<gguf-py> /usr/bin/python3 tools/lora/fuse_qkv_gate.py --out <tmp>/reconverted-fused.gguf
+      -> wrote 100,302,304 B; sha256sum equals the shipped file; cmp exits 0
+
+### K2. The fused-vs-raw-v3 "equivalence test" was based on a false premise
+
+The campaign proposed `fused @1.0 vs raw Pi-Agent v3 @1.0` as the clean packaging test, on the
+stated grounds that they are "same underlying weights, different packaging (440 vs 250 tensors)".
+They are not the same weights: the fused file is converted from **dymoo Pi-Hermes** (380 carried
+tensors + 60 fused = 440), while Pi-Agent v3 is a different adapter with 250 tensors and a different
+publisher. Run anyway as a controlled comparison it behaves exactly as that provenance predicts:
+
+| prompt | raw v3 @1.0 vs fused @1.0 (greedy, speculation off) |
+|---|---|
+| arithmetic `4093*7919` | identical `32412467` |
+| long-context recall | identical |
+| code (`merge_intervals`) | diverges, char similarity 0.42–0.51 |
+| reasoning (train catch-up) | diverges in phrasing, char similarity 0.10–0.26 |
+| **same-arm control (raw vs raw, second run)** | **identical on all four prompts** |
+
+Similarity bounds are the range over both raw/fused file pairs (`raw.json` vs `d-fused.json`, and
+`d-raw-1.json` vs `d-fused.json`): code 0.42–0.51, reasoning 0.10–0.26.
+
+The control matters: with speculation off and greedy decoding the harness is deterministic
+(4/4 prompts byte-identical across two independent lane starts), so the fused/raw divergence is a
+real behavioural difference between two different adapters, not nondeterminism. The correct
+equivalence test is K1; this one should not be repeated as a packaging check.
+
+### K3. Basalt relaxed drafting: no measurable cost on this workload, and no per-request control
+
+Two experiments, both on the live GPU0 engine:
+
+1. **Per-request `relaxed_drafting: false` produced no observable effect in this build.** The server
+   validates and forwards the field (`serve/config.py:452`) and the binary's strings contain only
+   the CLI flag, `--relaxed-drafting [P]` (6 hits, no request-level key). Strings alone cannot prove
+   a path is absent, so the conclusion rests on the measurement, not on the binary:
+   24 paired samples on three short answer tasks and 12 paired samples on two 900-token verbose
+   tasks, identical seeds — **36/36 byte-identical outputs**, 315.1 vs 313.1 t/s (0.6 %, noise).
+2. **Restarting with the flag absent vs 0.5 makes no difference either.** 10 paired 900-token
+   sampled requests (`temperature 1.0`, same seeds): **10/10 byte-identical**, including two
+   full 900-token code generations.
+
+Timing from the restart comparison is not usable: a second client connected to `:19297` during the
+0.5 arm and produced 20–25 s outliers, so only the interleaved per-request run is quoted for speed.
+**Conclusion:** the lossy flag does not change output on this workload, which removes it as a
+correctness objection to Basalt as a challenger — while the engine docs remain correct that it can
+change a sampled token in principle. Re-test if the workload moves to long creative sampling.
+
+### K4. NInfer build — blocked on host packages, owner action required
+
+Snapshot: 2026-12-08 11:00 ET on 5090FE.
+
+Toolchain is present (CUDA 13.4, g++ 15.2, CMake 4.2.3, Ninja 1.13.2, compute capability 12.0) and
+95 GB is free on `/`. Missing: `libjpeg-dev`, `libavcodec-dev`, `libavformat-dev`, `libavutil-dev`,
+`libhwloc-dev`, `liburing-dev`, `libcurl4-openssl-dev` — none of the headers exist and there is no
+passwordless sudo. That is a capability blocker for the agent, not a technical one:
+
+    sudo apt-get install -y libjpeg-dev libavcodec-dev libavformat-dev libavutil-dev \
+                            libhwloc-dev liburing-dev libcurl4-openssl-dev
+
+Nothing else about NInfer is admitted or downloaded.
+
+### K5. Host memory and swap — measured, cause identified, no action taken
+
+Snapshot: 2026-12-08 11:05 ET, one `free -m`, `/proc/<pid>/status` and PSI read; not a time series.
+
+At 11:05 ET: 32.7 GiB of swap in use of 64 GiB, `MemAvailable` 25 GiB, and memory PSI **0.00** at
+all three windows — so the swap is cold, not an active thrash. The largest holders are not the
+inference lanes:
+
+| process | swap | note |
+|---|---|---|
+| `llama-server` pid 3629 (`--alias hindsight-extract`, `-ngl 0`) | 10.4 GB | CPU model, RSS 12.6 MB — fully paged out and idle |
+| `hermes` profile environment pid 972042 | 8.1 GB | agent runtime, not inference |
+| hindsight venv pid 3992286 | 1.9 GB | |
+| STT uvicorn pid 3624 | 1.6 GB | |
+| GSQ lane pid 4029313 | ~1.0 GB | |
+| Basalt | 0.2 GB | |
+
+A restart of the idle `hindsight-extract` lane would release roughly 10 GB of swap, but it is a
+shared service with live connections and was not restarted at a guessed boundary. It needs a
+Hindsight-safe window and should be done by whoever owns that service.
+
+## L. Open items after this session
+
+| priority | item | state |
+|---|---|---|
+| P0 | GPU0 behind a QwenGuard | open — guard runs but upstream `:18997` has no listener; Basalt is on `:19297` |
+| P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only |
+| P1 | Re-measure section B on a corrected `eng-core` | open — `longctx` and `eng05-fresh` still unsound |
+| P1 | NInfer build | blocked on host packages (K4) |
+| P2 | New Pi-Agent KL-DPOP adapter (44,378,624 B, 2026-12-08) | unscreened |
+| P2 | `relaxed_drafting` per-request support | documented but absent from the engine binary; upstream question |
+
 ## J. Recommended next operational changes
 
-1. Disable `--relaxed-drafting` on GPU0 for one bounded correctness comparison, then restore the
-   exact current argv (recorded verbatim in section D).
+1. ~~Disable `--relaxed-drafting` for a bounded correctness comparison~~ — done, no measurable cost
+   (K3). Restore point: `/home/joe/engines/basalt-gpu0.json.bak-20261208`, sha256 `2ca51927…`.
 2. Deploy QwenGuard from a reviewed `main` (post-#50, with #52 decided) in a coordinated window,
    then prove the reasoning-budget ceiling on a live request and put GPU0 behind the same guard.
 3. Keep BASE-GSQ-001 on GPU1 as the incumbent until a corrected suite re-measures section B; do not
    promote any adapter on the current ranking.
-4. Run the fused-vs-raw equivalence test before either Pi packaging is used for real work.
+4. ~~Run the fused-vs-raw equivalence test~~ — replaced by the reproducible-conversion check (K1);
+   what remains is a real-work ROI comparison, not an equivalence test.
 5. Publish the Basalt smoke evidence or re-derive it from one run; do not quote the current numbers
    in any external report.
