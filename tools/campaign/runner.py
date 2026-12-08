@@ -294,6 +294,9 @@ def run_task(port, task, sampling, workdir=None):
         out["check_rc"] = p.returncode
         out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]
         out["accepted"] = p.returncode == 0
+        # where the graded text lives, so a disputed verdict can be re-graded from the record
+        # instead of argued about. That re-read is how the shared-workdir defect was found.
+        out["workdir"] = wd
     else:
         # no executable acceptance: correctness is unproven, not assumed
         out["accepted"] = None
