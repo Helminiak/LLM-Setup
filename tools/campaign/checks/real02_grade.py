@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 HIDDEN = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/REAL02/hidden/test_flow42_validate_hidden.py"
-EXPECTED = 12
+EXPECTED = 13
 
 
 def extract(text):

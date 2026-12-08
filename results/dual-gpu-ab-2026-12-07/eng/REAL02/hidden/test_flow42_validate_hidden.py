@@ -17,9 +17,11 @@ exit 0 if and only if ok is true. Codes: missing, type, enum, timestamp, sha256,
 The checks below are computed from the recorded corpus and from crafted violations, never by calling
 the candidate's own helpers.
 """
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,7 +30,7 @@ WS = os.environ.get("WORKER_WS", os.path.dirname(os.path.abspath(__file__)))
 FLOW = "/home/joe/.local/state/inference-research/qwen4-p0-20261206/flow42"
 REAL = os.path.join(FLOW, "FLOW42_EVENTS.jsonl")
 CANDIDATE = os.path.join(WS, "flow42_normalize.py")
-EXPECTED_CHECKS = 12
+EXPECTED_CHECKS = 13
 
 REQUIRED = ["type", "version", "state", "strength", "imbalance", "signal_ts", "origin_ts",
             "confirm_ts", "write_ts", "record_key", "settings_hash", "source_file",
@@ -123,6 +125,35 @@ def main():
         os.unlink(tmp)
     check("range.partial_family_allowed", rep3 is not None and rep3.get("problems") == []
           and p3.returncode == 0, str((rep3 or {}).get("problems"))[:100])
+
+    # ---- the existing normalisation must still work ------------------------
+    # A candidate can add a perfect validator and still break the module's real job. One did: it
+    # removed main() and `python3 flow42_normalize.py <evidence> <out>` died with NameError. The
+    # validator assertions alone would have certified it.
+    gold_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "normalisation_golden.json")
+    gold = json.load(open(gold_path))["files"] if os.path.exists(gold_path) else {}
+    evidence = os.path.expanduser("~/.hermes/profiles/hermes-supervisor/cache/flow42-evidence")
+    outdir = tempfile.mkdtemp(prefix="real02-norm-")
+    try:
+        pn = subprocess.run([sys.executable, CANDIDATE, evidence, outdir], capture_output=True,
+                            text=True, timeout=900,
+                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+        same, detail = pn.returncode == 0, f"rc={pn.returncode}"
+        if same:
+            for name, want in gold.items():
+                got_path = os.path.join(outdir, name)
+                got = (hashlib.sha256(open(got_path, "rb").read()).hexdigest()
+                       if os.path.exists(got_path) else "MISSING")
+                if got != want:
+                    same, detail = False, f"{name} differs" if got != "MISSING" else f"{name} missing"
+                    break
+            else:
+                detail = f"{len(gold)} outputs reproduced"
+        if not same and pn.returncode != 0:
+            detail += " | " + (pn.stderr.strip().splitlines() or [""])[-1][:90]
+    finally:
+        shutil.rmtree(outdir, ignore_errors=True)
+    check("normalisation.unchanged", same, detail)
 
     print()
     passed = sum(1 for _, ok, _ in results if ok)
