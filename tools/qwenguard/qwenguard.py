@@ -142,7 +142,8 @@ def basalt_no_count_note(props):
 
 def no_count_record(why, props=None):
     """Record fields for a request the guard forwards without a count. Never claims a precision or a budget."""
-    rec = {"count_precision": "none", "reasoning_budget_enforced": False}
+    rec = {"count_precision": "none", "reasoning_budget_enforced": False,
+           "budget_outcome": "unenforced"}
     if isinstance(why, NoCountMechanism):
         rec["count_status"] = "no_mechanism"
         note = basalt_no_count_note(props)
@@ -156,12 +157,18 @@ def no_count_record(why, props=None):
 
 
 def count_prompt_tokens(body):
-    """Exact prompt token count via the worker's own chat-completions counter.
+    """Prompt token count as computed by the upstream worker's own chat-template counter.
 
-    Uses POST /v1/chat/completions/input_tokens: the server applies the real chat
-    template and counts messages + tools + template kwargs exactly as generation will.
-    Avoids the template/tokenize mismatch of rendering the prompt ourselves.
-    Verified against this build: returns 2310 where usage.prompt_tokens was 2310.
+    Uses POST /v1/chat/completions/input_tokens: the server applies its real chat
+    template and counts messages + tools + template kwargs as generation will. This
+    avoids the template/tokenize mismatch of rendering the prompt ourselves.
+
+    Scope, stated precisely: the count is exact *with respect to that upstream*, and the
+    record labels it `upstream_chat_template_count` rather than `exact`, because the guard
+    cannot verify that an arbitrary upstream implements the template the same way. Verified
+    against the llama.cpp build used on :18999 (2310 returned where usage.prompt_tokens was
+    2310); it is NOT verified for any upstream without that endpoint — Basalt exposes none,
+    which is recorded as `no_mechanism`, never as a count.
     """
     # Forward EVERY template-affecting field, not a hand-picked subset: omitting one
     # (e.g. reasoning_effort) makes the count disagree with what generation will see.
@@ -886,9 +893,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._finish("passthrough_no_count", base, None, fin)
             return
 
+        # reasoning_budget_enforced is set per outcome below: it means "a budget was
+        # computed and sent upstream", not "the guard did something to this request".
         base.update({"prompt_tokens": prompt_tokens, "ctx": ctx, "count_status": "counted",
-                     "count_precision": COUNT_PRECISION_UPSTREAM,
-                     "reasoning_budget_enforced": True})
+                     "count_precision": COUNT_PRECISION_UPSTREAM})
         res = _alloc.allocate(ctx, prompt_tokens, requested, bool(body.get("tools")),
                               reserve_answer=RESERVE_ANSWER, reserve_toolcall=RESERVE_TOOLCALL,
                               min_reasoning=MIN_VIABLE, max_reasoning=MAX_REASONING,
@@ -896,13 +904,19 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               client_max_tokens=body.get("max_tokens"))
 
         if not res.get("ok"):
+            # Rejecting is enforcement of the guard's limit, but NO budget was sent
+            # upstream: say so explicitly instead of inheriting a "true" from the counted path.
             log_record({**base, "action": "reject", "detail": res.get("detail"),
+                        "reasoning_budget_enforced": False,
+                        "budget_outcome": "rejected_by_guard",
                         "incomplete": None})
             self._send(413, {"error": {"type": "insufficient_context",
                                        "message": res.get("detail"),
                                        "hint": "compact or checkpoint the session before continuing"}})
             return
 
+        base["reasoning_budget_enforced"] = True
+        base["budget_outcome"] = "allocated"
         body["reasoning_budget_tokens"] = res["reasoning_budget"]
         body["max_tokens"] = res["max_tokens"]
         fin = self._safe_forward(_serialise(body), streaming)

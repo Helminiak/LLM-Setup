@@ -53,7 +53,7 @@ def request_body(**extra):
     return b
 
 
-def run_handler(post, props=None, body=None):
+def run_handler(post, props=None, body=None, require_forward=True):
     """post: a return value (dict) or an exception to raise from the counter call."""
     body = request_body() if body is None else body
     raw = json.dumps(body).encode()
@@ -84,8 +84,10 @@ def run_handler(post, props=None, body=None):
          mock.patch.object(qg.Handler, "_safe_forward", fake_forward), \
          mock.patch.object(qg, "log_record", records.append):
         h.do_POST()
-    assert len(records) == 1 and len(forwarded) == 1, (records, forwarded)
-    return records[0], forwarded[0], posted, props_calls
+    assert len(records) == 1, (records, forwarded)
+    if require_forward:
+        assert len(forwarded) == 1, (records, forwarded)
+    return records[0], (forwarded[0] if forwarded else {}), posted, props_calls
 
 
 class ExactCountPath(unittest.TestCase):
@@ -104,6 +106,10 @@ class ExactCountPath(unittest.TestCase):
         self.assertIs(self.rec["reasoning_budget_enforced"], True)
         self.assertIn(self.rec["action"], ("pass", "clamp"))
         self.assertNotIn("count_reason", self.rec)
+
+    def test_allocated_budget_names_its_outcome(self):
+        # A reader must be able to tell "a budget was computed and sent" from any other state.
+        self.assertEqual(self.rec.get("budget_outcome"), "allocated")
 
     def test_budget_is_injected_and_fits_the_window(self):
         self.assertIsInstance(self.sent["reasoning_budget_tokens"], int)
@@ -255,3 +261,19 @@ class BasaltNote(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class RejectedBudget(unittest.TestCase):
+    """A request the guard refuses must not claim it enforced a budget upstream."""
+
+    def test_reject_records_false_and_names_the_outcome(self):
+        b = request_body()
+        b["max_tokens"] = 32          # below the guard's minimum answer space -> 413
+        sent_status = []
+        with mock.patch.object(qg.Handler, "_send",
+                               lambda self, code, payload: sent_status.append(code)):
+            rec, sent, _, _ = run_handler({"input_tokens": 2310}, body=b, require_forward=False)
+        self.assertEqual(sent_status, [413])
+        self.assertEqual(rec["action"], "reject")
+        self.assertIs(rec["reasoning_budget_enforced"], False)
+        self.assertEqual(rec.get("budget_outcome"), "rejected_by_guard")
+        self.assertEqual(sent, {}, "nothing is forwarded when the guard refuses")

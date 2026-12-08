@@ -26,7 +26,11 @@ records `incomplete` explicitly. Verified live: a deliberately constrained run r
 `finish=length`, 8 chars of content, and the guard logged
 `{"finish_reason":"length","completion_tokens":64,"incomplete":true}`.
 
-Everything else is proxied unchanged. It never reconfigures or restarts the server.
+Everything else is proxied with one exception worth naming: every chat body is **sanitised** before forwarding
+(template-escape neutralisation, so `<|im_end|>` arrives as `<\|im_end\|>` and does not get re-interpreted
+upstream). Sanitisation predates the counting work and applies on every path, so "forwarded unchanged" is
+not literally true — say "forwarded with no added budget or cap" instead. The guard never reconfigures or
+restarts the server.
 
 ## CRITICAL semantic (verified empirically)
 `max_tokens` caps TOTAL generation, thinking included. Probe: `max_tokens=2048` on a hard task
