@@ -12,6 +12,8 @@ Transparent for everything else. Never restarts or reconfigures the server.
 """
 import http.server, json, socketserver, sys, threading, time, urllib.request, urllib.error, os
 
+import alloc as _alloc
+
 UPSTREAM = os.environ.get("QG_UPSTREAM", "http://127.0.0.1:18998")
 LISTEN_PORT = int(os.environ.get("QG_PORT", "19099"))
 METRICS = os.environ.get("QG_METRICS", "/home/joe/.local/state/inference-research/qwen4-p0-20261206/qwenguard.jsonl")
@@ -59,7 +61,8 @@ def log_record(rec):
 RESERVE_ANSWER = int(os.environ.get("QG_RESERVE_ANSWER", "8192"))
 RESERVE_TOOLCALL = int(os.environ.get("QG_RESERVE_TOOLCALL", "1024"))
 MIN_VIABLE = int(os.environ.get("QG_MIN_VIABLE", "256"))
-MAX_REASONING = int(os.environ.get("QG_MAX_REASONING", "16384"))
+# Default comes from alloc.MAX_REASONING: one authoritative policy value, env may override.
+MAX_REASONING = int(os.environ.get("QG_MAX_REASONING", str(_alloc.MAX_REASONING)))
 MIN_REASONING = int(os.environ.get("QG_MIN_REASONING", "256"))
 MAX_COMPLETION = (int(os.environ["QG_MAX_COMPLETION"])
                   if os.environ.get("QG_MAX_COMPLETION") else None)  # None = window is the only cap
@@ -522,7 +525,6 @@ def _stream_result(state):
     return (*_verdict(state), chars)
 
 
-import alloc as _alloc
 
 # Optional: when set, a payload the upstream REJECTS (4xx/5xx) is written here verbatim so the
 # rejected request can be inspected offline. Off by default; this is diagnostic, not a log of

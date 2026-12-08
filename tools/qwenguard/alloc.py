@@ -53,6 +53,16 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
                 or client_max_tokens <= 0:
             return {"ok": False, "detail": f"invalid client max_tokens {client_max_tokens!r}"}
 
+    # Same rule for a declared reasoning budget: absent (None) means "use the policy default";
+    # anything else must be a positive int. 0, negatives, True/False, floats and strings used
+    # to fall through to the UNBUDGETED branch and receive MAX_REASONING - a caller asking for
+    # zero thinking silently got the maximum. Reject them, as client_max_tokens is rejected.
+    if requested_reasoning is not None:
+        if not isinstance(requested_reasoning, int) or isinstance(requested_reasoning, bool) \
+                or requested_reasoning <= 0:
+            return {"ok": False,
+                    "detail": f"invalid client reasoning budget {requested_reasoning!r}"}
+
     max_tokens = window_cap if client_max_tokens is None else min(window_cap, client_max_tokens)
 
     # The answer reserve protects the reply from being starved by thinking. It is a
@@ -76,10 +86,8 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
     # makes "no artificial reasoning cap" false for every request that names its own budget
     # (owner directive 2026-12-07: completion 16384-24576 or higher when context permits).
     # The window ceiling remains the hard limit; MIN_REASONING is the floor.
-    client_budget = requested_reasoning if isinstance(requested_reasoning, int) \
-        and not isinstance(requested_reasoning, bool) and requested_reasoning > 0 else None
-    if client_budget is not None:
-        want = client_budget
+    if requested_reasoning is not None:      # validated above: a positive int
+        want = requested_reasoning
         cap = reasoning_ceiling
     else:
         want = max_reasoning
