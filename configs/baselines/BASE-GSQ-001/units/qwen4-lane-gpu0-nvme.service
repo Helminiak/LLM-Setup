@@ -1,0 +1,27 @@
+[Unit]
+Description=Qwen4 GPU0 lane (IQ4_XS + Q8 engram) — NVMe model storage
+Documentation=file:///home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/reports/STORAGE_MIGRATION_20261207.md
+After=network.target
+
+[Service]
+Type=simple
+Environment=CUDA_VISIBLE_DEVICES=0
+ExecStart=/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server \
+  -m /home/joe/models/uds-a/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
+  --ple /home/joe/models/uds-a/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf \
+  --mmproj /home/joe/models/uds-a/mmproj-F16.gguf \
+  --alias qwen4-iq4xs-q8engram-gpu0-qualification \
+  --host 127.0.0.1 --port 18997 \
+  -ngl 999 --device CUDA0 --split-mode none --ctx-size 131072 \
+  --cache-type-k f16 --cache-type-v f16 --flash-attn on --parallel 1 \
+  --batch-size 2048 --ubatch-size 512 --load-mode mmap --lazy-mode on \
+  -ot per_layer_token_embd=CPU --fit off --no-context-shift --jinja \
+  --reasoning-effort high --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
+  --image-min-tokens 1024
+Restart=on-failure
+RestartSec=5
+OOMScoreAdjust=100
+MemoryMax=infinity
+
+[Install]
+WantedBy=default.target

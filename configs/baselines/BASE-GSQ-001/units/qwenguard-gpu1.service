@@ -1,0 +1,18 @@
+[Unit]
+Description=QwenGuard allocation proxy — GPU1 lane (:19098 -> :18999)
+Documentation=file:///home/joe/LLM-Setup/tools/qwenguard/README.md
+After=network.target
+
+[Service]
+Type=simple
+Environment=QG_UPSTREAM=http://127.0.0.1:18999
+Environment=QG_PORT=19098
+Environment=QG_METRICS=/home/joe/.local/state/qwenguard/metrics-gpu1.jsonl
+ExecStartPre=/bin/mkdir -p /home/joe/.local/state/qwenguard
+ExecStart=/usr/bin/python3 /home/joe/LLM-Setup/tools/qwenguard/qwenguard.py
+Restart=always
+RestartSec=3
+MemoryMax=infinity
+
+[Install]
+WantedBy=default.target
