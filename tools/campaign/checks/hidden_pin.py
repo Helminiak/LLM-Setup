@@ -91,7 +91,11 @@ def verify(path):
         return False, f"{p} is a symlink; the suite must be the file whose digest is recorded"
     if not os.path.isfile(p):
         return False, f"{p} does not exist (restore it from origin/baseline/base-gsq-001)"
-    got = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    try:
+        with open(p, "rb") as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+    except OSError as e:
+        return False, f"{p} cannot be read ({e}); the digest cannot be verified"
     if got != entry:
         return False, (f"{rel} does not match its recorded digest "
                        f"(recorded {entry[:12]}, actual {got[:12]})")

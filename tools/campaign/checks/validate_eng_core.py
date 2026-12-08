@@ -127,8 +127,13 @@ def verify_manifest():
         digest, path = line.split(None, 1)
         manifest[path.strip()] = digest
     present = {p: d for p, d in manifest.items() if os.path.exists(os.path.join(ROOT, p))}
-    bad = [p for p, d in present.items()
-           if hashlib.sha256(open(os.path.join(ROOT, p), "rb").read()).hexdigest() != d]
+    def digest(p):
+        try:
+            with open(os.path.join(ROOT, p), "rb") as f:
+                return hashlib.sha256(f.read()).hexdigest()
+        except OSError:
+            return "unreadable"
+    bad = [p for p, d in present.items() if digest(p) != d]
     for path in bad:
         fail(f"hidden suite file does not match HIDDEN-SUITES.sha256: {path}")
     if not bad:
