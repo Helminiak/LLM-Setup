@@ -201,3 +201,30 @@ the classic LFS CDN and verifies `537fac73…` before promoting the file.
 Consequence for the campaign, independent of the outcome: **hash verification is mandatory for every
 artifact, and `curl` is not an acceptable fetch path for Xet-backed files.** A size-and-header check
 would have passed this file twice.
+
+### Resolution: verified, and the fetch path is now pinned
+
+`hf_hub_download(revision=c126cf07…)` with `HF_HUB_DISABLE_XET=1` produced the correct object:
+
+    21,760,487,616 B   sha256 537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e
+    GGUF v3, 1 tensor, split.count 2, split.no 1, split.tensors.count 912
+
+So the diagnosis is settled: two `curl` fetches of a Xet-backed blob produced size-correct,
+header-valid, content-wrong files (two different wrong hashes), while the classic LFS path produced
+the published object first time. The transfer was never the problem; the reconstruction path was.
+
+Two operational consequences, both applied:
+
+- **Fetch rule:** large artifacts come from `hf_hub_download` with `HF_HUB_DISABLE_XET=1`, pinned to
+  a commit, and are promoted only after the sha256 matches the advertised `lfs.oid`. `curl` is no
+  longer used for these repos.
+- **Storage:** the promoted file is a hardlink to the verified blob (link count 2), so it costs no
+  extra space and survives cache eviction. `shutil.move` on an `hf_hub_download` result moves the
+  *symlink*, not the bytes — that produced a dangling path for a moment and is worth remembering.
+
+exp-08-q8engram is unblocked. Its artifact gate now passes on all three files (model `8f6eca99…`,
+ple `537fac73…`, mmproj `93d26db1…`) and the arm proceeds to the next check, which is that the
+port is still held by the frozen qualification lane.
+
+Artifact ledger now reads: Q8 engram downloaded, **verified against the publisher hash**, 21.76 GB
+hardlinked, bad copy removed.
