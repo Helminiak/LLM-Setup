@@ -1029,3 +1029,76 @@ set; must not change accepted rate"), and I did **not** capture `/proc` resident
 The acceptance half of the claim is measured; the memory half is not, so the arm does not settle the engram
 residency question it was created for. Re-running with `VmRSS`/`VmSwap` sampled per request is the next step, not
 a new hypothesis.
+
+## N. Post-reboot reconciliation — 2026-12-08 18:00–18:40 ET
+
+The workstation rebooted at ~17:13. This section records what survived, what was rebuilt, and what the
+reconciliation proved. Nothing completed before the reboot was restarted.
+
+### N1. Lanes and guards, as found
+| item | state on return | action |
+|---|---|---|
+| GPU0 Basalt `:19297` | active, `/health` ok, config `2ca51927622690bd…` | none needed |
+| GPU0 guard `:19097` | active → Basalt | **verified by live request**: `ROUTE-OK`, finish `stop`, pt 30 |
+| GPU1 GSQ `:18999` | **gone** (transient unit, laptop-style restart) | rebuilt as a persistent unit (N2) |
+| GPU1 guard `:19098` | active | verified by live request after the lane returned |
+| CPU `hindsight-extract` `:8091` | active (pid 8451), 3.0 GB resident, 0 % now | analysed, not changed (N4) |
+
+### N2. GPU1 lane rebuilt with the Pi-Agent v3 adapter, version-controlled
+`configs/baselines/BASE-GSQ-001/units/gsq-lane-gpu1-pi-v3.service` — the baseline argv plus
+`--lora /home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf`, `MemoryMax=16G`, `CUDA_VISIBLE_DEVICES=1`.
+Installed, `daemon-reload`, `start` → active; `/props` reports `Qwen4-35B-A3B-GSQ-RCO-IQ3_S…` with `n_ctx 262144`.
+The lane was already serving work within a minute of coming up (178 requests logged in the first 12 minutes), so
+the live qualification signal is being produced by real engineering, not by a benchmark.
+
+### N3. Live assignments found running (left alone)
+`dr100-engineering-control`: `t_4a2b91d4` BI8 order-gate inversion on the GPU1 worker (77 % GPU1) and
+`t_303d7ab0` BI9 host-refactor acceptance on the GPU0 worker. Two productive assignments, one per lane — which is
+why no campaign arm was started this hour: taking a lane would displace real engineering, and the owner's rule is
+explicit that both GPUs are not to be taken for benchmarking without authorization.
+
+### N4. CPU inference — answered conclusively, nothing changed
+Mechanism is the declared design, not drift: `hindsight.service` runs the primary leg
+(`HINDSIGHT_API_LLM_BASE_URL` = `https://mini-pc.taila85ffa.ts.net/v1`, `bonsai25-27b-pascal`, timeout 60 s) with a
+declared failover leg 1 (`…_LLM_1_BASE_URL` = `http://127.0.0.1:8091/v1`, `hindsight-extract`, timeout 900 s),
+strategy `{"mode":"failover","cooldown_seconds":60}` for **both** LLM and RETAIN scopes.
+
+Evidence it has actually failed over: `hindsight-api` (pid 8579) holds CLOSE-WAIT sockets to `127.0.0.1:8091`
+created after this boot, and the pre-reboot journal carries repeated
+`slow llm call: scope=retain_extract_facts, model=openai/bonsai2…` lines around the batch_retain ops. Long
+retain-extraction calls exceeding the 60 s primary timeout fail over to the CPU leg, which then runs with a 900 s
+timeout — hence sustained CPU duty with an idle GPU fleet.
+
+Primary is healthy, so the CPU leg is not being used for trivial reasons: a 511-prompt/200-completion extraction
+took **9.6 s** (20.8 t/s) with hindsight's own key, and `/v1/models` returns 200 listing `bonsai25-27b-pascal`.
+An unauthenticated probe returns 401 — that is auth enforcement, not an outage.
+
+Proposed reviewed change (not applied): raise the **retain** scope primary timeout from 60 s to ~180 s while
+leaving the fallback exactly where it is, so ordinary consolidation stops crossing the timeout. That is a config
+edit to the hindsight env file and needs to be reviewed and version-controlled before it is live; disabling the
+fallback is not the fix and was not done.
+
+### N5. Claude package 2 completed by running its own test (the reboot killed the prose, not the work)
+Claude's fused-adapter verification survived as `tools/lora/test_fused_equivalence.py` (557 lines) in an
+uncommitted worktree. Executed against the real artifacts:
+
+| check | result |
+|---|---|
+| source vs fused | 500/250 tensors, rank 32, alpha 64 → 440/220 tensors, ranks 32 + 64 |
+| recomputation of every module | **250 modules bit-exact, max_abs 0.000e+00, max_rel_fro 0.000e+00** |
+| folded scale | 60 fused modules: source scale 2.0 → artifact 1.0 |
+| identity cross-check | residual 7.4e-09 (noise floor) |
+| 14 negative controls (q/k swap, alpha=rank, transposes, head-group order, deinterleaved q/gate) | all FAIL as required |
+| suite | `Ran 7 tests in 48.583s — OK` |
+
+So the fused artifact `6089d685…` **is** the correct conversion of `017e35fd…`, proven independently and
+reproducibly. That is the condition the owner set for testing fused Pi-Hermes 0.5, and it is now satisfied.
+PR #65 carries the test and the evidence log.
+
+### N6. Claude package 1 hardened against Codex's three findings (PR #64)
+`reasoning_budget_enforced` is now set per outcome rather than before allocation, with `budget_outcome` ∈
+`allocated` / `rejected_by_guard` / `unenforced` — a 413 records `false` + `rejected_by_guard` because no budget
+went upstream. The `count_prompt_tokens` docstring no longer says "exact"; it names the llama.cpp build it was
+verified on and states that Basalt is recorded as `no_mechanism`, never as a count. The README stops claiming
+byte-identical forwarding and names the sanitiser. **156 tests OK (skipped=1)** in the real environment; per-file
+loop clean. Codex's 148-with-5-socket-errors result was its sandbox.
