@@ -17,6 +17,9 @@ import sys
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
 HIDDEN = os.path.join(_ROOT, "results", "dual-gpu-ab-2026-12-07", "eng", "REAL04", "hidden", "test_registry_validate_hidden.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hidden_pin  # noqa: E402
+HIDDEN = hidden_pin.require(HIDDEN)
 EXPECTED = 13
 
 

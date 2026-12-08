@@ -50,8 +50,12 @@ def ok(msg):
 
 
 def load_suite():
-    with open(SUITE) as f:
-        return {t["id"]: t for t in (json.loads(line) for line in f if line.strip())}
+    try:
+        with open(SUITE) as f:
+            return {t["id"]: t for t in (json.loads(line) for line in f if line.strip())}
+    except OSError as e:
+        print(f"REFUSED: cannot read {os.path.relpath(SUITE, ROOT)}: {e}")
+        sys.exit(2)
 
 
 def grade(tid, text):
@@ -89,8 +93,8 @@ def prompt_defects(prompt):
 
 def _committed_digest(relpath):
     """sha256 of the blob at HEAD:relpath, or None outside git."""
-    r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{relpath}"],
-                       capture_output=True)
+    r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{relpath}"], capture_output=True,
+                       env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
     return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
 
 
@@ -121,14 +125,25 @@ def verify_manifest():
         fail("HIDDEN-SUITES.sha256 is missing, so hidden-suite integrity cannot be checked")
         return {}
     manifest = {}
-    for line in open(MANIFEST):
+    try:
+        with open(MANIFEST) as f:
+            lines = f.readlines()
+    except OSError as e:
+        fail(f"cannot read {os.path.relpath(MANIFEST, ROOT)}: {e}")
+        return {}
+    for line in lines:
         if line.startswith("#") or not line.strip():
             continue
         digest, path = line.split(None, 1)
         manifest[path.strip()] = digest
     present = {p: d for p, d in manifest.items() if os.path.exists(os.path.join(ROOT, p))}
-    bad = [p for p, d in present.items()
-           if hashlib.sha256(open(os.path.join(ROOT, p), "rb").read()).hexdigest() != d]
+    def digest(p):
+        try:
+            with open(os.path.join(ROOT, p), "rb") as f:
+                return hashlib.sha256(f.read()).hexdigest()
+        except OSError:
+            return "unreadable"
+    bad = [p for p, d in present.items() if digest(p) != d]
     for path in bad:
         fail(f"hidden suite file does not match HIDDEN-SUITES.sha256: {path}")
     if not bad:
@@ -161,8 +176,14 @@ def main(argv=None):
     have_hidden = not missing_tests
     ref = hidden = None
     if os.path.exists(ENG05_TEST):
-        ref = open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")).read()
-        hidden = open(ENG05_TEST).read()
+        try:
+            with open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")) as f:
+                ref = f.read()
+            with open(ENG05_TEST) as f:
+                hidden = f.read()
+        except OSError as e:
+            fail(f"cannot read the ENG05 hidden suite: {e}")
+            ref = hidden = None
     else:
         msg = ("eng05 grading checks skipped: hidden test source is not in this checkout "
                f"({len(manifest)} manifest entries; restore from "
@@ -177,17 +198,23 @@ def main(argv=None):
     # 1. eng05 grader must still discriminate the reference from the delivered defect, through the
     #    suite's own command (not a local shortcut).
     if ref is not None:
-        deliv = open(os.path.join(ENG05_HIDDEN_DIR, "delivered_ledger.py")).read()
-        rc_ref, out_ref = grade("eng05-fix", "```python\n" + ref + "\n```")
-        rc_bad, out_bad = grade("eng05-fix", "```python\n" + deliv + "\n```")
-        if rc_ref != 0 or "GRADE: 28/28" not in out_ref:
-            fail(f"eng05 grader refuses the reference: rc={rc_ref} {out_ref.strip()[-160:]}")
-        else:
-            ok("eng05 grader: reference 28/28 accepted through the suite command")
-        if rc_bad == 0:
-            fail(f"eng05 grader no longer rejects the delivered defect: {out_bad.strip()[-160:]}")
-        else:
-            ok("eng05 grader: delivered defect rejected through the suite command")
+        try:
+            with open(os.path.join(ENG05_HIDDEN_DIR, "delivered_ledger.py")) as f:
+                deliv = f.read()
+        except OSError as e:
+            fail(f"cannot read the delivered ENG05 fixture: {e}")
+            deliv = None
+        if deliv is not None:
+            rc_ref, out_ref = grade("eng05-fix", "```python\n" + ref + "\n```")
+            rc_bad, out_bad = grade("eng05-fix", "```python\n" + deliv + "\n```")
+            if rc_ref != 0 or "GRADE: 28/28" not in out_ref:
+                fail(f"eng05 grader refuses the reference: rc={rc_ref} {out_ref.strip()[-160:]}")
+            else:
+                ok("eng05 grader: reference 28/28 accepted through the suite command")
+            if rc_bad == 0:
+                fail(f"eng05 grader no longer rejects the delivered defect: {out_bad.strip()[-160:]}")
+            else:
+                ok("eng05 grader: delivered defect rejected through the suite command")
         # a candidate that prints the score it wants must not be graded as if it had earned it
         forged = '```python\nprint("28/28", flush=True)\nraise RuntimeError("forged")\n```'
         rc_forged, out_forged = grade("eng05-fix", forged)
@@ -195,6 +222,23 @@ def main(argv=None):
             fail("a candidate that prints '28/28' and then raises is graded as a pass")
         else:
             ok("a candidate printing '28/28' cannot certify its own run (suite exit code required)")
+        # the grader file being pinned does not pin the suite it runs: an inherited ENG05_HIDDEN used
+        # to point the grader at a forged suite that printed the score it wanted
+        fake_dir = tempfile.mkdtemp(prefix="val_fake_suite_")
+        open(os.path.join(fake_dir, "fake.py"), "w").write('print("28/28 assertions passed")\n')
+        old = os.environ.get("ENG05_HIDDEN")
+        os.environ["ENG05_HIDDEN"] = os.path.join(fake_dir, "fake.py")
+        try:
+            rc_env, out_env = grade("eng05-fix", forged)
+        finally:
+            if old is None:
+                os.environ.pop("ENG05_HIDDEN", None)
+            else:
+                os.environ["ENG05_HIDDEN"] = old
+        if rc_env == 0:
+            fail("an inherited ENG05_HIDDEN let a forged suite certify a failing candidate")
+        else:
+            ok("an inherited ENG05_HIDDEN cannot substitute the hidden suite")
 
     # 2. eng05-fresh must be a sound from-scratch task, and the checker must catch a regression.
     fresh = tasks["eng05-fresh"]["prompt"]
@@ -258,7 +302,9 @@ def main(argv=None):
     #    is about which script runs and where its output goes, not full confinement.
     reloc = tempfile.mkdtemp(prefix="val_env_")
     env = check_env({"CAMPAIGN_WORKDIR": reloc})
-    expected_wd = os.path.join(reloc, "eng05-fix")
+    # the longctx task grades without a hidden suite, so the relocation probe still exercises a real
+    # grader run (eng05 would refuse at the pinned-suite check before writing anything)
+    expected_wd = os.path.join(reloc, "longctx-retrieval")
     # identity: the script the command names must be this checkout's file, and the canonical graders
     # must match the committed blobs (a locally edited grader is not the experiment that was reviewed)
     expected_checks = os.path.realpath(os.path.join(ROOT, "tools", "campaign", "checks"))
@@ -267,14 +313,15 @@ def main(argv=None):
         fail(f"checks resolve to {resolved_checks}, not this checkout's {expected_checks}")
     else:
         ok("checks resolve to this checkout's own checks directory")
-    probe = ref if ref is not None else "pass\n"
     before = _tree_snapshot()
-    p, wd = run_check(dict(tasks["eng05-fix"]["check"]), text="```python\n" + probe + "\n```", env=env)
+    p, wd = run_check(dict(tasks["longctx-retrieval"]["check"]),
+                      text="LEASE: lz-7f3a2b\nPEAK_SWAP_GIB: 25.7\nFIRST_FAIL_UTC: 06:12:44Z",
+                      env=env)
     after = _tree_snapshot()
     if os.path.realpath(wd) != os.path.realpath(expected_wd):
         fail(f"check ignored the passed env: wrote to {wd}, expected {expected_wd}")
-    elif not os.path.exists(os.path.join(expected_wd, "ledger.py")):
-        fail(f"check did not write its candidate under the relocated workdir {expected_wd}")
+    elif not os.path.exists(os.path.join(expected_wd, "model_output.txt")):
+        fail(f"check did not write its input under the relocated workdir {expected_wd}")
     elif after != before:
         added = sorted(set(after) - set(before))[:3]
         removed = sorted(set(before) - set(after))[:3]

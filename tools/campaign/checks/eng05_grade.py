@@ -12,12 +12,16 @@ import re
 import subprocess
 import sys
 
-# Resolve the hidden suite relative to this file so the grader works from any checkout, not only
-# the clone it was written in (ENG05_HIDDEN overrides for a relocated evidence tree).
+# Resolved from this file so the grader works from any checkout. No environment override: an
+# inherited ENG05_HIDDEN let a reviewer point the grader at a forged suite and score 28/28. The suite
+# is pinned by digest in HIDDEN-SUITES.sha256 and verified before it runs.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hidden_pin  # noqa: E402
+
 _DEFAULT_HIDDEN = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
     "results", "dual-gpu-ab-2026-12-07", "eng", "ENG05", "hidden", "test_ledger_hidden.py")
-HIDDEN = os.environ.get("ENG05_HIDDEN", _DEFAULT_HIDDEN)
+HIDDEN = hidden_pin.require(_DEFAULT_HIDDEN)
 EXPECTED = 28
 
 
