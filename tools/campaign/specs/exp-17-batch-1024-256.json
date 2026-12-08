@@ -1,0 +1,41 @@
+{
+ "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+ "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+ "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+ "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+ "alias": "exp-local",
+ "ctx": 262144,
+ "batch": 1024,
+ "ubatch": 256,
+ "cache_k": "f16",
+ "cache_v": "f16",
+ "spec_draft_n_max": 2,
+ "reasoning_effort": "xhigh",
+ "memory_max": "16G",
+ "suite": "${CAMPAIGN_ROOT}/tools/campaign/suites/eng-core.jsonl",
+ "repeats": 4,
+ "artifacts": {
+  "model": "8f6eca998b30c253",
+  "ple": "7acac59cc1bc60d7",
+  "mmproj": "93d26db1c905ea7f"
+ },
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "mode": "server",
+ "gpu": 0,
+ "port": 18997,
+ "id": "exp-17-batch-1024-256",
+ "lane": "gpu0",
+ "variable": "batch 1024 / ubatch 256",
+ "control": "BASE-GSQ-001",
+ "pre_registered_expectation": "lower prefill batch affects memory and prefill throughput only",
+ "rollback": {
+  "baseline": "BASE-GSQ-001",
+  "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+  "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+ }
+}

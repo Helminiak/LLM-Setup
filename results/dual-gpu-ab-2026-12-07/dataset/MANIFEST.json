@@ -1,0 +1,109 @@
+{
+ "note": "Accepted engineering solutions produced by local models on this host. HIDDEN ACCEPTANCE SUITES ARE DELIBERATELY EXCLUDED so this data can be used to train or tune without contaminating evaluation. Each task's spec is in reports/ENGINEERING_LEDGER_20261207.md and the wp/*_card.txt files.",
+ "entries": [
+  {
+   "task": "ENG01",
+   "model": "A-iq4xs-q8engram-gpu0",
+   "card_id": "t_9e2b5d9b",
+   "accepted": true,
+   "acceptance": "21/21 hidden",
+   "files": {
+    "liquidity.py": {
+     "bytes": 4388,
+     "sha256": "796fba63f53d10d0eb987947e9293957715d235e9a9919545ea08b7b13be13bc"
+    }
+   },
+   "hidden_suite": "wp/hidden/test_liquidity.py",
+   "split": "train_candidate",
+   "provenance": "local worker run under qwenguard 2026-12-07"
+  },
+  {
+   "task": "ENG01",
+   "model": "B-iq3s-gpu1",
+   "card_id": "t_a88070cd",
+   "accepted": true,
+   "acceptance": "21/21 hidden",
+   "files": {
+    "liquidity.py": {
+     "bytes": 3407,
+     "sha256": "1d8d1e895ef97e2e66ac7e7b8df85fa69695c475dccbe616e5a4faa6bae3a62f"
+    }
+   },
+   "hidden_suite": "wp/hidden/test_liquidity.py",
+   "split": "train_candidate",
+   "provenance": "local worker run under qwenguard 2026-12-07"
+  },
+  {
+   "task": "ENG02",
+   "model": "A-iq4xs-q8engram-gpu0",
+   "card_id": "t_07c0497d",
+   "accepted": true,
+   "acceptance": "17/17 hidden",
+   "files": {
+    "frame.py": {
+     "bytes": 5734,
+     "sha256": "d867049611f329ea9254d916072333c26baedc37a28e3d270aae4e659cd4a57d"
+    }
+   },
+   "hidden_suite": "wp/hidden/test_frame.py",
+   "split": "train_candidate",
+   "provenance": "local worker run under qwenguard 2026-12-07"
+  },
+  {
+   "task": "ENG02",
+   "model": "B-iq3s-gpu1",
+   "card_id": "t_64406c5a",
+   "accepted": true,
+   "acceptance": "17/17 hidden",
+   "files": {
+    "frame.py": {
+     "bytes": 3884,
+     "sha256": "ec2b0753198ea7c9479fb855629e3fdd64deccb520440b82084bbb614adcb63b"
+    }
+   },
+   "hidden_suite": "wp/hidden/test_frame.py",
+   "split": "train_candidate",
+   "provenance": "local worker run under qwenguard 2026-12-07"
+  },
+  {
+   "task": "ENG03",
+   "model": "A-iq4xs-q8engram-gpu0",
+   "card_id": "t_ce38071a",
+   "accepted": true,
+   "acceptance": "10/10 provided + 13/13 hidden",
+   "files": {
+    "interval_set.py": {
+     "bytes": 1131,
+     "sha256": "20364687c1e40cb55b93f9df7f5776efbf2dd581977b7a8148a0947c9277c00c"
+    },
+    "test_extra.py": {
+     "bytes": 2418,
+     "sha256": "f3a014fc23acb68cd281f02c0e96d7f6cfdc7018140f2bd2a90424b1fe42f716"
+    }
+   },
+   "hidden_suite": "wp/hidden/test_interval_hidden.py",
+   "split": "train_candidate",
+   "provenance": "local worker run under qwenguard 2026-12-07"
+  },
+  {
+   "task": "ENG03",
+   "model": "B-iq3s-gpu1",
+   "card_id": "t_a9d869cb",
+   "accepted": true,
+   "acceptance": "10/10 provided + 13/13 hidden",
+   "files": {
+    "interval_set.py": {
+     "bytes": 973,
+     "sha256": "2b768452b6fcb8b05bd5db1774a43663b3330235dd5fb0674d8dc27506d5904b"
+    },
+    "test_extra.py": {
+     "bytes": 1341,
+     "sha256": "da067f86b29eea2c05f7dca90e53d614dd26fa154c5f6cfbc6c396d437922ba4"
+    }
+   },
+   "hidden_suite": "wp/hidden/test_interval_hidden.py",
+   "split": "train_candidate",
+   "provenance": "local worker run under qwenguard 2026-12-07"
+  }
+ ]
+}

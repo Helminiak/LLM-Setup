@@ -1,0 +1,117 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "xhigh",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+  "repeats": 2,
+  "artifacts": {
+   "model": "8f6eca998b30c253",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 0,
+  "port": 18997,
+  "id": "exp-00-baseline",
+  "lane": "gpu0",
+  "variable": "nothing \u2014 the immutable reference run",
+  "control": "n/a",
+  "pre_registered_expectation": "establishes the noise floor every other arm must beat",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "mode": "server",
+ "repeats": 2,
+ "started": "2026-12-07T23:03:38-0500",
+ "summary": {
+  "arm": "exp-00-baseline",
+  "requests": 2,
+  "decided_attempts": 2,
+  "first_pass_of_decided": 0.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 0,
+  "attempted_acceptance": 2,
+  "first_pass_rate": 0.0,
+  "accepted_per_hour": 0.0,
+  "truncations": 0,
+  "median_wall_ms": 102637,
+  "completion_tokens": 23868,
+  "reasoning_tokens": 19486,
+  "reasoning_per_accepted": null,
+  "tokens_per_accepted": null
+ },
+ "distinct_outputs": 2,
+ "rows": [
+  {
+   "id": "real-04-registry-validator",
+   "wall_ms": 102637,
+   "ttft_ms": 511.957,
+   "decode_tps": 227.08872344674032,
+   "prefill_tps": 1453.2470500452187,
+   "completion_tokens": 23191,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 19422,
+   "reasoning_chars": 77688,
+   "finish_reason": "stop",
+   "text_sha256": "3cad436b90b40a26",
+   "chars": 17552,
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "",
+    "10/13 assertions passed",
+    "GRADE: 10/13 (required 13)"
+   ],
+   "accepted": false,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/exp-00-baseline/real-04-registry-validator/rep0",
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "real-04-registry-validator",
+   "wall_ms": 2773,
+   "ttft_ms": 45.556,
+   "decode_tps": 262.2718797211848,
+   "prefill_tps": 87.80402142418123,
+   "completion_tokens": 677,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 64,
+   "reasoning_chars": 254,
+   "finish_reason": "stop",
+   "text_sha256": "bd9905c982f3b4ac",
+   "chars": 1292,
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "",
+    "1/13 assertions passed",
+    "GRADE: 1/13 (required 13)"
+   ],
+   "accepted": false,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/exp-00-baseline/real-04-registry-validator/rep1",
+   "ok": true,
+   "repeat": 1
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "tag": "ab-prod",
+  "base": "http://127.0.0.1:18997",
+  "model": "qwen4-iq4xs-q8engram-gpu0-qualification",
+  "gpu": 0,
+  "suite_sha256": "c15631ecdaf432ea052d895c62395216c7dd6f0a42e33fb4394a1db41a6b7132",
+  "suite_wall_s": 219.2,
+  "cases": 17,
+  "passed": 17,
+  "peak_gpu_mib": {
+    "0": 24224,
+    "1": 19952
+  },
+  "peak_pss_mb": {
+    "3629": 5560,
+    "1452760": 4272,
+    "1605024": 7447
+  },
+  "peak_shared_mb": {
+    "3629": 3,
+    "1452760": 108,
+    "1605024": 108
+  },
+  "sampler_samples": 225,
+  "final": {
+    "gpu": {
+      "idx": 0,
+      "mem_mib": 24224,
+      "util": 0,
+      "pcie_gen": "5",
+      "pcie_width": "8"
+    },
+    "server_pss_kb": {
+      "3629": 5693854,
+      "1452760": 4371722,
+      "1605024": 5223309
+    },
+    "server_shared_kb": {
+      "3629": 2660,
+      "1452760": 110160,
+      "1605024": 110284
+    },
+    "server_private_dirty_kb": {
+      "3629": 3233080,
+      "1452760": 3961276,
+      "1605024": 3924932
+    },
+    "mem_available_b": 43309002752,
+    "swap_used_b": 30036934656,
+    "disk_read_b": 3766807073792,
+    "disk_written_b": 574475337728
+  }
+}

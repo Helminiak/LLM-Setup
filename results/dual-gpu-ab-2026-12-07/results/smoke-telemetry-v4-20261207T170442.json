@@ -1,0 +1,62 @@
+{
+ "label": "telemetry-v4",
+ "started": "2026-12-07T17:04:41-0500",
+ "lanes": [
+  19097,
+  19098
+ ],
+ "upstreams": [
+  18997,
+  18999
+ ],
+ "thresholds": {
+  "vram_mib_per_lane": 26000,
+  "mem_available_gib_min": 6.0,
+  "psi_full_avg10_max": 10.0,
+  "swap_growth_gib_max": 2.0,
+  "lane_pss_gib_max": 12.0
+ },
+ "mode": "telemetry-only",
+ "pre": {
+  "ts": 1796681081.8486822,
+  "mem_available_gib": 32.23,
+  "swap_used_gib": 25.68,
+  "psi": {
+   "some": 0.0,
+   "full": 0.0
+  },
+  "gpus": [
+   {
+    "index": 0,
+    "used_mib": 24094,
+    "util_pct": 0
+   },
+   {
+    "index": 1,
+    "used_mib": 25104,
+    "util_pct": 0
+   }
+  ],
+  "lanes": {
+   "18997": {
+    "port": 18997,
+    "pid": 2641667,
+    "rss_gib": 8.45,
+    "pss_gib": 8.44,
+    "shared_clean_gib": 0.01
+   },
+   "18999": {
+    "port": 18999,
+    "pid": 2926131,
+    "rss_gib": 9.12,
+    "pss_gib": 9.11,
+    "shared_clean_gib": 0.01
+   }
+  }
+ },
+ "health_pre": {
+  "19097": 200,
+  "19098": 200
+ },
+ "verdict": "TELEMETRY ONLY (no load issued)"
+}

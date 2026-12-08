@@ -1,0 +1,21 @@
+# SHA-256 of the hidden acceptance suites and their reference/delivered fixtures.
+#
+# The test sources are deliberately NOT committed to main. The graders run model-generated code on
+# this host, so every file in a checkout is readable by code under test; keeping the tests out of the
+# default branch removes the easy path without pretending it makes them secret (they also exist in
+# the history of branch baseline/base-gsq-001).
+#
+# To restore a grading checkout:
+#   git checkout baseline/base-gsq-001 -- results/dual-gpu-ab-2026-12-07/eng
+#   sha256sum -c results/dual-gpu-ab-2026-12-07/eng/HIDDEN-SUITES.sha256
+3d11e81f4bd2ca02a6b85bdef625dc5000dce9a282af6e3555e05f1a3d1bf986  results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/delivered_ledger.py
+458c85491b938da4f0d1fe5f72e439ddde389d411c2e1bfc2aadb9f104293c7e  results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/reference_ledger.py
+c10207c350f8a148ae83b7b0264f4fc1f0ef186599c30a57242945c00a3dd1df  results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py
+38c34b9664a9259b633b8aba1cd7c7440bca98d88ba875bb224318726afbc390  results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/reference_analyse.py
+1aef2ce52e6cda4fccca6a3a203d0bd07d0b7855b259c1fc282bd15ade755646  results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py
+a46053e601c385bf439c0b0d925403c615f013c0325e1970ddd1d9d37708c572  results/dual-gpu-ab-2026-12-07/eng/REAL02/hidden/reference_flow42.py
+a4a0748728c8ab78b72661724be43c94a8c04b90a4457ef5936465511bdd5df5  results/dual-gpu-ab-2026-12-07/eng/REAL02/hidden/test_flow42_validate_hidden.py
+6cbe41292c6f3e41b17e1f3d3bf7a490947b686fb70c84a6e65cd9c43e1fbced  results/dual-gpu-ab-2026-12-07/eng/REAL03/hidden/reference_absmap_parse.py
+ef89cb63c289d0ba39ba64c7c41b3e3426c5b9ba84a8f2a9d0262fb291e9760a  results/dual-gpu-ab-2026-12-07/eng/REAL03/hidden/test_flow42_parse_hidden.py
+7da2142f76bef2532590aff58a76c605bfefcc14947c38a5ca7d6a9fa30897d3  results/dual-gpu-ab-2026-12-07/eng/REAL04/hidden/reference_validate_registry.py
+8d4e16210890ab76bb54336e593b8c83ed215f413fa42b11244878e96bb8eef7  results/dual-gpu-ab-2026-12-07/eng/REAL04/hidden/test_registry_validate_hidden.py

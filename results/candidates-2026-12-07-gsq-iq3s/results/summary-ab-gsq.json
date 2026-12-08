@@ -1,0 +1,53 @@
+{
+  "tag": "ab-gsq",
+  "base": "http://127.0.0.1:18999",
+  "model": "gsq-iq3s-candidate",
+  "gpu": 1,
+  "suite_sha256": "c15631ecdaf432ea052d895c62395216c7dd6f0a42e33fb4394a1db41a6b7132",
+  "suite_wall_s": 202.4,
+  "cases": 17,
+  "passed": 16,
+  "peak_gpu_mib": {
+    "0": 24224,
+    "1": 19820
+  },
+  "peak_pss_mb": {
+    "3629": 5567,
+    "1452760": 4274,
+    "1605024": 8848
+  },
+  "peak_shared_mb": {
+    "3629": 3,
+    "1452760": 107,
+    "1605024": 108
+  },
+  "sampler_samples": 208,
+  "final": {
+    "gpu": {
+      "idx": 1,
+      "mem_mib": 19952,
+      "util": 0,
+      "pcie_gen": "5",
+      "pcie_width": "4"
+    },
+    "server_pss_kb": {
+      "3629": 5693854,
+      "1452760": 4371823,
+      "1605024": 7625126
+    },
+    "server_shared_kb": {
+      "3629": 2660,
+      "1452760": 110124,
+      "1605024": 110248
+    },
+    "server_private_dirty_kb": {
+      "3629": 3233080,
+      "1452760": 4061640,
+      "1605024": 3925080
+    },
+    "mem_available_b": 43210506240,
+    "swap_used_b": 29510041600,
+    "disk_read_b": 3762791564288,
+    "disk_written_b": 574475337728
+  }
+}
