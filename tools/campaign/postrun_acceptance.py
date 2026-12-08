@@ -162,11 +162,15 @@ def main():
         problems.append("no declared window in the lock file")
     if iv["declared"]:
         from datetime import datetime
-        end = datetime.fromisoformat(f"{iv['declared'][0][:10]}T{iv['declared'][1]}:00")
-        end_ts = end.timestamp()
+        try:
+            end = datetime.fromisoformat(f"{iv['declared'][0][:10]}T{iv['declared'][1]}:00")
+            end_ts = end.timestamp()
+        except ValueError as e:
+            problems.append(f"cannot parse the declared window {iv['declared']!r}: {e}")
+            end_ts = None
         if now < end_ts:
             problems.append(f"declared end {iv['declared'][1]} is still {int((end_ts-now)/60)} min away")
-        elif not iv["observed_end"] or iv["observed_end"] < end_ts - 5:
+        elif end_ts is not None and (not iv["observed_end"] or iv["observed_end"] < end_ts - 5):
             problems.append("journal stops before the declared end")
     if iv["requests"] == 0:
         problems.append("no requests in the journal")

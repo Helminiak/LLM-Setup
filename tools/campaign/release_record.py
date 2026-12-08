@@ -39,7 +39,18 @@ def sha256_path(p):
     return h.hexdigest()
 
 
-def latest_accepted():
+def latest_accepted(explicit=None):
+    if explicit:
+        try:
+            rec = json.load(open(explicit))
+        except Exception as e:
+            print(f"REFUSED: cannot read the acceptance named on the command line: {e}")
+            return None
+        if rec.get("verdict") != "ACCEPTED" or rec.get("problems"):
+            print(f"REFUSED: {explicit} is {rec.get('verdict')!r} with "
+                  f"{len(rec.get('problems') or [])} problem(s)")
+            return None
+        return (os.path.basename(explicit), explicit, rec)
     best = None
     for name in sorted(os.listdir(OUTDIR)):
         if not name.startswith("POSTRUN-ACCEPTANCE-"):
@@ -66,9 +77,10 @@ def pid_on(port):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--acceptance", help="exact post-run acceptance file to consume")
     a = ap.parse_args()
 
-    got = latest_accepted()
+    got = latest_accepted(a.acceptance)
     if not got:
         print("REFUSED: no ACCEPTED post-run acceptance record in", OUTDIR)
         print("         run tools/campaign/postrun_acceptance.py once the interval has ended")

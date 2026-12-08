@@ -25,6 +25,7 @@ Usage:
 import argparse
 import json
 import os
+import stat
 import subprocess
 import sys
 import time
@@ -51,14 +52,22 @@ def http_json(url, payload=None, timeout=180):
 
 
 def file_sha256(path):
-    """Content hash, cached by (size, mtime) so a 21 GB artifact is not rehashed every run."""
+    """Content hash, cached by (size, mtime, inode) so a 21 GB artifact is not rehashed every run.
+
+    The sidecar is only trusted when it is ours, a regular file, and not group/world writable: a
+    writable sidecar would let anything claim a digest without the bytes ever being read.
+    """
     side = path + ".sha256"
     st = os.stat(path)
     try:
-        with open(side, "r", encoding="utf-8") as f:
-            sz, mt, digest = f.read().split()
-        if int(sz) == st.st_size and int(mt) == int(st.st_mtime):
-            return digest
+        sst = os.lstat(side)
+        if (sst.st_uid == os.getuid() and stat.S_ISREG(sst.st_mode)
+                and not (sst.st_mode & 0o022)):
+            with open(side, "r", encoding="utf-8") as f:
+                sz, mt, ino, digest = f.read().split()
+            if (int(sz) == st.st_size and int(mt) == int(st.st_mtime)
+                    and int(ino) == st.st_ino):
+                return digest
     except Exception:
         pass
     import hashlib
@@ -68,8 +77,9 @@ def file_sha256(path):
             h.update(chunk)
     digest = h.hexdigest()
     try:
-        with open(side, "w") as f:
-            f.write(f"{st.st_size} {int(st.st_mtime)} {digest}\n")
+        fd = os.open(side, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(f"{st.st_size} {int(st.st_mtime)} {st.st_ino} {digest}\n")
     except OSError:
         pass
     return digest

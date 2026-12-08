@@ -25,9 +25,13 @@ if [ $RC -ne 0 ]; then
   exit 1
 fi
 say "acceptance accepted"
+# pin the exact file just produced: "newest ACCEPTED" could pick up an older pass if this one failed
+ACC_FILE=$(sed -n 's/^written //p' "$OUT" | tail -1)
+[ -n "$ACC_FILE" ] || { say "acceptance wrote no record path — stopping"; exit 1; }
+say "acceptance file: $ACC_FILE"
 
 say "acquiring released GPUs"
-if ! /usr/bin/python3 tools/campaign/release_record.py 2>&1 | tee -a "$LOG" | tail -8; then
+if ! /usr/bin/python3 tools/campaign/release_record.py --acceptance "$ACC_FILE" 2>&1 | tee -a "$LOG" | tail -8; then
   say "release refused — stopping, no dispatch"
   exit 1
 fi
