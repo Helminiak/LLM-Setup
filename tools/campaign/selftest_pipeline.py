@@ -148,15 +148,34 @@ def main():
     r2 = subprocess.run([sys.executable, "/home/joe/LLM-Setup/tools/campaign/compare.py",
                          "--pattern", "selftest-*"], capture_output=True, text=True)
     check("compare.py ranks the run", "selftest-stub-run" in r2.stdout, r2.stdout.splitlines()[0] if r2.stdout else "")
-    bad = dict(rec)
-    bad["spec"] = dict(rec["spec"], artifacts={"model": "deadbeefdeadbeef"})
+    # genuinely incomparable: two repeats instead of one, so the metric means something different.
+    # A different artifact is NOT incomparable — that is the treatment this campaign measures.
+    bad = json.loads(json.dumps(rec))
+    bad["spec"] = dict(rec["spec"], artifacts={"model": "deadbeefdeadbeef",
+                                               "ple": "deadbeefdeadbeef",
+                                               "mmproj": "deadbeefdeadbeef"})
+    bad["repeats"] = 2
     bad["summary"] = dict(rec["summary"], arm="selftest-incomparable")
     json.dump(bad, open(os.path.join(EXPERIMENTS, "selftest-incomparable.json"), "w"))
     r3 = subprocess.run([sys.executable, "/home/joe/LLM-Setup/tools/campaign/compare.py",
                          "--pattern", "selftest-*"], capture_output=True, text=True)
-    check("compare.py excludes a different-artifact run",
+    check("compare.py excludes a different-repeat run",
           "excluded from ranking" in r3.stdout and "selftest-incomparable" in r3.stdout,
           "listed separately" if "excluded" in r3.stdout else r3.stdout[-160:])
+    # and the treatment case must stay IN the ranking: two arms differing only in artifact
+    both = [rec, dict(json.loads(json.dumps(rec)),
+                      spec=dict(rec["spec"], artifacts={"model": "deadbeefdeadbeef",
+                                                        "ple": "deadbeefdeadbeef",
+                                                        "mmproj": "deadbeefdeadbeef"}),
+                      summary=dict(rec["summary"], arm="selftest-other-artifact"))]
+    for x in both:
+        json.dump(x, open(os.path.join(EXPERIMENTS, f"{x['summary']['arm']}.json"), "w"))
+    r4 = subprocess.run([sys.executable, "/home/joe/LLM-Setup/tools/campaign/compare.py",
+                         "--pattern", "selftest-*.json"], capture_output=True, text=True)
+    check("compare.py ranks arms that differ only in artifact",
+          "selftest-stub-run" in r4.stdout and "selftest-other-artifact" in r4.stdout
+          and "excluded" not in r4.stdout.split("comparable runs")[1].split("excluded")[0],
+          r4.stdout.splitlines()[0] if r4.stdout else "")
 
     srv.shutdown()
     print()

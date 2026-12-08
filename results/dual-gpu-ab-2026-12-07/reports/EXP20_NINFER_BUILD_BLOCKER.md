@@ -44,6 +44,20 @@ build succeeds, through `hf_hub_download` pinned to the manifest's revision with
 verified against the published sha256 — the same rule that caught two corrupt Q8 engram copies
 earlier today.
 
+## Provenance confirmed from two independent sources
+
+The runtime repository vendors its own model card manifest, and it agrees with the HuggingFace one
+byte for byte:
+
+    model-cards/Qwen4-35B-A3B-NInfer/artifact-manifest.json
+      bytes 34,205,684,228   sha256 7bc003cc38e087cd948caba1e297236577c14c076fbd853503aee3589530c072
+      container_version 3    components [text, vision, mtp, dflash2]
+
+Clone HEAD is `dc60e8e` ("chore(qwen4): update model card manifest and hash for 1207 MTP weights").
+That commit touched the manifest, and the artifact hash is the same one the HF repo publishes — so
+the MTP weight revision did not silently become a different artifact under a stable URL, which is
+the failure mode that bit the Q8 engram download earlier today.
+
 ## Status
 
 BLOCKED on system packages (capability), not on design, source, hash, provenance or hardware.
