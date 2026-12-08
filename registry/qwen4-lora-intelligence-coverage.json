@@ -1,26 +1,32 @@
 {
-  "date": "2026-12-07",
-  "observed_at": "2026-12-07T13:04:49Z",
-  "baseline": "2026-12-06 PR #39",
+  "date": "2026-12-08",
+  "observed_at": "2026-12-08T13:33:10Z",
+  "baseline": "2026-12-07",
   "coverage": {
-    "direct_ui_reported": 58,
-    "direct_ui_pages": 2,
-    "unique_visible": 58,
-    "previous": 36,
-    "newly_seen": 22,
+    "direct_ui_reported": 83,
+    "direct_ui_pages": 3,
+    "unique_visible": 83,
+    "retained_registry": 86,
+    "previous": 58,
+    "newly_seen": 28,
     "removed_confirmed": 0,
-    "card_assessed": 15,
-    "listing_only": 43,
-    "api": "inaccessible via web",
+    "not_seen_in_current_listing": 3,
+    "listing_only": 71,
+    "api": "inaccessible",
     "descendant_traversal": "incomplete",
     "complete": false
   },
-  "method": "Deduplicate repository IDs; preserve local receipt revision separately from latest upstream revision. Author hashes are claims, not downloaded verification. Scores are preliminary 30/25/25/10/10; unknowns penalized. Runtime gates override scores. No weights or execution.",
+  "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
+  "material_updates": [
+    "Pi-Agent v3 clean local n=24 receipt; prior contaminated comparison withdrawn",
+    "GDN-SAPO v1.1.1 same c15 hash, multiplicity correction weakens evidence",
+    "KVLink local preliminary receipt and follow-up dispatched"
+  ],
   "sources": [
     "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
-    "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B&p=1&sort=trending",
-    "https://github.com/Helminiak/LLM-Setup/issues/25",
-    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7475655611"
+    "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+    "https://huggingface.co/AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
+    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393"
   ],
-  "next": "Complete API pagination and descendant traversal; pin current revisions and artifact hashes; inspect 43 listing-only records. No runtime changes during endurance."
+  "next": "Inspect harness-hub cards when accessible; reconcile clean KVLink follow-up, pin hashes, complete descendants and incomplete metadata."
 }
