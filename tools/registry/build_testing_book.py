@@ -104,8 +104,13 @@ def make_row(record_path: str) -> dict:
                 estimate_sum += est
 
     summary_accepted = summary.get("accepted")
+    if not isinstance(summary_accepted, int) or isinstance(summary_accepted, bool):
+        raise ValueError(
+            "%s: summary.accepted=%r is not an integer; refusing to publish an unverifiable total"
+            % (record_path, summary_accepted)
+        )
     row_accepted = sum(slot["accepted"] for slot in per_task.values())
-    if isinstance(summary_accepted, int) and summary_accepted != row_accepted:
+    if summary_accepted != row_accepted:
         raise ValueError(
             "%s: summary accepted=%d disagrees with row total=%d; refusing to publish a row "
             "that contradicts its own evidence"
@@ -126,6 +131,7 @@ def make_row(record_path: str) -> dict:
         reasoning_source = "unavailable: no measured count and no estimate in the arm record"
         # A summary of 0 with no underlying per-row value is not a measurement of zero.
         reasoning_tokens = None
+    estimate_complete = bool(estimate_rows) and (measured_rows + estimate_rows) == len(rows)
 
     name = os.path.basename(record_path)
     known = KNOWN.get(name, {})
@@ -178,6 +184,7 @@ def make_row(record_path: str) -> dict:
         "completion_tokens": summary.get("completion_tokens"),
         "reasoning_tokens": reasoning_tokens,
         "reasoning_tokens_est_sum": estimate_sum or None,
+        "reasoning_tokens_complete": estimate_complete,
         "reasoning_tokens_source": reasoning_source,
         "reasoning_per_accepted": summary.get("reasoning_per_accepted"),
         "tokens_per_accepted": summary.get("tokens_per_accepted"),
@@ -185,6 +192,14 @@ def make_row(record_path: str) -> dict:
         "truncations": summary.get("truncations"),
         "per_task": dict(sorted(per_task.items())),
         "disposition": known.get("disposition", "TESTED"),
+        # qualifying=False marks evidence that cannot carry a promotion decision on its own:
+        # a partial repeat set, a single-task probe, or a record with no review behind it.
+        "qualifying": bool(
+            not known.get("caveats")
+            and isinstance(summary.get("attempted_acceptance"), int)
+            and summary["attempted_acceptance"] == len(rows)
+            and len(per_task) >= 3
+        ),
         "caveats": known.get("caveats", []) + DEFAULT_CAVEATS,
         "deployed": False,
         "unrecorded": unrecorded,

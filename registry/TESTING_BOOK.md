@@ -20,7 +20,15 @@ This book **extends** the existing registry system rather than replacing it:
         --out registry/testing-book.jsonl
 
 Every row carries `record_sha256`, so a book row can be tied to the arm record it came from, and
-every field the evidence does not carry is listed in `unrecorded` rather than guessed.
+every field the evidence does not carry is listed in `unrecorded` rather than guessed. Two fields
+carry the honesty of the row:
+
+- `reasoning_tokens_complete` — false when at least one request in the arm has neither a measured
+  count nor an estimate (30 of 33 rows are complete; `exp-01-pi-fused-s1.0` has 23/24 and is
+  labelled incomplete).
+- `qualifying` — false when the record cannot carry a promotion decision on its own: withdrawn or
+  duplicated runs, single-task probes, and partial repeat sets. 16 of 33 rows qualify; the other 17
+  are recorded for their evidence but cannot rank a candidate.
 
 ## Status vocabulary
 
@@ -57,9 +65,12 @@ benchmarks and research recommendations are never local qualification.
 
 ### A2. Daily LoRA intelligence, incorporated (PR #39 registry, 2026-12-08 revision)
 
-The daily registry lives on branch `research/qwen4-lora-intelligence` (PR #39, still open):
-`registry/qwen4-lora-intelligence.jsonl` (86 entries) plus
-`registry/qwen4-lora-intelligence-coverage.json`. Its own coverage statement is the important part:
+The daily registry lives on branch `research/qwen4-lora-intelligence` (PR #39, still open), read at
+exact commit `a96864e3ea0b2b60c5e8d4e142da72fca3142062` (2026-12-08T08:34-05:00, "Record Dec 8 LoRA
+inventory coverage and limitations"): `registry/qwen4-lora-intelligence.jsonl` (86 entries) plus
+`registry/qwen4-lora-intelligence-coverage.json`. Every figure in this subsection is from that commit;
+the previous commit on the branch carries 58 entries and scores Pi-Agent 67/`REQUALIFICATION_BLOCKED`,
+so the commit must be cited or the numbers are not reproducible. Its own coverage statement is the important part:
 
     direct_ui_reported 83, retained_registry 86, newly_seen 28, listing_only 71,
     api inaccessible, descendant_traversal incomplete, complete: false
@@ -147,10 +158,10 @@ What this supports:
   aggregate (15/24)** — recovered performance the raw adapter lost, at half scale.
 - **Fused s1.0 beats raw v3 s1.0 on throughput (99.97 vs 99.02 acc/h) at fewer accepted tasks
   (12 vs 14)**, and needs the fused-vs-raw equivalence test before either packaging is trusted.
-- **Reasoning effort is monotone in accuracy and strongly non-monotone in accepted-per-hour**: low
-  9/24 at 135.53 acc/h, high 11/24 at 78.83, xhigh 12/24 at 73.76. The low arm accepts the fewest
-  tasks yet returns accepted work more than twice as fast as xhigh, because it emits a fraction of
-  the reasoning tokens. No causal claim is made here beyond those measured rates.
+- **Reasoning effort and accepted-per-hour move in opposite directions**: accepted tasks rise with
+  effort, 9 → 11 → 12, while accepted tasks per hour fall monotonically, 135.53 → 78.83 → 73.76
+  (low/xhigh = 1.84×). The arms also differ in reasoning-token volume, but the records do not
+  isolate the cause of the rate difference, so none is asserted here.
 
 ## C. Engineering acceptance ledger (real work, not benchmark prompts)
 
@@ -164,9 +175,11 @@ Both lanes behind QwenGuard, acceptance by hidden suites the workers never saw, 
 | ENG04 | exact big-integer aggregation | 21/21 | 21/21 | 3,271 / 15,603 |
 | **total** | | **72/72** | **72/72** | 35,023 / 38,454 |
 
-The ledger is internally inconsistent on ENG01/GPU1: its first table says 8,699 generation tokens,
-its later totals use 8,757. The 51-token difference is recorded rather than silently reconciled —
-the turn record that would decide it is not in the repository.
+The ledger is internally inconsistent on ENG01/GPU1: its first table says 8,699 generation tokens
+(lines 28 and 30), its later totals use 8,757. The difference is 58 tokens, and the displayed total
+38,454 sums only with 8,757 — with 8,699 the rows sum to 38,396. Both totals are left as the ledger
+prints them and the total is **unresolved** until the turn record decides the value; that record is
+not in the repository.
 
 10 graded runs per model, 198 assertions each, 396 total, zero failures, zero corrective attempts.
 `WP01` lane audit 21 checks PASS. No accuracy ranking between the two; the only repeated difference
@@ -200,14 +213,16 @@ documented in the engine's own `docs/precision/qwen38-flash-next.md`: it changes
 emitted under sampling, and the KLD gate cannot see it.
 
 **Measured in service, 2026-12-08 10:35 ET** (from `journalctl --user -u basalt-gpu0.service`, the
-engine's own per-request lines, three consecutive requests):
+engine's own per-request lines; three requests selected from a five-line window, not consecutive —
+a 10:35:17 request sits between the second and third):
 
     pp=144491/143707c  0.1s   6287 t/s   tg=2229  413.7 t/s  acc=60%  ttft=0.1s
     pp=146760/146719c  0.1s        -     tg=449   463.2 t/s  acc=67%  ttft=0.1s
     pp=155622/147423c  0.6s  12698 t/s   tg=939   480.6 t/s  acc=63%  ttft=0.7s
 
-Decode **410–481 t/s** on real traffic, prefill **6,287–12,698 t/s** at ~145k-token prompts. That is
-the range this book treats as Basalt's operating envelope until a controlled run says otherwise.
+Decode **410–481 t/s** on real traffic, prefill **6,287–12,698 t/s** at ~145k-token prompts. That is a
+three-sample observation from live traffic, not an established operating envelope; a controlled run
+is what would make it one.
 
 Claimed smoke numbers (REAL-01 559 t/s 11/11, REAL-02 587 t/s 13/13, REAL-03 561 t/s 12/12, short
 generation 491 t/s, long-prompt prefill ≈28,000 t/s) are **not present in this repository or in any
@@ -222,6 +237,43 @@ Operational comparison (supervisor overnight fleet record, 2026-12-08 06:48 ET):
 mean 21.3 min**. The figures quoted in the directive (9 accepted / median 10.4 min vs 6 accepted /
 median 22.9 min) are an earlier snapshot of the same ledger and are **not reproducible from current
 records**; both mixes are different assignments, so no accuracy comparison can be drawn from either.
+
+## E2. QwenGuard deployment — done 2026-12-08 10:49 ET
+
+The two findings in section E were acted on. Both guards now execute merged `main`:
+
+    repo path      /home/joe/engines/llmsetup-main  (detached at 6c75807, PR #50 merge)
+    unit change    ExecStart -> /home/joe/engines/llmsetup-main/tools/qwenguard/qwenguard.py
+    rollback       ~/.config/systemd/user/qwenguard-gpu{0,1}.service.bak-20261208
+                   (both restored with `cp` + `systemctl --user daemon-reload`)
+    started        2026-12-08 10:49:46 ET, both units active
+    suite          137 tests, `python3 -I -m unittest discover` -> OK
+
+Live verification on the GPU1 lane (`:19098` -> `:18999`), three probes:
+
+    requested reasoning 32768, max_tokens 40000  -> 200, X-QG-Incomplete: false
+      metrics: reasoning_budget 31808 (window clamp), answer_space 8192, action clamp,
+               finish stop, content "BUDGET-OK"
+    max_tokens 10000, hard prompt                -> 200, X-QG-Incomplete: false
+      metrics: reasoning_budget 1808, answer_space 8192, completion 3977, finish stop
+    max_tokens 8400, prompt demanding 20k words  -> 200, X-QG-Incomplete: finish_reason=length
+      metrics: reasoning_budget 256, answer_space 8144, completion 8400, incomplete true
+
+So the ceiling claim (#50) and the truncation verdict (#46) are both live, in both states of the
+verdict. A request that cannot be given MIN_ANSWER space is refused before generation:
+
+    max_tokens 400 -> 413, action reject,
+      "no answer space: ctx=262144 prompt=41 max_tokens=400 reasoning=256 answer_space=144 min_answer=512"
+
+**PR #52 was closed, not merged.** Checked against `main`: `main` already derives
+`MAX_REASONING` from `alloc.MAX_REASONING`, already honours a client budget up to the window, and
+already **rejects** `0`/negative/boolean budgets that #52 treats as "absent" — merging it would have
+regressed main. Its tests are also already on main. Independent Codex review of #52's head reached
+the same conclusion from the opposite direction.
+
+Remaining gap, unchanged: **GPU0 still has no guard in front of Basalt.** `qwenguard-gpu0` is now
+running merged code but its upstream (`:18997`) has no listener; Basalt serves on `:19297` outside
+any guard.
 
 ## E. Production configuration reconciliation (2026-12-08 10:05 ET)
 
