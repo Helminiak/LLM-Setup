@@ -44,6 +44,9 @@ SRC = "/home/joe/models/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf
 BASE = "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf"
 FUSED = "attn_qkv_gate"
 PAIR = ("attn_qkv", "attn_gate")
+# rank doubles on fusion, alpha is file-global and must not change, so the fused B carries the
+# compensating factor. See the alpha note in fuse().
+STORED_FACTOR = 2.0
 
 
 def base_tensor_names(path):
@@ -102,6 +105,10 @@ def fuse(pairs, tensors):
         B = np.zeros((B_q.shape[0] + B_g.shape[0], rank * 2), dtype=B_q.dtype)
         B[:B_q.shape[0], :rank] = B_q
         B[B_q.shape[0]:, rank:] = B_g
+        # The file's alpha is global (src/llama-adapter.cpp:221), shared by every tensor in it, so
+        # alpha must stay at the source value or the 380 carried-over tensors change strength.
+        # Rank doubling alone would halve this block's scale instead, so fold the factor into B.
+        B *= STORED_FACTOR
         out[f"{blk}.{FUSED}.weight.lora_a"] = A
         out[f"{blk}.{FUSED}.weight.lora_b"] = B
     return out
@@ -114,9 +121,7 @@ def validate(pairs, tensors, fused, alpha_old, alpha_new):
     for blk, (qa, qb, ga, gb) in pairs.items():
         rank = tensors[qa].data.shape[0]
         s_old = alpha_old / rank
-        s_new = alpha_new / (rank * 2)
-        if abs(s_old - s_new) > 1e-6:
-            raise SystemExit(f"{blk}: scale changed {s_old} -> {s_new}; alpha must double with rank")
+        s_new = alpha_new / (rank * 2)   # the factor is already inside B, as the runtime sees it
         x = rng.standard_normal(tensors[qa].data.shape[1]).astype(np.float32)
         ref = np.concatenate([
             s_old * (tensors[qb].data.astype(np.float32) @ (tensors[qa].data.astype(np.float32) @ x)),
@@ -153,14 +158,17 @@ def main():
                          f"preserve per-tensor scale after fusion")
     rank_old = ranks.pop()
     rank_new = rank_old * 2
-    alpha_new = alpha_old * (rank_new / rank_old)   # preserve alpha/rank exactly
+    alpha_new = alpha_old            # file-global; changing it would rescale 380 other tensors
+    # fused effective scale = (alpha / rank_new) * STORED_FACTOR must equal alpha / rank_old
+    if abs((alpha_new / rank_new) * STORED_FACTOR - alpha_old / rank_old) > 1e-9:
+        raise SystemExit("REFUSING: stored factor does not restore the source scale")
 
     print(f"source        {os.path.basename(a.src)}")
     print(f"architecture  {arch}   alpha {alpha_old}")
     blocks = sorted(pairs, key=lambda b: int(b.split(".")[1]))
     print(f"blocks fused  {len(pairs)}  (blk {blocks[0]} .. {blocks[-1]})")
-    print(f"fused tensors {len(fused)}  (rank {rank_new}, alpha {alpha_new}, "
-          f"scale {alpha_new / rank_new:.3f})")
+    print(f"fused tensors {len(fused)}  (rank {rank_new}, alpha {alpha_new} unchanged, "
+          f"stored factor {STORED_FACTOR}, scale {(alpha_new / rank_new) * STORED_FACTOR:.3f})")
 
     # every target the converted file would carry must resolve in the base
     # validate the set that would actually be EMITTED: passthrough plus fused, excluding the
@@ -175,6 +183,10 @@ def main():
     for m in missing[:8]:
         print(f"  MISSING {m}")
 
+    # f16 can hold the doubled factor exactly (exponent shift) as long as it does not overflow
+    peak = max(float(np.abs(a).max()) for a in fused.values())
+    if peak * STORED_FACTOR > 60000:
+        raise SystemExit(f"REFUSING: peak |B| {peak:.0f} would overflow f16 after scaling")
     worst = validate(pairs, tensors, fused, alpha_old, alpha_new)
     print(f"equivalence   max |fused - concat| over {len(pairs)} blocks = {worst:.3e} (float32)")
 

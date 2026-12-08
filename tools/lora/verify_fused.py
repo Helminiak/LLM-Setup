@@ -49,8 +49,10 @@ def main():
     kf, tf = read(a.fused)
     kb, tb = read(a.base)
 
-    s_alpha, s_rank = float(ks["adapter.lora.alpha"]), None
+    s_alpha = float(ks["adapter.lora.alpha"])
     f_alpha = float(kf["adapter.lora.alpha"])
+    check("fused.alpha_unchanged", abs(f_alpha - s_alpha) < 1e-9,
+          f"{s_alpha} (file-global alpha must not change; 380 carried tensors share it)")
 
     # ---- metadata ---------------------------------------------------------
     check("fused.architecture", str(kf["general.architecture"]) == str(ks["general.architecture"]),
@@ -71,7 +73,7 @@ def main():
 
     # ---- per-block equivalence from the two files --------------------------
     rng = np.random.default_rng(20261207)
-    worst, blocks = 0.0, 0
+    worst, blocks, factors = 0.0, 0, []
     in_f = None
     for name in sorted(tf):
         if not name.endswith(f"{FUSED_MOD}.weight.lora_a"):
@@ -88,8 +90,6 @@ def main():
         s_new = f_alpha / A.shape[0]
         if in_f is None:
             in_f = A.shape[1]
-            check("fused.scale_preserved", abs(s_old - s_new) < 1e-6,
-                  f"alpha/rank {s_old:.4f} -> {s_new:.4f}")
             check("fused.rank_doubled", A.shape[0] == r_src * 2, f"{r_src} -> {A.shape[0]}")
             # block-diagonal means the qkv rows are blind to the gate rank-half and vice versa.
             # Asserted directly on the stored factors, not inferred from a product.
@@ -104,10 +104,22 @@ def main():
             s_old * (ts[gb].data.astype(np.float32) @ (ts[ga].data.astype(np.float32) @ x)),
         ])
         got = s_new * (B @ (A @ x))
-        worst = max(worst, float(np.abs(got - ref).max()))
+        # measure the factor the file actually applies instead of assuming it
+        k = float(got @ ref / (ref @ ref))
+        factors.append(k)
+        residual = float(np.abs(got - k * ref).max() / max(float(np.abs(ref).max()), 1e-12))
+        worst = max(worst, residual)
         blocks += 1
     check("fused.equivalence_all_blocks", worst < 1e-3,
-          f"{blocks} blocks, max |fused-concat| = {worst:.3e}")
+          f"{blocks} blocks, max relative residual = {worst:.3e}")
+    # k is the ratio of the fused delta to the source delta, both evaluated the way the runtime
+    # scales them (alpha/rank). k == 1.0 means the adapter's strength survived the conversion:
+    # rank doubled, alpha stayed global, and B carries the compensating factor.
+    want_k = 1.0
+    spread = max(factors) - min(factors) if factors else 1.0
+    check("fused.factor_uniform", spread < 1e-3, f"spread {spread:.2e} across {len(factors)} blocks")
+    check("fused.factor_value", factors and abs(factors[0] - want_k) < 1e-3,
+          f"measured {factors[0]:.6f}, expected {want_k}")
     check("fused.blocks_compared", blocks >= 30, f"{blocks} blocks")
 
     # ---- passthrough integrity -------------------------------------------
@@ -122,6 +134,12 @@ def main():
             bad.append(n)
     check("fused.passthrough_identical", not bad,
           f"{len(pass_names)} carried tensors, {len(bad)} differ")
+    # carried tensors share the file-global alpha; unchanged bytes means unchanged rank and
+    # therefore unchanged effective scale, which is the invariant the alpha choice protects
+    rank_changes = [n for n in pass_names if n.endswith("lora_a") and
+                    ts[n].data.shape != tf[n].data.shape]
+    check("fused.passthrough_scale_intact", not rank_changes,
+          f"{len(rank_changes)} carried lora_a tensors changed rank")
 
     print()
     if failures:
