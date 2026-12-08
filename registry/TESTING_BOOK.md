@@ -964,3 +964,32 @@ a task whose result keys are now actually named.
 
 No ranking is published from these two arms. The fused Pi-Hermes arm stays blocked on the independent numerical
 validation now running (M4/§4), and Q8 engram follows once the engram residency question is measurable.
+
+### M10. Basalt speculation depth — 4 / 8 / 12, warm, lane restored (GPU0 `:19297`)
+
+Method: for each depth, write `engine.spec`, restart `basalt-gpu0`, wait `/health`, **warm with a 24-token
+generation**, then measure one greedy 200-token generation and a 4-stream concurrent batch (greedy, 64 tokens,
+different lengths). Script: scratch `basalt_spec_sweep.py`; restore is in a `finally` block from the approved
+backup. Final state: config hash `2ca51927622690bd…` (**identical to approved**), unit `active`, `/health` ok.
+
+| depth | single 200-token decode | 4-stream aggregate | per-request spread |
+|---|---|---|---|
+| 4 | 337.7 t/s | 679.1 t/s | 183 / 225 / 338 / 284 |
+| **8 (current)** | **345.0 t/s** | **842.4 t/s** | 215 / 304 / 291 / 452 |
+| 12 | 341.6 t/s | 865.9 t/s | 216 / 335 / 318 / 497 |
+
+Findings, stated at the strength the data supports:
+
+1. **Single-stream decode is flat across 4–12** (337.7–345.0 t/s, a 2 % band). Speculation depth is not a
+   single-request lever on this model — the draft acceptance rate, not the depth budget, is the binding factor.
+2. **Depth 4 costs concurrency**: 679 vs 842 t/s aggregate (−19 %). Do not lower it.
+3. **Depth 12 is not a demonstrated gain**: +2.8 % aggregate over 8 is inside the observed spread (per-request
+   values range 216–497 within one arm), so it is indistinguishable. `engine.spec = 8` stays, which is also the
+   provisional operational setting in the owner baseline. No change is proposed on this evidence.
+4. The 4-stream metric is noisy because request lengths differ; any future depth decision needs a fixed-length
+   concurrency probe (same prompt, same `max_tokens`) and more than one repetition per depth. Recording that as a
+   method limitation rather than quoting 2.8 % as a result.
+
+Operational note: the third restart hit systemd's start-limit (`start attempted too often`). The correct recovery
+is `systemctl --user reset-failed basalt-gpu0` then `start`; the sweep now does this itself. A lane that looks
+"failed" after a rapid series of restarts is rate-limited, not broken.
