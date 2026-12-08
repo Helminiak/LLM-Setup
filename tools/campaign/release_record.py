@@ -122,9 +122,14 @@ def main():
     for unit in QUALIFICATION_UNITS:
         p = subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True, text=True)
         stop_rc[unit] = p.returncode
-    if any(rc != 0 for rc in stop_rc.values()):
+    # rc 5 is "no such unit": the lane was already stopped, which is release, not failure. The
+    # evidence below (port closed, unit inactive, MainPID 0) is what decides, not the exit code.
+    if any(rc not in (0, 5) for rc in stop_rc.values()):
         print(f"REFUSED: stop failed {stop_rc}; no record written, lock left in place")
         return 1
+    already = [u for u, rc in stop_rc.items() if rc == 5]
+    if already:
+        print(f"note: already absent before stop (treated as released): {already}")
     # give the ports a moment to close, then verify rather than assume
     time.sleep(6)
     released = []

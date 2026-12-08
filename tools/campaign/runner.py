@@ -189,8 +189,30 @@ def wait_health(port, timeout=900):
     raise Refused(f"lane on :{port} did not become healthy in {timeout}s")
 
 
-def stop_lane(unit):
-    subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True)
+def stop_lane(unit, port=None):
+    """Stop and VERIFY. A stop that leaves the process holding VRAM is a leak that looks like
+    success; the earlier version never checked."""
+    r = subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True, text=True)
+    pid = None
+    for _ in range(30):
+        st = subprocess.run(["systemctl", "--user", "is-active", unit],
+                            capture_output=True, text=True).stdout.strip()
+        if st in ("inactive", "failed"):
+            break
+        time.sleep(1)
+    if port:
+        out = subprocess.run(["ss", "-lntp"], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            if f":{port} " in line and "pid=" in line:
+                pid = int(line.split("pid=")[1].split(",")[0])
+    if pid:
+        # only the listener this run created, identified by the port it was given
+        subprocess.run(["kill", "-TERM", str(pid)], capture_output=True)
+        time.sleep(3)
+        if os.path.exists(f"/proc/{pid}"):
+            subprocess.run(["kill", "-KILL", str(pid)], capture_output=True)
+        print(f"WARNING: {unit} left a listener on :{port} (pid {pid}); terminated it")
+    return r.returncode
 
 
 def run_task(port, task, sampling):
@@ -217,7 +239,16 @@ def run_task(port, task, sampling):
     choice = (r.get("choices") or [{}])[0]
     usage = r.get("usage") or {}
     timings = r.get("timings") or {}
-    text = (choice.get("message") or {}).get("content") or ""
+    msg = choice.get("message") or {}
+    text = msg.get("content") or ""
+    # this server reports reasoning as message.reasoning_content; usage carries no reasoning
+    # breakdown. Record the raw size and a labelled estimate rather than a false zero.
+    reasoning = msg.get("reasoning_content") or ""
+    reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+    if reasoning_tokens is None and reasoning:
+        reasoning_tokens_est = max(1, round(len(reasoning) / 4))
+    else:
+        reasoning_tokens_est = reasoning_tokens
     out = {
         "id": task["id"],
         "wall_ms": int(wall),
@@ -225,7 +256,9 @@ def run_task(port, task, sampling):
         "decode_tps": timings.get("predicted_per_second"),
         "prefill_tps": timings.get("prompt_per_second"),
         "completion_tokens": usage.get("completion_tokens"),
-        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+        "reasoning_tokens": reasoning_tokens,
+        "reasoning_tokens_est": reasoning_tokens_est,
+        "reasoning_chars": len(reasoning),
         "finish_reason": choice.get("finish_reason"),
         "text_sha256": __import__("hashlib").sha256(text.encode()).hexdigest()[:16],
         "chars": len(text),
@@ -256,7 +289,9 @@ def summarise(rows, arm, elapsed_s=None):
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
     ct = [r.get("completion_tokens") or 0 for r in done]
-    rt = [r.get("reasoning_tokens") or 0 for r in done]
+    # prefer the server's own count; fall back to the labelled estimate
+    rt = [(r.get("reasoning_tokens") if r.get("reasoning_tokens") is not None
+           else (r.get("reasoning_tokens_est") or 0)) for r in done]
     # wall clock for the run, not just the sum of request times: grading and retries are part of
     # what an accepted task costs, and a fast stub would otherwise round the total to zero
     wall_s = elapsed_s if elapsed_s else sum(r["wall_ms"] for r in done) / 1000.0
@@ -289,7 +324,9 @@ def main():
     ap.add_argument("--suite")
     ap.add_argument("--endpoint")
     ap.add_argument("--mode", choices=("server", "request"))
-    ap.add_argument("--repeats", type=int, default=1)
+    ap.add_argument("--repeats", type=int, default=None,
+                    help="defaults to the spec's repeats: a run that ignores it is not the run "
+                         "the spec describes")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--allow-locked", action="store_true",
                     help="bypass the lock check (tests only; never for a real arm)")
@@ -298,6 +335,8 @@ def main():
         raise SystemExit("--spec is required")
     spec = json.load(open(a.spec))
     mode = a.mode or spec["mode"]
+    if a.repeats is None:
+        a.repeats = int(spec.get("repeats", 1))
     spec["mode"] = mode
 
     pre = None
@@ -351,7 +390,7 @@ def main():
                       f"ct={r.get('completion_tokens')}  {mark}")
     finally:
         if unit:
-            stop_lane(unit)
+            stop_lane(unit, spec["port"])
 
     out = {
         "spec": spec, "mode": mode, "repeats": a.repeats,

@@ -229,7 +229,11 @@ def main():
     }
     os.makedirs(OUTDIR, exist_ok=True)
     p = os.path.join(OUTDIR, f"POSTRUN-ACCEPTANCE-{time.strftime('%Y%m%dT%H%M%S')}.json")
-    json.dump(rec, open(p, "w"), indent=1)
+    # 0600: this file is what authorises lane mutation, so the guard refuses group/world-writable
+    # copies. Writing it 0664 and then failing the release was a self-inflicted deadlock.
+    fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(rec, f, indent=1)
     print(json.dumps({k: rec[k] for k in ("verdict", "problems")}, indent=1))
     print(f"interval: {iv['requests']} requests, {iv['failures']} failures, "
           f"{iv['observed_hours']} h observed, declared {iv['declared']}")

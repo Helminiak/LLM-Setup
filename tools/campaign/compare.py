@@ -34,17 +34,21 @@ def load_runs(pattern):
 
 
 def signature(run):
-    """What makes two runs comparable: the task set, the repeats, and the arm's own model+ple+adapter."""
-    spec = run.get("spec") or {}
-    suite = spec.get("suite")
+    """What makes two runs comparable: the same tasks, the same repeat count, the same token
+    budgets. Deliberately NOT the artifacts — a different engram, adapter or quantisation IS the
+    treatment. Including them would exclude exactly the comparisons the campaign exists to make.
+    Artifact identity is reported as a column instead, so a difference stays visible.
+    """
     tasks = sorted({row["id"] for row in run.get("rows", []) if "id" in row})
-    art = spec.get("artifacts") or {}
+    budgets = tuple(sorted({(row["id"], row.get("max_tokens")) for row in run.get("rows", [])
+                            if "id" in row}))
+    spec = run.get("spec") or {}
     return {
         "tasks": len(tasks),
         "task_hash": hash(tuple(tasks)),
         "repeats": run.get("repeats"),
-        "model": (art.get("model") or "")[:16],
-        "ple": (art.get("ple") or "")[:16],
+        "budgets": hash(budgets),
+        "suite": (spec.get("suite") or "").split("/")[-1],
     }
 
 
@@ -77,11 +81,13 @@ def main():
             "trunc": s.get("truncations"),
             "errors": s.get("errors"),
             "distinct": r.get("distinct_outputs"),
+            "engram": ((r.get("spec") or {}).get("artifacts") or {}).get("ple", "")[:8],
+            "adapter": "yes" if (r.get("spec") or {}).get("adapter") else "no",
         }
 
     comparable.sort(key=lambda r: (r["summary"].get("accepted_per_hour") or 0), reverse=True)
     cols = ["arm", "accepted", "attempted", "first_pass", "acc_per_h", "reason_per_acc",
-            "tokens_per_acc", "trunc", "errors", "distinct"]
+            "tokens_per_acc", "trunc", "errors", "distinct", "engram", "adapter"]
     print(f"comparable runs: {len(comparable)}")
     print("".join(f"{c:>16}" for c in cols))
     base = None

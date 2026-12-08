@@ -37,7 +37,7 @@ def main():
                    "correctness defect on out-of-order or boundary input. Find it, fix it, and "
                    "keep the public signatures unchanged. Output the complete corrected file in "
                    "one ```python block and nothing else.\n\n```python" + body + "\n```"),
-        "max_tokens": 6144,
+        "max_tokens": 8192,   # 6144 truncated a real run
         "check": grading("eng05-fix", "eng05_grade.py"),
     })
     tasks.append({
@@ -45,7 +45,7 @@ def main():
         "category": "specification-implementation",
         "prompt": (doc + "\n\nImplement this module from scratch. Output the complete file in one "
                    "```python block and nothing else."),
-        "max_tokens": 6144,
+        "max_tokens": 8192,
         "check": grading("eng05-fresh", "eng05_grade.py"),
     })
     tasks.append({
@@ -56,7 +56,7 @@ def main():
                    "last digit, in both directions, including for negative values. Return a float. "
                    "Do not use round() for the tie logic. Output only the code in one ```python "
                    "block."),
-        "max_tokens": 2048,
+        "max_tokens": 3072,   # 2048 truncated on both arms
         "check": grading("num-half-even", "numeric_check.py"),
     })
     tasks.append({
@@ -67,7 +67,7 @@ def main():
                    "newline, None rendered as null, and float 1.0 rendered as 1.0 (not 1). It must "
                    "raise ValueError if any record contains a key starting with an underscore. "
                    "Output only the code in one ```python block."),
-        "max_tokens": 2048,
+        "max_tokens": 3072,
         "check": {"workdir": workdir("serialize-contract"), "write": {"path": "model_output.txt"},
                   "cmd": f"python3 {CHECKS}/serialize_check.py .", "timeout": 300},
     })
