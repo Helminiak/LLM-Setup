@@ -14,7 +14,8 @@ Design rules learned from independent review (Codex, 2026-12-07):
 
 Usage:
     verify.py [port] [--rehash] [--pid PID]
-Exit: 0 PASS, 2 PARTIAL (artifact hashes not verified), 1 FAIL
+Exit: 0 PASS, 2 PARTIAL (artifact hashes not verified), 1 FAIL,
+      3 EXCEPTION (--allow-pid-mismatch waived binary identity; never a pass)
 """
 import argparse
 import hashlib
@@ -170,6 +171,26 @@ def cgroup_limits(pid):
 
 
 
+def mapped_ids(maps_text):
+    """Set of (major, minor, inode) actually mapped, parsed from /proc/<pid>/maps fields
+    `addr perms offset dev inode [path]`. A substring test on the inode number is wrong: inode
+    1234 is a substring of 12345, of addresses and offsets, and the same inode number recurs on
+    every filesystem."""
+    out = set()
+    for line in maps_text.splitlines():
+        f = line.split(None, 5)
+        if len(f) < 5:
+            continue
+        try:
+            maj, mnr = (int(x, 16) for x in f[3].split(":"))
+            ino = int(f[4])
+        except ValueError:
+            continue
+        if ino:
+            out.add((maj, mnr, ino))
+    return out
+
+
 def props(port):
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/props", timeout=8) as r:
@@ -188,6 +209,8 @@ def main():
     a = ap.parse_args()
 
     m = json.load(open(MANIFEST))
+    mode = next((x for x in m["runtime"].get("documented_modes", [])
+                 if x.get("port") == a.port), None)
     results = []   # (name, status, detail) status in PASS/FAIL/SKIP/WARN
 
     def chk(name, ok, detail=""):
@@ -251,11 +274,16 @@ def main():
 
         # device binding: both lanes run `--device CUDA0`, so the ONLY thing that separates
         # them is CUDA_VISIBLE_DEVICES. Checking argv alone cannot see it.
-        want_env = (m["runtime"].get("env") or {}).get("CUDA_VISIBLE_DEVICES")
-        if want_env is not None:
+        # The expected GPU comes from the documented launch mode for this port
+        # (manifest runtime.documented_modes, mirroring launch.sh usage), not one fixed value.
+        mode = next((x for x in m["runtime"].get("documented_modes", [])
+                     if x.get("port") == a.port), None)
+        if mode is None:
+            chk("serving.mode_documented", False, f":{a.port} is not a documented launch mode")
+        else:
             got_env = proc_environ(pid).get("CUDA_VISIBLE_DEVICES")
-            chk("serving.env.CUDA_VISIBLE_DEVICES", got_env == want_env,
-                f"{got_env!r} vs {want_env!r}")
+            chk("serving.env.CUDA_VISIBLE_DEVICES", got_env == mode["gpu"],
+                f"{got_env!r} vs {mode['gpu']!r} (mode :{a.port})")
 
 
     # ---- 3. argv contract ---------------------------------------------------
@@ -284,7 +312,7 @@ def main():
             ("ngl", av("-ngl"), "999"),
             ("fit", av("--fit"), "off"),
             ("reasoning_effort", av("--reasoning-effort"), "xhigh"),
-            ("alias", av("--alias"), m["service"].get("alias", av("--alias"))),
+            ("alias", av("--alias"), (mode or {}).get("alias") or m["service"]["alias"]),
         ]
         # boolean flags carry no value, so they are checked by presence
         chk("argv.no_context_shift", argv_present(argv, "--no-context-shift"),
@@ -308,16 +336,30 @@ def main():
         else:
             chk("argv.lora", av("--lora") == str(eff["lora"]), f"{av('--lora')!r} vs {eff['lora']!r}")
 
-        # penalties must be explicit: a rebuild that changes a default must not silently
-        # change sampling. Absent flag is a WARN on the frozen lane, FAIL on a relaunch.
-        rp = av("--repeat-penalty")
-        rln = av("--repeat-last-n")
-        results.append(("argv.repeat_penalty",
-                        "PASS" if rp else "WARN",
-                        rp or "not passed; relying on build default (this build: 1.00)"))
-        results.append(("argv.repeat_last_n",
-                        "PASS" if rln else "WARN",
-                        rln or "not passed; relying on build default (64)"))
+        # Penalties. Passed: the value must equal the baseline (FAIL otherwise). Not passed: the
+        # build default applies, so it is a WARN only when the manifest records that default
+        # (penalties.build_default) as equal to the baseline; an unrecorded or different
+        # default is a FAIL. Values printed here come from the manifest, not from literals.
+        pen = m["configuration"]["penalties"]
+        bdef = pen.get("build_default") or {}
+        for flag, key in (("--repeat-penalty", "repeat_penalty"),
+                          ("--repeat-last-n", "repeat_last_n")):
+            want = pen[key]
+            got = av(flag)
+            if got is not None:
+                try:
+                    ok = float(got) == float(want)
+                except ValueError:
+                    ok = False
+                chk(f"argv.{key}", ok, f"{got!r} vs {want!r}")
+            elif key in bdef and float(bdef[key]) == float(want):
+                results.append((f"argv.{key}", "WARN",
+                                f"not passed; build default {bdef[key]!r} "
+                                f"({bdef.get(key + '_evidence', 'no evidence recorded')}) "
+                                f"equals baseline {want!r}"))
+            else:
+                chk(f"argv.{key}", False,
+                    f"not passed and build default {bdef.get(key)!r} is not recorded as {want!r}")
 
         # cgroup: a readable limit is not a sufficient limit. The 4 GiB worker scope that
         # silently OOM-killed this model was "readable" too.
@@ -346,13 +388,15 @@ def main():
             maps = open(f"/proc/{pid}/maps").read()
         except OSError:
             maps = ""
+        ids = mapped_ids(maps)
         for key, spec in m["model"]["files"].items():
             path = spec["path"]
             try:
-                ino = os.stat(path).st_ino
+                st = os.stat(path)
             except OSError:
                 continue
-            mapped = any(str(ino) in line for line in maps.splitlines())
+            ino = st.st_ino
+            mapped = (os.major(st.st_dev), os.minor(st.st_dev), ino) in ids
             if key == "mmproj" and not mapped:
                 # The vision projector is read into memory and closed during load; it is not
                 # expected in maps. Runtime evidence for it is the advertised capability.

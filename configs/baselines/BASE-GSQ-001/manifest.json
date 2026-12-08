@@ -159,7 +159,23 @@
   "env": {
    "CUDA_VISIBLE_DEVICES": "1"
   },
-  "argv_contract_note": "The verifier asserts this full set, not a subset: model, --ple, --mmproj, --alias, --ctx-size, cache-type-k/v, --flash-attn, --spec-type, --spec-draft-n-max, --batch-size, --ubatch-size, --parallel, --split-mode, --device, -ngl, --fit off, --no-context-shift, --reasoning-effort xhigh, --repeat-penalty, --repeat-last-n, and the absence of any adapter. Short aliases (-b, -ub, -c, -fa, -np) are canonicalised before comparison, because a duplicate expressed through an alias is the same defect."
+  "argv_contract_note": "verify.py asserts by value: -m, --ple, --mmproj, --alias (per documented mode), --ctx-size, --cache-type-k/v, --flash-attn, --spec-type, --spec-draft-n-max, --batch-size, --ubatch-size, --parallel, --split-mode, --device, -ngl, --fit, --reasoning-effort; by presence: --no-context-shift, --jinja; and the absence of any adapter flag. --repeat-penalty/--repeat-last-n must equal the baseline when passed; when absent the result is WARN only if configuration.penalties.build_default records the same value, else FAIL. NOT asserted in argv: --temp/--top-p/--top-k/--min-p (checked through /props instead), --load-mode, --lazy-mode, --image-min-tokens, --host/--port. Short aliases -b, -ub, -c, -fa, -np are treated as the same flag for value and duplicate checks; long spellings --model and --n-gpu-layers are not recognised as aliases of -m and -ngl.",
+  "documented_modes": [
+   {
+    "gpu": "1",
+    "port": 18999,
+    "alias": "gsq-iq3s-candidate",
+    "launch": "launch.sh 1 18999",
+    "note": "qualified baseline locus"
+   },
+   {
+    "gpu": "0",
+    "port": 18997,
+    "alias": "base-gsq-001-gpu0",
+    "launch": "BASE_GSQ_ALIAS=base-gsq-001-gpu0 launch.sh 0 18997",
+    "note": "matched control on GPU0"
+   }
+  ]
  },
  "configuration": {
   "context": 262144,
@@ -179,7 +195,13 @@
    "presence_penalty": 0.0,
    "frequency_penalty": 0.0,
    "repeat_penalty": 1.0,
-   "repeat_last_n": 64
+   "repeat_last_n": 64,
+   "build_default": {
+    "repeat_penalty": 1.0,
+    "repeat_penalty_evidence": "observed: the frozen lane was launched without --repeat-penalty (units/lane-gsq-iq3s.sh) and /props reported 1.0 (verified_effective_settings)",
+    "repeat_last_n": 64,
+    "repeat_last_n_evidence": "not in the /props snapshot; carried from the README build note, not independently observed"
+   }
   },
   "reasoning_effort": "xhigh",
   "completion_budget": {
@@ -194,10 +216,10 @@
   "cache_mode": "pinned per workload; no silent overrides",
   "artificial_reasoning_cap_intended": "disabled",
   "artificial_reasoning_cap_effective_at_freeze": {
-   "state": "ceilinged to 16384 reasoning tokens by the QwenGuard proxy for requests that did not name a budget",
+   "state": "ceilinged to 16384 reasoning tokens by the QwenGuard proxy on EVERY proxied request: the allocator's value overwrote reasoning_budget_tokens whether or not the client named a budget, bounded by QG_MAX_REASONING (default 16384)",
    "evidence": "qwenguard metrics: 4633 proxied requests, 141 pinned exactly at 16384",
    "not_established": "that any specific accepted task was truncated by this ceiling. High completion-token totals do not prove the reasoning ceiling bound; that needs a matched run at a higher budget.",
-   "fixed_in": "tools/qwenguard (PR #45): client budgets honoured up to the window ceiling, 24576 default for unbudgeted requests",
+   "fixed_in": "NOT fixed on main. A fix is proposed in open, unmerged PR #45 and its import PR #50 (client budgets honoured up to the window ceiling, 24576 default for unbudgeted requests); state checked 2026-12-08",
    "applied": "NOT applied to the running guards during the frozen interval; a guard restart changes the frozen configuration"
   }
  },
@@ -227,7 +249,7 @@
     "temperature"
    ]
   },
-  "conclusion": "server-side sampler chain and penalties match the declared baseline exactly; repeat_penalty is 1.0 at runtime and is NOT the llama.cpp default 1.1"
+  "conclusion": "server-side sampler chain and penalties match the declared baseline; repeat_penalty is 1.0 at runtime without the flag being passed, so this build's effective default is 1.0 (configuration.penalties.build_default). Older upstream llama.cpp defaulted to 1.1; that is not this build."
  },
  "service": {
   "unit_kind": "systemd --user transient unit (systemd-run), collected on stop",
@@ -275,14 +297,15 @@
    "ctx": 131072,
    "kv": "f16",
    "speculation": "none",
-   "reasoning_effort": "xhigh",
+   "reasoning_effort": "high",
    "sampling": {
     "temp": 1.0,
     "top_p": 0.95,
     "top_k": 20,
     "min_p": 0.0
    },
-   "offload": "per_layer_token_embd=CPU"
+   "offload": "per_layer_token_embd=CPU",
+   "reasoning_effort_source": "units/qwen4-lane-gpu0-nvme.service ExecStart passes --reasoning-effort high"
   }
  },
  "reference_evidence_not_guarantee": {
@@ -299,7 +322,7 @@
    "item": "guard-imposed artificial reasoning ceiling",
    "detail": "qwenguard.py overwrote reasoning_budget_tokens on every proxied request and bounded it by MAX_REASONING (16384). Verified: 4633 proxied requests, 141 pinned exactly at 16384. The directive's 'no artificial reasoning cap' was therefore false for any caller that named a budget, and 24576 was unreachable.",
    "impact": "every request through :19097/:19098 while the old guard code ran",
-   "disposition": "fixed in tools/qwenguard (PR #45); not applied to the running guards because a restart changes the frozen configuration"
+   "disposition": "open: fix proposed in unmerged PR #45 (import PR #50); not on main and not applied to the running guards, because a restart changes the frozen configuration"
   },
   {
    "id": "DIV-02",
@@ -334,6 +357,13 @@
    "detail": "The record claimed no split.* keys were present. The file declares split.count=2, split.no=0, split.tensors.count=912, and the engram file declares split.no=1 with the single per_layer_token_embd tensor. The claim came from a 2 MB substring scan; the keys sit after the tokenizer arrays.",
    "impact": "the both-parts-present conclusion was right, the stated evidence was false",
    "disposition": "fixed in v1.1.2 with per-file header reads of both parts"
+  },
+  {
+   "id": "DIV-07",
+   "item": "handover guard content postdates the freeze",
+   "detail": "frozen_utc is 2026-12-07T22:10:00Z, but tools/handover_guard.py (and handover-guard.sh) were written and later revised after that instant; the guard was revised again in the cycle-2 rework (max-age bounds, fail-closed unit binding). Its MANIFEST.sha256 entry therefore attests the current file, not a file that existed at freeze.",
+   "impact": "the checksum proves integrity of the shipped guard, not that the guard was part of the frozen configuration",
+   "disposition": "recorded; the guard is tooling around the baseline, not a measured component of it"
   }
  ],
  "qualification_interval": {
@@ -386,7 +416,7 @@
    "swap and PSI"
   ],
   "from_artifact_metadata": [
-   "GGUF version, tensor count, KV count, architecture, absence of split keys"
+   "GGUF version, tensor count, KV count, architecture, split structure (split.count=2, split.tensors.count=912; foundation split.no=0, engram split.no=1) per DIV-06"
   ],
   "from_prior_recorded_evidence": [
    "historical performance figures",

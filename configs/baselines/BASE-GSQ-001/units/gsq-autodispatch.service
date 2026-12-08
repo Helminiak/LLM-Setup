@@ -1,9 +1,0 @@
-[Unit]
-Description=GSQ campaign autodispatch — gates on lock + handover, then admission smoke and first pair
-After=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/python3 /home/joe/LLM-Setup/tools/campaign/autodispatch.py
-TimeoutStartSec=7200
-Nice=5

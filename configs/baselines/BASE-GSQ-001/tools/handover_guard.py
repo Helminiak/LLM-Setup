@@ -15,13 +15,14 @@ Design constraints, from independent review (Codex, 2026-12-07) of the first ver
   * a missing subcommand must not default to success — exactly one explicit command is required.
 
 Usage:
-    handover_guard.py check   [--marker PATH] [--max-age-h N]
+    handover_guard.py check   [--marker PATH] [--max-age-h N]   (0 < N <= 72, finite)
     handover_guard.py status  [--marker PATH]
 Exit: 0 authorised / 1 refused / 2 usage error.
 """
 import datetime
 import hashlib
 import json
+import math
 import os
 import stat
 import subprocess
@@ -29,6 +30,8 @@ import sys
 
 CANONICAL = "/home/joe/.local/state/qwenguard/HANDOVER.json"
 MANIFEST = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/manifest.json"
+# Must agree with tools/lane_gate.sh GATE_GSQ_UNIT, the name launch.sh gives the :18999 lane
+# (asserted by tests/test_handover_guard.py).
 LANES = ("qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service")
 # approvals must be the literal JSON true, nothing else
 APPROVALS = ("endurance_qualification", "post_run_acceptance", "frozen_config_preserved",
@@ -84,13 +87,19 @@ def read_secure(path, limit=4 << 20):
 
 
 def unit_state(unit):
+    """Return (load_state, active_enter) for a user unit, or None if systemctl cannot answer.
+    A nonexistent unit reports LoadState=not-found and an empty timestamp; callers must treat
+    that as a refusal, not as "nothing to compare"."""
     try:
-        out = subprocess.run(["systemctl", "--user", "show", unit,
-                              "-p", "ActiveEnterTimestamp", "--value"],
-                             capture_output=True, text=True, timeout=20).stdout.strip()
-        return out
+        r = subprocess.run(["systemctl", "--user", "show", unit,
+                            "-p", "LoadState", "-p", "ActiveEnterTimestamp"],
+                           capture_output=True, text=True, timeout=20)
     except Exception:
-        return ""
+        return None
+    if r.returncode != 0:
+        return None
+    kv = dict(line.split("=", 1) for line in r.stdout.splitlines() if "=" in line)
+    return kv.get("LoadState", ""), kv.get("ActiveEnterTimestamp", "")
 
 
 def validate_release(d, max_age_h):
@@ -242,8 +251,7 @@ def validate_release(d, max_age_h):
                         cg = open(f"/proc/{holder}/cgroup").read()
                     except OSError:
                         cg = ""
-                if any(u.split(".")[0] in cg for u in
-                       ("qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service")):
+                if any(u.split(".")[0] in cg for u in LANES):
                     reasons.append(f"lane :{port} is still held by the qualification unit ({cg.strip()})")
                 elif "/exp-" in cg:
                     print(f"note: :{port} is held by this campaign ({cg.strip().split('/')[-1]}), "
@@ -251,8 +259,7 @@ def validate_release(d, max_age_h):
                 else:
                     reasons.append(f"lane :{port} is held by an unknown process "
                                    f"(pid {holder}, cgroup {cg.strip() or 'unreadable'})")
-            unit = l.get("unit") or ("qwen4-lane-gpu0-nvme.service" if port == 18997
-                                     else "gsq-iq3s-262144.service")
+            unit = l.get("unit") or (LANES[0] if port == 18997 else LANES[1])
             state = subprocess.run(["systemctl", "--user", "is-active", unit],
                                    capture_output=True, text=True).stdout.strip()
             mainpid = subprocess.run(["systemctl", "--user", "show", unit, "-p", "MainPID",
@@ -340,11 +347,21 @@ def validate(path, max_age_h):
         reasons.append("lanes must map unit name -> {active_enter} for the lanes being taken over")
     else:
         for unit in LANES:
-            got = unit_state(unit)
             claim = (lanes.get(unit) or {}).get("active_enter") if isinstance(lanes.get(unit), dict) else None
-            if not claim:
+            if not isinstance(claim, str) or not claim.strip():
                 reasons.append(f"lanes.{unit}.active_enter missing")
-            elif got and claim != got:
+                continue
+            st = unit_state(unit)
+            if st is None:
+                reasons.append(f"cannot query {unit}; lane generation unverifiable")
+                continue
+            load, got = st
+            if load != "loaded":
+                # a missing unit cannot be the generation the record was signed against
+                reasons.append(f"{unit} LoadState is {load or 'empty'!r}, not loaded")
+            elif not got:
+                reasons.append(f"{unit} has no ActiveEnterTimestamp; lane generation unverifiable")
+            elif claim != got:
                 reasons.append(f"{unit} ActiveEnterTimestamp is {got!r}, record claims {claim!r} "
                                f"(lane restarted since the record was written)")
 
@@ -360,6 +377,24 @@ def validate(path, max_age_h):
     return 0
 
 
+MAX_AGE_CEILING_H = 72.0
+
+
+def parse_max_age(text):
+    """--max-age-h must be a finite number in (0, MAX_AGE_CEILING_H]. NaN compares false with
+    everything, so `age > nan` never refuses; inf and huge values do the same by construction.
+    Returns (value, error)."""
+    try:
+        v = float(text)
+    except ValueError:
+        return None, f"--max-age-h is not a number: {text!r}"
+    if not math.isfinite(v):
+        return None, f"--max-age-h must be finite, got {text!r}"
+    if v <= 0 or v > MAX_AGE_CEILING_H:
+        return None, f"--max-age-h must be in (0, {MAX_AGE_CEILING_H:g}], got {v:g}"
+    return v, None
+
+
 def main(argv):
     if not argv or argv[0] not in ("check", "status"):
         print("usage: handover_guard.py {check|status} [--marker PATH] [--max-age-h N]", file=sys.stderr)
@@ -373,7 +408,11 @@ def main(argv):
         if rest[i] == "--marker" and i + 1 < len(rest):
             path = rest[i + 1]; i += 2
         elif rest[i] == "--max-age-h" and i + 1 < len(rest):
-            max_age = float(rest[i + 1]); i += 2
+            max_age, err = parse_max_age(rest[i + 1])
+            if err:
+                print(f"REFUSED: {err}", file=sys.stderr)
+                return 2
+            i += 2
         else:
             print(f"REFUSED: unknown argument {rest[i]!r}", file=sys.stderr)
             return 2

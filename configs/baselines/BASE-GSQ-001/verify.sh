@@ -9,7 +9,8 @@
 #   verify.sh 18997            another port
 #   verify.sh 18997 --rehash
 #
-# Exit codes: 0 PASS, 2 PARTIAL, 1 FAIL.
+# Exit codes: 0 PASS, 2 PARTIAL, 1 FAIL, 3 EXCEPTION (--allow-pid-mismatch: identity waived,
+# never a pass).
 #
 # --rehash is opt-in because a full read perturbs NVMe and page cache and contaminates the
 # latency and disk-read measurements of any qualification running at the same time.
