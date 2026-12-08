@@ -11,7 +11,8 @@ Correct invariant: reasoning + (answer + tool reserve) <= max_tokens <= remainin
 RESERVE_ANSWER = 8192
 RESERVE_TOOLCALL = 1024
 MIN_REASONING = 256
-MAX_REASONING = 16384
+MAX_REASONING = 24576  # policy default for UNBUDGETED requests; an explicit client budget
+                       # is honoured up to the window ceiling instead of being capped here
 MAX_COMPLETION = None  # None = do not impose a cap beyond the remaining window
 MIN_ANSWER = 512       # refuse to return an allocation that cannot emit a usable reply
 
@@ -70,8 +71,20 @@ def allocate(ctx, prompt_tokens, requested_reasoning, has_tools,
             f"max_tokens={max_tokens} reserve={reserve} "
             f"reasoning_ceiling={reasoning_ceiling} min_reasoning={min_reasoning}")}
 
-    want = requested_reasoning if isinstance(requested_reasoning, int) else max_reasoning
-    reasoning = max(min_reasoning, min(want, max_reasoning, reasoning_ceiling))
+    # An explicit client budget is authoritative up to what the window can actually hold.
+    # A fixed policy ceiling must not silently cap a budget the caller declared: doing so
+    # makes "no artificial reasoning cap" false for every request that names its own budget
+    # (owner directive 2026-12-07: completion 16384-24576 or higher when context permits).
+    # The window ceiling remains the hard limit; MIN_REASONING is the floor.
+    client_budget = requested_reasoning if isinstance(requested_reasoning, int) \
+        and not isinstance(requested_reasoning, bool) and requested_reasoning > 0 else None
+    if client_budget is not None:
+        want = client_budget
+        cap = reasoning_ceiling
+    else:
+        want = max_reasoning
+        cap = min(max_reasoning, reasoning_ceiling)
+    reasoning = max(min_reasoning, min(want, cap))
     answer_space = max_tokens - reasoning
     # A "successful" allocation with no room for a reply is a failure, not a pass: the caller
     # would receive finish_reason=length with empty content. Codex review finding, 2026-12-07.
