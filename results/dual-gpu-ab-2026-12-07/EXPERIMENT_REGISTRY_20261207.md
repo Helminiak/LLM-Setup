@@ -179,3 +179,25 @@ Local artifact verification, all three matching expectations:
     IQ3_XXS  6c9edd5ee7913f23…   current HF oid
     mmproj   93d26db1c905ea7f…   frozen manifest
     BF16 ple 7acac59cc1bc60d7…   frozen manifest
+
+### Correction: the transfer was faithful; the delivery path is what fails
+
+My first report said the download "was wrong". The accurate finding, after more measurement:
+
+- two independent `curl` downloads of the same URL produced **different** hashes
+  (`15eb832b…`, `79057ea1…`) with the **identical** size 21,760,487,616 and a valid GGUF header;
+- range sampling of the second copy (header + 4-5 random 1 MB interior chunks) matched the CDN
+  byte-for-byte at every point, and matched both `main` and the pinned commit `c126cf07`;
+- the repository reports the same `lfs.oid` `537fac73…` and the same git blob `79eaad2db346…` for
+  that file across `main`, `c126cf07` and an older revision — so the pointer is not version skew.
+
+A static content-addressed object cannot hash differently on two downloads unless the
+reconstruction is wrong. This repo is **Xet-backed** (`xetHash` present), and the evidence fits
+Xet reconstruction producing size-correct, content-wrong output that varies per attempt.
+
+Being tested: `hf_hub_download` with `HF_HUB_DISABLE_XET=1` against the pinned commit, which uses
+the classic LFS CDN and verifies `537fac73…` before promoting the file.
+
+Consequence for the campaign, independent of the outcome: **hash verification is mandatory for every
+artifact, and `curl` is not an acceptable fetch path for Xet-backed files.** A size-and-header check
+would have passed this file twice.
