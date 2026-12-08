@@ -170,11 +170,24 @@ def main():
             problems.append("journal stops before the declared end")
     if iv["requests"] == 0:
         problems.append("no requests in the journal")
-    # the runner must be gone: a journal still being appended to is not a finished interval
-    runner = subprocess.run(["pgrep", "-af", "endurance"], capture_output=True, text=True).stdout
-    runner = "\n".join(l for l in runner.splitlines() if "endurance" in l)
-    if runner.strip():
-        problems.append(f"endurance runner still alive, journal may still be growing: {runner[:160]}")
+    # the runner must be gone: a journal still being appended to is not a finished interval.
+    # Match on the interpreter's own argv only — a shell whose command text mentions "endurance"
+    # is not the writer, and treating it as one would block acceptance forever.
+    alive = []
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit() or int(pid) == os.getpid():
+            continue
+        try:
+            argv = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+        except OSError:
+            continue
+        argv = [a.decode(errors="replace") for a in argv if a]
+        if not argv or "python" not in os.path.basename(argv[0]):
+            continue
+        if any(a.endswith(".py") and "endurance" in os.path.basename(a) for a in argv):
+            alive.append(f"{pid} {' '.join(argv)[:120]}")
+    if alive:
+        problems.append(f"endurance runner still alive, journal may still be growing: {alive[:3]}")
     # coverage: the interval must actually span its declared window, not merely touch its end
     if iv["declared"] and iv["observed_start"]:
         from datetime import datetime
