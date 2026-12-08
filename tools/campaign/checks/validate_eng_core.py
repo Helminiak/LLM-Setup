@@ -167,10 +167,12 @@ def main(argv=None):
         msg = ("eng05 grading checks skipped: hidden test source is not in this checkout "
                f"({len(manifest)} manifest entries; restore from "
                "origin/baseline/base-gsq-001 to run them)")
+        # a skip is a status line, not a passing check: counting it made the totals differ between
+        # default and --require-hidden runs of the same tree
         if require_hidden:
-            fail(msg + " — PARTIAL VALIDATION rejected by --require-hidden")
+            fail(msg + " — rejected by --require-hidden")
         else:
-            ok(msg + " — PARTIAL VALIDATION")
+            print("skip " + msg)
 
     # 1. eng05 grader must still discriminate the reference from the delivered defect, through the
     #    suite's own command (not a local shortcut).
@@ -353,16 +355,17 @@ def main(argv=None):
     else:
         fail("an unset CAMPAIGN_WORKDIR silently produced a workdir instead of raising")
 
+    # completeness is a failure when it is required, and never a "passed check" either way
+    if missing_tests and require_hidden:
+        fail(f"{len(missing_tests)} hidden test source(s) absent: "
+             + ", ".join(os.path.basename(x) for x in missing_tests[:5]))
     for n in notes:
         print("ok   " + n)
     for f in failures:
         print("FAIL " + f)
     if missing_tests and not require_hidden:
-        print(f"PARTIAL: {len(missing_tests)} hidden test source(s) absent: "
-              + ", ".join(os.path.basename(x) for x in missing_tests[:5]))
-    elif missing_tests and require_hidden:
-        fail(f"{len(missing_tests)} hidden test source(s) absent: "
-             + ", ".join(os.path.basename(x) for x in missing_tests[:5]))
+        print("PARTIAL: " + ", ".join(os.path.basename(x) for x in missing_tests[:5])
+              + " absent; grading sign-off requires the restored copy (use --require-hidden)")
     print(f"\n{len(notes)} checks passed, {len(failures)} failed"
           + ("" if have_hidden else " (PARTIAL: hidden suites absent)"))
     return 1 if failures else 0
