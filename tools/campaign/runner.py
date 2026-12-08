@@ -35,6 +35,7 @@ import urllib.request
 LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
 GUARD = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh"
 STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
+RUNS = "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs"
 TOOLS = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/tools"
 
 
@@ -228,7 +229,7 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
-def run_task(port, task, sampling):
+def run_task(port, task, sampling, workdir=None):
     payload = {"model": sampling.get("model", "local"),
                "messages": [{"role": "user", "content": task["prompt"]}],
                "max_tokens": task.get("max_tokens", 2048),
@@ -279,6 +280,9 @@ def run_task(port, task, sampling):
     # truncation is a failure of the arm, not of the task: record it explicitly
     out["truncated"] = out["finish_reason"] == "length"
     chk = task.get("check")
+    if chk and workdir:
+        # isolate the grading directory per arm, task and repeat
+        chk = dict(chk, workdir=workdir)
     if chk:
         wd = chk.get("workdir", "/tmp")
         os.makedirs(wd, exist_ok=True)
@@ -400,8 +404,10 @@ def main():
     try:
         for rep in range(a.repeats):
             for task in tasks:
+                wd = os.path.join(RUNS, spec["id"], task["id"], f"rep{rep}")
                 r = run_task(spec["port"] if mode == "server" else int(endpoint.rsplit(':', 1)[1]),
-                             {**task, "seed": task.get("seed", 1234) + rep}, spec.get("sampling", {}))
+                             {**task, "seed": task.get("seed", 1234) + rep},
+                             spec.get("sampling", {}), workdir=wd)
                 r["repeat"] = rep
                 rows.append(r)
                 mark = {True: "accepted", False: "rejected", None: "unchecked"}[r.get("accepted")] \
