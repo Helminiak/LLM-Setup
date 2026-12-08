@@ -187,11 +187,17 @@ def argv_for(spec):
 
 def start_lane(spec):
     unit = f"exp-{spec['id']}-{spec['port']}"
+    # a previous attempt leaves a transient unit behind, and systemd-run then fails with the
+    # server's argv rather than anything useful. Clear it first, and report the real error.
+    subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True)
+    subprocess.run(["systemctl", "--user", "reset-failed", unit], capture_output=True)
     cmd = ["systemd-run", "--user", f"--unit={unit}",
            "-p", f"MemoryMax={spec.get('memory_max', '16G')}",
            "-p", f"MemorySwapMax={spec.get('memory_max', '16G')}",
            "-E", f"CUDA_VISIBLE_DEVICES={spec['gpu']}"] + argv_for(spec)
-    subprocess.run(cmd, check=True, capture_output=True)
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise Refused(f"could not start lane {unit}: {(p.stderr or p.stdout).strip()[:300]}")
     return unit
 
 
