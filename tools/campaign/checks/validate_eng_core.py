@@ -136,7 +136,10 @@ def verify_manifest():
     return manifest
 
 
-def main():
+def main(argv=None):
+    # A checkout without the hidden test sources can only be partly validated (16 of 19 checks).
+    # --require-hidden makes that state a failure, so a green exit never stands in for grading sign-off.
+    require_hidden = "--require-hidden" in (argv if argv is not None else sys.argv[1:])
     tasks = load_suite()
     if len(tasks) != 6:
         fail(f"suite has {len(tasks)} tasks, expected 6")
@@ -151,13 +154,19 @@ def main():
     # 0. Hidden suites: verify what is present against the manifest. The test sources are not in
     #    main, so their absence is reported and the grading checks below are skipped, not failed.
     manifest = verify_manifest()
+    have_hidden = os.path.exists(ENG05_TEST)
     ref = hidden = None
-    if os.path.exists(ENG05_TEST):
+    if have_hidden:
         ref = open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")).read()
         hidden = open(ENG05_TEST).read()
     else:
-        ok("eng05 grading checks skipped: hidden test source is not in this checkout "
-           f"({len(manifest)} manifest entries; restore from baseline/base-gsq-001 to run them)")
+        msg = ("eng05 grading checks skipped: hidden test source is not in this checkout "
+               f"({len(manifest)} manifest entries; restore from "
+               "origin/baseline/base-gsq-001 to run them)")
+        if require_hidden:
+            fail(msg + " — PARTIAL VALIDATION rejected by --require-hidden")
+        else:
+            ok(msg + " — PARTIAL VALIDATION")
 
     # 1. eng05 grader must still discriminate the reference from the delivered defect, through the
     #    suite's own command (not a local shortcut).
@@ -344,7 +353,8 @@ def main():
         print("ok   " + n)
     for f in failures:
         print("FAIL " + f)
-    print(f"\n{len(notes)} checks passed, {len(failures)} failed")
+    print(f"\n{len(notes)} checks passed, {len(failures)} failed"
+          + ("" if have_hidden else " (PARTIAL: hidden suites absent)"))
     return 1 if failures else 0
 
 

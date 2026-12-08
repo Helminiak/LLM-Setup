@@ -10,7 +10,9 @@ import re
 import subprocess
 import sys
 
-HIDDEN = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py"
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))))
+HIDDEN = os.path.join(_ROOT, "results", "dual-gpu-ab-2026-12-07", "eng", "ENG06", "hidden", "test_analyse_hidden.py")
 EXPECTED = 11
 
 
