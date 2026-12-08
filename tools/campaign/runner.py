@@ -251,13 +251,16 @@ def run_task(port, task, sampling):
     return out
 
 
-def summarise(rows, arm):
+def summarise(rows, arm, elapsed_s=None):
     done = [r for r in rows if r.get("ok")]
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
     ct = [r.get("completion_tokens") or 0 for r in done]
     rt = [r.get("reasoning_tokens") or 0 for r in done]
-    wall_s = sum(r["wall_ms"] for r in done) / 1000.0
+    # wall clock for the run, not just the sum of request times: grading and retries are part of
+    # what an accepted task costs, and a fast stub would otherwise round the total to zero
+    wall_s = elapsed_s if elapsed_s else sum(r["wall_ms"] for r in done) / 1000.0
+    wall_s = max(wall_s, sum(r["wall_ms"] for r in done) / 1000.0, 1e-6)
     return {
         "arm": arm,
         "requests": len(rows),
@@ -334,6 +337,7 @@ def main():
     print(f"serving n_ctx={n_ctx} alias={props.get('model_alias')}")
 
     rows = []
+    t_run = time.perf_counter()
     try:
         for rep in range(a.repeats):
             for task in tasks:
@@ -352,7 +356,7 @@ def main():
     out = {
         "spec": spec, "mode": mode, "repeats": a.repeats,
         "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "summary": summarise(rows, spec["id"]),
+        "summary": summarise(rows, spec["id"], time.perf_counter() - t_run),
         "distinct_outputs": distinct_completions(rows),
         "rows": rows,
     }
