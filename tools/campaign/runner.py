@@ -176,7 +176,7 @@ def start_lane(spec):
     return unit
 
 
-def wait_health(port, timeout=600):
+def wait_health(port, timeout=900):
     t0 = time.time()
     while time.time() - t0 < timeout:
         try:

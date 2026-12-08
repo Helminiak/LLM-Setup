@@ -122,6 +122,18 @@ def main():
           f"measured {factors[0]:.6f}, expected {want_k}")
     check("fused.blocks_compared", blocks >= 30, f"{blocks} blocks")
 
+    # ---- completeness: the emitted set must be exactly the expected set ----
+    consumed = {n for n in ts if ".attn_qkv.weight.lora" in n or ".attn_gate.weight.lora" in n}
+    fused_names = {n for n in tf if FUSED_MOD in n}
+    expected = (set(ts) - consumed) | fused_names
+    extra = sorted(set(tf) - expected)
+    absent = sorted(expected - set(tf))
+    check("fused.tensor_set_complete", not extra and not absent,
+          f"expected {len(expected)}, found {len(tf)}, extra {len(extra)}, absent {len(absent)}")
+    for n in (extra + absent)[:4]:
+        print(f"    {'extra' if n in extra else 'absent'} {n}")
+    check("fused.tensor_count", len(tf) == len(expected), f"{len(tf)}")
+
     # ---- passthrough integrity -------------------------------------------
     pass_names = [n for n in tf if n not in {f"{b}.{FUSED_MOD}.weight.{s}" for b in
                   {x.split('.attn_')[0] for x in tf if FUSED_MOD in x}
@@ -140,6 +152,13 @@ def main():
                     ts[n].data.shape != tf[n].data.shape]
     check("fused.passthrough_scale_intact", not rank_changes,
           f"{len(rank_changes)} carried lora_a tensors changed rank")
+    # effective scale of a carried tensor is alpha/rank: same alpha, same rank, same strength.
+    # Asserted as a number, because "bytes identical" only implies it while alpha is global.
+    carried_ranks = {ts[n].data.shape[0] for n in pass_names if n.endswith("lora_a")}
+    eff = {round(f_alpha / r, 6) for r in carried_ranks}
+    src_eff = {round(s_alpha / r, 6) for r in carried_ranks}
+    check("fused.passthrough_effective_scale", eff == src_eff,
+          f"alpha/rank {sorted(src_eff)} -> {sorted(eff)}")
 
     print()
     if failures:
