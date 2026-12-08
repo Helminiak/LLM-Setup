@@ -50,8 +50,12 @@ def ok(msg):
 
 
 def load_suite():
-    with open(SUITE) as f:
-        return {t["id"]: t for t in (json.loads(line) for line in f if line.strip())}
+    try:
+        with open(SUITE) as f:
+            return {t["id"]: t for t in (json.loads(line) for line in f if line.strip())}
+    except OSError as e:
+        print(f"REFUSED: cannot read {os.path.relpath(SUITE, ROOT)}: {e}")
+        sys.exit(2)
 
 
 def grade(tid, text):

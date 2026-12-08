@@ -65,18 +65,30 @@ def _authenticated_manifest():
         raise Refused(f"{rel} does not match its committed blob at HEAD "
                       f"(HEAD {want[:12]}, working tree {got[:12]})")
     out = {}
-    for line in raw.decode().splitlines():
+    try:
+        text = raw.decode()
+    except UnicodeDecodeError as e:
+        raise Refused(f"{rel} is not valid UTF-8: {e}")
+    for line in text.splitlines():
         if line.startswith("#") or not line.strip():
             continue
-        digest, name = line.split(None, 1)
+        parts = line.split(None, 1)
+        if len(parts) != 2:
+            raise Refused(f"{rel} has a malformed line: {line[:60]!r}")
+        digest, name = parts
         out[os.path.normpath(name.strip())] = digest
     _CACHE["manifest"] = out
     return out
 
 
 def verify(path):
-    """Return (ok, reason). Never raises: a refusal is a result, not a crash."""
-    p = os.path.normpath(path)
+    """Return (ok, reason). A refusal is a result, not a crash, so a non-path input is one too."""
+    if not isinstance(path, (str, bytes, os.PathLike)):
+        return False, f"no suite path given ({path!r})"
+    try:
+        p = os.path.normpath(path)
+    except (TypeError, ValueError) as e:
+        return False, f"unusable suite path {path!r}: {e}"
     try:
         rel = os.path.relpath(p, _ROOT)
     except ValueError:
