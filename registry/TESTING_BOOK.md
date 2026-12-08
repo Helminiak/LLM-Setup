@@ -155,16 +155,19 @@ Per-task matrix (accepted / attempts), the part that aggregate scores hide:
 
 What these arms recorded (historical observations, **not** a ranking — see the caveat above):
 
-- **Pi-Agent v3 s1.0 is the efficiency result**: −36 % reasoning, −45 % reasoning per accepted
-  task, +34 % accepted/h, at no demonstrated correctness loss. The +2/24 acceptance difference is
-  not significant (per-task swings are n=4).
-- **`eng06-analyser` is the task that moves against Pi-Agent v3 on every attempt (0/4)** while the
-  baseline scores 2/4. That is the one reproducible adversarial signal in the table and the reason
-  v3 is not promoted.
-- **The fused s0.5 adapter keeps the baseline's 2/4 on eng06 while scoring the campaign's best
-  aggregate (15/24)** — recovered performance the raw adapter lost, at half scale.
-- **Fused s1.0 beats raw v3 s1.0 on throughput (99.97 vs 99.02 acc/h) at fewer accepted tasks
-  (12 vs 14)**, and needs the fused-vs-raw equivalence test before either packaging is trusted.
+- **Pi-Agent v3 s1.0 recorded fewer reasoning tokens for the same task set**: −36 % reasoning
+  tokens, −45 % reasoning per accepted task, +34 % accepted/h. Whether that survives as an
+  efficiency result depends on the re-measurement: the suite was unsound in two tasks (F4), the arm
+  truncation differs (F6), and the +2/24 acceptance difference is not significant at n=4 per task.
+- **`eng06-analyser` scored 0/4 for Pi-Agent v3 against 2/4 for the baseline** in these records.
+  That is the largest per-task movement in the table and the reason v3 was not promoted; it is one
+  observation of an adversarial task, not an established property of the adapter.
+- **The fused s0.5 adapter scored 15/24 while holding the baseline's 2/4 on `eng06-analyser`.** With
+  two tasks unsound and truncation unequal, that aggregate is a record of what was run, not a
+  demonstrated recovery.
+- **Fused s1.0 recorded 99.97 acc/h against raw v3's 99.02 at fewer accepted tasks (12 vs 14).** The
+  fused-vs-raw behavioural test once proposed for this is withdrawn (F7, K2): they are different
+  source adapters. What does apply is K1's byte-identical reconversion from the raw weights.
 - **Reasoning effort and accepted-per-hour move in opposite directions**: accepted tasks rise with
   effort, 9 → 11 → 12, while accepted tasks per hour fall monotonically, 135.53 → 78.83 → 73.76
   (low/xhigh = 1.84×). The arms also differ in reasoning-token volume, but the records do not
@@ -372,8 +375,9 @@ These are recorded because they change what earlier numbers are allowed to mean.
    attributable until a corrected, budget-aware re-run.
 5. **`repeats` in the arm spec was stale — fixed (PR #59).** The n=24 arms ran with `--repeats 4`
    (their run metadata records `repeats: 4`) while every committed spec declared `repeats: 2`; a
-   re-run from the spec would have produced 12 rows and been compared against 24-row arms. All 24
-   specs now declare 4.
+   re-run from the spec would have produced 12 rows and been compared against 24-row arms. PR #59 set
+   the 24 committed specs to 4; PR #61 corrected the generator (`build_specs.py`), which still wrote
+   2 and would have reintroduced the mismatch on the next regeneration.
 6. **Truncation is unequal across arms and is counted as failure.** `attempted_acceptance` treats a
    truncated attempt as a wrong answer, and the arms differ: baseline 4/24 truncated, Pi-Agent v3
    2/24, Q8 engram 5/24 (from the per-arm summaries, where every truncated row is `accepted: false`).
