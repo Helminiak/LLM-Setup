@@ -154,9 +154,13 @@ def main(argv=None):
     # 0. Hidden suites: verify what is present against the manifest. The test sources are not in
     #    main, so their absence is reported and the grading checks below are skipped, not failed.
     manifest = verify_manifest()
-    have_hidden = os.path.exists(ENG05_TEST)
+    # "complete" means every hidden TEST source the manifest lists, not just ENG05's: a copy missing
+    # ENG06's suite while ENG05's is present used to report full validation.
+    missing_tests = [p for p in manifest
+                     if os.path.basename(p).startswith("test_") and not os.path.exists(os.path.join(ROOT, p))]
+    have_hidden = not missing_tests
     ref = hidden = None
-    if have_hidden:
+    if os.path.exists(ENG05_TEST):
         ref = open(os.path.join(ENG05_HIDDEN_DIR, "reference_ledger.py")).read()
         hidden = open(ENG05_TEST).read()
     else:
@@ -353,6 +357,12 @@ def main(argv=None):
         print("ok   " + n)
     for f in failures:
         print("FAIL " + f)
+    if missing_tests and not require_hidden:
+        print(f"PARTIAL: {len(missing_tests)} hidden test source(s) absent: "
+              + ", ".join(os.path.basename(x) for x in missing_tests[:5]))
+    elif missing_tests and require_hidden:
+        fail(f"{len(missing_tests)} hidden test source(s) absent: "
+             + ", ".join(os.path.basename(x) for x in missing_tests[:5]))
     print(f"\n{len(notes)} checks passed, {len(failures)} failed"
           + ("" if have_hidden else " (PARTIAL: hidden suites absent)"))
     return 1 if failures else 0
