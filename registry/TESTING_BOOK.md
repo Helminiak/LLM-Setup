@@ -652,9 +652,9 @@ Bounded crossover at an idle boundary. Design, stated so its limits are visible:
 request stream per engine (the two run in parallel for the concurrent cells); `max_tokens` 900 as a
 **cap** (several responses ended at `stop` earlier); a unique nonce on every request so nothing is
 served from a prompt cache; six measured requests per cell; warm-up before each cell — **two to
-four** requests per engine depending on the cell (3, 3, 3, 3 for the four isolated cells and the slow
-concurrent cell; 4 and 2 for the two warm concurrent A runs; 2 for concurrent B); links sampled under
-load, GPU0 `0000:01:00.0` Gen5 x8 and GPU1 `0000:02:00.0` Gen5 x4.
+four** requests per engine depending on the cell (3 for each of the four isolated cells and for the
+slow concurrent cell; 4 and 2 for the two warm concurrent A runs; 2 for concurrent B); links sampled
+under load, GPU0 `0000:01:00.0` Gen5 x8 and GPU1 `0000:02:00.0` Gen5 x4.
 
 | engine | isolated GPU0 (x8) | isolated GPU1 (x4) | concurrent A | concurrent B |
 |---|---|---|---|---|
