@@ -26,9 +26,10 @@ carry the honesty of the row:
 - `reasoning_tokens_complete` — false when at least one request in the arm has neither a measured
   count nor an estimate (30 of 33 rows are complete; `exp-01-pi-fused-s1.0` has 23/24 and is
   labelled incomplete).
-- `qualifying` — true only for a complete frozen-suite run: six tasks, four repeats, 24 requests,
-  no reviewed caveat. 7 of 33 rows qualify — the n=24 arms less the withdrawn/duplicated baseline
-  pair; the other 26 are recorded for their evidence but cannot rank a candidate.
+- `qualifying` — true only for a complete frozen-suite run: exactly 24 rows, exactly six tasks, four
+  attempts on every task, no reviewed caveat. 7 of 33 rows qualify — the n=24 arms less the
+  withdrawn/duplicated baseline pair; the other 26 are recorded for their evidence but cannot rank
+  a candidate.
 
 ## Status vocabulary
 
@@ -422,6 +423,17 @@ and the answer did not need the raw adapter to be loadable:
 So the fused artifact is a reproducible function of its original: re-running the converter on the
 hash-verified raw file reproduces the shipped bytes exactly.
 
+Provenance of each line above, all run on 5090FE at 2026-12-08 11:07–11:09 ET:
+
+    sha256sum of the local raw adapter == 017e35fd…  (also equals the Hub x-linked-etag for
+      revision 23d0a25a239bac33597a28826e2bcc0bbf802e0f, checked over HTTP at 11:08 ET)
+    PYTHONPATH=<gguf-py> /usr/bin/python3 tools/lora/fuse_qkv_gate.py --check
+      -> "blocks fused 30", "fused tensors 60", "tensors 440 emitted (380 carried over, 60 fused)",
+         "targets 220 distinct, 220 resolve, 0 missing",
+         "max |fused - concat| over 30 blocks = 0.000e+00 (float32)"
+    PYTHONPATH=<gguf-py> /usr/bin/python3 tools/lora/fuse_qkv_gate.py --out <tmp>/reconverted-fused.gguf
+      -> wrote 100,302,304 B; sha256sum equals the shipped file; cmp exits 0
+
 ### K2. The fused-vs-raw-v3 "equivalence test" was based on a false premise
 
 The campaign proposed `fused @1.0 vs raw Pi-Agent v3 @1.0` as the clean packaging test, on the
@@ -438,6 +450,9 @@ publisher. Run anyway as a controlled comparison it behaves exactly as that prov
 | reasoning (train catch-up) | diverges in phrasing, char similarity 0.10–0.26 |
 | **same-arm control (raw vs raw, second run)** | **identical on all four prompts** |
 
+Similarity bounds are the range over both raw/fused file pairs (`raw.json` vs `d-fused.json`, and
+`d-raw-1.json` vs `d-fused.json`): code 0.42–0.51, reasoning 0.10–0.26.
+
 The control matters: with speculation off and greedy decoding the harness is deterministic
 (4/4 prompts byte-identical across two independent lane starts), so the fused/raw divergence is a
 real behavioural difference between two different adapters, not nondeterminism. The correct
@@ -447,9 +462,10 @@ equivalence test is K1; this one should not be repeated as a packaging check.
 
 Two experiments, both on the live GPU0 engine:
 
-1. **Per-request `relaxed_drafting: false` is a no-op in this build.** The server validates and
-   forwards the field (`serve/config.py:452`), but the engine binary contains only the CLI flag —
-   `strings bin/basalt` yields `--relaxed-drafting [P]` and no request-level key. Measured anyway:
+1. **Per-request `relaxed_drafting: false` produced no observable effect in this build.** The server
+   validates and forwards the field (`serve/config.py:452`) and the binary's strings contain only
+   the CLI flag, `--relaxed-drafting [P]` (6 hits, no request-level key). Strings alone cannot prove
+   a path is absent, so the conclusion rests on the measurement, not on the binary:
    24 paired samples on three short answer tasks and 12 paired samples on two 900-token verbose
    tasks, identical seeds — **36/36 byte-identical outputs**, 315.1 vs 313.1 t/s (0.6 %, noise).
 2. **Restarting with the flag absent vs 0.5 makes no difference either.** 10 paired 900-token
@@ -464,6 +480,8 @@ change a sampled token in principle. Re-test if the workload moves to long creat
 
 ### K4. NInfer build — blocked on host packages, owner action required
 
+Snapshot: 2026-12-08 11:00 ET on 5090FE.
+
 Toolchain is present (CUDA 13.4, g++ 15.2, CMake 4.2.3, Ninja 1.13.2, compute capability 12.0) and
 95 GB is free on `/`. Missing: `libjpeg-dev`, `libavcodec-dev`, `libavformat-dev`, `libavutil-dev`,
 `libhwloc-dev`, `liburing-dev`, `libcurl4-openssl-dev` — none of the headers exist and there is no
@@ -475,6 +493,8 @@ passwordless sudo. That is a capability blocker for the agent, not a technical o
 Nothing else about NInfer is admitted or downloaded.
 
 ### K5. Host memory and swap — measured, cause identified, no action taken
+
+Snapshot: 2026-12-08 11:05 ET, one `free -m`, `/proc/<pid>/status` and PSI read; not a time series.
 
 At 11:05 ET: 32.7 GiB of swap in use of 64 GiB, `MemAvailable` 25 GiB, and memory PSI **0.00** at
 all three windows — so the swap is cold, not an active thrash. The largest holders are not the

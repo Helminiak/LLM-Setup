@@ -200,8 +200,9 @@ def make_row(record_path: str) -> dict:
             not known.get("caveats")
             and isinstance(summary.get("attempted_acceptance"), int)
             and summary["attempted_acceptance"] == len(rows)
-            and len(rows) >= 24
-            and len(per_task) >= 6
+            and len(rows) == 24
+            and len(per_task) == 6
+            and all(slot["attempts"] == 4 for slot in per_task.values())
         ),
         "caveats": known.get("caveats", []) + DEFAULT_CAVEATS,
         "deployed": False,
