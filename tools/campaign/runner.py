@@ -51,13 +51,15 @@ def http_json(url, payload=None, timeout=180):
         return json.loads(r.read())
 
 
-def file_sha256(path):
+def file_sha256(path, use_cache=True):
     """Content hash, cached by (size, mtime, inode) so a 21 GB artifact is not rehashed every run.
 
     The sidecar is only trusted when it is ours, a regular file, and not group/world writable: a
     writable sidecar would let anything claim a digest without the bytes ever being read.
     """
-    side = path + ".sha256"
+    # a non-cacheable read points at a path that cannot exist, so the lookup fails and the file is
+    # actually hashed; clearer than threading a flag through the read block
+    side = path + ".sha256" if use_cache else path + ".sha256.nocache"
     st = os.stat(path)
     try:
         sst = os.lstat(side)
@@ -109,8 +111,16 @@ def preflight(spec, allow_locked=False):
         path = spec.get({"model": "model", "ple": "ple", "mmproj": "mmproj"}.get(key, key))
         actual = file_sha256(path)
         if not actual.startswith(want) and actual != want:
-            raise Refused(f"artifact {key} hash {actual[:16]}… does not match declared {want[:16]}… "
-                          f"({os.path.basename(path)})")
+            # the cache is a fast path, never an authority: a stale or corrupt sidecar must not
+            # refuse a run, so re-read the file before making the claim
+            fresh = file_sha256(path, use_cache=False)
+            if not fresh.startswith(want) and fresh != want:
+                os.remove(path + ".sha256") if os.path.exists(path + ".sha256") else None
+                raise Refused(f"artifact {key} hash {fresh[:16]}… does not match declared "
+                              f"{want[:16]}… ({os.path.basename(path)}) [recomputed]")
+            print(f"note: cached hash for {key} was stale ({actual[:16]}…), recomputed "
+                  f"{fresh[:16]}… which matches")
+            actual = fresh
 
     if spec["mode"] == "server":
         port = spec["port"]
