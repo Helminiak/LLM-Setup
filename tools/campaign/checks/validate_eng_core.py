@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -86,14 +87,32 @@ def prompt_defects(prompt):
     return defects
 
 
+def _committed_digest(relpath):
+    """sha256 of the blob at HEAD:relpath, or None outside git."""
+    r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{relpath}"],
+                       capture_output=True)
+    return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
+
+
 def _tree_snapshot():
-    """Paths under the checkout, so a check that writes into it cannot pass unnoticed."""
-    seen = set()
+    """Path -> sha256 for every file in the checkout.
+
+    Content, not just paths: a review pass modified an existing grader while the path-only version
+    reported "checkout unchanged". Directory-only changes, .git, writes outside ROOT and a file
+    created and deleted between the two snapshots are still invisible — the claim below says only
+    that no *persistent* file change happened inside the checkout, and says so.
+    """
+    snap = {}
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d != ".git"]
         for f in files:
-            seen.add(os.path.join(base, f))
-    return seen
+            full = os.path.join(base, f)
+            try:
+                with open(full, "rb") as fh:
+                    snap[full] = hashlib.sha256(fh.read()).hexdigest()
+            except OSError:
+                snap[full] = "unreadable"
+    return snap
 
 
 def verify_manifest():
@@ -218,7 +237,8 @@ def main():
     reloc = tempfile.mkdtemp(prefix="val_env_")
     env = check_env({"CAMPAIGN_WORKDIR": reloc})
     expected_wd = os.path.join(reloc, "eng05-fix")
-    # identity: the script the command names must be the file in this checkout, by path and digest
+    # identity: the script the command names must be this checkout's file, and the canonical graders
+    # must match the committed blobs (a locally edited grader is not the experiment that was reviewed)
     expected_checks = os.path.realpath(os.path.join(ROOT, "tools", "campaign", "checks"))
     resolved_checks = os.path.realpath(env["CAMPAIGN_CHECKS"])
     if resolved_checks != expected_checks:
@@ -234,21 +254,39 @@ def main():
     elif not os.path.exists(os.path.join(expected_wd, "ledger.py")):
         fail(f"check did not write its candidate under the relocated workdir {expected_wd}")
     elif after != before:
-        added, removed = sorted(after - before), sorted(before - after)
-        fail(f"the check changed the checkout: added {added[:3]} removed {removed[:3]}")
+        added = sorted(set(after) - set(before))[:3]
+        removed = sorted(set(before) - set(after))[:3]
+        changed = sorted(k for k in set(after) & set(before) if after[k] != before[k])[:3]
+        fail(f"the check changed the checkout: added {added} removed {removed} modified {changed}")
     else:
-        ok("check writes its candidate under the passed workdir; the checkout is unchanged by it")
+        ok("check writes its candidate under the passed workdir; no persistent file in the checkout "
+           "changes (content-compared; transient files and writes outside the tree are not caught)")
     # a checks directory outside the tree must be refused, not silently used for grading
     foreign = tempfile.mkdtemp(prefix="val_foreign_")
     open(os.path.join(foreign, "longctx_grade.py"), "w").write(
         "import sys\nprint('RESULT: PASS')\n")
-    try:
-        check_env({"CAMPAIGN_CHECKS": foreign})
-    except RefusedPath:
-        ok("a CAMPAIGN_CHECKS outside the campaign root is refused")
+    for label, value in (("outside the campaign root", foreign),
+                         ("inside the checkout", os.path.join(ROOT, "planted-checks")),
+                         ("relative", "planted-checks")):
+        try:
+            check_env({"CAMPAIGN_CHECKS": value})
+        except RefusedPath:
+            ok(f"a CAMPAIGN_CHECKS {label} is refused")
+        else:
+            fail(f"a CAMPAIGN_CHECKS {label} was accepted: grading could use a different script "
+                 f"and still report success")
+    drifted = []
+    for name in ("eng05_grade.py", "longctx_grade.py", "check_text.py", "numeric_check.py",
+                 "serialize_check.py", "eng06_grade.py"):
+        rel = os.path.join("tools", "campaign", "checks", name)
+        want = _committed_digest(rel)
+        got = hashlib.sha256(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()
+        if want and want != got:
+            drifted.append(name)
+    if drifted:
+        fail(f"canonical graders differ from HEAD: {drifted}")
     else:
-        fail("a CAMPAIGN_CHECKS outside the campaign root was accepted: grading could use a "
-             "different script and still report success")
+        ok("canonical graders match the committed blobs in HEAD")
     gp = grader_path(dict(tasks["longctx-retrieval"]["check"]), check_env())
     if gp and os.path.realpath(gp) == os.path.realpath(
             os.path.join(ROOT, "tools", "campaign", "checks", "longctx_grade.py")):

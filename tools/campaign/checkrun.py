@@ -28,21 +28,20 @@ def _inside(path, root):
 
 
 def checks_dir():
-    """The checks directory to execute, with any override confined to this checkout.
+    """The one checks directory: `tools/campaign/checks` in this checkout. No override.
 
-    An inherited CAMPAIGN_CHECKS used to win silently: a reviewer pointed it at an alternate
-    longctx_grade.py that accepted a bogus lease, and both the suite and the validator graded with
-    it while reporting success. The override is still honoured (a tree may legitimately keep its
-    checks elsewhere) but only inside the campaign root; anything else is refused rather than used.
+    Review showed why confining an override to the tree is not enough: a directory planted inside
+    the checkout was accepted and graded a forged answer as PASS. The graders are part of the
+    experiment, so which script runs may not depend on the caller's environment. CAMPAIGN_CHECKS is
+    ignored, and an inherited value that differs is refused rather than silently used.
     """
-    default = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks")
-    override = os.environ.get("CAMPAIGN_CHECKS")
-    if not override:
-        return default
-    if not _inside(override, campaign_root()):
-        raise RefusedPath(f"CAMPAIGN_CHECKS={override} is outside the campaign root "
-                          f"{campaign_root()}; refuse to grade with a script from outside the tree")
-    return override
+    canonical = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks")
+    inherited = os.environ.get("CAMPAIGN_CHECKS")
+    if inherited and os.path.realpath(inherited) != os.path.realpath(canonical):
+        raise RefusedPath(
+            f"CAMPAIGN_CHECKS={inherited} differs from this checkout's canonical checks directory "
+            f"{canonical}; graders are not configurable")
+    return canonical
 
 
 def check_env(extra=None):
@@ -58,12 +57,10 @@ def check_env(extra=None):
     env.setdefault("CAMPAIGN_WORKDIR", os.path.join(env.get("TMPDIR") or "/tmp", "campaign"))
     if extra:
         if "CAMPAIGN_CHECKS" in extra:
-            override = extra["CAMPAIGN_CHECKS"]
-            if not _inside(override, campaign_root()):
-                raise RefusedPath(f"CAMPAIGN_CHECKS={override} is outside the campaign root "
-                                  f"{campaign_root()}; refuse to grade with a script from outside")
-            env["CAMPAIGN_CHECKS"] = override
-        env.update({k: v for k, v in extra.items() if k != "CAMPAIGN_CHECKS"})
+            raise RefusedPath("CAMPAIGN_CHECKS cannot be overridden: the grader is part of the "
+                              "experiment, not a caller setting")
+        env.update(extra)
+    env["CAMPAIGN_CHECKS"] = checks_dir()
     return env
 
 
@@ -102,8 +99,18 @@ def resolve_workdir(chk, env):
 
 
 def run_check(chk, text=None, env=None, workdir=None):
-    """Run one check. Returns (CompletedProcess, workdir used)."""
+    """Run one check. Returns (CompletedProcess, workdir used).
+
+    The command must name a grader inside this checkout's canonical checks directory; anything else
+    is refused at execution, so the guarantee does not depend on the validator having been run.
+    """
     env = env or check_env()
+    gp = grader_path(chk, env)
+    if gp is None:
+        raise RefusedPath(f"check command does not name a grader via ${{CAMPAIGN_CHECKS}}: {chk['cmd']}")
+    if not _inside(gp, checks_dir()) or os.path.realpath(os.path.dirname(gp)) != \
+            os.path.realpath(checks_dir()):
+        raise RefusedPath(f"grader {gp} is not in the canonical checks directory {checks_dir()}")
     wd = workdir or resolve_workdir(chk, env)
     os.makedirs(wd, exist_ok=True)
     if text is not None and "write" in chk:
