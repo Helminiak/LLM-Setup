@@ -34,25 +34,17 @@ ARTIFACTS = {
 
 
 def sha256(path, cache=True):
-    side = path + ".sha256"
-    st = os.stat(path)
-    if cache:
-        try:
-            sz, mt, d = open(side).read().split()
-            if int(sz) == st.st_size and int(mt) == int(st.st_mtime):
-                return d
-        except Exception:
-            pass
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for c in iter(lambda: f.read(8 << 20), b""):
-            h.update(c)
-    d = h.hexdigest()
-    try:
-        open(side, "w").write(f"{st.st_size} {int(st.st_mtime)} {d}\n")
-    except OSError:
-        pass
-    return d
+    """Delegate to the runner's helper.
+
+    This module and runner.py used to write the same sidecar path with different field counts
+    (3 here, 4 there), so whichever ran last could leave a file the other could not parse — which is
+    how a wrong digest ended up refusing a valid arm. One implementation, one format.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from runner import file_sha256
+    return file_sha256(path, use_cache=cache)
 
 
 def interval():
