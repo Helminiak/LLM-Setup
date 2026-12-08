@@ -740,7 +740,7 @@ executable form of this section.
 |---|---|---|
 | the grader is the one in the checkout | `checkrun.checks_argv` requires `[this interpreter, -I, tools/campaign/checks/<name>.py, …]` and refuses anything else, with no shell | the suite hardcoded `/home/joe/LLM-Setup`, so a corrected grader was never the one that ran |
 | the grader cannot be swapped | no override exists; any inherited `CAMPAIGN_CHECKS` is refused; a symlinked checks directory is refused; every grader is pinned in `tools/campaign/checks/SHA256SUMS` and that manifest is pinned to the committed blobs in HEAD | a planted directory inside the tree, a symlink to another worktree, and `python3 -c "…" <grader>` each graded a forged answer as PASS |
-| the suite the grader runs is pinned too | `checks/hidden_pin.py` verifies each hidden suite against `HIDDEN-SUITES.sha256` before it runs, and no grader reads a path from the environment (PR #62) | an inherited `ENG05_HIDDEN` pointed eng05 at a forged suite that printed 28/28 for a candidate that raised |
+| the suite the grader runs is pinned too | `checks/hidden_pin.py` verifies each hidden suite against `HIDDEN-SUITES.sha256`, and authenticates that manifest against its committed blob at HEAD (with Git environment variables stripped, so `GIT_DIR`/`GIT_WORK_TREE` cannot redirect it). No grader reads a suite path from the environment; a symlinked suite or manifest is refused (PR #62) | an inherited `ENG05_HIDDEN` pointed eng05 at a forged suite that scored 28/28 for a raising candidate; then editing the suite **and** its digest line still worked, because the manifest was an unauthenticated working-tree file; then `GIT_DIR` redirected the authentication itself |
 | nothing runs before the grader | interpreter launched with `-I`, `PYTHON*` variables stripped, `PYTHONNOUSERSITE=1` | an inherited `PYTHONPATH` ran a `sitecustomize.py` that printed a marker and exited 0 |
 | a candidate cannot certify itself | graders require the hidden suite's exit code and read the last summary line | a candidate printing `28/28` and then raising was graded 28/28 |
 | the workdir is the one passed | `${VAR}` expands from the env mapping handed in, never the live process env; an unresolved variable raises | a literal `${CAMPAIGN_WORKDIR}` directory was created inside the checkout and 11 files were committed under it |
@@ -756,9 +756,10 @@ Restoring a grading checkout:
 In a checkout without the sources the same command prints `PARTIAL: … absent`, exits 0, and
 `--require-hidden` turns that into a failure — so a green exit never stands in for grading sign-off.
 
-Not covered by any of it, and stated so it is not assumed: graders run unsandboxed, and a committed
-edit to a grader plus its `SHA256SUMS` entry passes — that is a diff for review, not something a
-runner can prove about itself.
+Not covered by any of it, and stated so it is not assumed: graders run unsandboxed; a *committed*
+edit to a grader plus its `SHA256SUMS`, or to a hidden suite plus its manifest, passes — the pin
+compares the working tree with HEAD, so HEAD itself is the trust anchor and commit review is what
+establishes it. That is a diff for a reviewer, not something a runner can prove about itself.
 
 ## L. Open items after this session
 
