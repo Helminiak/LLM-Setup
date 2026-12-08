@@ -174,9 +174,14 @@ def argv_for(spec):
     if n_max > 0:
         a += ["--spec-type", "draft-mtp", "--spec-draft-n-max", str(n_max)]
     if spec.get("adapter"):
-        a += ["--lora", spec["adapter"]["path"]]
-        if spec["adapter"].get("scale") not in (None, 1.0):
-            a += ["--lora-scaled", spec["adapter"]["path"], str(spec["adapter"]["scale"])]
+        # exactly one of the two forms. Emitting both applied the adapter twice, and
+        # --lora-scaled takes FNAME:SCALE as a single argument, not a separate scale token —
+        # the s0.5 arm died on "lora-scaled format: FNAME:SCALE" before loading anything.
+        scale = spec["adapter"].get("scale")
+        if scale is None or float(scale) == 1.0:
+            a += ["--lora", spec["adapter"]["path"]]
+        else:
+            a += ["--lora-scaled", f"{spec['adapter']['path']}:{scale}"]
     return a
 
 
@@ -355,12 +360,17 @@ def main():
                     help="defaults to the spec's repeats: a run that ignores it is not the run "
                          "the spec describes")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--serve-only", action="store_true",
+                    help="launch the lane, hold it, run nothing: for sweeps on one load")
+    ap.add_argument("--sampling", help='JSON merged into the spec sampling, e.g. {"temperature":0.6}')
     ap.add_argument("--allow-locked", action="store_true",
                     help="bypass the lock check (tests only; never for a real arm)")
     a = ap.parse_args()
     if not a.spec:
         raise SystemExit("--spec is required")
     spec = json.load(open(a.spec))
+    if a.sampling:
+        spec["sampling"] = {**spec.get("sampling", {}), **json.loads(a.sampling)}
     mode = a.mode or spec["mode"]
     if a.repeats is None:
         a.repeats = int(spec.get("repeats", 1))
@@ -395,6 +405,19 @@ def main():
             t = wait_health(spec["port"])
             print(f"lane healthy on :{spec['port']} after {t:.0f}s (unit {unit})")
             endpoint = f"http://127.0.0.1:{spec['port']}"
+            if a.serve_only:
+                # hold the lane so a sweep of sampling arms can run against one load. Reloading a
+                # 41 GB engram per sampling variant would cost more than the measurements.
+                print(f"serving only; unit {unit} on :{spec['port']} "
+                      f"(stop with: systemctl --user stop {unit})")
+                try:
+                    while True:
+                        time.sleep(30)
+                except KeyboardInterrupt:
+                    pass
+                finally:
+                    stop_lane(unit)
+                return 0
     elif not endpoint:
         raise SystemExit("request mode needs --endpoint")
 
