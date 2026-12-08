@@ -137,10 +137,14 @@ def checks_argv(chk, env):
         argv[0] = sys.executable
     else:
         raise RefusedPath(f"check command must run a python grader, not {argv[0]!r}")
-    scripts = [a for a in argv[1:] if a.endswith(".py")]
-    if len(scripts) != 1:
-        raise RefusedPath(f"check command must name exactly one grader script: {chk['cmd']}")
-    grader = scripts[0]
+    # the grader must be the interpreter's script operand, not an argument to an option:
+    # `python3 -c "print('PASS')" .../longctx_grade.py .` named a matching grader and never ran it
+    if len(argv) < 2 or argv[1].startswith("-") or not argv[1].endswith(".py"):
+        raise RefusedPath(f"the grader must be the interpreter's first operand, not an option: "
+                          f"{chk['cmd']}")
+    grader = argv[1]
+    if any(a.startswith("-c") or a.startswith("-m") for a in argv[1:]):
+        raise RefusedPath(f"interpreter options that change what runs are not allowed: {chk['cmd']}")
     canonical = os.path.realpath(checks_dir())
     if os.path.dirname(os.path.realpath(grader)) != canonical:
         raise RefusedPath(f"grader {grader} is not in the canonical checks directory {canonical}")

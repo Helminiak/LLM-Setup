@@ -278,8 +278,26 @@ def main():
     # the manifest travels with the tree (works without git); the validator additionally pins it to
     # the committed blobs, so editing a grader and the manifest together shows up here
     man = grader_manifest()
-    suite_graders = sorted({os.path.basename(checks_argv(t["check"], check_env())[1])
-                            for t in tasks.values()})
+    suite_graders, shape_bad = set(), []
+    for tid, t in tasks.items():
+        argv, gp = checks_argv(t["check"], check_env())
+        suite_graders.add(os.path.basename(gp))
+        if argv[0] != sys.executable or argv[1] != gp or argv[1].startswith("-"):
+            shape_bad.append(tid)
+    suite_graders = sorted(suite_graders)
+    if shape_bad:
+        fail(f"check commands do not have the shape [python, <canonical grader>, ...]: {shape_bad}")
+    else:
+        ok(f"all six commands run [this interpreter, canonical grader, ...args]: "
+           f"{', '.join(suite_graders)}")
+    # an interpreter option must not be able to stand in for the grader
+    try:
+        checks_argv({"cmd": 'python3 -c "print(1)" "${CAMPAIGN_CHECKS}/longctx_grade.py" .'},
+                    check_env())
+    except RefusedPath:
+        ok("a grader passed as an argument to python3 -c is refused")
+    else:
+        fail("python3 -c with the grader as an argument was accepted: the grader need not run")
     missing = [g for g in suite_graders if g not in man]
     if missing:
         fail(f"graders used by the suite are not in SHA256SUMS: {missing}")
