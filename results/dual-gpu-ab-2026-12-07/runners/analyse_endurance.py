@@ -1,255 +1,217 @@
-"""Analyse an endurance2.py JSONL log into the numbers the qualification gates need.
-
-Rewritten 2026-12-07 after independent review (Codex, Mac Air) found that the first version
-would have produced authoritative-looking numbers that were not interpretable:
-
-  * default path pointed at endurance2.jsonl, the EXCLUDED 1.07 h run, not endurance_final.jsonl
-  * duration was last-minus-first request completion, so a late start or a stall between
-    requests disappeared and no run boundary was asserted
-  * throughput distributions pooled every workload in a lane (short, code, long-context,
-    streaming), and workload percentiles pooled both lanes — a 131072-context IQ4_XS lane
-    and a 262144-context GSQ lane in one median
-  * failures were included in the token/rate distributions whenever they carried a metric
-  * percentiles used nearest-rank, so p50 over an even count was not a median, and a single
-    observation could be reported as p95
-  * nothing checked that the two lanes were concurrently alive; a lane down for an hour
-    still has records before and after
-  * `decode_tps` from the producer is completion tokens over total HTTP wall time, which
-    includes prefill and queueing. It is an end-to-end rate, not decode speed, and is
-    labelled as such here.
+#!/usr/bin/env python3
+"""Analyse an endurance run's JSONL journal into the numbers the qualification gates need.
 
 Usage:
-    analyse_endurance.py [path] [--window START_EPOCH END_EPOCH] [--min-n N]
-Default path is the counted qualification ledger.
+    python3 analyse_endurance.py [--json <journal>] --manifest <manifest>
+
+Behaviour (the contract the qualification gate consumes):
+
+* The canonical journal is /home/joe/.local/state/qwenguard/endurance_final.jsonl.
+  endurance2.jsonl holds aborted / superseded runs and is NEVER the default. An
+  explicit --json PATH overrides the default, and "source" echoes what was actually read.
+* Only records with "kind": "req" contribute to statistics; "telemetry", "identity"
+  and anything else are ignored.
+* Coverage is measured against the *declared* window from the manifest, not the span
+  the journal happens to cover: coverage = (last - first request ts) / window length.
+* Nothing is pooled: every lane is reported on its own, and every workload inside a
+  lane is reported on its own.
+* Failed requests are counted in "failures" but their wall_ms is not latency evidence,
+  so they never enter the p50.
+* p50 is nearest rank: with n sorted values take index ceil(0.5 * n) - 1
+  (n=4 -> 2nd smallest, n=2 -> smallest).
+
+Exactly one JSON object is printed on stdout. A manifest that cannot be read or
+parsed exits non-zero with a message on stderr.
 """
-import collections
+from __future__ import annotations
+
+import argparse
+import datetime as dt
 import json
+import math
 import sys
 
-DEFAULT = "/home/joe/.local/state/qwenguard/endurance_final.jsonl"
-MIN_PCT_N = 5          # below this, report the values but do not call them percentiles
-MAX_GAP_S = 300        # a lane silent longer than this was not continuously serving
+CANONICAL_JOURNAL = "/home/joe/.local/state/qwenguard/endurance_final.jsonl"
+P50_METHOD = "nearest_rank"
 
 
-def median(vals):
-    if not vals:
+# --------------------------------------------------------------------------- #
+# helpers
+# --------------------------------------------------------------------------- #
+def fail(msg: str) -> "NoReturn":  # noqa: F821 - documented, never returns
+    print(f"analyse_endurance: {msg}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def _is_number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def parse_bound(value) -> float:
+    """Manifest bounds are ISO-8601 strings; tolerate epoch numbers too."""
+    if isinstance(value, bool):
+        raise ValueError(f"bound must be a number or ISO-8601 string, got boolean")
+    if _is_number(value):
+        return float(value)
+    if isinstance(value, str):
+        text = value.strip()
+        for candidate in (text, text.replace("Z", "+00:00")):  # 'Z' unsupported pre-3.11
+            try:
+                return dt.datetime.fromisoformat(candidate).timestamp()
+            except ValueError:
+                continue
+        raise ValueError(f"bound is not a valid ISO-8601 timestamp: {value!r}")
+    raise ValueError(f"bound must be a number or ISO-8601 string, got {type(value).__name__}")
+
+
+def nearest_rank_p50(values):
+    """p50 by nearest rank: ceil(0.5 * n) - 1 on the sorted values."""
+    if not values:
         return None
-    v = sorted(vals)
-    n = len(v)
-    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2.0
+    ordered = sorted(values)
+    idx = math.ceil(0.5 * len(ordered)) - 1
+    idx = max(0, min(idx, len(ordered) - 1))
+    return ordered[idx]
 
 
-def quantile(vals, p):
-    """Linear-interpolation quantile. Reported only when n >= MIN_PCT_N."""
-    if not vals:
-        return None
-    v = sorted(vals)
-    if len(v) == 1:
-        return v[0]
-    pos = p * (len(v) - 1)
-    lo = int(pos)
-    hi = min(lo + 1, len(v) - 1)
-    frac = pos - lo
-    return v[lo] * (1 - frac) + v[hi] * frac
-
-
-def fmt(x, nd=1):
-    return "n/a" if x is None else f"{x:.{nd}f}"
-
-
-def parse_args(argv):
-    path = DEFAULT
-    window = None
-    min_n = MIN_PCT_N
-    rest = []
-    i = 0
-    while i < len(argv):
-        a = argv[i]
-        if a == "--window":
-            window = (float(argv[i + 1]), float(argv[i + 2]))
-            i += 3
-            continue
-        if a == "--min-n":
-            min_n = int(argv[i + 1])
-            i += 2
-            continue
-        rest.append(a)
-        i += 1
-    if rest:
-        path = rest[0]
-    return path, window, min_n
-
-
-def window_from_manifest():
-    """Read the declared interval from the frozen manifest so the coverage assertion cannot
-    be skipped by simply forgetting --window."""
-    import datetime
-    p = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/FROZEN_QUALIFICATION_MANIFEST.json"
+# --------------------------------------------------------------------------- #
+# inputs
+# --------------------------------------------------------------------------- #
+def load_window_seconds(path: str) -> float:
+    """Return the declared window length in seconds. Never returns on a bad manifest."""
     try:
-        qi = json.load(open(p))["qualification_interval"]
-        s, e = qi["started"], qi["ends"]
-        parse = lambda t: datetime.datetime.fromisoformat(t).timestamp()
-        return (parse(s), parse(e))
-    except Exception:
-        return None
+        with open(path, "r", encoding="utf-8") as fh:
+            manifest = json.load(fh)
+    except FileNotFoundError:
+        fail(f"manifest not found: {path}")
+    except PermissionError:
+        fail(f"manifest not readable: {path}")
+    except OSError as exc:
+        fail(f"cannot read manifest {path}: {exc}")
+    except ValueError as exc:  # json.JSONDecodeError is a ValueError
+        fail(f"manifest {path} is not valid JSON: {exc}")
+
+    if not isinstance(manifest, dict):
+        fail(f"manifest {path} is not a JSON object")
+    if "declared_window" not in manifest:
+        fail(f"manifest {path} has no 'declared_window' key")
+
+    window = manifest["declared_window"]
+    if not isinstance(window, dict):
+        fail(f"manifest {path}: 'declared_window' is not an object")
+    for key in ("start", "end"):
+        if key not in window:
+            fail(f"manifest {path}: 'declared_window' is missing '{key}'")
+    try:
+        start = parse_bound(window["start"])
+        end = parse_bound(window["end"])
+    except ValueError as exc:
+        fail(f"manifest {path}: {exc}")
+
+    duration = end - start
+    if duration <= 0:
+        # Degenerate manifest window: report 0 coverage rather than divide by zero.
+        return 0.0
+    return duration
 
 
-def main():
-    path, window, min_n = parse_args(sys.argv[1:])
-    if window is None:
-        window = window_from_manifest()
+def read_journal(path: str):
+    """Read the JSONL journal, keeping only well-formed 'req' records."""
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            lines = fh.readlines()
+    except FileNotFoundError:
+        fail(f"journal not found: {path}")
+    except PermissionError:
+        fail(f"journal not readable: {path}")
+    except OSError as exc:
+        fail(f"cannot read journal {path}: {exc}")
 
-    reqs, tel, ident, unparseable = [], [], [], 0
-    for line in open(path):
+    reqs = []
+    for line in lines:
         line = line.strip()
         if not line:
             continue
         try:
-            r = json.loads(line)
-        except Exception:
-            unparseable += 1
+            rec = json.loads(line)
+        except ValueError:
+            continue  # unparseable line: not a request, ignore
+        if not isinstance(rec, dict) or rec.get("kind") != "req":
+            continue  # telemetry / identity / unknown kinds are not requests
+        if not _is_number(rec.get("ts")):
+            continue  # cannot place in the window: ignore
+        reqs.append(rec)
+    return reqs
+
+
+# --------------------------------------------------------------------------- #
+# analysis
+# --------------------------------------------------------------------------- #
+def coverage_fraction(reqs, window_seconds: float) -> float:
+    """Span of the *observed requests* divided by the *declared window* length."""
+    if not reqs or window_seconds <= 0:
+        return 0.0
+    timestamps = [r["ts"] for r in reqs]
+    return (max(timestamps) - min(timestamps)) / window_seconds
+
+
+def build_report(journal_path: str, reqs, coverage: float) -> dict:
+    """Per lane, per workload -- never pooled."""
+    lanes: dict = {}
+    for rec in reqs:
+        lane, workload = rec.get("lane"), rec.get("workload")
+        if lane is None or workload is None:
             continue
-        kind = r.get("kind")
-        if kind == "req":
-            reqs.append(r)
-        elif kind == "telemetry":
-            tel.append(r)
-        elif kind == "identity":
-            ident.append(r)
+        cell = lanes.setdefault(str(lane), {}).setdefault(
+            str(workload), {"wall_ms": [], "failures": 0}
+        )
+        if rec.get("ok"):
+            if _is_number(rec.get("wall_ms")):
+                cell["wall_ms"].append(rec["wall_ms"])
+        else:
+            cell["failures"] += 1
 
-    print("=" * 78)
-    print(f"ENDURANCE REPORT — {path}")
-    print("=" * 78)
-    if unparseable:
-        print(f"WARNING: {unparseable} unparseable line(s) skipped")
-    if not reqs:
-        print("no requests recorded")
-        return 1
+    return {
+        "source": journal_path,
+        "window": {"coverage_fraction": coverage},
+        "lanes": {
+            lane: {
+                workload: {
+                    "p50_wall_ms": nearest_rank_p50(cell["wall_ms"]),
+                    "failures": cell["failures"],
+                }
+                for workload, cell in sorted(cells.items())
+            }
+            for lane, cells in sorted(lanes.items())
+        },
+        "p50_method": P50_METHOD,
+    }
 
-    # ---- run boundaries -----------------------------------------------------
-    reqs.sort(key=lambda r: r["ts"])
-    lanes = sorted({r["lane"] for r in reqs})
-    first, last = reqs[0]["ts"], reqs[-1]["ts"]
-    observed = last - first
 
-    print("\nrun boundaries")
-    print(f"  requests                 {len(reqs)}  across {len(lanes)} lane(s): {', '.join(lanes)}")
-    print(f"  first request          {first:.1f}")
-    print(f"  last request           {last:.1f}")
-    print(f"  observed request span  {observed/3600:.2f} h")
-    if window:
-        want = window[1] - window[0]
-        print(f"  declared window        {window[0]:.1f} .. {window[1]:.1f}  ({want/3600:.2f} h)")
-        print(f"  window covered         {observed/3600:.2f} / {want/3600:.2f} h "
-              f"= {100.0 * observed / want:.1f}%")
-        if observed < want * 0.98:
-            print("  VERDICT: span is SHORTER than the declared window — do not claim the interval completed")
-    else:
-        print("  declared window        (not supplied; pass --window START END to assert coverage)")
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Analyse an endurance JSONL journal against a declared manifest window."
+    )
+    parser.add_argument(
+        "--json",
+        dest="journal",
+        default=CANONICAL_JOURNAL,
+        help=f"journal to analyse (default: {CANONICAL_JOURNAL})",
+    )
+    parser.add_argument(
+        "--manifest",
+        required=True,
+        help="manifest whose 'declared_window' defines the qualification window",
+    )
+    args = parser.parse_args(argv)
 
-    # ---- concurrency --------------------------------------------------------
-    print("\nconcurrency (was every lane actually serving, throughout?)")
-    for lane in lanes:
-        ts = [r["ts"] for r in reqs if r["lane"] == lane]
-        gaps = [b - a for a, b in zip(ts, ts[1:])]
-        big = [g for g in gaps if g > MAX_GAP_S]
-        print(f"  {lane:26} n={len(ts):5}  span {ts[0]:.1f}..{ts[-1]:.1f} "
-              f"({(ts[-1]-ts[0])/3600:.2f} h)  max gap {max(gaps) if gaps else 0:.0f}s"
-              f"  gaps>{MAX_GAP_S}s: {len(big)}")
-    if len(lanes) == 2:
-        a0, a1 = min(r["ts"] for r in reqs if r["lane"] == lanes[0]), \
-                 max(r["ts"] for r in reqs if r["lane"] == lanes[0])
-        b0, b1 = min(r["ts"] for r in reqs if r["lane"] == lanes[1]), \
-                 max(r["ts"] for r in reqs if r["lane"] == lanes[1])
-        overlap = min(a1, b1) - max(a0, b0)
-        print(f"  overlap {overlap/3600:.2f} h = {100.0*overlap/max(1e-9, observed):.1f}% of observed span")
-        if overlap < observed * 0.95:
-            print("  VERDICT: lanes were NOT concurrent for the whole span — per-lane figures are not a paired comparison")
-    else:
-        print(f"  NOTE: {len(lanes)} lane(s) present; a missing lane cannot be detected from this log alone")
+    window_seconds = load_window_seconds(args.manifest)
+    reqs = read_journal(args.journal)
 
-    # ---- outcomes -----------------------------------------------------------
-    ok = [r for r in reqs if r.get("ok")]
-    fails = [r for r in reqs if not r.get("ok")]
-    print(f"\noutcomes")
-    print(f"  ok {len(ok)} / {len(reqs)}  ({100.0*len(ok)/len(reqs):.1f}%)   failures {len(fails)}")
-    print(f"  requests/hour (all attempts, fleet)  {len(reqs)/(observed/3600):.1f}")
-    for lane in lanes:
-        n = sum(1 for r in reqs if r["lane"] == lane)
-        o = sum(1 for r in reqs if r["lane"] == lane and r.get("ok"))
-        lspan = max(r["ts"] for r in reqs if r["lane"] == lane) - min(r["ts"] for r in reqs if r["lane"] == lane)
-        print(f"  {lane:26} {o}/{n} ok, {o/(lspan/3600):.1f} ok/hour over its own span")
-
-    # ---- per (lane, workload) ----------------------------------------------
-    # Rates are end-to-end: completion tokens over full HTTP wall time, prefill included.
-    print("\nper lane x workload  (t/s is END-TO-END completion rate, not isolated decode)")
-    print(f"  {'lane':24} {'workload':9} {'n':>5} {'ok':>4} {'fail':>5} "
-          f"{'med ct':>7} {'p50 t/s':>8} {'med wall s':>10}")
-    groups = collections.defaultdict(list)
-    for r in ok:
-        groups[(r["lane"], r.get("workload", "?"))].append(r)
-    for key in sorted(groups):
-        rs = groups[key]
-        lane, wl = key
-        fail_n = sum(1 for r in fails if r["lane"] == lane and r.get("workload") == wl)
-        ct = [r["completion_tokens"] for r in rs if r.get("completion_tokens")]
-        tps = [r["decode_tps"] for r in rs if r.get("decode_tps")]
-        wall = [r["wall_s"] for r in rs if r.get("wall_s") is not None]
-        marker = "" if (len(tps) >= min_n) else "  (n<%d: not a percentile)" % min_n
-        print(f"  {lane:24} {wl:9} {len(rs):5} {len(rs):4} {fail_n:5} "
-              f"{fmt(median(ct),0):>7} {fmt(median(tps),1):>8} {fmt(median(wall),2):>10}{marker}")
-
-    # ---- failures -----------------------------------------------------------
-    print("\nfailures (excluded from all performance distributions above)")
-    if not fails:
-        print("  none")
-    else:
-        print("  by lane/workload:", dict(collections.Counter((r["lane"], r.get("workload")) for r in fails)))
-        print("  http codes:", dict(collections.Counter(r.get("http") for r in fails)))
-        print("  finish:", dict(collections.Counter(r.get("finish") for r in fails)))
-        missing = [r for r in fails if r.get("error") is None and r.get("http") in (None, 200)]
-        if missing:
-            print(f"  WARNING: {len(missing)} failure(s) with no error and no failing http code "
-                  f"— check whether 'ok' is being set correctly")
-        for r in fails[:8]:
-            print(f"    {r['lane'][:20]:20} {str(r.get('workload')):8} http={r.get('http')} "
-                  f"fin={r.get('finish')} {str(r.get('error'))[:60]}")
-
-    # ---- field coverage -----------------------------------------------------
-    print("\nfield coverage (a missing field is not a zero)")
-    for f in ("completion_tokens", "decode_tps", "wall_s", "prompt_tokens", "finish", "http"):
-        n = sum(1 for r in reqs if r.get(f) is not None)
-        print(f"  {f:18} present {n:5}/{len(reqs)}")
-
-    # ---- resources ----------------------------------------------------------
-    if tel:
-        mem = [t["mem_avail_gib"] for t in tel if t.get("mem_avail_gib") is not None]
-        sw = [t["swap_used_gib"] for t in tel if t.get("swap_used_gib") is not None]
-        load = [t["load1"] for t in tel if t.get("load1") is not None]
-        print("\nresources (telemetry)")
-        print(f"  samples            {len(tel)}")
-        if mem:
-            print(f"  MemAvailable GiB   min {min(mem):.1f}  med {fmt(median(mem))}  max {max(mem):.1f}")
-        if sw:
-            print(f"  swap used GiB      min {min(sw):.1f}  med {fmt(median(sw))}  max {max(sw):.1f}  "
-                  f"(growth {sw[-1]-sw[0]:+.1f})")
-        if load:
-            print(f"  load1              min {min(load):.2f}  med {fmt(median(load),2)}  max {max(load):.2f}")
-        temps = [float(g["temp_c"]) for t in tel for g in (t.get("gpu") or []) if g.get("temp_c")]
-        powers = [float(g["power_w"]) for t in tel for g in (t.get("gpu") or []) if g.get("power_w")]
-        if temps:
-            print(f"  GPU temp C         max {max(temps):.0f}")
-        if powers:
-            print(f"  GPU power W        max {max(powers):.0f}")
-        print(f"  telemetry per hour {len(tel)/(observed/3600):.1f}  (low coverage hides stalls)")
-
-    print("\nendpoint identity")
-    if not ident:
-        print("  none recorded — no evidence the lanes served the expected artifacts")
-    for i in ident:
-        print(f"  {i.get('lane')}: build={i.get('build')} path={str(i.get('alias'))[:70]}")
+    report = build_report(args.journal, reqs, coverage_fraction(reqs, window_seconds))
+    print(json.dumps(report, indent=2))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
