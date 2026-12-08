@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Post-run acceptance for the endurance interval — evidence, not assertion.
+
+Produces the machine-checkable record the owner's directive substitutes for a supervisor signature:
+the interval must actually have completed, the frozen configuration must still verify, the artifacts
+must still hash to their frozen values, and the lanes' measured behaviour must be reported as
+measured (including anything that failed).
+
+Exit 0 only when every required element is present and true. A PARTIAL acceptance is written and
+returns 2, so an incomplete interval cannot be mistaken for a finished one.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+import time
+from collections import Counter
+
+STATE = "/home/joe/.local/state/qwenguard"
+JOURNAL = os.path.join(STATE, "endurance_final.jsonl")
+LOCK = os.path.join(STATE, "qualification.lock")
+OUTDIR = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results"
+BASE = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001"
+ARTIFACTS = {
+    "model": ("/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+              "8f6eca998b30c253"),
+    "engram_bf16": ("/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf", "7acac59cc1bc60d7"),
+    "mmproj": ("/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf", "93d26db1c905ea7f"),
+    "engine": ("/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+               None),
+}
+
+
+def sha256(path, cache=True):
+    side = path + ".sha256"
+    st = os.stat(path)
+    if cache:
+        try:
+            sz, mt, d = open(side).read().split()
+            if int(sz) == st.st_size and int(mt) == int(st.st_mtime):
+                return d
+        except Exception:
+            pass
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for c in iter(lambda: f.read(8 << 20), b""):
+            h.update(c)
+    d = h.hexdigest()
+    try:
+        open(side, "w").write(f"{st.st_size} {int(st.st_mtime)} {d}\n")
+    except OSError:
+        pass
+    return d
+
+
+def interval():
+    """Declared window from the lock, observed span from the journal. Both, compared."""
+    declared = None
+    try:
+        txt = open(LOCK).read()
+        # "qualification interval 2026-12-07T15:56 to 19:56"
+        import re
+        m = re.search(r"interval (\S+) to (\S+)", txt)
+        if m:
+            declared = (m.group(1), m.group(2))
+    except OSError:
+        declared = None
+    recs = []
+    if os.path.exists(JOURNAL):
+        for line in open(JOURNAL):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                recs.append(json.loads(line))
+            except Exception:
+                continue
+    reqs = [r for r in recs if r.get("kind") == "req"]
+    ts = sorted(r["ts"] for r in reqs if isinstance(r.get("ts"), (int, float)))
+    failed = [r for r in reqs if not r.get("ok")]
+    by_work = Counter(str(r.get("workload", "unknown")) for r in reqs)
+    return {
+        "declared": declared,
+        "records": len(recs),
+        "requests": len(reqs),
+        "failures": len(failed),
+        "failure_detail": [{"ts": r.get("ts"), "workload": r.get("workload")} for r in failed[:10]],
+        "observed_start": ts[0] if ts else None,
+        "observed_end": ts[-1] if ts else None,
+        "observed_hours": round((ts[-1] - ts[0]) / 3600.0, 3) if len(ts) > 1 else None,
+        "workloads": dict(by_work),
+    }
+
+
+def _pid_on(port):
+    out = subprocess.run(["ss", "-lntp"], capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        if f":{port} " in line and "pid=" in line:
+            return int(line.split("pid=")[1].split(",")[0])
+    return None
+
+
+def lane_verification(port):
+    """Port 18999 is the BASE-GSQ-001 locus and is verified against the frozen manifest.
+    Port 18997 is the IQ4_XS/Q8 control lane — a different configuration by design, so asserting
+    baseline equality against it would be a false failure. For that lane the evidence recorded is
+    identity and stability (pid, argv digest, n_ctx), not equality with the baseline."""
+    if port == 18999:
+        r = subprocess.run([sys.executable, os.path.join(BASE, "verify.py"), str(port), "--rehash"],
+                           capture_output=True, text=True, timeout=1800)
+        tail = (r.stdout or r.stderr).strip().splitlines()
+        verdict = next((l for l in reversed(tail) if l.startswith("RESULT")), "")
+        return {"port": port, "role": "baseline_locus", "rc": r.returncode,
+                "asserted_against": "BASE-GSQ-001", "verdict": verdict,
+                "fails": [l for l in tail if " FAIL " in l][:8]}
+    pid = _pid_on(port)
+    ident = {}
+    if pid:
+        try:
+            argv = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+            argv = [a.decode(errors="replace") for a in argv if a]
+            ident = {
+                "pid": pid,
+                "argv_sha256": hashlib.sha256(b"\0".join(a.encode() for a in argv)).hexdigest(),
+                "model": next((argv[i + 1] for i, a in enumerate(argv) if a == "-m"), None),
+                "ctx": next((argv[i + 1] for i, a in enumerate(argv) if a in ("--ctx-size", "-c")), None),
+            }
+        except OSError as e:
+            ident = {"pid": pid, "error": str(e)}
+    try:
+        props = json.loads(urllib.request.urlopen(
+            f"http://127.0.0.1:{port}/props", timeout=8).read())
+        ident["serving"] = True
+        ident["n_ctx"] = props.get("default_generation_settings", {}).get("n_ctx")
+        ident["alias"] = props.get("model_alias")
+    except Exception as e:
+        ident["serving"] = False
+        ident["error"] = f"{type(e).__name__}"
+    return {"port": port, "role": "control_lane", "rc": 0,
+            "asserted_against": "its own recorded configuration",
+            "verdict": "RECORDED (intentionally not BASE-GSQ-001)", "identity": ident,
+            "fails": []}
+
+
+def main():
+    now = time.time()
+    iv = interval()
+    arts = {}
+    for k, (path, want) in ARTIFACTS.items():
+        got = sha256(path)
+        arts[k] = {"path": path, "sha256": got,
+                   "expected_prefix": want,
+                   "ok": (want is None or got.startswith(want))}
+    manifest_sha = sha256(os.path.join(BASE, "manifest.json"), cache=False)
+    lanes = [lane_verification(18997), lane_verification(18999)]
+
+    # ---- verdict ---------------------------------------------------------
+    problems = []
+    if not iv["declared"]:
+        problems.append("no declared window in the lock file")
+    if iv["declared"]:
+        from datetime import datetime
+        end = datetime.fromisoformat(f"{iv['declared'][0][:10]}T{iv['declared'][1]}:00")
+        end_ts = end.timestamp()
+        if now < end_ts:
+            problems.append(f"declared end {iv['declared'][1]} is still {int((end_ts-now)/60)} min away")
+        elif not iv["observed_end"] or iv["observed_end"] < end_ts - 120:
+            problems.append("journal stops before the declared end")
+    if iv["requests"] == 0:
+        problems.append("no requests in the journal")
+    for k, a in arts.items():
+        if not a["ok"]:
+            problems.append(f"artifact {k} hash drifted from the frozen value")
+    if any(l["rc"] not in (0, 2) for l in lanes):
+        problems.append("a lane failed configuration verification")
+
+    rec = {
+        "record": "postrun_acceptance",
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "interval": iv,
+        "artifacts": arts,
+        "baseline_manifest_sha256": manifest_sha,
+        "lanes": lanes,
+        "problems": problems,
+        "verdict": "ACCEPTED" if not problems else "INCOMPLETE",
+        "notes": [
+            "lane verdict PARTIAL means artifact hashes were skipped, not that anything failed",
+            "failures are reported as measured; the interval is not re-scored",
+        ],
+    }
+    os.makedirs(OUTDIR, exist_ok=True)
+    p = os.path.join(OUTDIR, f"POSTRUN-ACCEPTANCE-{time.strftime('%Y%m%dT%H%M%S')}.json")
+    json.dump(rec, open(p, "w"), indent=1)
+    print(json.dumps({k: rec[k] for k in ("verdict", "problems")}, indent=1))
+    print(f"interval: {iv['requests']} requests, {iv['failures']} failures, "
+          f"{iv['observed_hours']} h observed, declared {iv['declared']}")
+    print(f"artifacts: " + ", ".join(f"{k}={'ok' if v['ok'] else 'DRIFTED'}" for k, v in arts.items()))
+    for l in lanes:
+        print(f"lane {l['port']}: rc={l['rc']} {l['verdict'][:70]}")
+    print(f"written {p}")
+    return 0 if not problems else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

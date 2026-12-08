@@ -87,7 +87,9 @@ SPECS = [
          artifacts={"model": SHA_MODEL_XXS, "ple": SHA_PLE_BF16, "mmproj": SHA_MMPROJ}),
     spec("exp-08-q8engram", "gpu0", "engram Q8_0 instead of BF16", "BASE-GSQ-001",
          "half the engram resident set; must not change accepted rate, only memory and swap",
-         mode="server", gpu=0, port=18997, ple=PLE_Q8, memory_max="12G",
+         # 16G, not less: the engram is 21.76 GB mmapped and its resident share counts against the
+         # cgroup. A 4 GiB cap has OOM-killed this model before; a 12G guess would be self-inflicted.
+         mode="server", gpu=0, port=18997, ple=PLE_Q8, memory_max="16G",
          artifacts={"model": SHA_MODEL, "ple": SHA_PLE_Q8, "mmproj": SHA_MMPROJ}),
     spec("exp-09-mtp-off", "gpu0", "MTP disabled", "exp-09-mtp-d2",
          "isolates the speculative-decoding contribution; slower decode expected", mode="server",

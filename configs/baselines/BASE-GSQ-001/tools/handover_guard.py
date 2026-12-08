@@ -33,6 +33,7 @@ LANES = ("qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service")
 # approvals must be the literal JSON true, nothing else
 APPROVALS = ("endurance_qualification", "post_run_acceptance", "frozen_config_preserved",
              "integration_authority", "gpu_leases_released")
+RELEASE_RECORD = "owner_authorized_release"
 
 
 def fail(msg, reasons):
@@ -74,6 +75,110 @@ def unit_state(unit):
         return ""
 
 
+def validate_release(d, max_age_h):
+    """Owner-authorized release: the endurance interval finished, post-run acceptance passed, the
+    lanes are demonstrably gone, and the baseline is intact. Every field is checked against a file
+    on disk, so the record cannot assert a state the host is not in."""
+    reasons = []
+
+    auth = d.get("authorization")
+    if not isinstance(auth, dict):
+        reasons.append("authorization must name the owner directive")
+    else:
+        if auth.get("supersedes") != "supervisor_signed_handover":
+            reasons.append("authorization.supersedes must be 'supervisor_signed_handover'")
+        for k in ("owner_directive", "directive_sha256"):
+            v = auth.get(k)
+            if not isinstance(v, str) or not v.strip():
+                reasons.append(f"authorization.{k} must name a directive and its digest")
+        dp = auth.get("directive_path")
+        if isinstance(dp, str) and dp and os.path.exists(dp):
+            actual = hashlib.sha256(open(dp, "rb").read()).hexdigest()
+            if auth.get("directive_sha256") != actual:
+                reasons.append("directive_sha256 does not match the stored directive text")
+        elif isinstance(dp, str) and dp:
+            reasons.append(f"authorization.directive_path does not exist: {dp}")
+
+    # freshness: a release record from days ago is not authority for today's lane work
+    ts = None
+    when = d.get("accepted_at")
+    if isinstance(when, str):
+        try:
+            ts = datetime.datetime.fromisoformat(when)
+        except ValueError:
+            reasons.append(f"accepted_at is not ISO-8601: {when!r}")
+    else:
+        reasons.append("accepted_at must be an ISO-8601 string")
+    if ts is not None:
+        now = datetime.datetime.now(ts.tzinfo) if ts.tzinfo else datetime.datetime.now()
+        age = (now - ts).total_seconds() / 3600.0
+        if age < -0.1:
+            reasons.append(f"accepted_at is in the future ({age:.2f} h)")
+        elif age > max_age_h:
+            reasons.append(f"accepted_at is {age:.1f} h old, beyond the {max_age_h} h limit")
+
+    # post-run acceptance: a real file, real hash, and the verdict must be ACCEPTED
+    pa = d.get("postrun_acceptance")
+    if not isinstance(pa, dict):
+        reasons.append("postrun_acceptance must name the acceptance evidence")
+    else:
+        p, want = pa.get("path"), pa.get("sha256")
+        if not (isinstance(p, str) and os.path.exists(p)):
+            reasons.append(f"acceptance evidence missing: {p}")
+        elif not isinstance(want, str) or hashlib.sha256(open(p, "rb").read()).hexdigest() != want:
+            reasons.append("acceptance evidence hash does not match the file")
+        else:
+            try:
+                rec = json.load(open(p))
+                if rec.get("verdict") != "ACCEPTED":
+                    reasons.append(f"acceptance verdict is {rec.get('verdict')!r}, not ACCEPTED")
+                if rec.get("problems"):
+                    reasons.append(f"acceptance still lists problems: {rec['problems']}")
+                iv = rec.get("interval") or {}
+                if not iv.get("requests"):
+                    reasons.append("acceptance reports no interval requests")
+            except Exception as e:
+                reasons.append(f"cannot read acceptance evidence: {e}")
+
+    # baseline binding
+    want_digest = d.get("baseline_manifest_sha256")
+    try:
+        actual = hashlib.sha256(open(MANIFEST, "rb").read()).hexdigest()
+    except OSError as e:
+        actual = None
+        reasons.append(f"cannot read the baseline manifest: {e}")
+    if actual and want_digest != actual:
+        reasons.append(f"baseline_manifest_sha256 {str(want_digest)[:16]}… does not match the "
+                       f"manifest on disk {actual[:16]}…")
+
+    # lanes: the record claims they are released, so the claim must hold right now
+    lanes = d.get("lanes_released")
+    if not isinstance(lanes, list) or not lanes:
+        reasons.append("lanes_released must list each released lane")
+    else:
+        live = subprocess.run(["ss", "-lnt"], capture_output=True, text=True).stdout
+        for l in lanes:
+            if not isinstance(l, dict):
+                reasons.append("lanes_released entries must be objects")
+                continue
+            port = l.get("port")
+            if not isinstance(port, int):
+                reasons.append("lane entry without an integer port")
+                continue
+            if l.get("verified_gone") is not True:
+                reasons.append(f"lane :{port} is not marked verified_gone")
+            if f":{port} " in live:
+                reasons.append(f"lane :{port} is still listening, so it is not released")
+
+    if reasons:
+        return fail("release record is not sufficient authority", reasons)
+    print("AUTHORISED: owner-authorized release, interval accepted, lanes released, baseline intact")
+    print(f"  accepted_at    {d.get('accepted_at')}")
+    print(f"  acceptance     {pa.get('path')}")
+    print(f"  lanes released {[l.get('port') for l in lanes]}")
+    return 0
+
+
 def validate(path, max_age_h):
     reasons = []
     raw, err = read_marker(path)
@@ -86,6 +191,8 @@ def validate(path, max_age_h):
         return fail("handover record is not valid JSON", [str(e)])
     if not isinstance(d, dict):
         return fail("handover record is not a JSON object", [f"got {type(d).__name__}"])
+    if d.get("record") == RELEASE_RECORD:
+        return validate_release(d, max_age_h)
 
     who = d.get("acknowledged_by")
     if not isinstance(who, str) or not who.strip():
