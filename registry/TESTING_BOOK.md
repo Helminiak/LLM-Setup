@@ -901,3 +901,30 @@ from 2 to 4 streams (1.8×) with only ~12 % per-request degradation, and the fou
 Basalt batches concurrent requests well. Not worth recording: the 5.6 t/s single-stream number as a throughput
 figure, because it was the first request after a long idle period and includes page-in. This is precisely the
 K10 "warm a lane before measuring" rule; the arm was deliberately not warmed to show why the rule exists.
+
+### M8. Production fault found and repaired — the retired IQ4_XS lane had both GPUs, Basalt was down
+
+The handover guard refused the second campaign arm with `REFUSED: lane :18997 is held by an unknown process
+(pid 8438, cgroup …/qwen4-lane-gpu0.service)`. That refusal was correct and pointed at a real fault, not at
+bureaucracy. Investigation:
+
+| finding | evidence |
+|---|---|
+| `qwen4-lane-gpu0.service` + `qwen4-lane-gpu1.service` were **still enabled** in `default.target.wants` | `systemctl --user is-enabled qwen4-lane-gpu0` → `enabled`; unit file dated Dec 5 |
+| between them they held **both** RTX 5090s | `nvidia-smi --query-compute-apps`: pid 8438 → GPU0 23,900 MiB, pid 8440 → GPU1 23,900 MiB, both the Dec-5 `build-sm120/llama-server` running `UD-IQ4_XS` with the Q8 engram, alias `qwen4-iq4xs-q8engram-gpu0-qualification`, serving `:18997` |
+| the production Basalt lane was **inactive** | `systemctl --user is-active basalt-gpu0` → `inactive (dead)`; `:19297/health` empty; its journal ends mid-generation |
+| config of Basalt was untouched | `sha256sum /home/joe/engines/basalt-gpu0.json` → `2ca51927622690bd…` (the approved config) |
+
+Repair (owner-authorized lane work, §6 of the directive — "reconcile the retired 18997 lane"):
+`systemctl --user stop qwen4-lane-gpu0` → `disable qwen4-lane-gpu0` (removes `default.target.wants` symlink);
+the GPU1 sibling was a separate unit process and was terminated by pid. Both GPUs returned to 36 MiB / 20 MiB.
+`systemctl --user start basalt-gpu0` → `active`, `/health` `{"status":"ok","max_context":524288,…}`,
+config hash unchanged. `handover-guard.sh check` then printed
+`AUTHORISED: owner-authorized release, interval accepted, lanes released, baseline intact`.
+
+**Operational consequence:** the retired qualification lane was restarting at login and re-acquiring both GPUs,
+which is how a "production" lane can be dead while `systemctl status` on it looks merely inactive. Any future
+"why is the GPU busy / why did the server stop" question must start with
+`nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory` mapped to unit cgroups, not with the unit the operator
+expects to be running. Qwen4 IQ4_XS is superseded by GSQ IQ3_S (GPU1) and Basalt NVFP4 (GPU0); its unit must stay
+disabled unless the owner re-scopes it.
