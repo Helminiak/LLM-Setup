@@ -40,7 +40,9 @@ def base(**kw):
         "alias": "exp-local", "ctx": 262144, "batch": 2048, "ubatch": 512,
         "cache_k": "f16", "cache_v": "f16", "spec_draft_n_max": 2,
         "reasoning_effort": "xhigh", "memory_max": "16G",
-        "suite": SUITE, "repeats": 2,
+        # 4, not 2: the published arms carry 24 rows (6 tasks x 4 repeats). A generator that writes 2
+        # produces 12-row arms that cannot be compared with them.
+        "suite": SUITE, "repeats": 4,
         "artifacts": {"model": SHA_MODEL, "ple": SHA_PLE_BF16, "mmproj": SHA_MMPROJ},
         "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0},
     }

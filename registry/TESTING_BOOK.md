@@ -130,6 +130,12 @@ MTP `draft-mtp` n_max 2, temp 1.0 / top_p 0.95 / top_k 20 / min_p 0.0, single GP
 | exp-00 reason=high | 11/24 | 78.83 | 79,347 | 116,384 | — |
 | exp-00 reason=low | 9/24 | 135.53 | 27,844 | 56,712 | — |
 
+**These numbers come from the pre-correction suite and two of its six tasks were unsound** (F4):
+`eng05-fresh` was 0/4 on every arm by construction, and `longctx-retrieval` graded output formatting
+rather than retrieval. Arm truncation also differs materially (F6: 4/24 baseline, 2/24 Pi-Agent v3,
+5/24 Q8 engram) and is counted as failure here. Treat this table as the record of what was run, not
+as a ranking; the ranking requires the re-measurement in G.
+
 Every `reasoning tokens` figure in this table is **estimated**, not measured: the arm records
 carry `reasoning_tokens: null` per row and a character-count estimate instead, so the summary total
 is a sum of estimates (`reasoning_tokens_source: estimated` in the jsonl; two early arms carry no
@@ -147,18 +153,21 @@ Per-task matrix (accepted / attempts), the part that aggregate scores hide:
 | num-half-even | 1/4 | 3/4 | 1/4 | 1/4 | 0/4 | 0/4 | 0/4 | 0/4 |
 | serialize-contract | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 3/4 | 4/4 |
 
-What this supports:
+What these arms recorded (historical observations, **not** a ranking — see the caveat above):
 
-- **Pi-Agent v3 s1.0 is the efficiency result**: −36 % reasoning, −45 % reasoning per accepted
-  task, +34 % accepted/h, at no demonstrated correctness loss. The +2/24 acceptance difference is
-  not significant (per-task swings are n=4).
-- **`eng06-analyser` is the task that moves against Pi-Agent v3 on every attempt (0/4)** while the
-  baseline scores 2/4. That is the one reproducible adversarial signal in the table and the reason
-  v3 is not promoted.
-- **The fused s0.5 adapter keeps the baseline's 2/4 on eng06 while scoring the campaign's best
-  aggregate (15/24)** — recovered performance the raw adapter lost, at half scale.
-- **Fused s1.0 beats raw v3 s1.0 on throughput (99.97 vs 99.02 acc/h) at fewer accepted tasks
-  (12 vs 14)**, and needs the fused-vs-raw equivalence test before either packaging is trusted.
+- **Pi-Agent v3 s1.0 recorded fewer reasoning tokens for the same task set**: −36 % reasoning
+  tokens, −45 % reasoning per accepted task, +34 % accepted/h. Whether that survives as an
+  efficiency result depends on the re-measurement: the suite was unsound in two tasks (F4), the arm
+  truncation differs (F6), and the +2/24 acceptance difference is not significant at n=4 per task.
+- **`eng06-analyser` scored 0/4 for Pi-Agent v3 against 2/4 for the baseline** in these records.
+  That is the largest per-task movement in the table and the reason v3 was not promoted; it is one
+  observation of an adversarial task, not an established property of the adapter.
+- **The fused s0.5 adapter scored 15/24 while holding the baseline's 2/4 on `eng06-analyser`.** With
+  two tasks unsound and truncation unequal, that aggregate is a record of what was run, not a
+  demonstrated recovery.
+- **Fused s1.0 recorded 99.97 acc/h against raw v3's 99.02 at fewer accepted tasks (12 vs 14).** The
+  fused-vs-raw behavioural test once proposed for this is withdrawn (F7, K2): they are different
+  source adapters. What does apply is K1's byte-identical reconversion from the raw weights.
 - **Reasoning effort and accepted-per-hour move in opposite directions**: accepted tasks rise with
   effort, 9 → 11 → 12, while accepted tasks per hour fall monotonically, 135.53 → 78.83 → 73.76
   (low/xhigh = 1.84×). The arms also differ in reasoning-token volume, but the records do not
@@ -350,17 +359,39 @@ These are recorded because they change what earlier numbers are allowed to mean.
    reported) and `reasoning_tokens_est` (derived from character counts) side by side; early arms
    have `reasoning_tokens: null`. The book records the provenance in every row
    (`reasoning_tokens_source`) rather than summing the two.
-4. **Two suite tasks are unsound** (independent Claude review): `longctx-retrieval` rejected a
-   correct full-timestamp answer, and `eng05-fresh` never names `window()`/`count`. `longctx` swings
-   1/4–4/4 across arms and is the largest single source of noise in section B; `eng05-fresh` is
-   0/4 everywhere, so it contributes nothing. Rank order in section B is therefore biased and must
-   be re-measured on a corrected suite before any promotion decision.
-5. **`repeats` in the arm spec is stale** — the n=24 arms declare `repeats: 2` while carrying 24
-   rows; the field is written before expansion and cannot be used to infer n.
-6. **Fused row order is correct but the verifier that says so is circular** (Claude review):
+4. **Two suite tasks were unsound — root-caused and fixed (PR #59, merged `6942baa5`).**
+   `eng05-fresh` scored 0/4 on all eight arms because its prompt kept "the implementation below …
+   find it, fix it" **after the code block was removed**, while also saying "implement this module
+   from scratch", and never named the six result keys its hidden suite reads. The grader itself was
+   sound: the reference implementation scores 28/28 and the delivered defect 21/28. `longctx-retrieval`
+   rejected the equally correct `2026-11-30T06:12:44Z` and `25.7 GiB`, and accepted three correct
+   lines followed by three contradictory ones because each value was an independent search. Formatting
+   was therefore a confounder and contradictions could pass, so the 1/4–4/4 swing **cannot be
+   attributed to retrieval skill**; these records also cannot show it contained none. The "fused s0.5
+   takes 4/4 on longctx" reading is not usable as evidence for that adapter either way. Both tasks are
+   fixed: `longctx_grade.py` requires exactly three lines with full value matches, and the eng05-fresh
+   prompt states the exact public surface. `tools/campaign/checks/validate_eng_core.py` fails if either
+   defect returns. Section B's numbers come from the **pre-fix** suite and the ranking there is not
+   attributable until a corrected, budget-aware re-run.
+5. **`repeats` in the arm spec was stale — fixed (PR #59).** The n=24 arms ran with `--repeats 4`
+   (their run metadata records `repeats: 4`) while every committed spec declared `repeats: 2`; a
+   re-run from the spec would have produced 12 rows and been compared against 24-row arms. PR #59 set
+   the 24 committed specs to 4; PR #61 corrected the generator (`build_specs.py`), which still wrote
+   2 and would have reintroduced the mismatch on the next regeneration.
+6. **Truncation is unequal across arms and is counted as failure.** `attempted_acceptance` treats a
+   truncated attempt as a wrong answer, and the arms differ: baseline 4/24 truncated, Pi-Agent v3
+   2/24, Q8 engram 5/24 (from the per-arm summaries, where every truncated row is `accepted: false`).
+   Acceptance comparisons are therefore confounded by token budget; these records do not estimate how
+   much of the spread that accounts for, nor what the scores would be with a larger budget. Any
+   re-measurement must either raise the completion budget or report first-pass acceptance among
+   non-truncated attempts separately, and say which.
+7. **Fused row order is correct but the verifier that says so is circular — and the behavioural test
+   that was supposed to settle it is withdrawn.** (Claude review):
    `src/models/qwen4exp.cpp` takes qkv from offset 0 and gate from the following rows, so the
    converter matches the runtime; the verifier re-derives the same assumption. The behavioural test
-   that settles it is fused @1.0 vs raw v3 @1.0 — **not yet run**.
+   once proposed for this — fused @1.0 vs raw v3 @1.0 — is **withdrawn**: those are different source
+   adapters (K2), so it compares artifacts rather than verifying row order. The packaging check that
+   does apply is K1's byte-identical reconversion of the fused artifact from the raw weights.
 
 ## G. Open tests, in priority order
 
@@ -371,7 +402,7 @@ These are recorded because they change what earlier numbers are allowed to mean.
 | P1 | Fused @1.0 vs raw Pi-v3 @1.0 behavioural equivalence | **withdrawn 2026-12-08** — false premise, different adapters; conversion proved reproducible instead (K1, K2) | — |
 | P1 | Pi-Agent v3 and fused s0.5 ROI on real engineering tasks | only REAL-01 is matched so far | suite corrections (F4) |
 | P1 | NInfer smoke test | only candidate changing both artifact and runtime | CUDA 13.4 deps, ~34 GB storage, free GPU |
-| P2 | Re-measure section B on a corrected `eng-core` (fix `longctx`, replace `eng05-fresh`) | current ranking is biased by grader noise | suite fix + independent fixture validation |
+| P1 | Re-measure section B on the corrected `eng-core` | the ranking is not attributable until a corrected, budget-aware re-run (F4, F6); **suite fix is merged** (#59, `6942baa5`), the measurement is not run | **blocked by the handover guard**, not by the suite. Observed 2026-12-08 (guard run with cwd = a campaign checkout): `REFUSED: release record is not sufficient authority` / `lane :18999 is held by an unknown process (pid 1176876, …/base-gsq-001-gpu1-18999.service)`. Needs owner authorization to stop/restore that unit for one bounded arm, or an owner-issued release record — minting one here would be self-authorization |
 | P2 | New runtime/adapter candidates from the daily intelligence streams | keep the funnel fed | screening gates |
 
 ## H. Frontier watch (source-pinned, nothing downloaded or deployed on the strength of it)
@@ -703,6 +734,37 @@ about "four concurrent assignments"; that needs its own four-stream test. The Q8
 whether that reduces cold-start cost was not measured here. The earlier llama.cpp "<1 % decode
 variation" result and the ~41 GiB table sizes come from prior records, not from these nine files.
 
+### K11. What a re-measurement actually executes (harness invariants, merged PR #59/#60)
+
+Seven review rounds attacked the harness and each attack was real, so the invariants are recorded
+here as testable facts rather than intentions. `tools/campaign/checks/validate_eng_core.py` is the
+executable form of this section.
+
+| invariant | how it is enforced | how it was broken before |
+|---|---|---|
+| the grader is the one in the checkout | `checkrun.checks_argv` requires `[this interpreter, -I, tools/campaign/checks/<name>.py, …]` and refuses anything else, with no shell | the suite hardcoded `/home/joe/LLM-Setup`, so a corrected grader was never the one that ran |
+| the grader cannot be swapped | no override exists; any inherited `CAMPAIGN_CHECKS` is refused; a symlinked checks directory is refused; every grader is pinned in `tools/campaign/checks/SHA256SUMS` and that manifest is pinned to the committed blobs in HEAD | a planted directory inside the tree, a symlink to another worktree, and `python3 -c "…" <grader>` each graded a forged answer as PASS |
+| the suite the grader runs is pinned too | `checks/hidden_pin.py` verifies each hidden suite against `HIDDEN-SUITES.sha256`, and authenticates that manifest against its committed blob at HEAD (with Git environment variables stripped, so `GIT_DIR`/`GIT_WORK_TREE` cannot redirect it). No grader reads a suite path from the environment; a symlinked suite or manifest is refused (PR #62) | an inherited `ENG05_HIDDEN` pointed eng05 at a forged suite that scored 28/28 for a raising candidate; then editing the suite **and** its digest line still worked, because the manifest was an unauthenticated working-tree file; then `GIT_DIR` redirected the authentication itself |
+| nothing runs before the grader | interpreter launched with `-I`, `PYTHON*` variables stripped, `PYTHONNOUSERSITE=1` | an inherited `PYTHONPATH` ran a `sitecustomize.py` that printed a marker and exited 0 |
+| a candidate cannot certify itself | graders require the hidden suite's exit code and read the last summary line | a candidate printing `28/28` and then raising was graded 28/28 |
+| the workdir is the one passed | `${VAR}` expands from the env mapping handed in, never the live process env; an unresolved variable raises | a literal `${CAMPAIGN_WORKDIR}` directory was created inside the checkout and 11 files were committed under it |
+| arm size is reproducible | all 24 specs declare `repeats: 4`, matching the run metadata of the n=24 arms | specs declared 2; a re-run would have produced 12 rows |
+| hidden test sources are not on main | five `test_*_hidden.py` files are excluded; `HIDDEN-SUITES.sha256` records all eleven hidden files | PR #59 claimed the exclusion and a later `git add -A` of mine silently undid it — the claim was verified against the tree, not the PR text, and corrected in #60 |
+
+Restoring a grading checkout:
+
+    git checkout origin/baseline/base-gsq-001 -- results/dual-gpu-ab-2026-12-07/eng
+    sha256sum -c results/dual-gpu-ab-2026-12-07/eng/HIDDEN-SUITES.sha256      # 11/11 OK
+    python3 tools/campaign/checks/validate_eng_core.py --require-hidden        # 19/19, exit 0
+
+In a checkout without the sources the same command prints `PARTIAL: … absent`, exits 0, and
+`--require-hidden` turns that into a failure — so a green exit never stands in for grading sign-off.
+
+Not covered by any of it, and stated so it is not assumed: graders run unsandboxed; a *committed*
+edit to a grader plus its `SHA256SUMS`, or to a hidden suite plus its manifest, passes — the pin
+compares the working tree with HEAD, so HEAD itself is the trust anchor and commit review is what
+establishes it. That is a diff for a reviewer, not something a runner can prove about itself.
+
 ## L. Open items after this session
 
 | priority | item | state |
@@ -710,7 +772,7 @@ variation" result and the ~41 GiB table sizes come from prior records, not from 
 | P0 | GPU0 guard budget enforcement | **partly closed** — guard now targets Basalt and records metrics/verdict (K8); enforcement impossible without a template-count endpoint |
 | P0 | PCIe placement crossover (config A vs B) | **done, narrow result** — no large placement or warm two-stream penalty detected; 4–9 % effects unresolved at this n (K10). Cold-start episode retracted as a contention claim |
 | P1 | Pi-Agent v3 / fused s0.5 measured on real engineering tasks | partially — REAL-01 only; a Basalt worker card was run on a real DR100 remediation task instead |
-| P1 | Re-measure section B on a corrected `eng-core` | open — `longctx` and `eng05-fresh` still unsound |
+| P1 | Re-measure section B on the corrected `eng-core` | **blocked** — suite fixed and merged (#59); guard observed refusing 2026-12-08 because `:18999` is held by the production lane while its release record attests that lane was released. Owner decision required (bounded stop/restore, or a release record) |
 | P1 | NInfer build | blocked — **exact owner command in the report**; 8 dev packages absent, no passwordless sudo |
 | P2 | New Pi-Agent KL-DPOP adapter (44,378,624 B, 2026-12-08) | unscreened |
 | P2 | `relaxed_drafting` per-request support | documented by the vendor, absent from the 0.7.1 binary; upstream question |
