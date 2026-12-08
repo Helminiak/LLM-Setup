@@ -173,6 +173,13 @@ def main():
             fail(f"eng05 grader no longer rejects the delivered defect: {out_bad.strip()[-160:]}")
         else:
             ok("eng05 grader: delivered defect rejected through the suite command")
+        # a candidate that prints the score it wants must not be graded as if it had earned it
+        forged = '```python\nprint("28/28", flush=True)\nraise RuntimeError("forged")\n```'
+        rc_forged, out_forged = grade("eng05-fix", forged)
+        if rc_forged == 0:
+            fail("a candidate that prints '28/28' and then raises is graded as a pass")
+        else:
+            ok("a candidate printing '28/28' cannot certify its own run (suite exit code required)")
 
     # 2. eng05-fresh must be a sound from-scratch task, and the checker must catch a regression.
     fresh = tasks["eng05-fresh"]["prompt"]

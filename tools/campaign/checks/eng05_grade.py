@@ -49,10 +49,15 @@ def main():
                        capture_output=True, text=True, env=env, timeout=300)
     out = p.stdout + p.stderr
     print(out.strip()[-800:])
-    m = re.search(r"(\d+)\s*/\s*(\d+)", out)
-    passed = int(m.group(1)) if m else -1
-    total = int(m.group(2)) if m else EXPECTED
+    # a candidate's own stdout is mixed into this output, so "28/28" printed by the code under test
+    # used to be read as the score. Take the LAST match (the suite's own summary is printed last)
+    # and require the suite's exit code: a run that raised cannot certify a pass.
+    matches = re.findall(r"(\d+)\s*/\s*(\d+)", out)
+    passed, total = (int(matches[-1][0]), int(matches[-1][1])) if matches else (-1, EXPECTED)
     print(f"GRADE: {passed}/{total} (required {EXPECTED})")
+    if p.returncode != 0:
+        print(f"REFUSED: the hidden suite exited {p.returncode}; candidate output cannot certify a run")
+        return 1
     if total != EXPECTED:
         print("REFUSED: denominator changed — a crash or an edited suite, not a result")
         return 1

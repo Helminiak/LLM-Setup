@@ -34,10 +34,13 @@ def main():
                        timeout=300)
     out = p.stdout + p.stderr
     print(out.strip()[-700:])
-    m = re.search(r"(\d+)\s*/\s*(\d+) assertions passed", out)
-    passed = int(m.group(1)) if m else -1
-    total = int(m.group(2)) if m else EXPECTED
+    # the last summary line, plus the suite's exit code: candidate stdout is mixed into this output
+    matches = re.findall(r"(\d+)\s*/\s*(\d+) assertions passed", out)
+    passed, total = (int(matches[-1][0]), int(matches[-1][1])) if matches else (-1, EXPECTED)
     print(f"GRADE: {passed}/{total} (required {EXPECTED})")
+    if p.returncode != 0:
+        print(f"REFUSED: the hidden suite exited {p.returncode}; candidate output cannot certify a run")
+        return 1
     if total != EXPECTED:
         print("REFUSED: denominator changed — a crash or an edited suite, not a result")
         return 1
