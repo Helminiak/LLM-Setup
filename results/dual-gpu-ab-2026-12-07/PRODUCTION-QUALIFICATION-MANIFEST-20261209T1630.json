@@ -1,0 +1,44 @@
+{
+ "campaign": "production-convergence-2026-12-09",
+ "frozen_at": "2026-12-09T11:24:31-05:00",
+ "hours": 4.0,
+ "suite": "tools/campaign/suites/eng-core.jsonl",
+ "workdir_root": "/tmp/campaign/endurance-production",
+ "probe_prompt": "In exact integer arithmetic, state the nearest-rank 95th percentile definition for n samples, then give a Python function that returns it without interpolation. Keep it short.",
+ "probe_tokens": 256,
+ "load_workers": 1,
+ "load_gap_s": 3.0,
+ "load_tokens": 192,
+ "load_prompt": "Summarise, in three sentences, how you would validate an integer ledger aggregation for out-of-order records and a half-even VWAP boundary.",
+ "min_coverage_fraction": 0.6,
+ "probe_interval_s": 600,
+ "grade_interval_s": 480,
+ "sample_interval_s": 30,
+ "lanes": {
+  "gpu0-basalt": {
+   "kind": "existing",
+   "endpoint": "http://127.0.0.1:19097",
+   "model": "qwen4-35b-a3b",
+   "unit": "basalt-gpu0.service",
+   "guard": "http://127.0.0.1:19097",
+   "reasoning_effort": "high",
+   "budget": 16384,
+   "basalt_config": "185e6d01db60a3d51532bfe30a168caea33d8b23ab6d939db615f9ac2c54a9d0",
+   "memory_policy": {
+    "MemorySwapMax": "0",
+    "MemoryHigh": "18G"
+   },
+   "note": "candidate: max-context 131072 (was 524288), everything else as accepted; swap banned for the cgroup"
+  },
+  "gpu1": {
+   "kind": "existing",
+   "endpoint": "http://127.0.0.1:19098",
+   "model": "exp-local",
+   "unit": "qwenguard-gpu1.service",
+   "guard": "http://127.0.0.1:19098",
+   "reasoning_effort": "xhigh",
+   "budget": 16384,
+   "note": "IQ3_S Pi-Agent v3 s1.0 on the unpatched foundation, unchanged today"
+  }
+ }
+}
