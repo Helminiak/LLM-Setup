@@ -1020,3 +1020,36 @@ Q8 engram on memory grounds.
    `models/gsq-iq3-mtp-patched/` (rollback: keep the unpatched file, which is untouched).
 5. **Hidden suites are not in a fresh checkout**, so ENG05/ENG06 silently grade as rejected until they
    are restored from `origin/baseline/base-gsq-001`.
+
+## O. Production path, host memory, and what a grader refusal means (2026-12-09, post-N)
+
+**The measured path was not the production path.** Every arm in section N was run against the lane
+ports directly (`:19297`, `:18999`). The two profiles that carry traffic (`basalt-worker-gpu0`,
+`q35-worker-gpu1`) also pointed at those ports, so neither guard was on the request path at all; the
+guarded profiles (`qwen4-worker-gpu0`, `gsq-worker-gpu1`) had no traffic. Both production profiles now
+point at `:19097`/`:19098`, and guarded-vs-direct was compared on the same requests: identical prompt
+and completion tokens and finish reason, and the same 10,818-token eng06 completion. A promotion still
+needs the endurance interval repeated through the guard, because that is the path production will use.
+
+**The GPU0 guard was enforcing nothing.** Basalt does not implement
+`POST /v1/chat/completions/input_tokens` (404), so the allocator fell through to
+`passthrough_no_count` on every request: no context check, no budget sizing, and no visible error. The
+`ctx=131072, reasoning_budget=256, max_tokens=2048` in the metrics history is the *previous* lane
+generation — real, and exactly the artificial clamp this project has been trying not to reintroduce.
+The fix (PR #70) counts via `/tokenize` with the template's measured overheads, records which method
+was used, and leaves `max_tokens=16384` intact.
+
+**Host memory: churn, not a leak, and not the engram.** Two long-lived servers hold 42.5 GB of
+swapped-out *anonymous* memory (Basalt 32.0 GB, hindsight-extract 10.5 GB); the 41 GB BF16 engram is
+file-backed and `Pss_File` for Basalt is 70 MB. 100 s of Basalt load faulted 2.2 GB of its own swapped
+anon back in with zero new swap-out — that is the churn the endurance interval amplified. The one OOM
+kill in the window was a Hermes worker scope hashing artifacts under a cgroup limit, not a lane.
+`reports/HOST-MEMORY-20261209.md` carries the numbers and the ranked corrective options.
+
+**A missing grader is now an infrastructure result.** Five arms were invalidated because a fresh
+checkout has no hidden ENG05/ENG06 sources, and the runner scored every such attempt as a model
+rejection. `runner.grade()` now returns `outcome="infra_invalid"` with `accepted=None` for a missing,
+unpinned or digest-mismatched grader, and `summarise()` drops those attempts from every denominator.
+`provision_hidden.py` pins the 11 hidden files' digests in git and restores their bytes from
+`origin/baseline/base-gsq-001` only after verifying each one, so the suite is reproducible without
+committing the hidden sources.
