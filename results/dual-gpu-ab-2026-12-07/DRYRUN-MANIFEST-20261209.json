@@ -1,0 +1,22 @@
+{
+ "campaign": "endurance-dryrun-20261209",
+ "hours": 0.03,
+ "suite": "tools/campaign/suites/eng-core.jsonl",
+ "workdir_root": "/tmp/campaign/endurance-dryrun",
+ "probe_prompt": "State the nearest-rank 95th percentile definition for n samples in one sentence.",
+ "probe_tokens": 64,
+ "probe_interval_s": 25,
+ "grade_interval_s": 40,
+ "sample_interval_s": 10,
+ "lanes": {
+  "gpu0-basalt": {
+   "kind": "existing",
+   "endpoint": "http://127.0.0.1:19297",
+   "model": "qwen4-35b-a3b",
+   "unit": "basalt-gpu0.service",
+   "reasoning_effort": "high",
+   "budget": 16384,
+   "basalt_config": "2ca51927622690bd778d8a0689393f7703a5b1f9af95ed07384dce4e80b5552b"
+  }
+ }
+}
