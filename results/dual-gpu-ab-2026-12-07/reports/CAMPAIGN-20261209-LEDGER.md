@@ -486,3 +486,25 @@ the builder is deterministic - and the regenerated specs are committed with the 
 Independent exact-SHA review of `47822ad` is running. The separate effort from the same batch is #76's
 predecessor work: 51 files, six builders/resources plus the real-0x suites, canonical grader verification
 untouched.
+
+## 17. Window 2, per-task acceptance at 1.8 h (interim, not the verdict)
+
+    gpu0-basalt 10/14          gpu1 8/13
+      eng05-fix         3/3      eng05-fix         3/3
+      eng05-fresh       1/3      eng05-fresh       1/2
+      eng06-analyser    2/2      eng06-analyser    0/2
+      longctx-retrieval 2/2      longctx-retrieval 2/2
+      num-half-even     0/2      num-half-even     0/2
+      serialize-contract 2/2     serialize-contract 2/2
+
+Two of these reproduce overnight findings independently rather than restating them:
+
+- **num-half-even is 0/4 across BOTH lanes**, the same task that scored 3/4 in one arm and 0/5 in another
+  under a frozen configuration overnight. That strengthens the §N9 conclusion that this task's grade is
+  not a stable discriminator, and it is now the single largest contributor to the acceptance gap.
+- **ENG06 is 2/2 on Basalt and 0/2 on GPU1**, which is the overnight Pi-Agent v3 weakness showing up again
+  in a different window, with a different load pattern.
+
+All nine rejections report `finish=stop` with no transport error and no grader error, so they are genuine
+model answers the grader refused - the infra_invalid separation is doing its job rather than inflating the
+denominator.
