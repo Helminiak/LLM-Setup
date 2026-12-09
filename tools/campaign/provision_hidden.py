@@ -27,7 +27,7 @@ MANIFEST_REL = os.path.join("tools", "campaign", "hidden", "HIDDEN-SUITES.sha256
 MANIFEST = os.path.join(ROOT, MANIFEST_REL)
 EXPECTED_FILES = 11
 DEFAULT_REF = "origin/baseline/base-gsq-001"
-AUTHORITY_REFS = ("origin/main", "HEAD")
+AUTHORITY_REF = "origin/main"   # HEAD blessed an edited pin file; only the published ref is authority
 
 # Fail-closed rules added after review (2026-12-09): the pin file is authenticated against a committed
 # copy, the file count is fixed, and no entry may escape the checkout by path or by symlink.
@@ -38,7 +38,9 @@ def sha256_bytes(data):
 
 
 def git_show(ref, rel):
-    p = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:{rel}"], capture_output=True)
+    # GIT_DIR / GIT_WORK_TREE override -C and could point the authority check at another repository
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    p = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:{rel}"], capture_output=True, env=clean)
     return p.stdout if p.returncode == 0 else None
 
 
@@ -47,17 +49,15 @@ def manifest_authority():
     if not os.path.exists(MANIFEST):
         raise SystemExit(f"REFUSED: {MANIFEST} does not exist")
     local = sha256_file(MANIFEST)
-    tried = []
-    for ref in AUTHORITY_REFS:
-        data = git_show(ref, MANIFEST_REL)
-        if data is None:
-            tried.append(f"{ref}: absent")
-            continue
-        if sha256_bytes(data) == local:
-            return ref, local
-        tried.append(f"{ref}: differs ({sha256_bytes(data)[:12]})")
-    raise SystemExit(f"REFUSED: the pin file matches no committed copy ({'; '.join(tried)}); "
-                     f"a pin set that can be edited in place is not an authority")
+    data = git_show(AUTHORITY_REF, MANIFEST_REL)
+    if data is None:
+        raise SystemExit(f"REFUSED: {MANIFEST_REL} is not in {AUTHORITY_REF}; a pin file that is not "
+                         f"published cannot be an authority")
+    if sha256_bytes(data) != local:
+        raise SystemExit(f"REFUSED: the pin file differs from {AUTHORITY_REF} "
+                         f"({sha256_bytes(data)[:12]} published, {local[:12]} here); publish the pin "
+                         f"change before provisioning with it")
+    return AUTHORITY_REF, local
 
 
 def safe_rel(rel):
@@ -70,8 +70,9 @@ def safe_rel(rel):
 
 def assert_contained(rel):
     """No symlinked component between ROOT and the destination; the realpath stays inside ROOT."""
+    cur = ROOT
     for part in rel.split(os.sep)[:-1]:
-        cur = os.path.join(ROOT, part)
+        cur = os.path.join(cur, part)          # accumulate: a nested symlink was missed before
         if os.path.islink(cur):
             raise SystemExit(f"REFUSED: {cur} is a symlink; a pinned file may not be written through "
                              f"a link that leaves the checkout")

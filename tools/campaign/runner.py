@@ -256,17 +256,7 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
-INFRA_SIGNATURES = (
-    # the grader itself refused because the hidden suite is absent or untrusted: its own message,
-    # from inside the subprocess, not an exception we can catch. ENG05/ENG06 exit nonzero with
-    # "REFUSED: hidden suite not pinned" and the first version of this function scored that as a
-    # model rejection (Codex review 2026-12-09, blocker 1).
-    "hidden suite not pinned",
-    "GRADER UNAVAILABLE",
-    "is not listed in checks/SHA256SUMS",
-    "does not match its recorded digest",
-    "is not in the canonical checks directory",
-)
+EX_CONFIG = 78  # the only exit code a grader may use for "the suite is not configured"
 
 
 def _infra(tail):
@@ -299,9 +289,10 @@ def grade(chk, text=None, workdir=None):
         return {"check_rc": None, "check_tail": [f"CANDIDATE TIMEOUT after {e.timeout}s"],
                 "accepted": False, "outcome": "rejected", "grader_status": "ran_timeout"}
     tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
-    blob = p.stdout + p.stderr
-    if p.returncode != 0 and any(sig in blob for sig in INFRA_SIGNATURES):
-        return _infra(tail[-1] if tail else "grader refused (infrastructure)")
+    if p.returncode == EX_CONFIG:
+        # the grader could not authenticate or find the suite it needs. Its exit STATUS says so; the
+        # text is only for the human reading the record.
+        return _infra(tail[-1] if tail else "grader refused (suite not configured)")
     return {"check_rc": p.returncode, "check_tail": tail,
             "accepted": p.returncode == 0,
             "outcome": "accepted" if p.returncode == 0 else "rejected",
@@ -395,7 +386,10 @@ def summarise(rows, arm, elapsed_s=None):
     transport = [r for r in rows if not r.get("ok")]
     ok_rows = [r for r in rows if r.get("ok")]
     infra = [r for r in ok_rows if r.get("outcome") == "infra_invalid"]
-    done = [r for r in ok_rows if r.get("outcome") != "infra_invalid"]
+    unchecked = [r for r in ok_rows
+                 if r.get("outcome") != "infra_invalid" and r.get("accepted") is None]
+    done = [r for r in ok_rows
+            if r.get("outcome") != "infra_invalid" and r.get("accepted") is not None]
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
     ct = [r.get("completion_tokens") or 0 for r in done]
@@ -428,6 +422,7 @@ def summarise(rows, arm, elapsed_s=None):
         "reasoning_per_accepted": round(sum(rt) / len(acc), 1) if acc else None,
         "tokens_per_accepted": round(sum(ct) / len(acc), 1) if acc else None,
         "infra_invalid": len(infra),
+        "unchecked": len(unchecked),
         "infra_invalid_reasons": sorted({(r.get("check_tail") or ["?"])[0][:80] for r in infra}),
     }
 
