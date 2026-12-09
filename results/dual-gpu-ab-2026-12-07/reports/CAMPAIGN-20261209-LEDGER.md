@@ -224,7 +224,18 @@ correctly (the `:18997` in the issue is stale), but its prompt counter
 `passthrough_no_count`: no context check, no budget sizing, no error. Fixed in PR #70 by counting via
 `/tokenize` with calibrated template overheads and recording `count_method`. Verified live: action
 clamp, ctx 524288, `max_tokens=16384` preserved, and the same 10,818-token eng06 completion as the
-direct port. **Production profiles now use the guards** (`basalt-worker-gpu0` → `:19097`,
+direct port. **Guarded vs direct, measured on the long analytical task (temperature 0, max_tokens 16384):**
+
+| lane | direct | guarded | finish |
+|---|---|---|---|
+| GPU0 Basalt, eng06-analyser | 10,818 completion | 10,818 | stop |
+| GPU1 IQ3_S, eng06-analyser | 10,705 completion | 10,705 | stop |
+
+Identical on both lanes. The guard injects `reasoning_budget_tokens=8192`, and both lanes produced
+completions well beyond that (10,818 / 10,705), so the injected budget is advisory on these engines and
+does not cap reasoning — the artificial 2048/1024 limits have not returned through the guarded path.
+
+**Production profiles now use the guards** (`basalt-worker-gpu0` → `:19097`,
 `q35-worker-gpu1` → `:19098`); guarded and direct were compared on both lanes before the change.
 
 **Host memory — churn, not a leak, not the engram.** Two servers hold 42.5 GB of swapped *anonymous*
