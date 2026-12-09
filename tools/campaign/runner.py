@@ -33,7 +33,8 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checkrun import check_env, expand, run_check  # noqa: E402  (sys.path is set above)
+from checkrun import (RefusedPath, UnresolvedPath, check_env, expand,  # noqa: E402
+                      run_check)
 
 # Everything host-specific is derived from this checkout and can be overridden, so a run from
 # another clone reads that clone's suite and guard instead of this machine's paths.
@@ -255,22 +256,53 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
-def grade(chk, text=None, workdir=None):
-    """Grade one attempt, keeping "the grader is missing" separate from "the answer is wrong".
+INFRA_SIGNATURES = (
+    # the grader itself refused because the hidden suite is absent or untrusted: its own message,
+    # from inside the subprocess, not an exception we can catch. ENG05/ENG06 exit nonzero with
+    # "REFUSED: hidden suite not pinned" and the first version of this function scored that as a
+    # model rejection (Codex review 2026-12-09, blocker 1).
+    "hidden suite not pinned",
+    "GRADER UNAVAILABLE",
+    "is not listed in checks/SHA256SUMS",
+    "does not match its recorded digest",
+    "is not in the canonical checks directory",
+)
 
-    A fresh checkout does not contain the hidden ENG05/ENG06 sources, and an unpinned or edited
-    grader is refused by design. Both used to surface as accepted=False, which charged the model
-    for our infrastructure: five arms were invalidated that way in the 2026-12-09 campaign. An
-    unavailable grader now yields accepted=None and outcome="infra_invalid", and the arm summary
-    drops it from every denominator instead of counting it as a rejection.
+
+def _infra(tail):
+    return {"check_rc": None, "check_tail": [tail], "accepted": None,
+            "outcome": "infra_invalid", "grader_status": "unavailable"}
+
+
+def grade(chk, text=None, workdir=None):
+    """Grade one attempt, keeping four outcomes apart instead of two.
+
+    accepted        the grader ran and passed
+    rejected        the grader ran and failed the answer, or the candidate hit the grader's own
+                    timeout: that is the model's result, however inconvenient
+    infra_invalid   the grader could not run (missing/unpinned/mismatched file) or refused because
+                    the hidden suite is not provisioned. The model is not charged for this, and the
+                    attempt is dropped from every denominator.
+    unchecked       no grader was declared for the task
+
+    The distinction is not cosmetic: five arms in the 2026-12-09 campaign were invalidated because a
+    fresh checkout has no hidden ENG05/ENG06 sources and every such attempt was recorded as a
+    rejection.
     """
     try:
         p, wd = run_check(chk, text=text, workdir=workdir)
-    except Exception as e:                      # RefusedPath and any grading-setup refusal
-        return {"check_rc": None, "check_tail": [f"GRADER UNAVAILABLE: {e}"],
-                "accepted": None, "outcome": "infra_invalid", "grader_status": "unavailable"}
-    return {"check_rc": p.returncode,
-            "check_tail": (p.stdout + p.stderr).strip().splitlines()[-3:],
+    except (RefusedPath, UnresolvedPath) as e:
+        return _infra(f"GRADER UNAVAILABLE: {e}")
+    except subprocess.TimeoutExpired as e:
+        # a candidate that never terminates is a candidate failure; calling it infrastructure would
+        # hide a model that hangs (Codex review 2026-12-09, blocker 2)
+        return {"check_rc": None, "check_tail": [f"CANDIDATE TIMEOUT after {e.timeout}s"],
+                "accepted": False, "outcome": "rejected", "grader_status": "ran_timeout"}
+    tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
+    blob = p.stdout + p.stderr
+    if p.returncode != 0 and any(sig in blob for sig in INFRA_SIGNATURES):
+        return _infra(tail[-1] if tail else "grader refused (infrastructure)")
+    return {"check_rc": p.returncode, "check_tail": tail,
             "accepted": p.returncode == 0,
             "outcome": "accepted" if p.returncode == 0 else "rejected",
             "grader_status": "verified",
@@ -355,11 +387,15 @@ def run_task(port, task, sampling, workdir=None):
 
 
 def summarise(rows, arm, elapsed_s=None):
-    done = [r for r in rows if r.get("ok")]
-    infra = [r for r in done if r.get("outcome") == "infra_invalid"]
-    if infra:
-        # a missing or untrusted grader is not a model result
-        done = [r for r in done if r.get("outcome") != "infra_invalid"]
+    # Three populations, kept apart so a rate can never be computed over a mixture that includes a
+    # row it does not describe (Codex review 2026-12-09):
+    #   requests  everything attempted, including transport errors and infrastructure-invalid rows
+    #   graded    requests that produced text and were graded by a grader that actually ran
+    #   attempted graded and not truncated: the only denominator first_pass_rate uses
+    transport = [r for r in rows if not r.get("ok")]
+    ok_rows = [r for r in rows if r.get("ok")]
+    infra = [r for r in ok_rows if r.get("outcome") == "infra_invalid"]
+    done = [r for r in ok_rows if r.get("outcome") != "infra_invalid"]
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
     ct = [r.get("completion_tokens") or 0 for r in done]
@@ -380,10 +416,10 @@ def summarise(rows, arm, elapsed_s=None):
         "decided_attempts": len(decided),
         "first_pass_of_decided": round(len(decided_acc) / len(decided), 4) if decided else None,
         "truncated_rate": round(len([r for r in done if r.get("truncated")]) / len(done), 4) if done else None,
-        "errors": len(rows) - len(done),
+        "errors": len(transport),
         "accepted": len(acc),
-        "attempted_acceptance": len([r for r in done if r.get("accepted") is not None]),
-        "first_pass_rate": round(len(acc) / len(done), 4) if done else None,
+        "attempted_acceptance": len(decided),
+        "first_pass_rate": round(len(decided_acc) / len(decided), 4) if decided else None,
         "accepted_per_hour": round(len(acc) / (wall_s / 3600.0), 2) if wall_s else None,
         "truncations": len([r for r in done if r.get("truncated")]),
         "median_wall_ms": lat[len(lat) // 2],
@@ -497,7 +533,8 @@ def main():
                              spec.get("sampling", {}), workdir=wd)
                 # escalate-on-failure: a cheap first attempt, a stronger retry only where the
                 # first failed. Cost is charged in full, so the throughput number stays honest.
-                if a.escalate and r.get("ok") and r.get("accepted") is False and not r.get("truncated"):
+                if (a.escalate and r.get("ok") and r.get("accepted") is False
+                        and not r.get("truncated") and r.get("outcome") != "infra_invalid"):
                     r2 = run_task(port_now, {**task, "seed": task.get("seed", 1234) + rep},
                                   {**spec.get("sampling", {}), "reasoning_effort": a.escalate},
                                   workdir=wd + f"-esc{a.escalate}")
@@ -509,7 +546,14 @@ def main():
                     r["accepted_via"] = "escalated" if r2.get("accepted") else "failed_both"
                     for k in ("completion_tokens", "reasoning_tokens", "reasoning_tokens_est", "wall_ms"):
                         r[k] = (r.get(k) or 0) + (r2.get(k) or 0)
-                    r["accepted"] = bool(r2.get("accepted"))
+                    if r2.get("outcome") == "infra_invalid":
+                        # the retry could not be graded either: the attempt's status is unknown, not
+                        # "failed both" (it used to become accepted=False here)
+                        r.update({"accepted": None, "outcome": "infra_invalid",
+                                  "grader_status": "unavailable", "accepted_via": "infra_invalid"})
+                    else:
+                        r["accepted"] = bool(r2.get("accepted"))
+                        r["outcome"] = "accepted" if r["accepted"] else "rejected"
                     if not r["accepted"]:
                         r["check_tail"] = r2.get("check_tail") or r.get("check_tail")
                 r["repeat"] = rep

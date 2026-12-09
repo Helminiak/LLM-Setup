@@ -21,9 +21,64 @@ import os
 import subprocess
 import sys
 
-MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hidden", "HIDDEN-SUITES.sha256")
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("CAMPAIGN_ROOT") or os.path.dirname(os.path.dirname(HERE))
+MANIFEST_REL = os.path.join("tools", "campaign", "hidden", "HIDDEN-SUITES.sha256")
+MANIFEST = os.path.join(ROOT, MANIFEST_REL)
+EXPECTED_FILES = 11
 DEFAULT_REF = "origin/baseline/base-gsq-001"
+AUTHORITY_REFS = ("origin/main", "HEAD")
+
+# Fail-closed rules added after review (2026-12-09): the pin file is authenticated against a committed
+# copy, the file count is fixed, and no entry may escape the checkout by path or by symlink.
+
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def git_show(ref, rel):
+    p = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:{rel}"], capture_output=True)
+    return p.stdout if p.returncode == 0 else None
+
+
+def manifest_authority():
+    """The pin file must match a committed copy. Returns (ref, sha256) or refuses."""
+    if not os.path.exists(MANIFEST):
+        raise SystemExit(f"REFUSED: {MANIFEST} does not exist")
+    local = sha256_file(MANIFEST)
+    tried = []
+    for ref in AUTHORITY_REFS:
+        data = git_show(ref, MANIFEST_REL)
+        if data is None:
+            tried.append(f"{ref}: absent")
+            continue
+        if sha256_bytes(data) == local:
+            return ref, local
+        tried.append(f"{ref}: differs ({sha256_bytes(data)[:12]})")
+    raise SystemExit(f"REFUSED: the pin file matches no committed copy ({'; '.join(tried)}); "
+                     f"a pin set that can be edited in place is not an authority")
+
+
+def safe_rel(rel):
+    if os.path.isabs(rel) or (len(rel) > 1 and rel[1] == ":"):
+        raise SystemExit(f"REFUSED: absolute path in the pin file: {rel!r}")
+    if ".." in os.path.normpath(rel).split(os.sep):
+        raise SystemExit(f"REFUSED: path traversal in the pin file: {rel!r}")
+    return rel
+
+
+def assert_contained(rel):
+    """No symlinked component between ROOT and the destination; the realpath stays inside ROOT."""
+    for part in rel.split(os.sep)[:-1]:
+        cur = os.path.join(ROOT, part)
+        if os.path.islink(cur):
+            raise SystemExit(f"REFUSED: {cur} is a symlink; a pinned file may not be written through "
+                             f"a link that leaves the checkout")
+    path = os.path.join(ROOT, rel)
+    if not os.path.realpath(path).startswith(os.path.realpath(ROOT) + os.sep):
+        raise SystemExit(f"REFUSED: {path} resolves outside {ROOT}")
+    return path
 
 
 def pinned(path=MANIFEST):
@@ -36,7 +91,10 @@ def pinned(path=MANIFEST):
             digest, rel = line.split(None, 1)
             if len(digest) != 64:
                 raise SystemExit(f"malformed digest in {path}: {line!r}")
-            rows.append((digest, rel.strip()))
+            rows.append((digest, safe_rel(rel.strip())))
+    if len(rows) != EXPECTED_FILES:
+        raise SystemExit(f"REFUSED: the pin file lists {len(rows)} files, {EXPECTED_FILES} are required; "
+                         f"a removed entry is how an incomplete suite would certify itself")
     return rows
 
 
@@ -62,46 +120,51 @@ def main(argv=None):
     ap.add_argument("--ref", default=DEFAULT_REF)
     a = ap.parse_args(argv)
 
+    authority, digest = manifest_authority()
     rows = pinned()
     missing, wrong, ok = [], [], 0
-    for digest, rel in rows:
-        path = os.path.join(ROOT, rel)
+    for pin, rel in rows:
+        path = assert_contained(rel)
         if os.path.exists(path):
             got = sha256_file(path)
-            if got == digest:
+            if got == pin:
                 ok += 1
                 continue
-            wrong.append((rel, got, digest))
+            wrong.append((rel, got, pin))
             if a.check:
                 continue
             # a present file that disagrees with its pin is tampering or a stale copy: refuse
-            raise SystemExit(f"REFUSED: {rel} hashes {got[:16]} but the pin says {digest[:16]}; "
+            raise SystemExit(f"REFUSED: {rel} hashes {got[:16]} but the pin says {pin[:16]}; "
                              f"delete it and re-run to re-provision from {a.ref}")
-        missing.append((rel, digest))
+        missing.append((rel, pin))
 
     if a.check:
-        for rel, digest in missing:
-            print(f"MISSING   {rel} (expected {digest[:16]})")
-        for rel, got, digest in wrong:
-            print(f"MISMATCH  {rel} has {got[:16]}, pinned {digest[:16]}")
-        print(f"{ok}/{len(rows)} pinned hidden files verified; {len(missing)} missing, {len(wrong)} wrong")
+        for rel, pin in missing:
+            print(f"MISSING   {rel} (expected {pin[:16]})")
+        for rel, got, pin in wrong:
+            print(f"MISMATCH  {rel} has {got[:16]}, pinned {pin[:16]}")
+        print(f"{ok}/{len(rows)} pinned hidden files verified (pin file authenticated against "
+              f"{authority} {digest[:12]}); {len(missing)} missing, {len(wrong)} wrong")
         return 0 if not missing and not wrong else 2
 
     wrote = 0
-    for rel, digest in missing:
-        data = from_ref(a.ref, rel)
-        got = hashlib.sha256(data).hexdigest()
-        if got != digest:
-            raise SystemExit(f"REFUSED: {rel} from {a.ref} hashes {got[:16]}, pin says {digest[:16]}")
-        path = os.path.join(ROOT, rel)
+    for rel, pin in missing:
+        data = git_show(a.ref, rel)
+        if data is None:
+            raise SystemExit(f"REFUSED: {rel} is not in {a.ref}")
+        got = sha256_bytes(data)
+        if got != pin:
+            raise SystemExit(f"REFUSED: {rel} from {a.ref} hashes {got[:16]}, pin says {pin[:16]}")
+        path = assert_contained(rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        # 0600: these are hidden suites, not published test fixtures
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        # 0600 and O_NOFOLLOW: hidden suites, written only where the pin points
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o600)
         with os.fdopen(fd, "wb") as fh:
             fh.write(data)
         wrote += 1
-        print(f"provisioned {rel} ({digest[:16]})")
-    print(f"{ok + wrote}/{len(rows)} verified; {wrote} written from {a.ref}")
+        print(f"provisioned {rel} ({pin[:16]})")
+    print(f"{ok + wrote}/{len(rows)} verified; {wrote} written from {a.ref}; "
+          f"pin file authenticated against {authority}")
     return 0
 
 
