@@ -30,7 +30,8 @@ this window. It is the single largest untested variable left.
    **not** contain it; `8f6eca99…` is exactly the manifest's `old_sha256`.
 2. **Pi-Agent v4.0 LoRA** — released during this window; downloaded, hash-verified, run for a full
    n=24 arm. **No holdout arm was run for v4**, so nothing here says whether it generalises; it is
-   rejected on the corrected suite alone.
+   rejected on the corrected suite alone, where the v3/v4 difference is itself underpowered (6 v3-only
+   vs 3 v4-only matched flips, exact McNemar p≈0.51 — "no gain demonstrated", not "worse").
 3. **Independent holdout suite** — authored today by Codex (`eng07-numeric`, `eng08-concurrency`),
    self-validated, then run on both lanes.
 4. **Strata / Inkling** — prerequisites established (engine `strata-inkling 0.1.71` present, arch 120
@@ -44,8 +45,8 @@ this window. It is the single largest untested variable left.
 head **and** in session, and the two were not run in a same-day paired control — the M12 arm predates
 this campaign and the GPU was shared all window. The token reduction is therefore a throughput
 observation between two configurations, not a controlled causal estimate of the patch alone; what is
-established firmly is that the patched head is *not worse* (19/24 with no regression in any task class)
-and that it accepts drafts at a much higher rate.
+the record supports is "**no regression observed** on this suite (19/24, no task class worse) and drafts
+accepted far more often"; it does not establish noninferiority at n=24, where two task flips are noise.
 
 | arm | accepted | trunc | p50 | tok/accepted | acc/h | draft acceptance |
 |---|---|---|---|---|---|---|
@@ -53,8 +54,9 @@ and that it accepts drafts at a much higher rate.
 | **patched head, full suite** | **19/24** | 3 | 8.97 s | 5,010 | 149.4 | 61.2 % bench; **67.8 %** over the suite (54,781/80,782) |
 | M12 same adapter, old head | 17/24 | 3 | 11.7 s | 5,818 | — | not recorded |
 
-Read this as: the head raises draft acceptance ~8 pp and cuts tokens/accepted 14 % at equal-or-better
-acceptance. The +2/24 is inside noise at n=24 and is not claimed as a correctness gain. Depth 3 was
+Observed: draft acceptance +8 pp and 14 % fewer tokens per accepted task at equal-or-better
+acceptance, measured between configurations from different sessions — a throughput observation, not a
+paired estimate of the patch alone. The +2/24 is inside noise at n=24 and is not claimed as a correctness gain. Depth 3 was
 measured bench-only (author recommendation): decode 208.8 t/s, draft acceptance 52.5 % — no reason to
 leave depth 2, which keeps the higher acceptance per verify step.
 
@@ -160,7 +162,8 @@ the strongest evidence in the campaign that the frozen suite is not the only thi
 
 **Primary worker lane (GPU0, Basalt)** — unchanged configuration, effort pinned to `high`, budget
 16384: 16/24 corrected suite, 8/8 holdout, 203 accepted tasks/hour, zero truncations. It is the
-fastest qualified lane and the only one that solved the holdout on every attempt.
+faster lane (514 vs 173 accepted tasks/hour); **both lanes solved the holdout 8/8**, so the holdout
+separates throughput, not knowledge.
 
 **Specialist lane (GPU1, GSQ-RCO IQ3_S + Pi-Agent v3 s1.0, patched MTP head, depth 2, xhigh)** —
 19/24 is the highest corrected-suite acceptance measured, and it is the lane to use for exact
@@ -178,7 +181,8 @@ numeric work (num-half-even 3/4 vs Basalt 1/4) and for multi-file/serialization 
 | serialize-contract | GPU1 v3 (4/4) |
 | holdout analytical statistics/concurrency | either; Basalt for throughput |
 
-**Do not promote** Pi-Agent v4.0 (16/24, +30 % token cost per accepted task, and no holdout arm was run for it) or
+**Do not promote** Pi-Agent v4.0 (16/24, +30 % token cost per accepted task, no holdout arm, and the
+v3/v4 gap is underpowered at p≈0.51) or
 any reduced LoRA scale.
 
 ## 9a. Fleet findings (MacBook Air, MINI-PC / Hindsight)
