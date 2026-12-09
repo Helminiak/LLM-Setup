@@ -69,3 +69,38 @@ Consequences to act on, in order:
 
 Reconciliation unchanged: the successful extraction was served by the primary, `bonsai25-27b-pascal` on
 the MINI-PC; `qwen3.5:4b` (`:18434`) is overridden by `mini-route.env` and is not in the chain.
+
+## 3. Hindsight: the 60 s ceiling cannot fit the work it is asked to do
+
+Claude's read of the installed package (`reviews/claude-hindsight-failover-20261209.md`) plus the journal
+closes this without touching code:
+
+- The provider's own `asyncio.wait_for(..., timeout=self.timeout)` at
+  `openai_compatible_llm.py:1417` is what raises `TimeoutError`, and CPython 3.12's `timeout.__aexit__`
+  converts the inner cancel into exactly that shape. A genuine parent cancel is *not* converted, so the
+  conversion is correct in both directions. Nothing in the failover predicate needs changing.
+- The 32 logged failures are right-censored at 60 s: they say completion took longer than 60 s, nothing
+  more. The 60-second spacing between them is the cooldown counting down, not 32 separate outages.
+- **Member 1's successful retain calls take 550-697 s each.** With `HINDSIGHT_API_RETAIN_MAX_COMPLETION_TOKENS=4000`
+  and a ~6-7 tok/s model, a full retain extraction is ~600 s of generation.
+
+So the primary is configured with a 60 s deadline for work that needs ~600 s, and the fallback has 900 s.
+The primary can never finish a full retain; every retain therefore pays a 60 s timeout and then ~10
+minutes on the fallback. Raising the ceiling to the 180 s the owner pre-emptively ruled out would still be
+wrong by a factor of three.
+
+The evidence-backed options, none of them deployed during the endurance window:
+
+1. Set the retain member timeout to match the measured work (~900 s, the same budget the fallback already
+   uses) and let the primary serve retains.
+2. Or deliberately keep the primary out of the retain chain and send retain to the lane that can finish.
+3. Or reduce `RETAIN_MAX_COMPLETION_TOKENS` so a retain fits the deadline - which trades extraction
+   completeness for latency and needs its own measurement.
+
+Choosing between these needs one number the journal cannot give: whether the primary completes a 4000-token
+retain at all, and in what time. That is a single shadow request against the MINI, not a load campaign.
+
+One real defect remains from Claude's decision table, and it is a code change: when a cancel has already
+been requested but the member raises an `Exception` first (a closed-client `APIConnectionError`, or a
+timeout racing a cancel), `_dispatch` fails over and starts a 900 s fallback call under a task that is
+being cancelled - and cools the primary on the way out.
