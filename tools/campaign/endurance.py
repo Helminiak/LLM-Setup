@@ -315,7 +315,10 @@ def main():
                        "pids": cur, "disk": disk_stats(dev), "counters": dict(counters)})
             json.dump({"started": started, "elapsed_h": round((time.time() - started) / 3600, 3),
                        "deadline": deadline, "counters": counters,
-                       "unfinished_threads": [k for k in threads if k not in finished],
+                       # only threads that are NOT alive and did not return normally are a defect;
+                       # a running thread is simply still working
+                       "dead_early": [k for k, t in threads.items()
+                                      if not t.is_alive() and k not in finished],
                        "pid_changes": pid_changes, "journal": journal},
                       open(os.path.join(a.out, "progress.json"), "w"), indent=1)
             next_sample = time.time() + man["sample_interval_s"]
