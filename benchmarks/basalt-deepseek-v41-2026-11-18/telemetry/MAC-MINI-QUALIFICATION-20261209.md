@@ -31,3 +31,9 @@ The live trend timestamps were monotonic process-clock values (for example `6837
 | Durable history and last-run stats | BLOCKED | FAIL: not implemented in live sidecar |
 
 No monitoring-service restart was attempted; the live sidecar proxies the production llama-swap UI and requires a drain/rollback procedure before a restart. No simultaneous four-lane acceptance was claimed.
+
+## Monitoring overhead and recovery ownership
+
+At the read-only measurement point, the production sidecar was PID 8422. Over 20.00 seconds, its `/proc` CPU time increased 0.94 seconds, or 4.7% of one CPU core (about 0.15% of the 32 logical CPU host's total capacity). RSS was 24,044 KiB at both endpoints. This is a single short sample under the observed live request mix, not a before/after overhead comparison or proof of inference performance neutrality. No candidate process was running and port 18081 refused connections, so candidate CPU/RSS and API validation are **NOT TESTED**. In particular, the candidate's expanded 24-hour in-memory trend cap needs an isolated load test before deployment.
+
+The existing fleet startup/recovery workstream is [agent-infrastructure issue #2](https://github.com/Helminiak/agent-infrastructure/issues/2), whose S4 gate covers startup, heartbeat, recovery, and returning-machine convergence. The qualified Mac runbook is `docs/MACBOOK-AIR-WORKER-QUALIFICATION-20261130.md` in that repository's `commissioning/phase1` branch. The missing llama.cpp endpoint should be coordinated there; dashboard telemetry must still report the outage independently.
