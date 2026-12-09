@@ -35,6 +35,13 @@ class StoreTests(unittest.TestCase):
         self.assertEqual({r["model"] for r in rows}, {"model-a", "model-b"})
         self.assertEqual(self.store.summary(999, 1002, now=1001)["output_tokens"], 8)
 
+    def test_two_aliases_for_same_lane_instant_count_once(self):
+        first = sample(1000)
+        second = sample(1000, model="alias-for-same-engine", session="same-other-route")
+        self.store.ingest([first, second])
+        self.assertEqual(len(self.store.history(999, 1001)), 1)
+        self.assertEqual(self.store.summary(999, 1001, now=1000)["output_tokens"], 4)
+
     def test_aligned_peak_and_effective_average(self):
         rows = [sample(1000.1, rate=10, tokens=4),
                 sample(1000.2, lane="gpu1", device="GPU-uuid-1", rate=20, tokens=8),

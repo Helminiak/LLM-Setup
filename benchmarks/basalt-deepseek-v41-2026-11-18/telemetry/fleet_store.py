@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS sample (
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS sample_window ON sample(ts_ms, lane);
 CREATE INDEX IF NOT EXISTS sample_identity ON sample(lane, model, config, ts_ms);
+CREATE UNIQUE INDEX IF NOT EXISTS sample_one_lane_per_instant ON sample(host, device, lane, ts_ms);
 CREATE TABLE IF NOT EXISTS rollup (
   resolution INTEGER NOT NULL, bucket INTEGER NOT NULL,
   host TEXT NOT NULL, device TEXT NOT NULL, lane TEXT NOT NULL,
