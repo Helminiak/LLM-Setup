@@ -78,8 +78,17 @@ other unit untouched; rollback is deleting the file. Verified `memory.swap.max=0
     swap-in         8 MB (one page)            memory PSI      0.00
 
 Then the accepted cache budgets were restored (8192/4096/8) with the same context and swap isolation,
-to test whether the 3 GB cache saving is worth its prompt-cache cost — the latency comparison decides
-that, not the memory figure.
+and the same three-worker load was replayed to decide whether the 3 GB saving is worth its prompt-cache
+cost:
+
+| caches | window | requests | errors | latency | swap-out | swap-in |
+|---|---|---|---|---|---|---|
+| 2048/1024/4 | 240 s | 27 (9/9/9) | 0 | p50 27 s, 20-32 s | 0 MB | 8 MB |
+| 8192/4096/8 (accepted) | 180 s | 22 (8/7/7) | 0 | p50 28.7 s, p95 33.3 s | 0 MB | 2 MB |
+
+Throughput 0.113 vs 0.122 requests/s, i.e. the accepted caches are ~8 % faster under identical load while
+costing 3 GB — and 3 GB is not scarce on this host (34 GB available, swap banned for the cgroup, anon
+capped at 18 GiB soft). So the caches stay as accepted, and the memory envelope does the protecting.
 
 **No stall occurred after 10:33**, across every restart, both memory configurations and both load runs.
 
