@@ -268,3 +268,28 @@ engine is upstream lineage at `72a780e` (2026-12-04), so a rebase is a real but 
 ISTA's GSQ-RCO repo is unchanged since 2026-12-08 (patch files present, no new head). New same-day
 candidate: `Yanyun233/Qwen4-35B-A3B-Pi-Agent-v3-Mixed-GGUF` (16.29 GB IQ3), a fused v3 **without the
 PLE/engram table** — relevant to the memory problem as well as to acceptance.
+
+## 10. Fleet qualification results (afternoon)
+
+**MacBook Air — qualified as an engineering worker, with two non-obvious requirements.** Python 3.12.16
+(python-build-standalone) + mlx 0.32.5 / mlx_lm 0.32.2 was the whole blocker: `qwen3_5` exists in that
+release, and the 3.9 ceiling could not install it.
+
+| run | flags | result |
+|---|---|---|
+| first | none, 120 tok | 19.3 tok/s, 5.30 GB, 0 swap |
+| 400 tok | none | **Metal "Insufficient Memory"**, 117 s, no output |
+| 700 tok | none | 2,188 chars of reasoning, **no code** |
+| 400 tok | `--max-kv-size 4096 --chat-template-config '{"enable_thinking": false}'` | **one fenced block, 5/5 semantic cases, 18.9 s, 5.66 GB, 0 swap** |
+
+The model is a thinking model that allocates an unbounded KV cache by default on a 16 GB machine; both
+failures are configuration, not capability. With those two flags it answers correctly and cheaply.
+
+**MINI-PC / Hindsight — the retention bottleneck was a missing model, not a timeout.** Detail in §9.
+
+**Production worker call through the guarded lane — exercised.** Kanban card `t_3fe37f5c`
+(`basalt-worker-gpu0`) was dispatched, crashed once, and completed in 23 s on the second run. The first
+run exposed two real defects, both fixed: the guard asked for the entire remaining window as
+`max_tokens` (511,251) so Basalt refused every request, and when the engine restarted `/props` reported
+no window and the guard answered 413 to everything. Guard records for the completed run show
+`max_tokens=65,536` and a 20,253-token prompt.
