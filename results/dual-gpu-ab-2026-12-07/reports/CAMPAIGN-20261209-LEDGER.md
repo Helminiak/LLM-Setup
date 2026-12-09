@@ -405,9 +405,9 @@ before `allocate`, so it cannot depend on which message the allocator returns; v
 production guards at 192, 256 and 16384. Invalid journal kept in
 `endurance-production/superseded/` with a README; the interval is void rather than partial.
 
-Second window opened 16:44 UTC against manifest `PRODUCTION-QUALIFICATION-MANIFEST-20261209T1630.json`
+Second window opened 16:27:54 UTC against manifest `PRODUCTION-QUALIFICATION-MANIFEST-20261209T1630.json`
 (with the guard sha256 recorded), `:19097` / `:19098`, GPU0 at 131072 with `MemorySwapMax=0` and
-`MemoryHigh=18G`. At 0.06 h: 0 errors, 0 dead lanes, 0 pid changes, both lanes graded 1/1 accepted.
+`MemoryHigh=18G`. At 0.06 h: 0 errors, 0 dead lanes, 0 pid changes, both lanes graded 1/1 accepted; the last engine stall in the log remains 12-09 10:33, so nothing has stalled since the context/swap change.
 
 ### PR #74 merged, with the exception stated rather than implied
 
