@@ -50,6 +50,7 @@ def preflight_owner_directed(spec, directive):
     unmodified — changing a safety gate to authorise one's own run is the failure mode it
     exists to prevent.
     """
+    spec.update(runner.resolve_spec_paths(spec))
     notes = []
     directive_sha = hashlib.sha256(open(directive, "rb").read()).hexdigest()
     if os.path.exists(runner.LOCK):
@@ -139,7 +140,7 @@ def main():
                          "stale handover-guard refusal is recorded instead of fatal (see "
                          "preflight_owner_directed)")
     a = ap.parse_args()
-    spec = json.load(open(a.spec))
+    spec = runner.resolve_spec_paths(json.load(open(a.spec)))
     repeats = a.repeats if a.repeats is not None else int(spec.get("repeats", 1))
 
     authority = None

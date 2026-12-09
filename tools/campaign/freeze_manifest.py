@@ -12,11 +12,8 @@ import argparse
 import hashlib
 import json
 import os
-
-# derived, not hard-coded: these scripts live in <repo>/tools/campaign/, so the repo root is two
-# levels up. CAMPAIGN_ROOT overrides it for an out-of-tree run.
-ROOT = os.environ.get("CAMPAIGN_ROOT") or os.path.dirname(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pathlib import Path
+from paths import ROOT, WORKDIR, location
 
 
 def sha(path):
@@ -47,7 +44,7 @@ def main():
         "frozen_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%S%z"),
         "hours": a.hours,
         "suite": "tools/campaign/suites/eng-core.jsonl",
-        "workdir_root": "/tmp/campaign/endurance",
+        "workdir_root": os.path.join(WORKDIR, "endurance"),
         "probe_prompt": ("In exact integer arithmetic, state the nearest-rank 95th percentile "
                          "definition for n samples, then give a Python function that returns it "
                          "without interpolation. Keep it short."),
@@ -67,7 +64,8 @@ def main():
                 "model": "qwen4-35b-a3b", "unit": "basalt-gpu0.service",
                 "reasoning_effort": a.basalt_effort,
                 "budget": a.basalt_budget,
-                "basalt_config": sha("/home/joe/engines/basalt-gpu0.json"),
+                "basalt_config": sha(location("CAMPAIGN_BASALT_CONFIG",
+                                              Path.home() / "engines/basalt-gpu0.json")),
             },
             "gpu1": {
                 "kind": "launched", "spec": spec,

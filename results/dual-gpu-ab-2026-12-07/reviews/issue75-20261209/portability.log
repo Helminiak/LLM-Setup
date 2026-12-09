@@ -1,0 +1,36 @@
+PASS: generated specs carry no absolute deployment paths
+arm portability-roundtrip  mode request  tasks 6  repeats 1
+serving n_ctx=262144 alias=stub
+  eng05-fix        rep0       0 ms  ct=405  accepted
+  eng05-fresh      rep0       0 ms  ct=405  accepted
+  eng06-analyser   rep0       0 ms  ct=255  accepted
+  num-half-even    rep0       0 ms  ct=16  accepted
+  serialize-contract rep0       0 ms  ct=25  accepted
+  longctx-retrieval rep0       0 ms  ct=6  accepted
+{
+ "arm": "portability-roundtrip",
+ "requests": 6,
+ "decided_attempts": 6,
+ "first_pass_of_decided": 1.0,
+ "truncated_rate": 0.0,
+ "errors": 0,
+ "accepted": 6,
+ "attempted_acceptance": 6,
+ "first_pass_rate": 1.0,
+ "elapsed_s": 0.22458126199489925,
+ "accepted_per_hour": 96178.99,
+ "truncations": 0,
+ "median_wall_ms": 0,
+ "completion_tokens": 1112,
+ "reasoning_tokens": 0,
+ "reasoning_per_accepted": 0.0,
+ "tokens_per_accepted": 185.3,
+ "infra_invalid": 0,
+ "unchecked": 0,
+ "infra_invalid_reasons": []
+}
+written /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign-portability-rc4lgn4j/results/portability-roundtrip-20261209T131035.json
+PASS: build_suite -> runner.main -> six real canonical graders, 6/6 accepted
+PASS: foreign/unpinned/overridden graders -> infra_invalid, accepted=null
+PASS: unauthenticated hidden manifest -> infra_invalid, accepted=null
+PASS: every REAL suite command authenticates its canonical grader and hidden suite

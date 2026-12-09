@@ -269,7 +269,8 @@ def main():
     check_env()
     counters = {n: {"probes": 0, "graded": 0, "accepted": 0, "errors": 0, "load": 0,
                     "grader_errors": 0} for n in lanes}
-    workdir_root = os.path.join(man.get("workdir_root") or "/tmp/campaign/endurance", "runs")
+    workdir_root = os.path.join(man.get("workdir_root") or
+                               os.path.join(os.path.dirname(runner.RUNS), "endurance"), "runs")
     dev = os.path.basename(os.popen("findmnt -no SOURCE /").read().strip()).replace("/dev/", "")
 
     # the declared window starts now: both lanes are serving

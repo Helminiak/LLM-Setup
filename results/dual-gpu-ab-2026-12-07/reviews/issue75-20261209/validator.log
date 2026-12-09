@@ -1,0 +1,22 @@
+ok   hidden-suite manifest: 11/11 files present, all matching
+ok   eng05 grader: reference 28/28 accepted through the suite command
+ok   eng05 grader: delivered defect rejected through the suite command
+ok   a candidate printing '28/28' cannot certify its own run (suite exit code required)
+ok   an inherited ENG05_HIDDEN cannot substitute the hidden suite
+ok   eng05-fresh: from-scratch, no reference to absent code, full surface named
+ok   prompt checker rejects a reintroduced 'implementation below' mutation
+ok   every hidden-suite key is named in the prompt: count, notional_cents, only_buy_notional, only_sell_notional, volume, vwap_cents
+ok   longctx: accepts 4 correct renderings (incl. reordered), rejects 8 wrong/contradictory ones
+ok   checks resolve to this checkout's own checks directory
+ok   check writes its candidate under the passed workdir; no persistent file in the checkout changes (content-compared; transient files and writes outside the tree are not caught)
+ok   a CAMPAIGN_CHECKS outside the campaign root is refused
+ok   a CAMPAIGN_CHECKS inside the checkout is refused
+ok   a CAMPAIGN_CHECKS relative is refused
+ok   all six commands run [this interpreter, canonical grader, ...args]: eng05_grade.py, eng06_grade.py, longctx_grade.py, numeric_check.py, serialize_check.py
+ok   a grader passed as an argument to python3 -c is refused
+ok   manifest covers every grader the suite names: eng05_grade.py, eng06_grade.py, longctx_grade.py, numeric_check.py, serialize_check.py
+ok   checks/SHA256SUMS matches the committed blobs in HEAD (12 graders)
+ok   the longctx command runs this checkout's longctx_grade.py with this interpreter
+ok   an unset CAMPAIGN_WORKDIR raises instead of creating a literal directory
+
+20 checks passed, 0 failed

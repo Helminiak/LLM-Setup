@@ -7,11 +7,15 @@ that looks like a score and is not one, so the builder refuses to emit one.
 """
 import json
 import os
+import re
+import shlex
 
-ENG05 = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG05"
-CHECKS = "/home/joe/LLM-Setup/tools/campaign/checks"
-OUT = "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl"
-WS = "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign"
+from paths import ROOT, location
+
+ENG05 = str(ROOT / "results/dual-gpu-ab-2026-12-07/eng/ENG05")
+CHECKS = '${CAMPAIGN_CHECKS:?run this via tools/campaign/runner.py}'
+OUT = location("CAMPAIGN_SUITE_OUT", ROOT / "tools/campaign/suites/eng-core.jsonl")
+WS = "${CAMPAIGN_WORKDIR}"
 
 
 def workdir(task_id):
@@ -20,7 +24,7 @@ def workdir(task_id):
 
 def grading(task_id, script, extra=""):
     return {"workdir": workdir(task_id), "write": {"path": "model_output.txt"},
-            "cmd": f"python3 {CHECKS}/{script} . {extra}".strip(), "timeout": 420}
+            "cmd": f'python3 "{CHECKS}/{script}" . {extra}'.strip(), "timeout": 420}
 
 
 def main():
@@ -43,12 +47,17 @@ def main():
     tasks.append({
         "id": "eng05-fresh",
         "category": "specification-implementation",
-        "prompt": (doc + "\n\nImplement this module from scratch. Output the complete file in one "
-                   "```python block and nothing else."),
+        "prompt": FRESH_CONTRACT,
         "max_tokens": 16384,
         "check": grading("eng05-fresh", "eng05_grade.py"),
     })
-    eng06 = open("/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG06/analyse_endurance.py").read()
+    eng06 = open(ROOT / "results/dual-gpu-ab-2026-12-07/eng/ENG06/analyse_endurance.py").read()
+    # Preserve the delivered defects while normalising its host-specific default.
+    eng06 = eng06.replace("import sys\n", "import sys\nimport os\n")
+    eng06 = re.sub(r"^path = .*", 'path = sys.argv[1] if len(sys.argv) > 1 else '
+                   'os.path.join(os.environ.get("CAMPAIGN_QWENGUARD_STATE") or '
+                   'os.path.expanduser("~/.local/state/qwenguard"), "endurance2.jsonl")',
+                   eng06, count=1, flags=re.M)
     tasks.append({
         "id": "eng06-analyser",
         "category": "debugging/real-backlog-data-analysis",
@@ -74,7 +83,7 @@ def main():
             + eng06 + "\n```"),
         "max_tokens": 16384,
         "check": {"workdir": workdir("eng06-analyser"), "write": {"path": "model_output.txt"},
-                  "cmd": f"python3 {CHECKS}/eng06_grade.py .", "timeout": 420},
+                  "cmd": f'python3 "{CHECKS}/eng06_grade.py" .', "timeout": 420},
     })
     tasks.append({
         "id": "num-half-even",
@@ -97,7 +106,7 @@ def main():
                    "Output only the code in one ```python block."),
         "max_tokens": 4096,
         "check": {"workdir": workdir("serialize-contract"), "write": {"path": "model_output.txt"},
-                  "cmd": f"python3 {CHECKS}/serialize_check.py .", "timeout": 300},
+                  "cmd": f'python3 "{CHECKS}/serialize_check.py" .', "timeout": 300},
     })
     tasks.append({
         "id": "longctx-retrieval",
@@ -109,10 +118,7 @@ def main():
                    + RETRIEVAL_DOC),
         "max_tokens": 1024,
         "check": {"workdir": workdir("longctx-retrieval"), "write": {"path": "model_output.txt"},
-                  "cmd": (f"python3 {CHECKS}/check_text.py . "
-                          f"--regex '(?im)^LEASE: *lz-7f3a2b\\s*$' "
-                          f"--regex '(?im)^PEAK_SWAP_GIB: *25\\.7\\s*$' "
-                          f"--regex '(?im)^FIRST_FAIL_UTC: *06:12:44Z\\s*$'"),
+                  "cmd": f'python3 "{CHECKS}/longctx_grade.py" .',
                   "timeout": 120},
     })
     for t in tasks:
@@ -124,8 +130,53 @@ def main():
             f.write(json.dumps(t) + "\n")
     print(f"wrote {OUT}: {len(tasks)} tasks")
     for t in tasks:
-        print(f"  {t['id']:<20} {t['category']:<32} check={os.path.basename(t['check']['cmd'].split()[1])}")
+        print(f"  {t['id']:<20} {t['category']:<32} check={os.path.basename(shlex.split(t['check']['cmd'])[1])}")
 
+
+# The explicit public surface fixes the original incomplete from-scratch contract.
+FRESH_CONTRACT = '''"""Streaming trade ledger aggregator. Implement it from scratch against the contract below.
+Do not read any hidden tests.
+
+Contract
+--------
+A stream of trade records arrives out of order. `Ledger` must produce, for a query
+window [start_ms, end_ms) inclusive of start and exclusive of end, the aggregated
+notional and the volume-weighted average price (VWAP), and must be exact for
+integer-cent notionals.
+
+Records: {"ts_ms": int, "px_cents": int, "qty": int, "side": "B"|"S"}
+
+Aggregation rules
+-----------------
+1. notional_cents = sum(px_cents * qty) over records with start_ms <= ts_ms < end_ms
+2. volume        = sum(qty) over the same records
+3. vwap_cents    = notional_cents / volume, as a Fraction rounded HALF-EVEN to 4 dp
+4. only_buy_notional / only_sell_notional: same split by side
+5. Records may arrive in any order and `add` may be called after a query; queries must
+   reflect all records added so far and nothing else.
+6. Duplicate records (same ts_ms, px_cents, qty, side) within one add call are counted
+   once per occurrence - the caller deduplicates upstream, so do not dedupe.
+
+Public surface (exact)
+----------------------
+class Ledger:
+    def add(self, records) -> None
+    def window(self, start_ms, end_ms) -> dict
+
+`window` returns a dict with exactly these six keys:
+    "notional_cents"      int
+    "volume"              int
+    "vwap_cents"          fractions.Fraction rounded half-even to 4 decimal places,
+                          or None when volume is 0
+    "only_buy_notional"   int
+    "only_sell_notional"  int
+    "count"               int   (records in the window)
+
+An empty window - no records at all, or none in range - returns zeros and
+vwap_cents None and must not raise.
+
+Standard library only. Output the complete file in one ```python block and nothing else.
+"""'''
 
 RETRIEVAL_DOC = """2026-11-30T02:10Z  host 5090FE  swap pressure normal, swap_used=0.4 GiB
 2026-11-30T02:44Z  lease lz-7f3a2b granted to lane gpu1 for 4h

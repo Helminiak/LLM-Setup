@@ -8,7 +8,7 @@ This script is what makes that record honest:
   2. refuse before the declared interval end, with no override
   3. stop only the qualification lanes named in the acceptance, and verify the ports and pids are
      actually gone before claiming anything is released
-  4. write /home/joe/.local/state/qwenguard/HANDOVER.json in the owner-authorized schema, mode 600,
+  4. write HANDOVER.json in CAMPAIGN_QWENGUARD_STATE in the owner-authorized schema, mode 600,
      with the acceptance file's hash and the directive's hash embedded
 
 Dry run prints the record it would write and touches nothing.
@@ -22,11 +22,12 @@ import sys
 import time
 from datetime import datetime
 
-OUTDIR = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results"
-RECORD = "/home/joe/.local/state/qwenguard/HANDOVER.json"
-LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
-MANIFEST = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/manifest.json"
-DIRECTIVES = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/owner-directives"
+from paths import BASE, RESULTS, QWENGUARD_STATE, LOCK, GUARD, location
+
+OUTDIR = location("CAMPAIGN_ACCEPTANCE_OUT", os.path.join(RESULTS, "results"))
+RECORD = location("CAMPAIGN_HANDOVER", os.path.join(QWENGUARD_STATE, "HANDOVER.json"))
+MANIFEST = location("CAMPAIGN_MANIFEST", os.path.join(BASE, "manifest.json"))
+DIRECTIVES = os.path.join(RESULTS, "owner-directives")
 DIRECTIVE_FILE = os.path.join(DIRECTIVES, "2026-12-07-continuous-engineering.md")
 QUALIFICATION_UNITS = ["qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service"]
 
@@ -189,7 +190,7 @@ def main():
     os.replace(tmp, RECORD)
     print(f"wrote {RECORD} (mode 600)")
 
-    g = subprocess.run(["/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh",
+    g = subprocess.run([GUARD,
                         "check"], capture_output=True, text=True)
     print(g.stdout.strip())
     if g.returncode != 0:

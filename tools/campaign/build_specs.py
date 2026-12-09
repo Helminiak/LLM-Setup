@@ -9,15 +9,17 @@ import hashlib
 import json
 import os
 
-OUT = "/home/joe/LLM-Setup/tools/campaign/specs"
-BASELINE = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/manifest.json"
-SUITE = "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl"
-D = "/home/joe/models/gsq-iq3"
-BIN = ("/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/"
-       "bin/llama-server")
+from paths import ROOT, BASE, location
+from checkrun import check_env, expand
+
+OUT = location("CAMPAIGN_SPECS", ROOT / "tools/campaign/specs")
+BASELINE = location("CAMPAIGN_MANIFEST", os.path.join(BASE, "manifest.json"))
+SUITE = "${CAMPAIGN_ROOT}/tools/campaign/suites/eng-core.jsonl"
+D = "${CAMPAIGN_MODELS}/gsq-iq3"
+BIN = "${CAMPAIGN_BINARY}"
 MMPROJ = f"{D}/mmproj-Qwen4-35B-A3B-BF16.gguf"
 IQ3S = f"{D}/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf"
-XXS = "/home/joe/models/gsq-iq3-xxs/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+XXS = "${CAMPAIGN_MODELS}/gsq-iq3-xxs/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
 PLE_BF16 = f"{D}/ngram/Qwen4-35B-A3B-ngram-BF16.gguf"
 # Hashes are prefixes, long enough to be identity at this scale. Declaring them matters: HF main
 # now serves an IQ3_S whose oid is 4177fa74…, a later re-release, while BASE-GSQ-001 froze
@@ -29,9 +31,9 @@ SHA_PLE_Q8 = "537fac733dd30320"
 SHA_MMPROJ = "93d26db1c905ea7f"
 SHA_MODEL_XXS = "6c9edd5ee7913f23"
 PLE_Q8 = f"{D}/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"
-KVLINK = "/home/joe/models/loras/kvlink_glue_dpo_v4_nomoe.gguf"
-PI_FUSED = "/home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf"
-PI_V3 = "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf"
+KVLINK = "${CAMPAIGN_MODELS}/loras/kvlink_glue_dpo_v4_nomoe.gguf"
+PI_FUSED = "${CAMPAIGN_MODELS}/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf"
+PI_V3 = "${CAMPAIGN_MODELS}/loras/qwen4-pi-agent-v3-lora-f16.gguf"
 
 
 def base(**kw):
@@ -164,7 +166,7 @@ def main():
         if s["id"] in ids:
             raise SystemExit(f"duplicate spec id {s['id']}")
         ids.add(s["id"])
-        if not os.path.exists(s["suite"]):
+        if not os.path.exists(expand(s["suite"], check_env())):
             raise SystemExit(f"missing suite {s['suite']}")
         # a server arm must declare exactly one structural difference; a request arm one sampling key
         structural = {k for k in ("model", "ple", "ctx", "batch", "ubatch", "adapter")

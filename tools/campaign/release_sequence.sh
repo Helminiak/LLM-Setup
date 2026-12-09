@@ -5,7 +5,11 @@
 # itself, and the release tool refuses unless acceptance is ACCEPTED. This wrapper only orders the
 # steps and keeps a log.
 set -uo pipefail
-LOG=/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments/release-sequence.log
+ROOT=${CAMPAIGN_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)}
+ROOT=$(cd -- "$ROOT" && pwd) || exit 1
+STATE=${CAMPAIGN_STATE:-$ROOT/results/dual-gpu-ab-2026-12-07/experiments}
+[[ "$STATE" = /* ]] || STATE="$ROOT/$STATE"
+LOG=$STATE/release-sequence.log
 mkdir -p "$(dirname "$LOG")"
 say() { echo "$(date -Is) $*" | tee -a "$LOG"; }
 
@@ -14,7 +18,7 @@ while [ "$(date +%H%M)" -lt 1956 ]; do sleep 15; done
 sleep 20
 say "interval end passed; running post-run acceptance with full rehash"
 
-cd /home/joe/LLM-Setup || exit 1
+cd "$ROOT" || exit 1
 # run once and keep the real exit code: piping straight into tee would give us tee's status
 OUT=$(mktemp)
 /usr/bin/python3 tools/campaign/postrun_acceptance.py > "$OUT" 2>&1

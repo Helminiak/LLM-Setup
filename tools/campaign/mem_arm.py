@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--out-dir", default=os.path.join(os.path.dirname(runner.STATE)))
     a = ap.parse_args()
     from bench_arm import bench_once
-    spec = json.load(open(a.spec))
+    spec = runner.resolve_spec_paths(json.load(open(a.spec)))
     authority = preflight_owner_directed(spec, a.owner_directive)
     port = spec["port"]
     unit = runner.start_lane(spec)

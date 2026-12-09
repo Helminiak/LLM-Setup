@@ -19,17 +19,17 @@ import urllib.request
 import time
 from collections import Counter
 
-STATE = "/home/joe/.local/state/qwenguard"
+from paths import MODELS, BINARY, BASE, RESULTS, QWENGUARD_STATE, LOCK, location
+
+STATE = QWENGUARD_STATE
 JOURNAL = os.path.join(STATE, "endurance_final.jsonl")
-LOCK = os.path.join(STATE, "qualification.lock")
-OUTDIR = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results"
-BASE = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001"
+OUTDIR = location("CAMPAIGN_ACCEPTANCE_OUT", os.path.join(RESULTS, "results"))
 ARTIFACTS = {
-    "model": ("/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "model": (os.path.join(MODELS, "gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf"),
               "8f6eca998b30c253"),
-    "engram_bf16": ("/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf", "7acac59cc1bc60d7"),
-    "mmproj": ("/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf", "93d26db1c905ea7f"),
-    "engine": ("/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+    "engram_bf16": (os.path.join(MODELS, "gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf"), "7acac59cc1bc60d7"),
+    "mmproj": (os.path.join(MODELS, "gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf"), "93d26db1c905ea7f"),
+    "engine": (BINARY,
                None),
 }
 

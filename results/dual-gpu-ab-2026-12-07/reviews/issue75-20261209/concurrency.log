@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/tmp/harness75/tools/campaign/selftest_concurrency.py", line 181, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/harness75/tools/campaign/selftest_concurrency.py", line 177, in main
+    return run(harness)
+  File "/tmp/harness75/tools/campaign/selftest_concurrency.py", line 114, in run
+    harness.serve(port, make_handler(good))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/harness75/tools/campaign/selftest_support.py", line 36, in serve
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+  File "/home/joe/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/home/joe/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
