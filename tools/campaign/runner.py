@@ -255,6 +255,30 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
+def grade(chk, text=None, workdir=None):
+    """Grade one attempt, keeping "the grader is missing" separate from "the answer is wrong".
+
+    A fresh checkout does not contain the hidden ENG05/ENG06 sources, and an unpinned or edited
+    grader is refused by design. Both used to surface as accepted=False, which charged the model
+    for our infrastructure: five arms were invalidated that way in the 2026-12-09 campaign. An
+    unavailable grader now yields accepted=None and outcome="infra_invalid", and the arm summary
+    drops it from every denominator instead of counting it as a rejection.
+    """
+    try:
+        p, wd = run_check(chk, text=text, workdir=workdir)
+    except Exception as e:                      # RefusedPath and any grading-setup refusal
+        return {"check_rc": None, "check_tail": [f"GRADER UNAVAILABLE: {e}"],
+                "accepted": None, "outcome": "infra_invalid", "grader_status": "unavailable"}
+    return {"check_rc": p.returncode,
+            "check_tail": (p.stdout + p.stderr).strip().splitlines()[-3:],
+            "accepted": p.returncode == 0,
+            "outcome": "accepted" if p.returncode == 0 else "rejected",
+            "grader_status": "verified",
+            # where the graded text lives, so a disputed verdict can be re-graded from the record
+            # instead of argued about. That re-read is how the shared-workdir defect was found.
+            "workdir": wd}
+
+
 def run_task(port, task, sampling, workdir=None):
     payload = {"model": sampling.get("model", "local"),
                "messages": [{"role": "user", "content": task["prompt"]}],
@@ -322,15 +346,7 @@ def run_task(port, task, sampling, workdir=None):
         # isolate the grading directory per arm, task and repeat
         chk = dict(chk, workdir=workdir)
     if chk:
-        # one resolution path for the runner and the suite validator: ${CAMPAIGN_CHECKS} and
-        # ${CAMPAIGN_WORKDIR} are expanded here, so a check never depends on where the clone lives
-        p, wd = run_check(chk, text=text, workdir=workdir)
-        out["check_rc"] = p.returncode
-        out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]
-        out["accepted"] = p.returncode == 0
-        # where the graded text lives, so a disputed verdict can be re-graded from the record
-        # instead of argued about. That re-read is how the shared-workdir defect was found.
-        out["workdir"] = wd
+        out.update(grade(chk, text=text, workdir=workdir))
     else:
         # no executable acceptance: correctness is unproven, not assumed
         out["accepted"] = None
@@ -340,6 +356,10 @@ def run_task(port, task, sampling, workdir=None):
 
 def summarise(rows, arm, elapsed_s=None):
     done = [r for r in rows if r.get("ok")]
+    infra = [r for r in done if r.get("outcome") == "infra_invalid"]
+    if infra:
+        # a missing or untrusted grader is not a model result
+        done = [r for r in done if r.get("outcome") != "infra_invalid"]
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
     ct = [r.get("completion_tokens") or 0 for r in done]
@@ -371,6 +391,8 @@ def summarise(rows, arm, elapsed_s=None):
         "reasoning_tokens": sum(rt),
         "reasoning_per_accepted": round(sum(rt) / len(acc), 1) if acc else None,
         "tokens_per_accepted": round(sum(ct) / len(acc), 1) if acc else None,
+        "infra_invalid": len(infra),
+        "infra_invalid_reasons": sorted({(r.get("check_tail") or ["?"])[0][:80] for r in infra}),
     }
 
 
