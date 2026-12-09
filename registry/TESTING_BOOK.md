@@ -792,3 +792,125 @@ establishes it. That is a diff for a reviewer, not something a runner can prove 
    what remains is a real-work ROI comparison, not an equivalence test.
 5. Publish the Basalt smoke evidence or re-derive it from one run; do not quote the current numbers
    in any external report.
+
+## N. Session results — 2026-12-09 (overnight optimization, post-M12)
+
+Owner directive `7fef38b5cb65985d…` (`results/dual-gpu-ab-2026-12-07/owner-directives/2026-12-09-overnight-model-optimization.md`).
+Full working record: `results/dual-gpu-ab-2026-12-07/reports/CAMPAIGN-20261209-LEDGER.md`; raw arm
+records `results/dual-gpu-ab-2026-12-07/experiments/*.json`; invalidated records quarantined in
+`experiments/invalid/` with their reasons. Corrected suite = 6 tasks x 4 attempts, hidden suites
+pinned, same graders for every arm.
+
+### N1. The installed foundation did **not** contain the Dec-7 MTP head
+
+Our IQ3_S file hashed `8f6eca998b30c253…`, which is exactly the patch manifest's `old_sha256` for that
+build. Hub current is `4177fa7433d4f4d9…`. The ISTA patch (486,792,192 B, `05cb20f2a2d2b785…`, 30
+tensors in `blk.40`) was applied to a **separate copy**; the copy now hashes `4177fa74…` and the
+original is byte-identical to before. The shared HF cache was not touched
+(`blk.40` is the MTP head; every trunk byte is unchanged).
+
+### N2. The patched head is a throughput improvement, not a correctness change
+
+| arm (GPU1, v3 s1.0, n-max 2) | accepted | trunc | p50 | tok/accepted | acc/h | draft acceptance |
+|---|---|---|---|---|---|---|
+| old head — fixed-length bench only | — | — | — | — | — | 1,312/2,472 = 53.1 % |
+| **patched head — full suite** | **19/24** | 3 | 8.97 s | **5,010** | 149.4 | 1,402/2,292 = 61.2 % bench; 54,781/80,782 = 67.8 % over the suite |
+| M12 reference, old head (same adapter) | 17/24 | 3 | 11.7 s | 5,818 | — | not recorded at the time |
+
+Per task on the patched head: eng05-fix 4/4, eng05-fresh 3/4, eng06 1/4, num-half-even 3/4,
+serialize 4/4, longctx 4/4. Draft acceptance +8 pp and tokens/accepted -14 % at equal-or-better
+acceptance is the mechanism the patch claims. The +2/24 acceptance is inside noise for n=24 and is
+not claimed as a correctness gain; the throughput and token cost are.
+
+### N3. Pi-Agent v4.0 (released 07:37Z today) is a regression on this workload
+
+| arm (patched head, scale 1.0, n-max 2) | accepted | trunc | p50 | tok/accepted | acc/h |
+|---|---|---|---|---|---|
+| v3.0 (`a5f6a4c7…`) | **19/24** | 3 | 8.97 s | **5,010** | **149.4** |
+| v4.0 (`2b3c5da5…`) | 16/24 | 3 | 8.00 s | 6,488 | 119.6 |
+
+The loss is concentrated where this suite is analytical: eng05-fresh 2/4 vs 3/4, num-half-even 1/4 vs
+3/4; equal on eng05-fix (4/4), eng06 (1/4), serialize (4/4), longctx (4/4). v4's own claim is about
+live Pi multi-repo SWE runs, which this suite does not measure. Status: **REJECTED for our workload**,
+not "worse in general". n=24 gives 6 v3-only vs 3 v4-only matched outcomes (exact McNemar p=0.51), so
+the honest statement is "no gain demonstrated, at higher token cost", not proof of inferiority.
+
+### N4. LoRA scale: 1.0 > 0.75 > 0.5, and the cost is tokens
+
+Screening arms (12 attempts each, same seeds as the first two reps of the n=24 control):
+
+| scale | accepted | trunc | p50 | tok/accepted |
+|---|---|---|---|---|
+| 1.0 (exp-31 reps 0-1) | **10/12** | 1 | 9.1 s | **5,010** |
+| 0.75 | 7/12 | 4 | 18.4 s | 9,660 |
+| 0.5 | 6/12 | 4 | 20.0 s | 10,450 |
+
+Halving the adapter doubles the token cost and loses the numeric task entirely (num-half-even 0/2 at
+both 0.75 and 0.5 vs 2/2 at 1.0). Recommend scale 1.0; the K2 finding that the *fused* adapter is a
+different object still stands, so this is not the fused-s0.5 arm repeated.
+
+### N5. Basalt (GPU0): effort does not matter at matched budget; budget does
+
+| arm | accepted | trunc | p50 | tok/accepted | acc/h |
+|---|---|---|---|---|---|
+| high / 16384 | **16/24** | 0 | 8.17 s | 8,611 | 203.3 |
+| xhigh / 16384 | **16/24** | 0 | 5.73 s | 8,854 | 188.2 |
+| high / 8192 | 13/24 | 7 | 5.64 s | 7,264 | 251.1 |
+| xhigh / 8192 | 15/24 | 5 | 5.65 s | 6,267 | 310.3 |
+
+high vs xhigh is a tie at 16/24 both, with `high` using fewer tokens; the higher acc/h at 8192 is
+bought with truncated answers (eng06 and eng05-fresh hit the cap), so 16384 stays. Basalt is the
+fastest qualified lane measured (203 acc/h vs 149 on GPU1) and the only configuration that solved the
+independent holdout on every attempt.
+
+### N6. ENG06: the failure is not (only) budget, and not the adapter alone
+
+[[MATRIX]]
+
+### N7. Q8 vs BF16 engram: measured, not inferred from file size
+
+[[Q8]]
+
+### N8. Independent holdout tasks (authored by Codex today, not by the supervisor)
+
+`tools/campaign/suites/eng-analytic.jsonl`: `eng07-numeric` (exact fixed-point statistics,
+nearest-rank percentiles, half-even rounding, population variance, invalid-argument contracts) and
+`eng08-concurrency` (linearization and idempotency defects in a concurrent latest-contribution
+aggregator). Graders carry 56 and 35 assertions with 9 negative controls each and a hang control; the
+self-test proves reference PASS / wrong FAIL across fenced, unfenced, CRLF, multi-block, stdout-spoof,
+syntax-error and timeout inputs.
+
+| lane | eng07 | eng08 | accepted |
+|---|---|---|---|
+| Basalt high/16384 | 4/4 | 4/4 | **8/8** |
+| Basalt xhigh/16384 | 3/4 | 4/4 | 7/8 |
+| GPU1 v3 s1.0 (patched) | [[HOLDOUT_GPU1]] | | |
+
+Independent review (Codex, `reviews/codex-evidence-review-20261209.md`) found a false-PASS path in
+`eng07` — invalid `places` was only exercised on empty input — which is now fixed with non-empty
+controls and a permanent mutation control (`checks/selftest/eng07_places_only_empty.py`); regrading
+tonight's holdout outputs changed no verdict.
+
+### N9. Frozen four-hour endurance
+
+[[ENDURANCE]]
+
+### N10. Recommended configuration
+
+[[ROUTING]]
+
+### N11. Invalidated records and integrity findings
+
+1. **Hidden suites absent from a fresh checkout.** The first exp-31 run and four Basalt arms graded
+   ENG05/ENG06 as `rejected` by infrastructure refusal, not model failure. Restored from
+   `origin/baseline/base-gsq-001` (11/11 files `OK`), graders smoke-tested (28/28, 11/11), records
+   quarantined in `experiments/invalid/`. `report.py` now separates grader refusal from model failure.
+2. **A stale `.sha256.nocache` made the "recompute" path return cached bytes.** The Q8 engram was
+   refused (`hash 3b6a318f… does not match 537fac73…`) although the file is correct: two sidecars
+   carried a wrong digest. `runner.file_sha256(use_cache=False)` now truly bypasses both sidecars.
+3. **Grader digest drift** refused a holdout arm after the grader was edited; the manifest is only
+   authoritative when re-recorded and the self-test re-run, which is what happened.
+
+### N12. Remaining production blockers
+
+[[BLOCKERS]]

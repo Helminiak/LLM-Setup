@@ -1,0 +1,49 @@
+{
+ "spec": {
+  "lane": "basalt-gpu0",
+  "port": 19297,
+  "model": "qwen4-35b-a3b"
+ },
+ "started": "2026-12-09T03:36:56-0500",
+ "summary": {
+  "arm": "probe-basalt-xhigh-b16384-eng06",
+  "effort": "xhigh",
+  "budget": 16384,
+  "repeats": 1,
+  "requests": 1,
+  "errors": 0,
+  "accepted": 0,
+  "attempted_acceptance": 1,
+  "first_pass_rate": 0.0,
+  "truncations": 0,
+  "median_wall_ms": 40845,
+  "completion_tokens": 16306,
+  "reasoning_tokens_est": 11770,
+  "tokens_per_accepted": null,
+  "elapsed_s": 40.9,
+  "accepted_per_hour": 0.0
+ },
+ "rows": [
+  {
+   "id": "eng06-analyser",
+   "ok": true,
+   "wall_ms": 40845,
+   "completion_tokens": 16306,
+   "prompt_tokens": 1646,
+   "reasoning_chars": 47081,
+   "reasoning_tokens_est": 11770,
+   "content_chars": 14387,
+   "decode_tps": 480.4,
+   "finish_reason": "stop",
+   "text_sha256": "d5ca8dc7ab795cbd",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/probe-basalt-xhigh-b16384-eng06/eng06-analyser/rep0",
+   "repeat": 0
+  }
+ ]
+}

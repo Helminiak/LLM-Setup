@@ -1,0 +1,220 @@
+{
+ "arm": "eng06-matrix-none",
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "xhigh",
+  "memory_max": "16G",
+  "suite": "${CAMPAIGN_ROOT}/tools/campaign/suites/eng-core.jsonl",
+  "repeats": 4,
+  "artifacts": {
+   "model": "4177fa7433d4f4d9",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 1,
+  "port": 18997,
+  "id": "exp-31-mtp-patched-v3",
+  "lane": "gpu1",
+  "variable": "MTP head (blk.40) updated to the Dec-7 weights, everything else held constant",
+  "control": "M12 exp-01-pi-v3-s1.0 (unpatched MTP head)",
+  "pre_registered_expectation": "If the new MTP head is a genuine improvement in draft quality, draft acceptance rises and decode t/s rises at equal acceptance. Acceptance itself must not fall below the 17/24 measured with the old head; a fall is evidence the head is mis-targeted for this quant.",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  },
+  "note": "ISTA MTP patch 2026-12-07 applied to a verified separate copy (blk.40, 30 tensors, 486,792,192 B); adapter and sampling identical to exp-01."
+ },
+ "authority": [
+  {
+   "guard_rc": 1,
+   "guard_output": "REFUSED: release record is not sufficient authority\n  - accepted_at is 32.5 h old, beyond the 24.0 h limit\n  - cannot read acceptance securely: results/dual-gpu-ab-2026-12-07/results/POSTRUN-ACCEPTANCE-20261207T195812.json: mode 0o664 is group/world writable",
+   "owner_directive": "results/dual-gpu-ab-2026-12-07/owner-directives/2026-12-09-overnight-model-optimization.md",
+   "owner_directive_sha256": "7fef38b5cb65985d110b1de7d80bebb88f2f965d8a25327799c712a91eef0160",
+   "substitution": "guard refusal recorded and superseded by the owner directive for lane admission; all other preflight checks performed"
+  }
+ ],
+ "unit": "exp-exp-31-mtp-patched-v3-18997",
+ "started": "2026-12-09T04:32:09-0500",
+ "cells": [
+  {
+   "effort": "xhigh",
+   "budget": 16384,
+   "rows": [
+    {
+     "id": "eng06-analyser",
+     "ok": true,
+     "wall_ms": 52261,
+     "completion_tokens": 12388,
+     "prompt_tokens": 1646,
+     "reasoning_chars": 32333,
+     "reasoning_tokens_est": 8083,
+     "content_chars": 13810,
+     "decode_tps": 253.77856450657956,
+     "finish_reason": "stop",
+     "text_sha256": "9538d0222d196acd",
+     "truncated": false,
+     "check_rc": 0,
+     "check_tail": [
+      "",
+      "11/11 assertions passed",
+      "GRADE: 11/11 (required 11)"
+     ],
+     "accepted": true,
+     "workdir": "/tmp/campaign/runs/eng06-none/eng06-analyser/xhigh-16384-rep0",
+     "repeat": 0
+    },
+    {
+     "id": "eng06-analyser",
+     "ok": true,
+     "wall_ms": 47920,
+     "completion_tokens": 13126,
+     "prompt_tokens": 1646,
+     "reasoning_chars": 39966,
+     "reasoning_tokens_est": 9992,
+     "content_chars": 8098,
+     "decode_tps": 274.78250885914514,
+     "finish_reason": "stop",
+     "text_sha256": "02c3193e763169e4",
+     "truncated": false,
+     "check_rc": 1,
+     "check_tail": [
+      "10/11 assertions passed",
+      "GRADE: 10/11 (required 11)",
+      "REFUSED: the hidden suite exited 1; candidate output cannot certify a run"
+     ],
+     "accepted": false,
+     "workdir": "/tmp/campaign/runs/eng06-none/eng06-analyser/xhigh-16384-rep1",
+     "repeat": 1
+    },
+    {
+     "id": "eng06-analyser",
+     "ok": true,
+     "wall_ms": 63025,
+     "completion_tokens": 16384,
+     "prompt_tokens": 1646,
+     "reasoning_chars": 48917,
+     "reasoning_tokens_est": 12229,
+     "content_chars": 10623,
+     "decode_tps": 260.5850488250617,
+     "finish_reason": "length",
+     "text_sha256": "65cbc51da5197155",
+     "truncated": true,
+     "check_rc": 1,
+     "check_tail": [
+      "SyntaxError: invalid syntax",
+      "GRADE: -1/11 (required 11)",
+      "REFUSED: the hidden suite exited 1; candidate output cannot certify a run"
+     ],
+     "accepted": false,
+     "workdir": "/tmp/campaign/runs/eng06-none/eng06-analyser/xhigh-16384-rep2",
+     "repeat": 2
+    },
+    {
+     "id": "eng06-analyser",
+     "ok": true,
+     "wall_ms": 39901,
+     "completion_tokens": 10671,
+     "prompt_tokens": 1646,
+     "reasoning_chars": 24633,
+     "reasoning_tokens_est": 6158,
+     "content_chars": 14181,
+     "decode_tps": 268.64903976474096,
+     "finish_reason": "stop",
+     "text_sha256": "85c4809ec6324330",
+     "truncated": false,
+     "check_rc": 0,
+     "check_tail": [
+      "",
+      "11/11 assertions passed",
+      "GRADE: 11/11 (required 11)"
+     ],
+     "accepted": true,
+     "workdir": "/tmp/campaign/runs/eng06-none/eng06-analyser/xhigh-16384-rep3",
+     "repeat": 3
+    }
+   ],
+   "accepted": 2,
+   "attempts": 4,
+   "length_finishes": 1,
+   "completion_tokens": 52569
+  },
+  {
+   "effort": "high",
+   "budget": 32768,
+   "rows": [
+    {
+     "id": "eng06-analyser",
+     "ok": true,
+     "wall_ms": 38436,
+     "completion_tokens": 10460,
+     "prompt_tokens": 1645,
+     "reasoning_chars": 24903,
+     "reasoning_tokens_est": 6226,
+     "content_chars": 14115,
+     "decode_tps": 275.0855233501424,
+     "finish_reason": "stop",
+     "text_sha256": "421282e8b08aef3e",
+     "truncated": false,
+     "check_rc": 0,
+     "check_tail": [
+      "",
+      "11/11 assertions passed",
+      "GRADE: 11/11 (required 11)"
+     ],
+     "accepted": true,
+     "workdir": "/tmp/campaign/runs/eng06-none/eng06-analyser/high-32768-rep0",
+     "repeat": 0
+    },
+    {
+     "id": "eng06-analyser",
+     "ok": true,
+     "wall_ms": 38591,
+     "completion_tokens": 9954,
+     "prompt_tokens": 1645,
+     "reasoning_chars": 22338,
+     "reasoning_tokens_est": 5584,
+     "content_chars": 16120,
+     "decode_tps": 258.8638231942142,
+     "finish_reason": "stop",
+     "text_sha256": "910a7a9fbe781df2",
+     "truncated": false,
+     "check_rc": 0,
+     "check_tail": [
+      "",
+      "11/11 assertions passed",
+      "GRADE: 11/11 (required 11)"
+     ],
+     "accepted": true,
+     "workdir": "/tmp/campaign/runs/eng06-none/eng06-analyser/high-32768-rep1",
+     "repeat": 1
+    }
+   ],
+   "accepted": 2,
+   "attempts": 2,
+   "length_finishes": 0,
+   "completion_tokens": 20414
+  }
+ ],
+ "lane_identity": [
+  "exp-local"
+ ],
+ "finished": "2026-12-09T04:37:55-0500"
+}
