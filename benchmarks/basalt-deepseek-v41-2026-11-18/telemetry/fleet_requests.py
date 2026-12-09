@@ -77,7 +77,7 @@ class RequestTracker:
         with self.lock:
             self.db.close()
 
-    def _complete(self, key, slot, now, outcome="completed"):
+    def _complete(self, key, slot, now, outcome="completed", final_count=None):
         old = self.db.execute("""
           SELECT task,last_count,observed_tokens,observed_decode_s,saw_zero,native_decode_s
           FROM request_active WHERE host=? AND device=? AND lane=? AND model=? AND config=?
@@ -86,7 +86,10 @@ class RequestTracker:
         if old is None:
             return
         task, count, observed, duration, saw_zero, native = old
-        generated = count if saw_zero and count is not None else None
+        # A running-slot counter may omit final tokens. Only a confirmed final
+        # counter from the idle sample can be an exact request total.
+        generated = final_count if (saw_zero and type(final_count) is int and
+                                    count is not None and final_count >= count) else None
         if native is not None and generated is not None:
             basis, decode_s, rate = "native", native, generated / native
         elif duration > 0 and observed > 0:
@@ -125,7 +128,7 @@ class RequestTracker:
                 """, (*key, slot)).fetchone()
                 if old and (state in ("idle", "error") or task != old[0]):
                     outcome = "failed" if state == "error" else "completed" if state == "idle" else "unconfirmed"
-                    self._complete(key, slot, now, outcome)
+                    self._complete(key, slot, now, outcome, count if state == "idle" else None)
                     old = None
                 if state in ("idle", "error") or task is None:
                     continue

@@ -10,6 +10,9 @@ PATH = pathlib.Path(__file__).with_name("fleet-reality.py")
 spec = importlib.util.spec_from_file_location("fleet_reality", PATH)
 reality = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reality)
+mini_spec = importlib.util.spec_from_file_location("fleet_mini_probe", PATH.with_name("fleet-mini-probe.py"))
+mini = importlib.util.module_from_spec(mini_spec)
+mini_spec.loader.exec_module(mini)
 
 
 class CandidateTests(unittest.TestCase):
@@ -38,6 +41,31 @@ class CandidateTests(unittest.TestCase):
         with patch.object(reality, "ancestors", return_value=[10]):
             attributed = reality.attribute_gpu(infos, {11: {0: 23000}})
         self.assertEqual(attributed, {10: {0: 23000}})
+
+    def test_mini_identity_scan_cached_until_pid_changes(self):
+        mini.ALLOCATION.clear()
+        pid = ["123"]
+        calls = []
+        def output(command, **_kwargs):
+            calls.append(command[0])
+            if command[0] == "netstat":
+                return f"TCP 127.0.0.1:5800 0.0.0.0:0 LISTENING {pid[0]}\n"
+            if command[0] == "nvidia-smi" and any(x.startswith("--query-compute-apps") for x in command):
+                return f"{pid[0]}, UUID-1\n"
+            if command[0] == "nvidia-smi":
+                return "0, UUID-1\n"
+            return f"llama-server --model C:/models/model-{pid[0]}.gguf --port 5800"
+        with patch.object(mini.time, "monotonic", side_effect=[100, 104, 108]), patch.object(
+            mini.subprocess, "check_output", side_effect=output
+        ):
+            first = mini.allocation(5800)
+            second = mini.allocation(5800)
+            pid[0] = "456"
+            third = mini.allocation(5800)
+        self.assertEqual(first[2], "C:/models/model-123.gguf")
+        self.assertEqual(second[2], first[2])
+        self.assertEqual(third[2], "C:/models/model-456.gguf")
+        self.assertEqual(calls.count("powershell"), 2)
 
     def test_old_model_history_survives_unload_and_stale_host(self):
         reality.TREND.clear()

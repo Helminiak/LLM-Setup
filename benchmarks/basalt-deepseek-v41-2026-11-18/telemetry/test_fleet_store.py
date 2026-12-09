@@ -1,6 +1,7 @@
 """Storage invariants; all tests use a disposable database."""
 import tempfile
 import unittest
+import sqlite3
 from pathlib import Path
 
 from fleet_store import FleetStore
@@ -76,6 +77,52 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(s["engineering_output_tokens"], 4)
         self.assertAlmostEqual(s["coverage"], 2 / 3)
         self.assertTrue(s["incomplete_data"])
+
+    def test_device_change_does_not_collide_in_rollup(self):
+        self.store.ingest([sample(1000, device="GPU-old"),
+                           sample(1001, device="GPU-new")])
+        self.store.compact(now=1200)
+        self.assertEqual(len(self.store.history(960, 1020, 60)), 2)
+
+    def test_same_lane_device_flip_in_one_second_counts_one_rate(self):
+        self.store.ingest([sample(1000.1, device="GPU-old", rate=10, tokens=4),
+                           sample(1000.8, device="GPU-new", rate=20, tokens=5)])
+        row = self.store.db.execute("SELECT device,tps,token_count FROM second_lane").fetchone()
+        self.assertEqual(row, ("GPU-new", 20, 9))
+        summary = self.store.summary(1000, 1001, now=1000.9)
+        self.assertEqual(summary["peak_aligned_tps"], 20)
+        self.assertEqual(summary["output_tokens"], 9)
+
+    def test_old_rollup_key_migrates_without_losing_rows(self):
+        self.store.close()
+        self.path.unlink()
+        db = sqlite3.connect(self.path)
+        db.execute("""CREATE TABLE rollup (
+          resolution INTEGER NOT NULL,bucket INTEGER NOT NULL,
+          host TEXT NOT NULL,device TEXT NOT NULL,lane TEXT NOT NULL,
+          model TEXT NOT NULL,config TEXT NOT NULL,session TEXT NOT NULL,
+          role TEXT NOT NULL,samples INTEGER NOT NULL,valid_samples INTEGER NOT NULL,
+          token_count INTEGER,tps_sum REAL NOT NULL,tps_peak REAL,
+          PRIMARY KEY(resolution,bucket,lane,model,config,session)) WITHOUT ROWID""")
+        db.execute("INSERT INTO rollup VALUES (60,16,'h','GPU-old','l','m','c','s','engineering',1,1,4,10,10)")
+        db.commit()
+        db.close()
+        self.store = FleetStore(self.path)
+        self.assertEqual(self.store.history(960, 1020, 60)[0]["device"], "GPU-old")
+        self.store.ingest([sample(1060,device="GPU-new")])
+        self.store.compact(now=1200)
+        self.assertEqual(self.store.history(960, 1020, 60)[0]["device"], "GPU-old")
+        self.assertEqual(self.store.history(1020, 1080, 60)[0]["device"], "GPU-new")
+
+    def test_unknown_queue_and_historical_gap_remain_incomplete(self):
+        row = sample(1000)
+        row["queued_requests"] = None
+        self.store.ingest([row])
+        configured = {("5090fe", "GPU-uuid-0", "gpu0")}
+        result = self.store.summary(999, 1002, now=1000, configured_lanes=configured)
+        self.assertIsNone(result["queued_requests"])
+        self.assertAlmostEqual(result["window_coverage"], 1/3)
+        self.assertTrue(result["incomplete_data"])
 
     def test_rollup_idempotence_and_retention(self):
         self.store.ingest([sample(1000), sample(1001)])

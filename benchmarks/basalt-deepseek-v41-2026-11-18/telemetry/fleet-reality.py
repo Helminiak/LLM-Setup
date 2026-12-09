@@ -4,7 +4,7 @@ injects one extra sidebar tab, and serves /_reality/ (what is really running on 
 Read-only: never starts/stops anything."""
 import json, os, re, subprocess, sys, time, http.client, hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import base64, math, select, socket, threading
+import math, select, socket, threading
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,8 +26,10 @@ def proc_info(pid):
     try:
         args = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
         args = [a.decode(errors="replace") for a in args if a]
-        cg = open(f"/proc/{pid}/cgroup").read().strip().split("/")[-1]
-        ppid = int(re.search(r"PPid:\s+(\d+)", open(f"/proc/{pid}/status").read()).group(1))
+        cgpath = open(f"/proc/{pid}/cgroup").read().strip().split("::")[-1]
+        cg = cgpath.split("/")[-1]
+        proc_status = open(f"/proc/{pid}/status").read()
+        ppid = int(re.search(r"PPid:\s+(\d+)", proc_status).group(1))
         started = os.stat(f"/proc/{pid}").st_mtime
     except Exception:
         return None
@@ -38,6 +40,9 @@ def proc_info(pid):
         return None
     model_file = opt("-m", "--model")
     port = int(opt("--port") or 0) or None
+    context = opt("-c", "--ctx-size", "--max-context")
+    alias = opt("--alias", "-a")
+    config_data = None
     # Basalt's HTTP wrapper owns the listener; its GPU child owns the allocation.
     config_path = opt("--config") if "serve.server" in args else None
     if config_path:
@@ -47,17 +52,51 @@ def proc_info(pid):
             models = config_data.get("models", [])
             if len(models) == 1 and isinstance(models[0], dict):
                 model_file = models[0].get("model") or model_file
+                context = models[0].get("max-context") or context
+                alias = models[0].get("alias") or alias
         except (OSError, ValueError, TypeError):
             pass
     adapters = []
     for flag in ("--lora", "--lora-scaled"):
         adapters.extend(os.path.basename(args[j + 1]) for j, arg in enumerate(args[:-1]) if arg == flag)
     config = {"model": model_file, "adapters": adapters,
-              "context": opt("-c", "--ctx-size"), "engine": os.path.basename(args[0])}
+              "context": context, "engine": os.path.basename(args[0]),
+              "runtime": {flag: opt(flag) for flag in (
+                  "--ple", "--mmproj", "--spec", "--spec-type", "--spec-draft-n-max",
+                  "--cache-type-k", "--cache-type-v", "--device", "--gpu", "--gpu-layers",
+                  "--batch-size", "--ubatch-size", "--parallel", "--max-running", "--kv")}}
+    if config_data is not None:
+        config["basalt_config_sha256"] = hashlib.sha256(
+            json.dumps(config_data, sort_keys=True).encode()).hexdigest()
     fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:16]
+    quantization = next((q for q in ("NVFP4", "IQ3_S", "PQ2_0", "Q4_K_M", "Q5_K_M", "Q8_0")
+                         if model_file and q.lower() in os.path.basename(model_file).lower()), None)
+    rss = re.search(r"VmRSS:\s+(\d+)", proc_status)
+    group = Path("/sys/fs/cgroup") / cgpath.lstrip("/")
+    def group_value(name):
+        try:
+            value = (group / name).read_text().strip()
+            return int(value) if value.isdecimal() else None
+        except OSError:
+            return None
+    try:
+        events = dict(line.split() for line in (group / "memory.events").read_text().splitlines())
+    except OSError:
+        events = {}
+    group_current = group_value("memory.current")
+    group_peak = group_value("memory.peak")
+    group_limit = group_value("memory.max")
     return {"pid": pid, "ppid": ppid, "unit": cg if cg.endswith(".service") else None,
-            "model_file": model_file, "alias": opt("--alias", "-a"),
-            "adapters": adapters, "context": config["context"], "fingerprint": fingerprint,
+            "cgroup": cg,
+            "memory_mib": round(int(rss.group(1))/1024, 1) if rss else None,
+            "cgroup_memory_mib": round(group_current/1048576, 1) if group_current is not None else None,
+            "cgroup_peak_mib": round(group_peak/1048576, 1) if group_peak is not None else None,
+            "cgroup_limit_mib": round(group_limit/1048576, 1) if group_limit is not None else None,
+            "cgroup_oom_events": int(events.get("oom", 0)),
+            "cgroup_oom_kills": int(events.get("oom_kill", 0)),
+            "model_file": model_file, "alias": alias,
+            "adapters": adapters, "context": config["context"], "quantization": quantization,
+            "fingerprint": fingerprint,
             "port": port, "cpu_only": opt("--device") == "none" or opt("-ngl", "--n-gpu-layers") == "0",
             "since": started}
 
@@ -73,6 +112,30 @@ def _cmdline(pid):
         return [a.decode(errors="replace") for a in open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0") if a]
     except Exception:
         return []
+
+HOST_CPU_LAST = None
+HOST_RESOURCES = {}
+
+def local_host_resources():
+    global HOST_CPU_LAST
+    try:
+        cpu = [int(x) for x in Path("/proc/stat").read_text().splitlines()[0].split()[1:]]
+        total, idle = sum(cpu), cpu[3] + cpu[4]
+        usage = None
+        if HOST_CPU_LAST and total > HOST_CPU_LAST[0]:
+            usage = round(100 * (1 - (idle-HOST_CPU_LAST[1])/(total-HOST_CPU_LAST[0])), 1)
+        HOST_CPU_LAST = total, idle
+        mem = {key: int(value.split()[0]) for key,value in
+               (line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines())}
+        disk = os.statvfs(os.path.expanduser("~"))
+        used = 100 * (1 - disk.f_bavail/disk.f_blocks) if disk.f_blocks else None
+        return {"cpu_util": usage, "memory_total_mib": round(mem["MemTotal"]/1024, 1),
+                "memory_available_mib": round(mem["MemAvailable"]/1024, 1),
+                "swap_used_mib": round((mem["SwapTotal"]-mem["SwapFree"])/1024, 1),
+                "storage_used_pct": round(used, 1) if used is not None else None,
+                "uptime_s": int(float(Path("/proc/uptime").read_text().split()[0]))}
+    except (OSError, ValueError, KeyError, IndexError):
+        return {}
 
 def is_basalt_server(pid):
     # BASALT serve process: python3 running serve.server with the engine binary (bin/basalt).
@@ -113,14 +176,17 @@ def attribute_gpu(server_infos, gpu_by_pid):
 def status():
     gpus = []
     uuid2idx = {}
-    for line in run(["nvidia-smi", "--query-gpu=index,uuid,name,memory.used,memory.total,utilization.gpu,power.draw,power.limit,temperature.gpu",
+    for line in run(["nvidia-smi", "--query-gpu=index,uuid,name,memory.used,memory.free,memory.total,utilization.gpu,utilization.memory,power.draw,power.limit,temperature.gpu,clocks.current.graphics,clocks.current.memory,pcie.link.gen.current,pcie.link.width.current",
                      "--format=csv,noheader,nounits"]).strip().splitlines():
         p = [x.strip() for x in line.split(",")]
-        if len(p) >= 9:
+        if len(p) >= 15:
             uuid2idx[p[1]] = int(p[0])
             fl = lambda v: round(float(v), 1) if re.match(r"^[0-9.]+$", v) else None
-            gpus.append({"index": int(p[0]), "uuid": p[1], "name": p[2], "used_mib": int(p[3]), "total_mib": int(p[4]), "util": int(p[5]),
-                         "power_w": fl(p[6]), "power_limit_w": fl(p[7]), "temp_c": fl(p[8])})
+            gpus.append({"index": int(p[0]), "uuid": p[1], "name": p[2], "used_mib": int(p[3]),
+                         "free_mib": int(p[4]), "total_mib": int(p[5]), "util": int(p[6]),
+                         "memory_util": fl(p[7]), "power_w": fl(p[8]), "power_limit_w": fl(p[9]),
+                         "temp_c": fl(p[10]), "core_clock_mhz": fl(p[11]), "memory_clock_mhz": fl(p[12]),
+                         "pcie_gen": fl(p[13]), "pcie_width": fl(p[14])})
     gpu_mem = {}
     for line in run(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid,used_memory", "--format=csv,noheader,nounits"]).strip().splitlines():
         p = [x.strip() for x in line.split(",")]
@@ -141,7 +207,26 @@ def status():
         i = proc_info(int(pid))
         if i:
             infos[i["pid"]] = i
+    for pid, info in infos.items():
+        if info.get("port") or info.get("memory_mib") is None:
+            continue
+        owner = next((a for a in ancestors(pid) if a in infos and infos[a].get("port")), None)
+        if owner is not None and infos[owner].get("memory_mib") is not None:
+            infos[owner]["memory_mib"] += info["memory_mib"]
     attributed = attribute_gpu(infos, gpu_mem)
+    for gpu in gpus:
+        idx = gpu["index"]
+        gpu["compute_processes"] = []
+        for compute_pid, allocations in gpu_mem.items():
+            if idx not in allocations:
+                continue
+            owner = next((a for a in [compute_pid] + ancestors(compute_pid)
+                          if a in infos and infos[a].get("port")), None)
+            server = infos.get(owner) if owner is not None else None
+            gpu["compute_processes"].append({"pid": compute_pid,
+                                              "used_mib": allocations[idx],
+                                              "server_pid": owner,
+                                              "model": os.path.basename(server["model_file"] or "") if server else None})
     for pid, i in infos.items():
         basalt = is_basalt_server(pid)
         managed = swap_pid in ancestors(pid) if swap_pid else False
@@ -159,7 +244,8 @@ def status():
     except (OSError, ValueError, http.client.HTTPException):
         running = None
     gpu_users = sum(1 for s in servers if s["gpu_mib"])
-    return {"time": time.time(), "gpus": gpus, "servers": servers, "llama_swap_running": running,
+    return {"time": time.time(), "gpus": gpus, "servers": servers,
+            "host_resources": local_host_resources(), "llama_swap_running": running,
             "summary": f"{gpu_users} model server(s) on GPU; llama-swap reports {0 if running is None else len(running)} running"}
 
 # No polling goes through llama-swap's model-selecting proxy.
@@ -168,6 +254,7 @@ STALE = 2.5
 INTERVAL = 0.4
 LOCK = threading.Lock()
 SNAPSHOTS = {}
+KNOWN_DEVICE = {}
 HOSTS = {
     "5090fe": ("5090FE", "RTX 5090 GPU 0 / GPU 1"),
     "mini-pc": ("MINI-PC", "GTX 1080 Ti"),
@@ -203,7 +290,8 @@ def rate_label(rate, state):
 def record_trend(host, health, models, gpus, now):
     if health != "online":
         return
-    with TREND_LOCK:
+    if STORE is None:
+      with TREND_LOCK:
         series = TREND.setdefault(host, {})
         seen = set()
         for m in models:
@@ -368,6 +456,9 @@ def normalize_slot(row):
     count = row.get("generated")
     if type(count) is int and count >= 0:
         reduced["generated"] = count
+    duration = row.get("decode_duration_s")
+    if isinstance(duration, (int, float)) and not isinstance(duration, bool) and math.isfinite(duration) and duration > 0:
+        reduced["decode_duration_s"] = duration
     tokens = row.get("next_token")
     if isinstance(tokens, list) and tokens and isinstance(tokens[0], dict):
         reduced["next_token"] = [{"n_decoded": tokens[0].get("n_decoded")}]
@@ -396,6 +487,7 @@ def row_for_swap(model, gpu, headers=None):
 
 def local_sample():
     metadata = status()
+    HOST_RESOURCES["5090fe"] = metadata.pop("host_resources", {})
     runtimes = metadata.pop("llama_swap_running")
     by_port = {s["port"]:s for s in metadata.pop("servers") if s["port"]}
     rows = []
@@ -413,8 +505,12 @@ def local_sample():
             row.update(model=server.get("model_identity") or runtime["model"],
                        alias=runtime["model"], backend=server["backend"],
                        model_file=server["model_file"], adapters=server["adapters"],
-                       context=server["context"], fingerprint=server["fingerprint"],
-                       gpu_mib=server["gpu_mib"], pid=server["pid"], port=server["port"])
+                       context_window=server["context"], quantization=server["quantization"],
+                       fingerprint=server["fingerprint"],
+                       gpu_mib=server["gpu_mib"], pid=server["pid"], port=server["port"],
+                       memory_mib=server["memory_mib"], cgroup_memory_mib=server["cgroup_memory_mib"],
+                       cgroup_peak_mib=server["cgroup_peak_mib"], cgroup_limit_mib=server["cgroup_limit_mib"],
+                       cgroup_oom_events=server["cgroup_oom_events"], cgroup_oom_kills=server["cgroup_oom_kills"])
         rows.append(row)
     for port, server in by_port.items():
         if server["managed_by_llama_swap"]:
@@ -425,8 +521,15 @@ def local_sample():
                      "model": server.get("model_identity") or server["alias"] or f"port {port}",
                      "alias": server["alias"], "backend": server["backend"],
                      "model_file": server["model_file"], "adapters": server["adapters"],
-                     "context": server["context"], "fingerprint": server["fingerprint"],
+                     "context_window": server["context"], "quantization": server["quantization"],
+                     "fingerprint": server["fingerprint"],
                      "gpu_mib": server["gpu_mib"], "pid": server["pid"], "port": server["port"],
+                     "memory_mib": server["memory_mib"],
+                     "cgroup_memory_mib": server["cgroup_memory_mib"],
+                     "cgroup_peak_mib": server["cgroup_peak_mib"],
+                     "cgroup_limit_mib": server["cgroup_limit_mib"],
+                     "cgroup_oom_events": server["cgroup_oom_events"],
+                     "cgroup_oom_kills": server["cgroup_oom_kills"],
                      "allocation": allocation(server), "slots": slots, "state": state,
                      "managed": False})
     return "online" if runtimes is not None else "unavailable", rows, metadata["gpus"]
@@ -472,6 +575,7 @@ def publish(host, sample, oldest=None):
     wall_now = time.time()
     health, rows, gpus = sample
     storage_rows = []
+    request_jobs = []
     with LOCK:
         previous = SNAPSHOTS.get(host)
         history = previous["counters"] if previous and 0 <= now - previous["at"] <= STALE else {}
@@ -497,28 +601,19 @@ def publish(host, sample, oldest=None):
             row["rate_label"] = rate_label(rate, row["state"])
             row["telemetry_at"] = wall_now
             row["config_fingerprint"] = row.get("fingerprint") or "unknown"
-            row["device"] = physical_device(host, row)
+            device = physical_device(host, row)
+            if device == "unattributed" and (host, identity) in KNOWN_DEVICE:
+                device = KNOWN_DEVICE[(host, identity)]
+                row["attribution_stale"] = True
+            elif device != "unattributed":
+                KNOWN_DEVICE[(host, identity)] = device
+            row["device"] = device
             row["active_requests"] = active_requests
             lane = f"{host}:{row.get('port') or row.get('alias') or row['device']}"
             if REQUESTS is not None:
-                try:
-                    REQUESTS.observe(host, row["device"], lane, row["model"],
-                                     row["config_fingerprint"], str(identity), slots, wall_now)
-                    last = REQUESTS.latest_config(host, row["device"], lane, row["model"],
-                                                  row["config_fingerprint"])
-                    counts = REQUESTS.counts(host, row["device"], lane, row["model"],
-                                             row["config_fingerprint"], str(identity))
-                    row["requests_completed"] = counts["completed"]
-                    row["requests_failed"] = counts["failed"]
-                    if last:
-                        row["last_run_average_tps"] = last["last_run_average_tps"]
-                        row["last_run_basis"] = last["basis"]
-                        row["last_active_at"] = last["last_active"]
-                        row["generated_tokens"] = last["generated_tokens"]
-                    if delta is not None and delta > 0:
-                        row["last_active_at"] = wall_now
-                except Exception:
-                    pass
+                request_jobs.append(((host, row["device"], lane, row["model"],
+                                      row["config_fingerprint"], str(identity)), slots,
+                                     identity, delta))
             models.append({**row, "id": identity, "rate": rate})
             storage_rows.append({"host": host, "device": row["device"], "lane": lane,
                                  "model": row["model"], "config": row["config_fingerprint"],
@@ -529,6 +624,10 @@ def publish(host, sample, oldest=None):
                                  "queued_requests": None})
         SNAPSHOTS[host] = {"at": oldest if oldest is not None else now,
                            "health": health, "models": models, "gpus": gpus, "counters": counters}
+        live_ids = {m["id"] for m in models}
+        for key in list(KNOWN_DEVICE):
+            if key[0] == host and key[1] not in live_ids:
+                del KNOWN_DEVICE[key]
         record_trend(host, health, models, gpus, wall_now)
     if STORE is not None and storage_rows:
         global STORAGE_ERROR
@@ -537,6 +636,28 @@ def publish(host, sample, oldest=None):
             STORAGE_ERROR = None
         except Exception as error:
             STORAGE_ERROR = type(error).__name__
+    for key, slots, identity, delta in request_jobs:
+        try:
+            REQUESTS.observe(*key, slots, wall_now)
+            last = REQUESTS.latest_config(*key[:5])
+            counts = REQUESTS.counts(*key)
+            with LOCK:
+                snap = SNAPSHOTS.get(host)
+                model = next((m for m in snap["models"] if m["id"] == identity), None) if snap else None
+                if model is None:
+                    continue
+                model["requests_completed"] = counts["completed"]
+                model["requests_failed"] = counts["failed"]
+                if last:
+                    model["last_run_average_tps"] = last["last_run_average_tps"]
+                    model["last_run_basis"] = last["basis"]
+                    model["last_active_at"] = last["last_active"]
+                    model["generated_tokens"] = last["generated_tokens"]
+                    model["observed_tokens"] = last["observed_tokens"]
+                if delta is not None and delta > 0:
+                    model["last_active_at"] = wall_now
+        except Exception:
+            continue
 
 
 def poll(host, sample):
@@ -548,7 +669,10 @@ def poll(host, sample):
             result = ("offline", [], [])
         except Exception:
             result = ("unavailable", [], [])
-        publish(host, result, start)
+        try:
+            publish(host, result, start)
+        except Exception:
+            publish(host, ("unavailable", [], []), start)
         time.sleep(max(0.05, INTERVAL - (time.monotonic() - start)))
 
 
@@ -570,15 +694,18 @@ def poll_mini():
         try:
             machine = registry_machine("mini-pc")
             probe = Path(__file__).with_name("fleet-mini-probe.py").read_bytes()
-            blob = base64.b64encode(probe).decode("ascii")
             cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
                    "-o", "ServerAliveInterval=2", "-o", "ServerAliveCountMax=2",
                    "-o", f"HostName={machine['fqdn']}", "herdr-mini-pc",
-                   f"""python -c "exec(__import__('base64').b64decode('{blob}'))" """]
-            with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
+                   "python -u -"]
+            with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL) as proc:
+                proc.stdin.write(probe)
+                proc.stdin.close()
                 buffer = b""
+                first_sample = True
                 try:
-                    while select.select([proc.stdout], [], [], STALE)[0]:
+                    while select.select([proc.stdout], [], [], 6.0 if first_sample else STALE)[0]:
                         chunk = os.read(proc.stdout.fileno(), 16384)
                         received = time.monotonic()
                         if not chunk:
@@ -590,12 +717,15 @@ def poll_mini():
                         buffer = lines.pop()
                         if lines:
                             duration, captured_at, result = json.loads(lines[-1])
+                            first_sample = False
                             delay = time.time() - captured_at
-                            if (not math.isfinite(duration) or not 0 <= duration <= STALE or
-                                    not math.isfinite(delay) or not -0.5 <= delay <= STALE):
+                            # Discovery may include a slow Windows CIM identity scan;
+                            # slot counters are read last, immediately before capture.
+                            if (not math.isfinite(duration) or not 0 <= duration <= 6 or
+                                    not math.isfinite(delay) or not -3 <= delay <= 6):
                                 publish("mini-pc", ("unavailable", [], []))
                                 continue
-                            publish("mini-pc", result, received - duration - max(delay, 0))
+                            publish("mini-pc", result, received - min(duration, 0.65) - max(delay, 0))
                 finally:
                     if proc.poll() is None:
                         proc.kill()
@@ -627,20 +757,31 @@ def fleet_payload(window=300):
                           "health": snap["health"] if fresh else "unavailable",
                           "models": snap["models"] if fresh else [],
                           "gpus": gpus,
-                          "trend": trend_snapshot(key, wall_now, fresh)})
+                          "trend": trend_snapshot(key, wall_now, fresh) if STORE is None
+                                   else {"models": {}, "stale": not fresh},
+                          **(HOST_RESOURCES.get(key, {}) if fresh else {})})
     summary = {}
     combined = []
     if STORE is not None:
         rows = STORE.history(wall_now-window, wall_now+0.001, resolution)
         series = {}
         aligned = {}
+        model_window = {}
         for item in rows:
             host = item["host"]
+            model_key = (host, item["model"], item["config"])
+            window_stat = model_window.setdefault(model_key, {"tokens": 0, "known": False, "peak": None})
             key = "/".join((item["lane"], item["model"], item["config"], item["session"]))
             ts = item["ts_ms"]/1000 if resolution == 0 else item["bucket"]*resolution
             rate = item["tps"] if resolution == 0 else (
                 item["tps_sum"]/item["valid_samples"] if item["valid_samples"] else None)
             state = item.get("state", "historical")
+            token_delta = item.get("output_delta") if resolution == 0 else item.get("token_count")
+            if token_delta is not None:
+                window_stat["tokens"] += token_delta
+                window_stat["known"] = True
+            if rate is not None:
+                window_stat["peak"] = max(window_stat["peak"] or 0, rate)
             series.setdefault(host, {}).setdefault(key, {"name": item["model"], "device": item["device"],
                                                        "bucket_seconds": resolution or 1,
                                                        "points": []})["points"].append([ts, rate, state])
@@ -650,6 +791,12 @@ def fleet_payload(window=300):
         for host in hosts:
             host["trend"] = {"models": series.get(host["key"], {}),
                              "stale": host["health"] != "online"}
+            for model in host["models"]:
+                stat = model_window.get((host["key"], model["model"], model.get("config_fingerprint", "unknown")))
+                if stat:
+                    model["rolling_average_tps"] = stat["tokens"]/window if stat["known"] else None
+                    model["rolling_basis"] = "effective wall interval" if stat["known"] else None
+                    model["peak_tps"] = stat["peak"]
         combined = [[ts, round(sum(lanes.values()), 2)] for ts, lanes in sorted(aligned.items())]
         configured_devices = (("5090fe", "RTX 5090 GPU 0"), ("5090fe", "RTX 5090 GPU 1"),
                               ("mini-pc", "GTX 1080 Ti"), ("mac-air", "Metal"))
@@ -674,7 +821,7 @@ def fleet_payload(window=300):
                    "active_workers": active_workers, "configured_workers": 4,
                    "loaded_models": loaded_models,
                    "active_requests": measured["active_requests"],
-                   "queued_requests": measured["queued_requests"],
+                   "queued_requests": None,
                    "reporting_hosts": known_hosts, "configured_hosts": len(HOSTS),
                    "coverage": measured["coverage"],
                    "incomplete_data": measured["incomplete_data"],
