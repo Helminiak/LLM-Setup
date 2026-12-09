@@ -529,3 +529,25 @@ Three things this establishes, and one it exposes:
   margin) is not a nicety on GPU0 - it is the only protection that lane has, and the window's zero
   rejections are the evidence that it holds at this prompt size. It is still approximate, and a
   context-boundary test on GPU0 should be run deliberately rather than inferred from load traffic.
+
+## 19. Exact counting is available on both engines — queued, not applied
+
+The telemetry above says GPU0 counts approximately because `/input_tokens` 404s on Basalt. Probing the two
+engines directly (one request each, read-only):
+
+    19297 (Basalt)   POST /apply-template -> 200   POST /tokenize -> 200
+    18999 (llama.cpp) POST /apply-template -> 200   POST /tokenize -> 200
+
+and the applied template already contains the engine's own preamble:
+
+    {"prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>us…
+
+So an exact count is two calls, on both lanes: `/apply-template(messages, tools)` for the serialised
+prompt as the engine will actually build it, then `/tokenize` on that string. That removes the estimator
+entirely - including the 23.6 % tool-heavy error this session measured - and it covers template expansion,
+the reasoning-effort preamble and tool schemas by construction rather than by margin.
+
+**Not applied.** The directive freezes the guard implementation for the endurance interval, and this is a
+change to the request path. It is queued for the first authorized window after 20:27 UTC, with the margin
+kept as a fallback when either call fails (a 5xx or timeout must degrade to the current estimate and say
+so in the metric, never to a blind forward).
