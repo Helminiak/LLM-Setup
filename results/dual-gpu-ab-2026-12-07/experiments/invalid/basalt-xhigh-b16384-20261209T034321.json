@@ -1,0 +1,290 @@
+{
+ "spec": {
+  "lane": "basalt-gpu0",
+  "port": 19297,
+  "model": "qwen4-35b-a3b"
+ },
+ "started": "2026-12-09T03:43:21-0500",
+ "summary": {
+  "arm": "basalt-xhigh-b16384",
+  "effort": "xhigh",
+  "budget": 16384,
+  "repeats": 2,
+  "requests": 12,
+  "errors": 0,
+  "accepted": 4,
+  "attempted_acceptance": 12,
+  "first_pass_rate": 0.3333,
+  "truncations": 0,
+  "median_wall_ms": 7452,
+  "completion_tokens": 64083,
+  "reasoning_tokens_est": 48710,
+  "tokens_per_accepted": 16020.8,
+  "elapsed_s": 138.6,
+  "accepted_per_hour": 103.89
+ },
+ "rows": [
+  {
+   "id": "eng05-fix",
+   "ok": true,
+   "wall_ms": 3517,
+   "completion_tokens": 928,
+   "prompt_tokens": 891,
+   "reasoning_chars": 1676,
+   "reasoning_tokens_est": 419,
+   "content_chars": 1736,
+   "decode_tps": 706.9,
+   "finish_reason": "stop",
+   "text_sha256": "7a1ff011758cdd34",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/eng05-fix/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "eng05-fresh",
+   "ok": true,
+   "wall_ms": 9734,
+   "completion_tokens": 4765,
+   "prompt_tokens": 493,
+   "reasoning_chars": 15554,
+   "reasoning_tokens_est": 3888,
+   "content_chars": 1871,
+   "decode_tps": 545.7,
+   "finish_reason": "stop",
+   "text_sha256": "04988859f8a79a97",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/eng05-fresh/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "eng06-analyser",
+   "ok": true,
+   "wall_ms": 31087,
+   "completion_tokens": 16306,
+   "prompt_tokens": 1646,
+   "reasoning_chars": 47081,
+   "reasoning_tokens_est": 11770,
+   "content_chars": 14387,
+   "decode_tps": 562.6,
+   "finish_reason": "stop",
+   "text_sha256": "d5ca8dc7ab795cbd",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/eng06-analyser/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "num-half-even",
+   "ok": true,
+   "wall_ms": 14196,
+   "completion_tokens": 7649,
+   "prompt_tokens": 93,
+   "reasoning_chars": 21756,
+   "reasoning_tokens_est": 5439,
+   "content_chars": 1724,
+   "decode_tps": 570.6,
+   "finish_reason": "stop",
+   "text_sha256": "338fd5c8af799e1d",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "round_half_even(-2.5, 0) -> '-2' want '-2' ok",
+    "round_half_even(0.0, 2) -> '0.00' want '0.00' ok",
+    "RESULT: 6/8"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/num-half-even/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "serialize-contract",
+   "ok": true,
+   "wall_ms": 7450,
+   "completion_tokens": 3396,
+   "prompt_tokens": 105,
+   "reasoning_chars": 12352,
+   "reasoning_tokens_est": 3088,
+   "content_chars": 2021,
+   "decode_tps": 511.2,
+   "finish_reason": "stop",
+   "text_sha256": "63e15da21ce4cc7f",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "canonical([]) -> '[]' want '[]' ok",
+    "underscore key rejected ok",
+    "RESULT: 5/5"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/serialize-contract/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "longctx-retrieval",
+   "ok": true,
+   "wall_ms": 3154,
+   "completion_tokens": 214,
+   "prompt_tokens": 548,
+   "reasoning_chars": 360,
+   "reasoning_tokens_est": 90,
+   "content_chars": 62,
+   "decode_tps": 743.1,
+   "finish_reason": "stop",
+   "text_sha256": "a5fd75f608357a30",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "all three values match the log",
+    "RESULT: PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/longctx-retrieval/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "eng05-fix",
+   "ok": true,
+   "wall_ms": 2782,
+   "completion_tokens": 976,
+   "prompt_tokens": 891,
+   "reasoning_chars": 1710,
+   "reasoning_tokens_est": 428,
+   "content_chars": 1650,
+   "decode_tps": 665.7,
+   "finish_reason": "stop",
+   "text_sha256": "d84521dc29555f49",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/eng05-fix/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "eng05-fresh",
+   "ok": true,
+   "wall_ms": 28928,
+   "completion_tokens": 13671,
+   "prompt_tokens": 493,
+   "reasoning_chars": 47242,
+   "reasoning_tokens_est": 11810,
+   "content_chars": 4559,
+   "decode_tps": 494.6,
+   "finish_reason": "stop",
+   "text_sha256": "262aa968201529ad",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/eng05-fresh/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "eng06-analyser",
+   "ok": true,
+   "wall_ms": 16871,
+   "completion_tokens": 10676,
+   "prompt_tokens": 1646,
+   "reasoning_chars": 30339,
+   "reasoning_tokens_est": 7585,
+   "content_chars": 8108,
+   "decode_tps": 662.3,
+   "finish_reason": "stop",
+   "text_sha256": "a0a1fe0c1ef45d15",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "REFUSED: hidden suite not pinned: /home/joe/wt-model-storage-20261208/results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py does not exist (restore it from origin/baseline/base-gsq-001)"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/eng06-analyser/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "num-half-even",
+   "ok": true,
+   "wall_ms": 6913,
+   "completion_tokens": 2652,
+   "prompt_tokens": 93,
+   "reasoning_chars": 6976,
+   "reasoning_tokens_est": 1744,
+   "content_chars": 1526,
+   "decode_tps": 638.3,
+   "finish_reason": "stop",
+   "text_sha256": "8c22e91365c7d212",
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "round_half_even(-2.5, 0) -> \"AttributeError: 'float' object has no attribute 'numerator'\" want '-2' WRONG",
+    "round_half_even(0.0, 2) -> \"AttributeError: 'float' object has no attribute 'numerator'\" want '0.00' WRONG",
+    "RESULT: 0/8"
+   ],
+   "accepted": false,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/num-half-even/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "serialize-contract",
+   "ok": true,
+   "wall_ms": 6327,
+   "completion_tokens": 2586,
+   "prompt_tokens": 105,
+   "reasoning_chars": 9294,
+   "reasoning_tokens_est": 2324,
+   "content_chars": 1515,
+   "decode_tps": 558.9,
+   "finish_reason": "stop",
+   "text_sha256": "02779c917ece5024",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "canonical([]) -> '[]' want '[]' ok",
+    "underscore key rejected ok",
+    "RESULT: 5/5"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/serialize-contract/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "longctx-retrieval",
+   "ok": true,
+   "wall_ms": 7452,
+   "completion_tokens": 264,
+   "prompt_tokens": 548,
+   "reasoning_chars": 500,
+   "reasoning_tokens_est": 125,
+   "content_chars": 62,
+   "decode_tps": 688.6,
+   "finish_reason": "stop",
+   "text_sha256": "a5fd75f608357a30",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "all three values match the log",
+    "RESULT: PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-xhigh-b16384/longctx-retrieval/rep1",
+   "repeat": 1
+  }
+ ]
+}

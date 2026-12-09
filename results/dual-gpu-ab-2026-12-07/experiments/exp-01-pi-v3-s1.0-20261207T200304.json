@@ -1,0 +1,178 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "xhigh",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+  "repeats": 2,
+  "artifacts": {
+   "model": "8f6eca998b30c253",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 1,
+  "port": 18999,
+  "adapter": {
+   "path": "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+   "scale": 1.0
+  },
+  "id": "exp-01-pi-v3-s1.0",
+  "lane": "gpu1",
+  "variable": "Pi-Agent v3 LoRA at scale 1.0",
+  "control": "BASE-GSQ-001",
+  "pre_registered_expectation": "the author reports 1.86x faster completion at equal acceptance (17/20). If acceptance is unchanged and wall time per accepted task falls, this is a real efficiency win; if acceptance drops, the speed claim is bought with correctness. 250/250 targets resolve, no conversion needed; mixed ranks mean scale 1.000 on rank-64 and 2.000 on rank-32",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "mode": "server",
+ "repeats": 1,
+ "started": "2026-12-07T20:03:04-0500",
+ "summary": {
+  "arm": "exp-01-pi-v3-s1.0",
+  "requests": 5,
+  "errors": 0,
+  "accepted": 2,
+  "attempted_acceptance": 5,
+  "first_pass_rate": 0.4,
+  "accepted_per_hour": 109.17,
+  "truncations": 1,
+  "median_wall_ms": 12257,
+  "completion_tokens": 7545,
+  "reasoning_tokens": 0,
+  "reasoning_per_accepted": 0.0,
+  "tokens_per_accepted": 3772.5
+ },
+ "distinct_outputs": 5,
+ "rows": [
+  {
+   "id": "eng05-fix",
+   "wall_ms": 2916,
+   "ttft_ms": 484.646,
+   "decode_tps": 221.44410368029398,
+   "prefill_tps": 1838.4552848883513,
+   "completion_tokens": 539,
+   "reasoning_tokens": null,
+   "finish_reason": "stop",
+   "text_sha256": "2fa857005b5515b4",
+   "chars": 1580,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "",
+    "28/28 assertions passed; 28 executed, 0 not reached, 0 group(s) crashed",
+    "GRADE: 28/28 (required 28)"
+   ],
+   "accepted": true,
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "eng05-fresh",
+   "wall_ms": 22503,
+   "ttft_ms": 112.954,
+   "decode_tps": 187.7153159063645,
+   "prefill_tps": 3125.1659967774494,
+   "completion_tokens": 4199,
+   "reasoning_tokens": null,
+   "finish_reason": "stop",
+   "text_sha256": "863f93dc1512675a",
+   "chars": 4253,
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "",
+    "0/28 assertions passed; 0 executed, 28 not reached, 11 group(s) crashed",
+    "GRADE: 0/28 (required 28)"
+   ],
+   "accepted": false,
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "num-half-even",
+   "wall_ms": 26720,
+   "ttft_ms": 106.148,
+   "decode_tps": 184.2103392304939,
+   "prefill_tps": 876.1352074462073,
+   "completion_tokens": 2048,
+   "reasoning_tokens": null,
+   "finish_reason": "length",
+   "text_sha256": "e3b0c44298fc1c14",
+   "chars": 0,
+   "truncated": true,
+   "check_rc": 1,
+   "check_tail": [
+    "round_half_even(-2.5, 0) -> \"AttributeError: module 'candidate' has no attribute 'round_half_even'\" want '-2' WRONG",
+    "round_half_even(0.0, 2) -> \"AttributeError: module 'candidate' has no attribute 'round_half_even'\" want '0.00' WRONG",
+    "RESULT: 0/8"
+   ],
+   "accepted": false,
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "serialize-contract",
+   "wall_ms": 12257,
+   "ttft_ms": 105.998,
+   "decode_tps": 169.68564488750926,
+   "prefill_tps": 990.5847280137361,
+   "completion_tokens": 580,
+   "reasoning_tokens": null,
+   "finish_reason": "stop",
+   "text_sha256": "0a22e7fdc266cead",
+   "chars": 647,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "canonical([]) -> '[]' want '[]' ok",
+    "underscore key rejected ok",
+    "RESULT: 5/5"
+   ],
+   "accepted": true,
+   "ok": true,
+   "repeat": 0
+  },
+  {
+   "id": "longctx-retrieval",
+   "wall_ms": 1140,
+   "ttft_ms": 162.657,
+   "decode_tps": 186.74959187870087,
+   "prefill_tps": 3282.981980486545,
+   "completion_tokens": 179,
+   "reasoning_tokens": null,
+   "finish_reason": "stop",
+   "text_sha256": "9182b5f9ea88e27c",
+   "chars": 73,
+   "truncated": false,
+   "check_rc": 1,
+   "check_tail": [
+    "regex    '(?im)^PEAK_SWAP_GIB: *25\\\\.7\\\\s*$'      matched",
+    "regex    '(?im)^FIRST_FAIL_UTC: *06:12:44Z\\\\s*$'  NO MATCH",
+    "RESULT: FAIL"
+   ],
+   "accepted": false,
+   "ok": true,
+   "repeat": 0
+  }
+ ]
+}

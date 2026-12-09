@@ -1,0 +1,14 @@
+$ /home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3 /tmp/campaign-linked-20261209/tools/campaign/selftest_checks.py
+CWD: /tmp/campaign-linked-20261209
+eng05-reference              rc=0 want=0 ok  GRADE: 28/28 (required 28)
+eng05-delivered-buggy        rc=1 want=1 ok  GRADE: 21/28 (required 28) | REFUSED: the hidden suite exited 1; candidate output cannot certify a run
+eng06-reference              rc=0 want=0 ok  GRADE: 11/11 (required 11)
+eng06-delivered-buggy        rc=1 want=1 ok  GRADE: -1/11 (required 11) | REFUSED: the hidden suite exited 1; candidate output cannot certify a run
+numeric-halfeven             rc=0 want=0 ok  RESULT: 8/8
+numeric-halfup-should-fail   rc=1 want=1 ok  RESULT: 4/8
+serialize-strict             rc=0 want=0 ok  RESULT: 5/5
+serialize-default-dumps      rc=1 want=1 ok  RESULT: 1/5
+retrieval-correct            rc=0 want=0 ok  RESULT: PASS
+retrieval-wrong-number       rc=1 want=1 ok  RESULT: FAIL
+
+RESULT: PASS — all 10 graders accept the correct answer and reject the wrong one

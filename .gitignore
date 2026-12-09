@@ -1,0 +1,6 @@
+# A literal ${CAMPAIGN_WORKDIR} directory is a path-resolution bug, never content. It appeared once
+# when a check expanded its workdir against the live process env instead of the env it was handed.
+${CAMPAIGN_WORKDIR}/
+
+__pycache__/
+*.pyc

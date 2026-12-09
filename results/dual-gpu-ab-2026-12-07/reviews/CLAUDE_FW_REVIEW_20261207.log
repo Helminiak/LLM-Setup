@@ -1,0 +1,87 @@
+# Second review of the evaluation framework
+
+**The biggest source of silent corruption isn't among the 15 findings as summarised: several tasks reject correct answers or can't be passed.** Fix that before spending more GPU time. Results were still being written at 22:22, so I'd pause the campaign.
+
+`REVIEW_CODEX.md` wasn't there, so I judged your summary and don't know Codex's model or effort. This review is Claude Sonnet 5.5. I changed no files and wrote no plan file, since you asked for a report only. Besides `inputs/`, I read the deployed graders, hidden tests, results and llama.cpp source.
+
+## New findings
+
+| # | Finding | Evidence |
+|---|---|---|
+| N1 | **`real-01` can't be passed honestly.** The prompt omits `coverage_fraction`, `p50_wall_ms`, `p50_method` and `lanes`, which the hidden test reads. It asks for per-minute bucketed coverage, but the test wants observed span / declared duration. | 0 accepted of 8 |
+| N2 | **`eng05-fresh` is close to unpassable.** The prompt never names `window()` or the `count` key, and mentions an "implementation below" that doesn't exist. | 0 accepted of 52; 23 of 30 finished rejections scored 0/28 |
+| N3 | **`longctx-retrieval` rejects correct answers.** The regex refuses `2026-11-30T06:12:44Z` for a field labelled `<timestamp>`. | 23 of 52 rows rejected; the rejected model answers still on disk use the full timestamp |
+| N4 | **`num-half-even` assumes decimal-string semantics the prompt never states.** An exact-binary half-even implementation scores 6/8, the same as `return value`. | Computed offline |
+| N5 | `--sampling '{"max_tokens":…}'` renames the arm but never sends the value. | `runner.py:244-255` |
+| N6 | A grader timeout raises an uncaught `TimeoutExpired` and loses the whole run. | `runner.py:311` |
+| N7 | The `started` field is actually the finish time. | `runner.py:489` |
+
+Arm rankings built on `eng-core` carry noise or dead weight from N2–N4. I wouldn't act on small differences between arms.
+
+## A. Codex's findings, ranked by risk of silent corruption
+
+"Before GPU" means fix before any further measurement.
+
+| Rank | Finding | Verdict | Before GPU? |
+|---|---|---|---|
+| 1 | Signatures use task IDs, not content | **Worse than stated.** Rows never record `max_tokens`, so the budget check at `compare.py:43` does nothing. `--suite` isn't recorded either: `real-eng` runs are filed as `eng-core.jsonl`. | Yes |
+| 2 | No run UUID | **Confirmed live.** The 22:09 and 22:17 `real-01` outputs were overwritten; their hashes no longer match. | Yes |
+| 3 | Answering model assumed | Correct. With `--endpoint` in server mode, `/props` and completions can go to different ports. All specs share the alias `exp-local`. `stop_lane` can kill another run's listener. "Stale listener" is overstated: preflight refuses a bound port, leaving only a race. | Yes |
+| 4 | Candidate can manufacture acceptance | Real, but a deliberate attack is the less likely route. `sys.exit(0)` at import passes the in-process graders. The wrappers ignore the exit code and take score text from output. Running model code unsandboxed as you is a separate safety problem. | Yes, grader logic |
+| 5 | Artifact identity incomplete | Shard 2, adapter and binary are unhashed. The cache false-accept needs same size, inode and mtime second, so it's overstated. | Record hashes |
+| 6 | Escalation merges evidence | **Worse.** The server returns no reasoning count, so `runner.py:472` writes 0, which overrides the estimate. A failed retry also becomes a plain rejection. | Don't use `--escalate` |
+| 7 | GPU admission not leased | Matters because accepted/hour is the main metric. It also admits the run if the GPU UUID lookup fails. | Run one lane |
+| 8 | Errors dropped from denominators | Overstated. `errors` is displayed and accepted/hour still charges the time. | No |
+| 9 | Fused completeness defined by the tested file | Correct. Missing blocks pass as long as 30 remain. | Only before fused arms |
+| 10 | Acceptance doesn't prove the interval | Correct: request failures aren't problems, a dead control lane returns rc 0, and windows crossing midnight break. It affects release, not experiment numbers. | No |
+| 11 | Guard accepts non-object; `--allow-locked` | The first is a real two-line bug, but not critical: anyone able to write that record could forge a valid object. The flag is explicit; the gap is that results don't record it. | No |
+| 12 | Truncation can be accepted | Overstated. Code that passes the hidden test works; this is bookkeeping. | No |
+| 13 | Teardown outside failure paths | Correct, but it fails loudly. | Comes free with R4 |
+| 14 | Release mutates before validating | Correct, operational, and loud. | No |
+| 15 | Fused row order unproven | **The order is correct.** In `models/qwen4exp.cpp`, the engine takes qkv from offset 0 and `z` (gate) from the rows after it. `verify_fused.py` is circular, but the fuser's layout matches. | No |
+
+## B. Minimum repairs for one measurement
+
+This covers one lane, one task, and no `--escalate` or fused adapter. Each test is offline, and should fail now and pass after the repair.
+
+| ID | File and function | Change | Test |
+|---|---|---|---|
+| R1 | `real-eng.jsonl` and ENG06 hidden test and reference | State the output schema and manifest format. Make coverage per-minute bucketed in the **test**: span/duration rates the prompt's own bad example as nearly fully covered. If `eng06-analyser` shares that test, give `real-01` its own copy. | Reference scores 11/11; a span-based variant fails coverage; every key the test reads appears in the prompt |
+| R2 | `runner.py` `run_task`/`main`; `compare.py` `signature` | Record `max_tokens`, prompt hash, grader hash, effective suite path and hash, and `allow_locked`. Compare on the task content. Treat a deliberate budget treatment as a named variable. | Two stub runs differing only in prompt text are not ranked together |
+| R3 | `runner.py` `main` | Put a run UUID in the work directory and result filename; set `started` before the loop. | Run the stub twice; the first run's output hash still matches |
+| R4 | `runner.py` `main`, `argv_for`, `stop_lane` | Use a per-run alias and verify it in `/props`. Use one endpoint throughout. Kill only a PID in your own unit's cgroup. Move start and health check inside `try`. | A stub with the wrong alias is refused |
+| R5 | `eng06_grade.py` `main` | Require hidden-test rc 0 and an anchored final summary line. | A fake test prints `11/11 assertions passed` and exits 1; it is rejected |
+| R6 | `runner.py` `run_task` | Turn `TimeoutExpired` into a rejected row. | A looping check still yields a results file |
+
+Before returning to the full `eng-core` suite, also fix N2–N4, then apply R5 to `eng05_grade.py` and move the in-process graders to a subprocess protocol.
+
+## C. Budgets, reasoning cap, or smaller tasks?
+
+**First, the premise is only partly right.**
+- Both 16k `real-01` attempts truncated with no content.
+- Both 32k attempts truncated, but each had started writing content (36,648 and 5,673 characters).
+- The four latest attempts, apparently at 49,152, stopped normally at 6k–10k tokens and still failed. The prompt was edited at 22:20 to add "stop deliberating", so the improvement can't be credited to the budget.
+- None of these could have passed, because of N1.
+
+**Recommended default: (ii), cap reasoning and reserve output room.** Start with `max_tokens` 32768 and `reasoning_budget_tokens` 16384. The latest finished solutions needed only about 3–4k tokens beyond reasoning.
+- Raising the budget alone (i) risks reasoning simply expanding into it.
+- Splitting tasks (iii) changes what you're measuring. Keep it for tasks that finish and still fail repeatedly.
+- This is a provisional choice: low effort cut reasoning but also seemed to cost `eng06` passes, so a cap may hurt quality.
+
+The engine does accept the per-request field, provided the chat template has thinking end tags. Check that `reasoning_chars` actually drops on the first capped call.
+
+**What distinguishes the three** is how each attempt ends: truncated in reasoning, truncated in code, finished but rejected (with assertion count), or accepted.
+
+| Result | Choose |
+|---|---|
+| Uncapped attempts pass when allowed to run past 32k | (i) |
+| The cap turns truncations into passes without lowering scores on attempts that already finished | (ii) |
+| Attempts finish under both settings but keep failing assertions | (iii) |
+
+**Cheapest experiment**, after R1–R6:
+1. Offline, confirm the reference passes the repaired grader.
+2. Load one server and run only `real-01` with 8 paired seeds (`--repeats 8`).
+3. Arm A: no cap, `max_tokens` 49152. Arm B: cap 16384, `max_tokens` 32768. Set `max_tokens` in a copy of the task file, because of N5.
+4. Read the smaller-budget curve from arm A: an attempt finishing under N tokens would also finish with limit N. Repeated seeds gave matching token counts in the runs I saw, but confirm that with one replay.
+
+That is 16 requests, roughly 45 minutes at worst by recent speeds. Eight seeds will only show a large effect, such as 1/8 against 6/8; treat anything closer as undecided.
