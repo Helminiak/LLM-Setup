@@ -33,7 +33,8 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checkrun import check_env, expand, run_check  # noqa: E402  (sys.path is set above)
+from checkrun import (RefusedPath, UnresolvedPath, check_env, checks_argv,  # noqa: E402
+                      expand, run_check)
 
 # Everything host-specific is derived from this checkout and can be overridden, so a run from
 # another clone reads that clone's suite and guard instead of this machine's paths.
@@ -255,6 +256,95 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
+# Graders that verify a hidden suite, and the suite each one uses. The runner decides availability
+# itself, before the grader runs: exit statuses and stdout are candidate-controlled because a grader
+# imports the candidate, so neither can carry "infrastructure unavailable" (Codex review, third pass).
+SUITE_REQUIREMENTS = {
+    "eng05_grade.py": "results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py",
+    "eng06_grade.py": "results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py",
+    "real02_grade.py": "results/dual-gpu-ab-2026-12-07/eng/REAL02/hidden/test_flow42_validate_hidden.py",
+    "real03_grade.py": "results/dual-gpu-ab-2026-12-07/eng/REAL03/hidden/test_flow42_parse_hidden.py",
+    "real04_grade.py": "results/dual-gpu-ab-2026-12-07/eng/REAL04/hidden/test_registry_validate_hidden.py",
+}
+
+
+def _repo_root():
+    # tools/campaign/runner.py -> tools/campaign -> tools -> <checkout>
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def suite_preflight(chk):
+    """Is the suite this grader needs available? Decided here, before any candidate code exists.
+
+    The grader is resolved from the check's own argv through checkrun (which expands ${VAR} and pins the
+    file), so the mapping cannot be bypassed by quoting, by an environment variable, or by naming a
+    grader in an argument. Unknown graders simply have no requirement.
+    """
+    try:
+        argv, _ = checks_argv(chk, check_env())
+    except Exception as e:                     # RefusedPath / UnresolvedPath: grading cannot start
+        return False, str(e)
+    name = os.path.basename(argv[2]) if len(argv) > 2 else ""
+    suite_rel = SUITE_REQUIREMENTS.get(name)
+    if suite_rel is None:
+        return True, None
+    import importlib.util
+    hp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks", "hidden_pin.py")
+    spec = importlib.util.spec_from_file_location("_runner_hidden_pin", hp_path)
+    hidden_pin = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hidden_pin)
+    suite = os.path.join(_repo_root(), suite_rel)
+    try:
+        ok, reason = hidden_pin.verify(suite)
+    except Exception as e:
+        return False, f"{name}: suite verification failed ({e})"
+    if not ok:
+        return False, f"{name} needs {suite_rel}: {reason}"
+    return True, None
+
+
+def _infra(tail):
+    return {"check_rc": None, "check_tail": [tail], "accepted": None,
+            "outcome": "infra_invalid", "grader_status": "unavailable"}
+
+
+def grade(chk, text=None, workdir=None):
+    """Grade one attempt, keeping four outcomes apart instead of two.
+
+    accepted        the grader ran and passed
+    rejected        the grader ran and failed the answer, or the candidate hit the grader's own
+                    timeout: that is the model's result, however inconvenient
+    infra_invalid   the grader could not run (missing/unpinned/mismatched file) or refused because
+                    the hidden suite is not provisioned. The model is not charged for this, and the
+                    attempt is dropped from every denominator.
+    unchecked       no grader was declared for the task
+
+    The distinction is not cosmetic: five arms in the 2026-12-09 campaign were invalidated because a
+    fresh checkout has no hidden ENG05/ENG06 sources and every such attempt was recorded as a
+    rejection.
+    """
+    ok, why = suite_preflight(chk)
+    if not ok:
+        return _infra(f"GRADER UNAVAILABLE: {why}")
+    try:
+        p, wd = run_check(chk, text=text, workdir=workdir)
+    except (RefusedPath, UnresolvedPath) as e:
+        return _infra(f"GRADER UNAVAILABLE: {e}")
+    except subprocess.TimeoutExpired as e:
+        # a candidate that never terminates is a candidate failure; calling it infrastructure would
+        # hide a model that hangs (Codex review 2026-12-09, blocker 2)
+        return {"check_rc": None, "check_tail": [f"CANDIDATE TIMEOUT after {e.timeout}s"],
+                "accepted": False, "outcome": "rejected", "grader_status": "ran_timeout"}
+    tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
+    return {"check_rc": p.returncode, "check_tail": tail,
+            "accepted": p.returncode == 0,
+            "outcome": "accepted" if p.returncode == 0 else "rejected",
+            "grader_status": "verified",
+            # where the graded text lives, so a disputed verdict can be re-graded from the record
+            # instead of argued about. That re-read is how the shared-workdir defect was found.
+            "workdir": wd}
+
+
 def run_task(port, task, sampling, workdir=None):
     payload = {"model": sampling.get("model", "local"),
                "messages": [{"role": "user", "content": task["prompt"]}],
@@ -322,15 +412,7 @@ def run_task(port, task, sampling, workdir=None):
         # isolate the grading directory per arm, task and repeat
         chk = dict(chk, workdir=workdir)
     if chk:
-        # one resolution path for the runner and the suite validator: ${CAMPAIGN_CHECKS} and
-        # ${CAMPAIGN_WORKDIR} are expanded here, so a check never depends on where the clone lives
-        p, wd = run_check(chk, text=text, workdir=workdir)
-        out["check_rc"] = p.returncode
-        out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]
-        out["accepted"] = p.returncode == 0
-        # where the graded text lives, so a disputed verdict can be re-graded from the record
-        # instead of argued about. That re-read is how the shared-workdir defect was found.
-        out["workdir"] = wd
+        out.update(grade(chk, text=text, workdir=workdir))
     else:
         # no executable acceptance: correctness is unproven, not assumed
         out["accepted"] = None
@@ -339,7 +421,18 @@ def run_task(port, task, sampling, workdir=None):
 
 
 def summarise(rows, arm, elapsed_s=None):
-    done = [r for r in rows if r.get("ok")]
+    # Three populations, kept apart so a rate can never be computed over a mixture that includes a
+    # row it does not describe (Codex review 2026-12-09):
+    #   requests  everything attempted, including transport errors and infrastructure-invalid rows
+    #   graded    requests that produced text and were graded by a grader that actually ran
+    #   attempted graded and not truncated: the only denominator first_pass_rate uses
+    transport = [r for r in rows if not r.get("ok")]
+    ok_rows = [r for r in rows if r.get("ok")]
+    infra = [r for r in ok_rows if r.get("outcome") == "infra_invalid"]
+    unchecked = [r for r in ok_rows
+                 if r.get("outcome") != "infra_invalid" and r.get("accepted") is None]
+    done = [r for r in ok_rows
+            if r.get("outcome") != "infra_invalid" and r.get("accepted") is not None]
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
     ct = [r.get("completion_tokens") or 0 for r in done]
@@ -360,10 +453,10 @@ def summarise(rows, arm, elapsed_s=None):
         "decided_attempts": len(decided),
         "first_pass_of_decided": round(len(decided_acc) / len(decided), 4) if decided else None,
         "truncated_rate": round(len([r for r in done if r.get("truncated")]) / len(done), 4) if done else None,
-        "errors": len(rows) - len(done),
+        "errors": len(transport),
         "accepted": len(acc),
-        "attempted_acceptance": len([r for r in done if r.get("accepted") is not None]),
-        "first_pass_rate": round(len(acc) / len(done), 4) if done else None,
+        "attempted_acceptance": len(decided),
+        "first_pass_rate": round(len(decided_acc) / len(decided), 4) if decided else None,
         "accepted_per_hour": round(len(acc) / (wall_s / 3600.0), 2) if wall_s else None,
         "truncations": len([r for r in done if r.get("truncated")]),
         "median_wall_ms": lat[len(lat) // 2],
@@ -371,6 +464,9 @@ def summarise(rows, arm, elapsed_s=None):
         "reasoning_tokens": sum(rt),
         "reasoning_per_accepted": round(sum(rt) / len(acc), 1) if acc else None,
         "tokens_per_accepted": round(sum(ct) / len(acc), 1) if acc else None,
+        "infra_invalid": len(infra),
+        "unchecked": len(unchecked),
+        "infra_invalid_reasons": sorted({(r.get("check_tail") or ["?"])[0][:80] for r in infra}),
     }
 
 
@@ -475,7 +571,8 @@ def main():
                              spec.get("sampling", {}), workdir=wd)
                 # escalate-on-failure: a cheap first attempt, a stronger retry only where the
                 # first failed. Cost is charged in full, so the throughput number stays honest.
-                if a.escalate and r.get("ok") and r.get("accepted") is False and not r.get("truncated"):
+                if (a.escalate and r.get("ok") and r.get("accepted") is False
+                        and not r.get("truncated") and r.get("outcome") != "infra_invalid"):
                     r2 = run_task(port_now, {**task, "seed": task.get("seed", 1234) + rep},
                                   {**spec.get("sampling", {}), "reasoning_effort": a.escalate},
                                   workdir=wd + f"-esc{a.escalate}")
@@ -487,7 +584,14 @@ def main():
                     r["accepted_via"] = "escalated" if r2.get("accepted") else "failed_both"
                     for k in ("completion_tokens", "reasoning_tokens", "reasoning_tokens_est", "wall_ms"):
                         r[k] = (r.get(k) or 0) + (r2.get(k) or 0)
-                    r["accepted"] = bool(r2.get("accepted"))
+                    if r2.get("outcome") == "infra_invalid":
+                        # the retry could not be graded either: the attempt's status is unknown, not
+                        # "failed both" (it used to become accepted=False here)
+                        r.update({"accepted": None, "outcome": "infra_invalid",
+                                  "grader_status": "unavailable", "accepted_via": "infra_invalid"})
+                    else:
+                        r["accepted"] = bool(r2.get("accepted"))
+                        r["outcome"] = "accepted" if r["accepted"] else "rejected"
                     if not r["accepted"]:
                         r["check_tail"] = r2.get("check_tail") or r.get("check_tail")
                 r["repeat"] = rep

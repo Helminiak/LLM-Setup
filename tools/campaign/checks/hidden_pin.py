@@ -115,7 +115,13 @@ def verify(path):
 
 
 def require(path):
-    """verify() or exit non-zero with the reason on stdout (the runner reads the exit status)."""
+    """verify() or exit non-zero with the reason on stdout.
+
+    The exit status is NOT a usable channel: graders import the candidate into their own process, so a
+    candidate can call sys.exit(78) or os._exit(78) and impersonate a refusal (Codex review
+    2026-12-09, third pass). Infrastructure status is decided by the runner's preflight, before the
+    grader - and therefore before any candidate code - runs.
+    """
     ok, reason = verify(path)
     if not ok:
         print(f"REFUSED: hidden suite not pinned: {reason}")
