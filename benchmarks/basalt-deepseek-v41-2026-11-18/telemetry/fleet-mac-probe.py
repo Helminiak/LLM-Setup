@@ -33,6 +33,12 @@ def sample():
     boot = command(["sysctl", "-n", "kern.boottime"])
     boot_match = re.search(r"sec\s*=\s*(\d+)", boot)
     process_rows = command(["ps", "-axo", "rss=,comm="]).splitlines()
+    sessions = []
+    for line in command(["ps", "-axo", "pid=,lstart=,comm="]).splitlines():
+        parts = line.split(None, 6)
+        if len(parts) == 7 and any(name in parts[6].lower() for name in
+                                   ("llama-server", "ollama runner", "mlx_lm.server")):
+            sessions.append("/".join(parts[:6]))
     inference_kib = 0
     for line in process_rows:
         parts = line.split(None, 1)
@@ -44,6 +50,7 @@ def sample():
             "swap_used_mib": round(swap_mib, 1) if swap_mib is not None else None,
             "storage_used_pct": storage_pct,
             "inference_process_mib": round(inference_kib/1024, 1),
+            "inference_session": ",".join(sorted(sessions)) or None,
             "uptime_s": int(time.time()-int(boot_match.group(1))) if boot_match else None,
             "gpu_util": None, "thermal_state": None, "telemetry_at": time.time()}
 

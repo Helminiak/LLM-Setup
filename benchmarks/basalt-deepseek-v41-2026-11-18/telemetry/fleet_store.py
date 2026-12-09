@@ -319,6 +319,10 @@ class FleetStore:
         fresh = [r for r in fresh_rows if r[4] is not None]
         engineering = [r for r in fresh if r[3] == "engineering"]
         count_known, tokens, engineering_tokens = totals
+        if tokens and peak == 0:
+            # A request may finish between polls. Zero sampled TPS cannot be
+            # presented as a measured peak when decoded tokens were observed.
+            peak = None
         configured = set(configured_lanes) if configured_lanes is not None else None
         if configured_lanes is None:
             coverage = None

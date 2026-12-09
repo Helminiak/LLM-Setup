@@ -564,8 +564,12 @@ def mac_sample():
     identity = ids[0]
     expected = identity == worker["model"] or identity.endswith("/" + worker.get("loaded_file", ""))
     slots, state = backend_sample(origin)
+    resources = HOST_RESOURCES.get("mac-air", {})
+    session = resources.get("inference_session") if time.time()-resources.get("telemetry_at", 0) <= 10 else None
     return "online", [{
-        "id": identity, "model": worker["model"] if expected else os.path.basename(identity),
+        "id": identity + "/" + session if session else identity,
+        "request_session_verified": bool(session),
+        "model": worker["model"] if expected else os.path.basename(identity),
         "allocation": "Apple GPU / Metal" if expected else "Allocation unavailable",
         "slots": slots, "state": state, "managed": False,
     }], []
@@ -613,7 +617,7 @@ def publish(host, sample, oldest=None):
             row["device"] = device
             row["active_requests"] = active_requests
             lane = f"{host}:{row.get('port') or row.get('alias') or row['device']}"
-            if REQUESTS is not None:
+            if REQUESTS is not None and (host != "mac-air" or row.get("request_session_verified")):
                 request_jobs.append(((host, row["device"], lane, row["model"],
                                       row["config_fingerprint"], str(identity)), slots,
                                      identity, delta))
@@ -706,9 +710,8 @@ def poll_mini():
                 proc.stdin.write(probe)
                 proc.stdin.close()
                 buffer = b""
-                first_sample = True
                 try:
-                    while select.select([proc.stdout], [], [], 6.0 if first_sample else STALE)[0]:
+                    while select.select([proc.stdout], [], [], 6.0)[0]:
                         chunk = os.read(proc.stdout.fileno(), 16384)
                         received = time.monotonic()
                         if not chunk:
@@ -720,7 +723,6 @@ def poll_mini():
                         buffer = lines.pop()
                         if lines:
                             duration, captured_at, result = json.loads(lines[-1])
-                            first_sample = False
                             delay = time.time() - captured_at
                             # Discovery may include a slow Windows CIM identity scan;
                             # slot counters are read last, immediately before capture.
@@ -784,11 +786,20 @@ def fleet_payload(window=300):
             snap = SNAPSHOTS.get(key)
             age = now - snap["at"] if snap else None
             fresh = age is not None and 0 <= age <= STALE
+            stale = age is not None and STALE < age <= 15 and snap["health"] == "online"
+            models = copy.deepcopy(snap["models"]) if fresh or stale else []
+            if stale:
+                for model in models:
+                    model["last_known_state"] = model["state"]
+                    model["state"] = "stale"
+                    model["rate"] = None
+                    model["rate_label"] = "Telemetry stale"
             gpus = [dict(g, power_max_observed_w=POWER_MAX.get(f"{key}:{g.get('index')}"))
-                    for g in (snap["gpus"] if fresh else [])]
+                    for g in (snap["gpus"] if fresh or stale else [])]
             hosts.append({"key": key, "label": label, "hardware": hardware,
-                          "health": snap["health"] if fresh else "unavailable",
-                          "models": copy.deepcopy(snap["models"]) if fresh else [],
+                          "health": snap["health"] if fresh else "stale" if stale else "unavailable",
+                          "telemetry_age_s": round(age, 2) if age is not None else None,
+                          "models": models,
                           "gpus": gpus,
                           "trend": trend_snapshot(key, wall_now, fresh) if STORE is None
                                    else {"models": {}, "stale": not fresh},

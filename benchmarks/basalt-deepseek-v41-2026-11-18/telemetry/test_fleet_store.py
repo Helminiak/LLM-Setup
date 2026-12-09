@@ -94,6 +94,13 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(summary["output_tokens"], 9)
         self.assertEqual(summary["current_tps"], 20)
 
+    def test_observed_tokens_without_positive_rate_do_not_claim_zero_peak(self):
+        self.store.ingest([sample(1000, rate=None, tokens=4),
+                           sample(1001, rate=0, tokens=None, state="idle")])
+        summary = self.store.summary(999, 1002, now=1001)
+        self.assertEqual(summary["output_tokens"], 4)
+        self.assertIsNone(summary["peak_aligned_tps"])
+
     def test_old_rollup_key_migrates_without_losing_rows(self):
         self.store.close()
         self.path.unlink()

@@ -83,6 +83,51 @@ class CandidateTests(unittest.TestCase):
         ):
             self.assertEqual(reality.fleet_payload()["now"], 1730000000)
 
+    def test_aged_sample_preserves_identity_without_reusing_current_tps(self):
+        reality.SNAPSHOTS.clear()
+        old_store = reality.STORE
+        reality.STORE = None
+        try:
+            reality.SNAPSHOTS["mini-pc"] = {"at": 100, "health": "online", "gpus": [],
+                "models": [{"id": "model/session", "model": "Bonsai", "state": "generating",
+                            "rate": 27.2, "rate_label": "27.2 TPS"}]}
+            with patch.object(reality.time, "time", return_value=1730000000), patch.object(
+                reality.time, "monotonic", return_value=104.5
+            ):
+                host = next(h for h in reality.fleet_payload()["hosts"] if h["key"] == "mini-pc")
+            self.assertEqual(host["health"], "stale")
+            self.assertEqual(host["telemetry_age_s"], 4.5)
+            self.assertEqual(host["models"][0]["model"], "Bonsai")
+            self.assertEqual(host["models"][0]["last_known_state"], "generating")
+            self.assertIsNone(host["models"][0]["rate"])
+            self.assertEqual(reality.SNAPSHOTS["mini-pc"]["models"][0]["rate"], 27.2)
+        finally:
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
+    def test_mac_worker_session_changes_when_server_restarts(self):
+        old = reality.HOST_RESOURCES.get("mac-air")
+        try:
+            with patch.object(reality, "registry_machine", return_value={"worker": {
+                "base_url": "http://127.0.0.1:9931/v1", "model": "qualified-model",
+                "loaded_file": "qualified-model"}}), patch.object(
+                    reality, "request_json", return_value=(200, {"data": [{"id": "qualified-model"}]})), patch.object(
+                    reality, "backend_sample", return_value=([], "idle")):
+                for session in ("123/Mon/Dec/9/12:00:00/2026", "456/Mon/Dec/9/12:01:00/2026"):
+                    reality.HOST_RESOURCES["mac-air"] = {"inference_session": session,
+                                                           "telemetry_at": reality.time.time()}
+                    row = reality.mac_sample()[1][0]
+                    self.assertTrue(row["request_session_verified"])
+                    self.assertTrue(row["id"].endswith(session))
+                reality.HOST_RESOURCES["mac-air"] = {}
+                row = reality.mac_sample()[1][0]
+                self.assertFalse(row["request_session_verified"])
+        finally:
+            if old is None:
+                reality.HOST_RESOURCES.pop("mac-air", None)
+            else:
+                reality.HOST_RESOURCES["mac-air"] = old
+
     def test_persistent_store_survives_new_connection_and_idle(self):
         with tempfile.TemporaryDirectory() as directory:
             db = pathlib.Path(directory) / "fleet.sqlite"
