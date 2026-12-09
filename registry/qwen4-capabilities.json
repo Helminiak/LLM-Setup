@@ -2,7 +2,7 @@
  "schema": 1,
  "registry": "qwen4-capability",
  "base_model": "Qwen/Qwen4-35B-A3B",
- "generated": "2026-12-06",
+ "generated": "2026-12-09",
  "lifecycle_states": [
   "DISCOVERED",
   "SCREENED",
@@ -633,6 +633,46 @@
    "evidence": [
     "adapter-screen/eight_qualification_receipts.json"
    ]
+  },
+  {
+   "id": "Yanyun233/Qwen4-35B-A3B-Pi-Agent-v3-Mixed-GGUF",
+   "revision": "cd16f67a362a15e0b9989a225a326040e78a9d27 (lastModified 2026-12-09T16:23:31Z)",
+   "base_lineage": "Qwen/Qwen4-35B-A3B + jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA v3.0 (merged offline FP32->BF16 before quantisation)",
+   "artifact": {
+    "variants": {
+     "IQ3-Mixed": "16.29 GB",
+     "Q4-Mixed": "21.56 GB",
+     "Q4K-Mixed": "19.07 GB",
+     "Q6-Mixed": null
+    },
+    "sha256": {
+     "IQ3-Mixed": "ad3da6234ae10ca622fd22dac4835e6a9804ce882e3c9e3f07242c7e87112ee0",
+     "Q4K-Mixed": "ad2d26d990734729392daebf53f0d7b0d058b0d5d0e041775a45f5a7d647ecee",
+     "Q4-Mixed": "7f1416ec6b384fa296f406a21747ae23f84e9a4a3e5c800cb43b763c8d3ee837",
+     "Q6-Mixed": "69dec5eb58d2325209a650680be986c887d8ec8cec22e15efae36ddc775e591c"
+    },
+    "checksum_file": "SHA256SUMS published upstream",
+    "license": "apache-2.0"
+   },
+   "modification_type": "imatrix-calibrated mixed-precision quantisation, adapter merged offline; files are --no-ple --no-nextn, i.e. PLE/Engram is NOT removed but must be supplied as a separate sidecar",
+   "runtime": "llama.cpp (--ple -lzm on) or Strata (qwen4_split_gguf.py + iq_pack.py --compat-bf16)",
+   "hardware": "upstream claims 12-16 GB VRAM + 32 GB RAM for IQ3-Mixed with a PLE sidecar",
+   "training_purpose": "third-party Pi-Agent v3 merge on different adapter lineage",
+   "published": {
+    "benchmarks": "upstream README reports four-quadrant KL divergence and BFCL/HumanEval+ figures; not independently reproduced here"
+   },
+   "local_reproduction": {},
+   "known_regressions": [
+    "does not deliver the Engram-free property it was screened for: PLE sidecar is mandatory (upstream PLE-Q4 11.52 GB sha 2d98fe1c..., PLE-Q8_0 21.76 GB sha d40e5a44...)",
+    "total footprint 27.8 GB (IQ3 + PLE-Q4) or 38.1 GB (IQ3 + PLE-Q8_0), not 16.29 GB",
+    "adapter lineage differs from the qualified GPU1 configuration (jamesarslan Pi-Agent LoRA v3.0 merged at build time vs qwen4-pi-agent-v3-lora-f16.gguf applied at runtime, scale 1.0) - not an adapter-equivalent comparison"
+   ],
+   "status": "SCREENED",
+   "screened_20261209": {
+    "evidence": "results/dual-gpu-ab-2026-12-07/reports/FLEET-SCREENING-20261209.md",
+    "verdict": "premise rejected; candidate retained for a bounded post-endurance model-configuration comparison",
+    "note": "the PLE sidecar (11.52 GB) is nevertheless smaller than the 40.96 GB ngram BF16 PLE the GPU1 lane maps today, which is the property worth testing - and it must be measured as resident memory, not inferred from file size"
+   }
   }
  ],
  "cross_references": {
