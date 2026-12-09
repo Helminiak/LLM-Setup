@@ -114,20 +114,16 @@ def verify(path):
     return True, "pinned"
 
 
-EX_CONFIG = 78  # sysexits.h: the suite this grader needs is not configured. Reserved for refusal.
-
-
 def require(path):
-    """verify() or exit with EX_CONFIG and the reason on stdout.
+    """verify() or exit non-zero with the reason on stdout.
 
-    The exit STATUS is the trusted channel, not the text: a candidate can print anything, and the
-    first version of the runner classified infrastructure-invalid by substring-matching output, so a
-    candidate that printed "hidden suite not pinned" was scored as infrastructure (Codex review
-    2026-12-09, second pass). A candidate cannot choose the grader's exit code, and no grader uses 78
-    for a wrong answer.
+    The exit status is NOT a usable channel: graders import the candidate into their own process, so a
+    candidate can call sys.exit(78) or os._exit(78) and impersonate a refusal (Codex review
+    2026-12-09, third pass). Infrastructure status is decided by the runner's preflight, before the
+    grader - and therefore before any candidate code - runs.
     """
     ok, reason = verify(path)
     if not ok:
         print(f"REFUSED: hidden suite not pinned: {reason}")
-        sys.exit(EX_CONFIG)
+        sys.exit(1)
     return path

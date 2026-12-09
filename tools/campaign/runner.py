@@ -256,7 +256,44 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
-EX_CONFIG = 78  # the only exit code a grader may use for "the suite is not configured"
+# Graders that need a hidden suite, and the suite each one verifies. The runner checks this itself,
+# in its own process, before the grader runs: exit statuses and stdout are candidate-controlled
+# because a grader imports the candidate, so neither can carry "infrastructure unavailable".
+SUITE_REQUIREMENTS = {
+    "eng05_grade.py": "results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py",
+    "eng06_grade.py": "results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py",
+}
+
+
+def preflight(chk):
+    """Is the suite this grader needs actually available? Decided here, not by the grader.
+
+    Runs in the runner's own process, before any candidate code exists, using the same authenticated
+    manifest the graders use. Returns (ok, reason).
+    """
+    cmd = chk.get("cmd") or ""
+    name = None
+    for candidate in SUITE_REQUIREMENTS:
+        if candidate in cmd:
+            name = candidate
+            break
+    if name is None:
+        return True, None
+    # load the pinned module by path: the checks directory is not on sys.path in the runner's process
+    import importlib.util
+    hp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks", "hidden_pin.py")
+    spec = importlib.util.spec_from_file_location("_runner_hidden_pin", hp_path)
+    hidden_pin = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hidden_pin)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    suite = os.path.join(root, SUITE_REQUIREMENTS[name])
+    try:
+        ok, reason = hidden_pin.verify(suite)
+    except Exception as e:
+        return False, f"{name}: suite verification failed ({e})"
+    if not ok:
+        return False, f"{name} needs {SUITE_REQUIREMENTS[name]}: {reason}"
+    return True, None
 
 
 def _infra(tail):
@@ -279,6 +316,9 @@ def grade(chk, text=None, workdir=None):
     fresh checkout has no hidden ENG05/ENG06 sources and every such attempt was recorded as a
     rejection.
     """
+    ok, why = preflight(chk)
+    if not ok:
+        return _infra(f"GRADER UNAVAILABLE: {why}")
     try:
         p, wd = run_check(chk, text=text, workdir=workdir)
     except (RefusedPath, UnresolvedPath) as e:
@@ -289,10 +329,6 @@ def grade(chk, text=None, workdir=None):
         return {"check_rc": None, "check_tail": [f"CANDIDATE TIMEOUT after {e.timeout}s"],
                 "accepted": False, "outcome": "rejected", "grader_status": "ran_timeout"}
     tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
-    if p.returncode == EX_CONFIG:
-        # the grader could not authenticate or find the suite it needs. Its exit STATUS says so; the
-        # text is only for the human reading the record.
-        return _infra(tail[-1] if tail else "grader refused (suite not configured)")
     return {"check_rc": p.returncode, "check_tail": tail,
             "accepted": p.returncode == 0,
             "outcome": "accepted" if p.returncode == 0 else "rejected",
