@@ -280,6 +280,7 @@ release, and the 3.9 ceiling could not install it.
 | first | none, 120 tok | 19.3 tok/s, 5.30 GB, 0 swap |
 | 400 tok | none | **Metal "Insufficient Memory"**, 117 s, no output |
 | 700 tok | none | 2,188 chars of reasoning, **no code** |
+| 2,500 tok | none | still **no fenced block at all** — a bigger budget does not rescue the default configuration |
 | 400 tok | `--max-kv-size 4096 --chat-template-config '{"enable_thinking": false}'` | **one fenced block, 5/5 semantic cases, 18.9 s, 5.66 GB, 0 swap** |
 
 The model is a thinking model that allocates an unbounded KV cache by default on a 16 GB machine; both
