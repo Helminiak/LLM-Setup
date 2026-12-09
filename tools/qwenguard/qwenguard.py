@@ -60,6 +60,14 @@ def log_record(rec):
 
 RESERVE_ANSWER = int(os.environ.get("QG_RESERVE_ANSWER", "8192"))
 RESERVE_TOOLCALL = int(os.environ.get("QG_RESERVE_TOOLCALL", "1024"))
+# Approximate counting (used only where the exact counter is absent, i.e. Basalt on GPU0).
+# Overhead per message is role markers + separators; the raw 4-5 token cost measured on this
+# template is rounded up, and the total carries a margin so the estimate stays conservative.
+_MSG_OVERHEAD = int(os.environ.get("QG_MSG_OVERHEAD", "6"))     # role markers + separators
+_TPL_OVERHEAD = int(os.environ.get("QG_TPL_OVERHEAD", "16"))    # fixed template preamble
+# Calibrated on Basalt: one short message measured 33 tokens against 11 raw; four messages 81
+# against 42; a code message 41 against 19. fixed=16, per_message=6 reproduces all three to +-1.
+_APPROX_MARGIN = float(os.environ.get("QG_APPROX_MARGIN", "1.03"))
 MIN_VIABLE = int(os.environ.get("QG_MIN_VIABLE", "256"))
 # Default comes from alloc.MAX_REASONING: one authoritative policy value, env may override.
 MAX_REASONING = int(os.environ.get("QG_MAX_REASONING", str(_alloc.MAX_REASONING)))
@@ -108,6 +116,21 @@ def count_prompt_tokens(body):
         return None, "no messages"
     if body.get("model"):
         req["model"] = body["model"]
+    exact, why = _count_exact(req)
+    if exact is not None:
+        return exact, None, "input_tokens"
+    # Basalt (GPU0) has no /v1/chat/completions/input_tokens endpoint at all: it 404s, so every
+    # request took the passthrough_no_count path and the allocator never ran on the primary lane
+    # (issue #51). /tokenize does exist there, so fall back to a counted approximation rather than
+    # passing through blind. It is a LOWER BOUND on the templated prompt (raw text, no role
+    # markers), which is why the builder adds measured overheads and a margin.
+    approx, why2 = _count_approx(body)
+    if approx is not None:
+        return approx, None, f"tokenize_approx ({why})"
+    return None, f"{why}; fallback failed: {why2}", None
+
+
+def _count_exact(req):
     try:
         out = _post("/v1/chat/completions/input_tokens", req, timeout=60)
     except Exception as e:
@@ -116,6 +139,40 @@ def count_prompt_tokens(body):
     if not isinstance(n, int) or n < 0:
         return None, "input_tokens returned no count"
     return n, None
+
+
+def _tokens_of_text(text):
+    try:
+        out = _post("/tokenize", {"content": text}, timeout=20)
+    except Exception:
+        return None
+    tokens = out.get("tokens") if isinstance(out, dict) else None
+    return len(tokens) if isinstance(tokens, list) else None
+
+
+def _count_approx(body):
+    """Counted lower bound: /tokenize per message plus measured per-message and per-tool overhead."""
+    total = _TPL_OVERHEAD
+    for msg in body.get("messages") or []:
+        if not isinstance(msg, dict):
+            continue
+        content = msg.get("content")
+        if isinstance(content, str):
+            text = content
+        elif isinstance(content, list):
+            text = " ".join(part.get("text", "") for part in content if isinstance(part, dict))
+        else:
+            text = ""
+        n = _tokens_of_text(text)
+        if n is None:
+            return None, "tokenize unavailable"
+        total += n + _MSG_OVERHEAD
+    for tool in body.get("tools") or []:
+        n = _tokens_of_text(json.dumps(tool, sort_keys=True))
+        if n is None:
+            return None, "tokenize unavailable (tools)"
+        total += n
+    return int(total * _APPROX_MARGIN), None
 
 
 import re as _re
@@ -797,7 +854,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 **payload_shape(body)}
 
         ctx = _ctx_size()
-        prompt_tokens, why = count_prompt_tokens(body)
+        prompt_tokens, why, count_method = count_prompt_tokens(body)
         if prompt_tokens is None:
             # Counting unavailable: do not block inference, but record loudly. Forward the
             # SANITISED body, never `raw`: the original bytes still carry <|image_pad|> and
@@ -807,7 +864,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._finish("passthrough_no_count", base, None, fin)
             return
 
-        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx})
+        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx, "count_method": count_method})
         res = _alloc.allocate(ctx, prompt_tokens, requested, bool(body.get("tools")),
                               reserve_answer=RESERVE_ANSWER, reserve_toolcall=RESERVE_TOOLCALL,
                               min_reasoning=MIN_VIABLE, max_reasoning=MAX_REASONING,
