@@ -397,7 +397,7 @@ are recorded here rather than in its report.
 
 ## 13. Guard 413s void the first production window; second window open
 
-The first 4 h production window (16:32 UTC) was voided after 3 minutes: 71 HTTP 413s, split across both
+The first production window ran 16:24:35-16:26:59 UTC (manifest 70669528) and was voided after 2m24s: 71 HTTP 413s, split across both
 lanes, from the guard refusing the probe (`max_tokens 256`) and the load worker (`max_tokens 192`) although
 ctx was 131072/262144 against a 52-token prompt. Two refusal shapes exist — `insufficient context` and
 `no answer space` — and the earlier small-budget fix matched only the first. The decision now happens
@@ -417,3 +417,23 @@ emits deployment/scratch paths, and `build_specs`, `autodispatch`, `release_reco
 five applicable selftests pass in three environments and the harness is **not** claimed portable end to
 end. Issue #75 records exactly that gap. This is the documented exception the directive allows, not a
 general claim of verification.
+
+## 14. The endurance window is qualifying BASE-GSQ-001, not BASE-GSQ-002
+
+Checked at the process, not at the manifest. The running GPU1 engine (pid 1810394, the lane behind
+`:19098`) loads:
+
+    -m /home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+    --lora /home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf
+
+That is the **unpatched** foundation. BASE-GSQ-002 `argv` instead points at
+`/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf` (MTP head
+4177fa74) on port 18999. So this interval qualifies the configuration the owner calls the unpatched
+specialist, and **it cannot be used to admit BASE-GSQ-002**.
+
+Two further state facts, verified: `configs/baselines/ACTIVE` still reads `BASE-GSQ-001`, and
+BASE-GSQ-002's manifest declares `manifest_version 0.1.0-proposed` with
+`"production_acceptance": "NOT GRANTED"`.
+
+Admission therefore needs, in order: a window that actually runs the patched head through the guarded
+paths, its acceptance, a fresh release record, and the protected owner acknowledgement.
