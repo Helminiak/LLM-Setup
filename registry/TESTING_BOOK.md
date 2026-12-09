@@ -1201,3 +1201,45 @@ on a Kanban card with `--goal` and a stable `--idempotency-key`, let the dispatc
 via `prompt.receipt` / `kanban show` / the SSE feed. Not executed: a deliberate socket-kill against the
 production gateway (endpoint not identified without more probing; refused to cut a live client's connection
 while cards held the lanes) — that belongs in the coordinated window on `hermes serve --isolated`.
+
+### M12. Fused Pi-Hermes s0.5 arm — the previously gated configuration (GPU1, repeats 4)
+
+Gate satisfied first: the conversion is proven bit-exact (250 modules, `max_abs 0.000e+00`, 16 negative controls
+failing as required), so this is the first fused-arm measurement that is not resting on a conversion claim.
+Artifact `exp-01-pi-fused-s0.5-20261208T191908.json`; lane restored to the standing `gsq-lane-gpu1-pi-v3` unit
+afterwards (`active`).
+
+| metric | control (BF16) | Pi-Agent v3 s1.0 | **fused Pi s0.5** | Q8 engram |
+|---|---|---|---|---|
+| accepted / 24 | 11 (45.8 %) | 17 (70.8 %) | **16 (66.7 %)** | 16 (66.7 %) |
+| first pass of decided | 52.4 % | 81.0 % | 72.7 % | 80.0 % |
+| truncations | 3 | 3 | **2** | 4 |
+| median wall | 25.8 s | 11.7 s | 35.6 s | 19.3 s |
+| tokens per accepted | 11,510 | 5,818 | 6,175 | 8,040 |
+| errors | 0 | 0 | 0 | 0 |
+
+Per task (accepted / 4):
+
+| task | control | Pi-Agent v3 | fused 0.5 | Q8 engram |
+|---|---|---|---|---|
+| eng05-fix | 1 | 4 | 4 | 4 |
+| eng05-fresh | 0 | 2 | 2 | 2 |
+| eng06-analyser | 1 | **0** | **1** | 2 |
+| num-half-even | 1 | 3 | 1 | **0** |
+| serialize-contract | 4 | 4 | 4 | 4 |
+| longctx-retrieval | 4 | 4 | 4 | 4 |
+
+**This reproduces the historical direction on ENG06, on a corrected suite.** The Monday table claimed fused Pi 0.5
+"retained baseline 2/4" on ENG06 while Pi-Agent v3 failed it 0/4. Measured here: fused 0.5 scores 1/4 — exactly
+the control's 1/4 — while Pi-Agent v3 scores 0/4. The absolute number differs because the grader is the corrected
+one (four accepted renderings, 28 assertions), but the *ordering* is reproduced independently: fused 0.5 keeps
+whatever ENG06 capability the base model has, and the unfused Pi-Agent v3 loses it. Three arms now agree on that
+ordering (engram 2 > fused 0.5 = control 1 > pi-v3 0).
+
+Also worth recording, and not a win: fused 0.5 has the **slowest** median wall (35.6 s vs 11.7 s for pi-v3) with
+the **fewest** truncations. Fewer truncations and longer walls are consistent — it finishes long attempts instead
+of hitting the cap — but the throughput figure is single-run and should not be quoted as a rate.
+
+**Not a general upgrade.** Fused 0.5 buys no acceptance over pi-v3 (16 vs 17), loses num-half-even (1/4 vs 3/4),
+and costs ~3× the median wall. Its only distinct advantage is preserving ENG06. Operational choice therefore
+depends on task mix, which is exactly the per-task argument this book keeps making.
