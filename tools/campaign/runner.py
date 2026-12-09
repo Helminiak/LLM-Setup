@@ -33,8 +33,8 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checkrun import (RefusedPath, UnresolvedPath, check_env, expand,  # noqa: E402
-                      run_check)
+from checkrun import (RefusedPath, UnresolvedPath, check_env, checks_argv,  # noqa: E402
+                      expand, run_check)
 
 # Everything host-specific is derived from this checkout and can be overridden, so a run from
 # another clone reads that clone's suite and guard instead of this machine's paths.
@@ -256,43 +256,50 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
-# Graders that need a hidden suite, and the suite each one verifies. The runner checks this itself,
-# in its own process, before the grader runs: exit statuses and stdout are candidate-controlled
-# because a grader imports the candidate, so neither can carry "infrastructure unavailable".
+# Graders that verify a hidden suite, and the suite each one uses. The runner decides availability
+# itself, before the grader runs: exit statuses and stdout are candidate-controlled because a grader
+# imports the candidate, so neither can carry "infrastructure unavailable" (Codex review, third pass).
 SUITE_REQUIREMENTS = {
     "eng05_grade.py": "results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py",
     "eng06_grade.py": "results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py",
+    "real02_grade.py": "results/dual-gpu-ab-2026-12-07/eng/REAL02/hidden/test_flow42_validate_hidden.py",
+    "real03_grade.py": "results/dual-gpu-ab-2026-12-07/eng/REAL03/hidden/test_flow42_parse_hidden.py",
+    "real04_grade.py": "results/dual-gpu-ab-2026-12-07/eng/REAL04/hidden/test_registry_validate_hidden.py",
 }
 
 
-def preflight(chk):
-    """Is the suite this grader needs actually available? Decided here, not by the grader.
+def _repo_root():
+    # tools/campaign/runner.py -> tools/campaign -> tools -> <checkout>
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-    Runs in the runner's own process, before any candidate code exists, using the same authenticated
-    manifest the graders use. Returns (ok, reason).
+
+def suite_preflight(chk):
+    """Is the suite this grader needs available? Decided here, before any candidate code exists.
+
+    The grader is resolved from the check's own argv through checkrun (which expands ${VAR} and pins the
+    file), so the mapping cannot be bypassed by quoting, by an environment variable, or by naming a
+    grader in an argument. Unknown graders simply have no requirement.
     """
-    cmd = chk.get("cmd") or ""
-    name = None
-    for candidate in SUITE_REQUIREMENTS:
-        if candidate in cmd:
-            name = candidate
-            break
-    if name is None:
+    try:
+        argv, _ = checks_argv(chk, check_env())
+    except Exception as e:                     # RefusedPath / UnresolvedPath: grading cannot start
+        return False, str(e)
+    name = os.path.basename(argv[2]) if len(argv) > 2 else ""
+    suite_rel = SUITE_REQUIREMENTS.get(name)
+    if suite_rel is None:
         return True, None
-    # load the pinned module by path: the checks directory is not on sys.path in the runner's process
     import importlib.util
     hp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks", "hidden_pin.py")
     spec = importlib.util.spec_from_file_location("_runner_hidden_pin", hp_path)
     hidden_pin = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hidden_pin)
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    suite = os.path.join(root, SUITE_REQUIREMENTS[name])
+    suite = os.path.join(_repo_root(), suite_rel)
     try:
         ok, reason = hidden_pin.verify(suite)
     except Exception as e:
         return False, f"{name}: suite verification failed ({e})"
     if not ok:
-        return False, f"{name} needs {SUITE_REQUIREMENTS[name]}: {reason}"
+        return False, f"{name} needs {suite_rel}: {reason}"
     return True, None
 
 
@@ -316,7 +323,7 @@ def grade(chk, text=None, workdir=None):
     fresh checkout has no hidden ENG05/ENG06 sources and every such attempt was recorded as a
     rejection.
     """
-    ok, why = preflight(chk)
+    ok, why = suite_preflight(chk)
     if not ok:
         return _infra(f"GRADER UNAVAILABLE: {why}")
     try:
