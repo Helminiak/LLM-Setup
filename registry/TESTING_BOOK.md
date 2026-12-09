@@ -604,6 +604,36 @@ itemised, so it was left alone rather than deleted blind.
 
 Result: `/` went from 95 G free (95 % used) to 459 G free (75 % used).
 
+### K6a. Model storage retirement — 2026-12-08 evening
+
+The follow-on owner-authorised cleanup started at 480,214,953,984 B free on the Lexar
+NM1090 PRO root filesystem (UUID `8a30a4d0-1f6c-46fb-941a-3c52f6d91455`). It ended at
+612,966,076,416 B free: **30.4 % free**, a net gain of 132,751,122,432 B. The four
+operations released 132,778,180,608 allocated bytes; the small difference is concurrent
+filesystem activity. This is additional to K6, not a recount of the earlier 365 G cleanup.
+
+| operation | allocated bytes freed | disposition |
+|---|---:|---|
+| Deduplicated the UD-IQ4_XS rollback's Q8 Engram path against the identical GSQ Q8 Engram inode | 21,760,495,616 | Both paths retained as hard links; sha256 `537fac733dd30320…` verified |
+| Deleted Dec 7 re-release GSQ IQ3_S file | 16,613,957,632 | Explicitly rejected; frozen pre-update IQ3_S remains active on GPU1 |
+| Deleted all 18 DaisyRose BF16 safetensors source shards | 55,563,112,448 | Every shard matched the pinned upstream LFS hash; runnable GGUF and projector retained |
+| Deleted Tiel-Coder UD-Q8_K_XL GGUF | 38,840,614,912 | No configured service or current queue entry, GPU NO-GO metadata screen; exact upstream revision and local hash matched |
+
+The machine-readable [storage inventory](STORAGE_INVENTORY_20261208.json) records each deleted
+file's path, byte count, SHA256, pinned recovery URL, dependency group and reason. It also records
+the active, rollback, admitted, archive and unresolved groups. Windows NTFS was inspected read-only;
+its `hiberfil.sys` and unverified safe-write state precluded archival writes. The Samsung 500 GB
+SSD had only 48,844,808,192 B free and was not filled further. Unique older Basalt conversion,
+the deferred Q4_K_XL pair and the DaisyRose GGUF remain on the primary NVMe pending safe archive
+capacity. No live mapped model, current inference configuration, service or worktree changed.
+
+For each subsequent qualification closeout, classify the full artifact dependency group with
+the test result. Before retirement, check the active service argv, mappings, open descriptors,
+qualification leases and worker references; pin upstream revision and per-file hash; preserve
+unique conversions and evidence; then delete rejected recoverable groups or copy and verify
+archival groups before unlinking source files. Keep HOT active weights, WARM admitted tests and
+rollback, and COLD upstream-recoverable or verified archive artifacts in the inventory.
+
 ### K7. PCIe placement verified under load
 
     GPU0  00000000:01:00.0  Gen5 x8   99 % util, 360 W, 48 °C   (max width 16, wired x8)
