@@ -852,7 +852,7 @@ serialize 4/4, longctx 4/4. Draft acceptance +8 pp and tokens/accepted -14 % at 
 acceptance is the mechanism the patch claims. The +2/24 acceptance is inside noise for n=24 and is
 not claimed as a correctness gain; the throughput and token cost are.
 
-### N3. Pi-Agent v4.0 (released 07:37Z today) is a regression on this workload
+### N3. Pi-Agent v4.0 (released 07:37Z today) gives no gain at a higher token cost
 
 | arm (patched head, scale 1.0, n-max 2) | accepted | trunc | p50 | tok/accepted | acc/h |
 |---|---|---|---|---|---|
@@ -871,7 +871,7 @@ Screening arms (12 attempts each, same seeds as the first two reps of the n=24 c
 
 | scale | accepted | trunc | p50 | tok/accepted |
 |---|---|---|---|---|
-| 1.0 (exp-31 reps 0-1) | **10/12** | 1 | 9.1 s | **5,010** |
+| 1.0 (exp-31 reps 0-1) | **10/12** | 1 | 9.1 s | **3,859.5** |
 | 0.75 | 7/12 | 4 | 18.4 s | 9,660 |
 | 0.5 | 6/12 | 4 | 20.0 s | 10,450 |
 
@@ -905,8 +905,8 @@ Four cells per adapter setting on the patched head, same seeds, one lane load ea
 | xhigh / 32768 | 0/2 (1 length — generated the full 32,768) | not run |
 | high / 32768 | 0/2 | **2/2** |
 
-The adapter is the cause: 1 acceptance in 16 attempts across four conditions, against 4/6 for the base
-model. Budget is not the fix (doubling left the adapter at 0/2 and one attempt ran the whole 32,768
+The adapter is the cause: 1 acceptance in 12 adapter attempts across four conditions, against 4/6 for the base
+model (only two no-adapter cells were run). Budget is not the fix (doubling left the adapter at 0/2 and one attempt ran the whole 32,768
 without converging); effort is not the lever (high 0/4 vs xhigh 1/4 with the adapter is noise). The
 control's best cell is high/32768 at 2/2, so 16384 is marginal for the base model and irrelevant for
 the adapter. **Do not route analyser-class work through the adapter.**
@@ -927,7 +927,7 @@ Measured on the same lane, same workload, sampler at 1 Hz (`engram-bf16-mem`, `e
 | sectors read | **+2,785,744 (~1.42 GB)** | **+1,624,168 (~0.83 GB)** |
 
 Q8 halves the file and cuts storage reads by 42 %; it does **not** lower host memory (resident, PSS,
-anonymous and swap are within 0.3 %) and does not reduce swap-in. The memory gap is closed: the Q8
+anonymous and swap are within 0.4 %; PSS differs by 0.36 %) and does not reduce swap-in. The memory gap is closed: the Q8
 table buys I/O, not RAM, and nothing here supports promoting it on memory grounds.
 
 ### N8. Independent holdout tasks (authored by Codex today, not by the supervisor)
@@ -998,7 +998,8 @@ for the Q8 engram (I/O) or more RAM, not for a timeout or a guard change.
 ### N10. Recommended configuration
 
 **Primary worker lane (GPU0, Basalt, unchanged configuration, effort `high`, budget 16384):** 16/24,
-8/8 holdout, 203 accepted tasks/hour, zero truncations. Fastest qualified lane and the only one that
+8/8 holdout, 203 accepted tasks/hour, zero truncations. Fastest qualified lane and the more productive
+one; **both lanes solved the holdout 8/8**, so the holdout separates throughput, not knowledge
 solved the independent holdout on every attempt.
 
 **Specialist lane (GPU1, GSQ-RCO IQ3_S + Pi-Agent v3.0 s1.0 on the patched MTP head, depth 2, xhigh):**
@@ -1006,7 +1007,7 @@ solved the independent holdout on every attempt.
 
 | task | route to | why |
 |---|---|---|
-| eng05-fix | Basalt (4/4, 2.2 s) | equal acceptance, 10x faster |
+| eng05-fix | Basalt (4/4, 2.2 s vs 3.1 s) | equal acceptance, 1.4x faster |
 | eng05-fresh | GPU1 v3 (3/4 vs 2/4) | acceptance |
 | eng06-analyser | Basalt (2/4); base model without adapter 2/2 at high/32768 | the adapter costs this task |
 | num-half-even | GPU1 v3 (3/4 vs 1/4) | acceptance |

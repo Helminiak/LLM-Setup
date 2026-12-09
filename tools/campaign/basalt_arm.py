@@ -18,7 +18,10 @@ import time
 import urllib.error
 import urllib.request
 
-ROOT = "/home/joe/wt-model-storage-20261208"
+# derived, not hard-coded: these scripts live in <repo>/tools/campaign/, so the repo root is two
+# levels up. CAMPAIGN_ROOT overrides it for an out-of-tree run.
+ROOT = os.environ.get("CAMPAIGN_ROOT") or os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "campaign"))
 from checkrun import check_env, expand, run_check  # noqa: E402
 
