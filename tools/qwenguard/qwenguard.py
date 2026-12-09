@@ -67,13 +67,20 @@ _MSG_OVERHEAD = int(os.environ.get("QG_MSG_OVERHEAD", "6"))     # role markers +
 _TPL_OVERHEAD = int(os.environ.get("QG_TPL_OVERHEAD", "16"))    # fixed template preamble
 # Calibrated on Basalt: one short message measured 33 tokens against 11 raw; four messages 81
 # against 42; a code message 41 against 19. fixed=16, per_message=6 reproduces all three to +-1.
-_APPROX_MARGIN = float(os.environ.get("QG_APPROX_MARGIN", "1.03"))
+# 1.03 held on plain chat, but a Kanban worker payload (system prompt + tool schemas) counted 14,381
+# against the server's 19,556. The estimate is a LOWER BOUND, so the margin is set for the worst
+# payload seen rather than the best.
+_APPROX_MARGIN = float(os.environ.get("QG_APPROX_MARGIN", "1.20"))
 MIN_VIABLE = int(os.environ.get("QG_MIN_VIABLE", "256"))
 # Default comes from alloc.MAX_REASONING: one authoritative policy value, env may override.
 MAX_REASONING = int(os.environ.get("QG_MAX_REASONING", str(_alloc.MAX_REASONING)))
 MIN_REASONING = int(os.environ.get("QG_MIN_REASONING", "256"))
+# A completion ceiling. Leaving this None meant the guard asked for the entire remaining window
+# (max_tokens=511,251 on a 13k prompt); Basalt then refused the request because prompt + max_tokens
+# exceeded the window, and every Kanban worker session died on its second turn. 65536 keeps every
+# measured workload (largest completion 16,306) intact while making the request satisfiable.
 MAX_COMPLETION = (int(os.environ["QG_MAX_COMPLETION"])
-                  if os.environ.get("QG_MAX_COMPLETION") else None)  # None = window is the only cap
+                  if os.environ.get("QG_MAX_COMPLETION") else 65536)
 
 
 def _post(path, payload, timeout=60):
@@ -872,6 +879,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               client_max_tokens=body.get("max_tokens"))
 
         if not res.get("ok"):
+            detail = str(res.get("detail") or "")
+            if "unknown context size" in detail:
+                # The lane is between engine restarts and /props cannot report a window. Refusing
+                # here takes the whole lane down for the duration of the restart - every worker gets
+                # a 413 and dies (observed 2026-12-09 10:33, when Basalt stopped its engine after a
+                # 60 s stall). Forward it instead, record loudly, and let the engine enforce its own
+                # limit; allocation resumes as soon as /props answers again.
+                base["count_failed"] = "context size unknown; engine may be restarting"
+                fin = self._safe_forward(_serialise(body), streaming)
+                self._finish("unavailable_no_ctx", base, None, fin)
+                return
             log_record({**base, "action": "reject", "detail": res.get("detail"),
                         "incomplete": None})
             self._send(413, {"error": {"type": "insufficient_context",
@@ -881,6 +899,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
         body["reasoning_budget_tokens"] = res["reasoning_budget"]
         body["max_tokens"] = res["max_tokens"]
+        # The engine refuses prompt+max_tokens > ctx and never truncates. With an approximate count
+        # that combination must be enforced here, on the number we are about to send.
+        room = ctx - int(prompt_tokens * 1.05) - 512
+        if isinstance(body["max_tokens"], int) and body["max_tokens"] > room:
+            body["max_tokens"] = max(_alloc.MIN_ANSWER, room)
         fin = self._safe_forward(_serialise(body), streaming)
         self._finish(res["action"], base, res, fin)
 
