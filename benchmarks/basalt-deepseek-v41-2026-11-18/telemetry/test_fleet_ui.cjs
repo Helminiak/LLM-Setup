@@ -13,6 +13,8 @@ vm.runInNewContext(script,context);
 const {segments,seriesFromHosts,summary,svg} = context.__test;
 const split = segments([[100,2],[101,null],[102,3],[110,4]],99,112);
 assert.deepEqual(Array.from(split,x=>Array.from(x,p=>Array.from(p))),[[[100,2]],[[102,3]],[[110,4]]]);
+assert.equal(segments([[0,2],[60,3],[180,4]],0,181,60).length,2,'missing one-minute bucket must break line');
+assert.equal(segments([[0,2],[300,3],[900,4]],0,901,300).length,2,'missing five-minute bucket must break line');
 const rendered = summary({summary:{current_tps:null,total_output_tokens:null,reporting_hosts:1,configured_hosts:3}});
 assert.match(rendered,/Reporting hosts/);
 assert.match(rendered,/1 \/ 3/);
