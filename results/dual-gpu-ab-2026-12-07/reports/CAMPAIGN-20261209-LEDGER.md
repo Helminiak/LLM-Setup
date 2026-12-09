@@ -213,3 +213,47 @@ lease's purpose was to keep dispatchers off the lanes during the interval, and t
   `CAMPAIGN-20261209-RESULTS.md` §9a); no weights were downloaded.
 - **v4.0 equivalence** is not proven: n=24 gives 6 v3-only vs 3 v4-only (exact McNemar p≈0.51). The
   claim is "no gain demonstrated at higher token cost", not "v4 is worse in general".
+
+## 9. Post-campaign convergence (afternoon, 2026-12-09)
+
+Work done after the interval closed, with the receipts it produced.
+
+**QwenGuard (#51) — the guard was enforcing nothing on GPU0.** `qwenguard-gpu0` forwards to `:19297`
+correctly (the `:18997` in the issue is stale), but its prompt counter
+`POST /v1/chat/completions/input_tokens` 404s on Basalt, so every request took
+`passthrough_no_count`: no context check, no budget sizing, no error. Fixed in PR #70 by counting via
+`/tokenize` with calibrated template overheads and recording `count_method`. Verified live: action
+clamp, ctx 524288, `max_tokens=16384` preserved, and the same 10,818-token eng06 completion as the
+direct port. **Production profiles now use the guards** (`basalt-worker-gpu0` → `:19097`,
+`q35-worker-gpu1` → `:19098`); guarded and direct were compared on both lanes before the change.
+
+**Host memory — churn, not a leak, not the engram.** Two servers hold 42.5 GB of swapped *anonymous*
+memory (Basalt 32.0 GB, hindsight-extract 10.5 GB); the engram is file-backed (`Pss_File` 70 MB).
+100 s of Basalt load faulted 2.2 GB of its own anon back in with zero new swap-out. The single OOM
+kill was a Hermes worker scope hashing artifacts under a cgroup limit. Record: `reports/HOST-MEMORY-20261209.md`.
+
+**Hindsight retention — a missing model, not a timeout.** The retain route asked Ollama for
+`qwen3.5:4b`, which did not exist (404 in 0.23 s) so every retain fell through to the CPU server.
+Pulled the model, then found the 4B emits reasoning and returns empty content unless
+`reasoning_effort=none` (measured: 300 tokens/empty vs 17 tokens/valid JSON/1.24 s); recorded in
+`local-backend.env`. The effective retain provider (mini-pc `bonsai25-27b-pascal`, 60 s timeout) answers
+a three-fact extraction in **3.2 s at 21.7 tok/s**, so a 180 s timeout is not indicated and the
+256-token "limit" was a probe artifact (`RETAIN_MAX_COMPLETION_TOKENS=4000`).
+
+**Harness — a refused grading is infrastructure.** `runner.grade()` now separates accepted / rejected /
+infra_invalid / unchecked, and `provision_hidden.py` makes the hidden suites reproducible by pinning 11
+digests and restoring bytes from `origin/baseline/base-gsq-001`. First version was rejected by Codex
+with four reproduced defects (grader refusal still scored as rejection, hanging candidate classified as
+infrastructure, path escapes, self-certifying pin file); all four fixed and re-tested, second review
+pending. Not merged until approved.
+
+**Authority gate.** Third Codex pass at `60bffdc`: **APPROVE as a proposal**, HIGH-1 closed, "does not
+weaken the gate", activation not approved. The 002 admission package (`ADMISSION-PACKAGE.md`) now
+carries today's re-verified fingerprints, the negative-test matrix, and the restart-persistence test
+actually run (identical argv and n_ctx after a unit bounce).
+
+**Frontier.** Upstream llama.cpp `b13098` = `7b9a6d7` (2026-12-08, CUDA fusion overlap checks); our
+engine is upstream lineage at `72a780e` (2026-12-04), so a rebase is a real but unqualified delta.
+ISTA's GSQ-RCO repo is unchanged since 2026-12-08 (patch files present, no new head). New same-day
+candidate: `Yanyun233/Qwen4-35B-A3B-Pi-Agent-v3-Mixed-GGUF` (16.29 GB IQ3), a fused v3 **without the
+PLE/engram table** — relevant to the memory problem as well as to acceptance.
