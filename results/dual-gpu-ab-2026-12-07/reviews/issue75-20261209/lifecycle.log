@@ -1,0 +1,20 @@
+arm selftest-lifecycle-campaign-selftest-txwallnu  mode server  tasks 6  repeats 1
+Traceback (most recent call last):
+  File "/tmp/harness75/tools/campaign/runner.py", line 617, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/harness75/tools/campaign/runner.py", line 533, in main
+    unit = start_lane(spec)
+  File "/tmp/harness75/tools/campaign/runner.py", line 210, in start_lane
+    raise Refused(f"could not start lane {unit}: {(p.stderr or p.stdout).strip()[:300]}")
+Refused: could not start lane exp-selftest-lifecycle-campaign-selftest-txwallnu-19101: Failed to connect to user scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
+
+runner exits 0                                 FAIL  rc=1
+unit was launched and became healthy           FAIL  absent
+no leaked-listener warning                     PASS  none
+results written                                FAIL  none
+port released after the run                    PASS  free
+no surviving server process                    PASS  none
+unit not left active                           FAIL  
+
+RESULT: FAIL (4): runner exits 0, unit was launched and became healthy, results written, unit not left active

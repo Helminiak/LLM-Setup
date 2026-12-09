@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Resolve and run a suite task's check command in exactly one place.
 
-The frozen suite used to hardcode `/home/joe/LLM-Setup/tools/campaign/checks/<grader>.py` in every
+The frozen suite used to hardcode a deployment's absolute checks directory in every
 check command, so a corrected grader in any other checkout was never the grader that ran, and the
 suite could not run outside the clone it was written in. Both the runner and the suite validator now
 go through here, so what the validator proves is what a re-measurement executes.
@@ -29,6 +29,8 @@ import re
 import shlex
 import subprocess
 import sys
+
+from paths import runtime_env
 
 
 def campaign_root():
@@ -85,8 +87,8 @@ def check_env(extra=None):
     got created inside the checkout.
     """
     env = dict(os.environ)
-    env.setdefault("CAMPAIGN_ROOT", campaign_root())
-    env.setdefault("CAMPAIGN_WORKDIR", os.path.join(env.get("TMPDIR") or "/tmp", "campaign"))
+    for name, value in runtime_env().items():
+        env.setdefault(name, value)
     if extra:
         if "CAMPAIGN_CHECKS" in extra:
             raise RefusedPath("CAMPAIGN_CHECKS cannot be overridden: the grader is part of the "
@@ -126,6 +128,32 @@ def expand(value, env):
         raise UnresolvedPath(message or f"{name} is not set; run this through "
                                         f"tools/campaign/runner.py or pass it explicitly")
     return _VAR.sub(sub, value)
+
+
+def resolve_spec_paths(spec):
+    """Resolve only path fields; hashes, prompts and other spec data are literal.
+
+    Relative paths are repository-relative, including when invoked from another
+    working directory. Never use this to select the canonical grader directory.
+    """
+    # Artifact resolution must not authenticate graders early: a refused grader
+    # belongs to grade()'s infra_invalid population, not a spec-loading exception.
+    env = dict(os.environ)
+    for name, value in runtime_env().items():
+        env.setdefault(name, value)
+
+    def path(value):
+        value = os.path.expanduser(expand(value, env))
+        return os.path.normpath(value if os.path.isabs(value)
+                                else os.path.join(env["CAMPAIGN_ROOT"], value))
+
+    out = dict(spec)
+    for name in ("binary", "model", "ple", "mmproj", "suite"):
+        if out.get(name):
+            out[name] = path(out[name])
+    if out.get("adapter"):
+        out["adapter"] = dict(out["adapter"], path=path(out["adapter"]["path"]))
+    return out
 
 
 def resolve_workdir(chk, env):

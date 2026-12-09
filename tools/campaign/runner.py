@@ -34,20 +34,12 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from checkrun import (RefusedPath, UnresolvedPath, check_env, checks_argv,  # noqa: E402
-                      expand, run_check)
+                      expand, run_check, resolve_spec_paths)
+from paths import LOCK, GUARD, STATE, BASE, RUNS, location
 
 # Everything host-specific is derived from this checkout and can be overridden, so a run from
 # another clone reads that clone's suite and guard instead of this machine's paths.
-_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LOCK = os.environ.get("CAMPAIGN_LOCK", "/home/joe/.local/state/qwenguard/qualification.lock")
-GUARD = os.environ.get("CAMPAIGN_GUARD",
-                       os.path.join(_ROOT, "configs", "baselines", "BASE-GSQ-001", "handover-guard.sh"))
-STATE = os.environ.get("CAMPAIGN_STATE",
-                       os.path.join(_ROOT, "results", "dual-gpu-ab-2026-12-07", "experiments"))
-TOOLS = os.environ.get("CAMPAIGN_TOOLS",
-                       os.path.join(_ROOT, "configs", "baselines", "BASE-GSQ-001", "tools"))
-RUNS = os.environ.get("CAMPAIGN_RUNS",
-                      os.path.join(os.environ.get("CAMPAIGN_WORKDIR") or "/tmp", "campaign", "runs"))
+TOOLS = location("CAMPAIGN_TOOLS", os.path.join(BASE, "tools"))
 
 
 class Refused(Exception):
@@ -106,6 +98,7 @@ def file_sha256(path, use_cache=True):
 
 def preflight(spec, allow_locked=False):
     """Everything that can make a run invalid, checked before a lane is touched."""
+    spec.update(resolve_spec_paths(spec))
     if os.path.exists(LOCK) and not allow_locked:
         raise Refused(f"qualification lock is held ({LOCK}); lane work is not authorised")
     if not os.path.exists(GUARD):
@@ -167,6 +160,7 @@ def preflight(spec, allow_locked=False):
 
 
 def argv_for(spec):
+    spec = resolve_spec_paths(spec)
     a = [
         spec["binary"], "-m", spec["model"],
         "--ple", spec["ple"], "--mmproj", spec["mmproj"],
@@ -497,7 +491,7 @@ def main():
     a = ap.parse_args()
     if not a.spec:
         raise SystemExit("--spec is required")
-    spec = json.load(open(a.spec))
+    spec = resolve_spec_paths(json.load(open(a.spec)))
     if a.sampling:
         override = json.loads(a.sampling)
         spec["sampling"] = {**spec.get("sampling", {}), **override}
@@ -520,7 +514,7 @@ def main():
     if not pre or pre != "PASS":
         print(f"REFUSED: {pre}")
         return 1
-    suite_path = a.suite or expand(spec["suite"], check_env())
+    suite_path = resolve_spec_paths({"suite": a.suite or spec["suite"]})["suite"]
     tasks = [json.loads(l) for l in open(suite_path) if l.strip()]
     if len({t["id"] for t in tasks}) != len(tasks):
         raise SystemExit("duplicate task ids in suite")

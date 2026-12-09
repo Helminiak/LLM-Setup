@@ -56,7 +56,7 @@ def main():
         unknown = [c for c in cells if c[:2] not in {(x[0], x[1]) for x in CELLS}]
         if unknown:
             raise SystemExit(f"unknown cells: {unknown}")
-    spec = json.load(open(a.spec))
+    spec = runner.resolve_spec_paths(json.load(open(a.spec)))
     if a.adapter == "none":
         spec.pop("adapter", None)
     spec["port"] = 18997  # avoid colliding with the standing lane's port
@@ -85,7 +85,7 @@ def main():
         for effort, budget, reps in cells:
             cell = {"effort": effort, "budget": budget, "rows": []}
             for rep in range(reps):
-                wd = os.path.join("/tmp/campaign/runs", f"eng06-{a.adapter}",
+                wd = os.path.join(runner.RUNS, f"eng06-{a.adapter}",
                                   task["id"], f"{effort}-{budget}-rep{rep}")
                 r = one(dict(task, max_tokens=budget), effort, budget,
                         int(task.get("seed", 1234)) + rep, wd)

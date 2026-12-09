@@ -21,12 +21,12 @@ import subprocess
 import sys
 import time
 
-LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
-GUARD = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/handover-guard.sh"
-SMOKE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/runners/dual_gsq_smoke.py"
-RUNNER = "/home/joe/LLM-Setup/tools/campaign/runner.py"
-SPECS = "/home/joe/LLM-Setup/tools/campaign/specs"
-STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
+from paths import ROOT, RESULTS, LOCK, GUARD, location
+
+SMOKE = os.path.join(RESULTS, "runners/dual_gsq_smoke.py")
+RUNNER = str(ROOT / "tools/campaign/runner.py")
+SPECS = location("CAMPAIGN_SPECS", ROOT / "tools/campaign/specs")
+STATE = location("CAMPAIGN_STATE", os.path.join(RESULTS, "experiments"))
 LOG = os.path.join(STATE, "autodispatch.log")
 RECEIPT = os.path.join(STATE, "autodispatch-state.json")
 

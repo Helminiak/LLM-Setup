@@ -6,10 +6,13 @@ pressure signal that actually predicts a stall), and NVMe read bytes so paging s
 rather than as a mystery slowdown.
 """
 import json
+import os
 import subprocess
 import time
 
-OUT = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments/resource-samples.jsonl"
+from paths import STATE, location
+
+OUT = location("CAMPAIGN_RESOURCE_OUT", os.path.join(STATE, "resource-samples.jsonl"))
 DURATION = 4 * 3600
 INTERVAL = 5
 
@@ -67,6 +70,7 @@ def nvme():
 
 
 def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     end = time.time() + DURATION
     with open(OUT, "a") as f:
         while time.time() < end:
