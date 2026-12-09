@@ -44,7 +44,8 @@ What the log shows over nine hours:
 
     32x  "LLM member 0 (openai/bonsai25-27b-pascal) failed on call: ; trying it last for 60s; trying next member (1 left)"
     32x  "trying next member"          (every failure advanced)
-    3x   "... recovered"
+    12x  "... recovered"               (Claude counted 44 member-0 lines = 32 failed + 12 recovered;
+                                        my earlier '3 recovered' came from a tail, not a count)
     0x   member 1 failures
 
 So `_should_failover` does return True here: the provider converts its own timeout into `TimeoutError`

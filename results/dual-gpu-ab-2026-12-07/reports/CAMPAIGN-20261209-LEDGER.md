@@ -437,3 +437,31 @@ BASE-GSQ-002's manifest declares `manifest_version 0.1.0-proposed` with
 
 Admission therefore needs, in order: a window that actually runs the patched head through the guarded
 paths, its acceptance, a fresh release record, and the protected owner acknowledgement.
+
+## 15. Hindsight failover: the one real defect, patched and accepted in isolation
+
+Claude's decision table over the seven cancellation cases found exactly one gap, and I reproduced it as a
+test before touching the package:
+
+- **Pre-patch**, a cancellation already requested on the task but surfaced by the member as an ordinary
+  `Exception` (closed client, or a deadline racing the cancel) made `_dispatch` start the next member's
+  call - up to 900 s for retain - under a task nobody was waiting for, and cool the healthy primary on the
+  way out. The test failed with the fallback having been called once.
+- **Post-patch**, the same test passes: the task settles as `CancelledError` and the fallback is never
+  called. 9/9 tests pass, including genuine cancellation, transport failure, provider timeout,
+  `OutputTooLongError`, both-failing (last error surfaces, exactly one call per member) and a single-member
+  chain.
+
+`_should_failover` is untouched: it is correct, and the symptom was never in it.
+
+Implementation: `tools/campaign/patch_hindsight_failover.py` - three anchored edits (import asyncio;
+capture `task.cancelling()` and convert to `CancelledError` when it has increased; log the exception class
+instead of an empty `%s`), idempotent, with a backup, a JSON receipt holding before/after SHA-256, and a
+`--revert` that refuses to run if the file changed underneath it. Applied f9038239 -> b5cad8b6.
+
+**Not active.** The running service still has the old module in memory; activation is a restart, which is
+an authorized safe boundary and not inside this endurance window. The change only removes fallback work
+under cancellation, so an unexpected restart would not alter the endurance workload either.
+
+Also corrected from the same review: 44 "LLM member 0" lines are 32 failures + **12 recoveries**, not the
+3 I reported from a tail.
