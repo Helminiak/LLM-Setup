@@ -34,3 +34,19 @@ Branch: fix/handover-guard-and-baseline-20261209; HEAD: 3d19e1b; uncommitted pro
 Validation: 43/43 tests PASS; 20/20 manifest entries match; git diff --check clean. Tracked files unchanged by this review. Remaining proposal blocker: HIGH-1 above.
 
 NOT PUBLISHED — authorized local review append only.
+
+
+Exact-SHA re-review — 2026-12-09
+Reviewed committed tree: 26e2bfe881f90dc7f34975d6073b59462d6e9285 (isolated git archive).
+
+**Decision: APPROVE as a PROPOSAL. HIGH-1 is CLOSED. This change does not weaken the gate. Activation is not approved.**
+
+1. Both authority paths call `binding_reasons()`, requiring matching baseline, manifest SHA-256 and lanes SHA-256. Fresh guard loads reject unchanged authority after trimming `lanes.json` or changing the manifest, including when record claims are also trimmed. Acknowledgements require the exact configured unit set and validate every generation. Releases require exact port coverage and use `PORT_TO_UNIT`; contradictory unit names fail. Omitting an entire lane fails. Omitting only a release entry's optional `unit` field can legitimately pass: the authoritative mapping still selects and checks every unit. Independently verified both units are queried and either active unit causes refusal.
+
+2. HIGH-1 regression: `BindingOnAcknowledgement.test_wrong_lanes_digest_refused` asserts rc=1 when the acknowledgement's lanes digest differs from the active binding. Removing acknowledgement binding validation in the disposable copy produces two failures (that test and `test_missing_binding_refused`); removing release binding validation produces three failures. Thus the binding fix is regression-sensitive. Nonblocking coverage caveat: `Release.test_omitted_unit_uses_the_binding_not_position` asserts only success with both mocked units inactive; restoring the old positional fallback still passes all 48 tests. It should assert queried units or make the skipped unit active.
+
+3. No further proposal blocker found. Candidate qualification remains independently unverified. Before activation, complete the documented integration/acceptance prerequisites and adapt the release writer's still-hardcoded 001 manifest, units and ports; emitting `baseline_binding` alone does not complete that adaptation.
+
+Validation: committed archive 48/48 tests PASS; 26 additional isolated checks across 001/002 PASS; 20/20 MANIFEST.sha256 entries match. Only this review append changed in the worktree.
+
+NOT PUBLISHED — authorized local review append only.
