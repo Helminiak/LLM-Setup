@@ -457,6 +457,7 @@ def summarise(rows, arm, elapsed_s=None):
         "accepted": len(acc),
         "attempted_acceptance": len(decided),
         "first_pass_rate": round(len(decided_acc) / len(decided), 4) if decided else None,
+        "elapsed_s": wall_s,
         "accepted_per_hour": round(len(acc) / (wall_s / 3600.0), 2) if wall_s else None,
         "truncations": len([r for r in done if r.get("truncated")]),
         "median_wall_ms": lat[len(lat) // 2],
@@ -596,8 +597,7 @@ def main():
                         r["check_tail"] = r2.get("check_tail") or r.get("check_tail")
                 r["repeat"] = rep
                 rows.append(r)
-                mark = {True: "accepted", False: "rejected", None: "unchecked"}[r.get("accepted")] \
-                    if r.get("ok") else "ERROR"
+                mark = (r.get("outcome") or "unchecked") if r.get("ok") else "transport"
                 print(f"  {task['id']:<16} rep{rep} {r.get('wall_ms', 0):>7} ms  "
                       f"ct={r.get('completion_tokens')}  {mark}")
     finally:

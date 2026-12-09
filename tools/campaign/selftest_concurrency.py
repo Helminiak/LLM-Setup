@@ -15,15 +15,14 @@ import json
 import os
 import subprocess
 import sys
-import threading
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 
-ENG05 = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG05"
-RUNNER = "/home/joe/LLM-Setup/tools/campaign/runner.py"
-EXPERIMENTS = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
-SUITE = "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl"
-RUNS = "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs"
+from selftest_support import ENG, TOOLS, Harness
+
+ENG05 = str(ENG / "ENG05")
+RUNNER = str(TOOLS / "runner.py")
+SUITE = str(TOOLS / "suites/eng-core.jsonl")
+REPEATS = 2
 
 REFERENCE = open(os.path.join(ENG05, "hidden/reference_ledger.py")).read()
 BAD = """
@@ -45,6 +44,8 @@ def answer(prompt, good):
         return "```python" + BAD + "```", "stop"
     if "streaming trade ledger" in p or "class ledger" in p:
         return "```python\n" + REFERENCE + "\n```", "stop"
+    if "endurance journal" in p:
+        return "```python\n" + (ENG / "ENG06/hidden/reference_analyse.py").read_text() + "\n```", "stop"
     if "round_half_even" in p:
         return "```python" + '''
 from decimal import Decimal, ROUND_HALF_EVEN
@@ -54,11 +55,11 @@ def round_half_even(value, places):
 ''' + "```", "stop"
     if "canonical(records)" in p:
         return "```python" + '''
-import hashlib, json
+import json
 def canonical(records):
-    lines = [json.dumps({k: r[k] for k in sorted(r)}, separators=(",", ":"), ensure_ascii=False)
-             for r in records]
-    return hashlib.sha256("\\n".join(lines).encode()).hexdigest()
+    if any(k.startswith("_") for r in records for k in r):
+        raise ValueError("underscore key")
+    return json.dumps(records, sort_keys=True, separators=(",", ":"), allow_nan=False)
 ''' + "```", "stop"
     if "incident log" in p:
         return "LEASE: lz-7f3a2b\nPEAK_SWAP_GIB: 25.7\nFIRST_FAIL_UTC: 06:12:44Z\n", "stop"
@@ -100,7 +101,8 @@ def make_handler(good):
     return H
 
 
-def main():
+def run(harness):
+    EXPERIMENTS = str(harness.state)
     fails = []
 
     def check(name, ok, detail=""):
@@ -108,28 +110,21 @@ def main():
         if not ok:
             fails.append(name)
 
-    servers = []
     for port, good in ((19100, True), (19101, False)):
-        srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(good))
-        threading.Thread(target=srv.serve_forever, daemon=True).start()
-        servers.append(srv)
-    time.sleep(0.5)
+        harness.serve(port, make_handler(good))
 
     base = {"mode": "request", "gpu": 0, "binary": "/bin/true", "alias": "stub", "ctx": 262144,
             "suite": SUITE, "sampling": {"temperature": 1.0},
-            "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
-            "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
-            "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
-            "artifacts": {"model": "8f6eca998b30c253", "ple": "7acac59cc1bc60d7",
-                          "mmproj": "93d26db1c905ea7f"}}
+            **harness.artifacts}
+
     procs = []
     for arm, port in (("selftest-conc-good", 19100), ("selftest-conc-bad", 19101)):
-        sp = f"/tmp/{arm}.json"
+        sp = str(harness.path / f"{arm}.json")
         json.dump(dict(base, id=arm, port=port), open(sp, "w"))
         procs.append((arm, subprocess.Popen(
             [sys.executable, RUNNER, "--spec", sp, "--endpoint", f"http://127.0.0.1:{port}",
-             "--mode", "request", "--repeats", "1", "--allow-locked"],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+             "--mode", "request", "--repeats", str(REPEATS), "--allow-locked"],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=harness.env)))
     outs = {arm: p.communicate(timeout=900)[0] for arm, p in procs}
 
     check("both arms complete", all(p.returncode == 0 for _, p in procs),
@@ -144,7 +139,7 @@ def main():
 
     good = recs["selftest-conc-good"].get("summary", {})
     bad = recs["selftest-conc-bad"].get("summary", {})
-    check("correct arm accepted the reference answers", (good.get("accepted") or 0) >= 3,
+    check("correct arm accepted the reference answers", good.get("accepted") == 6 * REPEATS,
           f"accepted={good.get('accepted')}")
     check("wrong arm accepted nothing", bad.get("accepted") == 0, f"accepted={bad.get('accepted')}")
 
@@ -159,19 +154,27 @@ def main():
     check("arms share no grading directory", not overlap,
           f"{len(overlap)} shared: {sorted(overlap)[:2]}")
 
-    # and no arm may have graded into the legacy shared path
-    legacy = [r.get("workdir") for a in roots for r in recs[a].get("rows", [])
-              if r.get("workdir") and "/runs/" not in r.get("workdir", "")]
-    check("no run used a legacy shared workdir", not legacy, f"{legacy[:2]}")
+    for arm, rec in recs.items():
+        rows = rec.get("rows", [])
+        check(f"{arm} checks every task/repeat separately",
+              len(rows) == len(roots[arm]) == 6 * REPEATS
+              and all(r.get("workdir") == str(harness.runs / arm / r["id"] / f"rep{r['repeat']}")
+                      for r in rows))
+        summary = rec.get("summary", {})
+        check(f"{arm} has no infrastructure/unchecked/transport",
+              summary.get("infra_invalid") == summary.get("unchecked") == summary.get("errors") == 0)
 
-    for s in servers:
-        s.shutdown()
     print()
     if fails:
         print(f"RESULT: FAIL ({len(fails)}): {', '.join(fails)}")
         return 1
     print("RESULT: PASS - concurrent arms are graded on their own answers")
     return 0
+
+
+def main():
+    with Harness() as harness:
+        return run(harness)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,106 @@
+{
+  "source": "/home/joe/wt-harness-20261209/results/dual-gpu-ab-2026-12-07/experiments/selftest-stub-run-20261209T104236.json",
+  "source_sha256": "cde5d245130f7c3ebe4edcb643cf17c3319ecfec7c24f350d1e17a0aba0b4ed4",
+  "facts": "Preserved pre-remediation run: deployed suite commands rejected by local canonical grader check; not a model rejection.",
+  "summary": {
+    "arm": "selftest-stub-run",
+    "requests": 6,
+    "decided_attempts": 0,
+    "first_pass_of_decided": null,
+    "truncated_rate": null,
+    "errors": 0,
+    "accepted": 0,
+    "attempted_acceptance": 0,
+    "first_pass_rate": null,
+    "accepted_per_hour": 0.0,
+    "truncations": 0,
+    "median_wall_ms": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "reasoning_per_accepted": null,
+    "tokens_per_accepted": null,
+    "infra_invalid": 6,
+    "unchecked": 0,
+    "infra_invalid_reasons": [
+      "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/check_text.",
+      "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/eng05_grade",
+      "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/eng06_grade",
+      "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/numeric_che",
+      "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/serialize_c"
+    ]
+  },
+  "rows": [
+    {
+      "id": "eng05-fix",
+      "accepted": null,
+      "outcome": "infra_invalid",
+      "grader_status": "unavailable",
+      "check_rc": null,
+      "check_tail": [
+        "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/eng05_grade.py is not in the canonical checks directory /home/joe/wt-harness-20261209/tools/campaign/checks"
+      ],
+      "text_sha256": "ed7fa9f70ba2db44",
+      "truncated": false
+    },
+    {
+      "id": "eng05-fresh",
+      "accepted": null,
+      "outcome": "infra_invalid",
+      "grader_status": "unavailable",
+      "check_rc": null,
+      "check_tail": [
+        "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/eng05_grade.py is not in the canonical checks directory /home/joe/wt-harness-20261209/tools/campaign/checks"
+      ],
+      "text_sha256": "ed7fa9f70ba2db44",
+      "truncated": false
+    },
+    {
+      "id": "eng06-analyser",
+      "accepted": null,
+      "outcome": "infra_invalid",
+      "grader_status": "unavailable",
+      "check_rc": null,
+      "check_tail": [
+        "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/eng06_grade.py is not in the canonical checks directory /home/joe/wt-harness-20261209/tools/campaign/checks"
+      ],
+      "text_sha256": "ad03eb5e16bba9a9",
+      "truncated": false
+    },
+    {
+      "id": "num-half-even",
+      "accepted": null,
+      "outcome": "infra_invalid",
+      "grader_status": "unavailable",
+      "check_rc": null,
+      "check_tail": [
+        "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/numeric_check.py is not in the canonical checks directory /home/joe/wt-harness-20261209/tools/campaign/checks"
+      ],
+      "text_sha256": "bcd854a5674ff9f6",
+      "truncated": false
+    },
+    {
+      "id": "serialize-contract",
+      "accepted": null,
+      "outcome": "infra_invalid",
+      "grader_status": "unavailable",
+      "check_rc": null,
+      "check_tail": [
+        "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/serialize_check.py is not in the canonical checks directory /home/joe/wt-harness-20261209/tools/campaign/checks"
+      ],
+      "text_sha256": "2dd4a6cf2ef12e83",
+      "truncated": false
+    },
+    {
+      "id": "longctx-retrieval",
+      "accepted": null,
+      "outcome": "infra_invalid",
+      "grader_status": "unavailable",
+      "check_rc": null,
+      "check_tail": [
+        "GRADER UNAVAILABLE: grader /home/joe/LLM-Setup/tools/campaign/checks/check_text.py is not in the canonical checks directory /home/joe/wt-harness-20261209/tools/campaign/checks"
+      ],
+      "text_sha256": "adb00e15115116e1",
+      "truncated": true
+    }
+  ]
+}

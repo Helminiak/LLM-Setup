@@ -1,0 +1,22 @@
+$ /home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3 /tmp/campaign-fresh-20261209/tools/campaign/selftest_pipeline.py
+CWD: /tmp/campaign-fresh-20261209
+Traceback (most recent call last):
+  File "/tmp/campaign-fresh-20261209/tools/campaign/selftest_pipeline.py", line 215, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/campaign-fresh-20261209/tools/campaign/selftest_pipeline.py", line 211, in main
+    return run(harness)
+  File "/tmp/campaign-fresh-20261209/tools/campaign/selftest_pipeline.py", line 93, in run
+    harness.serve(PORT, Handler)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/campaign-fresh-20261209/tools/campaign/selftest_support.py", line 36, in serve
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+  File "/home/joe/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/home/joe/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted

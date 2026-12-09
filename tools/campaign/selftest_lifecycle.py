@@ -12,11 +12,11 @@ import subprocess
 import sys
 import time
 
-RUNNER = "/home/joe/LLM-Setup/tools/campaign/runner.py"
-FAKE = "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/fake_llama.py"
-EXPERIMENTS = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
+from selftest_support import TOOLS, Harness
+
+RUNNER = str(TOOLS / "runner.py")
+FAKE = str(TOOLS / "fixtures/fake_llama.py")
 PORT = 19101
-SPEC = "/tmp/lifecycle-spec.json"
 
 
 def listening(port):
@@ -24,8 +24,9 @@ def listening(port):
     return [l for l in out.splitlines() if f":{port} " in l]
 
 
-def main():
-    os.chmod(FAKE, 0o755)
+def run(harness):
+    EXPERIMENTS = str(harness.state)
+    SPEC = str(harness.path / "spec.json")
     fails = []
 
     def check(name, ok, detail=""):
@@ -33,18 +34,16 @@ def main():
         if not ok:
             fails.append(name)
 
+    arm = "selftest-lifecycle-" + harness.path.name
+    unit = f"exp-{arm}-{PORT}.service"
     spec = {
-        "id": "selftest-lifecycle", "mode": "server", "gpu": 0, "port": PORT,
+        "id": arm, "mode": "server", "gpu": 0, "port": PORT,
         "binary": FAKE,
-        "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
-        "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
-        "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+        **harness.artifacts,
         "alias": "fake-lifecycle", "ctx": 262144, "memory_max": "2G",
-        "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+        "suite": str(TOOLS / "suites/eng-core.jsonl"),
         "sampling": {"temperature": 1.0}, "repeats": 1,
         "allow_shared_gpu": True,   # the real lanes own the GPUs; this test must not need them
-        "artifacts": {"model": "8f6eca998b30c253", "ple": "7acac59cc1bc60d7",
-                      "mmproj": "93d26db1c905ea7f"},
     }
     json.dump(spec, open(SPEC, "w"))
 
@@ -52,8 +51,10 @@ def main():
     # --allow-locked: the guard correctly refuses while another supervisor's lanes are up, and this
     # test is a stand-in on a spare port, not a lane claim
     r = subprocess.run([sys.executable, RUNNER, "--spec", SPEC, "--allow-locked"],
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True, timeout=900, env=harness.env)
     out = r.stdout + r.stderr
+    if r.returncode:
+        print(out[-2000:])
     check("runner exits 0", r.returncode == 0, f"rc={r.returncode}")
     check("unit was launched and became healthy", "lane healthy on" in out,
           next((l.strip() for l in out.splitlines() if "lane healthy" in l), "absent"))
@@ -67,22 +68,24 @@ def main():
     left = listening(PORT)
     check("port released after the run", not left, left[0] if left else "free")
     ps = subprocess.run(["ps", "-eo", "pid,args"], capture_output=True, text=True).stdout
-    survivors = [l for l in ps.splitlines() if "fake_llama.py" in l and "ps -eo" not in l]
+    survivors = [l for l in ps.splitlines() if FAKE in l and "ps -eo" not in l]
     check("no surviving server process", not survivors, survivors[0][:80] if survivors else "none")
-    st = subprocess.run(["systemctl", "--user", "is-active", f"exp-selftest-lifecycle-{PORT}.service"],
+    st = subprocess.run(["systemctl", "--user", "is-active", unit],
                         capture_output=True, text=True).stdout.strip()
     check("unit not left active", st in ("inactive", "failed", "unknown", "not-found"), st)
 
     if new:
         rec = json.load(open(os.path.join(EXPERIMENTS, new[0])))
         s = rec["summary"]
-        check("suite executed against the stand-in", s.get("requests") == 5, f"requests={s.get('requests')}")
+        check("suite executed against the stand-in", s.get("requests") == 6, f"requests={s.get('requests')}")
         check("reasoning captured from reasoning_content",
               (s.get("reasoning_tokens") or 0) > 0 or s.get("reasoning_per_accepted") is not None,
               f"reasoning_tokens={s.get('reasoning_tokens')}")
         check("repeats taken from the spec", rec.get("repeats") == 1, f"repeats={rec.get('repeats')}")
         check("all tasks graded, none dropped",
-              len(rec.get("rows", [])) == 5, f"rows={len(rec.get('rows', []))}")
+              len(rec.get("rows", [])) == 6
+              and s.get("infra_invalid") == s.get("unchecked") == 0
+              and all(r.get("check_rc") is not None for r in rec.get("rows", [])), f"rows={len(rec.get('rows', []))}")
 
     print()
     if fails:
@@ -90,6 +93,11 @@ def main():
         return 1
     print("RESULT: PASS — launch, health, suite, stop and release all verified without a GPU")
     return 0
+
+
+def main():
+    with Harness() as harness:
+        return run(harness)
 
 
 if __name__ == "__main__":

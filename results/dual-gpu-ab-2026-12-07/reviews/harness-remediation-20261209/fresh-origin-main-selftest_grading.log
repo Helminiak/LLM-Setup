@@ -1,0 +1,21 @@
+$ /home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3 /tmp/campaign-fresh-20261209/tools/campaign/selftest_grading.py
+CWD: /tmp/campaign-fresh-20261209
+ok    wrong answer -> rejected
+ok    hanging candidate -> rejected (timeout)
+ok    candidate exit(78) -> rejected
+ok    missing suite -> infra_invalid
+ok    numeric grader not gated
+ok    unchecked excluded from rate and cost
+ok    acceptance counts both graded passes
+ok    first-pass uses only two decided rows
+ok    truncation uses four graded rows
+ok    accepted/hour uses full measured elapsed
+ok    transport, infra and unchecked stay separate
+ok    cost excludes ungraded/transport rows
+ok    eng05_grade.py maps inside the checkout
+ok    eng06_grade.py maps inside the checkout
+ok    real02_grade.py maps inside the checkout
+ok    real03_grade.py maps inside the checkout
+ok    real04_grade.py maps inside the checkout
+
+RESULT: PASS — grading split, preflight coverage and populations all behave
