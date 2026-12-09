@@ -74,6 +74,25 @@ Ranked by expected effect, each requiring an authorised window:
 Explicitly **not** recommended: Q8 engram for memory reasons (measured: PSS +0.36 %, swap-in
 identical, only storage reads improve), raising overcommit, or disabling swap host-wide.
 
+## 4a. It happened for real: the lane stalled on swap and stopped its engine
+
+At 10:33 UTC, while a Kanban worker was using the lane through the guard, Basalt stopped its engine:
+
+    [server] error: engine reported request exceeds the context window ...
+    basalt serve: error: no progress for 60 s during a request (request -1) - stopping the engine
+    threads waiting on the disk (state D): 1 of 292 - the engine is waiting for the drive
+    memory: 9498 MiB resident, 31653 MiB in swap, 32209 MiB RAM available; 2123616 major page faults
+
+That is the predicted failure mode, observed: 31.6 GB of the engine's own memory in swap, a request
+that faulted it back in, a 60-second window with no progress, and the engine killed by its own stall
+detector. The server restarted it on the next request (569 tok/s, 12/16 drafts accepted), so the lane
+recovered without intervention — but any request in that window fails.
+
+This moves §4 item 1 and 2 from "worth doing" to "required before the lane is called production
+ready": the context reservation is why 32 GB is swappable in the first place, and `MemorySwapMax=0`
+would have kept it resident (32 GB available at the time of the stall). Neither was applied: both need
+an authorised window, and forcing 32 GB resident without one risks the OOM this is meant to prevent.
+
 ## 5. GPU headroom
 
 VRAM during the interval peaked at 25,864 MiB; at rest GPU0 is 25,644 MiB and GPU1 24,934 MiB of
