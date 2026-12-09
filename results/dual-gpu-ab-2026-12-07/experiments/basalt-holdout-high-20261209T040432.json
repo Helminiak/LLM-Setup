@@ -1,0 +1,196 @@
+{
+ "spec": {
+  "lane": "basalt-gpu0",
+  "port": 19297,
+  "model": "qwen4-35b-a3b"
+ },
+ "started": "2026-12-09T04:04:32-0500",
+ "summary": {
+  "arm": "basalt-holdout-high",
+  "effort": "high",
+  "budget": 16384,
+  "repeats": 4,
+  "requests": 8,
+  "errors": 0,
+  "accepted": 8,
+  "attempted_acceptance": 8,
+  "first_pass_rate": 1.0,
+  "truncations": 0,
+  "median_wall_ms": 10982,
+  "completion_tokens": 33293,
+  "reasoning_tokens_est": 22281,
+  "tokens_per_accepted": 4161.6,
+  "elapsed_s": 56.0,
+  "accepted_per_hour": 514.73
+ },
+ "rows": [
+  {
+   "id": "eng07-numeric",
+   "ok": true,
+   "wall_ms": 12690,
+   "completion_tokens": 7719,
+   "prompt_tokens": 518,
+   "reasoning_chars": 21026,
+   "reasoning_tokens_est": 5256,
+   "content_chars": 5619,
+   "decode_tps": 613.5,
+   "finish_reason": "stop",
+   "text_sha256": "f43660e4ba47d3b5",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG07 SCORE: 50/50 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng07-numeric/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "eng08-concurrency",
+   "ok": true,
+   "wall_ms": 1892,
+   "completion_tokens": 1047,
+   "prompt_tokens": 702,
+   "reasoning_chars": 2646,
+   "reasoning_tokens_est": 662,
+   "content_chars": 1980,
+   "decode_tps": 612.0,
+   "finish_reason": "stop",
+   "text_sha256": "8aac30ff376494f8",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG08 SCORE: 35/35 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng08-concurrency/rep0",
+   "repeat": 0
+  },
+  {
+   "id": "eng07-numeric",
+   "ok": true,
+   "wall_ms": 10982,
+   "completion_tokens": 6494,
+   "prompt_tokens": 518,
+   "reasoning_chars": 16948,
+   "reasoning_tokens_est": 4237,
+   "content_chars": 5341,
+   "decode_tps": 596.7,
+   "finish_reason": "stop",
+   "text_sha256": "89f21e5bd459dfb3",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG07 SCORE: 50/50 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng07-numeric/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "eng08-concurrency",
+   "ok": true,
+   "wall_ms": 845,
+   "completion_tokens": 494,
+   "prompt_tokens": 702,
+   "reasoning_chars": 1000,
+   "reasoning_tokens_est": 250,
+   "content_chars": 1002,
+   "decode_tps": 675.0,
+   "finish_reason": "stop",
+   "text_sha256": "a9f6cc93ad89dd5e",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG08 SCORE: 35/35 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng08-concurrency/rep1",
+   "repeat": 1
+  },
+  {
+   "id": "eng07-numeric",
+   "ok": true,
+   "wall_ms": 13435,
+   "completion_tokens": 8014,
+   "prompt_tokens": 518,
+   "reasoning_chars": 21048,
+   "reasoning_tokens_est": 5262,
+   "content_chars": 6269,
+   "decode_tps": 601.0,
+   "finish_reason": "stop",
+   "text_sha256": "35c924aa4e17475d",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG07 SCORE: 50/50 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng07-numeric/rep2",
+   "repeat": 2
+  },
+  {
+   "id": "eng08-concurrency",
+   "ok": true,
+   "wall_ms": 1599,
+   "completion_tokens": 990,
+   "prompt_tokens": 702,
+   "reasoning_chars": 2791,
+   "reasoning_tokens_est": 698,
+   "content_chars": 1592,
+   "decode_tps": 665.8,
+   "finish_reason": "stop",
+   "text_sha256": "7d3c5fc681751207",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG08 SCORE: 35/35 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng08-concurrency/rep2",
+   "repeat": 2
+  },
+  {
+   "id": "eng07-numeric",
+   "ok": true,
+   "wall_ms": 12482,
+   "completion_tokens": 7667,
+   "prompt_tokens": 518,
+   "reasoning_chars": 21910,
+   "reasoning_tokens_est": 5478,
+   "content_chars": 4987,
+   "decode_tps": 619.0,
+   "finish_reason": "stop",
+   "text_sha256": "6e16c012d9d961ec",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG07 SCORE: 50/50 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng07-numeric/rep3",
+   "repeat": 3
+  },
+  {
+   "id": "eng08-concurrency",
+   "ok": true,
+   "wall_ms": 1479,
+   "completion_tokens": 868,
+   "prompt_tokens": 702,
+   "reasoning_chars": 1752,
+   "reasoning_tokens_est": 438,
+   "content_chars": 2015,
+   "decode_tps": 638.9,
+   "finish_reason": "stop",
+   "text_sha256": "cac1f681c512bd90",
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "ENG08 SCORE: 35/35 PASS"
+   ],
+   "accepted": true,
+   "workdir": "/tmp/campaign/runs/basalt-holdout-high/eng08-concurrency/rep3",
+   "repeat": 3
+  }
+ ]
+}

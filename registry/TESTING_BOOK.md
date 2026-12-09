@@ -792,3 +792,231 @@ establishes it. That is a diff for a reviewer, not something a runner can prove 
    what remains is a real-work ROI comparison, not an equivalence test.
 5. Publish the Basalt smoke evidence or re-derive it from one run; do not quote the current numbers
    in any external report.
+
+## N. Session results — 2026-12-09 (overnight optimization, post-M12)
+
+Owner directive `7fef38b5cb65985d…` (`results/dual-gpu-ab-2026-12-07/owner-directives/2026-12-09-overnight-model-optimization.md`).
+Full working record: `results/dual-gpu-ab-2026-12-07/reports/CAMPAIGN-20261209-LEDGER.md`; raw arm
+records `results/dual-gpu-ab-2026-12-07/experiments/*.json`; invalidated records quarantined in
+`experiments/invalid/` with their reasons. Corrected suite = 6 tasks x 4 attempts, hidden suites
+pinned, same graders for every arm.
+
+### N1. The installed foundation did **not** contain the Dec-7 MTP head
+
+Our IQ3_S file hashed `8f6eca998b30c253…`, which is exactly the patch manifest's `old_sha256` for that
+build. Hub current is `4177fa7433d4f4d9…`. The ISTA patch (486,792,192 B, `05cb20f2a2d2b785…`, 30
+tensors in `blk.40`) was applied to a **separate copy**; the copy now hashes `4177fa74…` and the
+original is byte-identical to before. The shared HF cache was not touched
+(`blk.40` is the MTP head; every trunk byte is unchanged).
+
+### N2. The patched head is a throughput improvement, not a correctness change
+
+| arm (GPU1, v3 s1.0, n-max 2) | accepted | trunc | p50 | tok/accepted | acc/h | draft acceptance |
+|---|---|---|---|---|---|---|
+| old head — fixed-length bench only | — | — | — | — | — | 1,312/2,472 = 53.1 % |
+| **patched head — full suite** | **19/24** | 3 | 8.97 s | **5,010** | 149.4 | 1,402/2,292 = 61.2 % bench; 54,781/80,782 = 67.8 % over the suite |
+| M12 reference, old head (same adapter) | 17/24 | 3 | 11.7 s | 5,818 | — | not recorded at the time |
+
+Per task on the patched head: eng05-fix 4/4, eng05-fresh 3/4, eng06 1/4, num-half-even 3/4,
+serialize 4/4, longctx 4/4. Observed: draft acceptance +8 pp and tokens/accepted -14 % at equal-or-better
+acceptance, which is the mechanism the patch claims. Two limits on that sentence: the +2/24 is inside
+noise for n=24, and the M12 reference was measured in a different session with the GPU shared all
+window, so there is no paired control — the -14 % is a difference between two configurations, not an
+isolated effect of the patch. What the record supports is "no regression observed, and drafts are
+accepted far more often", not proven noninferiority.
+
+### N3. Pi-Agent v4.0 (released 07:37Z today) gives no gain at a higher token cost
+
+| arm (patched head, scale 1.0, n-max 2) | accepted | trunc | p50 | tok/accepted | acc/h |
+|---|---|---|---|---|---|
+| v3.0 (`a5f6a4c7…`) | **19/24** | 3 | 8.97 s | **5,010** | **149.4** |
+| v4.0 (`2b3c5da5…`) | 16/24 | 3 | 8.00 s | 6,488 | 119.6 |
+
+The loss is concentrated where this suite is analytical: eng05-fresh 2/4 vs 3/4, num-half-even 1/4 vs
+3/4; equal on eng05-fix (4/4), eng06 (1/4), serialize (4/4), longctx (4/4). v4's own claim is about
+live Pi multi-repo SWE runs, which this suite does not measure. Status: **REJECTED for our workload**,
+not "worse in general". n=24 gives 6 v3-only vs 3 v4-only matched outcomes (exact McNemar p=0.51), so
+the honest statement is "no gain demonstrated, at higher token cost", not proof of inferiority — and
+the corrected-suite ranking must not be read as a stable ordering, since 12 of 24 attempts is a small
+sample either way.
+
+### N4. LoRA scale: 1.0 > 0.75 > 0.5, and the cost is tokens
+
+Screening arms (12 attempts each, same seeds as the first two reps of the n=24 control):
+
+| scale | accepted | trunc | p50 | tok/accepted |
+|---|---|---|---|---|
+| 1.0 (exp-31 reps 0-1) | **10/12** | 1 | 9.1 s | **3,859.5** |
+| 0.75 | 7/12 | 4 | 18.4 s | 9,660 |
+| 0.5 | 6/12 | 4 | 20.0 s | 10,450 |
+
+Halving the adapter doubles the token cost and loses the numeric task entirely (num-half-even 0/2 at
+both 0.75 and 0.5 vs 2/2 at 1.0). Recommend scale 1.0; the K2 finding that the *fused* adapter is a
+different object still stands, so this is not the fused-s0.5 arm repeated.
+
+### N5. Basalt (GPU0): effort does not matter at matched budget; budget does
+
+| arm | accepted | trunc | p50 | tok/accepted | acc/h |
+|---|---|---|---|---|---|
+| high / 16384 | **16/24** | 0 | 8.17 s | 8,611 | 203.3 |
+| xhigh / 16384 | **16/24** | 0 | 5.73 s | 8,854 | 188.2 |
+| high / 8192 | 13/24 | 7 | 5.64 s | 7,264 | 251.1 |
+| xhigh / 8192 | 15/24 | 5 | 5.65 s | 6,267 | 310.3 |
+
+high vs xhigh is a tie at 16/24 both, with `high` using fewer tokens; the higher acc/h at 8192 is
+bought with truncated answers (eng06 and eng05-fresh hit the cap), so 16384 stays. Basalt is the
+fastest qualified lane measured (203 acc/h vs 149 on GPU1); both lanes solved the independent holdout
+8/8, so it separates throughput, not knowledge.
+
+### N6. ENG06: the failure is not (only) budget, and not the adapter alone
+
+Four cells per adapter setting on the patched head, same seeds, one lane load each
+(`eng06-matrix-v3`, `eng06-matrix-none`; lane identity asserted from `/v1/models` before measuring):
+
+| cell | v3 s1.0 | no adapter |
+|---|---|---|
+| xhigh / 16384 | 1/4 (1 length) | 2/4 (1 length) |
+| high / 16384 | 0/4 (1 length) | not run |
+| xhigh / 32768 | 0/2 (1 length — generated the full 32,768) | not run |
+| high / 32768 | 0/2 | **2/2** |
+
+The adapter is the cause: 1 acceptance in 12 adapter attempts across four conditions, against 4/6 for the base
+model (only two no-adapter cells were run). Budget is not the fix (doubling left the adapter at 0/2 and one attempt ran the whole 32,768
+without converging); effort is not the lever (high 0/4 vs xhigh 1/4 with the adapter is noise). The
+control's best cell is high/32768 at 2/2, so 16384 is marginal for the base model and irrelevant for
+the adapter. **Do not route analyser-class work through the adapter.**
+
+### N7. Q8 vs BF16 engram: measured, not inferred from file size
+
+Measured on the same lane, same workload, sampler at 1 Hz (`engram-bf16-mem`, `engram-q8-mem`):
+
+| | BF16 (41.0 GB file) | Q8_0 (21.8 GB file) |
+|---|---|---|
+| peak VmRSS | 2,168,060 kB | 2,175,448 kB |
+| peak PSS | 2,106,395 kB | 2,113,921 kB |
+| peak anonymous | 1,589,628 kB | 1,590,060 kB |
+| VmSwap held | 215,152 kB | 214,472 kB |
+| MemAvailable low | 46.85 GB | 46.98 GB |
+| swap-in during load+workload | +85,402 pages | +85,994 pages |
+| major faults | +67,094 | +55,119 |
+| sectors read | **+2,785,744 (~1.42 GB)** | **+1,624,168 (~0.83 GB)** |
+
+Q8 halves the file and cuts storage reads by 42 %; it does **not** lower host memory (resident, PSS,
+anonymous and swap are within 0.4 %; PSS differs by 0.36 %) and does not reduce swap-in. The memory gap is closed: the Q8
+table buys I/O, not RAM, and nothing here supports promoting it on memory grounds.
+
+### N8. Independent holdout tasks (authored by Codex today, not by the supervisor)
+
+`tools/campaign/suites/eng-analytic.jsonl`: `eng07-numeric` (exact fixed-point statistics,
+nearest-rank percentiles, half-even rounding, population variance, invalid-argument contracts) and
+`eng08-concurrency` (linearization and idempotency defects in a concurrent latest-contribution
+aggregator). Graders carry 56 and 35 assertions with 9 negative controls each and a hang control; the
+self-test proves reference PASS / wrong FAIL across fenced, unfenced, CRLF, multi-block, stdout-spoof,
+syntax-error and timeout inputs.
+
+| lane | eng07 | eng08 | accepted |
+|---|---|---|---|
+| Basalt high/16384 | 4/4 | 4/4 | **8/8** |
+| Basalt xhigh/16384 | 3/4 | 4/4 | 7/8 |
+| GPU1 v3 s1.0 (patched) | 4/4 | 4/4 | **8/8** (p50 23.5 s, 173/h) |
+
+Independent review (Codex, `reviews/codex-evidence-review-20261209.md`) found a false-PASS path in
+`eng07` — invalid `places` was only exercised on empty input — which is now fixed with non-empty
+controls and a permanent mutation control (`checks/selftest/eng07_places_only_empty.py`); regrading
+tonight's holdout outputs changed no verdict.
+
+### N9. Frozen four-hour endurance
+
+**Verdict: ACCEPTED.** No restart, no dead worker, no grader fault, coverage inside the declared window.
+
+Interval 4.0 h declared, 4.00 h observed; coverage
+0.9833 of the scheduled graded attempts; transport failures 0;
+truncated graded attempts 6; lane restarts 0; dead workers
+0. Frozen manifest and both lane specs were hashed at freeze time and the
+qualification lease blocked dispatchers for the whole interval (`SKIP qualification lease active` in
+`dispatch-tick.log` every tick).
+
+| lane | graded | accepted | rate | p50 | p95 | sustained-load requests |
+|---|---|---|---|---|---|---|
+| gpu0-basalt | 30 | 23 | 77 % | 3.7 s | 28.6 s | 4200 |
+| gpu1 | 29 | 19 | 66 % | 10.6 s | 82.4 s | 3438 |
+
+Drift probes (fixed-length, greedy, every 10 min; draft acceptance is the interval total):
+
+| lane | probes | first t/s | p50 t/s | last t/s | draft acceptance |
+|---|---|---|---|---|---|
+| gpu0-basalt | 24 | 166 | 641 | 588 | 73.8 % |
+| gpu1 | 24 | 217 | 261 | 263 | 88.0 % |
+
+Per task over the interval:
+- **gpu0-basalt**: eng05-fix 5/5, eng05-fresh 2/5, eng06-analyser 4/5, longctx-retrieval 5/5, num-half-even 2/5, serialize-contract 5/5
+- **gpu1**: eng05-fix 5/5, eng05-fresh 3/5, eng06-analyser 2/5, longctx-retrieval 4/4, num-half-even 0/5, serialize-contract 5/5
+
+Resources: peak GPU temperature 54 C, peak board power 377 W,
+VRAM peak 25864 MiB, MemAvailable low 26.3 GB,
+swap floor 1.8 GB, 477 telemetry samples.
+
+Reading it: both lanes stayed up and kept answering for four hours under continuous load with no
+restart and no error; throughput did not decay (`last` ≈ `p50` on both lanes). The acceptance rate over
+the interval is measured on single attempts cycling the six tasks, so it is not the arm protocol's 4
+repeats per task and is not directly comparable to §4 — the composition differs by construction.
+
+Two things the interval says that the arms could not. First, **a 4-attempt task score is not stable**:
+num-half-even was 3/4 on GPU1 in the arm and 0/5 across the interval, Basalt's eng06 was 2/4 in the arm
+and 4/5 here — same task, same grader, same frozen configs, so 1-2 attempt differences are noise and
+must not drive a routing or promotion decision alone. Second, **swap churn is the host cost of running
+both lanes**: pswpout +10.6M pages and pswpin +6.3M over four hours (~41 GB out, ~24 GB back in),
+MemAvailable 46.6 GB -> 26.3 GB floor, swap-free touching 1.8 GB before recovering. Nothing failed, but
+a 61 GB host with a 41 GB BF16 engram mmap has little headroom — that is K5 amplified, and the argument
+for the Q8 engram (I/O) or more RAM, not for a timeout or a guard change.
+
+### N10. Recommended configuration
+
+**Primary worker lane (GPU0, Basalt, unchanged configuration, effort `high`, budget 16384):** 16/24,
+8/8 holdout, 203 accepted tasks/hour, zero truncations. Fastest qualified lane and the more productive
+one; **both lanes solved the holdout 8/8**, so the holdout separates throughput, not knowledge.
+
+**Specialist lane (GPU1, GSQ-RCO IQ3_S + Pi-Agent v3.0 s1.0 on the patched MTP head, depth 2, xhigh):**
+19/24 (highest measured) and the right lane for exact numeric and multi-file work.
+
+| task | route to | why |
+|---|---|---|
+| eng05-fix | Basalt (4/4, 2.2 s vs 3.1 s) | equal acceptance, 1.4x faster |
+| eng05-fresh | GPU1 v3 (3/4 vs 2/4) | acceptance |
+| eng06-analyser | Basalt (2/4); base model without adapter 2/2 at high/32768 | the adapter costs this task |
+| num-half-even | GPU1 v3 (3/4 vs 1/4) | acceptance |
+| serialize-contract | GPU1 v3 (4/4) | acceptance |
+| longctx-retrieval | either (4/4 both) | — |
+| holdout statistics/concurrency | either (8/8 both); Basalt for throughput | 514 vs 173 accepted/h |
+
+Do **not** promote: Pi-Agent v4.0 (16/24, +30 % tokens per accepted task), any reduced LoRA scale, or
+Q8 engram on memory grounds.
+
+### N11. Invalidated records and integrity findings
+
+1. **Hidden suites absent from a fresh checkout.** The first exp-31 run and four Basalt arms graded
+   ENG05/ENG06 as `rejected` by infrastructure refusal, not model failure. Restored from
+   `origin/baseline/base-gsq-001` (11/11 files `OK`), graders smoke-tested (28/28, 11/11), records
+   quarantined in `experiments/invalid/`. `report.py` now separates grader refusal from model failure.
+2. **A stale `.sha256.nocache` made the "recompute" path return cached bytes.** The Q8 engram was
+   refused (`hash 3b6a318f… does not match 537fac73…`) although the file is correct: two sidecars
+   carried a wrong digest. `runner.file_sha256(use_cache=False)` now truly bypasses both sidecars.
+3. **Grader digest drift** refused a holdout arm after the grader was edited; the manifest is only
+   authoritative when re-recorded and the self-test re-run, which is what happened.
+
+### N12. Remaining production blockers
+
+1. **QwenGuard routes the wrong lane.** `qwenguard-gpu0` forwards `:19097 -> :18997` while Basalt
+   serves `:19297`; `qwenguard-gpu1` forwards `:19098 -> :18999`. Every measurement here was taken on
+   the direct lane ports, so promotion through the guards would change the measured path and its
+   context limit (issue #51).
+2. **The handover guard is bound to the previous lane generation and a stale record.** PR #68 makes the
+   binding data-driven and adds `BASE-GSQ-002` as a proposal; activation still needs launch/rollback/
+   verify for 002, a fresh post-run acceptance, a new release record carrying `baseline_binding`, an
+   `ACTIVE` change with owner acknowledgement, and the gates below resolved.
+3. **Engine revision:** our llama.cpp is `1.1.0-dev commit 72a780e` (2026-12-04); upstream is `b13098`.
+   No acceptance evidence exists for a newer build, and the Pi-Agent publisher's numbers assume one.
+4. **The patched foundation is not the installed one.** Promotion means serving
+   `models/gsq-iq3-mtp-patched/` (rollback: keep the unpatched file, which is untouched).
+5. **Hidden suites are not in a fresh checkout**, so ENG05/ENG06 silently grade as rejected until they
+   are restored from `origin/baseline/base-gsq-001`.
