@@ -50,7 +50,7 @@ def run_handler(body_bytes):
         return ("stop", 5, False, None, 10)
 
     with mock.patch.object(qg, "count_prompt_tokens", return_value=(None, "input_tokens failed: boom", None)), \
-         mock.patch.object(qg, "_ctx_size", return_value=131072), \
+         mock.patch.object(qg, "_ctx_size", return_value=(131072, "props")), \
          mock.patch.object(qg.Handler, "_safe_forward", fake_forward), \
          mock.patch.object(qg, "log_record", records.append):
         h.do_POST()
