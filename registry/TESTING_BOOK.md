@@ -848,9 +848,12 @@ original is byte-identical to before. The shared HF cache was not touched
 | M12 reference, old head (same adapter) | 17/24 | 3 | 11.7 s | 5,818 | — | not recorded at the time |
 
 Per task on the patched head: eng05-fix 4/4, eng05-fresh 3/4, eng06 1/4, num-half-even 3/4,
-serialize 4/4, longctx 4/4. Draft acceptance +8 pp and tokens/accepted -14 % at equal-or-better
-acceptance is the mechanism the patch claims. The +2/24 acceptance is inside noise for n=24 and is
-not claimed as a correctness gain; the throughput and token cost are.
+serialize 4/4, longctx 4/4. Observed: draft acceptance +8 pp and tokens/accepted -14 % at equal-or-better
+acceptance, which is the mechanism the patch claims. Two limits on that sentence: the +2/24 is inside
+noise for n=24, and the M12 reference was measured in a different session with the GPU shared all
+window, so there is no paired control — the -14 % is a difference between two configurations, not an
+isolated effect of the patch. What the record supports is "no regression observed, and drafts are
+accepted far more often", not proven noninferiority.
 
 ### N3. Pi-Agent v4.0 (released 07:37Z today) gives no gain at a higher token cost
 
@@ -863,7 +866,9 @@ The loss is concentrated where this suite is analytical: eng05-fresh 2/4 vs 3/4,
 3/4; equal on eng05-fix (4/4), eng06 (1/4), serialize (4/4), longctx (4/4). v4's own claim is about
 live Pi multi-repo SWE runs, which this suite does not measure. Status: **REJECTED for our workload**,
 not "worse in general". n=24 gives 6 v3-only vs 3 v4-only matched outcomes (exact McNemar p=0.51), so
-the honest statement is "no gain demonstrated, at higher token cost", not proof of inferiority.
+the honest statement is "no gain demonstrated, at higher token cost", not proof of inferiority — and
+the corrected-suite ranking must not be read as a stable ordering, since 12 of 24 attempts is a small
+sample either way.
 
 ### N4. LoRA scale: 1.0 > 0.75 > 0.5, and the cost is tokens
 
