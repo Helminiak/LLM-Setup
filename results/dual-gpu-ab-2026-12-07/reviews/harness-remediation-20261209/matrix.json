@@ -1,0 +1,360 @@
+{
+  "base": "38ac57206bdb2f3b7fbdff3cdea5ff134508aa21",
+  "started_utc": "2026-12-09T16:13:32.840994+00:00",
+  "python": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+  "cases": [
+    {
+      "name": "fresh-origin-main",
+      "root": "/tmp/campaign-fresh-20261209",
+      "cwd": "/tmp/campaign-fresh-20261209",
+      "tests": [
+        {
+          "test": "provision",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/provision_hidden.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.06,
+          "log": "fresh-origin-main-provision.log",
+          "log_sha256": "b3284e1039c9e386b71079660607bf6cbcc4ca74eca326408928f43dd72d9e9e"
+        },
+        {
+          "test": "authenticate",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/provision_hidden.py",
+            "--check"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.054,
+          "log": "fresh-origin-main-authenticate.log",
+          "log_sha256": "eb45c834f3a29a6a7dd9647e20db1c5cdf353e52ad991c6f94d265a966ba1ba6"
+        },
+        {
+          "test": "selftest_grading",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/selftest_grading.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 1.197,
+          "log": "fresh-origin-main-selftest_grading.log",
+          "log_sha256": "d96a5c3f9215f348ced1f3afdb67a113093f768c52a7947daf0196faf2be12ab"
+        },
+        {
+          "test": "selftest_checks",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/selftest_checks.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.486,
+          "log": "fresh-origin-main-selftest_checks.log",
+          "log_sha256": "2bb40be5cf80028edcf7b010bf903465f1d390c6f1027376a17f0202425b76a5"
+        },
+        {
+          "test": "selftest_pipeline",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/selftest_pipeline.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 0.049,
+          "log": "fresh-origin-main-selftest_pipeline.log",
+          "log_sha256": "4cc20f72b62f8ebdb99a48583aa3768cc91de7574aa65b9b88fd66ad733361fb"
+        },
+        {
+          "test": "selftest_concurrency",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/selftest_concurrency.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 0.069,
+          "log": "fresh-origin-main-selftest_concurrency.log",
+          "log_sha256": "ba439e337cacbea5c7b7ac0d874ed8a9d49743f2157b61dd12fdcb93c9a3597b"
+        },
+        {
+          "test": "selftest_lifecycle",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-fresh-20261209/tools/campaign/selftest_lifecycle.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 2.223,
+          "log": "fresh-origin-main-selftest_lifecycle.log",
+          "log_sha256": "2858464c3fc2698b0fff074d6e8238bc20db30f21e45acad3427adba01deaa0f"
+        },
+        {
+          "test": "supplemental-offline",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-remediation-20261209/results/dual-gpu-ab-2026-12-07/reviews/harness-remediation-20261209/offline_controls.py",
+            "/tmp/campaign-fresh-20261209"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 1.187,
+          "log": "fresh-origin-main-supplemental-offline.log",
+          "log_sha256": "b503a78788043218703c1f0ee124f6fd751e57d8adcc4756cad4b6707cd383f3"
+        }
+      ],
+      "source_sha256": {
+        "tools/campaign/compare.py": "4355f54fd576a290597c5e60cd70d54a1fc469a35b85cd73b88d32f94fdd5397",
+        "tools/campaign/fixtures/fake_llama.py": "a958cab179db51bb72b91ae21dd01961e0d3e1b8c6d7241ce45b1d7eaf287c34",
+        "tools/campaign/runner.py": "900f12afc077b88f24aadc1615c7e77af320e988d4c3e61c41929153d40a9412",
+        "tools/campaign/selftest_checks.py": "f8729b34c2f89ea71cae5287132776dbbb6f50ff074303e4917761c9f0cae9da",
+        "tools/campaign/selftest_concurrency.py": "782f7793b92b183f3101fb415cdf1d84597160edc0c04c748b2f2ae4c780d471",
+        "tools/campaign/selftest_grading.py": "493297a9b8c6d1f2340f05604ce13ca567a222610cabc7656afb34d5673aca8f",
+        "tools/campaign/selftest_lifecycle.py": "a93819694cb9de4a90f60602ec10bc756176273f2f092d5dde33bf722609a27b",
+        "tools/campaign/selftest_pipeline.py": "23936874159f3bcda60ad7c72079c26cc6fa6ad4cb565fe82a4742b83893f738",
+        "tools/campaign/selftest_support.py": "07a8192e19267ebeb7836c5fc4fde5fba4fa86e7e411afc40229cb71c8d93b29"
+      },
+      "head": "38ac57206bdb2f3b7fbdff3cdea5ff134508aa21"
+    },
+    {
+      "name": "linked-worktree",
+      "root": "/tmp/campaign-linked-20261209",
+      "cwd": "/tmp/campaign-linked-20261209",
+      "tests": [
+        {
+          "test": "provision",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/provision_hidden.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.047,
+          "log": "linked-worktree-provision.log",
+          "log_sha256": "4ba551ed2d0353f4f96b528e38ad78821f1eb43af315d9a525c05dcf26bc233d"
+        },
+        {
+          "test": "authenticate",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/provision_hidden.py",
+            "--check"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.04,
+          "log": "linked-worktree-authenticate.log",
+          "log_sha256": "60f49afcd5adf526a3ca6f4efa75333a6d1cd28fd424805ac4060e9c75fa2314"
+        },
+        {
+          "test": "selftest_grading",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/selftest_grading.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 1.175,
+          "log": "linked-worktree-selftest_grading.log",
+          "log_sha256": "7ed806f8936d409caf6c757ad8b184dac9ce7afbeb2adfaae52407b2a8457e32"
+        },
+        {
+          "test": "selftest_checks",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/selftest_checks.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.514,
+          "log": "linked-worktree-selftest_checks.log",
+          "log_sha256": "eaa404b1ca341f856d462d209fb81fc6b4db9f6fc7813d8c0d55b6fbe8cd9d83"
+        },
+        {
+          "test": "selftest_pipeline",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/selftest_pipeline.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 0.063,
+          "log": "linked-worktree-selftest_pipeline.log",
+          "log_sha256": "0f79de80364360fb6a7634648968851c5105ac45284d33d2674f11e75378e4d5"
+        },
+        {
+          "test": "selftest_concurrency",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/selftest_concurrency.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 0.052,
+          "log": "linked-worktree-selftest_concurrency.log",
+          "log_sha256": "fb4dfe2c6565539830351958299b9f9b0db9f5abf2067eaf0487fed2c9c1a7c7"
+        },
+        {
+          "test": "selftest_lifecycle",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-linked-20261209/tools/campaign/selftest_lifecycle.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 2.199,
+          "log": "linked-worktree-selftest_lifecycle.log",
+          "log_sha256": "8cb462eea2b5f6e9cdf2e2ddf71bf5a62763bb2adda94da981b1da170e04781b"
+        },
+        {
+          "test": "supplemental-offline",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-remediation-20261209/results/dual-gpu-ab-2026-12-07/reviews/harness-remediation-20261209/offline_controls.py",
+            "/tmp/campaign-linked-20261209"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 1.189,
+          "log": "linked-worktree-supplemental-offline.log",
+          "log_sha256": "d6a42e6ed72d09d82585c30ca58007061e36b7d377286c45e4e2f7443e7aa3f9"
+        }
+      ],
+      "source_sha256": {
+        "tools/campaign/compare.py": "4355f54fd576a290597c5e60cd70d54a1fc469a35b85cd73b88d32f94fdd5397",
+        "tools/campaign/fixtures/fake_llama.py": "a958cab179db51bb72b91ae21dd01961e0d3e1b8c6d7241ce45b1d7eaf287c34",
+        "tools/campaign/runner.py": "900f12afc077b88f24aadc1615c7e77af320e988d4c3e61c41929153d40a9412",
+        "tools/campaign/selftest_checks.py": "f8729b34c2f89ea71cae5287132776dbbb6f50ff074303e4917761c9f0cae9da",
+        "tools/campaign/selftest_concurrency.py": "782f7793b92b183f3101fb415cdf1d84597160edc0c04c748b2f2ae4c780d471",
+        "tools/campaign/selftest_grading.py": "493297a9b8c6d1f2340f05604ce13ca567a222610cabc7656afb34d5673aca8f",
+        "tools/campaign/selftest_lifecycle.py": "a93819694cb9de4a90f60602ec10bc756176273f2f092d5dde33bf722609a27b",
+        "tools/campaign/selftest_pipeline.py": "23936874159f3bcda60ad7c72079c26cc6fa6ad4cb565fe82a4742b83893f738",
+        "tools/campaign/selftest_support.py": "07a8192e19267ebeb7836c5fc4fde5fba4fa86e7e411afc40229cb71c8d93b29"
+      },
+      "head": "38ac57206bdb2f3b7fbdff3cdea5ff134508aa21"
+    },
+    {
+      "name": "different-cwd",
+      "root": "/home/joe/wt-harness-20261209",
+      "cwd": "/tmp/campaign-different-cwd-20261209",
+      "tests": [
+        {
+          "test": "provision",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/provision_hidden.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.042,
+          "log": "different-cwd-provision.log",
+          "log_sha256": "4bce584f74ac0ebc2b6459f0226d14a6bf819510bb1a53c5e61735296cb32ab0"
+        },
+        {
+          "test": "authenticate",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/provision_hidden.py",
+            "--check"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.043,
+          "log": "different-cwd-authenticate.log",
+          "log_sha256": "0c414e5952e86ea2018d879903c30f62b6a996037e2e31f9a88e552ec9e9aa32"
+        },
+        {
+          "test": "selftest_grading",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/selftest_grading.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 1.27,
+          "log": "different-cwd-selftest_grading.log",
+          "log_sha256": "1328a6b247a92ad017d5972d3dd09776a41461eded2b791683e56b739d3da45f"
+        },
+        {
+          "test": "selftest_checks",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/selftest_checks.py"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 0.534,
+          "log": "different-cwd-selftest_checks.log",
+          "log_sha256": "34a842102501f7ec85e6a5cb8d140177f08b1f11752e476d96c57891ba6a7328"
+        },
+        {
+          "test": "selftest_pipeline",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/selftest_pipeline.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 0.05,
+          "log": "different-cwd-selftest_pipeline.log",
+          "log_sha256": "52e2d152e689dd3f20b78b1b66aebca6223c1a967e9fff60081313051d043aed"
+        },
+        {
+          "test": "selftest_concurrency",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/selftest_concurrency.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 0.047,
+          "log": "different-cwd-selftest_concurrency.log",
+          "log_sha256": "82c45ca8465d5c08c22a4bdf6726b521083fba44005c41f59d6c291668a5a651"
+        },
+        {
+          "test": "selftest_lifecycle",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/home/joe/wt-harness-20261209/tools/campaign/selftest_lifecycle.py"
+          ],
+          "rc": 1,
+          "status": "BLOCKED",
+          "elapsed_s": 2.189,
+          "log": "different-cwd-selftest_lifecycle.log",
+          "log_sha256": "abbf6bc3d0d0eeaf1aa2a9ee0d454e8b4e9d5cf7122c9560435bc61039f25a5f"
+        },
+        {
+          "test": "supplemental-offline",
+          "command": [
+            "/home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3",
+            "/tmp/campaign-remediation-20261209/results/dual-gpu-ab-2026-12-07/reviews/harness-remediation-20261209/offline_controls.py",
+            "/home/joe/wt-harness-20261209"
+          ],
+          "rc": 0,
+          "status": "PASS",
+          "elapsed_s": 1.177,
+          "log": "different-cwd-supplemental-offline.log",
+          "log_sha256": "e853aab57f5102bbd68f6426ef15354cae9041d4f1061dc0a988deada338ed46"
+        }
+      ],
+      "source_sha256": {
+        "tools/campaign/compare.py": "4355f54fd576a290597c5e60cd70d54a1fc469a35b85cd73b88d32f94fdd5397",
+        "tools/campaign/fixtures/fake_llama.py": "a958cab179db51bb72b91ae21dd01961e0d3e1b8c6d7241ce45b1d7eaf287c34",
+        "tools/campaign/runner.py": "900f12afc077b88f24aadc1615c7e77af320e988d4c3e61c41929153d40a9412",
+        "tools/campaign/selftest_checks.py": "f8729b34c2f89ea71cae5287132776dbbb6f50ff074303e4917761c9f0cae9da",
+        "tools/campaign/selftest_concurrency.py": "782f7793b92b183f3101fb415cdf1d84597160edc0c04c748b2f2ae4c780d471",
+        "tools/campaign/selftest_grading.py": "493297a9b8c6d1f2340f05604ce13ca567a222610cabc7656afb34d5673aca8f",
+        "tools/campaign/selftest_lifecycle.py": "a93819694cb9de4a90f60602ec10bc756176273f2f092d5dde33bf722609a27b",
+        "tools/campaign/selftest_pipeline.py": "23936874159f3bcda60ad7c72079c26cc6fa6ad4cb565fe82a4742b83893f738",
+        "tools/campaign/selftest_support.py": "07a8192e19267ebeb7836c5fc4fde5fba4fa86e7e411afc40229cb71c8d93b29"
+      },
+      "head": "b07a21bd33682757610b3fbef3c42d7078c6d31a"
+    }
+  ],
+  "elapsed_s": 15.963,
+  "log_normalization": "Trailing whitespace removed; command output and exit statuses otherwise unchanged."
+}

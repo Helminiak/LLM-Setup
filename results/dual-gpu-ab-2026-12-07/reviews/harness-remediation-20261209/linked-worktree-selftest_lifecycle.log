@@ -1,0 +1,22 @@
+$ /home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3 /tmp/campaign-linked-20261209/tools/campaign/selftest_lifecycle.py
+CWD: /tmp/campaign-linked-20261209
+arm selftest-lifecycle-campaign-selftest-8f9fn9un  mode server  tasks 6  repeats 1
+Traceback (most recent call last):
+  File "/tmp/campaign-linked-20261209/tools/campaign/runner.py", line 623, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/campaign-linked-20261209/tools/campaign/runner.py", line 539, in main
+    unit = start_lane(spec)
+  File "/tmp/campaign-linked-20261209/tools/campaign/runner.py", line 216, in start_lane
+    raise Refused(f"could not start lane {unit}: {(p.stderr or p.stdout).strip()[:300]}")
+Refused: could not start lane exp-selftest-lifecycle-campaign-selftest-8f9fn9un-19101: Failed to connect to user scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
+
+runner exits 0                                 FAIL  rc=1
+unit was launched and became healthy           FAIL  absent
+no leaked-listener warning                     PASS  none
+results written                                FAIL  none
+port released after the run                    PASS  free
+no surviving server process                    PASS  none
+unit not left active                           FAIL
+
+RESULT: FAIL (4): runner exits 0, unit was launched and became healthy, results written, unit not left active

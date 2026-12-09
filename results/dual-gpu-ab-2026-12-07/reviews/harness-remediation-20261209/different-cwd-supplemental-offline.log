@@ -1,0 +1,15 @@
+$ /home/joe/.hermes/installs/94acb4575b8e7723/environments/b5a64fdb3e5043fa80dd9941f953af40/venv/bin/python3 /tmp/campaign-remediation-20261209/results/dual-gpu-ab-2026-12-07/reviews/harness-remediation-20261209/offline_controls.py /home/joe/wt-harness-20261209
+CWD: /tmp/campaign-different-cwd-20261209
+pipeline {"accepted": 2, "accepted_per_hour": 2.0, "arm": "pipeline", "attempted_acceptance": 5, "completion_tokens": 843, "decided_attempts": 5, "elapsed_s": 3600, "errors": 0, "first_pass_of_decided": 0.4, "first_pass_rate": 0.4, "infra_invalid": 0, "infra_invalid_reasons": [], "median_wall_ms": 0, "reasoning_per_accepted": 0.0, "reasoning_tokens": 0, "requests": 6, "tokens_per_accepted": 421.5, "truncated_rate": 0.1667, "truncations": 1, "unchecked": 0}
+good {"accepted": 6, "accepted_per_hour": 6.0, "arm": "good", "attempted_acceptance": 6, "completion_tokens": 1112, "decided_attempts": 6, "elapsed_s": 3600, "errors": 0, "first_pass_of_decided": 1.0, "first_pass_rate": 1.0, "infra_invalid": 0, "infra_invalid_reasons": [], "median_wall_ms": 0, "reasoning_per_accepted": 0.0, "reasoning_tokens": 0, "requests": 6, "tokens_per_accepted": 185.3, "truncated_rate": 0.0, "truncations": 0, "unchecked": 0}
+bad {"accepted": 0, "accepted_per_hour": 0.0, "arm": "bad", "attempted_acceptance": 6, "completion_tokens": 156, "decided_attempts": 6, "elapsed_s": 3600, "errors": 0, "first_pass_of_decided": 0.0, "first_pass_rate": 0.0, "infra_invalid": 0, "infra_invalid_reasons": [], "median_wall_ms": 0, "reasoning_per_accepted": null, "reasoning_tokens": 0, "requests": 6, "tokens_per_accepted": null, "truncated_rate": 0.0, "truncations": 0, "unchecked": 0}
+fixture {"accepted": 0, "accepted_per_hour": 0.0, "arm": "fixture", "attempted_acceptance": 6, "completion_tokens": 96, "decided_attempts": 6, "elapsed_s": 3600, "errors": 0, "first_pass_of_decided": 0.0, "first_pass_rate": 0.0, "infra_invalid": 0, "infra_invalid_reasons": [], "median_wall_ms": 0, "reasoning_per_accepted": null, "reasoning_tokens": 60, "requests": 6, "tokens_per_accepted": null, "truncated_rate": 0.0, "truncations": 0, "unchecked": 0}
+comparable runs: 2
+             arm        accepted       attempted      first_pass       acc_per_h  reason_per_acc  tokens_per_acc           trunc          errors        distinct          engram         adapter
+        pipeline               2               5             0.4             2.0             0.0           421.5               1               0               -                              no
+  other-artifact               2               5             0.4             2.0             0.0           421.5               1               0               -                              no
+
+excluded from ranking (1) — different suite, repeats or token budgets:
+  unequal-repeats: {'tasks': 6, 'task_hash': 2750850435940007797, 'repeats': 2, 'budgets': 6102715887488477329, 'suite': 'eng-core.jsonl'}
+
+SUPPLEMENTAL PASS: real graders, canned responses, populations, fixture protocol and comparison; HTTP/systemd NOT TESTED

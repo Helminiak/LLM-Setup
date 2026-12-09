@@ -14,7 +14,10 @@ import json
 import os
 import sys
 
-STATE = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
+ROOT = os.environ.get("CAMPAIGN_ROOT") or os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+STATE = os.environ.get("CAMPAIGN_STATE") or os.path.join(
+    ROOT, "results", "dual-gpu-ab-2026-12-07", "experiments")
 
 
 def load_runs(pattern):
@@ -106,7 +109,7 @@ def main():
             print(f"  {d['arm']:<28} {ratio:5.2f}x   "
                   f"reasoning/accepted {d['reason_per_acc']} vs {base['reason_per_acc']}")
     if excluded:
-        print(f"\nexcluded from ranking ({len(excluded)}) — different suite, repeats or artifacts:")
+        print(f"\nexcluded from ranking ({len(excluded)}) — different suite, repeats or token budgets:")
         for r in excluded:
             print(f"  {r['summary'].get('arm')}: {signature(r)}")
     return 0

@@ -80,6 +80,36 @@ def main():
           (s["attempted_acceptance"], s["first_pass_rate"], s["tokens_per_accepted"], s["unchecked"])
           == (2, 0.5, 30.0, 1), s)
 
+    # Fixed arithmetic oracle: truncation is orthogonal to the grader's verdict.
+    # Neither a transport failure nor ungradable text may enter correctness/cost populations.
+    population = [
+        {"ok": True, "accepted": True, "outcome": "accepted", "wall_ms": 100,
+         "completion_tokens": 10, "truncated": False},
+        {"ok": True, "accepted": False, "outcome": "rejected", "wall_ms": 200,
+         "completion_tokens": 20, "truncated": False},
+        {"ok": True, "accepted": True, "outcome": "accepted", "wall_ms": 300,
+         "completion_tokens": 30, "truncated": True},
+        {"ok": True, "accepted": False, "outcome": "rejected", "wall_ms": 400,
+         "completion_tokens": 40, "truncated": True},
+        {"ok": True, "accepted": None, "outcome": "infra_invalid", "wall_ms": 9000,
+         "completion_tokens": 900, "truncated": True},
+        {"ok": True, "accepted": None, "outcome": "unchecked", "wall_ms": 8000,
+         "completion_tokens": 800, "truncated": True},
+        {"ok": False, "error": "transport", "wall_ms": 7000},
+    ]
+    s = runner.summarise(population, "oracle", elapsed_s=3600)
+    check("acceptance counts both graded passes", s["accepted"] == 2, s)
+    check("first-pass uses only two decided rows",
+          s["attempted_acceptance"] == s["decided_attempts"] == 2
+          and s["first_pass_rate"] == s["first_pass_of_decided"] == 0.5, s)
+    check("truncation uses four graded rows",
+          s["truncations"] == 2 and s["truncated_rate"] == 0.5, s)
+    check("accepted/hour uses full measured elapsed",
+          s["elapsed_s"] == 3600 and s["accepted_per_hour"] == 2, s)
+    check("transport, infra and unchecked stay separate",
+          (s["requests"], s["errors"], s["infra_invalid"], s["unchecked"]) == (7, 1, 1, 1), s)
+    check("cost excludes ungraded/transport rows", s["tokens_per_accepted"] == 50, s)
+
     # 7. every suite-dependent grader is mapped, and the map points inside the checkout
     root = runner._repo_root()
     for grader, rel in runner.SUITE_REQUIREMENTS.items():

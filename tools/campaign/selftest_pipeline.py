@@ -11,19 +11,18 @@ Then it asserts what the campaign depends on: results are written, the summary a
 rejections are recorded as rejections, truncation is counted, and compare.py ranks two runs and
 keeps incomparable ones out.
 """
-import hashlib
 import json
 import os
 import subprocess
 import sys
-import threading
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 
-ENG05 = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/eng/ENG05"
-SPECS = "/home/joe/LLM-Setup/tools/campaign/specs"
-RUNNER = "/home/joe/LLM-Setup/tools/campaign/runner.py"
-EXPERIMENTS = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/experiments"
+from selftest_support import ENG, TOOLS, Harness
+
+ENG05 = str(ENG / "ENG05")
+RUNNER = str(TOOLS / "runner.py")
+COMPARE = str(TOOLS / "compare.py")
 PORT = 19100
 
 REFERENCE = open(os.path.join(ENG05, "hidden/reference_ledger.py")).read()
@@ -89,10 +88,9 @@ class Handler(BaseHTTPRequestHandler):
         })
 
 
-def main():
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    time.sleep(0.4)
+def run(harness):
+    EXPERIMENTS = str(harness.state)
+    harness.serve(PORT, Handler)
     fails = []
 
     def check(name, ok, detail=""):
@@ -104,40 +102,62 @@ def main():
     # this test must not need the lock to be gone
     spec = {
         "id": "selftest-stub-run", "mode": "request", "gpu": 0, "port": PORT,
-        "binary": "/bin/true", "model": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
-        "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
-        "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
-        "alias": "stub", "ctx": 262144, "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+        "binary": "/bin/true", **harness.artifacts,
+        "alias": "stub", "ctx": 262144, "suite": str(TOOLS / "suites/eng-core.jsonl"),
         "sampling": {"temperature": 1.0},
-        "artifacts": {"model": "8f6eca998b30c253", "ple": "7acac59cc1bc60d7",
-                      "mmproj": "93d26db1c905ea7f"},
     }
-    sp = "/tmp/selftest-spec.json"
+    sp = str(harness.path / "spec.json")
     json.dump(spec, open(sp, "w"))
 
     before = set(os.listdir(EXPERIMENTS)) if os.path.exists(EXPERIMENTS) else set()
     r = subprocess.run([sys.executable, RUNNER, "--spec", sp, "--endpoint",
                         f"http://127.0.0.1:{PORT}", "--mode", "request", "--repeats", "1",
-                        "--allow-locked"], capture_output=True, text=True, timeout=900)
+                        "--allow-locked"], capture_output=True, text=True, timeout=900, env=harness.env)
     out = r.stdout + r.stderr
     check("runner completes", r.returncode == 0, f"rc={r.returncode}")
     new = [f for f in os.listdir(EXPERIMENTS) if f.startswith("selftest-stub-run") and f not in before]
     check("results file written", bool(new), new[0] if new else out[-200:])
-    rec = json.load(open(os.path.join(EXPERIMENTS, new[0]))) if new else {}
+    if not new:
+        print(out[-2000:])
+        return 1
+    rec = json.load(open(os.path.join(EXPERIMENTS, new[0])))
     s = rec.get("summary") or {}
     rows = {x["id"]: x for x in rec.get("rows", [])}
 
     check("accepted count is 2 (both eng05)", s.get("accepted") == 2, f"accepted={s.get('accepted')}")
     check("rejections recorded, not dropped",
-          sum(1 for x in rows.values() if x.get("accepted") is False) == 3,
+          sum(1 for x in rows.values() if x.get("accepted") is False) == 4,
           f"{sum(1 for x in rows.values() if x.get('accepted') is False)} rejected")
     check("first-pass rate reflects 2/5", s.get("first_pass_rate") == 0.4,
           f"{s.get('first_pass_rate')}")
     check("truncation counted", s.get("truncations") == 1, f"trunc={s.get('truncations')}")
     check("reasoning tokens captured", (s.get("reasoning_tokens") or 0) > 0,
           f"{s.get('reasoning_tokens')}")
-    check("accepted_per_hour computed", (s.get("accepted_per_hour") or 0) > 0,
-          f"{s.get('accepted_per_hour')}")
+    graded = [x for x in rows.values() if x.get("ok")
+              and x.get("outcome") != "infra_invalid" and x.get("accepted") is not None]
+    decided = [x for x in graded if not x.get("truncated")]
+    accepted = [x for x in graded if x.get("accepted")]
+    check("six current-suite tasks graded", len(rows) == len(graded) == 6, str(len(graded)))
+    check("only both ENG05 references accepted",
+          {x["id"] for x in accepted} == {"eng05-fix", "eng05-fresh"})
+    check("acceptance population is 2 of 6", len(accepted) == 2 and len(graded) == 6)
+    check("first-pass denominator excludes truncation",
+          len(decided) == s.get("attempted_acceptance") == s.get("decided_attempts") == 5
+          and s.get("first_pass_rate") == s.get("first_pass_of_decided") == 0.4)
+    check("truncation denominator includes all graded",
+          sum(bool(x.get("truncated")) for x in graded) == 1
+          and s.get("truncated_rate") == round(1 / 6, 4))
+    elapsed = s.get("elapsed_s") or 0
+    check("accepted/hour uses run elapsed incl grading",
+          elapsed > 0 and s.get("accepted_per_hour") == round(2 * 3600 / elapsed, 2)
+          and elapsed >= sum(x["wall_ms"] for x in graded) / 1000)
+    check("no infrastructure or unchecked attempts",
+          s.get("infra_invalid") == s.get("unchecked") == 0)
+    for row in accepted:
+        wd = Path(row["workdir"])
+        check(f"{row['id']} candidate is per task/repeat",
+              wd == harness.runs / "selftest-stub-run" / row["id"] / "rep0"
+              and (wd / "ledger.py").read_text().strip() == REFERENCE.strip())
     check("check output kept for rejects", all(x.get("check_rc") is not None
                                               for x in rows.values() if x.get("check") is not None
                                               or x.get("accepted") is not None),
@@ -145,8 +165,8 @@ def main():
     check("errors zero", s.get("errors") == 0, f"errors={s.get('errors')}")
 
     # compare.py must rank these and must not mix in an incomparable run
-    r2 = subprocess.run([sys.executable, "/home/joe/LLM-Setup/tools/campaign/compare.py",
-                         "--pattern", "selftest-*"], capture_output=True, text=True)
+    r2 = subprocess.run([sys.executable, COMPARE,
+                         "--pattern", "selftest-*"], capture_output=True, text=True, env=harness.env)
     check("compare.py ranks the run", "selftest-stub-run" in r2.stdout, r2.stdout.splitlines()[0] if r2.stdout else "")
     # genuinely incomparable: two repeats instead of one, so the metric means something different.
     # A different artifact is NOT incomparable — that is the treatment this campaign measures.
@@ -157,8 +177,8 @@ def main():
     bad["repeats"] = 2
     bad["summary"] = dict(rec["summary"], arm="selftest-incomparable")
     json.dump(bad, open(os.path.join(EXPERIMENTS, "selftest-incomparable.json"), "w"))
-    r3 = subprocess.run([sys.executable, "/home/joe/LLM-Setup/tools/campaign/compare.py",
-                         "--pattern", "selftest-*"], capture_output=True, text=True)
+    r3 = subprocess.run([sys.executable, COMPARE,
+                         "--pattern", "selftest-*"], capture_output=True, text=True, env=harness.env)
     check("compare.py excludes a different-repeat run",
           "excluded from ranking" in r3.stdout and "selftest-incomparable" in r3.stdout,
           "listed separately" if "excluded" in r3.stdout else r3.stdout[-160:])
@@ -170,20 +190,25 @@ def main():
                       summary=dict(rec["summary"], arm="selftest-other-artifact"))]
     for x in both:
         json.dump(x, open(os.path.join(EXPERIMENTS, f"{x['summary']['arm']}.json"), "w"))
-    r4 = subprocess.run([sys.executable, "/home/joe/LLM-Setup/tools/campaign/compare.py",
-                         "--pattern", "selftest-*.json"], capture_output=True, text=True)
+    r4 = subprocess.run([sys.executable, COMPARE,
+                         "--pattern", "selftest-*.json"], capture_output=True, text=True, env=harness.env)
+    ranked = r4.stdout.split("excluded from ranking")[0]
     check("compare.py ranks arms that differ only in artifact",
-          "selftest-stub-run" in r4.stdout and "selftest-other-artifact" in r4.stdout
-          and "excluded" not in r4.stdout.split("comparable runs")[1].split("excluded")[0],
-          r4.stdout.splitlines()[0] if r4.stdout else "")
+          r4.returncode == 0 and "selftest-stub-run" in ranked
+          and "selftest-other-artifact" in ranked,
+          r4.stdout.splitlines()[0] if r4.stdout else r4.stderr[-160:])
 
-    srv.shutdown()
     print()
     if fails:
         print(f"RESULT: FAIL ({len(fails)}): {', '.join(fails)}")
         return 1
     print("RESULT: PASS — pipeline measures, grades, counts and ranks correctly against a stub")
     return 0
+
+
+def main():
+    with Harness() as harness:
+        return run(harness)
 
 
 if __name__ == "__main__":
