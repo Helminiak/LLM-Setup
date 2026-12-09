@@ -318,3 +318,79 @@ test whose fixture lives in a pruned cache is not a test; the fixture belongs ve
 
 Both reproduce identically on the unmodified campaign branch, so neither was caused by the harness work
 that just merged.
+
+## 12. Production convergence: memory bounded, guard corrected, harness closed (evening)
+
+Owner directive of 2026-12-09 (production convergence, memory stabilization, fleet commissioning).
+
+### 12.1 Basalt memory is not KV cache, and the difference matters
+
+Three configurations, same model, same effort/budget/sampling, each after a clean engine start and one
+1,645-token / 10,818-token request:
+
+| # | max-context | conv cache | checkpoint pool | RSS | Anonymous | Swap |
+|---|---|---|---|---|---|---|
+| A | 524,288 (5.5 h uptime) | 8192 MiB / 8 | 4096 MiB | 12.75 GB | 10.70 GB | 0 |
+| B | 131,072 | 8192 MiB / 8 | 4096 MiB | 12.61 GB | 10.54 GB | 0 |
+| C | 131,072 | 2048 MiB / 4 | 1024 MiB | 9.50 GB | 7.44 GB | 0 |
+
+A 4x context cut moved RSS by 1 %. The checkpoint pool is a hard reservation (its mapping is exactly
+4,194,304 kB, and cutting it 4096→1024 MiB removed 3.11 GB); the conversation cache is lazy (8 GiB→2 GiB
+changed nothing at startup). `prompt-cache` 24→4 likewise changed nothing at startup, so Claude's
+top-suspect "uncapped consumer" cannot be confirmed or rejected without a slope measurement over hours.
+
+Claude rejected `MemorySwapMax=0` as a first move (it converts page-in into OOM and does not bound the
+consumer). Adopted from that challenge: `MemoryHigh=18G` as a soft throttle under the swap ban. Envelope
+is now 18 GiB soft / 48 GiB hard / 0 swap against a measured 12.6 GB resident. Rejected: permanent cache
+cuts on startup evidence alone. Root cause is **bounded and instrumented**, not fixed — the anon slope
+test is the open item.
+
+### 12.2 Engine restarts are not service restarts
+
+Four engine stalls, 12-08 15:49, 18:54, 21:19 and 12-09 10:33, all `no progress for 60 s`; systemd
+`NRestarts=0` throughout. Stages: `request -1` x3, `batch window -1` x1, `reading the prompt, from token
+171058` x1. Two mechanisms: page-in of 32 GB swapped anon (the 10:33 event, 2.12 M major faults), and
+`--ple-io direct` uncached PLE reads on a 171k-token prompt. No stall occurred after 10:33 across every
+restart, both memory configurations and both load runs.
+
+### 12.3 Swap isolation qualified
+
+`MemorySwapMax=0` on `basalt-gpu0` via drop-in, host swap and oomd untouched. 240 s, three concurrent
+workers through `:19097`: 27 requests, 0 errors, 0 stalls, peak RSS 10.46 GB, `VmSwap` 0 in every
+sample, swap-out 0 MB, memory PSI 0.00. Qualified for the measured configuration; the 12 h slope is not
+yet qualified.
+
+### 12.4 QwenGuard: three defects closed, all measured on the lane
+
+1. The estimator ignored `tool_calls`. Measured before/after on the live engine: plain chat 34 actual
+   (old exact, new +8.8 %), tool-heavy 546 actual (old **−23.6 %**, new −3.7 %), 2.5k JSON 2,573 actual
+   (old exact, new +10.0 %). The 19,556-vs-14,381 worker payload is the same defect at scale.
+2. The margin is no longer a blunt 1.20 over an accurate count (1.10 plus real tool framing), so the
+   window is not needlessly narrowed.
+3. Unknown context no longer forwards blind: `(engine pid, n_ctx)` cached, `/props` retried with
+   backoff, cache used only when the engine **generation** is unchanged, otherwise 503
+   `lane_unavailable`. Plus a caller asking for 16 tokens is no longer 413'd by the 256-token reasoning
+   floor (`clamp_client_small`, reasoning explicitly off).
+
+Commits `9c8d154`, `b9b7c9c` on `fix/qwenguard-basalt-count`; 279 tests pass.
+
+### 12.5 Harness: P0-D closed
+
+Codex found the cause of the zero-acceptance PR #72 left open: the local runner consumed the deployed
+suite, whose check commands named graders under `/home/joe/LLM-Setup`; canonical verification refused
+those external paths and all six stub attempts became `infra_invalid` with `accepted=null` — never model
+rejections. Both canned ENG05 responses contain the reference implementation and grade 28/28.
+
+PR #74 at `3ba2d68`, verified three ways with hidden suites provisioned 11/11 — linked worktree,
+different working directory, and a fresh clone of origin (5 files written from
+`origin/baseline/base-gsq-001`): grading, checks, pipeline, concurrency and lifecycle all PASS. Codex
+could not run them inside its sandbox (EPERM on sockets, session bus denied), which is why the live runs
+are recorded here rather than in its report.
+
+### 12.6 Live configuration at this checkpoint
+
+- GPU0 Basalt: max-context 131072, kv int8, spec 8, ple-io direct, prompt-cache 24,
+  conversation-cache 8192/8, checkpoint-pool 4096, `MemorySwapMax=0`, `MemoryHigh=18G`,
+  RSS 12.60 GB, swap 0, guard `:19097`.
+- GPU1 IQ3_S + Pi-Agent v3 (unpatched foundation): guard `:19098`.
+- `ACTIVE` remains BASE-GSQ-001. BASE-GSQ-002 remains a proposal.
