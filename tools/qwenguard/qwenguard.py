@@ -930,6 +930,19 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
         if not res.get("ok"):
             detail = str(res.get("detail") or "")
+            client_max = body.get("max_tokens")
+            if ("insufficient context" in detail and isinstance(client_max, int)
+                    and 0 < client_max < MIN_VIABLE + _alloc.MIN_ANSWER):
+                # A caller asking for a deliberately short completion (health probe, classification,
+                # a yes/no) is not asking for reasoning. The allocator refused it because 16 tokens
+                # cannot hold the 256-token reasoning floor, which turned every short request into a
+                # 413. Honour the client's small budget and switch reasoning off explicitly.
+                body["reasoning_budget_tokens"] = 0
+                base["count_failed"] = None
+                base["detail"] = f"client asked for {client_max} tokens: reasoning disabled"
+                fin = self._safe_forward(_serialise(body), streaming)
+                self._finish("clamp_client_small", base, None, fin)
+                return
             if "unknown context size" in detail and ctx_source is None:
                 # No live window and no generation-bound cache: this is a missing safety input, not a
                 # logging event. Answer 503 so the caller retries rather than running unbounded.
