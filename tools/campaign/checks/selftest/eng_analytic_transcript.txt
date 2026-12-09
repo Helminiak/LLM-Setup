@@ -1,0 +1,27 @@
+suite: 2 independent tasks; schema PASS
+eng07/reference-fenced: exit=0; ENG07 SCORE: 50/50 PASS; elapsed=0.058s
+eng07/reference-unfenced: exit=0; ENG07 SCORE: 50/50 PASS; elapsed=0.056s
+eng07/reference-crlf: exit=0; ENG07 SCORE: 50/50 PASS; elapsed=0.063s
+eng07/deliberately-wrong: exit=1; ENG07 SCORE: 14/50 FAIL (default-places); elapsed=0.064s
+eng07/missing-output: exit=1; ENG07 SCORE: 0/50 FAIL (invalid-input); elapsed=0.024s
+eng07/syntax-error: exit=1; ENG07 SCORE: 0/50 FAIL (import); elapsed=0.081s
+eng07/multiple-blocks: exit=1; ENG07 SCORE: 0/50 FAIL (invalid-input); elapsed=0.027s
+eng07/extra-prose: exit=1; ENG07 SCORE: 0/50 FAIL (invalid-input); elapsed=0.024s
+eng07/stdout-spoof: exit=1; ENG07 SCORE: 0/50 FAIL (import); elapsed=0.093s
+eng07/early-exit: exit=1; ENG07 SCORE: 0/50 FAIL (invalid-input); elapsed=0.063s
+eng08/reference-fenced: exit=0; ENG08 SCORE: 35/35 PASS; elapsed=0.110s
+eng08/reference-unfenced: exit=0; ENG08 SCORE: 35/35 PASS; elapsed=0.092s
+eng08/reference-crlf: exit=0; ENG08 SCORE: 35/35 PASS; elapsed=0.088s
+eng08/deliberately-wrong: exit=1; ENG08 SCORE: 15/35 FAIL (stale-counted); elapsed=0.090s
+eng08/missing-output: exit=1; ENG08 SCORE: 0/35 FAIL (invalid-input); elapsed=0.030s
+eng08/syntax-error: exit=1; ENG08 SCORE: 0/35 FAIL (import); elapsed=0.057s
+eng08/multiple-blocks: exit=1; ENG08 SCORE: 0/35 FAIL (invalid-input); elapsed=0.025s
+eng08/extra-prose: exit=1; ENG08 SCORE: 0/35 FAIL (invalid-input); elapsed=0.030s
+eng08/stdout-spoof: exit=1; ENG08 SCORE: 0/35 FAIL (import); elapsed=0.059s
+eng08/early-exit: exit=1; ENG08 SCORE: 0/35 FAIL (invalid-input); elapsed=0.058s
+eng07/half-up-mutant: exit=1; ENG07 SCORE: 45/50 FAIL (mean-even-tie); elapsed=0.095s
+eng08/ordering-fixed-atomicity-wrong: exit=1; ENG08 SCORE: 34/35 FAIL (duplicate-interleavings); elapsed=0.095s
+eng08/reference-rlock: exit=0; ENG08 SCORE: 35/35 PASS; elapsed=0.101s
+eng08/reference-nested-rlock: exit=0; ENG08 SCORE: 35/35 PASS; elapsed=0.094s
+eng07/hang-timeout: exit=1; ENG07 SCORE: 0/50 FAIL (timeout); elapsed=15.120s
+SELFTEST PASS: 25 grader invocations; elapsed=16.734s
