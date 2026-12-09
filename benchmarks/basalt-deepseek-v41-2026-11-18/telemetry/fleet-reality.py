@@ -2,7 +2,7 @@
 """llama-swap 'Reality' tab: front door on :18080 that proxies llama-swap (:8080) unchanged,
 injects one extra sidebar tab, and serves /_reality/ (what is really running on GPUs/ports).
 Read-only: never starts/stops anything."""
-import json, os, re, subprocess, sys, time, http.client, hashlib
+import json, os, re, subprocess, sys, time, http.client, hashlib, copy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import math, select, socket, threading
 from pathlib import Path
@@ -276,6 +276,7 @@ POWER_LOCK = threading.Lock()
 STORE = None
 REQUESTS = None
 STORAGE_ERROR = None
+MAINTENANCE_ERROR = None
 REGISTRY = os.path.expanduser("~/.hermes/registry/machines.json")
 
 
@@ -787,7 +788,7 @@ def fleet_payload(window=300):
                     for g in (snap["gpus"] if fresh else [])]
             hosts.append({"key": key, "label": label, "hardware": hardware,
                           "health": snap["health"] if fresh else "unavailable",
-                          "models": snap["models"] if fresh else [],
+                          "models": copy.deepcopy(snap["models"]) if fresh else [],
                           "gpus": gpus,
                           "trend": trend_snapshot(key, wall_now, fresh) if STORE is None
                                    else {"models": {}, "stale": not fresh},
@@ -858,8 +859,8 @@ def fleet_payload(window=300):
                    "reporting_hosts": known_hosts, "configured_hosts": len(HOSTS),
                    "coverage": measured["coverage"],
                    "incomplete_data": measured["incomplete_data"],
-                   "health": "partial" if measured["incomplete_data"] or STORAGE_ERROR else "healthy",
-                   "storage_error": STORAGE_ERROR}
+                   "health": "partial" if measured["incomplete_data"] or STORAGE_ERROR or MAINTENANCE_ERROR else "healthy",
+                   "storage_error": STORAGE_ERROR or MAINTENANCE_ERROR}
     return {"hosts": hosts, "now": wall_now, "summary": summary,
             "combined_trend": {"points": combined, "bucket_seconds": resolution or 1}, "active": [
         {"host": host["label"], "model": row["model"], "allocation": row["allocation"],
@@ -979,6 +980,7 @@ if __name__ == "__main__":
     STORE = FleetStore(os.path.expanduser("~/.local/state/llama-swap-reality/fleet.sqlite"))
     REQUESTS = RequestTracker(os.path.expanduser("~/.local/state/llama-swap-reality/requests.sqlite"))
     def maintain_store():
+        global MAINTENANCE_ERROR
         minutes = 0
         while True:
             try:
@@ -986,8 +988,9 @@ if __name__ == "__main__":
                 if minutes % 60 == 0:
                     STORE.prune()
                     REQUESTS.prune()
-            except Exception:
-                pass
+                MAINTENANCE_ERROR = None
+            except Exception as error:
+                MAINTENANCE_ERROR = "maintenance:" + type(error).__name__
             minutes += 1
             time.sleep(60)
     threading.Thread(target=maintain_store, daemon=True).start()

@@ -123,6 +123,7 @@ class FleetStore:
             return
         # Preserve draft-era history when opening a database with the original
         # key, which omitted host/device and collided on device replacement.
+        self.db.execute("DROP TABLE IF EXISTS rollup_v2")
         with self.db:
             self.db.execute("""
               CREATE TABLE rollup_v2 (
@@ -281,7 +282,7 @@ class FleetStore:
                         SELECT sec,SUM(tps) AS total FROM (
                           SELECT CAST(ts_ms/1000 AS INTEGER) AS sec,tps,
                             ROW_NUMBER() OVER (
-                              PARTITION BY CAST(ts_ms/1000 AS INTEGER),host,device,lane
+                              PARTITION BY CAST(ts_ms/1000 AS INTEGER),host,lane
                               ORDER BY ts_ms DESC) AS rn
                           FROM sample WHERE (ts_ms>=? AND ts_ms<?)
                             OR (ts_ms>=? AND ts_ms<?))
@@ -312,7 +313,7 @@ class FleetStore:
             fresh_rows = self.db.execute("""
               SELECT host,device,lane,role,tps,active_requests,queued_requests FROM (
                 SELECT host,device,lane,role,tps,active_requests,queued_requests,
-                       ROW_NUMBER() OVER (PARTITION BY host,device,lane ORDER BY ts_ms DESC) AS rn
+                       ROW_NUMBER() OVER (PARTITION BY host,lane ORDER BY ts_ms DESC) AS rn
                 FROM sample WHERE ts_ms>=? AND ts_ms<=?) WHERE rn=1
             """, (round((now - freshness) * 1000), round(now * 1000))).fetchall()
         fresh = [r for r in fresh_rows if r[4] is not None]

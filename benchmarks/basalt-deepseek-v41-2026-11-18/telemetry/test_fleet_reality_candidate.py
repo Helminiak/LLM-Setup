@@ -103,6 +103,41 @@ class CandidateTests(unittest.TestCase):
             finally:
                 reality.STORE = old_store
 
+    def test_request_stats_publish_and_snapshot_copy(self):
+        old_store, old_requests = reality.STORE, reality.REQUESTS
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.REQUESTS = reality.RequestTracker(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            def send(t, state, count):
+                slot = {"id": 0, "state": state, "request_id": "task-1", "generated": count}
+                row = {"id": "session-1", "model": "model-A", "allocation": "GPU 0",
+                       "fingerprint": "config-A", "state": None, "slots": [slot]}
+                with patch.object(reality.time, "time", return_value=t), patch.object(
+                    reality.time, "monotonic", return_value=t
+                ):
+                    reality.publish("5090fe", ("online", [row], []))
+            send(1000, "decoding", 0)
+            send(1001, "decoding", 5)
+            send(1002, "idle", 6)
+            with patch.object(reality.time, "time", return_value=1002), patch.object(
+                reality.time, "monotonic", return_value=1002
+            ):
+                first = reality.fleet_payload(60)
+                model = first["hosts"][0]["models"][0]
+                self.assertEqual(model["state"], "idle")
+                self.assertEqual(model["rate"], 0)
+                self.assertEqual(model["generated_tokens"], 6)
+                self.assertEqual(model["requests_completed"], 1)
+                self.assertIsNotNone(model["last_run_average_tps"])
+                model["model"] = "tampered"
+                second = reality.fleet_payload(60)
+                self.assertEqual(second["hosts"][0]["models"][0]["model"], "model-A")
+        finally:
+            reality.STORE.close()
+            reality.REQUESTS.close()
+            reality.STORE, reality.REQUESTS = old_store, old_requests
+
 
 if __name__ == "__main__":
     unittest.main()

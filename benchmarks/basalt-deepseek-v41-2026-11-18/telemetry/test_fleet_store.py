@@ -92,6 +92,7 @@ class StoreTests(unittest.TestCase):
         summary = self.store.summary(1000, 1001, now=1000.9)
         self.assertEqual(summary["peak_aligned_tps"], 20)
         self.assertEqual(summary["output_tokens"], 9)
+        self.assertEqual(summary["current_tps"], 20)
 
     def test_old_rollup_key_migrates_without_losing_rows(self):
         self.store.close()
