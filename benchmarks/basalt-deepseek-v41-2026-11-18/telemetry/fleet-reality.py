@@ -591,6 +591,7 @@ WINDOWS = {60, 300, 900, 3600, 21600, 86400}
 def fleet_payload(window=300):
     if window not in WINDOWS:
         raise ValueError("invalid observation window")
+    resolution = 0 if window <= 900 else 60 if window <= 21600 else 300
     now = time.monotonic()
     wall_now = time.time()
     hosts = []
@@ -609,7 +610,6 @@ def fleet_payload(window=300):
     summary = {}
     combined = []
     if STORE is not None:
-        resolution = 0 if window <= 900 else 60 if window <= 21600 else 300
         rows = STORE.history(wall_now-window, wall_now+0.001, resolution)
         series = {}
         aligned = {}
@@ -621,6 +621,7 @@ def fleet_payload(window=300):
                 item["tps_sum"]/item["valid_samples"] if item["valid_samples"] else None)
             state = item.get("state", "historical")
             series.setdefault(host, {}).setdefault(key, {"name": item["model"], "device": item["device"],
+                                                       "bucket_seconds": resolution or 1,
                                                        "points": []})["points"].append([ts, rate, state])
             if rate is not None:
                 bucket = int(ts) if resolution == 0 else ts
@@ -629,8 +630,16 @@ def fleet_payload(window=300):
             host["trend"] = {"models": series.get(host["key"], {}),
                              "stale": host["health"] != "online"}
         combined = [[ts, round(sum(lanes.values()), 2)] for ts, lanes in sorted(aligned.items())]
+        configured_devices = (("5090fe", "RTX 5090 GPU 0"), ("5090fe", "RTX 5090 GPU 1"),
+                              ("mini-pc", "GTX 1080 Ti"), ("mac-air", "Metal"))
+        configured_lanes = []
+        for host_key, device in configured_devices:
+            host = next(h for h in hosts if h["key"] == host_key)
+            model = next((m for m in host["models"] if m["device"] == device), None)
+            lane = f"{host_key}:{model.get('port') or model.get('alias') or device}" if model else f"{host_key}:{device}"
+            configured_lanes.append((host_key, device, lane))
         measured = STORE.summary(wall_now-window, wall_now+0.001, now=wall_now,
-                                 configured_lanes=None)
+                                 configured_lanes=configured_lanes)
         known_hosts = sum(host["health"] == "online" for host in hosts)
         active_workers = sum(m["state"] == "generating" for host in hosts for m in host["models"]
                              if not (host["key"] == "5090fe" and m["device"] == "CPU"))
@@ -648,9 +657,10 @@ def fleet_payload(window=300):
                    "reporting_hosts": known_hosts, "configured_hosts": len(HOSTS),
                    "coverage": measured["coverage"],
                    "incomplete_data": measured["incomplete_data"],
+                   "health": "partial" if measured["incomplete_data"] or STORAGE_ERROR else "healthy",
                    "storage_error": STORAGE_ERROR}
     return {"hosts": hosts, "now": wall_now, "summary": summary,
-            "combined_trend": {"points": combined}, "active": [
+            "combined_trend": {"points": combined, "bucket_seconds": resolution or 1}, "active": [
         {"host": host["label"], "model": row["model"], "allocation": row["allocation"],
          "rate": row["rate"]}
         for host in hosts for row in host["models"] if row["state"] == "generating" and row["rate"] is not None
