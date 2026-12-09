@@ -144,6 +144,16 @@ class StoreTests(unittest.TestCase):
         self.assertAlmostEqual(result["window_coverage"], 1/3)
         self.assertTrue(result["incomplete_data"])
 
+    def test_active_request_is_counted_when_decode_rate_is_unknown(self):
+        active = sample(1000, rate=None, tokens=None, state="prefill")
+        active["active_requests"] = 1
+        self.store.ingest([active])
+        summary = self.store.summary(999, 1001, now=1000,
+                                     configured_lanes={("5090fe", "GPU-uuid-0", "gpu0")})
+        self.assertIsNone(summary["current_tps"])
+        self.assertEqual(summary["active_requests"], 1)
+        self.assertEqual(summary["queued_requests"], 0)
+
     def test_rollup_idempotence_and_retention(self):
         self.store.ingest([sample(1000), sample(1001)])
         self.store.ingest([sample(1000)])

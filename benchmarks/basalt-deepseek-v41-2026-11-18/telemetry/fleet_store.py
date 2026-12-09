@@ -337,6 +337,8 @@ class FleetStore:
             """, (round((now - freshness) * 1000), round(now * 1000))).fetchall()
         fresh = [r for r in fresh_rows if r[4] is not None]
         engineering = [r for r in fresh if r[3] == "engineering"]
+        active_known = [r[5] for r in fresh_rows if r[5] is not None]
+        queued_known = [r[6] for r in fresh_rows if r[6] is not None]
         count_known, tokens, engineering_tokens = totals
         if tokens and peak == 0:
             # A request may finish between polls. Zero sampled TPS cannot be
@@ -368,6 +370,8 @@ class FleetStore:
             "window_coverage": window_coverage,
             "incomplete_data": coverage is None or coverage < 1 or window_coverage is None or window_coverage < 1 or count_known == 0,
             "count_samples": count_known,
-            "active_requests": sum(r[5] for r in fresh) if fresh and all(r[5] is not None for r in fresh) else None,
-            "queued_requests": sum(r[6] for r in fresh) if fresh and all(r[6] is not None for r in fresh) else None,
+            "active_requests": sum(active_known) if active_known else None,
+            "active_requests_partial": len(active_known) < len(fresh_rows) or coverage is not None and coverage < 1,
+            "queued_requests": sum(queued_known) if queued_known else None,
+            "queued_requests_partial": len(queued_known) < len(fresh_rows) or coverage is not None and coverage < 1,
         }
