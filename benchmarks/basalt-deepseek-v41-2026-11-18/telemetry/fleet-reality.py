@@ -6,7 +6,9 @@ import json, os, re, subprocess, sys, time, http.client, hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import base64, math, select, socket, threading
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fleet_store import FleetStore
 
 LISTEN = ("127.0.0.1", 18080)
 UPSTREAM = ("127.0.0.1", 8080)
@@ -34,6 +36,18 @@ def proc_info(pid):
                 return args[i + 1]
         return None
     model_file = opt("-m", "--model")
+    port = int(opt("--port") or 0) or None
+    # Basalt's HTTP wrapper owns the listener; its GPU child owns the allocation.
+    config_path = opt("--config") if "serve.server" in args else None
+    if config_path:
+        try:
+            config_data = json.loads(Path(config_path).read_text(encoding="utf-8"))
+            port = int(config_data.get("server", {}).get("port") or 0) or port
+            models = config_data.get("models", [])
+            if len(models) == 1 and isinstance(models[0], dict):
+                model_file = models[0].get("model") or model_file
+        except (OSError, ValueError, TypeError):
+            pass
     adapters = []
     for flag in ("--lora", "--lora-scaled"):
         adapters.extend(os.path.basename(args[j + 1]) for j, arg in enumerate(args[:-1]) if arg == flag)
@@ -43,7 +57,7 @@ def proc_info(pid):
     return {"pid": pid, "ppid": ppid, "unit": cg if cg.endswith(".service") else None,
             "model_file": model_file, "alias": opt("--alias", "-a"),
             "adapters": adapters, "context": config["context"], "fingerprint": fingerprint,
-            "port": int(opt("--port") or 0) or None, "cpu_only": opt("--device") == "none" or opt("-ngl", "--n-gpu-layers") == "0",
+            "port": port, "cpu_only": opt("--device") == "none" or opt("-ngl", "--n-gpu-layers") == "0",
             "since": started}
 
 
@@ -80,11 +94,14 @@ def ancestors(pid, depth=12):
         out.append(cur)
     return out
 
-def attribute_gpu(server_pids, gpu_by_pid):
+def attribute_gpu(server_infos, gpu_by_pid):
     # Each GPU compute process counts once, under the model server that is it or one of its ancestors.
     out = {}
     for gp, per_gpu in gpu_by_pid.items():
-        owner = gp if gp in server_pids else next((a for a in ancestors(gp) if a in server_pids), None)
+        chain = [gp] + ancestors(gp)
+        owner = next((a for a in chain if a in server_infos and server_infos[a].get("port")), None)
+        if owner is None:
+            owner = next((a for a in chain if a in server_infos), None)
         if owner is None:
             continue
         slot = out.setdefault(owner, {})
@@ -123,7 +140,7 @@ def status():
         i = proc_info(int(pid))
         if i:
             infos[i["pid"]] = i
-    attributed = attribute_gpu(set(infos), gpu_mem)
+    attributed = attribute_gpu(infos, gpu_mem)
     for pid, i in infos.items():
         basalt = is_basalt_server(pid)
         managed = swap_pid in ancestors(pid) if swap_pid else False
@@ -168,6 +185,8 @@ TREND = {}
 TREND_LOCK = threading.Lock()
 POWER_MAX = {}
 POWER_LOCK = threading.Lock()
+STORE = None
+STORAGE_ERROR = None
 REGISTRY = os.path.expanduser("~/.hermes/registry/machines.json")
 
 
@@ -289,6 +308,38 @@ def phases(slots, previous, now):
             rate += (count - old[1]) / (now - old[2])
     state = next(s for s in ("generating", "prefill", "unavailable", "idle") if s in states)
     return state, round(rate, 1) if rate else None, recent
+
+
+def measured_output_delta(slots, previous, now):
+    """Count only same-task positive decode-counter changes used by the TPS estimator."""
+    if not isinstance(slots, list):
+        return None
+    total = 0
+    known = False
+    for slot in slots:
+        if not isinstance(slot, dict):
+            continue
+        sid, phase, task, count = slot_state(slot)
+        if phase != "generating" or sid is None or task is None or type(count) is not int:
+            continue
+        old = previous.get(sid)
+        if old and old[0] == task and count >= old[1] and 0 < now-old[2] <= STALE:
+            total += count-old[1]
+            known = True
+    return total if known else None
+
+
+def physical_device(host, row):
+    allocation_name = row.get("allocation") or ""
+    if host == "mac-air":
+        return "Metal"
+    if host == "mini-pc":
+        return "GTX 1080 Ti"
+    if "GPU 0" in allocation_name:
+        return "RTX 5090 GPU 0"
+    if "GPU 1" in allocation_name:
+        return "RTX 5090 GPU 1"
+    return "CPU" if allocation_name == "CPU" else "unattributed"
 
 
 def backend_sample(base, headers=None):
@@ -416,7 +467,9 @@ def mac_sample():
 
 def publish(host, sample, oldest=None):
     now = time.monotonic()
+    wall_now = time.time()
     health, rows, gpus = sample
+    storage_rows = []
     with LOCK:
         previous = SNAPSHOTS.get(host)
         history = previous["counters"] if previous and 0 <= now - previous["at"] <= STALE else {}
@@ -431,12 +484,38 @@ def publish(host, sample, oldest=None):
                 continue
             rate = row.get("rate")
             if row["state"] is None:
+                delta = measured_output_delta(slots, history.get(identity, {}), now)
                 row["state"], rate, counters[identity] = phases(slots, history.get(identity, {}), now)
+            else:
+                delta = None
+            if row["state"] == "idle":
+                rate = 0.0
+            active_requests = sum(slot_state(slot)[1] in ("prefill", "generating") for slot in slots
+                                  if isinstance(slot, dict)) if isinstance(slots, list) else None
             row["rate_label"] = rate_label(rate, row["state"])
+            row["telemetry_at"] = wall_now
+            row["config_fingerprint"] = row.get("fingerprint") or "unknown"
+            row["device"] = physical_device(host, row)
+            row["active_requests"] = active_requests
             models.append({**row, "id": identity, "rate": rate})
+            lane = f"{host}:{row.get('port') or row.get('alias') or row['device']}"
+            storage_rows.append({"host": host, "device": row["device"], "lane": lane,
+                                 "model": row["model"], "config": row["config_fingerprint"],
+                                 "session": str(identity), "ts": wall_now, "state": row["state"],
+                                 "role": "infrastructure" if host == "5090fe" and row["device"] == "CPU" else "engineering",
+                                 "tps": 0.0 if row["state"] == "idle" else rate,
+                                 "output_delta": delta, "active_requests": active_requests,
+                                 "queued_requests": None})
         SNAPSHOTS[host] = {"at": oldest if oldest is not None else now,
                            "health": health, "models": models, "gpus": gpus, "counters": counters}
-        record_trend(host, health, models, gpus, time.time())
+        record_trend(host, health, models, gpus, wall_now)
+    if STORE is not None and storage_rows:
+        global STORAGE_ERROR
+        try:
+            STORE.ingest(storage_rows)
+            STORAGE_ERROR = None
+        except Exception as error:
+            STORAGE_ERROR = type(error).__name__
 
 
 def poll(host, sample):
@@ -506,7 +585,12 @@ def poll_mini():
         time.sleep(3)
 
 
-def fleet_payload():
+WINDOWS = {60, 300, 900, 3600, 21600, 86400}
+
+
+def fleet_payload(window=300):
+    if window not in WINDOWS:
+        raise ValueError("invalid observation window")
     now = time.monotonic()
     wall_now = time.time()
     hosts = []
@@ -522,169 +606,57 @@ def fleet_payload():
                           "models": snap["models"] if fresh else [],
                           "gpus": gpus,
                           "trend": trend_snapshot(key, wall_now, fresh)})
-    return {"hosts": hosts, "now": wall_now, "active": [
+    summary = {}
+    combined = []
+    if STORE is not None:
+        resolution = 0 if window <= 900 else 60 if window <= 21600 else 300
+        rows = STORE.history(wall_now-window, wall_now+0.001, resolution)
+        series = {}
+        aligned = {}
+        for item in rows:
+            host = item["host"]
+            key = "/".join((item["lane"], item["model"], item["config"], item["session"]))
+            ts = item["ts_ms"]/1000 if resolution == 0 else item["bucket"]*resolution
+            rate = item["tps"] if resolution == 0 else (
+                item["tps_sum"]/item["valid_samples"] if item["valid_samples"] else None)
+            state = item.get("state", "historical")
+            series.setdefault(host, {}).setdefault(key, {"name": item["model"], "device": item["device"],
+                                                       "points": []})["points"].append([ts, rate, state])
+            if rate is not None:
+                bucket = int(ts) if resolution == 0 else ts
+                aligned.setdefault(bucket, {})[item["lane"]] = rate
+        for host in hosts:
+            host["trend"] = {"models": series.get(host["key"], {}),
+                             "stale": host["health"] != "online"}
+        combined = [[ts, round(sum(lanes.values()), 2)] for ts, lanes in sorted(aligned.items())]
+        measured = STORE.summary(wall_now-window, wall_now+0.001, now=wall_now,
+                                 configured_lanes=None)
+        known_hosts = sum(host["health"] == "online" for host in hosts)
+        active_workers = sum(m["state"] == "generating" for host in hosts for m in host["models"]
+                             if not (host["key"] == "5090fe" and m["device"] == "CPU"))
+        loaded_models = sum(m["state"] in ("generating", "prefill", "idle", "loaded")
+                            for host in hosts for m in host["models"])
+        summary = {"current_tps": measured["current_tps"],
+                   "engineering_tps": measured["current_engineering_tps"],
+                   "average_tps": measured["effective_wall_tps"],
+                   "peak_tps": measured["peak_aligned_tps"],
+                   "total_output_tokens": measured["output_tokens"],
+                   "active_workers": active_workers, "configured_workers": 4,
+                   "loaded_models": loaded_models,
+                   "active_requests": measured["active_requests"],
+                   "queued_requests": measured["queued_requests"],
+                   "reporting_hosts": known_hosts, "configured_hosts": len(HOSTS),
+                   "coverage": measured["coverage"],
+                   "incomplete_data": measured["incomplete_data"],
+                   "storage_error": STORAGE_ERROR}
+    return {"hosts": hosts, "now": wall_now, "summary": summary,
+            "combined_trend": {"points": combined}, "active": [
         {"host": host["label"], "model": row["model"], "allocation": row["allocation"],
          "rate": row["rate"]}
-        for host in hosts for row in host["models"] if row["rate"] is not None
+        for host in hosts for row in host["models"] if row["state"] == "generating" and row["rate"] is not None
     ]}
 
-PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>What's really running</title>
-<style>
-:root{color-scheme:dark light}
-body{margin:0;padding:20px;font:14px system-ui,sans-serif;background:#0f1115;color:#e6e6e6}
-@media (prefers-color-scheme:light){body{background:#fafafa;color:#1a1a1a}.card{background:#fff!important;border-color:#ddd!important}}
-h2{margin:0 0 4px}.sub{opacity:.65;margin-bottom:16px}
-.card{border:1px solid #2a2f3a;background:#171a21;border-radius:10px;padding:14px 16px;margin-bottom:12px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.name{font-weight:600;font-size:15px}
-.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
-.ok{background:#14532d;color:#bbf7d0}.bad{background:#7f1d1d;color:#fecaca}.warn{background:#713f12;color:#fde68a}.mut{background:#2a2f3a;color:#cbd5e1}
-.k{opacity:.6;min-width:92px;display:inline-block}.mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
-.bar{height:8px;background:#2a2f3a;border-radius:6px;overflow:hidden;margin:6px 0}.bar>div{height:100%;background:#4f8cff}
-.tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.tt th{text-align:left;opacity:.75;font-weight:500}.tt td,.tt th{padding:6px 12px 6px 0}
-h3{margin:20px 0 8px}.empty{margin:8px 0 0;opacity:.8}
-.bar-label{display:flex;justify-content:space-between;opacity:.75;font-size:12px;margin-top:6px}
-.bar-label .k{opacity:.75;min-width:0}
-.bar.power>div{background:#f59e0b}
-.winrow{display:flex;gap:6px;margin:8px 0}
-.winbtn{border:1px solid #2a2f3a;background:#171a21;color:#cbd5e1;border-radius:8px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer}
-.winbtn.active{background:#4f8cff;border-color:#4f8cff;color:#fff}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;opacity:.95}
-.legendItem{display:inline-flex;align-items:center;gap:6px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-svg.graph{display:block;margin-top:6px}
-</style></head><body><h2>What's really running</h2><div class="sub" id="sum">Connecting to fleet telemetry…</div>
-<section class="card"><div class="name">Tokens per second</div><div id="tpsStats" class="empty">Waiting for telemetry…</div></section>
-<h3>Tokens per second — trend</h3>
-<div class="winrow" id="winRow">
-<button class="winbtn" data-window="60">1m</button>
-<button class="winbtn active" data-window="300">5m</button>
-<button class="winbtn" data-window="900">15m</button>
-<button class="winbtn" data-window="3600">1h</button>
-<button class="winbtn" data-window="21600">6h</button>
-<button class="winbtn" data-window="86400">24h</button>
-</div>
-<div id="trend"></div>
-<h3>What's Running</h3><div id="srv"></div><div id="gpus"></div>
-<script>
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const gb=m=>(m/1024).toFixed(1)+' GB';
-const states={idle:'Loaded · idle',prefill:'Prompt processing',generating:'Generating tokens',
-  loading:'Loading',unloading:'Unloading',offline:'Offline',unavailable:'Telemetry unavailable',online:'Online'};
-const by=id=>document.getElementById(id);
-const table=(headers,rows)=>'<table class="tt"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+
-  '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-const MODEL_COLORS = ['#4f8cff', '#f59e0b', '#34d399', '#f472b6', '#a78bfa', '#22d3ee', '#facc15', '#fb7185'];
-let lastData = null;
-let selectedWindow = 300;
-function setWindow(sec){ selectedWindow = sec; syncWindowButtons(); if (lastData) render(lastData); }
-function syncWindowButtons(){ document.querySelectorAll('.winbtn').forEach(b => { const on = Number(b.dataset.window) === selectedWindow; b.classList.toggle('active', on); }); }
-function wireWindows(){ document.querySelectorAll('.winbtn').forEach(b => { if (b.__wired) return; b.__wired = true; b.addEventListener('click', () => setWindow(Number(b.dataset.window))); }); }
-function seriesColor(i){ return MODEL_COLORS[i % MODEL_COLORS.length]; }
-function segmentsFor(points){
-  const segs = []; let cur = [];
-  for (const p of points){
-    if (!Array.isArray(p) || p.length < 2) continue;
-    const t = p[0], v = p[1];
-    if (v == null || !isFinite(v)) { if (cur.length) { segs.push(cur); cur = []; } continue; }
-    if (cur.length && t - cur[cur.length - 1][0] > 2.0) { segs.push(cur); cur = []; }
-    cur.push([t, v]);
-  }
-  if (cur.length) segs.push(cur);
-  return segs;
-}
-function graphSVG(series, now, windowSec){
-  const all = series.flatMap(s => s.segments.flat().filter(p => now - p[0] <= windowSec));
-  if (!all.length) return '';
-  const w = 560, h = 160, left = 48, right = 8, top = 8, bottom = 28;
-  const ts = all.map(p => p[0]), vs = all.map(p => p[1]);
-  let t0 = Math.min(...ts), t1 = Math.max(...ts), vmax = Math.max(...vs);
-  if (t1 - t0 < 1) { t0 -= 0.5; t1 += 0.5; }
-  if (vmax <= 0) vmax = 1;
-  const x = t => left + (w - left - right) * ((t - t0) / (t1 - t0));
-  const y = v => h - bottom - (h - top - bottom) * (v / vmax);
-  let body = '';
-  for (let i = 0; i <= 4; i++) {
-    const value = vmax * i / 4, yy = y(value).toFixed(1);
-    body += '<line x1="' + left + '" x2="' + (w-right) + '" y1="' + yy + '" y2="' + yy + '" stroke="#596171" stroke-opacity=".35"/>';
-    body += '<text x="' + (left-5) + '" y="' + (Number(yy)+4) + '" text-anchor="end" fill="currentColor" font-size="10">' + value.toFixed(value < 10 ? 1 : 0) + '</text>';
-  }
-  for (let i = 0; i <= 4; i++) {
-    const t = t0 + (t1-t0)*i/4, xx = x(t).toFixed(1);
-    body += '<text x="' + xx + '" y="' + (h-7) + '" text-anchor="middle" fill="currentColor" font-size="10">' + new Date(t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}) + '</text>';
-  }
-  for (const s of series){
-    for (const seg of s.segments){
-      const pts = seg.filter(p => now - p[0] <= windowSec);
-      if (!pts.length) continue;
-      if (pts.length === 1){ body += '<circle class="series" cx="' + x(pts[0][0]).toFixed(1) + '" cy="' + y(pts[0][1]).toFixed(1) + '" r="2.5" fill="' + s.color + '"/>'; continue; }
-      const line = pts.map(p => x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ');
-      body += '<polyline class="series" fill="none" stroke="' + s.color + '" stroke-width="1.6" points="' + line + '"/>';
-    }
-  }
-  return '<svg class="graph" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="output tokens per second by time">' + body + '</svg>';
-}
-function legendHTML(series, hostLabel){
-  return series.map(s => '<span class="legendItem"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + ' <span class="mut">· ' + esc(hostLabel) + '</span></span>').join('');
-}
-function trendCardHTML(host, now){
-  const t = host.trend || {};
-  const title = esc(host.label) + ' · tokens/s';
-  const models = t.models || {};
-  const keys = Object.keys(models).sort();
-  if (!keys.length) return '<div class="card"><div class="name">' + title + '</div><p class="empty">No model telemetry yet.</p></div>';
-  const series = keys.map((k, i) => { const s = models[k]; return { key: k, name: (s && s.name) || k, color: seriesColor(i), segments: segmentsFor((s && s.points) || []) }; })
-    .filter(s => s.segments.some(seg => seg.length));
-  const svg = graphSVG(series, now, selectedWindow);
-  const legend = legendHTML(series, host.label);
-  return '<div class="card"><div class="name">' + title + (t.stale ? ' · stale telemetry' : '') + '</div>' + (svg || '<p class="empty">No in-window samples yet.</p>') + '<div class="legend">' + legend + '</div></div>';
-}
-function gpuCardHTML(h, g){
-  const util = g.util == null ? '?' : g.util;
-  const temp = g.temp_c == null ? '?' : Math.round(g.temp_c);
-  const vramPct = g.total_mib ? Math.min(100, 100 * g.used_mib / g.total_mib) : 0;
-  let scaleLabel = 'unknown', pct = 0;
-  if (g.power_w != null){
-    const pwr = Math.round(g.power_w);
-    if (g.power_limit_w != null && g.power_limit_w > 0) { pct = Math.min(100, 100 * g.power_w / g.power_limit_w); scaleLabel = pwr + ' W / ' + Math.round(g.power_limit_w) + ' W limit'; }
-    else if (g.power_max_observed_w != null && g.power_max_observed_w > 0) { pct = Math.min(100, 100 * g.power_w / g.power_max_observed_w); scaleLabel = pwr + ' W / ' + Math.round(g.power_max_observed_w) + ' W observed max'; }
-    else { scaleLabel = pwr + ' W / scale unknown'; }
-  }
-  return '<div class="card"><div class="row"><span class="name">' + esc(h.label) + ' · GPU ' + esc(g.index) + '</span><span>' + esc(g.name) + '</span><span class="pill mut">' + esc(util) + '% load</span><span class="pill mut">' + esc(temp) + '&deg;C</span></div>' +
-    '<div class="bar-label"><span>VRAM</span><span>' + gb(g.used_mib) + ' / ' + gb(g.total_mib) + '</span></div>' +
-    '<div class="bar"><div style="width:' + vramPct + '%"></div></div>' +
-    '<div class="bar-label"><span>Power</span><span>' + esc(scaleLabel) + '</span></div>' +
-    '<div class="bar power"><div style="width:' + pct + '%"></div></div></div>';
-}
-function render(d){
-  d=d||{};
-  lastData=d;
-  const now=(typeof d.now==='number'&&isFinite(d.now))?d.now:Date.now()/1000;
-  by('sum').textContent=(d.hosts||[]).length ? 'Live fleet telemetry' : 'Telemetry unavailable';
-  by('tpsStats').innerHTML=(d.active||[]).length ?
-    table(['Host','GPU allocation','Model','Tokens/s'],d.active.map(a=>[a.host,a.allocation,a.model,a.rate.toFixed(1)])) :
-    'No active token generation measured.';
-  by('trend').innerHTML=(d.hosts||[]).map(h=>trendCardHTML(h,now)).join('');
-  by('srv').innerHTML=(d.hosts||[]).map(h=>`<section class="card"><div class="row">
-      <span class="name">${esc(h.label)}</span><span>${esc(h.hardware)}</span>
-      <span class="pill ${h.health==='online'?'ok':h.health==='offline'?'bad':'warn'}">${esc(states[h.health]||'unavailable')}</span></div>
-      ${h.models.length?table(['Model','Allocation','Runtime state','Tokens/s'],h.models.map(m=>[m.model,m.allocation,states[m.state]||'unavailable',m.rate_label||'unknown'])):
-        h.health==='online'?'<p class="empty">No loaded models.</p>':''}</section>`).join('');
-  by('gpus').innerHTML=(d.hosts||[]).flatMap(h=>h.gpus.map(g=>gpuCardHTML(h,g))).join('');
-}
-async function tick(){
-  try {
-    const response=await fetch('/_reality/status',{cache:'no-store',signal:AbortSignal.timeout(900)});
-    if(!response.ok)throw new Error(response.status);
-    render(await response.json());
-  } catch {
-    render({hosts:[],active:[]});
-  } finally {
-    setTimeout(tick,350);
-  }
-}
-wireWindows();
-tick();
-</script></body></html>"""
+PAGE = Path(__file__).with_name("fleet_ui.html").read_text(encoding="utf-8")
 
 INJECT_JS = r"""(function(){
 const LABEL="What's really running";
@@ -740,7 +712,11 @@ class H(BaseHTTPRequestHandler):
         if p in ("/_reality/tps", "/_reality/status"):
             if self.command != "GET":
                 return self._send(405, b"GET required", "text/plain")
-            data = fleet_payload()
+            try:
+                window = int(parse_qs(urlparse(self.path).query).get("window", ["300"])[0])
+                data = fleet_payload(window)
+            except (ValueError, IndexError):
+                return self._send(400, b"invalid observation window", "text/plain")
             if p.endswith("/tps"):
                 data = {"active": data["active"]}
             return self._send(200, json.dumps(data).encode(), "application/json")
@@ -789,6 +765,19 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--status":
         print(json.dumps(status(), indent=2)); sys.exit(0)
+    STORE = FleetStore(os.path.expanduser("~/.local/state/llama-swap-reality/fleet.sqlite"))
+    def maintain_store():
+        minutes = 0
+        while True:
+            try:
+                STORE.compact()
+                if minutes % 60 == 0:
+                    STORE.prune()
+            except Exception:
+                pass
+            minutes += 1
+            time.sleep(60)
+    threading.Thread(target=maintain_store, daemon=True).start()
     for name, sample in (("5090fe", local_sample), ("mac-air", mac_sample)):
         threading.Thread(target=poll, args=(name, sample), daemon=True).start()
     threading.Thread(target=poll_mini, daemon=True).start()

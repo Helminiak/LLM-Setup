@@ -51,7 +51,7 @@ def _clean(row):
     if not _number(ts) or ts < 0:
         raise ValueError("invalid sample timestamp")
     state = row.get("state")
-    if state not in ("generating", "prefill", "idle", "loaded", "unloaded", "loading", "queued", "offline", "unavailable", "error"):
+    if state not in ("generating", "prefill", "idle", "loaded", "unloaded", "loading", "unloading", "queued", "offline", "unavailable", "error"):
         raise ValueError("invalid sample state")
     role = row.get("role", "engineering")
     if role not in ("engineering", "infrastructure"):
