@@ -7,10 +7,30 @@ import subprocess
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
+import psutil
 
 KEY = Path(r"C:\AI\mini-supervisor\data\secrets.json")
 ALLOCATION = {}
 GPU_CACHE = [0.0, []]
+HOST_CACHE = [0.0, {}]
+
+def host_snapshot():
+    now = time.monotonic()
+    if now-HOST_CACHE[0] < 3:
+        return HOST_CACHE[1]
+    try:
+        mem = psutil.virtual_memory()
+        swap = psutil.swap_memory()
+        disk = psutil.disk_usage("C:\\")
+        HOST_CACHE[:] = [now, {"cpu_util": psutil.cpu_percent(interval=None),
+                             "memory_total_mib": round(mem.total/1048576, 1),
+                             "memory_available_mib": round(mem.available/1048576, 1),
+                             "swap_used_mib": round(swap.used/1048576, 1),
+                             "storage_used_pct": round(disk.percent, 1),
+                             "uptime_s": int(time.time()-psutil.boot_time())}]
+    except (OSError, ValueError):
+        pass
+    return HOST_CACHE[1]
 
 def gpu_snapshot():
     now = time.monotonic()
@@ -127,6 +147,11 @@ def sample():
             row["fingerprint"] = fingerprint
         row["port"] = url.port
         row["id"] = f"{model}/{url.port}/{pid}/{fingerprint or 'unknown'}"
+        if pid:
+            try:
+                row["memory_mib"] = round(psutil.Process(int(pid)).memory_info().rss/1048576, 1)
+            except (OSError, ValueError, psutil.Error):
+                pass
         try:
             slots = read(url.port, "/slots?metrics_only=1", bearer)
             if not isinstance(slots, list):
@@ -146,7 +171,7 @@ def sample():
             continue
     for port in ALLOCATION.keys() - live_ports:
         del ALLOCATION[port]
-    return "online", rows, gpu_snapshot()
+    return "online", rows, gpu_snapshot(), host_snapshot()
 
 
 if __name__ == "__main__":

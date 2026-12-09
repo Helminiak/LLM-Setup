@@ -573,7 +573,9 @@ def mac_sample():
 def publish(host, sample, oldest=None):
     now = time.monotonic()
     wall_now = time.time()
-    health, rows, gpus = sample
+    health, rows, gpus, *resources = sample
+    if resources and isinstance(resources[0], dict):
+        HOST_RESOURCES[host] = resources[0]
     storage_rows = []
     request_jobs = []
     with LOCK:
@@ -736,6 +738,36 @@ def poll_mini():
         time.sleep(3)
 
 
+def poll_mac_resources():
+    """Collect native Apple host memory without treating unified memory as VRAM."""
+    probe = Path(__file__).with_name("fleet-mac-probe.py").read_bytes()
+    while True:
+        try:
+            cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
+                   "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=2",
+                   "herdr-mac-air", "python3 -u -"]
+            with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL) as proc:
+                proc.stdin.write(probe)
+                proc.stdin.close()
+                try:
+                    while select.select([proc.stdout], [], [], 12)[0]:
+                        line = proc.stdout.readline(4096)
+                        if not line:
+                            break
+                        data = json.loads(line)
+                        age = time.time()-data.get("telemetry_at", 0)
+                        if -3 <= age <= 10:
+                            HOST_RESOURCES["mac-air"] = data
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
+                proc.wait(timeout=1)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
+        time.sleep(3)
+
+
 WINDOWS = {60, 300, 900, 3600, 21600, 86400}
 
 
@@ -759,7 +791,8 @@ def fleet_payload(window=300):
                           "gpus": gpus,
                           "trend": trend_snapshot(key, wall_now, fresh) if STORE is None
                                    else {"models": {}, "stale": not fresh},
-                          **(HOST_RESOURCES.get(key, {}) if fresh else {})})
+                          **(HOST_RESOURCES.get(key, {}) if fresh and
+                             wall_now-HOST_RESOURCES.get(key, {}).get("telemetry_at", wall_now) <= 10 else {})})
     summary = {}
     combined = []
     if STORE is not None:
@@ -961,4 +994,5 @@ if __name__ == "__main__":
     for name, sample in (("5090fe", local_sample), ("mac-air", mac_sample)):
         threading.Thread(target=poll, args=(name, sample), daemon=True).start()
     threading.Thread(target=poll_mini, daemon=True).start()
+    threading.Thread(target=poll_mac_resources, daemon=True).start()
     ThreadingHTTPServer(LISTEN, H).serve_forever()
