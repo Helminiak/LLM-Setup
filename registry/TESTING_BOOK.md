@@ -865,8 +865,8 @@ different object still stands, so this is not the fused-s0.5 arm repeated.
 
 high vs xhigh is a tie at 16/24 both, with `high` using fewer tokens; the higher acc/h at 8192 is
 bought with truncated answers (eng06 and eng05-fresh hit the cap), so 16384 stays. Basalt is the
-fastest qualified lane measured (203 acc/h vs 149 on GPU1) and the only configuration that solved the
-independent holdout on every attempt.
+fastest qualified lane measured (203 acc/h vs 149 on GPU1); both lanes solved the independent holdout
+8/8, so it separates throughput, not knowledge.
 
 ### N6. ENG06: the failure is not (only) budget, and not the adapter alone
 
@@ -974,8 +974,7 @@ for the Q8 engram (I/O) or more RAM, not for a timeout or a guard change.
 
 **Primary worker lane (GPU0, Basalt, unchanged configuration, effort `high`, budget 16384):** 16/24,
 8/8 holdout, 203 accepted tasks/hour, zero truncations. Fastest qualified lane and the more productive
-one; **both lanes solved the holdout 8/8**, so the holdout separates throughput, not knowledge
-solved the independent holdout on every attempt.
+one; **both lanes solved the holdout 8/8**, so the holdout separates throughput, not knowledge.
 
 **Specialist lane (GPU1, GSQ-RCO IQ3_S + Pi-Agent v3.0 s1.0 on the patched MTP head, depth 2, xhigh):**
 19/24 (highest measured) and the right lane for exact numeric and multi-file work.
