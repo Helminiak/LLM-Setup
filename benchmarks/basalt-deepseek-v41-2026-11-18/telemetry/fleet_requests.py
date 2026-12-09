@@ -169,6 +169,17 @@ class RequestTracker:
             return dict(zip(("task","last_active","generated_tokens","observed_tokens",
                              "decode_s","last_run_average_tps","basis","outcome"), row)) if row else None
 
+    def latest_config(self, host, device, lane, model, config):
+        """Preserve a model/configuration's last run across server-session restarts."""
+        with self.lock:
+            row = self.db.execute("""
+              SELECT task,finished,generated_tokens,observed_tokens,decode_s,average_tps,basis,outcome
+              FROM request_completed WHERE host=? AND device=? AND lane=? AND model=?
+                AND config=? AND outcome='completed' ORDER BY finished DESC LIMIT 1
+            """, (host,device,lane,model,config)).fetchone()
+            return dict(zip(("task","last_active","generated_tokens","observed_tokens",
+                             "decode_s","last_run_average_tps","basis","outcome"), row)) if row else None
+
     def counts(self, host, device, lane, model, config, session):
         key = (host, device, lane, model, config, session)
         with self.lock:

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fleet_store import FleetStore
+from fleet_requests import RequestTracker
 
 LISTEN = ("127.0.0.1", 18080)
 UPSTREAM = ("127.0.0.1", 8080)
@@ -186,6 +187,7 @@ TREND_LOCK = threading.Lock()
 POWER_MAX = {}
 POWER_LOCK = threading.Lock()
 STORE = None
+REQUESTS = None
 STORAGE_ERROR = None
 REGISTRY = os.path.expanduser("~/.hermes/registry/machines.json")
 
@@ -497,8 +499,27 @@ def publish(host, sample, oldest=None):
             row["config_fingerprint"] = row.get("fingerprint") or "unknown"
             row["device"] = physical_device(host, row)
             row["active_requests"] = active_requests
-            models.append({**row, "id": identity, "rate": rate})
             lane = f"{host}:{row.get('port') or row.get('alias') or row['device']}"
+            if REQUESTS is not None:
+                try:
+                    REQUESTS.observe(host, row["device"], lane, row["model"],
+                                     row["config_fingerprint"], str(identity), slots, wall_now)
+                    last = REQUESTS.latest_config(host, row["device"], lane, row["model"],
+                                                  row["config_fingerprint"])
+                    counts = REQUESTS.counts(host, row["device"], lane, row["model"],
+                                             row["config_fingerprint"], str(identity))
+                    row["requests_completed"] = counts["completed"]
+                    row["requests_failed"] = counts["failed"]
+                    if last:
+                        row["last_run_average_tps"] = last["last_run_average_tps"]
+                        row["last_run_basis"] = last["basis"]
+                        row["last_active_at"] = last["last_active"]
+                        row["generated_tokens"] = last["generated_tokens"]
+                    if delta is not None and delta > 0:
+                        row["last_active_at"] = wall_now
+                except Exception:
+                    pass
+            models.append({**row, "id": identity, "rate": rate})
             storage_rows.append({"host": host, "device": row["device"], "lane": lane,
                                  "model": row["model"], "config": row["config_fingerprint"],
                                  "session": str(identity), "ts": wall_now, "state": row["state"],
@@ -776,6 +797,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--status":
         print(json.dumps(status(), indent=2)); sys.exit(0)
     STORE = FleetStore(os.path.expanduser("~/.local/state/llama-swap-reality/fleet.sqlite"))
+    REQUESTS = RequestTracker(os.path.expanduser("~/.local/state/llama-swap-reality/requests.sqlite"))
     def maintain_store():
         minutes = 0
         while True:
@@ -783,6 +805,7 @@ if __name__ == "__main__":
                 STORE.compact()
                 if minutes % 60 == 0:
                     STORE.prune()
+                    REQUESTS.prune()
             except Exception:
                 pass
             minutes += 1

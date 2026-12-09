@@ -1,6 +1,8 @@
 """Read Mini telemetry over the existing SSH connection. Output only allowlisted data."""
 import http.client
+import hashlib
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -27,7 +29,7 @@ def allocation(port):
     cached = ALLOCATION.get(port)
     if cached and now - cached[0] < 3:
         return cached[1:]
-    pid, label = "", "Allocation unavailable"
+    pid, label, model_file, fingerprint = "", "Allocation unavailable", None, None
     try:
         listeners = subprocess.check_output(["netstat", "-ano", "-p", "tcp"], text=True, timeout=0.65)
         for line in listeners.splitlines():
@@ -53,10 +55,19 @@ def allocation(port):
                 gpus.append(f"GPU {index}")
         if gpus:
             label = " + ".join(sorted(gpus))
+        if pid:
+            command = subprocess.check_output(
+                ["powershell", "-NoProfile", "-Command",
+                 f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine"],
+                text=True, timeout=3).strip()
+            match = re.search(r"(?:--model|-m)\s+(?:\"([^\"]+)\"|(\S+))", command)
+            if match:
+                model_file = match.group(1) or match.group(2)
+                fingerprint = hashlib.sha256(command.encode("utf-8")).hexdigest()[:16]
     except (OSError, ValueError, subprocess.SubprocessError):
         pass
-    ALLOCATION[port] = now, pid, label
-    return pid, label
+    ALLOCATION[port] = now, pid, label, model_file, fingerprint
+    return pid, label, model_file, fingerprint
 
 
 def sample():
@@ -77,8 +88,15 @@ def sample():
                 url.path not in ("", "/") or url.query or url.fragment or url.port == 8080):
             continue
         live_ports.add(url.port)
-        pid, row["allocation"] = allocation(url.port)
-        row["id"] = f"{model}/{url.port}/{pid}"
+        pid, row["allocation"], model_file, fingerprint = allocation(url.port)
+        row["alias"] = model
+        if model_file:
+            row["model"] = Path(model_file).name
+            row["model_file"] = model_file
+        if fingerprint:
+            row["fingerprint"] = fingerprint
+        row["port"] = url.port
+        row["id"] = f"{model}/{url.port}/{pid}/{fingerprint or 'unknown'}"
         try:
             slots = read(url.port, "/slots?metrics_only=1", bearer)
             if not isinstance(slots, list):
