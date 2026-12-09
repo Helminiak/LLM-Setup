@@ -39,7 +39,7 @@
  "pre_registered_expectation": "Depth 3 is only worth keeping if decode t/s rises at equal acceptance. Raw draft acceptance falls mechanically with depth (position 3 accepts less often), so the decision rests on decode t/s, tokens per verify step and wall time per accepted task, not on the acceptance rate. If acceptance drops below 19/24, depth 2 stays. v4 at depth 3 was dropped: v4 did not beat v3 on this suite (16/24 vs 19/24), so depth is measured on the candidate we would ship.",
  "rollback": {
   "baseline": "BASE-GSQ-001",
-  "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+  "manifest_sha256": "2da94260fbb2a3d8d8c583bd69a1a8f83d1149682919fb75aabad6a43087fca7",
   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
  },
  "note": "Replaces the v4 n-max 3 arm after v4 measured 16/24 against v3's 19/24 on the same head (exp-32 vs exp-31)."

@@ -39,7 +39,7 @@
  "pre_registered_expectation": "Routing evidence: the frozen suite says GPU1 v3 is stronger on exact-integer work, Basalt is stronger on the analyser and much faster. The holdout is the independent check. If GPU1 also scores 8/8 (or better than Basalt) on eng07/eng08, the routing recommendation is 'either lane, prefer Basalt for throughput'; if it scores lower, the recommendation is task-specific routing with Basalt as primary for analytical statistics.",
  "rollback": {
   "baseline": "BASE-GSQ-001",
-  "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+  "manifest_sha256": "2da94260fbb2a3d8d8c583bd69a1a8f83d1149682919fb75aabad6a43087fca7",
   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
  },
  "note": "Holdout only: 2 tasks x 4 repeats = 8 attempts."

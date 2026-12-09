@@ -24,6 +24,23 @@ pipeline, concurrency, lifecycle and the HTTP round trip as PARTIAL. On this hos
 - `build_specs.py` regenerated 24 arms into `tools/campaign/specs/`; the regenerated files contain
   **zero** `/home/joe` paths
 
+## Corrections after the exact-SHA review (REQUEST CHANGES at 47822ad)
+
+Two claims in the first version of this note were too broad, and both were verified against the committed
+code rather than argued:
+
+1. "every builder/runner/resource path" was false. `basalt_arm.py` derived its own root and used
+   `CAMPAIGN_WORKDIR or "/tmp"`, so `CAMPAIGN_RUNS` and `TMPDIR` were ignored. It now uses `paths.RUNS`;
+   `test_portability_locations.py` pins it and **fails against 47822ad with two failures**, which is the
+   evidence that the test catches the defect rather than describing it.
+2. "the specs are regenerated" covered only the 24 builder-owned arms. The nine hand-maintained
+   `exp-30`..`exp-38` specs still carried `7360c812…`; they are now re-pinned to `2da94260…` and no spec in
+   the tree contains the stale value.
+
+Still intentionally absolute: `/proc/*`, `/usr/bin/python3`, and the model/engine artifacts, which are OS
+dependencies and external artifacts, not checkout leaks. Those are configured through `CAMPAIGN_MODELS` /
+`CAMPAIGN_BINARY` where a tool needs them.
+
 ## A real defect this pass surfaced
 
 Regenerating the specs changed exactly one line in each of 24 files: `rollback.manifest_sha256`.

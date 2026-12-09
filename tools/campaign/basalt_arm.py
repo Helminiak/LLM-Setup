@@ -24,6 +24,7 @@ ROOT = os.environ.get("CAMPAIGN_ROOT") or os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "campaign"))
 from checkrun import check_env, expand, run_check  # noqa: E402
+import paths  # noqa: E402  - shared locations, so CAMPAIGN_RUNS/TMPDIR are honoured here too
 
 BASE = "http://127.0.0.1:19297"
 MODEL = "qwen4-35b-a3b"
@@ -101,12 +102,12 @@ def main():
         if missing:
             raise SystemExit(f"unknown task ids: {sorted(missing)}")
     env = check_env()
-    runs = os.environ.get("CAMPAIGN_WORKDIR") or "/tmp"
+    runs = paths.RUNS
     rows = []
     t_run = time.perf_counter()
     for rep in range(a.repeats):
         for t in tasks:
-            wd = os.path.join(runs, "campaign", "runs", a.label, t["id"], f"rep{rep}")
+            wd = os.path.join(runs, a.label, t["id"], f"rep{rep}")
             r = one({**t, "max_tokens": a.budget}, a.effort, a.budget,
                     int(t.get("seed", 1234)) + rep, wd)
             r["repeat"] = rep
