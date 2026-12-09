@@ -394,3 +394,26 @@ are recorded here rather than in its report.
   RSS 12.60 GB, swap 0, guard `:19097`.
 - GPU1 IQ3_S + Pi-Agent v3 (unpatched foundation): guard `:19098`.
 - `ACTIVE` remains BASE-GSQ-001. BASE-GSQ-002 remains a proposal.
+
+## 13. Guard 413s void the first production window; second window open
+
+The first 4 h production window (16:32 UTC) was voided after 3 minutes: 71 HTTP 413s, split across both
+lanes, from the guard refusing the probe (`max_tokens 256`) and the load worker (`max_tokens 192`) although
+ctx was 131072/262144 against a 52-token prompt. Two refusal shapes exist — `insufficient context` and
+`no answer space` — and the earlier small-budget fix matched only the first. The decision now happens
+before `allocate`, so it cannot depend on which message the allocator returns; verified on both
+production guards at 192, 256 and 16384. Invalid journal kept in
+`endurance-production/superseded/` with a README; the interval is void rather than partial.
+
+Second window opened 16:44 UTC against manifest `PRODUCTION-QUALIFICATION-MANIFEST-20261209T1630.json`
+(with the guard sha256 recorded), `:19097` / `:19098`, GPU0 at 131072 with `MemorySwapMax=0` and
+`MemoryHigh=18G`. At 0.06 h: 0 errors, 0 dead lanes, 0 pid changes, both lanes graded 1/1 accepted.
+
+### PR #74 merged, with the exception stated rather than implied
+
+Codex APPROVED `3ba2d68` on the committed blobs and merged as `a2b103d`. Its caveat: `build_suite` still
+emits deployment/scratch paths, and `build_specs`, `autodispatch`, `release_record`,
+`postrun_acceptance`, the resource scripts and the real-03/04/eng suites keep absolute references. So the
+five applicable selftests pass in three environments and the harness is **not** claimed portable end to
+end. Issue #75 records exactly that gap. This is the documented exception the directive allows, not a
+general claim of verification.
