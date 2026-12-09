@@ -465,3 +465,24 @@ under cancellation, so an unexpected restart would not alter the endurance workl
 
 Also corrected from the same review: 44 "LLM member 0" lines are 32 failures + **12 recoveries**, not the
 3 I reported from a tail.
+
+## 16. Issue #75 closed in code (PR #76), and the pass found stale rollback bindings
+
+Codex implemented the portability pass (`f44f222`) but its sandbox denied socket creation and the systemd
+user bus, so it could only report the socket tests as PARTIAL. Run here instead:
+
+    provision_hidden.py  11/11 verified; 5 written from origin/baseline/base-gsq-001
+    grading, checks, pipeline, concurrency, lifecycle, portability   all PASS
+    validate_eng_core.py --require-hidden                            20 checks, 0 failed
+    grep '/home/joe/LLM-Setup' and 'cache/scratch' in tools/campaign/  no matches
+    build_specs.py regeneration                                       0 /home/joe paths
+
+The load-bearing finding is not the portability itself but what regenerating surfaced: every one of the 24
+arms carried `rollback.manifest_sha256 = 7360c812…`, while `configs/baselines/BASE-GSQ-001/manifest.json`
+has hashed `2da94260…` since `55d05e9` changed it. Every arm's rollback record therefore named a manifest
+that no longer exists. Regeneration changed exactly that line per file and nothing else - which also shows
+the builder is deterministic - and the regenerated specs are committed with the verification.
+
+Independent exact-SHA review of `47822ad` is running. The separate effort from the same batch is #76's
+predecessor work: 51 files, six builders/resources plus the real-0x suites, canonical grader verification
+untouched.
