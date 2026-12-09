@@ -9,6 +9,7 @@ measured (including anything that failed).
 Exit 0 only when every required element is present and true. A PARTIAL acceptance is written and
 returns 2, so an incomplete interval cannot be mistaken for a finished one.
 """
+import argparse
 import hashlib
 import json
 import os
@@ -47,10 +48,15 @@ def sha256(path, cache=True):
     return file_sha256(path, use_cache=cache)
 
 
-def interval():
-    """Declared window from the lock, observed span from the journal. Both, compared."""
+def interval(declared_override=None):
+    """Declared window from the lock (or an explicit override), observed span from the journal."""
     declared = None
+    if declared_override:
+        declared = declared_override
     try:
+        if declared is not None:
+            raise OSError("declared window provided on the command line")
+
         txt = open(LOCK).read()
         # "qualification interval 2026-12-07T15:56 to 19:56"
         import re
@@ -137,8 +143,30 @@ def lane_verification(port):
 
 
 def main():
+    global JOURNAL, ARTIFACTS, BASE, OUTDIR
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--journal", help="endurance journal to accept (default: the 2026-12-07 path)")
+    ap.add_argument("--declared", help='declared window, e.g. "2026-12-09T10:05 to 2026-12-09T14:05"')
+    ap.add_argument("--model-sha", help="expected sha256 prefix of the model actually served")
+    ap.add_argument("--model-path", help="model file the lane served")
+    ap.add_argument("--baseline-dir", help="baseline directory for manifest+verify (default BASE-GSQ-001)")
+    ap.add_argument("--outdir", help="where to write POSTRUN-ACCEPTANCE-*.json")
+    a = ap.parse_args()
+    if a.journal:
+        JOURNAL = a.journal
+    if a.baseline_dir:
+        BASE = a.baseline_dir
+    if a.outdir:
+        OUTDIR = a.outdir
+    if a.model_sha or a.model_path:
+        path, _ = ARTIFACTS["model"]
+        ARTIFACTS["model"] = (a.model_path or path, a.model_sha or None)
+    declared = None
+    if a.declared:
+        start, end = [x.strip() for x in a.declared.split(" to ")]
+        declared = (start, end[11:16] if len(end) > 10 else end)
     now = time.time()
-    iv = interval()
+    iv = interval(declared)
     arts = {}
     for k, (path, want) in ARTIFACTS.items():
         got = sha256(path)

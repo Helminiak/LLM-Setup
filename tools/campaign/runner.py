@@ -68,11 +68,14 @@ def file_sha256(path, use_cache=True):
     The sidecar is only trusted when it is ours, a regular file, and not group/world writable: a
     writable sidecar would let anything claim a digest without the bytes ever being read.
     """
-    # a non-cacheable read points at a path that cannot exist, so the lookup fails and the file is
-    # actually hashed; clearer than threading a flag through the read block
-    side = path + ".sha256" if use_cache else path + ".sha256.nocache"
+    # use_cache=False must BYPASS the cache, not consult a second sidecar: a stale `.sha256.nocache`
+    # left by an earlier recompute made the "fresh" path return cached bytes, so a genuine re-read
+    # was never performed (found 2026-12-09 on the Q8 engram: two sidecars, one wrong digest).
+    side = path + ".sha256" if use_cache else None
     st = os.stat(path)
     try:
+        if side is None:
+            raise FileNotFoundError("cache bypassed")
         sst = os.lstat(side)
         if (sst.st_uid == os.getuid() and stat.S_ISREG(sst.st_mode)
                 and not (sst.st_mode & 0o022)):
@@ -90,6 +93,8 @@ def file_sha256(path, use_cache=True):
             h.update(chunk)
     digest = h.hexdigest()
     try:
+        if side is None:
+            return digest
         fd = os.open(side, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o600)
         with os.fdopen(fd, "w") as f:
             f.write(f"{st.st_size} {int(st.st_mtime)} {st.st_ino} {digest}\n")
@@ -298,6 +303,10 @@ def run_task(port, task, sampling, workdir=None):
         "ttft_ms": timings.get("prompt_ms"),
         "decode_tps": timings.get("predicted_per_second"),
         "prefill_tps": timings.get("prompt_per_second"),
+        # draft accounting from the server's own timings: a speculation claim without these is
+        # an inference about the engine, not a measurement of it (Claude design review 2026-12-09)
+        "draft_n": timings.get("draft_n"),
+        "draft_n_accepted": timings.get("draft_n_accepted"),
         "completion_tokens": usage.get("completion_tokens"),
         "reasoning_tokens": reasoning_tokens,
         "reasoning_tokens_est": reasoning_tokens_est,
