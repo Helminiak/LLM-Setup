@@ -13,7 +13,10 @@ import json
 import os
 import sys
 
-ROOT = "/home/joe/wt-model-storage-20261208"
+# derived, not hard-coded: these scripts live in <repo>/tools/campaign/, so the repo root is two
+# levels up. CAMPAIGN_ROOT overrides it for an out-of-tree run.
+ROOT = os.environ.get("CAMPAIGN_ROOT") or os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXP = os.path.join(ROOT, "results/dual-gpu-ab-2026-12-07/experiments")
 
 

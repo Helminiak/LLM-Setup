@@ -29,7 +29,8 @@ this window. It is the single largest untested variable left.
 1. **ISTA Dec-7 MTP head** — applied to a verified copy and qualified (below). Our installed file did
    **not** contain it; `8f6eca99…` is exactly the manifest's `old_sha256`.
 2. **Pi-Agent v4.0 LoRA** — released during this window; downloaded, hash-verified, run for a full
-   n=24 arm and an 8-attempt holdout. Rejected for this workload.
+   n=24 arm. **No holdout arm was run for v4**, so nothing here says whether it generalises; it is
+   rejected on the corrected suite alone.
 3. **Independent holdout suite** — authored today by Codex (`eng07-numeric`, `eng08-concurrency`),
    self-validated, then run on both lanes.
 4. **Strata / Inkling** — prerequisites established (engine `strata-inkling 0.1.71` present, arch 120
@@ -38,6 +39,13 @@ this window. It is the single largest untested variable left.
    and both lanes were committed to the control and qualification work.
 
 ## 3. MTP head: qualified, throughput-only gain
+
+*What this is and is not:* the patched head is compared against the M12 reference, which differed in
+head **and** in session, and the two were not run in a same-day paired control — the M12 arm predates
+this campaign and the GPU was shared all window. The token reduction is therefore a throughput
+observation between two configurations, not a controlled causal estimate of the patch alone; what is
+established firmly is that the patched head is *not worse* (19/24 with no regression in any task class)
+and that it accepts drafts at a much higher rate.
 
 | arm | accepted | trunc | p50 | tok/accepted | acc/h | draft acceptance |
 |---|---|---|---|---|---|---|
@@ -60,8 +68,8 @@ leave depth 2, which keeps the higher acceptance per verify step.
 | GPU1 v4 s1.0 | 103,811 | 77,416 | 75 % (server-reported) | 6,488.2 |
 
 At the same completion budget the GPU1 lanes spend ~76 % of their tokens inside reasoning and need
-**42-44 % fewer tokens per accepted task** than Basalt, which is the opposite of what raw wall clock
-suggests: Basalt is faster per token, GPU1 is cheaper per accepted task. Any cost model must use
+**41.8-43.4 % fewer tokens per accepted task** on v3 (24.7-26.7 % on v4), which is the opposite of what
+raw wall clock suggests: Basalt is faster per token, GPU1 is cheaper per accepted task. Any cost model must use
 tokens per accepted task, not tokens per second.
 
 ## 4. Per-task correctness (corrected suite, all n=4 per task)
@@ -94,13 +102,14 @@ Four cells per adapter setting, same seeds, one lane load each (`eng06-matrix-v3
 
 Conclusions, each supported by a cell that exists:
 - **Adapter strength dominates.** The base model solves ENG06 at two of four conditions; the adapter
-  solves it once in sixteen attempts across four conditions. Adding the adapter costs ENG06.
+  solves it once in **twelve** adapter attempts across four conditions. Adding the adapter costs ENG06.
 - **Budget is not the fix.** Doubling to 32768 left the adapter at 0/2, and one attempt generated the
   entire 32,768 tokens without converging. The base model needed ~10-13k, i.e. it fits in 16384 but
   truncates occasionally — so 16384 is marginal for the control and irrelevant for the adapter.
 - **Effort is not the lever.** high 0/4 vs xhigh 1/4 with the adapter is noise; on the control, high
   at 32768 was the strongest cell.
-- No interaction recovers the adapter: 0-1 of 16 at every effort x budget combination tested.
+- No interaction recovers the adapter: 1 of 12 adapter attempts across every effort x budget
+  combination tested (4 cells: xhigh/16k, high/16k, xhigh/32k, high/32k).
 
 ## 6. Q8 vs BF16 engram: measured
 
@@ -115,7 +124,7 @@ Conclusions, each supported by a cell that exists:
 | major faults | +67,094 | +55,119 |
 | **sectors read** | **+2,785,744 (~1.42 GB)** | **+1,624,168 (~0.83 GB)** |
 
-The Q8 table does **not** lower host memory (resident set, PSS, anonymous and swap are within 0.3 %)
+The Q8 table does **not** lower host memory (resident set, PSS, anonymous and swap are within 0.4 %; PSS differs by 0.36 %)
 and does not reduce swap-in. It halves the file and cuts bytes read from storage by 42 % during load
 and warm-up. That is the real benefit and the only one the measurement supports; the M12 acceptance
 table (Q8 16/24 vs v3 17/24) is not improved by this and was never expected to be.
@@ -125,7 +134,7 @@ table (Q8 16/24 vs v3 17/24) is not improved by this and was never expected to b
 | scale (v3, patched head) | accepted | trunc | p50 | tok/accepted |
 |---|---|---|---|---|
 | 1.0 (n=24) | **19/24** | 3 | 8.97 s | **5,010** |
-| 1.0 (same 2 seeds, 12) | 10/12 | 1 | 9.1 s | 5,010 |
+| 1.0 (same 2 seeds, 12) | 10/12 | 1 | 9.1 s | 3,859.5 |
 | 0.75 (12) | 7/12 | 4 | 18.4 s | 9,660 |
 | 0.5 (12) | 6/12 | 4 | 20.0 s | 10,450 |
 
@@ -169,7 +178,7 @@ numeric work (num-half-even 3/4 vs Basalt 1/4) and for multi-file/serialization 
 | serialize-contract | GPU1 v3 (4/4) |
 | holdout analytical statistics/concurrency | either; Basalt for throughput |
 
-**Do not promote** Pi-Agent v4.0 (16/24, +30 % token cost per accepted task, no holdout advantage) or
+**Do not promote** Pi-Agent v4.0 (16/24, +30 % token cost per accepted task, and no holdout arm was run for it) or
 any reduced LoRA scale.
 
 ## 9a. Fleet findings (MacBook Air, MINI-PC / Hindsight)
