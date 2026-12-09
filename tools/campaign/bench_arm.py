@@ -51,13 +51,23 @@ def preflight_owner_directed(spec, directive):
     exists to prevent.
     """
     notes = []
+    directive_sha = hashlib.sha256(open(directive, "rb").read()).hexdigest()
     if os.path.exists(runner.LOCK):
-        raise runner.Refused(f"qualification lock is held ({runner.LOCK})")
+        # The lease exists to keep other work off the lane DURING a qualification interval, so the
+        # campaign that owns the interval must be able to run behind its own lock. A lock naming a
+        # different campaign (or anything unreadable) still refuses.
+        try:
+            held = open(runner.LOCK, errors="replace").read()[:400]
+        except OSError:
+            held = ""
+        if directive_sha[:16] not in held:
+            raise runner.Refused(f"qualification lock is held by another campaign ({held[:120]!r})")
+        notes.append({"lock": "held by this campaign", "lock_text": held.strip()[:200]})
     g = subprocess.run([runner.GUARD, "check"], capture_output=True, text=True)
     notes.append({"guard_rc": g.returncode,
                   "guard_output": (g.stdout + g.stderr).strip()[:1200],
                   "owner_directive": directive,
-                  "owner_directive_sha256": hashlib.sha256(open(directive, "rb").read()).hexdigest()})
+                  "owner_directive_sha256": directive_sha})
     if g.returncode == 0:
         notes[-1]["substitution"] = "none: guard authorised"
     else:
