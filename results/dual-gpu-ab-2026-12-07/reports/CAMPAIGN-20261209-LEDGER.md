@@ -294,3 +294,27 @@ run exposed two real defects, both fixed: the guard asked for the entire remaini
 `max_tokens` (511,251) so Basalt refused every request, and when the engine restarted `/props` reported
 no window and the guard answered 413 to everything. Guard records for the completed run show
 `max_tokens=65,536` and a 20,253-token prompt.
+
+## 11. Two campaign selftests are red, and one of them was testing the wrong tree
+
+Scoped after #72 merged, because "the harness is verified" is not true while they are red.
+
+**`selftest_pipeline.py` hardcoded the deployed checkout** (`RUNNER = /home/joe/LLM-Setup/tools/...`).
+Every run therefore graded the *deployed* runner — commit `262f7eb`, whose `first_pass_rate` is
+`len(acc)/len(done)` — while the code under test sat in whichever worktree launched it. That is why the
+same two assertions failed in both worktrees and why it went unnoticed: the test could not see the code
+it was supposed to judge.
+
+Pointing it at its own checkout (`CAMPAIGN_ROOT` overridable) is correct and is the change to make, but it
+exposes a second problem: with the suites provisioned in a linked worktree, the stub run still yields
+zero accepted ENG05 attempts, so six assertions fail rather than two. Either the stub's canned answer no
+longer satisfies the ENG05 grader or the stub's workdir handling differs from the deployed tree's. That
+diagnosis is unfinished — the edit was reverted rather than committed half-understood.
+
+**`selftest_lifecycle.py` depends on scratch state.** It chmods
+`~/.hermes/profiles/hermes-supervisor/cache/scratch/fake_llama.py`, which the scratch pruner removed. A
+test whose fixture lives in a pruned cache is not a test; the fixture belongs vendored under
+`tools/campaign/` with the other stub servers.
+
+Both reproduce identically on the unmodified campaign branch, so neither was caused by the harness work
+that just merged.
