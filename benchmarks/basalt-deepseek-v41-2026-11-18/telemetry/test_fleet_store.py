@@ -84,6 +84,18 @@ class StoreTests(unittest.TestCase):
         self.store.compact(now=1200)
         self.assertEqual(len(self.store.history(960, 1020, 60)), 2)
 
+    def test_uncompacted_open_bucket_is_visible_once(self):
+        self.store.ingest([sample(1000, rate=10, tokens=4),
+                           sample(1001, rate=30, tokens=6)])
+        rows = self.store.history(960, 1020, 60)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["token_count"], 10)
+        self.assertEqual(rows[0]["tps_peak"], 30)
+        self.store.compact(now=1100)
+        rows = self.store.history(960, 1020, 60)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["token_count"], 10)
+
     def test_same_lane_device_flip_in_one_second_counts_one_rate(self):
         self.store.ingest([sample(1000.1, device="GPU-old", rate=10, tokens=4),
                            sample(1000.8, device="GPU-new", rate=20, tokens=5)])

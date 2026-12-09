@@ -100,6 +100,7 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(host["models"][0]["model"], "Bonsai")
             self.assertEqual(host["models"][0]["last_known_state"], "generating")
             self.assertIsNone(host["models"][0]["rate"])
+            self.assertIsNone(host["models"][0]["active_requests"])
             self.assertEqual(reality.SNAPSHOTS["mini-pc"]["models"][0]["rate"], 27.2)
         finally:
             reality.STORE = old_store
@@ -117,7 +118,8 @@ class CandidateTests(unittest.TestCase):
                     reality.HOST_RESOURCES["mac-air"] = {"inference_session": session,
                                                            "telemetry_at": reality.time.time()}
                     row = reality.mac_sample()[1][0]
-                    self.assertTrue(row["request_session_verified"])
+                    self.assertFalse(row["request_session_verified"])
+                    self.assertTrue(row["process_session_observed"])
                     self.assertTrue(row["id"].endswith(session))
                 reality.HOST_RESOURCES["mac-air"] = {}
                 row = reality.mac_sample()[1][0]
@@ -127,6 +129,47 @@ class CandidateTests(unittest.TestCase):
                 reality.HOST_RESOURCES.pop("mac-air", None)
             else:
                 reality.HOST_RESOURCES["mac-air"] = old
+
+    def test_delayed_remote_frame_cannot_count_as_current_fleet_tps(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            row = {"id": "mini/session", "model": "Bonsai", "allocation": "GPU 0",
+                   "state": "generating", "rate": 27.2}
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                reality.publish("mini-pc", ("online", [row], []), oldest=94)
+                payload = reality.fleet_payload(60)
+            host = next(h for h in payload["hosts"] if h["key"] == "mini-pc")
+            self.assertEqual(host["health"], "stale")
+            self.assertIsNone(host["models"][0]["rate"])
+            self.assertIsNone(payload["summary"]["current_tps"])
+            self.assertIsNone(payload["summary"]["engineering_tps"])
+            self.assertEqual(reality.STORE.history(40, 101)[0]["ts_ms"], 94000)
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
+    def test_mac_slots_do_not_claim_request_completion_without_synchronized_session(self):
+        old_requests = reality.REQUESTS
+        reality.REQUESTS = reality.RequestTracker(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            row = {"id": "mac-model/old-process", "model": "mac-model", "allocation": "Metal",
+                   "state": None, "slots": [{"id": 0, "state": "idle", "request_id": "task-1",
+                                               "generated": 20}]}
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                reality.publish("mac-air", ("online", [row], []))
+            self.assertEqual(reality.REQUESTS.db.execute("SELECT COUNT(*) FROM request_completed").fetchone()[0], 0)
+        finally:
+            reality.REQUESTS.close()
+            reality.REQUESTS = old_requests
+            reality.SNAPSHOTS.clear()
 
     def test_persistent_store_survives_new_connection_and_idle(self):
         with tempfile.TemporaryDirectory() as directory:

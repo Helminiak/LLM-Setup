@@ -14,9 +14,9 @@ PR #73 is a draft. Baseline repository commit `6cce61c`; deployed sidecar SHA-25
 - SQLite raw 24-hour samples, 1-minute aggregates for 7 days, 5-minute aggregates for 30 days; exact model/config/session keys and durable request records. Polling-derived rates are separate from accepted output-token deltas. Confirmed idle stores 0; missing, offline and unavailable store null.
 - Six linked windows, time and numerical TPS axes, combined and individual physical-device charts, visible gaps, selectable series, shared or individual scaling, compact model rows and hardware details. Historical series remain after unload and browser or candidate restart.
 - MINI-PC collector uses the approved SSH route and reads the script over standard input. Windows rejected the earlier base64 command as too long after additional instrumentation; that transport is removed. Its identity scan has a six-second frame wait and model/process fingerprint cache. An aged sample retains last-known identity but has null current TPS and explicit stale state.
-- Screenshots: `/home/joe/.local/state/codex/fleet-dashboard-before-20261209.png` (deployed baseline) and `/home/joe/.local/state/codex/fleet-dashboard-candidate-final-v5-20261209.png` (isolated candidate after request-tracker and hardware updates). The latter shows the 5-minute KPI summary and numeric/time axes; it is not a production deployment screenshot.
-- Short simultaneous 20-second sample before the latest request-tracker changes: production sidecar 0.98 CPU-s, 24,044 KiB RSS; isolated candidate 1.19 CPU-s, 32,624–33,272 KiB RSS. Delta +0.21 CPU-s (0.033 percentage points of 32-logical-CPU capacity), +8.6–9.2 MiB RSS. Re-measure final candidate. File-backed synthetic 24-hour history with 172,800 rows used 46.66 MiB SQLite disk, 19,388 KiB process RSS and 74.19 ms cold summary; it is not a production throughput benchmark.
-- Claude subscription read-only review of candidate `6562f21` returned **do not merge/deploy**. The rework resolved those findings. A subsequent review of `2c1e75e` found no hard merge blocker, but identified a Mac request-session reuse defect; the candidate now uses a process start identity from the read-only Mac probe and does not count unverified Mac request sessions. Exact final commit requires re-review.
+- Screenshots: `/home/joe/.local/state/codex/fleet-dashboard-before-20261209.png` (deployed baseline) and `/home/joe/.local/state/codex/fleet-dashboard-candidate-final-v6-20261209.png` (isolated candidate after request-tracker and hardware updates). The latter shows the 5-minute KPI summary and numeric/time axes; it is not a production deployment screenshot.
+- Final-candidate simultaneous 20-second sample: production sidecar 1.31 CPU-s, 24,404 KiB RSS; isolated candidate 1.52 CPU-s, 36,280–36,368 KiB RSS. Observed delta +0.21 CPU-s (0.033 percentage points of 32-logical-CPU capacity) and about +12 MiB RSS. This is not a controlled inference-throughput comparison. File-backed synthetic 24-hour history with 172,800 rows used 46.66 MiB SQLite disk, 19,388 KiB process RSS and 74.19 ms cold summary; it is not a production throughput benchmark.
+- Claude subscription read-only review of candidate `6562f21` returned **do not merge/deploy**. A subsequent review of `2c1e75e` found a Mac request-session reuse defect. Review of `c3b73c7` reproduced a delayed-frame stale TPS leak into the fleet headline and a residual Mac process-session race. The current candidate timestamps stored samples at capture time, limits current fleet measurements to the same freshness threshold as host state, and leaves Mac request counts unavailable pending a synchronized backend adapter. The store now includes the open rollup bucket in long-window charts and uses measured per-model peak rates. Exact final commit requires re-review.
 
 ## Acceptance checklist
 
@@ -26,11 +26,11 @@ PR #73 is a draft. Baseline repository commit `6cce61c`; deployed sidecar SHA-25
 | GPU 0/1 live attribution | PARTIAL | Read-only status passed; concurrent generation not qualified |
 | MINI live sampled history | PASS | Qualified request, restart receipt, 60/60 online status soak after SSH fix |
 | Mac operational model | BLOCKED | No admitted engineering model under issue #2 |
-| Durable model/request history | PARTIAL | Candidate SQLite and restart receipt; retention and migration soak pending |
+| Durable model/request history | PARTIAL | Candidate SQLite, restart receipt, open-bucket and migration tests; full retention soak pending |
 | Fleet KPI mathematical acceptance | PARTIAL | SQL aggregation/tests; simultaneous native-receipt cross-check pending |
 | UI browser rendering | PARTIAL | Headless candidate screenshot and JS check; production screenshot pending |
-| Full regression suite | PASS | Latest run: 97 Python tests plus JS UI check |
-| Final monitoring overhead | NOT TESTED | Earlier 20-second sample predates final changes |
+| Full regression suite | PASS | Latest run: 100 Python tests plus JS UI check |
+| Final monitoring overhead | PARTIAL | 20-second candidate versus production CPU/RSS sample; inference throughput comparison pending |
 | Claude final review | BLOCKED | Review of older SHA rejected merge; re-review after rework |
 | Mainline merge and production deployment | BLOCKED | Acceptance gates above |
 

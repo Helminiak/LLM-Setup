@@ -222,7 +222,26 @@ class FleetStore:
                      token_count,tps_sum,tps_peak FROM rollup
               WHERE resolution=? AND bucket>=? AND bucket<? ORDER BY bucket,lane
             """, (resolution, int(start // resolution), int(math.ceil(end / resolution)))).fetchall()
-            return [dict(zip(("host","device","lane","model","config","session","role","bucket","samples","valid_samples","token_count","tps_sum","tps_peak"), row)) for row in rows]
+            # Include the open bucket and the just-closed bucket before the
+            # background compactor has committed it. Only these two buckets
+            # need raw fallback during normal operation.
+            edge_start = max(start, (int(end // resolution) - 1) * resolution)
+            edge = self.db.execute("""
+              SELECT host,device,lane,model,config,session,role,
+                     CAST(ts_ms / ? AS INTEGER) AS bucket,COUNT(*),COUNT(tps),
+                     CASE WHEN COUNT(output_delta)=0 THEN NULL ELSE SUM(output_delta) END,
+                     COALESCE(SUM(tps),0),MAX(tps)
+              FROM sample AS s WHERE ts_ms>=? AND ts_ms<? AND NOT EXISTS (
+                SELECT 1 FROM rollup AS r WHERE r.resolution=?
+                  AND r.bucket=CAST(s.ts_ms / ? AS INTEGER)
+                  AND r.host=s.host AND r.device=s.device AND r.lane=s.lane
+                  AND r.model=s.model AND r.config=s.config AND r.session=s.session)
+              GROUP BY bucket,host,device,lane,model,config,session,role
+            """, (resolution * 1000, round(edge_start * 1000), round(end * 1000),
+                  resolution, resolution * 1000)).fetchall()
+            fields = ("host","device","lane","model","config","session","role","bucket",
+                      "samples","valid_samples","token_count","tps_sum","tps_peak")
+            return [dict(zip(fields, row)) for row in sorted(rows + edge, key=lambda row: (row[7], row[2]))]
 
     def summary(self, start, end, now=None, freshness=3.0, configured_lanes=None):
         """Fleet wall-clock throughput from actual accepted output-token deltas.

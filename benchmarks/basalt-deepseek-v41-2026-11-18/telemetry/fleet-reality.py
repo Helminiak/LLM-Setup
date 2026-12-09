@@ -568,7 +568,8 @@ def mac_sample():
     session = resources.get("inference_session") if time.time()-resources.get("telemetry_at", 0) <= 10 else None
     return "online", [{
         "id": identity + "/" + session if session else identity,
-        "request_session_verified": bool(session),
+        "request_session_verified": False,
+        "process_session_observed": bool(session),
         "model": worker["model"] if expected else os.path.basename(identity),
         "allocation": "Apple GPU / Metal" if expected else "Allocation unavailable",
         "slots": slots, "state": state, "managed": False,
@@ -578,6 +579,8 @@ def mac_sample():
 def publish(host, sample, oldest=None):
     now = time.monotonic()
     wall_now = time.time()
+    sample_at = oldest if oldest is not None else now
+    sample_wall = wall_now - max(0.0, now - sample_at)
     health, rows, gpus, *resources = sample
     if resources and isinstance(resources[0], dict):
         HOST_RESOURCES[host] = resources[0]
@@ -606,7 +609,7 @@ def publish(host, sample, oldest=None):
             active_requests = sum(slot_state(slot)[1] in ("prefill", "generating") for slot in slots
                                   if isinstance(slot, dict)) if isinstance(slots, list) else None
             row["rate_label"] = rate_label(rate, row["state"])
-            row["telemetry_at"] = wall_now
+            row["telemetry_at"] = sample_wall
             row["config_fingerprint"] = row.get("fingerprint") or "unknown"
             device = physical_device(host, row)
             if device == "unattributed" and (host, identity) in KNOWN_DEVICE:
@@ -617,25 +620,28 @@ def publish(host, sample, oldest=None):
             row["device"] = device
             row["active_requests"] = active_requests
             lane = f"{host}:{row.get('port') or row.get('alias') or row['device']}"
-            if REQUESTS is not None and (host != "mac-air" or row.get("request_session_verified")):
+            # The separate Mac process probe cannot prove the PID belongs to
+            # this exact slot sample. Defer Mac request accounting until a
+            # synchronized backend adapter is qualified.
+            if REQUESTS is not None and host != "mac-air":
                 request_jobs.append(((host, row["device"], lane, row["model"],
                                       row["config_fingerprint"], str(identity)), slots,
                                      identity, delta))
             models.append({**row, "id": identity, "rate": rate})
             storage_rows.append({"host": host, "device": row["device"], "lane": lane,
                                  "model": row["model"], "config": row["config_fingerprint"],
-                                 "session": str(identity), "ts": wall_now, "state": row["state"],
+                                 "session": str(identity), "ts": sample_wall, "state": row["state"],
                                  "role": "infrastructure" if host == "5090fe" and row["device"] == "CPU" else "engineering",
                                  "tps": 0.0 if row["state"] == "idle" else rate,
                                  "output_delta": delta, "active_requests": active_requests,
                                  "queued_requests": None})
-        SNAPSHOTS[host] = {"at": oldest if oldest is not None else now,
+        SNAPSHOTS[host] = {"at": sample_at,
                            "health": health, "models": models, "gpus": gpus, "counters": counters}
         live_ids = {m["id"] for m in models}
         for key in list(KNOWN_DEVICE):
             if key[0] == host and key[1] not in live_ids:
                 del KNOWN_DEVICE[key]
-        record_trend(host, health, models, gpus, wall_now)
+        record_trend(host, health, models, gpus, sample_wall)
     if STORE is not None and storage_rows:
         global STORAGE_ERROR
         try:
@@ -645,7 +651,7 @@ def publish(host, sample, oldest=None):
             STORAGE_ERROR = type(error).__name__
     for key, slots, identity, delta in request_jobs:
         try:
-            REQUESTS.observe(*key, slots, wall_now)
+            REQUESTS.observe(*key, slots, sample_wall)
             last = REQUESTS.latest_config(*key[:5])
             counts = REQUESTS.counts(*key)
             with LOCK:
@@ -662,7 +668,7 @@ def publish(host, sample, oldest=None):
                     model["generated_tokens"] = last["generated_tokens"]
                     model["observed_tokens"] = last["observed_tokens"]
                 if delta is not None and delta > 0:
-                    model["last_active_at"] = wall_now
+                    model["last_active_at"] = sample_wall
         except Exception:
             continue
 
@@ -794,8 +800,15 @@ def fleet_payload(window=300):
                     model["state"] = "stale"
                     model["rate"] = None
                     model["rate_label"] = "Telemetry stale"
+                    model["active_requests"] = None
+                    model["queued_requests"] = None
             gpus = [dict(g, power_max_observed_w=POWER_MAX.get(f"{key}:{g.get('index')}"))
                     for g in (snap["gpus"] if fresh or stale else [])]
+            if stale:
+                for gpu in gpus:
+                    gpu["stale"] = True
+                    for field in ("util", "memory_util", "power_w", "temp_c", "core_clock_mhz", "memory_clock_mhz"):
+                        gpu[field] = None
             hosts.append({"key": key, "label": label, "hardware": hardware,
                           "health": snap["health"] if fresh else "stale" if stale else "unavailable",
                           "telemetry_age_s": round(age, 2) if age is not None else None,
@@ -825,8 +838,9 @@ def fleet_payload(window=300):
             if token_delta is not None:
                 window_stat["tokens"] += token_delta
                 window_stat["known"] = True
-            if rate is not None:
-                window_stat["peak"] = max(window_stat["peak"] or 0, rate)
+            measured_peak = rate if resolution == 0 else item.get("tps_peak")
+            if measured_peak is not None:
+                window_stat["peak"] = max(window_stat["peak"] or 0, measured_peak)
             series.setdefault(host, {}).setdefault(key, {"name": item["model"], "device": item["device"],
                                                        "bucket_seconds": resolution or 1,
                                                        "points": []})["points"].append([ts, rate, state])
@@ -852,6 +866,7 @@ def fleet_payload(window=300):
             lane = f"{host_key}:{model.get('port') or model.get('alias') or device}" if model else f"{host_key}:{device}"
             configured_lanes.append((host_key, device, lane))
         measured = STORE.summary(wall_now-window, wall_now+0.001, now=wall_now,
+                                 freshness=STALE,
                                  configured_lanes=configured_lanes)
         known_hosts = sum(host["health"] == "online" for host in hosts)
         active_workers = sum(m["state"] == "generating" for host in hosts for m in host["models"]
