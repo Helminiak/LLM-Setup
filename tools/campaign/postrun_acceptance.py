@@ -48,6 +48,12 @@ def sha256(path, cache=True):
     return file_sha256(path, use_cache=cache)
 
 
+def _utc_timestamp(text):
+    from datetime import datetime, timezone
+    dt = datetime.fromisoformat(text)
+    return dt.replace(tzinfo=timezone.utc).timestamp() if dt.tzinfo is None else dt.timestamp()
+
+
 def interval(declared_override=None):
     """Declared window from the lock (or an explicit override), observed span from the journal."""
     declared = None
@@ -64,7 +70,9 @@ def interval(declared_override=None):
         if m:
             declared = (m.group(1), m.group(2))
     except OSError:
-        declared = None
+        # an explicit --declared must survive the "lock unavailable" path; the first version reset
+        # it here, so the override silently became "no declared window"
+        declared = declared_override if declared_override else None
     recs = []
     if os.path.exists(JOURNAL):
         for line in open(JOURNAL):
@@ -142,6 +150,37 @@ def lane_verification(port):
             "fails": []}
 
 
+def lane_role(port, role):
+    """`released` lanes must not be serving; `standing` lanes must be, and report their identity."""
+    pid = _pid_on(port)
+    if role == "released":
+        ok = pid is None
+        return {"port": port, "role": "released", "rc": 0 if ok else 1,
+                "asserted_against": "no process may be serving a released lane",
+                "verdict": "RELEASED" if ok else f"STILL SERVING (pid {pid})",
+                "fails": [] if ok else [f"pid {pid} still listening on :{port}"]}
+    try:
+        props = json.loads(urllib.request.urlopen(
+            f"http://127.0.0.1:{port}/props", timeout=8).read())
+        serving = True
+        n_ctx = props.get("default_generation_settings", {}).get("n_ctx")
+    except Exception:
+        serving = False
+        n_ctx = None
+    ident = {"pid": pid, "serving": serving, "n_ctx": n_ctx}
+    if pid:
+        try:
+            argv = [a.decode(errors="replace") for a in
+                    open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0") if a]
+            ident["argv_sha256"] = hashlib.sha256(b"\0".join(a.encode() for a in argv)).hexdigest()
+            ident["model"] = next((argv[i + 1] for i, a in enumerate(argv) if a == "-m"), None)
+        except OSError as e:
+            ident["error"] = str(e)
+    return {"port": port, "role": "standing", "rc": 0 if serving else 1,
+            "asserted_against": "identity and availability of the standing lane",
+            "verdict": "SERVING" if serving else "NOT SERVING", "identity": ident, "fails": []}
+
+
 def main():
     global JOURNAL, ARTIFACTS, BASE, OUTDIR
     ap = argparse.ArgumentParser(description=__doc__)
@@ -151,6 +190,9 @@ def main():
     ap.add_argument("--model-path", help="model file the lane served")
     ap.add_argument("--baseline-dir", help="baseline directory for manifest+verify (default BASE-GSQ-001)")
     ap.add_argument("--outdir", help="where to write POSTRUN-ACCEPTANCE-*.json")
+    ap.add_argument("--lane-ports", default=None,
+                    help='comma list port:role, role in {standing,released}, e.g. '
+                         '"19297:standing,18999:released"; overrides the default 18997/18999 pairing')
     a = ap.parse_args()
     if a.journal:
         JOURNAL = a.journal
@@ -174,7 +216,15 @@ def main():
                    "expected_prefix": want,
                    "ok": (want is None or got.startswith(want))}
     manifest_sha = sha256(os.path.join(BASE, "manifest.json"), cache=False)
-    lanes = [lane_verification(18997), lane_verification(18999)]
+    if a.lane_ports:
+        lanes = []
+        for item in a.lane_ports.split(","):
+            port, role = item.split(":")
+            if role not in ("standing", "released"):
+                raise SystemExit(f"unknown lane role {role!r}")
+            lanes.append(lane_role(int(port), role))
+    else:
+        lanes = [lane_verification(18997), lane_verification(18999)]
 
     # ---- verdict ---------------------------------------------------------
     problems = []
@@ -183,8 +233,7 @@ def main():
     if iv["declared"]:
         from datetime import datetime
         try:
-            end = datetime.fromisoformat(f"{iv['declared'][0][:10]}T{iv['declared'][1]}:00")
-            end_ts = end.timestamp()
+            end_ts = _utc_timestamp(f"{iv['declared'][0][:10]}T{iv['declared'][1]}:00")
         except ValueError as e:
             problems.append(f"cannot parse the declared window {iv['declared']!r}: {e}")
             end_ts = None
@@ -215,9 +264,9 @@ def main():
     # coverage: the interval must actually span its declared window, not merely touch its end
     if iv["declared"] and iv["observed_start"]:
         from datetime import datetime
-        start = datetime.fromisoformat(f"{iv['declared'][0][:10]}T{iv['declared'][0][11:]}:00")
-        if iv["observed_start"] > start.timestamp() + 300:
-            problems.append(f"journal starts {int((iv['observed_start']-start.timestamp())/60)} min "
+        start_ts = _utc_timestamp(f"{iv['declared'][0][:10]}T{iv['declared'][0][11:]}:00")
+        if iv["observed_start"] > start_ts + 300:
+            problems.append(f"journal starts {int((iv['observed_start']-start_ts)/60)} min "
                             f"after the declared start")
     # no long gap: a hole in the middle is not continuous measurement
     if os.path.exists(JOURNAL):
