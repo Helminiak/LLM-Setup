@@ -508,3 +508,24 @@ Two of these reproduce overnight findings independently rather than restating th
 All nine rejections report `finish=stop` with no transport error and no grader error, so they are genuine
 model answers the grader refused - the infra_invalid separation is doing its job rather than inflating the
 denominator.
+
+## 18. Guard telemetry inside window 2 — and a real gap it exposes
+
+Computed from `/home/joe/.local/state/qwenguard/metrics-gpu{0,1}.jsonl` since the window start:
+
+    gpu0  actions: clamp_client_small 1920, clamp 14   count_failed 0   max_tokens 16384/16384
+          count_method: "tokenize_approx (input_tokens failed: HTTP Error 404: Not Found)"  x1934
+    gpu1  actions: clamp_client_small 1608, clamp 13   count_failed 0   max_tokens 16384/16384
+          count_method: "input_tokens"  x1621
+
+Three things this establishes, and one it exposes:
+
+- **No rejections and no count failures** across ~3,550 requests, so the small-budget 413 defect stays
+  fixed under sustained load, and no request fell through the `passthrough_no_count` path.
+- **Requested budgets are preserved**: every graded request carried 16384 in, 16384 out of allocation. The
+  65536 ceiling did not silently replace the qualified budget.
+- **The Basalt engine has no `/input_tokens`**: every GPU0 request is counted approximately, while GPU1's
+  llama.cpp lane counts exactly. So the estimator fix from this session (tool_calls, tool framing, 1.10
+  margin) is not a nicety on GPU0 - it is the only protection that lane has, and the window's zero
+  rejections are the evidence that it holds at this prompt size. It is still approximate, and a
+  context-boundary test on GPU0 should be run deliberately rather than inferred from load traffic.
