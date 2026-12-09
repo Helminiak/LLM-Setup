@@ -1,0 +1,191 @@
+{
+ "manifest_id": "BASE-GSQ-002",
+ "manifest_version": "0.1.0-proposed",
+ "kind": "proposed-engineering-baseline",
+ "frozen_utc": "2026-12-09T10:05:00+00:00",
+ "frozen_by": "hermes-supervisor",
+ "authority": {
+  "owner_directive": "results/dual-gpu-ab-2026-12-07/owner-directives/2026-12-09-overnight-model-optimization.md",
+  "directive_sha256": "7fef38b5cb65985d110b1de7d80bebb88f2f965d8a25327799c712a91eef0160",
+  "parent_issue": "https://github.com/Helminiak/LLM-Setup/issues/36",
+  "scope": "candidate configuration for engineering work; NOT production acceptance"
+ },
+ "designation": {
+  "status": "CANDIDATE (not baseline, not used by the handover guard until acknowledged)",
+  "production_acceptance": "NOT GRANTED \u2014 see open_gates",
+  "supersedes": null,
+  "superseded_by": null,
+  "relation_to_BASE-GSQ-001": "same foundation file, different MTP head (Dec-7 update), plus the Pi-Agent v3 LoRA at scale 1.0. 001 explicitly excludes the 4177fa74 re-release; 002 is that release qualified on our corrected suite."
+ },
+ "model": {
+  "family": "Qwen4-35B-A3B",
+  "variant": "GSQ-RCO",
+  "quantization": "IQ3_S",
+  "provenance": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "files": {
+   "foundation": {
+    "path": "/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "bytes": 16613949728,
+    "sha256": "4177fa7433d4f4d98a079d2520ae85316151ed883b2a2f2fd1ab05d18c2d73c6",
+    "how_produced": "copy of the installed 8f6eca99\u2026 file patched in place with ISTA mtp-patch-20261207 (486,792,192 B, sha256 05cb20f2a2d2b785\u2026, 30 tensors in blk.40); post-patch SHA-256 equals the Hub's current file",
+    "original_preserved": {
+     "path": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+     "sha256": "8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e",
+     "note": "never modified; the shared Hugging Face cache was never touched"
+    }
+   },
+   "engram_ple": {
+    "path": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "format": "BF16",
+    "sha256": "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49",
+    "q8_alternative_measured": {
+     "path": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+     "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+     "finding": "Q8 does not reduce host memory (peak PSS within 0.3 % of BF16) and does not reduce swap-in; it cuts storage reads during load by 42 %. Not selected: no acceptance or memory benefit."
+    }
+   },
+   "mmproj": {
+    "path": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a"
+   }
+  }
+ },
+ "adapter": {
+  "name": "Pi-Agent v3.0 LoRA (F16, GGUF)",
+  "path": "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+  "sha256": "a5f6a4c7c62042cfcba678906e702c0d92411fe4db50f923fc1c94a2500b7117",
+  "provenance": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+  "scale": 1.0,
+  "lora_argv_form": "--lora /home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+  "rejected_alternatives_measured": [
+   {
+    "name": "Pi-Agent v4.0 LoRA",
+    "sha256": "2b3c5da5712bf7b3f98cd5f591cf3df017acc8b51442bc3fddc2121d4645e867",
+    "result": "16/24 corrected suite vs 19/24 for v3; 6,488 vs 5,010 tokens per accepted task",
+    "reason": "no gain on this workload at higher token cost"
+   },
+   {
+    "name": "same adapter at scale 0.75",
+    "result": "7/12 screening",
+    "reason": "worse acceptance, ~2x tokens"
+   },
+   {
+    "name": "same adapter at scale 0.5",
+    "result": "6/12 screening",
+    "reason": "worse acceptance, ~2x tokens"
+   }
+  ]
+ },
+ "runtime": {
+  "engine": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "sha256": "3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4",
+   "version": "1.1.0-dev (build 1, commit 72a780e)",
+   "note": "upstream llama.cpp is at b13098 (2026-12-09); this build has no acceptance evidence for a newer revision"
+  },
+  "gpu": 1,
+  "port": 18999,
+  "argv": [
+   "-m",
+   "/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+   "--ple",
+   "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "--mmproj",
+   "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "--alias",
+   "exp-local",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18999",
+   "-ngl",
+   "999",
+   "--device",
+   "CUDA0",
+   "--split-mode",
+   "none",
+   "--ctx-size",
+   "262144",
+   "--cache-type-k",
+   "f16",
+   "--cache-type-v",
+   "f16",
+   "--flash-attn",
+   "on",
+   "--parallel",
+   "1",
+   "--batch-size",
+   "2048",
+   "--ubatch-size",
+   "512",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "--fit",
+   "off",
+   "--no-context-shift",
+   "--jinja",
+   "--reasoning-effort",
+   "xhigh",
+   "--temp",
+   "1.0",
+   "--top-p",
+   "0.95",
+   "--top-k",
+   "20",
+   "--min-p",
+   "0.0",
+   "--repeat-penalty",
+   "1.0",
+   "--repeat-last-n",
+   "64",
+   "--image-min-tokens",
+   "1024",
+   "--lora",
+   "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "cgroup_memory_max": "16G"
+ },
+ "acceptance_evidence": {
+  "suite": "tools/campaign/suites/eng-core.jsonl (6 tasks x 4 attempts, corrected graders, hidden suites pinned)",
+  "records": [
+   "results/dual-gpu-ab-2026-12-07/experiments/exp-31-mtp-patched-v3-20261209T035547.json",
+   "results/dual-gpu-ab-2026-12-07/experiments/exp-38-v3-holdout-20261209T044147.json"
+  ],
+  "corrected_suite": {
+   "accepted": 19,
+   "attempts": 24,
+   "truncations": 3,
+   "median_wall_ms": 8965,
+   "tokens_per_accepted": 5010.1,
+   "accepted_per_hour": 149.42
+  },
+  "holdout": {
+   "suite": "tools/campaign/suites/eng-analytic.jsonl",
+   "accepted": 8,
+   "attempts": 8
+  },
+  "draft_acceptance": {
+   "bench": 0.6351,
+   "suite": 0.6781
+  },
+  "comparison_to_BASE-GSQ-001": "M12 arm exp-01-pi-v3-s1.0 on the UNPATCHED head: 17/24, 5,818 tokens/accepted, median wall 11.7 s. BASE-GSQ-001's manifest has no adapter; that arm is an adapter comparison, not a BASE-GSQ-001 comparison.",
+  "endurance": "results/dual-gpu-ab-2026-12-07/endurance/summary.json \u2014 four-hour frozen interval, both lanes"
+ },
+ "open_gates": [
+  "QwenGuard routes :19098 -> :18999 but GPU0's guard routes :19097 -> :18997 while Basalt serves :19297 (issue #51, open)",
+  "handover guard is bound to the previous lane generation and a stale acceptance record; a reviewed change plus a post-run acceptance for this interval is required before the next campaign",
+  "engine revision is 5 days behind upstream and untested",
+  "no production acceptance: this is a candidate for engineering work, not a release"
+ ],
+ "rollback": {
+  "restore_standing_unit": "systemctl --user start gsq-lane-gpu1-pi-v3.service",
+  "unpatched_foundation": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf (8f6eca99\u2026)",
+  "note": "the patched foundation is a separate copy, so nothing in the serving path was modified. Restoring the standing lane is `systemctl --user start gsq-lane-gpu1-pi-v3.service` after stopping any experimental unit; removing /home/joe/models/gsq-iq3-mtp-patched/ plus that start restores the pre-campaign state. The service unit and the lane's config are not changed by this campaign and therefore need no restoration."
+ }
+}

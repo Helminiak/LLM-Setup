@@ -29,14 +29,91 @@ import subprocess
 import sys
 
 CANONICAL = "/home/joe/.local/state/qwenguard/HANDOVER.json"
-MANIFEST = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/manifest.json"
-# Must agree with tools/lane_gate.sh GATE_GSQ_UNIT, the name launch.sh gives the :18999 lane
-# (asserted by tests/test_handover_guard.py).
-LANES = ("qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service")
+
+# The gate used to name ONE baseline directory and ONE lane tuple in code, so it went stale the
+# moment the lane generation changed (2026-12-09: the M12 units replaced
+# `qwen4-lane-gpu0-nvme.service` / `gsq-iq3s-262144.service` with `basalt-gpu0.service` /
+# `gsq-lane-gpu1-pi-v3.service`, and every check then refused for the wrong reason).
+# The binding is now data: configs/baselines/ACTIVE names the baseline, and that directory's
+# manifest.json + lanes.json define what the record must match. Fail closed if either is missing —
+# a gate that cannot resolve its baseline must not fall back to an older one.
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))))))
+BASELINES = os.path.join(_REPO, "configs", "baselines")
+
+
+def _read_small(path, limit=4096):
+    """Read a repo-controlled file: regular file, no symlink, bounded.
+
+    Deliberately NOT mode-enforced. ACTIVE and lanes.json live in the checkout, and anyone who can
+    write them can edit this file too; pretending a mode check protects them would be security
+    theatre. What must stay strict is the EVIDENCE (marker, acceptance record, directive), and that
+    is read by read_marker/read_secure with owner and mode checks.
+    """
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise OSError("not a regular file")
+        return os.read(fd, limit).decode()
+    finally:
+        os.close(fd)
+
+
+def resolve_baseline(baselines_dir=None):
+    """Return (name, directory, manifest_path, lane_units, ports) for the ACTIVE baseline."""
+    root = baselines_dir or BASELINES
+    name = _read_small(os.path.join(root, "ACTIVE")).strip()
+    if not name or os.sep in name or name in (".", ".."):
+        raise OSError(f"ACTIVE does not name a baseline: {name!r}")
+    directory = os.path.join(root, name)
+    manifest = os.path.join(directory, "manifest.json")
+    lanes_file = os.path.join(directory, "lanes.json")
+    if not os.path.isfile(manifest):
+        raise OSError(f"{manifest} is missing")
+    lanes = json.loads(_read_small(lanes_file))["lanes"]
+    units = tuple(l["unit"] for l in lanes)
+    ports = tuple(int(l["port"]) for l in lanes)
+    if not units or len(set(units)) != len(units) or len(set(ports)) != len(ports):
+        raise OSError("lanes.json must list distinct units and ports")
+    return name, directory, manifest, units, ports
+
+
+try:
+    BASELINE_NAME, BASELINE_DIR, MANIFEST, LANES, EXPECTED_PORTS = resolve_baseline()
+    LANES_FILE = os.path.join(BASELINE_DIR, "lanes.json")
+    PORT_TO_UNIT = {int(p): u for p, u in zip(EXPECTED_PORTS, LANES)}
+    def _digest(path):
+        return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    BINDING = {"baseline": BASELINE_NAME,
+               "manifest_sha256": _digest(MANIFEST),
+               "lanes_sha256": _digest(LANES_FILE)}
+    BINDING_SHA256 = hashlib.sha256(json.dumps(BINDING, sort_keys=True).encode()).hexdigest()
+except (OSError, ValueError, KeyError, json.JSONDecodeError) as _e:   # fail closed, loudly
+    print(f"REFUSED: cannot resolve the active baseline: {_e}")
+    sys.exit(2)
 # approvals must be the literal JSON true, nothing else
 APPROVALS = ("endurance_qualification", "post_run_acceptance", "frozen_config_preserved",
              "integration_authority", "gpu_leases_released")
 RELEASE_RECORD = "owner_authorized_release"
+
+
+def binding_reasons(d):
+    """The record must name the active binding: baseline, manifest bytes and lane map.
+
+    Applied to every authority path, not just owner releases. Trimming lanes.json used to authorise
+    an unchanged acknowledgement because that path iterated whatever the file listed; a record is
+    only authority for the configuration it was written against (review 2026-12-09, HIGH-1).
+    """
+    reasons = []
+    declared = d.get("baseline_binding")
+    if not isinstance(declared, dict):
+        reasons.append("baseline_binding is required: name, manifest_sha256, lanes_sha256")
+        return reasons
+    for k, v in BINDING.items():
+        if declared.get(k) != v:
+            reasons.append(f"baseline_binding.{k} {str(declared.get(k))[:16]}… does not match the "
+                           f"active binding {str(v)[:16]}…")
+    return reasons
 
 
 def fail(msg, reasons):
@@ -199,6 +276,10 @@ def validate_release(d, max_age_h):
                             except ValueError:
                                 reasons.append(f"acceptance generated_at is not ISO-8601: {gen!r}")
 
+    # binding acknowledged: a release against BASE-A must not authorise lane work under BASE-B,
+    # and editing lanes.json alone must not re-point authority without a new record
+    reasons.extend(binding_reasons(d))
+
     # baseline binding
     want_digest = d.get("baseline_manifest_sha256")
     try:
@@ -212,7 +293,7 @@ def validate_release(d, max_age_h):
 
     # lanes: the record claims they are released, so the claim must hold right now
     lanes = d.get("lanes_released")
-    expected_ports = {int(p) for p in (18997, 18999)}
+    expected_ports = {int(p) for p in EXPECTED_PORTS}
     if not isinstance(lanes, list) or not lanes:
         reasons.append("lanes_released must list each released lane")
     else:
@@ -259,7 +340,16 @@ def validate_release(d, max_age_h):
                 else:
                     reasons.append(f"lane :{port} is held by an unknown process "
                                    f"(pid {holder}, cgroup {cg.strip() or 'unreadable'})")
-            unit = l.get("unit") or (LANES[0] if port == 18997 else LANES[1])
+            # port -> unit comes from the baseline's lanes.json, never from position in a tuple:
+            # the old (LANES[0] if port == 18997 else LANES[1]) mapped 002's :19297 onto the GPU1
+            # unit and checked GPU1 twice (independent review, 2026-12-09, finding 2).
+            want_unit = PORT_TO_UNIT.get(port)
+            if want_unit is None:
+                reasons.append(f"lane :{port} is not part of the active baseline's lanes.json")
+                continue
+            if l.get("unit") and l.get("unit") != want_unit:
+                reasons.append(f"lane :{port} claims unit {l['unit']!r}, binding says {want_unit!r}")
+            unit = want_unit
             state = subprocess.run(["systemctl", "--user", "is-active", unit],
                                    capture_output=True, text=True).stdout.strip()
             mainpid = subprocess.run(["systemctl", "--user", "show", unit, "-p", "MainPID",
@@ -271,7 +361,9 @@ def validate_release(d, max_age_h):
 
     if reasons:
         return fail("release record is not sufficient authority", reasons)
-    print("AUTHORISED: owner-authorized release, interval accepted, lanes released, baseline intact")
+    print(f"AUTHORISED: owner-authorized release, interval accepted, lanes released, baseline intact")
+    print(f"  binding        {BASELINE_NAME} manifest {BINDING['manifest_sha256'][:12]}… "
+          f"lanes {BINDING['lanes_sha256'][:12]}…")
     print(f"  accepted_at    {d.get('accepted_at')}")
     print(f"  acceptance     {pa.get('path')}")
     print(f"  lanes released {[l.get('port') for l in lanes]}")
@@ -341,11 +433,18 @@ def validate(path, max_age_h):
         reasons.append(f"baseline_manifest_sha256 {str(want_digest)[:16]}… does not match the "
                        f"manifest on disk {actual[:16]}… (stale or wrong baseline)")
 
+    reasons.extend(binding_reasons(d))
+
     # bind to the live lane generations
     lanes = d.get("lanes")
     if not isinstance(lanes, dict):
         reasons.append("lanes must map unit name -> {active_enter} for the lanes being taken over")
-    else:
+    elif set(lanes) != set(LANES):
+        # a record that lists only SOME configured lanes used to authorise: the loop below only
+        # visited what the record named, so dropping a lane removed a check
+        reasons.append(f"lanes must name exactly the active baseline's units {sorted(LANES)}, "
+                       f"got {sorted(lanes)}")
+    if isinstance(lanes, dict):
         for unit in LANES:
             claim = (lanes.get(unit) or {}).get("active_enter") if isinstance(lanes.get(unit), dict) else None
             if not isinstance(claim, str) or not claim.strip():

@@ -74,6 +74,19 @@ def pid_on(port):
     return None
 
 
+def binding():
+    """Name, manifest digest and lanes digest of the active baseline."""
+    import json as _json
+    baselines = os.path.dirname(os.path.dirname(MANIFEST))
+    active = os.path.join(baselines, "ACTIVE")
+    name = open(active).read().strip() if os.path.exists(active) else os.path.basename(
+        os.path.dirname(MANIFEST))
+    lanes = os.path.join(os.path.dirname(MANIFEST), "lanes.json")
+    return {"baseline": name,
+            "manifest_sha256": sha256_path(MANIFEST),
+            "lanes_sha256": sha256_path(lanes) if os.path.exists(lanes) else None}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -172,6 +185,10 @@ def main():
         "postrun_acceptance": {"path": path, "sha256": sha256_path(path),
                                "verdict": acc.get("verdict")},
         "baseline_manifest_sha256": sha256_path(MANIFEST),
+        # the binding the gate validates: which baseline, which manifest bytes, which lane map.
+        # Without it a release against one baseline would authorise lane work under another, and
+        # editing lanes.json alone would silently re-point the gate (review 2026-12-09, finding 1).
+        "baseline_binding": binding(),
         "lanes_released": released,
         "lease_transfer": {"to": "hermes-supervisor optimisation campaign",
                            "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

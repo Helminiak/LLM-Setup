@@ -1,0 +1,7 @@
+{
+ "note": "the lane generation BASE-GSQ-002 is served by: Basalt on GPU0 and the GSQ lane on GPU1. Not active until ACTIVE names this baseline and the owner acknowledges the change.",
+ "lanes": [
+  {"unit": "basalt-gpu0.service", "port": 19297, "role": "primary worker lane (Basalt NVFP4)"},
+  {"unit": "gsq-lane-gpu1-pi-v3.service", "port": 18999, "role": "specialist lane (IQ3_S + Pi-Agent v3)"}
+ ]
+}
