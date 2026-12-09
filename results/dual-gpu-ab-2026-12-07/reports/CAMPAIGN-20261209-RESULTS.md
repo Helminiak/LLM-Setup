@@ -50,6 +50,20 @@ acceptance. The +2/24 is inside noise at n=24 and is not claimed as a correctnes
 measured bench-only (author recommendation): decode 208.8 t/s, draft acceptance 52.5 % — no reason to
 leave depth 2, which keeps the higher acceptance per verify step.
 
+### Matched token accounting
+
+| arm (all at budget 16384, n=24) | completion tokens | reasoning tokens | reasoning share | tokens per accepted |
+|---|---|---|---|---|
+| Basalt high/16384 | 137,780 | ~94,984 | 69 % (estimated from reasoning chars; Basalt reports no split) | 8,611.2 |
+| Basalt xhigh/16384 | 141,667 | ~109,847 | 78 % (estimated from reasoning chars; Basalt reports no split) | 8,854.2 |
+| GPU1 v3 s1.0 (patched head) | 95,191 | 72,760 | 76 % (server-reported) | 5,010.1 |
+| GPU1 v4 s1.0 | 103,811 | 77,416 | 75 % (server-reported) | 6,488.2 |
+
+At the same completion budget the GPU1 lanes spend ~76 % of their tokens inside reasoning and need
+**42-44 % fewer tokens per accepted task** than Basalt, which is the opposite of what raw wall clock
+suggests: Basalt is faster per token, GPU1 is cheaper per accepted task. Any cost model must use
+tokens per accepted task, not tokens per second.
+
 ## 4. Per-task correctness (corrected suite, all n=4 per task)
 
 | task | Basalt high/16k | GPU1 v3 s1.0 patched | GPU1 v4.0 | no adapter (ENG06 only) |
@@ -158,9 +172,85 @@ numeric work (num-half-even 3/4 vs Basalt 1/4) and for multi-file/serialization 
 **Do not promote** Pi-Agent v4.0 (16/24, +30 % token cost per accepted task, no holdout advantage) or
 any reduced LoRA scale.
 
+## 9a. Fleet findings (MacBook Air, MINI-PC / Hindsight)
+
+**MacBook Air (M3, 8 cores, 16 GB, macOS 27.2.1, 64 GB free).** MLX installed into a venv during this
+window (`mlx 0.29.3`, `mlx_lm 0.29.1`). Both researched candidates were then tested and **both are
+blocked by the runtime, not by the models**:
+
+| candidate | result |
+|---|---|
+| `mlx-community/MiniCPM5-2B-mlx-4Bit` | `ValueError: Tokenizer class TokenizersBackend does not exist or is not currently imported` |
+| `keXjos/Qwen3.8-9B-mlx-4Bit` | `ValueError: Model type qwen3_5 not supported` (mlx_lm 0.29.1 has no `qwen3_5` model) |
+
+The venv is Python 3.9.6 and that is the floor: the newest mlx-lm — including the release that adds
+`qwen3_5` — requires a newer interpreter, and the Mac has no other Python (`/opt/homebrew/bin/python3*`
+does not exist). **Exact requirement:** install Python ≥3.11 (homebrew or python.org), recreate the
+venv, `pip install mlx mlx-lm`, then re-run the two `mlx_lm generate` commands. No model weights were
+downloaded, nothing on the Mac was reconfigured beyond the venv, and Codex availability was untouched.
+
+**MINI-PC / Hindsight retention fallback — mechanism measured.** Hindsight's primary is
+`https://mini-pc.taila85ffa.ts.net/v1` (`bonsai25-27b-pascal`, timeout 60 s) with a declared failover to
+`:8091` `hindsight-extract` (timeout 900 s). Two direct, read-only chat completions with the same
+4,169-character extraction prompt:
+
+| leg | wall | completion tokens | rate |
+|---|---|---|---|
+| primary (MINI-PC, GTX 1080 Ti) | 16.5 s | 256 (hit the cap) | **15.5 tok/s** |
+| fallback (5090FE CPU, Qwen3-4B) | 21.8 s | 70 (finished) | **3.2 tok/s** |
+
+So a retention extraction that needs ~1,000 tokens takes ~65 s on the primary — one second over the
+60 s timeout — and falls over to a leg that is **~5x slower per token**. The "retention timeout" is a
+throughput-vs-timeout mismatch, not a fault: raising the retain primary timeout to ~180 s (the change
+proposed in issue #36) fits the measurement, and every fallback costs more wall time than the timeout
+it avoided. The tailnet leg answers in 38 ms, so reachability is not the problem.
+
 ## 10. Four-hour frozen endurance
 
-[[ENDURANCE]]
+**Verdict: ACCEPTED.** No restart, no dead worker, no grader fault, coverage inside the declared window.
+
+Interval 4.0 h declared, 4.00 h observed; coverage
+0.9833 of the scheduled graded attempts; transport failures 0;
+truncated graded attempts 6; lane restarts 0; dead workers
+0. Frozen manifest and both lane specs were hashed at freeze time and the
+qualification lease blocked dispatchers for the whole interval (`SKIP qualification lease active` in
+`dispatch-tick.log` every tick).
+
+| lane | graded | accepted | rate | p50 | p95 | sustained-load requests |
+|---|---|---|---|---|---|---|
+| gpu0-basalt | 30 | 23 | 77 % | 3.7 s | 28.6 s | 4200 |
+| gpu1 | 29 | 19 | 66 % | 10.6 s | 82.4 s | 3438 |
+
+Drift probes (fixed-length, greedy, every 10 min; draft acceptance is the interval total):
+
+| lane | probes | first t/s | p50 t/s | last t/s | draft acceptance |
+|---|---|---|---|---|---|
+| gpu0-basalt | 24 | 166 | 641 | 588 | 73.8 % |
+| gpu1 | 24 | 217 | 261 | 263 | 88.0 % |
+
+Per task over the interval:
+- **gpu0-basalt**: eng05-fix 5/5, eng05-fresh 2/5, eng06-analyser 4/5, longctx-retrieval 5/5, num-half-even 2/5, serialize-contract 5/5
+- **gpu1**: eng05-fix 5/5, eng05-fresh 3/5, eng06-analyser 2/5, longctx-retrieval 4/4, num-half-even 0/5, serialize-contract 5/5
+
+Resources: peak GPU temperature 54 C, peak board power 377 W,
+VRAM peak 25864 MiB, MemAvailable low 26.3 GB,
+swap floor 1.8 GB, 477 telemetry samples.
+
+Reading it: both lanes stayed up and kept answering for four hours under continuous load with no
+restart and no error; throughput did not decay (`last` ≈ `p50` on both lanes, and Basalt's first probe
+is low only because it fired before the run had warmed).
+
+Two things the interval says that the arms could not:
+- **A 4-attempt task score is not a stable property.** num-half-even scored 3/4 on GPU1 in the arm and
+  **0/5** across the interval; Basalt scored 2/4 on eng06-analyser in the arm and **4/5** here. Both are
+  the same task, the same graders and the same frozen configs, so task-level differences of 1-2
+  attempts are noise and must never drive a routing or promotion decision on their own.
+- **Swap churn, not memory error, is the host cost of running both lanes.** Over the interval the host
+  swapped out ~41 GB and swapped back in ~24 GB (pswpout +10.6M pages, pswpin +6.3M), MemAvailable fell
+  from 46.6 GB to a 26.3 GB floor, and swap-free touched 1.8 GB before recovering to a 17.5 GB median.
+  Nothing failed, but the 61 GB host with a 41 GB BF16 engram mmap has little headroom: this is the K5
+  finding amplified by sustained load, and the strongest argument for either the Q8 engram (I/O) or
+  more RAM, not for a timeout or a guard change.
 
 ## 11. Exact remaining production blockers
 

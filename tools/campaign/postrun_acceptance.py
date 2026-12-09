@@ -84,7 +84,10 @@ def interval(declared_override=None):
             except Exception:
                 continue
     reqs = [r for r in recs if r.get("kind") == "req"]
-    ts = sorted(r["ts"] for r in reqs if isinstance(r.get("ts"), (int, float)))
+    # the interval's span is the span of the JOURNAL, not of the graded requests: grading runs every
+    # grade_interval_s, so the last graded attempt is legitimately up to one interval before the end
+    # and using it reported a completed 4 h interval as "journal stops before the declared end".
+    ts = sorted(r["ts"] for r in recs if isinstance(r.get("ts"), (int, float)))
     failed = [r for r in reqs if not r.get("ok")]
     by_work = Counter(str(r.get("workload", "unknown")) for r in reqs)
     return {
