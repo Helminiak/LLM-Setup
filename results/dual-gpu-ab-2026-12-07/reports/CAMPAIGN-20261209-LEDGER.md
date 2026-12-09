@@ -551,3 +551,24 @@ the reasoning-effort preamble and tool schemas by construction rather than by ma
 change to the request path. It is queued for the first authorized window after 20:27 UTC, with the margin
 kept as a fallback when either call fails (a 5xx or timeout must degrade to the current estimate and say
 so in the metric, never to a blind forward).
+
+## 20. #75 closed by #76 (9b93243) — two review rounds, both findings real
+
+Codex's first verdict on 47822ad was REQUEST CHANGES, and both findings were verifiable claims about my own
+work rather than style:
+
+1. `basalt_arm.py` resolved its own root and defaulted to a literal `/tmp`, so `CAMPAIGN_RUNS` and `TMPDIR`
+   were ignored. The verification note's phrase "every builder/runner/resource path" was therefore false.
+   Fixed to `paths.RUNS`, and `test_portability_locations.py` pins it: 5/5 on the fixed tree, **2 failures
+   against 47822ad**, reproduced independently by Codex.
+2. Only the 24 builder-owned specs had been regenerated. The nine hand-maintained `exp-30`..`exp-38` specs
+   still carried `7360c812…` - a rollback binding to a manifest that has hashed `2da94260…` since 55d05e9.
+   All 33 specs now match; each of the nine differs from its previous version only in that hash.
+
+Second verdict: **APPROVE at 95145e9**, merged as `9b93243`. Codex confirmed grader integrity was untouched
+(canonical graders, digest and hidden-suite authentication, grading/refusal paths all unchanged from the
+pre-PR baseline; infrastructure failures remain distinct from candidate rejection), and that f44f222
+survives apart from the specs.
+
+Verified at the merged SHA: six selftests PASS, validate_eng_core 20/20, hidden suites 11/11,
+test_portability_locations 5/5. Issue #75 closed with that evidence.
