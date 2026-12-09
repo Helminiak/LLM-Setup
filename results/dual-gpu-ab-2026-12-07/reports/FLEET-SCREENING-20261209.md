@@ -33,38 +33,39 @@ screening, and adopting it means re-qualifying a different adapter lineage at a 
 so it must go through the full model-configuration comparison (ENG05, ENG06, holdout, host memory, tokens
 per accepted task) rather than an adapter swap. A worthwhile follow-up, not a shortcut.
 
-## 2. P1-C — Hindsight retention is degraded, and the failover is structurally unable to engage
+## 2. P1-C — CORRECTED: the failover works; the primary is what is failing
 
-Live state at 16:35 UTC. Effective environment of the running unit (last `EnvironmentFile` wins, so
-`mini-route.env` overrides `local-backend.env`):
+**This section previously asserted that the declared failover never fires because `_should_failover`
+propagates `CancelledError`. That was wrong, and the correction matters more than the original claim.**
+The claim was built on a 40-minute grep for `failover|cooldown|LLM_1`, which does not match what the code
+actually logs.
 
-    primary    https://mini-pc.taila85ffa.ts.net/v1   bonsai25-27b-pascal   timeout 60 s   retries 0
-    failover   http://127.0.0.1:8091/v1               hindsight-extract     timeout 900 s
-    strategy   {"mode":"failover","cooldown_seconds":60}
+What the log shows over nine hours:
 
-Observed: 14 `TimeoutError`/connection errors in 40 minutes; one `batch_retain` op stuck at
-`stage=llm.openai.retain_extract_facts` for 315 s with `attempt=1/1`; four ops pending. The failover lane
-itself is healthy — a direct probe of `:8091` returned `200` in 0.55 s.
+    32x  "LLM member 0 (openai/bonsai25-27b-pascal) failed on call: ; trying it last for 60s; trying next member (1 left)"
+    32x  "trying next member"          (every failure advanced)
+    3x   "... recovered"
+    0x   member 1 failures
 
-The mechanism is in `hindsight_api/engine/multi_llm.py:56`:
+So `_should_failover` does return True here: the provider converts its own timeout into `TimeoutError`
+before `_dispatch` sees it, exactly as the docstring says, and the `CancelledError <- SSLWantReadError`
+text is the *inner* retry-loop detail that the provider catches and re-raises as a timeout. The fallback
+member was tried on every one of the 32 failures and apparently succeeded each time. The earlier "4 ops
+stuck for 315 s" reading is consistent with a 60 s primary timeout plus cooldown plus the fallback's own
+time, not with a dead failover.
 
-    def _should_failover(exc):
-        if isinstance(exc, OutputTooLongError): return False
-        return isinstance(exc, Exception)      # CancelledError is BaseException -> never fails over
+The real defect is narrower and still material: **the primary fails on `call` roughly every one to three
+minutes**, always by timing out at its 60 s ceiling, so every retain that runs while the primary is in
+cooldown pays that 60 s first. Failover is the safety net working as designed, not the fix.
 
-and the recorded exception is `asyncio.CancelledError <- ssl.SSLWantReadError`. A member's own timeout
-surfaces as `CancelledError`, which is a `BaseException`, so it propagates unchanged and **the declared
-failover is skipped**. The docstring already says "timeouts after a member's own retries" should fail
-over — the implementation does not do that for this timeout shape.
+Consequences to act on, in order:
 
-Consequences: retain ops neither succeed on the primary nor move to the healthy local lane; they sit
-until the worker retries. This is a silent availability loss, not a slow path.
+1. Measure the primary's own latency distribution for retain-sized requests (the MINI Bonsai). If a
+   representative extraction needs 60-90 s, the 60 s ceiling guarantees failure on every large batch and
+   the right correction is the ceiling and/or the batch size - measured, not guessed, and still not the
+   blanket "raise it to 180 s" the owner warned against.
+2. Keep the failover exactly as it is; it is doing its job and needs no code change.
+3. The 10.5 GB swapped `hindsight-extract` allocation is a separate, still-unmeasured question.
 
-Not changed: the 60 s timeout (the owner warned against raising it without evidence, and the evidence
-here says the timeout is being hit, not that the ceiling is wrong) and the route order. The corrective
-change belongs in the failover predicate or in how the retain timeout is raised, and needs its own test:
-force a primary timeout with a long retain and assert the second member is tried.
-
-Reconciliation for the record: the successful three-fact extraction reported earlier was served by the
-**primary, `bonsai25-27b-pascal` on the MINI-PC**, not by the 4B. `qwen3.5:4b` (`:18434`) appears only in
-`local-backend.env` and is overridden by the effective route; it is not in the chain today.
+Reconciliation unchanged: the successful extraction was served by the primary, `bonsai25-27b-pascal` on
+the MINI-PC; `qwen3.5:4b` (`:18434`) is overridden by `mini-route.env` and is not in the chain.
