@@ -1,5 +1,6 @@
 """Regression checks for the deployed dashboard candidate; no live services touched."""
 import importlib.util
+import io
 import pathlib
 import unittest
 from unittest.mock import patch
@@ -16,6 +17,20 @@ class CandidateTests(unittest.TestCase):
             reality, "_cmdline", return_value=["/opt/bin/basalt", "--serve", "--model", "/models/real.basalt"]
         ):
             self.assertTrue(reality.is_model_server(123))
+
+    def test_model_configuration_is_distinct_from_endpoint_alias(self):
+        args = b"/opt/llama-server\0--model\0/models/Qwen4-IQ3_S.gguf\0--alias\0exp-local\0--lora\0/adapters/pi.gguf\0--ctx-size\0" + b"262144\0"
+        def proc_file(path, *_args):
+            if path.endswith("cmdline"):
+                return io.BytesIO(args)
+            return io.StringIO("PPid: 1\n/user.slice/model.service")
+        with patch("builtins.open", side_effect=proc_file), patch.object(reality.os, "stat") as stat:
+            stat.return_value.st_mtime = 123
+            row = reality.proc_info(42)
+        self.assertEqual(row["alias"], "exp-local")
+        self.assertEqual(row["model_file"], "/models/Qwen4-IQ3_S.gguf")
+        self.assertEqual(row["adapters"], ["pi.gguf"])
+        self.assertEqual(len(row["fingerprint"]), 16)
 
     def test_old_model_history_survives_unload_and_stale_host(self):
         reality.TREND.clear()

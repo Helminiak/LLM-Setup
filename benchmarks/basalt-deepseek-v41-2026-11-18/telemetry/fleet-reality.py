@@ -2,7 +2,7 @@
 """llama-swap 'Reality' tab: front door on :18080 that proxies llama-swap (:8080) unchanged,
 injects one extra sidebar tab, and serves /_reality/ (what is really running on GPUs/ports).
 Read-only: never starts/stops anything."""
-import json, os, re, subprocess, sys, time, http.client
+import json, os, re, subprocess, sys, time, http.client, hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import base64, math, select, socket, threading
 from pathlib import Path
@@ -33,8 +33,16 @@ def proc_info(pid):
             if a in names and i + 1 < len(args):
                 return args[i + 1]
         return None
+    model_file = opt("-m", "--model")
+    adapters = []
+    for flag in ("--lora", "--lora-scaled"):
+        adapters.extend(os.path.basename(args[j + 1]) for j, arg in enumerate(args[:-1]) if arg == flag)
+    config = {"model": model_file, "adapters": adapters,
+              "context": opt("-c", "--ctx-size"), "engine": os.path.basename(args[0])}
+    fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:16]
     return {"pid": pid, "ppid": ppid, "unit": cg if cg.endswith(".service") else None,
-            "model_file": opt("-m", "--model"), "alias": opt("--alias", "-a"),
+            "model_file": model_file, "alias": opt("--alias", "-a"),
+            "adapters": adapters, "context": config["context"], "fingerprint": fingerprint,
             "port": int(opt("--port") or 0) or None, "cpu_only": opt("--device") == "none" or opt("-ngl", "--n-gpu-layers") == "0",
             "since": started}
 
@@ -93,7 +101,7 @@ def status():
         if len(p) >= 9:
             uuid2idx[p[1]] = int(p[0])
             fl = lambda v: round(float(v), 1) if re.match(r"^[0-9.]+$", v) else None
-            gpus.append({"index": int(p[0]), "name": p[2], "used_mib": int(p[3]), "total_mib": int(p[4]), "util": int(p[5]),
+            gpus.append({"index": int(p[0]), "uuid": p[1], "name": p[2], "used_mib": int(p[3]), "total_mib": int(p[4]), "util": int(p[5]),
                          "power_w": fl(p[6]), "power_limit_w": fl(p[7]), "temp_c": fl(p[8])})
     gpu_mem = {}
     for line in run(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid,used_memory", "--format=csv,noheader,nounits"]).strip().splitlines():
@@ -349,6 +357,11 @@ def local_sample():
         row = row_for_swap(runtime, allocation(server))
         if server:
             row["id"] += f"/{server['pid']}/{server['since']}"
+            row.update(model=server.get("model_identity") or runtime["model"],
+                       alias=runtime["model"], backend=server["backend"],
+                       model_file=server["model_file"], adapters=server["adapters"],
+                       context=server["context"], fingerprint=server["fingerprint"],
+                       gpu_mib=server["gpu_mib"], pid=server["pid"], port=server["port"])
         rows.append(row)
     for port, server in by_port.items():
         if server["managed_by_llama_swap"]:
@@ -358,6 +371,9 @@ def local_sample():
         rows.append({"id": f"{port}/{server['pid']}/{server['since']}",
                      "model": server.get("model_identity") or server["alias"] or f"port {port}",
                      "alias": server["alias"], "backend": server["backend"],
+                     "model_file": server["model_file"], "adapters": server["adapters"],
+                     "context": server["context"], "fingerprint": server["fingerprint"],
+                     "gpu_mib": server["gpu_mib"], "pid": server["pid"], "port": server["port"],
                      "allocation": allocation(server), "slots": slots, "state": state,
                      "managed": False})
     return "online" if runtimes is not None else "unavailable", rows, metadata["gpus"]
@@ -375,9 +391,17 @@ def mac_sample():
     worker = registry_machine("mac-air")["worker"]
     origin = worker["base_url"].removesuffix("/v1")
     code, body = request_json(origin, "/v1/models")
+    if code in (502, 503):
+        return "online", [{"id": "mac-air/qualified-worker", "model": "No model loaded",
+                           "configured_model": worker["model"], "allocation": "Apple Silicon / Metal",
+                           "state": "offline", "managed": False}], []
     if code != 200 or not isinstance(body, dict):
         return "unavailable", [], []
     ids = [row["id"] for row in body.get("data", []) if isinstance(row.get("id"), str)]
+    if not ids:
+        return "online", [{"id": "mac-air/qualified-worker", "model": "No model loaded",
+                           "configured_model": worker["model"], "allocation": "Apple Silicon / Metal",
+                           "state": "unloaded", "managed": False}], []
     if len(ids) != 1:
         return "unavailable", [], []
     identity = ids[0]
@@ -445,7 +469,7 @@ def poll_mini():
     while True:
         try:
             machine = registry_machine("mini-pc")
-            probe = Path(__file__).with_name("mini-runtime-probe.py").read_bytes()
+            probe = Path(__file__).with_name("fleet-mini-probe.py").read_bytes()
             blob = base64.b64encode(probe).decode("ascii")
             cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
                    "-o", "ServerAliveInterval=2", "-o", "ServerAliveCountMax=2",
