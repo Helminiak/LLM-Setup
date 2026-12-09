@@ -168,3 +168,48 @@ Basalt, holdout: see `basalt-holdout-*` records.
    forwards `:19097 -> :18997`, which is not the Basalt port (`:19297`) — issue #51 is accurate and
    still open, and any promotion through the guard would be wrong for GPU0.
 
+
+## 6. Interval close (13:47–13:53 UTC)
+
+**Endurance ACCEPTED.** 4.00 h declared, 4.016 h observed, both lanes under continuous load, 59 graded
+attempts at 0.983 coverage, 42 accepted, 0 transport failures, 0 restarts, 0 dead workers, throughput
+flat. Frozen manifest and both specs hashed at freeze; the qualification lease kept every dispatcher
+tick out of the lanes for the whole interval.
+
+**Post-run acceptance ACCEPTED** (`results/POSTRUN-ACCEPTANCE-20261209T085059.json`): artifacts
+re-hashed (patched foundation `4177fa74…`, engram, mmproj, engine all `ok`), `:19297` SERVING,
+`:18999` RELEASED. The first attempt is INCOMPLETE and kept under `results/superseded/` — the tool
+measured the interval end from the last graded request, which runs every 8 minutes, so a complete
+interval looked short. Fixed and re-run.
+
+**Environment restored to as-found:** `gsq-lane-gpu1-pi-v3.service` restarted (v3 on the *unpatched*
+file, the unit file unchanged, 24,934 MiB on GPU1), Basalt untouched at 25,644 MiB on GPU0. The patched
+copy stays on disk as a separate artifact; nothing in the serving path was modified.
+
+**Qualification lease removed** after acceptance so scheduled work is not blocked indefinitely: the
+lease's purpose was to keep dispatchers off the lanes during the interval, and the interval is over.
+
+## 7. Productive engineering delivered alongside the qualification
+
+- **PR #68**: the authority gate binds to data (`configs/baselines/ACTIVE` + that baseline's
+  `lanes.json`) instead of a hardcoded directory and unit tuple, so the M12 rename no longer makes it
+  refuse for the wrong reason. Two defects found by independent review of the first version are fixed
+  (binding outside the acknowledged evidence; port→unit mapping by tuple position), plus a third the
+  second review found on the acknowledgement path. The release path had no test coverage at all; it now
+  has 12 cases, and the binding has 9. 48 tests pass. `BASE-GSQ-002` carries tonight's qualified
+  configuration as a **proposal**, deliberately not activated.
+- **PR #69**: this evidence, the harness, the independent holdout suite and book section N.
+- **Issue #36** carries the receipt and the recommendation.
+
+## 8. Honest statement of what was not done
+
+- **Engine revision** (upstream `b13098`) not built or tested: a new engine has no acceptance evidence
+  of its own and would have confounded every arm in a single seven-hour window.
+- **Strata/Inkling** not screened: prerequisites established (engine `0.1.71`, arch 120, 19.4 GB local
+  weights, no "Balanced" variant) but screening needs a GPU lane, and both were committed.
+- **Depth 3** measured bench-only (author's recommendation): decode 208.8 t/s, draft acceptance 52.5 %
+  — no reason to leave depth 2, so no full arm was spent.
+- **MacBook Air MLX candidates** blocked by the host's Python 3.9 (exact requirement recorded in
+  `CAMPAIGN-20261209-RESULTS.md` §9a); no weights were downloaded.
+- **v4.0 equivalence** is not proven: n=24 gives 6 v3-only vs 3 v4-only (exact McNemar p≈0.51). The
+  claim is "no gain demonstrated at higher token cost", not "v4 is worse in general".
