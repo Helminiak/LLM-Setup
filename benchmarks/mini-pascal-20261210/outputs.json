@@ -1,0 +1,13 @@
+{
+  "host": "MINI-PC",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti 11 GB (Pascal, driver 582.78)",
+  "model": "bonsai25-pascal-64k (Ternary Bonsai 2.5 27B PQ2_0, 64k ctx, CUDA0, 99 GPU layers)",
+  "prompt": "Reply with the single word OK.",
+  "note": "Controlled matrix: both disabling thinking and raising max_tokens fix the empty-content trap. Wall times vary with GPU contention; completion_tokens is the stable signal.",
+  "runs": [
+    {"max_tokens": 8,   "mode": "on",  "completion_tokens": 8,  "content": "",   "finish": "length", "wall_s": 31.62},
+    {"max_tokens": 8,   "mode": "off", "completion_tokens": 2,  "content": "OK", "finish": "stop",   "wall_s": 24.61},
+    {"max_tokens": 400, "mode": "on",  "completion_tokens": 37, "content": "OK", "finish": "stop",   "wall_s": 14.85},
+    {"max_tokens": 400, "mode": "off", "completion_tokens": 2,  "content": "OK", "finish": "stop",   "wall_s": 11.77}
+  ]
+}
