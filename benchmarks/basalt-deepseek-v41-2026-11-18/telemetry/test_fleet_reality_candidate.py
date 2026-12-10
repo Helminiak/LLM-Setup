@@ -13,6 +13,9 @@ spec.loader.exec_module(reality)
 mini_spec = importlib.util.spec_from_file_location("fleet_mini_probe", PATH.with_name("fleet-mini-probe.py"))
 mini = importlib.util.module_from_spec(mini_spec)
 mini_spec.loader.exec_module(mini)
+mac_spec = importlib.util.spec_from_file_location("fleet_mac_probe", PATH.with_name("fleet-mac-probe.py"))
+mac = importlib.util.module_from_spec(mac_spec)
+mac_spec.loader.exec_module(mac)
 
 
 class CandidateTests(unittest.TestCase):
@@ -129,6 +132,33 @@ class CandidateTests(unittest.TestCase):
                 reality.HOST_RESOURCES.pop("mac-air", None)
             else:
                 reality.HOST_RESOURCES["mac-air"] = old
+
+    def test_unadmitted_ollama_is_observed_without_promoting_worker(self):
+        old = reality.HOST_RESOURCES.get("mac-air")
+        try:
+            reality.HOST_RESOURCES["mac-air"] = {"telemetry_at": reality.time.time(),
+                                                   "ollama_online": True,
+                                                   "ollama_loaded_models": ["unqualified-model"]}
+            with patch.object(reality, "registry_machine", return_value={"worker": {
+                "base_url": "http://127.0.0.1:9931/v1", "model": "legacy-worker"}}), patch.object(
+                    reality, "request_json", return_value=(502, None)):
+                health, rows, _ = reality.mac_sample()
+            self.assertEqual(health, "online")
+            self.assertEqual(rows[0]["state"], "offline")
+            self.assertEqual(rows[0]["model"], "No model loaded")
+            self.assertEqual(rows[0]["observed_backend"], "Ollama (unadmitted)")
+            self.assertEqual(rows[0]["observed_backend_models"], ["unqualified-model"])
+        finally:
+            if old is None:
+                reality.HOST_RESOURCES.pop("mac-air", None)
+            else:
+                reality.HOST_RESOURCES["mac-air"] = old
+
+    def test_mac_native_probe_lists_only_resident_ollama_models(self):
+        payload = io.BytesIO(b'{"models":[{"name":"resident"},{"bad":"ignored"}]}')
+        with patch.object(mac.urllib.request, "urlopen", return_value=payload):
+            state = mac.ollama_state()
+        self.assertEqual(state, {"ollama_online": True, "ollama_loaded_models": ["resident"]})
 
     def test_delayed_remote_frame_cannot_count_as_current_fleet_tps(self):
         old_store = reality.STORE

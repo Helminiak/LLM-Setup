@@ -3,6 +3,21 @@ import json
 import re
 import subprocess
 import time
+import urllib.request
+
+
+def ollama_state():
+    """Observe the installed local service without admitting it as a worker."""
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=0.7) as response:
+            data = json.load(response)
+        if not isinstance(data, dict) or not isinstance(data.get("models"), list):
+            return {"ollama_online": None, "ollama_loaded_models": None}
+        names = [item.get("name") for item in data["models"]
+                 if isinstance(item, dict) and isinstance(item.get("name"), str)]
+        return {"ollama_online": True, "ollama_loaded_models": names}
+    except (OSError, ValueError):
+        return {"ollama_online": None, "ollama_loaded_models": None}
 
 
 def command(args, timeout=2):
@@ -52,7 +67,8 @@ def sample():
             "inference_process_mib": round(inference_kib/1024, 1),
             "inference_session": ",".join(sorted(sessions)) or None,
             "uptime_s": int(time.time()-int(boot_match.group(1))) if boot_match else None,
-            "gpu_util": None, "thermal_state": None, "telemetry_at": time.time()}
+            "gpu_util": None, "thermal_state": None, "telemetry_at": time.time(),
+            **ollama_state()}
 
 
 if __name__ == "__main__":

@@ -547,32 +547,36 @@ def allocation(server):
 def mac_sample():
     worker = registry_machine("mac-air")["worker"]
     origin = worker["base_url"].removesuffix("/v1")
+    observed = HOST_RESOURCES.get("mac-air", {})
+    observed = observed if time.time()-observed.get("telemetry_at", 0) <= 10 else {}
+    other = {"backend": "legacy llama.cpp endpoint (unadmitted)",
+             "observed_backend": "Ollama (unadmitted)" if observed.get("ollama_online") else None,
+             "observed_backend_models": observed.get("ollama_loaded_models")}
     code, body = request_json(origin, "/v1/models")
     if code in (502, 503):
         return "online", [{"id": "mac-air/qualified-worker", "model": "No model loaded",
                            "configured_model": worker["model"], "allocation": "Apple Silicon / Metal",
-                           "state": "offline", "managed": False}], []
+                           "state": "offline", "managed": False, **other}], []
     if code != 200 or not isinstance(body, dict):
         return "unavailable", [], []
     ids = [row["id"] for row in body.get("data", []) if isinstance(row.get("id"), str)]
     if not ids:
         return "online", [{"id": "mac-air/qualified-worker", "model": "No model loaded",
                            "configured_model": worker["model"], "allocation": "Apple Silicon / Metal",
-                           "state": "unloaded", "managed": False}], []
+                           "state": "unloaded", "managed": False, **other}], []
     if len(ids) != 1:
         return "unavailable", [], []
     identity = ids[0]
     expected = identity == worker["model"] or identity.endswith("/" + worker.get("loaded_file", ""))
     slots, state = backend_sample(origin)
-    resources = HOST_RESOURCES.get("mac-air", {})
-    session = resources.get("inference_session") if time.time()-resources.get("telemetry_at", 0) <= 10 else None
+    session = observed.get("inference_session")
     return "online", [{
         "id": identity + "/" + session if session else identity,
         "request_session_verified": False,
         "process_session_observed": bool(session),
         "model": worker["model"] if expected else os.path.basename(identity),
         "allocation": "Apple GPU / Metal" if expected else "Allocation unavailable",
-        "slots": slots, "state": state, "managed": False,
+        "slots": slots, "state": state, "managed": False, **other,
     }], []
 
 
