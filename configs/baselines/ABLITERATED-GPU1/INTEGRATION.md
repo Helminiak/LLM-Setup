@@ -69,8 +69,10 @@ curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/
 curl -s -X POST http://127.0.0.1:8080/api/models/unload/qwen4-35b-a3b-gsq-rco-iq3s-abliterated
 ```
 Hermes (any profile whose provider is `codebreaker` → http://127.0.0.1:8080/v1) selects it as
-`qwen4-abliterated` or `qwen4-35b-a3b-gsq-rco-iq3s-abliterated`. One-shot CLI:
-`hermes -p hermes-supervisor --provider codebreaker -m qwen4-abliterated -z 'reply OK'`.
+`qwen4-abliterated` or `qwen4-35b-a3b-gsq-rco-iq3s-abliterated`. Verified one-shot form:
+`hermes --cli -p hermes-supervisor --provider codebreaker -m qwen4-abliterated -z 'reply OK'`
+returned the model's answer end to end (on-demand load included). Interactive: `/model` in a
+session, provider `codebreaker` → `qwen4-abliterated`.
 
 Idle unload is `ttl: 600`, so an unused lane returns to production after ten minutes.
 `unloadTimeout: 300` covers the restore (measured 52-62 s).
