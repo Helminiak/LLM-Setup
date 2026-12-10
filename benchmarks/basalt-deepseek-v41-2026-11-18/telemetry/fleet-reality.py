@@ -552,7 +552,7 @@ def mac_sample():
     other = {"backend": "legacy llama.cpp endpoint (unadmitted)",
              "observed_backend": "Ollama (unadmitted)" if observed.get("ollama_online") else None,
              "observed_backend_models": observed.get("ollama_loaded_models")}
-    absent_model = "No qualified model loaded" if observed.get("ollama_loaded_models") else "No model loaded"
+    absent_model = "No qualified model loaded"
     code, body = request_json(origin, "/v1/models")
     if code in (502, 503):
         return "online", [{"id": "mac-air/qualified-worker", "model": absent_model,

@@ -154,6 +154,22 @@ class CandidateTests(unittest.TestCase):
             else:
                 reality.HOST_RESOURCES["mac-air"] = old
 
+    def test_mac_unknown_ollama_and_empty_legacy_endpoint_do_not_claim_no_model(self):
+        old = reality.HOST_RESOURCES.get("mac-air")
+        try:
+            reality.HOST_RESOURCES.pop("mac-air", None)
+            with patch.object(reality, "registry_machine", return_value={"worker": {
+                "base_url": "http://127.0.0.1:9931/v1", "model": "legacy-worker"}}), patch.object(
+                    reality, "request_json", return_value=(200, {"data": []})):
+                health, rows, _ = reality.mac_sample()
+            self.assertEqual(health, "online")
+            self.assertEqual(rows[0]["state"], "unloaded")
+            self.assertEqual(rows[0]["model"], "No qualified model loaded")
+            self.assertIsNone(rows[0]["observed_backend"])
+        finally:
+            if old is not None:
+                reality.HOST_RESOURCES["mac-air"] = old
+
     def test_mac_native_probe_lists_only_resident_ollama_models(self):
         class Response:
             status = 200

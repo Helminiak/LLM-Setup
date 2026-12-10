@@ -1,6 +1,6 @@
 # Fleet reality engineering checkpoint — 2026-12-09
 
-PR #73 is a draft. Baseline repository commit `6cce61c`; deployed sidecar SHA-256 `d08b268fe77f383809c1cd32fbb62ccd0008cff2ec3ce86ed8b7040cd0c`. Production is unchanged. The tracked dashboard predates the deployed source; `fleet-reality.py` stages that deployed source plus candidate changes separately so its 70 existing tests remain valid.
+PR #73 is a draft. Baseline repository commit `6cce61c`; deployed sidecar SHA-256 `d08b268fe77f383809c1cd32fbb62ccd0008cff2ec3ce86ed8b2636b7040cd0c`. Production is unchanged. The tracked dashboard predates the deployed source; `fleet-reality.py` stages that deployed source plus candidate changes separately so its 70 existing tests remain valid.
 
 ## Confirmed causes and current state
 
@@ -33,9 +33,9 @@ PR #73 is a draft. Baseline repository commit `6cce61c`; deployed sidecar SHA-25
 | Durable model/request history | PARTIAL | Candidate SQLite, restart receipt, open-bucket and migration tests; full retention soak pending |
 | Fleet KPI mathematical acceptance | PARTIAL | SQL aggregation/tests; simultaneous native-receipt cross-check pending |
 | UI browser rendering | PARTIAL | Headless candidate screenshot and JS check; production screenshot pending |
-| Full regression suite | PASS | Latest run: 106 Python tests plus JS UI check |
+| Full regression suite | PASS | Latest run: 107 Python tests plus JS UI check |
 | Final monitoring overhead | PARTIAL | 20-second candidate versus production CPU/RSS sample; inference throughput comparison pending |
-| Claude final code review | PASS | Exact candidate `3f381aa` passed; live acceptance and production gate remain blocked |
+| Claude final code review | PARTIAL | `3f381aa` and `5015813` passed; final unknown-Mac-state wording change needs exact re-review |
 | Mainline merge and production deployment | BLOCKED | Acceptance gates above |
 
 Rollback for an eventual deployment: save the exact deployed script and user service unit, plus all new sibling assets and state DB files; restore the pinned script and restart only `llama-swap-reality.service` at a drained maintenance boundary. Do not alter inference services, memory limits or Hermes gateways. Never delete history as part of rollback without separate authorization.
