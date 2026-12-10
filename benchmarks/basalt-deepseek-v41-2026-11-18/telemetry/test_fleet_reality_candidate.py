@@ -444,6 +444,33 @@ class CandidateTests(unittest.TestCase):
             reality.STORE = old_store
             reality.SNAPSHOTS.clear()
 
+    def test_missing_decode_counter_suppresses_prior_measured_rate(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            def row(a, b):
+                return {"id": "session", "model": "model", "allocation": "GPU 0", "state": None,
+                        "slots": [{"id": 0, "state": "decoding", "request_id": 7, "generated": a},
+                                  {"id": 1, "state": "decoding", "request_id": 8, **(
+                                      {"generated": b} if b is not None else {})}]}
+            for when, first, second in ((100, 10, 10), (101, 20, 20), (102, 30, None)):
+                with patch.object(reality.time, "time", return_value=when), patch.object(
+                    reality.time, "monotonic", return_value=when
+                ):
+                    reality.publish("5090fe", ("online", [row(first, second)], []))
+                model = reality.SNAPSHOTS["5090fe"]["models"][0]
+                if when == 101:
+                    self.assertEqual(model["rate"], 20)
+                if when == 102:
+                    self.assertTrue(model["slot_partial"])
+                    self.assertIsNone(model["rate"])
+                    self.assertIsNone(reality.STORE.history(102, 103)[0]["output_delta"])
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
     def test_persistent_store_survives_new_connection_and_idle(self):
         with tempfile.TemporaryDirectory() as directory:
             db = pathlib.Path(directory) / "fleet.sqlite"
