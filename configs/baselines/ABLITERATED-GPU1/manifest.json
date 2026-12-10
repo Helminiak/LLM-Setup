@@ -49,10 +49,11 @@
   "peak_vram_mib": 25102,
   "load_s": [
    44.7,
-   47.5
+   47.5,
+   60.2
   ],
   "restore_s": "49-51 s after the fix; one 230 s run before it",
   "draft_acceptance": "0.76-0.96",
-  "load_note": "committed receipts: 44.7 s (receipts-20261209.json) and 47.5 s (activation-live-20261209.json); 36 s was an earlier warm run and 60.2 s a cold /proc/maps run, neither committed as receipts"
+  "load_note": "all three are committed receipts: 44.7 s (receipts-20261209.json), 47.5 s (activation-live-20261209.json), 60.2 s (activation-maps-20261209.json, cold /proc/maps run). 36 s was an earlier warm run with no receipt."
  }
 }
