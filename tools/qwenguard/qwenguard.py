@@ -60,12 +60,31 @@ def log_record(rec):
 
 RESERVE_ANSWER = int(os.environ.get("QG_RESERVE_ANSWER", "8192"))
 RESERVE_TOOLCALL = int(os.environ.get("QG_RESERVE_TOOLCALL", "1024"))
+# Approximate counting (used only where the exact counter is absent, i.e. Basalt on GPU0).
+# Overhead per message is role markers + separators; the raw 4-5 token cost measured on this
+# template is rounded up, and the total carries a margin so the estimate stays conservative.
+_MSG_OVERHEAD = int(os.environ.get("QG_MSG_OVERHEAD", "6"))     # role markers + separators
+_TPL_OVERHEAD = int(os.environ.get("QG_TPL_OVERHEAD", "16"))    # fixed template preamble
+# Calibrated on Basalt: one short message measured 33 tokens against 11 raw; four messages 81
+# against 42; a code message 41 against 19. fixed=16, per_message=6 reproduces all three to +-1.
+# 1.03 held on plain chat, but a Kanban worker payload (system prompt + tool schemas) counted 14,381
+# against the server's 19,556. The estimate is a LOWER BOUND, so the margin is set for the worst
+# payload seen rather than the best.
+_APPROX_MARGIN = float(os.environ.get("QG_APPROX_MARGIN", "1.10"))
+# Tool-carrying messages cost far more template than prose: a role marker, a call id, a tool name and
+# JSON framing. Measured on the live lane, counting only `content` was 23.6 % low on a tool-heavy
+# conversation even after tool_calls arguments were added, because that per-message framing was 6.
+_TOOL_MSG_EXTRA = int(os.environ.get("QG_TOOL_MSG_EXTRA", "24"))
 MIN_VIABLE = int(os.environ.get("QG_MIN_VIABLE", "256"))
 # Default comes from alloc.MAX_REASONING: one authoritative policy value, env may override.
 MAX_REASONING = int(os.environ.get("QG_MAX_REASONING", str(_alloc.MAX_REASONING)))
 MIN_REASONING = int(os.environ.get("QG_MIN_REASONING", "256"))
+# A completion ceiling. Leaving this None meant the guard asked for the entire remaining window
+# (max_tokens=511,251 on a 13k prompt); Basalt then refused the request because prompt + max_tokens
+# exceeded the window, and every Kanban worker session died on its second turn. 65536 keeps every
+# measured workload (largest completion 16,306) intact while making the request satisfiable.
 MAX_COMPLETION = (int(os.environ["QG_MAX_COMPLETION"])
-                  if os.environ.get("QG_MAX_COMPLETION") else None)  # None = window is the only cap
+                  if os.environ.get("QG_MAX_COMPLETION") else 65536)
 
 
 def _post(path, payload, timeout=60):
@@ -76,16 +95,45 @@ def _post(path, payload, timeout=60):
         return json.load(r)
 
 
-def _ctx_size():
+_LAST_CTX = {"pid": None, "n_ctx": None, "ts": 0.0}
+
+
+def _engine_pid():
+    """The engine process behind the lane, so a cached window can be tied to a generation."""
     try:
-        with urllib.request.urlopen(UPSTREAM + "/props", timeout=20) as r:
+        with urllib.request.urlopen(UPSTREAM + "/health", timeout=5) as r:
             d = json.load(r)
-        n = (d.get("default_generation_settings") or {}).get("n_ctx")
-        if isinstance(n, int) and n > 0:
-            return n
+        return d.get("pid") or d.get("engine_pid")
     except Exception:
-        pass
-    return None
+        return None
+
+
+def _ctx_size(retries=3):
+    """Context window for the lane, with a generation-bound fallback.
+
+    Returns (n_ctx, source). Source is "props" for a live read, "last-known" when /props is briefly
+    unavailable but the engine generation is unchanged, and None when nothing can be trusted. A caller
+    must not forward blind on None: an unknown window is a missing safety input, not a logging event.
+    """
+    last_err = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(UPSTREAM + "/props", timeout=20) as r:
+                d = json.load(r)
+            n = (d.get("default_generation_settings") or {}).get("n_ctx")
+            if isinstance(n, int) and n > 0:
+                pid = _engine_pid()
+                _LAST_CTX.update({"pid": pid, "n_ctx": n, "ts": time.time()})
+                return n, "props"
+        except Exception as e:
+            last_err = e
+        time.sleep(0.5 * (attempt + 1))
+    pid = _engine_pid()
+    cached_pid, cached_ctx = _LAST_CTX.get("pid"), _LAST_CTX.get("n_ctx")
+    if isinstance(cached_ctx, int) and cached_pid is not None and pid == cached_pid:
+        # same engine generation, /props just did not answer: the window cannot have changed
+        return cached_ctx, "last-known"
+    return None, None
 
 
 def count_prompt_tokens(body):
@@ -108,6 +156,21 @@ def count_prompt_tokens(body):
         return None, "no messages"
     if body.get("model"):
         req["model"] = body["model"]
+    exact, why = _count_exact(req)
+    if exact is not None:
+        return exact, None, "input_tokens"
+    # Basalt (GPU0) has no /v1/chat/completions/input_tokens endpoint at all: it 404s, so every
+    # request took the passthrough_no_count path and the allocator never ran on the primary lane
+    # (issue #51). /tokenize does exist there, so fall back to a counted approximation rather than
+    # passing through blind. It is a LOWER BOUND on the templated prompt (raw text, no role
+    # markers), which is why the builder adds measured overheads and a margin.
+    approx, why2 = _count_approx(body)
+    if approx is not None:
+        return approx, None, f"tokenize_approx ({why})"
+    return None, f"{why}; fallback failed: {why2}", None
+
+
+def _count_exact(req):
     try:
         out = _post("/v1/chat/completions/input_tokens", req, timeout=60)
     except Exception as e:
@@ -116,6 +179,56 @@ def count_prompt_tokens(body):
     if not isinstance(n, int) or n < 0:
         return None, "input_tokens returned no count"
     return n, None
+
+
+def _tokens_of_text(text):
+    try:
+        out = _post("/tokenize", {"content": text}, timeout=20)
+    except Exception:
+        return None
+    tokens = out.get("tokens") if isinstance(out, dict) else None
+    return len(tokens) if isinstance(tokens, list) else None
+
+
+def _count_approx(body):
+    """Counted lower bound: /tokenize per message plus measured per-message and per-tool overhead."""
+    total = _TPL_OVERHEAD
+    for msg in body.get("messages") or []:
+        if not isinstance(msg, dict):
+            continue
+        content = msg.get("content")
+        if isinstance(content, str):
+            text = content
+        elif isinstance(content, list):
+            text = " ".join(part.get("text", "") for part in content if isinstance(part, dict))
+        else:
+            text = ""
+        # A tool-using conversation carries most of its bytes OUTSIDE `content`: the assistant's
+        # tool_calls hold JSON arguments and the tool's reply is a separate message. Counting only
+        # content is how a 19,556-token request was estimated at 14,381 (36 % low), which then sized
+        # max_tokens from a window that was not really free.
+        extra = []
+        for call in msg.get("tool_calls") or []:
+            fn = (call or {}).get("function") or {}
+            extra.append(str(fn.get("name") or ""))
+            extra.append(str(fn.get("arguments") or ""))
+        for key in ("reasoning_content", "thinking", "name"):
+            v = msg.get(key)
+            if isinstance(v, str) and v:
+                extra.append(v)
+        if extra:
+            text = text + "\n" + "\n".join(extra)
+        n = _tokens_of_text(text)
+        if n is None:
+            return None, "tokenize unavailable"
+        framed = bool(msg.get("tool_calls")) or msg.get("role") == "tool"
+        total += n + _MSG_OVERHEAD + (_TOOL_MSG_EXTRA if framed else 0)
+    for tool in body.get("tools") or []:
+        n = _tokens_of_text(json.dumps(tool, sort_keys=True))
+        if n is None:
+            return None, "tokenize unavailable (tools)"
+        total += n
+    return int(total * _APPROX_MARGIN), None
 
 
 import re as _re
@@ -796,8 +909,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 "special_tokens_escaped": n_escaped,
                 **payload_shape(body)}
 
-        ctx = _ctx_size()
-        prompt_tokens, why = count_prompt_tokens(body)
+        ctx, ctx_source = _ctx_size()
+        prompt_tokens, why, count_method = count_prompt_tokens(body)
         if prompt_tokens is None:
             # Counting unavailable: do not block inference, but record loudly. Forward the
             # SANITISED body, never `raw`: the original bytes still carry <|image_pad|> and
@@ -807,7 +920,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._finish("passthrough_no_count", base, None, fin)
             return
 
-        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx})
+        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx, "ctx_source": ctx_source,
+                     "count_method": count_method})
         res = _alloc.allocate(ctx, prompt_tokens, requested, bool(body.get("tools")),
                               reserve_answer=RESERVE_ANSWER, reserve_toolcall=RESERVE_TOOLCALL,
                               min_reasoning=MIN_VIABLE, max_reasoning=MAX_REASONING,
@@ -815,6 +929,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               client_max_tokens=body.get("max_tokens"))
 
         if not res.get("ok"):
+            detail = str(res.get("detail") or "")
+            client_max = body.get("max_tokens")
+            if ("insufficient context" in detail and isinstance(client_max, int)
+                    and 0 < client_max < MIN_VIABLE + _alloc.MIN_ANSWER):
+                # A caller asking for a deliberately short completion (health probe, classification,
+                # a yes/no) is not asking for reasoning. The allocator refused it because 16 tokens
+                # cannot hold the 256-token reasoning floor, which turned every short request into a
+                # 413. Honour the client's small budget and switch reasoning off explicitly.
+                body["reasoning_budget_tokens"] = 0
+                base["count_failed"] = None
+                base["detail"] = f"client asked for {client_max} tokens: reasoning disabled"
+                fin = self._safe_forward(_serialise(body), streaming)
+                self._finish("clamp_client_small", base, None, fin)
+                return
+            if "unknown context size" in detail and ctx_source is None:
+                # No live window and no generation-bound cache: this is a missing safety input, not a
+                # logging event. Answer 503 so the caller retries rather than running unbounded.
+                log_record({**base, "action": "unavailable_no_ctx", "detail": "context window unknown",
+                            "incomplete": None})
+                self._send(503, {"error": {"type": "lane_unavailable",
+                                           "message": "engine context is not established yet; retry",
+                                           "retry_after_ms": 2000}})
+                return
             log_record({**base, "action": "reject", "detail": res.get("detail"),
                         "incomplete": None})
             self._send(413, {"error": {"type": "insufficient_context",
@@ -824,6 +961,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
         body["reasoning_budget_tokens"] = res["reasoning_budget"]
         body["max_tokens"] = res["max_tokens"]
+        # The engine refuses prompt+max_tokens > ctx and never truncates. With an approximate count
+        # that combination must be enforced here, on the number we are about to send.
+        room = ctx - int(prompt_tokens * 1.05) - 512
+        if isinstance(body["max_tokens"], int) and body["max_tokens"] > room:
+            body["max_tokens"] = max(_alloc.MIN_ANSWER, room)
         fin = self._safe_forward(_serialise(body), streaming)
         self._finish(res["action"], base, res, fin)
 
@@ -850,7 +992,7 @@ class Server(socketserver.ThreadingTCPServer):
 
 
 def main():
-    ctx = _ctx_size()
+    ctx, _src = _ctx_size()
     print(f"qwenguard :{LISTEN_PORT} -> {UPSTREAM} ctx={ctx}", flush=True)
     with Server(("127.0.0.1", LISTEN_PORT), Handler) as srv:
         srv.serve_forever()
