@@ -1,0 +1,39 @@
+{
+  "hardware": {
+    "platform": "MacOS",
+    "architecture": "Arm64",
+    "productName": "MacBook Air",
+    "identity": {
+      "_tag": "Identified",
+      "manufacturer": "Apple",
+      "model": "Mac15,12",
+      "formFactor": "Unknown"
+    },
+    "processor": "Apple M3",
+    "chipCores": 8,
+    "logicalCpus": 8,
+    "cpuPoolCores": 4,
+    "totalSystemMemoryBytes": 17179869184,
+    "accelerators": [
+      {
+        "name": "Apple M3",
+        "executors": [
+          {
+            "backend": "metal"
+          }
+        ]
+      }
+    ],
+    "deviceSelectionMode": "automatic",
+    "memoryDomains": [
+      {
+        "kind": "UnifiedMemory",
+        "totalBytes": 17179869184,
+        "availableBytes": 8780136448
+      }
+    ],
+    "modelStorage": {
+      "freeBytes": 54621614080
+    }
+  }
+}

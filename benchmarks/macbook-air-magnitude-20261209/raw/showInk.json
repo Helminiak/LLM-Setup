@@ -1,0 +1,132 @@
+{
+  "inspection": {
+    "source": {
+      "_tag": "HuggingFace",
+      "repository": "magnitudedev/Inkling-2-Mini-GGUF",
+      "commit": "8cba23b1a0854924e711de3192001c9cf1976f6a"
+    },
+    "displayName": "Inkling 2 Mini",
+    "license": "apache-2.0",
+    "versions": [
+      {
+        "label": "NVFP4",
+        "modelId": "hf:magnitudedev/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf",
+        "files": [
+          "Inkling-2-Mini-NVFP4.gguf"
+        ],
+        "sizeBytes": 18902142976,
+        "downloadBytes": 19539206144,
+        "assessment": {
+          "_tag": "Fits",
+          "profile": {
+            "contextLength": 1048576
+          },
+          "served": {
+            "contextLength": 131072
+          },
+          "memory": {
+            "totalRequiredBytes": 12041180144,
+            "requiredSystemMemoryBytes": 12041180144,
+            "breakdown": {
+              "weightsBytes": 6658531432,
+              "contextBytes": 4984049408,
+              "overheadBytes": 398599304
+            }
+          },
+          "residency": {
+            "_tag": "Streamed",
+            "bank": {
+              "experts": 128,
+              "slots": 20,
+              "floorSlots": 12,
+              "coldExperts": {
+                "_tag": "Disk"
+              }
+            },
+            "performance": {
+              "_tag": "Estimated",
+              "samples": [
+                {
+                  "contextTokens": 25000,
+                  "estimatedTokensPerSecond": 0.9394655136713789
+                },
+                {
+                  "contextTokens": 50000,
+                  "estimatedTokensPerSecond": 0.9011192653630684
+                },
+                {
+                  "contextTokens": 75000,
+                  "estimatedTokensPerSecond": 0.8899881068395387
+                },
+                {
+                  "contextTokens": 131072,
+                  "estimatedTokensPerSecond": 0.7905206250527197
+                }
+              ]
+            },
+            "floorPerformance": {
+              "_tag": "Estimated",
+              "samples": [
+                {
+                  "contextTokens": 25000,
+                  "estimatedTokensPerSecond": 0.8050864382179618
+                },
+                {
+                  "contextTokens": 50000,
+                  "estimatedTokensPerSecond": 0.7898539170955939
+                },
+                {
+                  "contextTokens": 75000,
+                  "estimatedTokensPerSecond": 0.7868598528032208
+                },
+                {
+                  "contextTokens": 131072,
+                  "estimatedTokensPerSecond": 0.754944408112184
+                }
+              ]
+            }
+          },
+          "placement": {
+            "deviceBytes": 5448640512,
+            "hostBytes": 0,
+            "diskBytes": 13221937152,
+            "lookupDiskBytes": 850821120
+          }
+        },
+        "recommended": true
+      }
+    ],
+    "selectedVersion": "NVFP4",
+    "projector": {
+      "path": "mmproj-Inkling-2-Mini-BF16.gguf",
+      "sizeBytes": 637063168
+    }
+  },
+  "drafters": [
+    {
+      "category": "CuratedDrafter",
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+        "commit": "4f46d7792b40671c19cb464f9f0aa34606371823",
+        "path": "Inkling-2-Mini-DFlash2-BF16.gguf"
+      },
+      "name": "Magnitude DFlash2 for Inkling 2 Mini",
+      "label": "Trained for Inkling 2 Mini",
+      "sizeBytes": 990076928,
+      "lineage": "Exact",
+      "verdict": {
+        "_tag": "Bound",
+        "method": {
+          "_tag": "DFlash2"
+        },
+        "memoryBytes": 1599406655
+      },
+      "automatic": false,
+      "onThisComputer": false,
+      "method": {
+        "_tag": "DFlash2"
+      }
+    }
+  ]
+}

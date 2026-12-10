@@ -1,0 +1,291 @@
+{
+  "inspection": {
+    "source": {
+      "_tag": "HuggingFace",
+      "repository": "empero-ai/Qwen3.8-9B-Distill-GGUF",
+      "commit": "760121cd70bb4c36b2b5ec58eb765e0df5987efe"
+    },
+    "displayName": "Qwen3.8 9B Distill",
+    "license": "apache-2.0",
+    "versions": [
+      {
+        "label": "BF16",
+        "modelId": "hf:empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-BF16.gguf",
+        "files": [
+          "Qwen3.8-9B-BF16.gguf"
+        ],
+        "sizeBytes": 18407320896,
+        "downloadBytes": 18407320896,
+        "assessment": {
+          "_tag": "DoesNotFit",
+          "profile": {
+            "contextLength": 262144
+          },
+          "shortfall": {
+            "contextLength": 32768
+          },
+          "totalRequiredBytes": 18618116616,
+          "deficitBytes": 6501231112
+        },
+        "recommended": false
+      },
+      {
+        "label": "Q4_K_M",
+        "modelId": "hf:empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q4_K_M.gguf",
+        "files": [
+          "Qwen3.8-9B-Q4_K_M.gguf"
+        ],
+        "sizeBytes": 5780090176,
+        "downloadBytes": 5780090176,
+        "assessment": {
+          "_tag": "Fits",
+          "profile": {
+            "contextLength": 262144
+          },
+          "served": {
+            "contextLength": 262144
+          },
+          "memory": {
+            "totalRequiredBytes": 9784936712,
+            "requiredSystemMemoryBytes": 9784936712,
+            "breakdown": {
+              "weightsBytes": 5141314384,
+              "contextBytes": 4228568512,
+              "overheadBytes": 415053816
+            }
+          },
+          "residency": {
+            "_tag": "Resident",
+            "performance": {
+              "_tag": "Estimated",
+              "samples": [
+                {
+                  "contextTokens": 25000,
+                  "estimatedTokensPerSecond": 4.9093986642679015
+                },
+                {
+                  "contextTokens": 50000,
+                  "estimatedTokensPerSecond": 4.243943059954121
+                },
+                {
+                  "contextTokens": 75000,
+                  "estimatedTokensPerSecond": 3.7373548053424797
+                },
+                {
+                  "contextTokens": 262144,
+                  "estimatedTokensPerSecond": 1.9737235430715845
+                }
+              ]
+            }
+          },
+          "placement": {
+            "deviceBytes": 5618141184,
+            "hostBytes": 0,
+            "diskBytes": 0,
+            "lookupDiskBytes": 0
+          }
+        },
+        "recommended": false
+      },
+      {
+        "label": "Q5_K_M",
+        "modelId": "hf:empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q5_K_M.gguf",
+        "files": [
+          "Qwen3.8-9B-Q5_K_M.gguf"
+        ],
+        "sizeBytes": 6642543936,
+        "downloadBytes": 6642543936,
+        "assessment": {
+          "_tag": "Fits",
+          "profile": {
+            "contextLength": 262144
+          },
+          "served": {
+            "contextLength": 262144
+          },
+          "memory": {
+            "totalRequiredBytes": 10517661960,
+            "requiredSystemMemoryBytes": 10517661960,
+            "breakdown": {
+              "weightsBytes": 5874039632,
+              "contextBytes": 4228568512,
+              "overheadBytes": 415053816
+            }
+          },
+          "residency": {
+            "_tag": "Resident",
+            "performance": {
+              "_tag": "Estimated",
+              "samples": [
+                {
+                  "contextTokens": 25000,
+                  "estimatedTokensPerSecond": 4.505405141447736
+                },
+                {
+                  "contextTokens": 50000,
+                  "estimatedTokensPerSecond": 3.93864200273604
+                },
+                {
+                  "contextTokens": 75000,
+                  "estimatedTokensPerSecond": 3.4985388790947582
+                },
+                {
+                  "contextTokens": 262144,
+                  "estimatedTokensPerSecond": 1.905047634668767
+                }
+              ]
+            }
+          },
+          "placement": {
+            "deviceBytes": 6457001984,
+            "hostBytes": 0,
+            "diskBytes": 0,
+            "lookupDiskBytes": 0
+          }
+        },
+        "recommended": true
+      },
+      {
+        "label": "Q6_K",
+        "modelId": "hf:empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q6_K.gguf",
+        "files": [
+          "Qwen3.8-9B-Q6_K.gguf"
+        ],
+        "sizeBytes": 7558901056,
+        "downloadBytes": 7558901056,
+        "assessment": {
+          "_tag": "Fits",
+          "profile": {
+            "contextLength": 262144
+          },
+          "served": {
+            "contextLength": 262144
+          },
+          "memory": {
+            "totalRequiredBytes": 11296309512,
+            "requiredSystemMemoryBytes": 11296309512,
+            "breakdown": {
+              "weightsBytes": 6652687184,
+              "contextBytes": 4228568512,
+              "overheadBytes": 415053816
+            }
+          },
+          "residency": {
+            "_tag": "Resident",
+            "performance": {
+              "_tag": "Estimated",
+              "samples": [
+                {
+                  "contextTokens": 25000,
+                  "estimatedTokensPerSecond": 4.0908434417755215
+                },
+                {
+                  "contextTokens": 50000,
+                  "estimatedTokensPerSecond": 3.618110444723437
+                },
+                {
+                  "contextTokens": 75000,
+                  "estimatedTokensPerSecond": 3.243316636155401
+                },
+                {
+                  "contextTokens": 262144,
+                  "estimatedTokensPerSecond": 1.8267709535318144
+                }
+              ]
+            }
+          },
+          "placement": {
+            "deviceBytes": 7348291584,
+            "hostBytes": 0,
+            "diskBytes": 0,
+            "lookupDiskBytes": 0
+          }
+        },
+        "recommended": false
+      },
+      {
+        "label": "Q8_0",
+        "modelId": "hf:empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q8_0.gguf",
+        "files": [
+          "Qwen3.8-9B-Q8_0.gguf"
+        ],
+        "sizeBytes": 9786060096,
+        "downloadBytes": 9786060096,
+        "assessment": {
+          "_tag": "Fits",
+          "profile": {
+            "contextLength": 262144
+          },
+          "served": {
+            "contextLength": 131072
+          },
+          "memory": {
+            "totalRequiredBytes": 11314265608,
+            "requiredSystemMemoryBytes": 11314265608,
+            "breakdown": {
+              "weightsBytes": 8615131472,
+              "contextBytes": 2284080320,
+              "overheadBytes": 415053816
+            }
+          },
+          "residency": {
+            "_tag": "Resident",
+            "performance": {
+              "_tag": "Estimated",
+              "samples": [
+                {
+                  "contextTokens": 25000,
+                  "estimatedTokensPerSecond": 3.6585667932026356
+                },
+                {
+                  "contextTokens": 50000,
+                  "estimatedTokensPerSecond": 3.275787885282556
+                },
+                {
+                  "contextTokens": 75000,
+                  "estimatedTokensPerSecond": 2.965519325738654
+                },
+                {
+                  "contextTokens": 131072,
+                  "estimatedTokensPerSecond": 2.4459183178218686
+                }
+              ]
+            }
+          },
+          "placement": {
+            "deviceBytes": 8507148288,
+            "hostBytes": 0,
+            "diskBytes": 0,
+            "lookupDiskBytes": 1009385472
+          }
+        },
+        "recommended": false
+      }
+    ],
+    "selectedVersion": "Q4_K_M"
+  },
+  "drafters": [
+    {
+      "category": "BuiltIn",
+      "reference": {
+        "_tag": "Embedded"
+      },
+      "name": "MTP heads",
+      "label": "Built into this model",
+      "sizeBytes": 0,
+      "lineage": "Exact",
+      "verdict": {
+        "_tag": "Bound",
+        "method": {
+          "_tag": "Mtp"
+        },
+        "memoryBytes": 2172323434
+      },
+      "automatic": false,
+      "onThisComputer": true,
+      "method": {
+        "_tag": "Mtp"
+      }
+    }
+  ]
+}

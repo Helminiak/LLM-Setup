@@ -1,0 +1,178 @@
+{
+ "label": "mag-B-qwen4",
+ "base": "http://127.0.0.1:10100/inference/v1",
+ "model": "hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf",
+ "started": 1796869975.0483541,
+ "mem_start": {
+  "Pages free": "5469",
+  "Pages active": "136795",
+  "Pages inactive": "124223",
+  "Pages speculative": "11506",
+  "Pages throttled": "0",
+  "Pages wired down": "580687",
+  "Pages purgeable": "1599",
+  "\"Translation faults\"": "1223290249",
+  "Pages copy-on-write": "41122984",
+  "Pages zero filled": "552082489",
+  "Pages reactivated": "34731587",
+  "Pages purged": "8506645",
+  "File-backed pages": "130481",
+  "Anonymous pages": "142043",
+  "Pages stored in compressor": "309441",
+  "Pages occupied by compressor": "153497",
+  "Decompressions": "28993534",
+  "Compressions": "49244875",
+  "Pageins": "50590589",
+  "Pageouts": "44043",
+  "Swapins": "1887010",
+  "Swapouts": "4009548",
+  "swap": "total = 3072.00M  used = 1873.38M  free = 1198.62M  (encrypted)"
+ },
+ "sem": [
+  {
+   "id": "capital_au",
+   "ok": true,
+   "text": "Canberra",
+   "wall": 2.9
+  },
+  {
+   "id": "arith",
+   "ok": true,
+   "text": "391",
+   "wall": 3.98
+  },
+  {
+   "id": "reverse",
+   "ok": true,
+   "text": "desserts",
+   "wall": 3.63
+  },
+  {
+   "id": "symbol",
+   "ok": true,
+   "text": "W",
+   "wall": 3.51
+  },
+  {
+   "id": "weight",
+   "ok": true,
+   "text": "**Equal.**\n\nBoth are 1 kg, so they weigh the same. The classic trick question plays on the intuition that steel is \"denser\" or \"heavier\" than feathers \u2014 but density is mass per unit volume, not mass i",
+   "wall": 13.96
+  }
+ ],
+ "code": {
+  "ok": true,
+  "why": "pass",
+  "wall": 18.51,
+  "usage": {
+   "prompt_tokens": 49,
+   "completion_tokens": 96,
+   "total_tokens": 145,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "text": "```python\ndef merge(intervals):\n    if not intervals:\n        return []\n    intervals.sort()\n    merged = [list(intervals[0])]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```"
+ },
+ "json": {
+  "ok": true,
+  "obj": {
+   "severity": "high",
+   "count": 3,
+   "tags": [
+    "retries_exhausted",
+    "service:db",
+    "error"
+   ]
+  },
+  "wall": 12.75
+ },
+ "tp": [
+  {
+   "rep": 0,
+   "wall": 16.03,
+   "ttft": 11.678,
+   "pt": null,
+   "ct": 29,
+   "decode_tps": 6.67
+  },
+  {
+   "rep": 1,
+   "wall": 15.97,
+   "ttft": 11.665,
+   "pt": null,
+   "ct": 29,
+   "decode_tps": 6.74
+  },
+  {
+   "rep": 2,
+   "wall": 15.71,
+   "ttft": 11.464,
+   "pt": null,
+   "ct": 29,
+   "decode_tps": 6.84
+  }
+ ],
+ "ctx": [
+  {
+   "target": 4096,
+   "ok": true,
+   "pt": 2515,
+   "wall": 30.65,
+   "text": "ZX-4471-QP"
+  }
+ ],
+ "sustained": [],
+ "mem_after_ctx": {
+  "Pages free": "6297",
+  "Pages active": "166900",
+  "Pages inactive": "160407",
+  "Pages speculative": "6479",
+  "Pages throttled": "0",
+  "Pages wired down": "583064",
+  "Pages purgeable": "8672",
+  "\"Translation faults\"": "1224218945",
+  "Pages copy-on-write": "41156532",
+  "Pages zero filled": "552877572",
+  "Pages reactivated": "34760366",
+  "Pages purged": "8509324",
+  "File-backed pages": "134354",
+  "Anonymous pages": "199432",
+  "Pages stored in compressor": "204890",
+  "Pages occupied by compressor": "89038",
+  "Decompressions": "29037635",
+  "Compressions": "49252301",
+  "Pageins": "50614205",
+  "Pageouts": "44043",
+  "Swapins": "1887116",
+  "Swapouts": "4009548",
+  "swap": "total = 3072.00M  used = 1873.38M  free = 1198.62M  (encrypted)"
+ },
+ "mem_end": {
+  "Pages free": "6278",
+  "Pages active": "166934",
+  "Pages inactive": "160392",
+  "Pages speculative": "6479",
+  "Pages throttled": "0",
+  "Pages wired down": "583064",
+  "Pages purgeable": "8672",
+  "\"Translation faults\"": "1224219869",
+  "Pages copy-on-write": "41156795",
+  "Pages zero filled": "552877684",
+  "Pages reactivated": "34760366",
+  "Pages purged": "8509324",
+  "File-backed pages": "134355",
+  "Anonymous pages": "199450",
+  "Pages stored in compressor": "204890",
+  "Pages occupied by compressor": "89038",
+  "Decompressions": "29037635",
+  "Compressions": "49252301",
+  "Pageins": "50614207",
+  "Pageouts": "44043",
+  "Swapins": "1887116",
+  "Swapouts": "4009548",
+  "swap": "total = 3072.00M  used = 1873.38M  free = 1198.62M  (encrypted)"
+ },
+ "ended": 1796870112.660033,
+ "sem_pass": 5
+}
