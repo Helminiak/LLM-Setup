@@ -371,6 +371,12 @@ Open items for a follow-up, not blockers: (a) the `magnitude models drafter <id>
 recognise the Qwen4 package after a CLI pull — an explicit reference works; (b) Magnitude's prompt cache
 did not survive two intervening requests in the throughput probe; (c) the Hermes file-mutation verifier
 doubled an absolute path and reported a false failed edit.
+
+The permanent daily registry now tracks this workstream: `registry/frontier-watch.json` pins the
+Magnitude release, the Qwen4-35B package, the Arm A GGUF and the MLX baseline, and a zero-model cron
+(`frontier_watch.py`, 07:05 America/New_York) prints only upstream changes. Nothing is re-downloaded or
+re-qualified without a material revision change.
+
 ## Appendix — reproduction
 
 Scripts in `benchmarks/macbook-air-magnitude-20261209/scripts/`:
