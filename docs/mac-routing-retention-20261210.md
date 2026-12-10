@@ -107,34 +107,6 @@ endpoint.
   `Qwen3.8-Flash-Next-PLE-IQ4_NL` (28.8 GB) and `Qwen4-35B-A3B-UD-Q4_K_XL` (24.7 GB). GPU1 continues
   to serve BASE-GSQ-002 (patched foundation `4177fa74`) on `:18999` behind QwenGuard `:19098`; no
   service was touched.
-- **MINI-PC (Pascal), measured:** GTX 1080 Ti 11 GB, driver 582.78, serving Ternary Bonsai 2.5 27B
-  PQ2_0 on `:5800` with 64 k context, CUDA0, 99 GPU layers, q4_0 KV, flash-attn, API key enforced
-  (401 without one). A controlled 2×2 probe (prompt “Reply with the single word OK.”) shows the
-  empty-content trap and both working fixes:
-
-  | max_tokens | thinking | completion tokens | content | finish |
-  |---|---|---|---|---|
-  | 8 | on | 8 | empty | length |
-  | 8 | off | 2 | OK | stop |
-  | 400 | on | 37 | OK | stop |
-  | 400 | off | 2 | OK | stop |
-
-  Disabling thinking (`chat_template_kwargs.enable_thinking=false`, `reasoning_effort: none`) fixes it
-  at the same 8-token budget; raising the budget to 400 also fixes it at the cost of 37 tokens. Wall
-  times ranged 11.8–31.6 s under GPU contention and are not a throughput claim. Probes and outputs:
-  `benchmarks/mini-pascal-20261210/`.
-
-- **GPU1 Mixed-GGUF Q4 PLE:** no matching artifact exists locally. Closest prepared files are
-  `Qwen3.8-Flash-Next-PLE-IQ4_NL` (28.8 GB) and `Qwen4-35B-A3B-UD-Q4_K_XL` (24.7 GB). GPU1 continues
-  to serve BASE-GSQ-002 (patched foundation `4177fa74`) on `:18999` behind QwenGuard `:19098`; no
-  service was touched.
-- **MINI-PC (Pascal), measured:** GTX 1080 Ti 11 GB, driver 582.78, serving Ternary Bonsai 2.5 27B
-  PQ2_0 on `:5800` with 64 k context, CUDA0, 99 GPU layers, q4_0 KV, flash-attn, API key enforced
-  (401 without one). A keyed probe with `max_tokens: 8` returned 8 completion tokens and **empty
-  content** in 3.83 s — the thinking-budget trap. Repeating with
-  `chat_template_kwargs.enable_thinking=false` and `reasoning_effort: none` returned “OK” in **0.72 s
-  / 2 tokens**, finish_reason `stop`. The Pascal path is operational; disable thinking for short
-  controller calls rather than raising the budget. Probes: `benchmarks/mini-pascal-20261210/`.
 
 **Preserved:** BASE-GSQ-002.1 evidence and both production lanes were left running untouched; no model
 was reloaded, no service restarted, no HOLD bypassed.
