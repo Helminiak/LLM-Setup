@@ -1,0 +1,59 @@
+{
+ "manifest_id": "ABLITERATED-GPU1",
+ "manifest_version": "1.0.0-optional",
+ "kind": "optional-model-integration",
+ "frozen_utc": "2026-12-10T04:00:00+00:00",
+ "designation": {
+  "status": "OPTIONAL - SMOKE TESTED - NOT PRODUCTION DEFAULT",
+  "production_acceptance": "not requested"
+ },
+ "model": {
+  "repo": "onemunanoyo/Qwen4-35B-A3B-GSQ-RCO-Abliterated-GGUF",
+  "revision": "7fa0defa0eec9620f9cdefaedd4b66ba70be971f",
+  "upstream": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "quantization": "IQ3_S",
+  "bytes": 16613949728,
+  "sha256_downloaded": "4b61840bd746f76176d1c3983635255c2310113927b10d747252972480cd1cd7",
+  "sha256_in_service": "91eb7c51ee4d7a0b69be254f7ae70799a5a76d31669f893fdd7cce90490fcbf2",
+  "mtp_patch": "mtp-patch/20261207 applied once; payload sha256 05cb20f2a2d2b78535ddf8fdd2a3463feb179c9904f117d1584dd90516bfad7f",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf (symlink, shared)",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf (symlink, shared)",
+  "lora": null
+ },
+ "runtime": {
+  "engine": "build-sm120 llama.cpp 1.1.0-dev commit 72a780e",
+  "unit": "gsq-lane-gpu1-abliterated.service",
+  "gpu": 1,
+  "port": 18996,
+  "context": 262144,
+  "kv": "f16/f16",
+  "spec": "draft-mtp depth 2",
+  "unit_generated_from": "gsq-lane-gpu1-mtp002.service via render-gpu1-abliterated-unit.sh"
+ },
+ "swap": {
+  "id": "qwen4-35b-a3b-gsq-rco-iq3s-abliterated",
+  "alias": "qwen4-abliterated",
+  "ttl": 600,
+  "handoff": "gpu1-lane-take.sh / gpu1-lane-restore.sh / gpu1-lane-hold.sh",
+  "port": 18996,
+  "port_note": "lane lives on 18996; 18998 belongs to model-storage campaign candidates"
+ },
+ "measured": {
+  "decode_tps": [
+   163.9,
+   270.6,
+   276.1,
+   322.1
+  ],
+  "prefill_tps_61812": 7265.6,
+  "peak_vram_mib": 25102,
+  "load_s": [
+   44.7,
+   47.5,
+   60.2
+  ],
+  "restore_s": "49-51 s after the fix; one 230 s run before it",
+  "draft_acceptance": "0.76-0.96",
+  "load_note": "all three are committed receipts: 44.7 s (receipts-20261209.json), 47.5 s (activation-live-20261209.json), 60.2 s (activation-maps-20261209.json, cold /proc/maps run). 36 s was an earlier warm run with no receipt."
+ }
+}

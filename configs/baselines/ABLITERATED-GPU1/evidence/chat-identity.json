@@ -1,0 +1,43 @@
+{
+ "endpoint": "http://127.0.0.1:18998",
+ "ts": "2026-12-09T22:44:07-0500",
+ "checks": {
+  "chat": {
+   "wall_s": 2.52,
+   "coherent": true,
+   "finish": "stop",
+   "sample": "**0.9 is larger than 0.87 by 0.03** (since 0.9 = 0.90, and 0.90 \u2212 0.87 = 0.03).The question: which is larger, 0.9 or 0.87, and by how much? 0.9 = 0.90, so 0.90 - 0.87 = 0.03. So 0.9 is larger by 0.03.\n\nOne sentence.",
+   "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 47,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 47,
+    "prompt_ms": 2053.459,
+    "prompt_per_second": 22.888209601457834,
+    "predicted_n": 124,
+    "predicted_ms": 442.089,
+    "predicted_per_second": 278.2245204020005,
+    "draft_n": 86,
+    "draft_n_accepted": 80
+   }
+  }
+ },
+ "identity": {
+  "model_alias": "qwen4-35b-a3b-gsq-rco-iq3s-abliterated",
+  "model_path": "/home/joe/models/gsq-iq3-abliterated/Qwen4-35B-A3B-GSQ-RCO-Abliterated-IQ3_S-00001-of-00002.gguf",
+  "model_ftype": "IQ3_S - 3.4375 bpw",
+  "n_ctx": 262144,
+  "modalities": {
+   "vision": true,
+   "video": true,
+   "audio": false
+  },
+  "has_template": true,
+  "speculative_types": "none"
+ }
+}

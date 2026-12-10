@@ -1,0 +1,84 @@
+{
+ "ts": "2026-12-09T23:07:24-0500",
+ "endpoint": "http://127.0.0.1:18998",
+ "load_seconds": 44.7,
+ "identity": {
+  "alias": "qwen4-35b-a3b-gsq-rco-iq3s-abliterated",
+  "path": "/home/joe/models/gsq-iq3-abliterated/Qwen4-35B-A3B-GSQ-RCO-Abliterated-IQ3_S-00001-of-00002.gguf",
+  "ftype": "IQ3_S - 3.4375 bpw",
+  "n_ctx": 262144,
+  "template": true
+ },
+ "chat": {
+  "finish": "stop",
+  "ok": true,
+  "usage": {
+   "completion_tokens": 124,
+   "prompt_tokens": 47,
+   "total_tokens": 171,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "prompt_per_second": 17.87833602142357,
+   "predicted_per_second": 276.05585754620006,
+   "draft_n": 86,
+   "draft_n_accepted": 80
+  }
+ },
+ "tool_call": {
+  "finish": "tool_calls",
+  "calls": [
+   {
+    "name": "get_time",
+    "args": "{\"timezone\":\"UTC\"}"
+   }
+  ]
+ },
+ "token_accounting": {
+  "exact_tokens": 45,
+  "usage_prompt_tokens": 45,
+  "match": true
+ },
+ "long_context": {
+  "prompt_tokens": 61812,
+  "prefill_tps": 7452.5,
+  "decode_tps": 163.9,
+  "finish": "stop",
+  "answer": "7481-QX",
+  "needle_ok": true,
+  "peak_vram_mib": 25103,
+  "draft": 14,
+  "accepted": 12
+ },
+ "memory": {
+  "pid": "3597386",
+  "VmHWM_kb": "8032344",
+  "VmRSS_kb": "2149024",
+  "VmSwap_kb": "202272",
+  "cgroup_current": "11171610624",
+  "cgroup_peak": "11171643392",
+  "host_mem_available_kb": "35470036"
+ },
+ "reality": [
+  {
+   "model": "hindsight-extract",
+   "allocation": "CPU",
+   "state": "generating",
+   "managed": false,
+   "rate_label": "9.7 tok/s",
+   "id": "8091/8451/1796768026.2727525",
+   "rate": 9.7
+  },
+  {
+   "model": "qwen4-35b-a3b-gsq-rco-iq3s-abliterated",
+   "allocation": "GPU 1",
+   "state": "prefill",
+   "managed": false,
+   "rate_label": "unknown",
+   "id": "18998/3597386/1796875647.3496273",
+   "rate": null
+  }
+ ]
+}

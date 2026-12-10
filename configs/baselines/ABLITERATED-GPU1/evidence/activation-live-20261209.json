@@ -1,0 +1,49 @@
+{
+ "ts": "2026-12-09T23:33:39-0500",
+ "port": 18996,
+ "load_seconds": 47.5,
+ "pid": "3651868",
+ "mapped_mib": {
+  "model": 970,
+  "ple": 39063,
+  "mmproj": 0
+ },
+ "cuda_libs": [
+  "libcublas.so.13.8.0.4",
+  "libcublasLt.so.13.8.0.4"
+ ],
+ "prompt_cache": {
+  "first_cached_tokens": 0,
+  "second_cached_tokens": 41,
+  "prompt_tokens": 45
+ },
+ "second_call": {
+  "decode_tps": 270.6,
+  "draft": 104,
+  "accepted": 66,
+  "acceptance": 0.635
+ },
+ "journal": {
+  "threads": [
+   "8"
+  ],
+  "kv_unified": [
+   "false"
+  ],
+  "n_ctx_slot": [
+   "262144"
+  ],
+  "mtp_ctx": 1,
+  "graphs_reused": [
+   "51",
+   "102"
+  ]
+ },
+ "cgroup_peak_bytes": "10637119488",
+ "restore_seconds": 49.2,
+ "units": {
+  "gsq-lane-gpu1-abliterated.service": "inactive",
+  "gsq-lane-gpu1-mtp002.service": "active"
+ },
+ "maps_pid": "3654931"
+}
