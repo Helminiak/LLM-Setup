@@ -37,28 +37,30 @@ Routing policy applied per task, not by a resident proxy:
 Both providers live in the isolated `macqualification` profile; the production `mac-air-worker`
 profile is unchanged. Selection is `--provider custom:mlx|custom:magnitude` after `engine-switch.sh`
 has established exclusivity. No gateway, proxy or second Hermes instance was added.
-## 3. Long-context engineering assignment (not a retrieval probe)
+## 3. Long-context engineering assignment — exploratory, NOT qualified
 
-Fixture generator: `scripts/gen_longctx_fixture.py`. It builds 40 chained modules (82,239 bytes of
-Python plus an authoritative `SPEC.md` table) where exactly one module disagrees with the spec at
-step 27. Two tests cover a mid-chain value and the final value; the suite fails until that module is
-corrected. The assignment: read the spec and modules, fix only the mismatching module, run
-`python3 -m unittest discover -s tests -q`, do not edit tests or spec, print DONE.
+Fixture generator: `scripts/gen_longctx_fixture.py` builds 40 chained modules (82,239 bytes of Python
+plus an authoritative `SPEC.md` table) where exactly one module disagrees with the spec at step 27.
+Two tests cover a mid-chain value and the final value. The assignment is to read the spec and modules,
+fix only the mismatching module, run `python3 -m unittest discover -s tests -q`, and print DONE.
 
-| engine | outcome | wall | API calls | input tokens | output tokens | tokens/task | diff |
-|---|---|---|---|---|---|---|---|
-| MLX 9B | **accepted** | ~4.6 min | 7 | 94,967 | 1,517 | 96,484 | `pkg/step_27.py` only |
-| Magnitude 9B | **not completed** | aborted at 19 min 51 s | n/a (no usage written) | — | — | — | none |
+What actually happened:
 
-MLX identified `B = 366` vs spec `365` and fixed only that line; tests passed. Magnitude was still
-running with no diff and no output when the 20-minute bound expired. While it ran, swap use rose from
-1.8 GB to 3.95 GB and free pages fell to ~1.5 GB on the 16 GB host.
+| run | observation | preserved receipt |
+|---|---|---|
+| MLX, run 1 | at 3 min 48 s the tree held only the `step_27.py` fix and both tests passed; the wrapper then ended `completed:false, failed:true, "Connection error"` after 8 calls, 101,607 input / 5,884 output tokens | none — the fixture was reset before the next run |
+| MLX, repeat | aborted at 12 min 26 s, no diff, host carrying 4.8 GB of swap left by the Magnitude attempt | n/a |
+| Magnitude | stopped at 19 min 51 s, no diff, no output; swap had risen to 3.95 GB | log empty |
 
-**Conclusion:** the retrieval-only 64 k result does not transfer to an agentic long-context task.
-Magnitude is not the better long-context *agent* runtime on this host, even though it can retrieve at
-39 k tokens. The working production path for long assignments stays MLX, which completed the same
-94,967-input-token task in 4.6 minutes. A one-shot 32–64 k summarisation/analysis request is still a
-reasonable Magnitude use case; a multi-turn tool loop at that context is not.
+**Conclusion: no accepted long-context engineering comparison exists.** The MLX run solved the task but
+its receipt was lost to the reset, and the repeat was invalid because the host was out of memory
+(6.1 GB swap file, 4.8 GB in use, model RSS down to 3.6 GB from 5.4 GB). The Magnitude run produced no
+artifact. The retrieval ladder from the merged qualification remains the only long-context evidence.
+
+**Routing consequence:** stay conservative. MLX remains the default because it is production-proven and
+has the only observed solve; Magnitude remains suitable for one-shot 32–64 k analysis where no tool loop
+is needed. A controlled rerun is deferred until the host has drained swap (or been rebooted), because
+running it under memory pressure measures the swap file, not the engine.
 
 ## 4. Storage retention for the 45.58 GB package
 
