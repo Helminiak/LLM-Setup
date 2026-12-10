@@ -10,7 +10,11 @@ if grep -q qwen4-35b-a3b-gsq-rco-iq3s-abliterated "$BK"; then
 fi
 cp "$BK" /home/joe/.config/llama-swap/config.yaml
 /home/joe/.local/bin/llama-swap -config /home/joe/.config/llama-swap/config.yaml -validate
-if curl -sf http://127.0.0.1:8080/v1/models | grep -q qwen4-abliterated; then
+# Fail closed: an unreadable model list is not evidence that the entry is gone.
+if ! MODELS=$(curl -sf http://127.0.0.1:8080/v1/models); then
+  echo "cannot read /v1/models; admission state unknown, refusing to stop the lane" >&2; exit 1
+fi
+if printf '%s' "$MODELS" | grep -q qwen4-abliterated; then
   echo "entry still advertised after rollback; refusing to stop the lane" >&2; exit 1
 fi
 systemctl --user stop gsq-lane-gpu1-abliterated.service
