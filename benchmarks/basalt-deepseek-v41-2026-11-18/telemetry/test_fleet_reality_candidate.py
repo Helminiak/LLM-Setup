@@ -145,7 +145,7 @@ class CandidateTests(unittest.TestCase):
                 health, rows, _ = reality.mac_sample()
             self.assertEqual(health, "online")
             self.assertEqual(rows[0]["state"], "offline")
-            self.assertEqual(rows[0]["model"], "No model loaded")
+            self.assertEqual(rows[0]["model"], "No qualified model loaded")
             self.assertEqual(rows[0]["observed_backend"], "Ollama (unadmitted)")
             self.assertEqual(rows[0]["observed_backend_models"], ["unqualified-model"])
         finally:

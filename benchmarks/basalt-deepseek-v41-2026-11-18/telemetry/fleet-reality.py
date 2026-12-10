@@ -552,16 +552,17 @@ def mac_sample():
     other = {"backend": "legacy llama.cpp endpoint (unadmitted)",
              "observed_backend": "Ollama (unadmitted)" if observed.get("ollama_online") else None,
              "observed_backend_models": observed.get("ollama_loaded_models")}
+    absent_model = "No qualified model loaded" if observed.get("ollama_loaded_models") else "No model loaded"
     code, body = request_json(origin, "/v1/models")
     if code in (502, 503):
-        return "online", [{"id": "mac-air/qualified-worker", "model": "No model loaded",
+        return "online", [{"id": "mac-air/qualified-worker", "model": absent_model,
                            "configured_model": worker["model"], "allocation": "Apple Silicon / Metal",
                            "state": "offline", "managed": False, **other}], []
     if code != 200 or not isinstance(body, dict):
         return "unavailable", [], []
     ids = [row["id"] for row in body.get("data", []) if isinstance(row.get("id"), str)]
     if not ids:
-        return "online", [{"id": "mac-air/qualified-worker", "model": "No model loaded",
+        return "online", [{"id": "mac-air/qualified-worker", "model": absent_model,
                            "configured_model": worker["model"], "allocation": "Apple Silicon / Metal",
                            "state": "unloaded", "managed": False, **other}], []
     if len(ids) != 1:
