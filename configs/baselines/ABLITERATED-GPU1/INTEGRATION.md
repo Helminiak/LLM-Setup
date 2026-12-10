@@ -47,7 +47,7 @@ exact token counts matching /tokenize.
 
 GPU1 has one resident. The standing owner is `gsq-lane-gpu1-mtp002.service` (:18999,
 BASE-GSQ-002, fronted by QwenGuard on :19098). The abliterated lane is
-`gsq-lane-gpu1-abliterated.service` (:18998) and it cannot run beside it.
+`gsq-lane-gpu1-abliterated.service` (:18996) and it cannot run beside it.
 
 - `ExecStartPre=/home/joe/bin/gpu1-lane-take.sh` requires three consecutive explicit idle
   readings from `/slots`, stops the standing lane, and waits until GPU1 really releases VRAM
@@ -115,3 +115,31 @@ none is enabled at boot and the production lane does not reference them. Keep
 `/home/joe/.local/state/inference-lane-lease/gpu1.lane.lock` — it is the shared flock inode;
 deleting it while a transition runs would split the lock. The production lane and its unit were
 never modified.
+
+## Inherited optimisations — what the parent lane actually runs
+
+The lane is not an independently tuned stack. The unit is *generated* from the parent unit by
+`/home/joe/bin/render-gpu1-abliterated-unit.sh`: it copies the parent's ExecStart argv verbatim
+and rewrites only the model path, the PLE/mmproj paths, the alias and the port, and drops
+`--lora`. `--check` fails if the installed unit drifts from the parent-derived rendering, so a
+future engine build or flag change in the production lane propagates by re-rendering instead of
+being forked.
+
+| optimisation | inherited | runtime evidence |
+|---|---|---|
+| custom build, SM120 CUDA, FA kernels, CUDA graphs | yes, same binary sha 3c95726a (72a780e) | libggml-cuda mapped in the server; journal reports CUDA graph reuse counts per request |
+| Dec-7 MTP tensors + MTP drafting depth 2 | yes, patch applied once (pre-patch check confirmed the old head) | "creating MTP draft context against the target model '<abliterated file>'" + draft acceptance on every request |
+| shared PLE n-gram embedding table, BF16 (production precision) | yes, symlinked, no second copy | the PLE shard is mmap'd into the server (checked in /proc/<pid>/maps), RSS stays small |
+| f16 KV cache, ctx 262144, single slot, no context shift | yes | journal: n_ctx_slot = 262144, kv_unified = 'false'; /props n_ctx 262144 |
+| all layers on one GPU (-ngl 999, device CUDA0, split none) | yes | single compute app on GPU1 holding the full weights, ~25 GB |
+| batch 2048 / ubatch 512, mmap + lazy mode | yes | same argv; lazy mmap visible as file-backed mappings rather than resident RSS |
+| native chat template, reasoning xhigh | yes | journal: "chat template supports preserving reasoning, it is enabled by default" |
+| prompt cache reuse | inherited (parent sets no --no-cache-prompt) | engine default; no reused-prompt message was produced in this lane's short smoke window, so this is a configuration inheritance, not a measured claim |
+| exact token accounting | yes | /apply-template + /tokenize equals usage.prompt_tokens |
+| CPU affinity, thread count | parent sets neither; both run the default threadpool (n_threads = 8) | journal: "llama threadpool init, n_threads = 8" |
+| ngram-mod speculative decoding | NOT inherited - not qualified and not used by the parent lane | no such flag exists in the parent unit or the campaign receipts |
+
+PLE table vs ngram-mod: the PLE/Engram table is a 41 GB per-layer embedding shard passed with
+`--ple`; it is model input, not a speculation mechanism. `--spec-type ngram-mod` would be a separate
+n-gram draft source for speculative decoding. This build supports it, the production lane does not use it,
+so it is not enabled here either - speculation comes only from MTP (draft-mtp, depth 2).

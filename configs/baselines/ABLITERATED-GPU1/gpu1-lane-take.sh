@@ -52,8 +52,8 @@ fi
 for u in qwen4-lane-gpu1.service qwen4-lane-gpu0.service; do
   [ "$(systemctl --user is-active "$u" 2>/dev/null)" = active ] && fail "$u is active and owns a lane; not taking GPU1"
 done
-if ss -ltn 2>/dev/null | grep -qE '(^|[[:space:]])(127\.0\.0\.1|\*|0\.0\.0\.0):18998[[:space:]]'; then
-  fail "port 18998 is already bound by another process"
+if ss -ltn 2>/dev/null | grep -qE '(^|[[:space:]])(127\.0\.0\.1|\*|0\.0\.0\.0):18996[[:space:]]'; then
+  fail "port 18996 is already bound by another process"
 fi
 
 # 2) Drain: never stop the production lane under an in-flight request. Strict parse: only three

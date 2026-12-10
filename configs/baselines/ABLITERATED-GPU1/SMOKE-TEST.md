@@ -1,4 +1,4 @@
-# Limited smoke test — 2026-12-09 22:43-22:52 ET, GPU1 :18998
+# Limited smoke test — 2026-12-09 22:43-23:15 ET, GPU1 :18998 (now :18996)
 
 Scope: operational usability only. No benchmark campaign, no sampling sweep, no promotion.
 Every number below came from the running server on this host; raw artifacts in `evidence/`.
@@ -36,3 +36,14 @@ Independent review finding (CHANGES_REQUIRED at 6b79b63) fixed and re-verified:
 - drain now needs three consecutive explicit idle readings and fails closed on unknown or malformed data; a claim held by another unit blocks the take; the claim is cleared only after production is healthy.
 - hold child stays attached through deactivating, so llama-swap does not consider the model stopped while production is still being restored.
 - loading any other llama-swap model evicts this one (default swap group), so a Hermes auxiliary request for q35-gpu1 will hand GPU1 back to production. Expected, not a defect.
+
+Lane port: the smoke test ran on :18998, which the concurrent model-storage campaign also uses
+for its eng06 A/B candidates (observed 23:20-23:25 taking GPU1 with a Pi-Agent merged model on
+:18998). The lane was moved to :18996 so the two cannot collide on a port. When that campaign
+holds GPU1, this lane's ExecStartPre refuses to start ("GPU1 holds N MiB but the production
+unit is inactive - unknown resident"), which is the intended fail-closed behaviour; the lane is
+simply unavailable until GPU1 is free.
+
+Activation evidence for the inherited optimisations (threads, KV mode, context, CUDA graph
+reuse, MTP draft context and acceptance) is in evidence/activation-20261209.json, taken from
+this lane's own journal rather than from its launch arguments.
