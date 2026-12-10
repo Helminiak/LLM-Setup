@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "activation": "HOLD: exact-checkpoint compatibility failed; not installed into production llama-swap",
+  "profiles": {
+    "coder-reference": {
+      "model_profile": {
+        "name": "[READY] GSQ-RCO Coder-MTP Q4_K_M (Healed) - Precision Engineering",
+        "description": "CODING | QUALIFIED WITH LIMITATIONS - provisional precision-worker candidate (0 critical failures is weak evidence; see weaknesses)\n59.39 GB on disk | dual RTX 5090 | ctx 262144 q8_0 K/V | llama.cpp b11850 (DR100-proven runtime; separate CUDA 12.8 libs via LD_LIBRARY_PATH/GGML_BACKEND_PATH)\n~117 tok/s (locally reproduced)\nBlind 21/21 | Hard screen 3/12 | Eng/agent 16/18 | Critical fails 0/18\nLaunch: guarded (lease RELEASED, DR100 inactive, GPUs idle); one model at a time; load ~40-80 s warm, longer cold; unload the previous model first.\nUse: Candidate for precision engineering with human review; not a validated autonomous worker\nCatalog id: gsq-rco-coder-mtp-q4km-healed | verified 2026-11-12",
+        "cmd": "/home/joe/.local/state/inference-research/p7-19-2026-11-11/dashboard/bin/lease_guard.sh /home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime/llama-b11850/llama-server -m /mnt/llm/model-candidates/gsq-copy/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00001-of-00002.gguf --alias gsq-rco-coder-q4km --mmproj /home/joe/models/mmproj-F16.gguf --n-gpu-layers 999 --main-gpu 0 --device CUDA0,CUDA1 --split-mode layer --tensor-split 1,1 --ctx-size 262144 --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1 --flash-attn on --jinja --host 127.0.0.1 --port ${PORT} --fit off --load-mode mmap --lazy-mode on --no-context-shift",
+        "env": [
+          "CUDA_VISIBLE_DEVICES=0,1",
+          "LD_LIBRARY_PATH=/home/joe/.local/share/dr100-cuda128/lib/python3.14/site-packages/nvidia/cuda_runtime/lib:/home/joe/.local/share/dr100-cuda128/lib/python3.14/site-packages/nvidia/cublas/lib:/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime/llama-b11850:/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime/cudart-llama-b11850-bin-ubuntu-cuda-12.8-x64",
+          "GGML_BACKEND_PATH=/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime/llama-b11850/libggml-cuda.so"
+        ],
+        "proxy": "http://127.0.0.1:${PORT}",
+        "checkEndpoint": "/health",
+        "ttl": 0,
+        "unloadTimeout": 30,
+        "metadata": {
+          "catalog_id": "gsq-rco-coder-mtp-q4km-healed",
+          "launch_ready": true,
+          "qualification": "QUALIFIED WITH LIMITATIONS - provisional precision-worker candidate (0 critical failures is weak evidence; see weaknesses)"
+        }
+      },
+      "qualification": "historical qualified-with-limitations; no new inference performed"
+    },
+    "strata-published": {
+      "binary": "/home/joe/engines/strata-5090fe/published-0.1.69-a5bfe0369bfb/strata",
+      "eligible": false
+    },
+    "strata-development": {
+      "binary": "/home/joe/engines/strata-5090fe/development-8db8753d5585/strata",
+      "eligible": false
+    },
+    "strata-optimized-fidelity": {
+      "eligible": false,
+      "required_runtime_policy": {
+        "kv": "fp16",
+        "expert_tail_skip": 0,
+        "expert_tail_renorm": 0,
+        "turbo": false,
+        "no_ple": false,
+        "adapt_async": 0
+      },
+      "configuration_status": "policy constraints only; no untested launch command represented as selectable backend"
+    }
+  }
+}

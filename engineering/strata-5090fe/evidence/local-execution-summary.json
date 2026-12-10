@@ -1,0 +1,77 @@
+{
+  "route": {
+    "provider": "custom",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model": "cpu-supervisor-q35-2b-abl"
+  },
+  "session_id": "local-9ea1c99945b8800f142649e12cc2f23569b0280bbf74e2ec4a00b0bb772a99fd",
+  "scope": "terminal-only isolated tasks; direct CLI session, not parent-child delegate_task proof",
+  "results": [
+    {
+      "trace": "worker-ack.jsonl",
+      "tool_calls": 0,
+      "exit_code": 2,
+      "duration_ms": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      }
+    },
+    {
+      "trace": "worker-ack-2.jsonl",
+      "tool_calls": 3,
+      "exit_code": 0,
+      "duration_ms": 46672,
+      "tokens": {
+        "input": 16817,
+        "output": 775,
+        "total": 17592,
+        "cache_read": 10979,
+        "cache_write": 0
+      }
+    },
+    {
+      "trace": "worker-ack-3.jsonl",
+      "tool_calls": 2,
+      "exit_code": 0,
+      "duration_ms": 41999,
+      "tokens": {
+        "input": 40592,
+        "output": 1632,
+        "total": 42224,
+        "cache_read": 30966,
+        "cache_write": 0
+      }
+    },
+    {
+      "trace": "worker-execute.jsonl",
+      "tool_calls": 8,
+      "exit_code": 1,
+      "duration_ms": 171258,
+      "tokens": {
+        "input": 129460,
+        "output": 2646,
+        "total": 132106,
+        "cache_read": 114719,
+        "cache_write": 0
+      }
+    },
+    {
+      "trace": "worker-install.jsonl",
+      "tool_calls": 7,
+      "exit_code": 130,
+      "duration_ms": 256248,
+      "tokens": {
+        "input": 211517,
+        "output": 3219,
+        "total": 214736,
+        "cache_read": 195148,
+        "cache_write": 0
+      }
+    }
+  ],
+  "limitation": "Worker did not obey stop/retry/timeout directions; created isolated venv and duplicate builds. Supervisor interrupted owned run with native session.interrupt; deterministic locked runner finished installation. No shared services killed. Not an inference qualification benchmark."
+}
