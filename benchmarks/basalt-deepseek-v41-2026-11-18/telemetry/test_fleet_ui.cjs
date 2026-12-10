@@ -19,6 +19,10 @@ const rendered = summary({summary:{current_tps:null,total_output_tokens:null,rep
 assert.match(rendered,/Reporting hosts/);
 assert.match(rendered,/1 \/ 3/);
 assert.doesNotMatch(rendered,/null tok\/s/);
+const covered = summary({summary:{loaded_models:4,generating_models:2,accelerator_util_pct:40,accelerator_util_coverage:.75}});
+assert.match(covered,/Generating models/);
+assert.match(covered,/Measured accelerator utilization/);
+assert.match(covered,/40% · 3\/4/);
 const series = seriesFromHosts([{key:'5090fe',label:'5090FE',hardware:'GPU',models:[{id:'same',model:'Model A',allocation:'GPU 0'}],trend:{models:{same:{points:[[100,2]]}}}}]);
 assert.equal(series[0].key,'5090fe:GPU 0');
 const graph=svg([{...series[0],points:[[100,2],[101,null],[102,3]]}],103,4);

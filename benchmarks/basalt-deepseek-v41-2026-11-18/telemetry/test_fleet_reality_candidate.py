@@ -259,6 +259,36 @@ class CandidateTests(unittest.TestCase):
             reality.STORE = old_store
             reality.SNAPSHOTS.clear()
 
+    def test_summary_accelerator_coverage_and_series_window_stats(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            reality.STORE.ingest([{"host": "5090fe", "device": "RTX 5090 GPU 0",
+                "lane": "5090fe:GPU0", "model": "Model A", "config": "cfg-a", "session": "session-a",
+                "ts": 100, "state": "generating", "tps": 20, "output_delta": 10,
+                "active_requests": 1, "queued_requests": None}])
+            reality.SNAPSHOTS["5090fe"] = {"at": 100, "health": "online", "counters": {},
+                "gpus": [{"index": 0, "util": 40}], "models": [{"id": "session-a",
+                "model": "Model A", "config_fingerprint": "cfg-a", "device": "RTX 5090 GPU 0",
+                "allocation": "GPU 0",
+                "state": "generating", "rate": 20, "port": "GPU0"}]}
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                payload = reality.fleet_payload(60)
+            summary = payload["summary"]
+            self.assertEqual(summary["generating_models"], 1)
+            self.assertEqual(summary["accelerator_util_pct"], 40)
+            self.assertEqual(summary["accelerator_util_coverage"], 0.25)
+            series = next(iter(payload["hosts"][0]["trend"]["models"].values()))
+            self.assertAlmostEqual(series["average_tps"], 10/60)
+            self.assertEqual(series["peak_tps"], 20)
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
     def test_mac_slots_do_not_claim_request_completion_without_synchronized_session(self):
         old_requests = reality.REQUESTS
         reality.REQUESTS = reality.RequestTracker(":memory:")

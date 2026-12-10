@@ -847,6 +847,7 @@ def fleet_payload(window=300):
             if measured_peak is not None:
                 window_stat["peak"] = max(window_stat["peak"] or 0, measured_peak)
             series.setdefault(host, {}).setdefault(key, {"name": item["model"], "device": item["device"],
+                                                       "config": item["config"],
                                                        "bucket_seconds": resolution or 1,
                                                        "points": []})["points"].append([ts, rate, state])
             if rate is not None:
@@ -855,6 +856,11 @@ def fleet_payload(window=300):
         for host in hosts:
             host["trend"] = {"models": series.get(host["key"], {}),
                              "stale": host["health"] != "online"}
+            for lane_series in host["trend"]["models"].values():
+                stat = model_window.get((host["key"], lane_series["name"], lane_series["config"]))
+                if stat:
+                    lane_series["average_tps"] = stat["tokens"]/window if stat["known"] else None
+                    lane_series["peak_tps"] = stat["peak"]
             for model in host["models"]:
                 stat = model_window.get((host["key"], model["model"], model.get("config_fingerprint", "unknown")))
                 if stat:
@@ -878,6 +884,10 @@ def fleet_payload(window=300):
                              if not (host["key"] == "5090fe" and m["device"] == "CPU"))
         loaded_models = sum(m["state"] in ("generating", "prefill", "idle", "loaded")
                             for host in hosts for m in host["models"])
+        generating_models = sum(m["state"] == "generating" for host in hosts for m in host["models"])
+        accelerator_util = [gpu["util"] for host in hosts if host["health"] == "online"
+                            for gpu in host["gpus"] if isinstance(gpu.get("util"), (int, float))
+                            and not isinstance(gpu["util"], bool) and math.isfinite(gpu["util"])]
         summary = {"current_tps": measured["current_tps"],
                    "engineering_tps": measured["current_engineering_tps"],
                    "average_tps": measured["effective_wall_tps"],
@@ -885,6 +895,9 @@ def fleet_payload(window=300):
                    "total_output_tokens": measured["output_tokens"],
                    "active_workers": active_workers, "configured_workers": 4,
                    "loaded_models": loaded_models,
+                   "generating_models": generating_models,
+                   "accelerator_util_pct": sum(accelerator_util)/len(accelerator_util) if accelerator_util else None,
+                   "accelerator_util_coverage": len(accelerator_util)/4,
                    "active_requests": measured["active_requests"],
                    "active_requests_partial": measured["active_requests_partial"],
                    "queued_requests": measured["queued_requests"],
