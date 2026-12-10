@@ -1,0 +1,32 @@
+[Unit]
+Description=Qwen4-35B-A3B GSQ-RCO IQ3_S ABLITERATED — GPU1 :18998 (optional, not a default)
+Documentation=file:///home/joe/models/gsq-iq3-abliterated/INTEGRATION.md
+After=network.target
+# Downstream of the standing GPU1 lane (gsq-lane-gpu1-mtp002.service). This unit takes the
+# lane through an explicit, logged handoff (ExecStartPre) and hands it straight back on any
+# exit path (ExecStopPost), so GPU1 never holds two residents and never ends up ownerless.
+# Not enabled at boot: it is an on-demand, explicitly selected alternative.
+
+[Service]
+Type=simple
+WorkingDirectory=/home/joe/models/gsq-iq3-abliterated
+Environment=CUDA_VISIBLE_DEVICES=1
+# Parent lane runs MemoryMax=16G and reached that cap (16G peak / 3.5G swap peak). This unit
+# keeps a 20G working set for the shared BF16 PLE table's page-cache pressure; measured, not assumed.
+MemoryMax=20G
+ExecStartPre=/home/joe/bin/gpu1-lane-take.sh abl-optional gsq-lane-gpu1-abliterated.service
+ExecStart=/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server \
+  -m /home/joe/models/gsq-iq3-abliterated/Qwen4-35B-A3B-GSQ-RCO-Abliterated-IQ3_S-00001-of-00002.gguf \
+  --ple /home/joe/models/gsq-iq3-abliterated/Qwen4-35B-A3B-ngram-BF16.gguf \
+  --mmproj /home/joe/models/gsq-iq3-abliterated/mmproj-Qwen4-35B-A3B-BF16.gguf \
+  --alias qwen4-35b-a3b-gsq-rco-iq3s-abliterated \
+  --host 127.0.0.1 --port 18998 -ngl 999 --device CUDA0 --split-mode none \
+  --ctx-size 262144 --cache-type-k f16 --cache-type-v f16 --flash-attn on --parallel 1 \
+  --batch-size 2048 --ubatch-size 512 --load-mode mmap --lazy-mode on --fit off \
+  --no-context-shift --jinja --reasoning-effort xhigh \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --repeat-last-n 64 \
+  --image-min-tokens 1024 --spec-type draft-mtp --spec-draft-n-max 2
+ExecStopPost=/home/joe/bin/gpu1-lane-restore.sh abl-optional gsq-lane-gpu1-abliterated.service
+TimeoutStartSec=300
+TimeoutStopSec=180
+Restart=no

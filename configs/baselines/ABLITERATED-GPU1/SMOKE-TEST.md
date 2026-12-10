@@ -1,0 +1,29 @@
+# Limited smoke test — 2026-12-09 22:43-22:52 ET, GPU1 :18998
+
+Scope: operational usability only. No benchmark campaign, no sampling sweep, no promotion.
+Every number below came from the running server on this host; raw artifacts in `evidence/`.
+
+| test | result | evidence |
+|---|---|---|
+| Model loading | PASS. 16.61 GB weights + shared BF16 PLE + mmproj loaded, MTP draft context created against this file | journal 22:43:07 |
+| Model identity | PASS. /props alias `qwen4-35b-a3b-gsq-rco-iq3s-abliterated`, path `...Abliterated-IQ3_S...`, ftype `IQ3_S - 3.4375 bpw`, n_ctx 262144 | evidence/chat-identity.json |
+| API health | PASS. /health 200, /props, /slots, /tokenize, /apply-template all served | live |
+| Chat completion | PASS. coherent, finish=stop, 124 completion tokens, 278 tok/s decode | evidence/chat-identity.json |
+Streaming PASS: 60 data chunks, finish_reason stop, DONE seen.
+Reasoning PASS: finish stop, 473 completion tokens, reasoning channel present, no 1024 cap.
+Tool calling PASS: finish tool_calls, get_time(timezone=UTC), call id present.
+Context PASS: n_ctx 262144 configured; 61812-token request answered exactly (needle 7481-QX), finish stop.
+Token accounting PASS: /apply-template + /tokenize 45 == usage.prompt_tokens 45.
+Memory PASS: cgroup peak 12.03 GB of 20G cap, VmHWM 7.73 GB, VmSwap 200 MB, no OOM, host available 31.9 GB.
+Telemetry PASS: reality dashboard shows GPU 1 + unit + pid while loaded; catalog status unloaded when not resident.
+Recovery PASS: unload returned GPU1 to gsq-lane-gpu1-mtp002 in 52-62 s; /props alias exp-local; unit inactive, production active.
+
+Measured performance (same launch flags as production, MTP depth 2):
+- decode 242.0 tok/s (61.8K-context request), 278.2 tok/s (short), 322.1 tok/s (reasoning task)
+- prefill 7265.6 tok/s at 61812 prompt tokens; 22.9 tok/s on a 47-token prompt (fixed overhead)
+- MTP draft acceptance 0.76-0.96, mean accepted length 2.5-2.9; peak VRAM 25102 MiB of 32607
+- load 36-41 s warm, unload + production restore 52-62 s
+
+Limitations: no LoRA adapter; no ngram-mod speculative decoding (not in the production lane either);
+resident-interval interruption of the 46 h production observation on GPU1 is recorded in
+/home/joe/wt-model-storage-20261208/LANE-INTERRUPTION-20261209.md and the lane ledger.
