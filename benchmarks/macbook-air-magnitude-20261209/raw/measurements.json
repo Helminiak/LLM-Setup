@@ -1,0 +1,64 @@
+{
+  "note": "Values captured by command at the stated time; kept here because the suite JSONs do not carry every site metric.",
+  "host": {
+    "model": "Mac15,12",
+    "chip": "Apple M3",
+    "memory_bytes": 17179869184,
+    "macos": "27.2.1",
+    "build": "26B131",
+    "iogpu_wired_limit_mb": 0
+  },
+  "memory_bytes": {
+    "available_with_mlx_resident": 667631616,
+    "available_after_mlx_stopped": 8780136448,
+    "magnitude_device_budget": 6730579921,
+    "source": "magnitude hardware --json (hw.json) and ~/.magnitude/logs/inference.log ledger line"
+  },
+  "footprint_mb": {
+    "mlx_server_at_32k": 6619,
+    "mlx_metal_iaccelerator": 6273,
+    "magnitude_arm_a_9b": 5847,
+    "magnitude_arm_b_qwen4": 7524,
+    "source": "/usr/bin/footprint -p <pid>"
+  },
+  "disk": {
+    "free_before_arm_a_gib": 50.9,
+    "free_after_arm_a_install_gib": 50,
+    "free_after_arm_b_download_gib": 14,
+    "free_after_arm_b_deleted_gib": 55,
+    "source": "magnitude hardware --json (bytes) and df -h /System/Volumes/Data (GiB)"
+  },
+  "arm_b_first_request": {
+    "wall_s": 99,
+    "ttft_s": 2.541,
+    "prompt_tokens": 25,
+    "completion_tokens": 2,
+    "decode_tps": 5.93,
+    "source": "curl timings block, 22:30 ET"
+  },
+  "reasoning_probes": [
+    {"effort": "none", "max_tokens": 512, "completion_tokens": 5, "wall_s": 0.94, "content": "9 sheep remain."},
+    {"effort": "high", "max_tokens": 512, "completion_tokens": 310, "wall_s": 21.56, "content": "9 sheep remain."},
+    {"effort": "high", "max_tokens": 64, "completion_tokens": 64, "wall_s": 4.94, "content": ""}
+  ],
+  "drafter_samples_16_tokens": {
+    "dflash2_forced": [4.90, 3.67, 3.85, 4.10, 3.91, 3.94],
+    "none": [6.48, 6.28, 6.28, 6.50, 6.66, 6.37],
+    "planner": {"drafterWithheld": true, "reason": "NotFasterOnThisMachine"},
+    "source": "showB2.json and probe.py"
+  },
+  "context_64k_pressure": {
+    "free_pages_bytes_after": 78000000,
+    "ledger_admission_refused": true,
+    "cache_released_bytes": 792723456,
+    "swap_used_gb": 2.66,
+    "source": "~/.magnitude/logs/inference.log and mem() sample"
+  },
+  "sustained_600s": {
+    "iterations": 38,
+    "first_walls_s": [11.45, 11.31, 10.89],
+    "last_walls_s": [17.99, 18.14, 17.95],
+    "rss_mb_first_last": [5652, 5778],
+    "therm_warnings": "none recorded before or after"
+  }
+}

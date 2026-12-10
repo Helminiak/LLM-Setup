@@ -13,9 +13,10 @@ Hermes engineering tasks, and is **faster on long prompts** but **~30 % slower o
 | metric | MLX baseline | Magnitude 0.3.24 | winner |
 |---|---|---|---|
 | decode, short output | 31.1–31.5 tok/s | 20.1–23.8 tok/s | MLX |
-| prefill @ 2.5 k prompt | 121 tok/s | 204 tok/s | Magnitude |
-| prefill @ 19.7 k prompt | 105 tok/s | 198 tok/s | Magnitude |
-| prefill @ 39.4 k prompt | 99 tok/s | 118 tok/s | Magnitude |
+| prefill @ 2.5 k prompt | 149 tok/s (cooled) | 204 tok/s | Magnitude 1.4× |
+| prefill @ 9.8 k prompt | 136 tok/s (cooled) | 150 tok/s | Magnitude 1.1× |
+| prefill @ 19.7 k prompt | 107 tok/s (cooled) | 198 tok/s | Magnitude 1.9× |
+| prefill @ 39.4 k prompt | 99 tok/s | 118 tok/s | Magnitude 1.2× |
 | usable context verified | 32 k and 64 k | 64 k (32 k/64 k needles) | tie |
 | 5-case semantic | 4/5 | 4/5 (same case fails) | tie |
 | coding task (executed tests) | pass | pass | tie |
@@ -49,9 +50,10 @@ Recorded before any Magnitude install, and restored after Arm A with byte-identi
   state left by a 32 k-token request. Owner reference of 5.66 GB is consistent with the model plus a
   4 k KV state; the extra ~0.8 GB is KV growth at 32 k.
 - **Measured throughput:** 31.1–31.5 decode tok/s (short outputs, warm cache); warm TTFT 0.117 s;
-  prefill 121 tok/s @ 2.5 k, 125 @ 5.0 k, 113 @ 9.8 k, 105 @ 19.7 k, 99 @ 39.4 k.
-- **Swap:** 1.72 GB used before the 32 k run → 3.57 GB after; compressor held 6.1 GB of pages. No
-  pageouts proportional to the prompt (34.8 k pageouts total).
+  prefill 149 tok/s @ 2.5 k, 152 @ 5.0 k, 136 @ 9.8 k, 107 @ 19.7 k (cooled, section 5.1), 99 @ 39.4 k.
+- **Swap and compressor (cumulative counters at the edges of that first suite):** swap used 1.72 GB
+  before the 32 k request and 3.57 GB after; the compressor held 6.1 GB of pages at the end. Machine-wide
+  pageouts totalled 34.8 k and did not scale with the prompt.
 
 The owner-supplied reference (≈19.3 tok/s, 5/5 semantic, 5.66 GB, 4096 KV limit, thinking disabled)
 does not exist as an on-disk receipt on either host. Hindsight (2026-12-09) records “3.12.16 + mlx
@@ -153,9 +155,28 @@ Throughput (fixed ~1 k-token prompt, 17-token answers, temperature 0):
 | 2 (cached) | 31.34 | 20.11 | 0.117 s | 0.109 s |
 | 3 | 31.48 | 23.81 | 0.116 s | **4.348 s** |
 
-Magnitude's third rep re-prefilled the prompt: its prompt cache did not survive two intervening
-requests, while MLX kept it. For an agent loop this is the difference between a 0.1 s and a 4.3 s
-turn start.
+Magnitude's third rep re-prefilled the prompt (4.348 s TTFT) even though no request intervened between
+the three reps — the cache was evicted rather than displaced by another conversation. For an agent loop
+this is the difference between a 0.1 s and a 4.3 s turn start.
+
+Method notes, so the two MLX files cannot be mistaken for cherry-picking: the first MLX suite
+(`mlx-baseline.json`) used a 256-token code budget and a grader that compared tuples to lists, so its
+coding probe failed on response shape; it was re-run with a 512-token budget and a type-normalising
+grader (`mlx-baseline-2.json`), which is the MLX arm used for every comparison here. That first suite's
+first probe was also contaminated by Magnitude's background model measurement, and its context rungs
+ran while that measurement was still active. Only `mlx-baseline-2.json` is used for timing, and its
+prefill numbers are themselves affected by heat (section 5.1).
+
+### 5.1 Thermal state changed the MLX prefill baseline
+
+The MLX numbers in `mlx-baseline-2.json` (121/125/114 tok/s at 2.5/5/9.8 k) were taken immediately after
+the first full suite, on a hot chassis. A re-measurement after ~10 minutes idle (`ctxMlx-cool.log`, added
+to `raw/`) gives **149/152/136 tok/s** at the same rungs — 20–25 % higher, and matching the first suite's
+150/153/150. The verdict table and section 6 use the cooled numbers. At 32 k both MLX runs agree
+(105 vs 107 tok/s), so MLX's 32 k prefill weakness is context-length scaling, not heat. Any prefill
+comparison on this host has to state the thermal state; this is the same effect section 7 measures
+under sustained load.
+
 ## 6. Context and reasoning qualification
 
 Progressive ladder with a needle at 50 % depth and an exact-code answer check. “target” is the
@@ -163,14 +184,16 @@ requested rung; “prompt tok” is what the server actually received.
 
 | rung | prompt tok | MLX result | MLX wall (prefill t/s) | Magnitude result | Magnitude wall (prefill t/s) |
 |---|---|---|---|---|---|
-| 4 k | 2,504 | pass | 20.7 s (121) | pass | 12.3 s (204) |
-| 8 k | 4,952 | pass | 39.6 s (125) | pass | 27.7 s (179) |
-| 16 k | 9,848 | pass | 86.8 s (113) | pass | 65.6 s (150) |
-| 32 k | 19,712 | pass | 187.3 s (105) | pass | 99.5 s (198) |
+| 4 k | 2,504 | pass | 16.8 s (149) | pass | 12.3 s (204) |
+| 8 k | 4,952 | pass | 32.6 s (152) | pass | 27.7 s (179) |
+| 16 k | 9,848 | pass | 72.4 s (136) | pass | 65.6 s (150) |
+| 32 k | 19,712 | pass | 184.9 s (107) | pass | 99.5 s (198) |
 | 64 k | 39,368 | pass | 398.1 s (99) | pass | 332.1 s (118) |
 
-Both engines have real, verified 64 k retrieval on this 16 GB host. Magnitude is 1.2–1.9× faster to
-prefill. 128 k and the advertised 262 k were not attempted: the 64 k rung already drove free pages to
+Both engines have real, verified retrieval at 39,368 prompt tokens (the ladder's “64 k” rung — the
+filler produces 39 k actual tokens, and the table reports the actual prompt size). The same holds for
+“32 k”, which is 19,712 tokens. Magnitude is 1.1× faster at 9.8 k and 1.9× at 19.7 k; MLX's prefill
+degrades more steeply with context, which is the one clear structural advantage Magnitude has. 128 k and the advertised 262 k were not attempted: the 64 k rung already drove free pages to
 ~78 MB and produced one ledger admission refusal followed by a 792 MB cache release in
 `~/.magnitude/logs/inference.log`; the owner's stop condition is host responsiveness, not maximum
 advertised context. Swap stayed flat at 2.66 GB through the 64 k Magnitude request.
@@ -200,11 +223,11 @@ for calls budgeted at ≥1,024 completion tokens.
 | last 3 iterations | 17.99 s, 18.14 s, 17.95 s |
 | median over all 38 | 17.06 s |
 
-Throughput fell **~59 %** and stayed there. `pmset -g therm` reported no thermal or performance
-warning level either before or after the run, so the degradation is the sustained steady state, not a
-firmware throttle event; short bursts overstate this host's capacity by roughly 1.6×. Inference worker
-RSS moved only 5,652 → 5,778 MB and swap stayed at ~2.0 GB, so this is compute/thermal, not memory
-growth.
+Throughput fell to about **63 % of its first-minute value** (wall time rose ~59 %) and stayed there.
+`pmset -g therm` reported no thermal or performance warning level either before or after the run, so the
+degradation is the sustained steady state, not a firmware throttle event; short bursts overstate this
+host's capacity. Inference worker RSS moved only 5,652 → 5,778 MB and swap stayed at ~2.0 GB, so this is
+compute/thermal, not memory growth.
 
 Caveat: per-iteration completion-token counts were not recorded, so the wall-time series could carry
 some output-length variance. The prompt, temperature and cap were fixed; the first-to-last delta is far
@@ -309,23 +332,25 @@ The planner's 3.6 t/s estimate was pessimistic by ~1.9×; disk streaming on this
 
 ### 9.4 Drafter, measured both ways
 
-`magnitude models drafter <id> auto` after a CLI pull answered “No drafter is known to work with
-<id>, so it runs without one”, even though the package carries DFlash2 and the model card says
-Magnitude pairs it automatically. An explicit reference
-(`models drafter <id> hf:magnitudedev/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-DFlash2-BF16.gguf`) was
-accepted and named “Magnitude DFlash2 for Qwen4 35B-A3B”.
+Magnitude's own planner **withheld** the drafter for this host: `models show` carries
+`drafterWithheld: true`, `drafterWithheldReason: "NotFasterOnThisMachine"`, with `drafterChoice: Auto`.
+Asking `models drafter <id> auto` afterwards reports “No drafter is known to work with <id>, so it runs
+without one”. Forcing the packaged file as an explicit reference
+(`models drafter <id> hf:magnitudedev/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-DFlash2-BF16.gguf`) was accepted
+and named “Magnitude DFlash2 for Qwen4 35B-A3B”.
 
 Six samples each, 16-token answers, temperature 0:
 
 | drafter | decode tok/s |
 |---|---|
-| DFlash2 applied | 4.90, 3.67, 3.85, 4.10, 3.91, 3.94 → mean **4.06** |
-| none | 6.48, 6.28, 6.28, 6.50, 6.66, 6.37 → mean **6.34** |
+| DFlash2 forced | 4.90, 3.67, 3.85, 4.10, 3.91, 3.94 → mean **4.06** |
+| none | 6.48, 6.28, 6.28, 6.50, 6.66, 6.37 → mean **6.43** |
 
-Speculation costs **36 %** on this host. Decode is SSD-streaming-bound, so verifying up to eight
-proposals per step costs more than the accepted drafts save. The qualified Arm B configuration is
-therefore **without the drafter**. This also means the 6.8 t/s result in 9.3 was already the
-no-drafter number; the “auto” state had silently run without speculation.
+Speculation costs **37 %** on this host, matching the planner's own verdict. Decode is
+SSD-streaming-bound, so verifying up to eight proposals per step costs more than the accepted drafts
+save. The qualified Arm B configuration is therefore **without the drafter**. This also means the
+6.67–6.84 t/s in 9.3 was already the no-drafter number (29-token answers); the 6.28–6.50 t/s above are
+the same configuration with 16-token answers, and the difference is answer-length sampling noise.
 
 ### 9.5 Engineering usefulness
 
@@ -352,15 +377,16 @@ default engine, and do not deploy Qwen4-35B-A3B as an interactive worker.**
    and a smaller footprint (5.85 vs 6.62 GB). Start with `magnitude serve`, point the isolated profile at
    `http://127.0.0.1:10100/inference/v1`, and stop it before starting MLX — with the MLX server resident
    only 0.62 GB is available, so the two cannot coexist.
-3. **Qwen4-35B-A3B is a qualified batch worker only.** 53 % better semantic probes (5/5 vs 4/5), 6.3
-   tok/s, 3.3 accepted tasks/hour, 45.6 GB of disk, 15 GB free while running. It is suitable for
-   overnight or background work where an 18-minute task is acceptable; it is not suitable for agent
-   loops. Run it without the DFlash2 drafter on this host.
+3. **Qwen4-35B-A3B is a qualified batch worker only.** One more correct answer than the 9B arms on the
+   five fixed probes (5/5 vs 4/5), 6.3 tok/s, 3.3 accepted tasks/hour, 45.6 GB of disk, 15 GB free
+   while running. It is suitable for overnight or background work where an 18-minute task is acceptable;
+   it is not suitable for agent loops. Run it without the DFlash2 drafter on this host.
 4. **Reasoning policy.** `reasoning_effort: none` for every bounded agent turn on both engines.
    `high` only with `max_tokens ≥ 1024`; at 64 tokens it returns empty content. Magnitude does not fix
    the thinking-budget trap, it only makes it switchable.
-5. **Do not treat burst numbers as capacity.** The Air throttles to ~11–13 tok/s sustained from a
-   ~20 tok/s burst; sustained numbers in this report are the honest ones.
+5. **Do not treat burst numbers as capacity.** With a fixed prompt and cap, wall time per request rose
+   from 11.3 s to 18.0 s over ten minutes of continuous work and stayed there. Short probes overstate this
+   host; the sustained series in section 7 is the honest capacity signal.
 
 Rollback / restore: `scripts/restart_mlx.sh` reproduces the MLX argv exactly; `magnitude serve` is
 started by hand and is not registered at boot. At the end of this session the host was returned to the
