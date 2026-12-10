@@ -48,12 +48,13 @@ What actually happened:
 
 | run | observation | preserved receipt |
 |---|---|---|
-| MLX, run 1 | at 3 min 48 s the tree held only the `step_27.py` fix and both tests passed; the wrapper then ended `completed:false, failed:true, "Connection error"` after 8 calls, 101,607 input / 5,884 output tokens | none — the fixture was reset before the next run |
+| MLX, run 1 | at 3 min 48 s the tree held only the `step_27.py` fix and both tests passed; the wrapper then ended `completed:false, failed:true, "Connection error"` after 8 calls, 101,607 input / 5,884 output tokens | `ctx-mlx.json` (the failure). The fix, passing tests and 3m48s are session observations, not receipted |
 | MLX, repeat | aborted at 12 min 26 s, no diff, host carrying 4.8 GB of swap left by the Magnitude attempt | n/a |
-| Magnitude | stopped at 19 min 51 s, no diff, no output; swap had risen to 3.95 GB | log empty |
+| Magnitude | stopped at 19 min 51 s, no diff, no output; swap had risen to 3.95 GB | none; `ctx-mag.log` is empty, so the timings and swap are session observations |
 
-**Conclusion: no accepted long-context engineering comparison exists.** The MLX run solved the task but
-its receipt was lost to the reset, and the repeat was invalid because the host was out of memory
+**Conclusion: no accepted long-context engineering comparison exists.** The MLX run solved the task, but
+only its failure receipt survives and the fixture reset destroyed the diff; the repeat was invalid
+because the host was out of memory
 (6.1 GB swap file, 4.8 GB in use, model RSS down to 3.6 GB from 5.4 GB). The Magnitude run produced no
 artifact. The retrieval ladder from the merged qualification remains the only long-context evidence.
 
