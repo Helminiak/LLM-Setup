@@ -382,6 +382,14 @@ def slot_state(slot):
     return slot.get("id"), phase, task, count
 
 
+def slot_measurement_incomplete(slot):
+    if not isinstance(slot, dict):
+        return True
+    sid, phase, task, count = slot_state(slot)
+    return phase is None or (phase == "generating" and
+                             (sid is None or task is None or type(count) is not int))
+
+
 def phases(slots, previous, now):
     if not isinstance(slots, list) or not slots:
         return "unavailable", None, {}
@@ -611,8 +619,8 @@ def publish(host, sample, oldest=None):
                 delta = None
             if row["state"] == "idle":
                 rate = 0.0
-            slot_partial = isinstance(slots, list) and (not slots or any(
-                not isinstance(slot, dict) or slot_state(slot)[1] is None for slot in slots))
+            slot_partial = isinstance(slots, list) and (
+                not slots or any(slot_measurement_incomplete(slot) for slot in slots))
             active_requests = (sum(slot_state(slot)[1] in ("prefill", "generating") for slot in slots)
                                if isinstance(slots, list) and not slot_partial else None)
             if slot_partial:

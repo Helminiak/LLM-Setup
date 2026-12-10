@@ -430,6 +430,15 @@ class CandidateTests(unittest.TestCase):
             self.assertIsNone(sample["tps"])
             self.assertIsNone(sample["output_delta"])
             self.assertIsNone(sample["active_requests"])
+            row["slots"][1] = {"id": 1, "state": "decoding", "request_id": 8}
+            with patch.object(reality.time, "time", return_value=101), patch.object(
+                reality.time, "monotonic", return_value=101
+            ):
+                reality.publish("5090fe", ("online", [row], []))
+            model = reality.SNAPSHOTS["5090fe"]["models"][0]
+            self.assertTrue(model["slot_partial"])
+            self.assertIsNone(model["rate"])
+            self.assertIsNone(reality.STORE.history(101, 102)[0]["output_delta"])
         finally:
             reality.STORE.close()
             reality.STORE = old_store
