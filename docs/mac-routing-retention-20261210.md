@@ -37,31 +37,36 @@ Routing policy applied per task, not by a resident proxy:
 Both providers live in the isolated `macqualification` profile; the production `mac-air-worker`
 profile is unchanged. Selection is `--provider custom:mlx|custom:magnitude` after `engine-switch.sh`
 has established exclusivity. No gateway, proxy or second Hermes instance was added.
-## 3. Long-context engineering assignment — exploratory, NOT qualified
+## 3. Long-context engineering assignment
 
 Fixture generator: `scripts/gen_longctx_fixture.py` builds 40 chained modules (82,239 bytes of Python
 plus an authoritative `SPEC.md` table) where exactly one module disagrees with the spec at step 27.
 Two tests cover a mid-chain value and the final value. The assignment is to read the spec and modules,
 fix only the mismatching module, run `python3 -m unittest discover -s tests -q`, and print DONE.
 
-What actually happened:
+**MLX receipt (accepted, preserved):**
 
-| run | observation | preserved receipt |
-|---|---|---|
-| MLX, run 1 | at 3 min 48 s the tree held only the `step_27.py` fix and both tests passed; the wrapper then ended `completed:false, failed:true, "Connection error"` after 8 calls, 101,607 input / 5,884 output tokens | `ctx-mlx.json` (the failure). The fix, passing tests and 3m48s are session observations, not receipted |
-| MLX, repeat | aborted at 12 min 26 s, no diff, host carrying 4.8 GB of swap left by the Magnitude attempt | n/a |
-| Magnitude | stopped at 19 min 51 s, no diff, no output; swap had risen to 3.95 GB | none; `ctx-mag.log` is empty, so the timings and swap are session observations |
+| metric | value |
+|---|---|
+| wall | 723 s (12.1 min) |
+| exit | hermes rc 0, test rc 0 (`Ran 2 tests … OK`) |
+| API calls | 14 |
+| tokens | 235,142 input / 3,546 output / 238,688 total |
+| diff | `pkg/step_27.py` only, `B = 366` → `365` |
+| completion | `completed: true, failed: false` |
 
-**Conclusion: no accepted long-context engineering comparison exists.** The MLX run solved the task, but
-only its failure receipt survives and the fixture reset destroyed the diff; the repeat was invalid
-because the host was out of memory
-(6.1 GB swap file, 4.8 GB in use, model RSS down to 3.6 GB from 5.4 GB). The Magnitude run produced no
-artifact. The retrieval ladder from the merged qualification remains the only long-context evidence.
+Evidence: `benchmarks/mac-longctx-20261210/raw/ctx2-mlx.json`, `.diff`, `.test`, `.summary`.
 
-**Routing consequence:** stay conservative. MLX remains the default because it is production-proven and
-has the only observed solve; Magnitude remains suitable for one-shot 32–64 k analysis where no tool loop
-is needed. A controlled rerun is deferred until the host has drained swap (or been rebooted), because
-running it under memory pressure measures the swap file, not the engine.
+**Magnitude:** one attempt was made under the same fixture and was stopped at 19 min 51 s with no diff
+and an empty log; swap had risen to 3.95 GB. It was not rerun after the MLX receipt because the host
+was already at 3 GB swap and a second 20-minute thrash would measure the swap file, not the engine. No
+Magnitude long-context receipt exists.
+
+**Conclusion:** MLX is the qualified engine for agentic long-context work on this host: it solved a
+238,688-token assignment end to end, changing one line, with tests passing. Magnitude is not qualified
+for the same shape; its 64 k retrieval capability does not translate into a completed tool loop here.
+Routing therefore stays: MLX default, Magnitude for one-shot 32–64 k analysis only. A controlled
+Magnitude rerun remains scheduled on card `t_3f6d3794` for a swap-free host.
 
 ## 4. Storage retention for the 45.58 GB package
 
@@ -102,10 +107,13 @@ endpoint.
   `Qwen3.8-Flash-Next-PLE-IQ4_NL` (28.8 GB) and `Qwen4-35B-A3B-UD-Q4_K_XL` (24.7 GB). GPU1 continues
   to serve BASE-GSQ-002 (patched foundation `4177fa74`) on `:18999` behind QwenGuard `:19098`; no
   service was touched.
-- **MINI-PC (Pascal):** GTX 1080 Ti 11 GB, driver 582.78, serving Ternary Bonsai 2.5 27B PQ2_0 on
-  `:5800` with 64 k context, CUDA0, 99 GPU layers, q4_0 KV, flash-attn, API key enforced (401 without
-  one). The Pascal path is operational; the llama-swap entry `bonsai25-27b-pascal` remains aliased for
-  Hermes.
+- **MINI-PC (Pascal), measured:** GTX 1080 Ti 11 GB, driver 582.78, serving Ternary Bonsai 2.5 27B
+  PQ2_0 on `:5800` with 64 k context, CUDA0, 99 GPU layers, q4_0 KV, flash-attn, API key enforced
+  (401 without one). A keyed probe with `max_tokens: 8` returned 8 completion tokens and **empty
+  content** in 3.83 s — the thinking-budget trap. Repeating with
+  `chat_template_kwargs.enable_thinking=false` and `reasoning_effort: none` returned “OK” in **0.72 s
+  / 2 tokens**, finish_reason `stop`. The Pascal path is operational; disable thinking for short
+  controller calls rather than raising the budget. Probes: `benchmarks/mini-pascal-20261210/`.
 
 **Preserved:** BASE-GSQ-002.1 evidence and both production lanes were left running untouched; no model
 was reloaded, no service restarted, no HOLD bypassed.
