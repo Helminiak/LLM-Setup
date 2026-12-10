@@ -22,6 +22,10 @@ TAKES = {"-m": "model", "--model": "model", "--ple": "ple", "--shard": "ple",
          "--mmproj": "mmproj", "-a": "alias", "--alias": "alias", "--port": "port"}
 ADAPTER_PREFIX = "--lora"
 
+def is_adapter_flag(tok):
+    """llama.cpp accepts --lora_scaled as --lora-scaled, so normalise before comparing."""
+    return tok.replace("_", "-").startswith(ADAPTER_PREFIX) if tok.startswith("-") else False
+
 def execstart_value(path):
     """Return the raw ExecStart value, joining systemd line continuations."""
     lines = path.read_text().splitlines()
@@ -43,14 +47,34 @@ def execstart_value(path):
     return "".join(parts)
 
 
+def _escape(value, i):
+    """Decode one systemd escape starting at value[i] == '\\'. Returns (chars, next_index)."""
+    table = {"a": "\a", "b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t", "v": "\v", "\\": "\\", '"': '"', "'": "'"}
+    nxt = value[i + 1] if i + 1 < len(value) else ""
+    if nxt in table:
+        return table[nxt], i + 2
+    if nxt == "x":
+        hexd = value[i + 2:i + 4]
+        if len(hexd) == 2 and all(c in "0123456789abcdefABCDEF" for c in hexd):
+            return chr(int(hexd, 16)), i + 4
+        raise SystemExit("malformed \\x escape in parent ExecStart")
+    if nxt and nxt in "01234567":
+        octd = ""
+        j = i + 1
+        while j < len(value) and len(octd) < 3 and value[j] in "01234567":
+            octd += value[j]; j += 1
+        return chr(int(octd, 8)), j
+    raise SystemExit("unsupported escape \\%s in parent ExecStart" % nxt)
+
+
 def tokenize(value):
-    """systemd-style split: whitespace separates, '..' literal, ".." with backslash escapes."""
+    """systemd-style split: whitespace separates, '..' literal, ".." with escapes, \\NNN/\\xNN."""
     toks, cur, i, quoted = [], [], 0, None
     while i < len(value):
         c = value[i]
+        if c == "\\":
+            ch, i = _escape(value, i); cur.append(ch); continue
         if quoted:
-            if c == "\\" and quoted == '"' and i + 1 < len(value):
-                cur.append(value[i + 1]); i += 2; continue
             if c == quoted:
                 quoted = None; i += 1; continue
             cur.append(c); i += 1; continue
@@ -59,20 +83,20 @@ def tokenize(value):
             i += 1; continue
         if c in "\"'":
             quoted = c; i += 1; continue
-        if c == "\\" and i + 1 < len(value):
-            cur.append(value[i + 1]); i += 2; continue
         cur.append(c); i += 1
     if quoted:
         raise SystemExit("unterminated quote in parent ExecStart")
     if cur: toks.append("".join(cur))
     return toks
 
+
 def transform(argv):
     out, i = [], 0
     while i < len(argv):
         a = argv[i]
-        if a == ADAPTER_PREFIX or a.startswith(ADAPTER_PREFIX + "-"):
-            i += 2 if (a in ("--lora", "--lora-scaled") and i + 1 < len(argv)) else 1
+        if is_adapter_flag(a):
+            # every adapter flag takes a value; drop it too (unless the next token is another flag)
+            i += 2 if (i + 1 < len(argv) and not argv[i + 1].startswith("-")) else 1
             continue
         if a in TAKES and i + 1 < len(argv):
             out += [a, REPL[TAKES[a]]]; i += 2; continue
@@ -80,7 +104,7 @@ def transform(argv):
     return out
 
 def invariants(argv):
-    bad = [t for t in argv if t == ADAPTER_PREFIX or t.startswith(ADAPTER_PREFIX + "-")]
+    bad = [t for t in argv if is_adapter_flag(t)]
     if bad:
         raise SystemExit("adapter flag survived rendering: %s" % bad)
     mflag = "-m" if "-m" in argv else ("--model" if "--model" in argv else None)

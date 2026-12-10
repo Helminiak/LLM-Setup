@@ -16,13 +16,13 @@ Context PASS: n_ctx 262144 configured; 61812-token request answered exactly (nee
 Token accounting PASS: /apply-template + /tokenize 45 == usage.prompt_tokens 45.
 Memory PASS: cgroup peak 12.03 GB of 20G cap, VmHWM 7.73 GB, VmSwap 200 MB, no OOM, host available 31.9 GB.
 Telemetry PASS: reality dashboard shows GPU 1 + unit + pid while loaded; catalog status unloaded when not resident.
-Recovery PASS: unload returned GPU1 to gsq-lane-gpu1-mtp002. Measured restores, each from evidence/: 49.2 s and 51 s after the fix, 42 s of that to production health; one earlier 230.4 s run before the fix (90 s health wait was shorter than a 262144-ctx cold load). /props alias exp-local; unit inactive, production active.
+Recovery PASS: unload returned GPU1 to gsq-lane-gpu1-mtp002. Measured restores: 49.2 s and 230.4 s are the committed receipts in evidence/ (the 230.4 s run predates the fix, when the 90 s health wait was shorter than a 262144-ctx cold load); a 51 s restore and a 55 s restore after the fix were observed in the unit journal, not captured as receipts. /props alias exp-local; unit inactive, production active.
 
 Measured performance (same launch flags as production, MTP depth 2):
 - decode 163.9 tok/s at 61,812 prompt tokens (committed receipt), 276-278 tok/s on short prompts, 322.1 tok/s on the reasoning task. An earlier uncommitted long-context run measured 242.0 tok/s on a different prompt; it is not used as the claim.
-- prefill 7265.6 tok/s at 61812 prompt tokens; 22.9 tok/s on a 47-token prompt (fixed overhead)
+- prefill 7452.5 tok/s at 61,812 prompt tokens (committed receipt); an earlier run of the same probe measured 7265.6; 22.9 tok/s on a 47-token prompt (fixed overhead)
 - MTP draft acceptance 0.76-0.96, mean accepted length 2.5-2.9; peak VRAM 25102 MiB of 32607
-- load 36-48 s warm (47.5 s and 60.2 s on the later :18996 runs), unload + production restore 49-51 s after the fix
+- load 36-48 s warm (47.5 s and 60.2 s on the later :18996 runs); production restore after the fix: 42 s to health in the first fixed run, 51 s and 55 s total in the journal
 
 Limitations: no LoRA adapter; no ngram-mod speculative decoding (not in the production lane either);
 resident-interval interruption of the 46 h production observation on GPU1 is recorded in

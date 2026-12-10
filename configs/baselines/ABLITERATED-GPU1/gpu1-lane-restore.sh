@@ -49,19 +49,21 @@ rm -f "$CLAIM"
 # 2) Restore production, with retries. ExecStopPost is the last hook, so a failed start must
 # leave a loud marker rather than a silent empty lane.
 ok=0
-# Hard wall-clock budget for the whole restore. It must stay well inside the unit's
-# TimeoutStopSec (900 s): 420 s of restore plus the lock wait (120 s) and VRAM wait (90 s)
-# still leaves headroom, and nothing here can run unbounded on a slow or hung production load.
-DEADLINE=$(( $(date +%s) + 420 ))
+# Two independent attempts, each with its own budget, inside an overall wall clock that stays
+# well clear of the unit's TimeoutStopSec (900 s): 2x180 s of attempts + 120 s lock + 90 s VRAM
+# = 570 s worst case. Every systemctl call is itself bounded, so a hung start cannot eat the
+# second attempt.
+OVERALL=$(( $(date +%s) + 450 ))
 for attempt in 1 2; do
-  [ "$(date +%s)" -lt "$DEADLINE" ] || break
+  [ "$(date +%s)" -lt "$OVERALL" ] || break
   if [ "$(systemctl --user is-active "$PROD_UNIT" 2>/dev/null)" != active ]; then
     log "starting $PROD_UNIT (attempt $attempt)"
-    systemctl --user start "$PROD_UNIT" 2>/dev/null || true
+    timeout 60 systemctl --user start "$PROD_UNIT" 2>/dev/null || true
   fi
-  while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+  ATTEMPT_END=$(( $(date +%s) + 180 ))
+  while [ "$(date +%s)" -lt "$ATTEMPT_END" ] && [ "$(date +%s)" -lt "$OVERALL" ]; do
     if curl -sf -m 2 "http://127.0.0.1:${PROD_PORT}/health" >/dev/null 2>&1; then
-      ok=1; log "production lane $PROD_UNIT healthy (attempt $attempt, $(( DEADLINE - $(date +%s) )) s of budget left)"; break
+      ok=1; log "production lane $PROD_UNIT healthy (attempt $attempt)"; break
     fi
     sleep 2
   done
