@@ -1034,8 +1034,10 @@ Python 3.12.16, `:10240`, `--max-tokens 4096 --temp 0 --prompt-cache-size 4 --ch
 {"enable_thinking": false}`. It was stopped for each comparison and restored with byte-identical argv.
 
 Arm A (dense 9B, `Qwen3.8-9B-Q4_K_M`, file sha256 `df13d660…`, rev `760121cd…`, reasoning none):
-decode 20.1–23.8 t/s vs MLX 31.1–31.5; prefill 204/179/150/198/118 t/s at 2.5/5/9.8/19.7/39.4 k
-tokens vs MLX 149/152/136/107 cooled (121/125/113/105 hot); verified retrieval at 39,368 prompt tokens on both; 4/5 semantic on both with the same
+decode 20.1–23.8 t/s vs MLX 31.1–31.5; verified retrieval at 39,368 prompt tokens on both; prefill
+NOT QUALIFIED as a speed comparison (shared-prefix ladder, cache reuse unrecorded): Magnitude
+204/179/150/198/118 t/s and MLX 149/152/136/107/99 t/s at 2.5/5/9.8/19.7/39.4 k tokens, MLX cooled at
+the first four rungs and hot at 39.4 k; 4/5 semantic on both with the same
 failure (character reversal); coding and JSON probes pass on both; 3/3 Hermes engineering tasks accepted,
 52.7 accepted tasks/h vs MLX 68.3, 64,631 tokens/task vs 56,450; footprint 5,847 MB vs 6,619 MB.
 

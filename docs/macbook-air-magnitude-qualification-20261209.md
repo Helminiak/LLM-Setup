@@ -8,7 +8,8 @@
 ## 1. Verdict (Arm A, dense 9B)
 
 Magnitude 0.3.24 runs the same 4-bit Qwen3.8-9B lineage as the MLX worker, passes 3/3
-Hermes engineering tasks, and is **faster on long prompts** but **~30 % slower on decode**:
+Hermes engineering tasks, matches it on quality, and is **~30 % slower on decode**; its long-prompt
+speed advantage is not yet qualified:
 
 | metric | MLX baseline | Magnitude 0.3.24 | winner |
 |---|---|---|---|
@@ -373,9 +374,10 @@ default engine, and do not deploy Qwen4-35B-A3B as an interactive worker.**
    engineering tasks/hour, 31 vs 21 decode tok/s, and identical outputs across the three repeated runs.
    It is already the baseline other work depends on.
 2. **Magnitude 0.3.24, pinned, kept as the long-context option, started on demand.** Use it when a task
-   needs 32 k–64 k of context and prefill dominates: 1.2–1.9× faster prefill at the 19.7 k and 39.4 k
-   rungs of the shared-prefix ladder (retrieval probe, not a cache-controlled benchmark), and a smaller
-   footprint (5.85 vs 6.62 GB). Start with `magnitude serve`, point the isolated profile at
+   needs 32 k–64 k of context: both engines retrieved correctly at 39,368 prompt tokens, and the
+   shared-prefix ladder suggests a prefill advantage at the larger rungs, but that is a retrieval probe,
+   not a cache-controlled benchmark — treat speed as provisional until the engineering assignment. Its
+   footprint is smaller (5.85 vs 6.62 GB). Start with `magnitude serve`, point the isolated profile at
    `http://127.0.0.1:10100/inference/v1`, and stop it before starting MLX — with the MLX server resident
    only 0.67 GB (0.62 GiB) is available, so the two cannot coexist.
 3. **Qwen4-35B-A3B is a qualified batch worker only.** One more correct answer than the 9B arms on the
