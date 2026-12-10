@@ -404,6 +404,19 @@ Magnitude release, the Qwen4-35B package, the Arm A GGUF and the MLX baseline, a
 (`frontier_watch.py`, 07:05 America/New_York) prints only upstream changes. Nothing is re-downloaded or
 re-qualified without a material revision change.
 
+## Independent review
+
+Claude Code (2.1.341, local subscription) reviewed the report against `raw/` at commit `52aac0c` and
+`f82cb33` and found: a mis-stated throughput drop (wall +59 % vs tok/s −37 %), a wrong no-drafter mean
+(6.43), an unsupported "53 %" semantic comparison, a rep-3 cache claim that implied intervening
+requests, an omitted first-run coding failure, a drafter description that did not match
+`drafterWithheldReason: NotFasterOnThisMachine`, mixed 6.3/6.8 tok/s figures, "64 k" labels that were
+39,368 actual tokens, a thermal confound in the MLX prefill baseline, and unit/range errors. All were
+corrected; the cooled MLX prefill re-measurement (`ctxMlx-cool.log`) was added in response.
+
+Codex CLI was unavailable for this review: the configured model `gpt-6.2-sol` is not in the
+ChatGPT-account catalog (`model_not_found`). No paid API fallback was used.
+
 ## Appendix — reproduction
 
 Scripts in `benchmarks/macbook-air-magnitude-20261209/scripts/`:
