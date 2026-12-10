@@ -611,10 +611,15 @@ def publish(host, sample, oldest=None):
                 delta = None
             if row["state"] == "idle":
                 rate = 0.0
-            slot_partial = isinstance(slots, list) and any(
-                not isinstance(slot, dict) or slot_state(slot)[1] is None for slot in slots)
+            slot_partial = isinstance(slots, list) and (not slots or any(
+                not isinstance(slot, dict) or slot_state(slot)[1] is None for slot in slots))
             active_requests = (sum(slot_state(slot)[1] in ("prefill", "generating") for slot in slots)
                                if isinstance(slots, list) and not slot_partial else None)
+            if slot_partial:
+                # A known slot cannot establish the complete lane's rate or
+                # accepted token delta while another slot is unmeasured.
+                rate, delta = None, None
+                counters[identity] = {}
             row["slot_partial"] = slot_partial
             row["rate_label"] = rate_label(rate, row["state"])
             row["telemetry_at"] = sample_wall

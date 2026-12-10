@@ -409,6 +409,32 @@ class CandidateTests(unittest.TestCase):
             reality.REQUESTS = old_requests
             reality.SNAPSHOTS.clear()
 
+    def test_partial_slots_do_not_claim_complete_rate_or_request_count(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            row = {"id": "session", "model": "model", "allocation": "GPU 0", "state": None,
+                   "slots": [{"id": 0, "state": "decoding", "request_id": 7, "generated": 12},
+                             {"id": 1, "state": "unknown"}]}
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                reality.publish("5090fe", ("online", [row], []))
+            model = reality.SNAPSHOTS["5090fe"]["models"][0]
+            self.assertEqual(model["state"], "generating")
+            self.assertTrue(model["slot_partial"])
+            self.assertIsNone(model["rate"])
+            self.assertIsNone(model["active_requests"])
+            sample = reality.STORE.history(99, 101)[0]
+            self.assertIsNone(sample["tps"])
+            self.assertIsNone(sample["output_delta"])
+            self.assertIsNone(sample["active_requests"])
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
     def test_persistent_store_survives_new_connection_and_idle(self):
         with tempfile.TemporaryDirectory() as directory:
             db = pathlib.Path(directory) / "fleet.sqlite"
