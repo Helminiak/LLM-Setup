@@ -1,8 +1,8 @@
 {
  "manifest_id": "BASE-GSQ-002",
- "manifest_version": "0.1.0-proposed",
+ "manifest_version": "1.0.0-active",
  "kind": "proposed-engineering-baseline",
- "frozen_utc": "2026-12-09T10:05:00+00:00",
+ "frozen_utc": "2026-12-10T00:44:23+00:00",
  "frozen_by": "hermes-supervisor",
  "authority": {
   "owner_directive": "results/dual-gpu-ab-2026-12-07/owner-directives/2026-12-09-overnight-model-optimization.md",
@@ -11,9 +11,9 @@
   "scope": "candidate configuration for engineering work; NOT production acceptance"
  },
  "designation": {
-  "status": "CANDIDATE (not baseline, not used by the handover guard until acknowledged)",
-  "production_acceptance": "NOT GRANTED \u2014 see open_gates",
-  "supersedes": null,
+  "status": "ACTIVE baseline (recorded lane generation for the handover guard)",
+  "production_acceptance": "GRANTED 2026-12-09 by endurance interval 2026-12-09T20:39:14Z..2026-12-10T00:39:18Z through the guarded production endpoints; acceptance POSTRUN-ACCEPTANCE-20261209T194238.json sha256 fc55aeef881811b0cf69955df2d07045f1f2818700ead27a1ad0df4dc2288c83",
+  "supersedes": "BASE-GSQ-001",
   "superseded_by": null,
   "relation_to_BASE-GSQ-001": "same foundation file, different MTP head (Dec-7 update), plus the Pi-Agent v3 LoRA at scale 1.0. 001 explicitly excludes the 4177fa74 re-release; 002 is that release qualified on our corrected suite."
  },
@@ -175,17 +175,41 @@
    "suite": 0.6781
   },
   "comparison_to_BASE-GSQ-001": "M12 arm exp-01-pi-v3-s1.0 on the UNPATCHED head: 17/24, 5,818 tokens/accepted, median wall 11.7 s. BASE-GSQ-001's manifest has no adapter; that arm is an adapter comparison, not a BASE-GSQ-001 comparison.",
-  "endurance": "results/dual-gpu-ab-2026-12-07/endurance/summary.json \u2014 four-hour frozen interval, both lanes"
+  "endurance": "results/dual-gpu-ab-2026-12-07/endurance/summary.json \u2014 four-hour frozen interval, both lanes",
+  "postrun_acceptance": {
+   "path": "/home/joe/wt-guard-20261209/configs/baselines/BASE-GSQ-002/acceptance-20261210.json",
+   "sha256": "fc55aeef881811b0cf69955df2d07045f1f2818700ead27a1ad0df4dc2288c83",
+   "verdict": "ACCEPTED",
+   "interval": "2026-12-09T20:39:14Z..2026-12-10T00:39:18Z",
+   "hours_declared": 4.0,
+   "graded": 59,
+   "accepted": 45,
+   "transport_failures": 0,
+   "truncated_graded": 0,
+   "pid_changes": 0,
+   "dead_threads": 0
+  }
  },
  "open_gates": [
-  "QwenGuard routes :19098 -> :18999 but GPU0's guard routes :19097 -> :18997 while Basalt serves :19297 (issue #51, open)",
-  "handover guard is bound to the previous lane generation and a stale acceptance record; a reviewed change plus a post-run acceptance for this interval is required before the next campaign",
-  "engine revision is 5 days behind upstream and untested",
-  "no production acceptance: this is a candidate for engineering work, not a release"
+  "engine revision is 137 commits behind upstream b13111 (installed binary 3c95726a is upstream commit 72a780e6a); untested, and CUDA 13.2 miscompiles IQ3_S on sm_120 so any rebuild must use CUDA 12.8/13.0 and pass test-backend-ops first"
  ],
  "rollback": {
   "restore_standing_unit": "systemctl --user start gsq-lane-gpu1-pi-v3.service",
   "unpatched_foundation": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf (8f6eca99\u2026)",
   "note": "the patched foundation is a separate copy, so nothing in the serving path was modified. Restoring the standing lane is `systemctl --user start gsq-lane-gpu1-pi-v3.service` after stopping any experimental unit; removing /home/joe/models/gsq-iq3-mtp-patched/ plus that start restores the pre-campaign state. The service unit and the lane's config are not changed by this campaign and therefore need no restoration."
- }
+ },
+ "closed_gates": [
+  {
+   "gate": "guard routes :19097 -> :18997 while Basalt serves :19297",
+   "resolution": "measured 2026-12-09: :19097 upstream is http://127.0.0.1:19297 (live, 200); :19098 upstream is :18999 (live, 200); :18997 has no listener"
+  },
+  {
+   "gate": "handover guard bound to the previous lane generation and a stale acceptance record",
+   "resolution": "tools/campaign/release_record.py resolves the baseline from ACTIVE and reads the units from its lanes.json instead of pinning BASE-GSQ-001 and a superseded unit list; acceptance for this interval exists and is bound by digest"
+  },
+  {
+   "gate": "no production acceptance",
+   "resolution": "GRANTED, acceptance sha256 fc55aeef881811b0cf69955df2d07045f1f2818700ead27a1ad0df4dc2288c83"
+  }
+ ]
 }

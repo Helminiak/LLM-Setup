@@ -166,10 +166,14 @@ class BindingOnAcknowledgement(Base):
 
 class NamesAgree(unittest.TestCase):
     def test_launch_unit_is_a_guarded_lane(self):
-        gate = open(os.path.join(ROOT, "tools", "lane_gate.sh")).read()
+        # Read the ACTIVE baseline's harness, not this directory's: after an activation the
+        # gate must name a unit in the lane map the guard actually authorises, and pinning
+        # BASE-GSQ-001's script here would silently pass while the live lane went unchecked.
+        _name, active_dir, _m, _units, _ports = hg.resolve_baseline()
+        gate = open(os.path.join(active_dir, "tools", "lane_gate.sh")).read()
         unit = re.search(r"^GATE_GSQ_UNIT=(\S+)$", gate, re.M).group(1)
         self.assertIn(unit + ".service", hg.LANES)
-        launch = open(os.path.join(ROOT, "launch.sh")).read()
+        launch = open(os.path.join(active_dir, "launch.sh")).read()
         self.assertIn('UNIT="$GATE_GSQ_UNIT"', launch)
         self.assertIn("guard_check", launch)
 

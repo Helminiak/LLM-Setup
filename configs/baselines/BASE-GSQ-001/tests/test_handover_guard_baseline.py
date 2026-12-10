@@ -95,10 +95,11 @@ class BaselineBinding(unittest.TestCase):
             self.hg.resolve_baseline(self.root)
 
     def test_checked_in_baseline_matches_its_lanes_file(self):
-        """The shipped guard must agree with the shipped 001 lanes.json, not with a constant."""
-        lanes = json.load(open(os.path.join(os.path.dirname(HERE), "lanes.json")))["lanes"]
-        self.assertEqual(tuple(l["unit"] for l in lanes), self.hg.LANES)
-        self.assertEqual(tuple(int(l["port"]) for l in lanes), self.hg.EXPECTED_PORTS)
+        """The guard must agree with the ACTIVE baseline's lanes.json, not with a constant."""
+        _name, active_dir, _manifest, units, ports = self.hg.resolve_baseline()
+        lanes = json.load(open(os.path.join(active_dir, "lanes.json")))["lanes"]
+        self.assertEqual(tuple(l["unit"] for l in lanes), tuple(units))
+        self.assertEqual(tuple(int(l["port"]) for l in lanes), tuple(ports))
 
 
 if __name__ == "__main__":

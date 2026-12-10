@@ -22,13 +22,48 @@ import sys
 import time
 from datetime import datetime
 
-OUTDIR = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/results"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BASELINES = os.environ.get("QGSH_BASELINES", os.path.join(REPO, "configs", "baselines"))
+OUTDIR = os.environ.get("QGSH_RESULTS", os.path.join(REPO, "results", "dual-gpu-ab-2026-12-07"))
 RECORD = "/home/joe/.local/state/qwenguard/HANDOVER.json"
 LOCK = "/home/joe/.local/state/qwenguard/qualification.lock"
-MANIFEST = "/home/joe/LLM-Setup/configs/baselines/BASE-GSQ-001/manifest.json"
-DIRECTIVES = "/home/joe/LLM-Setup/results/dual-gpu-ab-2026-12-07/owner-directives"
-DIRECTIVE_FILE = os.path.join(DIRECTIVES, "2026-12-07-continuous-engineering.md")
-QUALIFICATION_UNITS = ["qwen4-lane-gpu0-nvme.service", "gsq-iq3s-262144.service"]
+
+
+def active_baseline():
+    """The generation named by the ACTIVE pointer, not a constant in the code.
+
+    The previous version pinned BASE-GSQ-001 and listed the units of a superseded
+    lane generation, so a handover after any activation would have stopped the
+    wrong services and written a binding for a tree that no longer serves the fleet.
+    """
+    p = os.path.join(BASELINES, "ACTIVE")
+    if os.path.exists(p):
+        with open(p) as f:
+            name = f.read().strip()
+        if name:
+            return name
+    return "BASE-GSQ-001"
+
+
+ACTIVE_BASELINE = active_baseline()
+MANIFEST = os.path.join(BASELINES, ACTIVE_BASELINE, "manifest.json")
+
+
+def qualification_units():
+    """Units the active baseline says serve its lanes; empty when it records none."""
+    p = os.path.join(BASELINES, ACTIVE_BASELINE, "lanes.json")
+    if not os.path.exists(p):
+        return []
+    with open(p) as f:
+        return [lane["unit"] for lane in json.load(f).get("lanes", [])]
+
+
+DIRECTIVES = os.path.join(OUTDIR, "owner-directives")
+DIRECTIVE_FILE = os.environ.get(
+    "QGSH_DIRECTIVE",
+    os.path.join(DIRECTIVES, "2026-12-07-continuous-engineering.md"),
+)
+QUALIFICATION_UNITS = qualification_units()
 
 
 def sha256_path(p):
