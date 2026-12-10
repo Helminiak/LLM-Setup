@@ -32,7 +32,7 @@ PR #73 is a draft. Baseline repository commit `6cce61c`; deployed sidecar SHA-25
 | Durable model/request history | PARTIAL | Candidate SQLite, restart receipt, open-bucket and migration tests; full retention soak pending |
 | Fleet KPI mathematical acceptance | PARTIAL | SQL aggregation/tests; simultaneous native-receipt cross-check pending |
 | UI browser rendering | PARTIAL | Headless candidate screenshot and JS check; production screenshot pending |
-| Full regression suite | PASS | Latest run: 104 Python tests plus JS UI check |
+| Full regression suite | PASS | Latest run: 106 Python tests plus JS UI check |
 | Final monitoring overhead | PARTIAL | 20-second candidate versus production CPU/RSS sample; inference throughput comparison pending |
 | Claude final review | BLOCKED | Review of older SHA rejected merge; re-review after rework |
 | Mainline merge and production deployment | BLOCKED | Acceptance gates above |

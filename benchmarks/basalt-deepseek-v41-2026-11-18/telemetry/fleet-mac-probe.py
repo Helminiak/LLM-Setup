@@ -20,7 +20,9 @@ def ollama_state():
         data = json.loads(raw)
         if not isinstance(data, dict) or not isinstance(data.get("models"), list):
             return {"ollama_online": None, "ollama_loaded_models": None}
-        names = [item["name"][:160] for item in data["models"][:8]
+        names = ["".join(ch if ch.isprintable() else "?" for ch in item["name"])
+                 .encode("utf-8", "replace")[:128].decode("utf-8", "ignore")
+                 for item in data["models"][:8]
                  if isinstance(item, dict) and isinstance(item.get("name"), str)]
         return {"ollama_online": True, "ollama_loaded_models": names}
     except (OSError, ValueError, http.client.HTTPException, RecursionError):
@@ -82,7 +84,7 @@ def sample():
 if __name__ == "__main__":
     try:
         while True:
-            print(json.dumps(sample()), flush=True)
+            print(json.dumps(sample(), ensure_ascii=False), flush=True)
             time.sleep(5)
     except (BrokenPipeError, KeyboardInterrupt):
         pass

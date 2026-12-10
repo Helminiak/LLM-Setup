@@ -182,6 +182,44 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(mac.ollama_state(), {"ollama_online": None,
                                                   "ollama_loaded_models": None})
 
+    def test_mac_ollama_names_fit_ssh_frame_with_unicode(self):
+        class Response:
+            status = 200
+            def read(self, _limit):
+                return b'{"models":[' + b','.join(
+                    b'{"name":"' + ("🌍" * 200).encode() + b'"}' for _ in range(8)) + b']}'
+        class Connection:
+            def request(self, *_args):
+                pass
+            def getresponse(self):
+                return Response()
+            def close(self):
+                pass
+        with patch.object(mac.http.client, "HTTPConnection", return_value=Connection()):
+            models = mac.ollama_state()["ollama_loaded_models"]
+        self.assertEqual(len(models), 8)
+        self.assertLess(len(mac.json.dumps({"ollama_loaded_models": models},
+                                           ensure_ascii=False).encode()), 2048)
+
+    def test_mac_ollama_control_names_cannot_expand_ssh_frame(self):
+        raw = mac.json.dumps({"models": [{"name": "\x01" * 200} for _ in range(8)]}).encode()
+        class Response:
+            status = 200
+            def read(self, _limit):
+                return raw
+        class Connection:
+            def request(self, *_args):
+                pass
+            def getresponse(self):
+                return Response()
+            def close(self):
+                pass
+        with patch.object(mac.http.client, "HTTPConnection", return_value=Connection()):
+            models = mac.ollama_state()["ollama_loaded_models"]
+        self.assertEqual(len(models), 8)
+        self.assertLess(len(mac.json.dumps({"ollama_loaded_models": models},
+                                           ensure_ascii=False).encode()), 2048)
+
     def test_delayed_remote_frame_cannot_count_as_current_fleet_tps(self):
         old_store = reality.STORE
         reality.STORE = reality.FleetStore(":memory:")
