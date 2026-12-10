@@ -1,0 +1,7 @@
+{
+ "note": "the lane generation this baseline was qualified on. Read by tools/handover_guard.py so the gate is bound to a recorded generation instead of a constant in code.",
+ "lanes": [
+  {"unit": "qwen4-lane-gpu0-nvme.service", "port": 18997, "role": "control lane"},
+  {"unit": "gsq-iq3s-262144.service", "port": 18999, "role": "baseline locus"}
+ ]
+}

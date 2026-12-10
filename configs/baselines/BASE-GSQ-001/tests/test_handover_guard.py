@@ -37,6 +37,11 @@ class Base(unittest.TestCase):
             f.write(b'{"x": 1}')
         p = mock.patch.object(hg, "MANIFEST", self.manifest)
         p.start(); self.addCleanup(p.stop)
+        self.binding = {"baseline": "BASE-TEST",
+                        "manifest_sha256": hashlib.sha256(open(self.manifest, "rb").read()).hexdigest(),
+                        "lanes_sha256": "0" * 64}
+        p = mock.patch.object(hg, "BINDING", self.binding)
+        p.start(); self.addCleanup(p.stop)
 
     def record(self, **over):
         d = {k: True for k in hg.APPROVALS}
@@ -45,6 +50,7 @@ class Base(unittest.TestCase):
             "acknowledged_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "evidence": {k: f"evidence/{k}" for k in hg.APPROVALS},
             "baseline_manifest_sha256": hashlib.sha256(open(self.manifest, "rb").read()).hexdigest(),
+            "baseline_binding": dict(self.binding),
             "lanes": {u: {"active_enter": STAMP} for u in hg.LANES},
         })
         d.update(over)
@@ -136,6 +142,26 @@ class RecordShape(Base):
         self.assertEqual(hg.validate(os.path.join(self.tmp.name, "absent"), 24.0), 1)
         self.assertEqual(hg.main([]), 2)
         self.assertEqual(hg.main(["check", "--bogus"]), 2)
+
+
+class BindingOnAcknowledgement(Base):
+    """The acknowledgement path must be bound too: trimming lanes.json used to authorise it."""
+
+    def test_missing_binding_refused(self):
+        d = self.record()
+        d.pop("baseline_binding")
+        self.assertEqual(self.check(d), 1)
+
+    def test_wrong_lanes_digest_refused(self):
+        d = self.record()
+        d["baseline_binding"] = dict(self.binding, lanes_sha256="1" * 64)
+        self.assertEqual(self.check(d), 1)
+
+    def test_subset_of_lanes_refused(self):
+        d = self.record()
+        keep = list(hg.LANES)[0]
+        d["lanes"] = {keep: {"active_enter": STAMP}}
+        self.assertEqual(self.check(d), 1)
 
 
 class NamesAgree(unittest.TestCase):
