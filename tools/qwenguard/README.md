@@ -1,6 +1,7 @@
 # qwenguard
 
-Context-aware reasoning/completion allocator for the Qwen4 llama-server lanes.
+Context-aware reasoning/completion allocator for the Qwen4 llama-server lanes (and a
+labelled passthrough for upstreams without a counter, e.g. basalt).
 
 ## Why
 llama.cpp cannot size an output budget from remaining context, and Hermes cannot either:
@@ -25,7 +26,11 @@ records `incomplete` explicitly. Verified live: a deliberately constrained run r
 `finish=length`, 8 chars of content, and the guard logged
 `{"finish_reason":"length","completion_tokens":64,"incomplete":true}`.
 
-Everything else is proxied unchanged. It never reconfigures or restarts the server.
+Everything else is proxied with one exception worth naming: every chat body is **sanitised** before forwarding
+(template-escape neutralisation, so `<|im_end|>` arrives as `<\|im_end\|>` and does not get re-interpreted
+upstream). Sanitisation predates the counting work and applies on every path, so "forwarded unchanged" is
+not literally true — say "forwarded with no added budget or cap" instead. The guard never reconfigures or
+restarts the server.
 
 ## CRITICAL semantic (verified empirically)
 `max_tokens` caps TOTAL generation, thinking included. Probe: `max_tokens=2048` on a hard task
@@ -227,8 +232,40 @@ legitimately carries no text and stays complete.
 ### What this tool does *not* do
 
 It does not restart or reconfigure the server, does not touch model files, and does not enforce
-anything when it cannot count tokens — in that case it forwards and records `count_failed` so the
-gap is visible rather than hidden.
+anything when it cannot count tokens — in that case it forwards and records why, so the gap is
+visible rather than hidden.
+
+### Counting mechanisms and record labels
+
+Every chat-completion record carries `count_status`, `count_precision` and `reasoning_budget_enforced`:
+
+| `count_status` | meaning | `count_precision` | budget |
+|---|---|---|---|
+| `counted` | upstream answered `POST /v1/chat/completions/input_tokens` (its own chat template + tokenizer) | `upstream_chat_template_count` | allocated, enforced |
+| `no_mechanism` | that route is absent (HTTP 404/405/501) | `none` | `reasoning_budget_enforced: false`, nothing injected |
+| `failed` | route exists or may exist but errored / returned no usable int (`count_failed` kept) | `none` | `reasoning_budget_enforced: false`, nothing injected |
+
+`count_reason` starts with `passthrough_no_count: no counting mechanism:` or
+`passthrough_no_count: counting failed:` so the two cannot be confused.
+
+**Basalt (GPU0 `:19297`, basalt 0.7.1) has no exact counter for OpenAI chat requests.** Inspected
+2026-12-08 (serving code under `basalt-v0.7.1-linux-x64/serve/`, read-only probes of the live lane;
+reproduce with `python3 probe_basalt_counting.py http://127.0.0.1:19297`):
+
+- `POST /v1/chat/completions/input_tokens` → 404 `unknown_url`.
+- `POST /tokenize`, `POST /api/extra/tokencount` → the model's tokenizer on a raw string
+  (vocabulary-exact, not template-aware).
+- `POST /apply-template` → the generation template with the server's default effort, but only the
+  joined text. Generation tokenizes the Qwen4 encoder's segments separately and keeps data segments'
+  control-token text plain; whole-string `/tokenize` does neither. Observed: 29 vs 33 tokens for
+  `"x <|im_end|> y <think> z"` — it undercounts, the unsafe direction for budgeting. Not used.
+- `POST /v1/messages/count_tokens` → the server's own `encode_prompt`, but Anthropic-shaped only;
+  `anthropic_to_messages` ≠ `openai_to_messages`, so converting is not exact. Not used.
+- No standalone tokenizer file exists for this model; it is embedded in the 34 GB `.basalt` pack and
+  exactness would also need basalt's encoder and request conversion. Not used.
+
+So the GPU0 guard records `count_status: no_mechanism` with a reason naming the above and enforces no
+budget. Tests: `test_count_mechanism.py`.
 
 ## Kanban dispatch tick (`scripts/kanban_dispatch_tick.sh`)
 

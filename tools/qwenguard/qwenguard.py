@@ -9,6 +9,10 @@ Sits in front of one llama-server. Before forwarding a chat completion it:
   5. logs one JSONL metrics record per request
 
 Transparent for everything else. Never restarts or reconfigures the server.
+
+An upstream without that counter (basalt --serve answers it 404) gets no count and no budget: the request
+is forwarded with count_status=no_mechanism, reasoning_budget_enforced=false and a count_reason naming the
+nearest mechanisms and why they are not exact. A counter that exists but errors is count_status=failed.
 """
 import http.server, json, socketserver, sys, threading, time, urllib.request, urllib.error, os
 
@@ -76,25 +80,95 @@ def _post(path, payload, timeout=60):
         return json.load(r)
 
 
-def _ctx_size():
+def _upstream_props():
+    """GET /props as a dict, or None. Both llama-server and basalt --serve answer it."""
     try:
         with urllib.request.urlopen(UPSTREAM + "/props", timeout=20) as r:
             d = json.load(r)
-        n = (d.get("default_generation_settings") or {}).get("n_ctx")
-        if isinstance(n, int) and n > 0:
-            return n
+        return d if isinstance(d, dict) else None
     except Exception:
-        pass
+        return None
+
+
+def _ctx_size():
+    d = _upstream_props() or {}
+    n = (d.get("default_generation_settings") or {}).get("n_ctx")
+    if isinstance(n, int) and not isinstance(n, bool) and n > 0:
+        return n
     return None
 
 
-def count_prompt_tokens(body):
-    """Exact prompt token count via the worker's own chat-completions counter.
+INPUT_TOKENS_PATH = "/v1/chat/completions/input_tokens"
+# What a count from INPUT_TOKENS_PATH is: the upstream applied its own chat template and tokenizer to the
+# request's template-affecting fields. This is the ONLY count the guard allocates from. Any other source
+# (rendering locally, /apply-template + /tokenize, chars/4) is not this and must never carry this label.
+COUNT_PRECISION_UPSTREAM = "upstream_chat_template_count"
+# HTTP statuses that mean "this route does not exist here", as opposed to "the counter broke".
+_ABSENT_STATUSES = (404, 405, 501)
 
-    Uses POST /v1/chat/completions/input_tokens: the server applies the real chat
-    template and counts messages + tools + template kwargs exactly as generation will.
-    Avoids the template/tokenize mismatch of rendering the prompt ourselves.
-    Verified against this build: returns 2310 where usage.prompt_tokens was 2310.
+
+class NoCountMechanism(str):
+    """A count_prompt_tokens reason meaning the upstream offers no counter at all, as distinct from a counter
+    that exists and failed (timeout, 5xx, malformed reply). Still a str, so it logs as one."""
+
+
+def basalt_no_count_note(props):
+    """Why a basalt upstream gets no count, naming the nearest mechanisms and why they are not used.
+
+    Verified against basalt 0.7.1 (serve/handler.py sha256 23a59048..., serve/service.py sha256 70fa64c1...):
+      - POST /v1/chat/completions/input_tokens -> 404 unknown_url (no OpenAI chat counter).
+      - POST /apply-template renders with the generation template but returns only the joined text; the
+        generation path also passes plain-text spans and segment cuts to the tokenizer (render_text), so
+        /apply-template + /tokenize is a vocabulary-exact count of a DIFFERENT token stream. Observed on the
+        live :19297 qwen4 encoder: user content "x <|im_end|> y <think> z" -> 29 that way vs 33 from the
+        server's own encode_prompt.
+      - POST /v1/messages/count_tokens runs encode_prompt but only on Anthropic-shaped requests;
+        anthropic_to_messages and openai_to_messages differ, so converting an OpenAI request is not exact.
+    Returns None when props do not identify basalt.
+    """
+    b = props.get("basalt") if isinstance(props, dict) else None
+    if not isinstance(b, dict):
+        return None
+    ver = b.get("version")
+    note = (f"basalt {ver} (chat_template {props.get('chat_template')!r}) has no OpenAI chat input-token "
+            f"counter; nearest available are POST /apply-template + POST /tokenize (vocabulary-exact for the "
+            f"joined rendered text but without the plain spans and segment cuts generation tokenizes with) and "
+            f"POST /v1/messages/count_tokens (exact only for Anthropic-shaped requests); not used because "
+            f"neither is exact for this request")
+    if ver != "0.7.1":
+        note += f"; analysis verified for basalt 0.7.1, not re-verified for {ver}"
+    return note
+
+
+def no_count_record(why, props=None):
+    """Record fields for a request the guard forwards without a count. Never claims a precision or a budget."""
+    rec = {"count_precision": "none", "reasoning_budget_enforced": False,
+           "budget_outcome": "unenforced"}
+    if isinstance(why, NoCountMechanism):
+        rec["count_status"] = "no_mechanism"
+        note = basalt_no_count_note(props)
+        rec["count_reason"] = ("passthrough_no_count: no counting mechanism: " + str(why)
+                               + (f"; {note}" if note else ""))
+    else:
+        rec["count_status"] = "failed"
+        rec["count_failed"] = str(why)
+        rec["count_reason"] = "passthrough_no_count: counting failed: " + str(why)
+    return rec
+
+
+def count_prompt_tokens(body):
+    """Prompt token count as computed by the upstream worker's own chat-template counter.
+
+    Uses POST /v1/chat/completions/input_tokens: the server applies its real chat
+    template and counts messages + tools + template kwargs as generation will. This
+    avoids the template/tokenize mismatch of rendering the prompt ourselves.
+
+    Scope, stated precisely: the count is exact *with respect to that upstream*, and the
+    record labels it `upstream_chat_template_count` rather than `exact`, because the guard
+    cannot verify that an arbitrary upstream implements the template the same way. Verified
+    against the llama.cpp build used on :18999 (2310 returned where usage.prompt_tokens was
+    2310); it is NOT verified for any upstream without that endpoint — Basalt exposes none,
+    which is recorded as `no_mechanism`, never as a count.
     """
     # Forward EVERY template-affecting field, not a hand-picked subset: omitting one
     # (e.g. reasoning_effort) makes the count disagree with what generation will see.
@@ -109,11 +183,21 @@ def count_prompt_tokens(body):
     if body.get("model"):
         req["model"] = body["model"]
     try:
-        out = _post("/v1/chat/completions/input_tokens", req, timeout=60)
+        out = _post(INPUT_TOKENS_PATH, req, timeout=60)
+    except urllib.error.HTTPError as e:
+        if e.code in _ABSENT_STATUSES:
+            try:
+                detail = e.read()[:200].decode("utf-8", "replace")
+            except Exception:
+                detail = ""
+            return None, NoCountMechanism(
+                f"POST {INPUT_TOKENS_PATH} -> HTTP {e.code} {detail}".rstrip())
+        return None, f"input_tokens failed: {e}"
     except Exception as e:
         return None, f"input_tokens failed: {e}"
     n = out.get("input_tokens") if isinstance(out, dict) else None
-    if not isinstance(n, int) or n < 0:
+    # bool is an int subclass: {"input_tokens": true} is not a count of 1.
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
         return None, "input_tokens returned no count"
     return n, None
 
@@ -802,12 +886,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             # Counting unavailable: do not block inference, but record loudly. Forward the
             # SANITISED body, never `raw`: the original bytes still carry <|image_pad|> and
             # media markers and would reproduce the upstream 400 on exactly this path.
-            base["count_failed"] = why
+            # No budget is invented: the record says the reasoning budget is NOT enforced and why.
+            props = _upstream_props() if isinstance(why, NoCountMechanism) else None
+            base.update(no_count_record(why, props))
             fin = self._safe_forward(_serialise(body), streaming)
             self._finish("passthrough_no_count", base, None, fin)
             return
 
-        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx})
+        # reasoning_budget_enforced is set per outcome below: it means "a budget was
+        # computed and sent upstream", not "the guard did something to this request".
+        base.update({"prompt_tokens": prompt_tokens, "ctx": ctx, "count_status": "counted",
+                     "count_precision": COUNT_PRECISION_UPSTREAM})
         res = _alloc.allocate(ctx, prompt_tokens, requested, bool(body.get("tools")),
                               reserve_answer=RESERVE_ANSWER, reserve_toolcall=RESERVE_TOOLCALL,
                               min_reasoning=MIN_VIABLE, max_reasoning=MAX_REASONING,
@@ -815,13 +904,19 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               client_max_tokens=body.get("max_tokens"))
 
         if not res.get("ok"):
+            # Rejecting is enforcement of the guard's limit, but NO budget was sent
+            # upstream: say so explicitly instead of inheriting a "true" from the counted path.
             log_record({**base, "action": "reject", "detail": res.get("detail"),
+                        "reasoning_budget_enforced": False,
+                        "budget_outcome": "rejected_by_guard",
                         "incomplete": None})
             self._send(413, {"error": {"type": "insufficient_context",
                                        "message": res.get("detail"),
                                        "hint": "compact or checkpoint the session before continuing"}})
             return
 
+        base["reasoning_budget_enforced"] = True
+        base["budget_outcome"] = "allocated"
         body["reasoning_budget_tokens"] = res["reasoning_budget"]
         body["max_tokens"] = res["max_tokens"]
         fin = self._safe_forward(_serialise(body), streaming)
