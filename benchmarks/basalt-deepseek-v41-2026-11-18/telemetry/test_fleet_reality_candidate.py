@@ -155,10 +155,32 @@ class CandidateTests(unittest.TestCase):
                 reality.HOST_RESOURCES["mac-air"] = old
 
     def test_mac_native_probe_lists_only_resident_ollama_models(self):
-        payload = io.BytesIO(b'{"models":[{"name":"resident"},{"bad":"ignored"}]}')
-        with patch.object(mac.urllib.request, "urlopen", return_value=payload):
+        class Response:
+            status = 200
+            def read(self, _limit):
+                return b'{"models":[{"name":"resident"},{"bad":"ignored"}]}'
+        class Connection:
+            def request(self, method, path):
+                self.method, self.path = method, path
+            def getresponse(self):
+                return Response()
+            def close(self):
+                pass
+        with patch.object(mac.http.client, "HTTPConnection", return_value=Connection()):
             state = mac.ollama_state()
         self.assertEqual(state, {"ollama_online": True, "ollama_loaded_models": ["resident"]})
+
+    def test_mac_ollama_malformed_response_does_not_stop_host_probe(self):
+        class Connection:
+            def request(self, *_args):
+                pass
+            def getresponse(self):
+                raise mac.http.client.BadStatusLine("invalid")
+            def close(self):
+                pass
+        with patch.object(mac.http.client, "HTTPConnection", return_value=Connection()):
+            self.assertEqual(mac.ollama_state(), {"ollama_online": None,
+                                                  "ollama_loaded_models": None})
 
     def test_delayed_remote_frame_cannot_count_as_current_fleet_tps(self):
         old_store = reality.STORE

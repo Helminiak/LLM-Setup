@@ -1,23 +1,32 @@
 """Read-only Apple host resources; no GPU memory is presented as dedicated VRAM."""
 import json
+import http.client
 import re
 import subprocess
 import time
-import urllib.request
 
 
 def ollama_state():
     """Observe the installed local service without admitting it as a worker."""
+    connection = http.client.HTTPConnection("127.0.0.1", 11434, timeout=0.7)
     try:
-        with urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=0.7) as response:
-            data = json.load(response)
+        connection.request("GET", "/api/ps")
+        response = connection.getresponse()
+        if response.status != 200:
+            return {"ollama_online": None, "ollama_loaded_models": None}
+        raw = response.read(16385)
+        if len(raw) > 16384:
+            return {"ollama_online": None, "ollama_loaded_models": None}
+        data = json.loads(raw)
         if not isinstance(data, dict) or not isinstance(data.get("models"), list):
             return {"ollama_online": None, "ollama_loaded_models": None}
-        names = [item.get("name") for item in data["models"]
+        names = [item["name"][:160] for item in data["models"][:8]
                  if isinstance(item, dict) and isinstance(item.get("name"), str)]
         return {"ollama_online": True, "ollama_loaded_models": names}
-    except (OSError, ValueError):
+    except (OSError, ValueError, http.client.HTTPException, RecursionError):
         return {"ollama_online": None, "ollama_loaded_models": None}
+    finally:
+        connection.close()
 
 
 def command(args, timeout=2):
@@ -51,8 +60,7 @@ def sample():
     sessions = []
     for line in command(["ps", "-axo", "pid=,lstart=,comm="]).splitlines():
         parts = line.split(None, 6)
-        if len(parts) == 7 and any(name in parts[6].lower() for name in
-                                   ("llama-server", "ollama runner", "mlx_lm.server")):
+        if len(parts) == 7 and "llama-server" in parts[6].lower():
             sessions.append("/".join(parts[:6]))
     inference_kib = 0
     for line in process_rows:
