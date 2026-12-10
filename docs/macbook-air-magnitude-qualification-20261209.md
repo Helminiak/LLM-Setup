@@ -192,8 +192,11 @@ requested rung; “prompt tok” is what the server actually received.
 
 Both engines have real, verified retrieval at 39,368 prompt tokens (the ladder's “64 k” rung — the
 filler produces 39 k actual tokens, and the table reports the actual prompt size). The same holds for
-“32 k”, which is 19,712 tokens. Magnitude is 1.1× faster at 9.8 k and 1.9× at 19.7 k; MLX's prefill
-degrades more steeply with context, which is the one clear structural advantage Magnitude has. 128 k and the advertised 262 k were not attempted: the 64 k rung already drove free pages to
+“32 k”, which is 19,712 tokens. Magnitude measured 1.1× faster at 9.8 k and 1.9× at 19.7 k; MLX's
+prefill degrades more steeply with context. **Caveat:** the ladder prompts share a filler prefix and
+per-request cache reuse was not recorded, so these rungs qualify *usable context*, not a cache-controlled
+prefill speed; a shared prefix could flatter the later Magnitude rungs. The long-context engineering assignment (follow-up, not yet run at this SHA) is the speed evidence;
+this table is the context evidence. 128 k and the advertised 262 k were not attempted: the 64 k rung already drove free pages to
 ~78 MB and produced one ledger admission refusal followed by a 792 MB cache release in
 `~/.magnitude/logs/inference.log`; the owner's stop condition is host responsiveness, not maximum
 advertised context. Swap stayed flat at 2.66 GB through the 64 k Magnitude request.
@@ -233,8 +236,8 @@ Caveat: per-iteration completion-token counts were not recorded, so the wall-tim
 some output-length variance. The prompt, temperature and cap were fixed; the first-to-last delta is far
 larger than ordinary sampling variance at temperature 0.
 
-Operational consequence: on the MacBook Air, quote sustained rates, not burst rates. A 20-token/s burst
-is ~12–13 tok/s sustained after ten minutes of continuous work.
+Operational consequence: on the MacBook Air, quote the wall-time series, not burst rates — the same
+request took 11.3 s before the run and 18.0 s after ten minutes of continuous work.
 ## 8. Hermes integration and measured engineering productivity
 
 Integration used the **existing** Hermes 0.23.6 install on the Mac and the existing isolated
@@ -370,11 +373,12 @@ default engine, and do not deploy Qwen4-35B-A3B as an interactive worker.**
 
 1. **Production = existing MLX worker, unchanged.** `keXjos/Qwen3.8-9B-mlx-4Bit` on mlx 0.32.5 /
    mlx-lm 0.32.2, `:10240`, thinking disabled. It wins the metric that matters — 68.3 vs 52.7 accepted
-   engineering tasks/hour, 31 vs 21 decode tok/s, deterministic runs, and a prompt cache that survives
-   intervening requests. It is already the baseline other work depends on.
+   engineering tasks/hour, 31 vs 21 decode tok/s, and identical outputs across the three repeated runs.
+   It is already the baseline other work depends on.
 2. **Magnitude 0.3.24, pinned, kept as the long-context option, started on demand.** Use it when a task
-   needs 32 k–64 k of context and prefill dominates: 1.1–1.9× faster prefill, verified 64 k-rung retrieval (39.4 k actual tokens),
-   and a smaller footprint (5.85 vs 6.62 GB). Start with `magnitude serve`, point the isolated profile at
+   needs 32 k–64 k of context and prefill dominates: 1.2–1.9× faster prefill at the 19.7 k and 39.4 k
+   rungs of the shared-prefix ladder (retrieval probe, not a cache-controlled benchmark), and a smaller
+   footprint (5.85 vs 6.62 GB). Start with `magnitude serve`, point the isolated profile at
    `http://127.0.0.1:10100/inference/v1`, and stop it before starting MLX — with the MLX server resident
    only 0.67 GB (0.62 GiB) is available, so the two cannot coexist.
 3. **Qwen4-35B-A3B is a qualified batch worker only.** One more correct answer than the 9B arms on the
