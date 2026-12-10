@@ -897,7 +897,9 @@ def fleet_payload(window=300):
         loaded_models = sum(m["state"] in ("generating", "prefill", "idle", "loaded")
                             for host in hosts for m in host["models"])
         generating_models = sum(m["state"] == "generating" for host in hosts for m in host["models"])
-        models_partial = known_hosts < len(HOSTS)
+        models_partial = known_hosts < len(HOSTS) or any(
+            m["state"] in ("unavailable", "stale", "offline", "error")
+            for host in hosts for m in host["models"])
         accelerator_util = [gpu["util"] for host in hosts if host["health"] == "online"
                             for gpu in host["gpus"] if isinstance(gpu.get("util"), (int, float))
                             and not isinstance(gpu["util"], bool) and math.isfinite(gpu["util"])]

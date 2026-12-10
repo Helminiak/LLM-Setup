@@ -222,23 +222,30 @@ class FleetStore:
                      token_count,tps_sum,tps_peak FROM rollup
               WHERE resolution=? AND bucket>=? AND bucket<? ORDER BY bucket,lane
             """, (resolution, int(start // resolution), int(math.ceil(end / resolution)))).fetchall()
-            # Include the open bucket and the just-closed bucket before the
-            # background compactor has committed it. Only these two buckets
-            # need raw fallback during normal operation.
-            edge_start = max(start, (int(end // resolution) - 1) * resolution)
+            # During normal operation only the current and just-closed buckets
+            # need raw fallback. After maintenance lag, start after the most
+            # recently committed bucket so the entire raw retention is not
+            # scanned on every dashboard refresh.
+            newest = self.db.execute("SELECT MAX(bucket) FROM rollup WHERE resolution=?",
+                                     (resolution,)).fetchone()[0]
+            recent_start = (int(end // resolution) - 1) * resolution
+            edge_start = max(start, min(recent_start,
+                                        (newest + 1) * resolution if newest is not None else start))
             edge = self.db.execute("""
+              WITH raw AS MATERIALIZED (
               SELECT host,device,lane,model,config,session,role,
                      CAST(ts_ms / ? AS INTEGER) AS bucket,COUNT(*),COUNT(tps),
                      CASE WHEN COUNT(output_delta)=0 THEN NULL ELSE SUM(output_delta) END,
                      COALESCE(SUM(tps),0),MAX(tps)
-              FROM sample AS s WHERE ts_ms>=? AND ts_ms<? AND NOT EXISTS (
+              FROM sample WHERE ts_ms>=? AND ts_ms<?
+              GROUP BY bucket,host,device,lane,model,config,session,role)
+              SELECT * FROM raw AS s WHERE NOT EXISTS (
                 SELECT 1 FROM rollup AS r WHERE r.resolution=?
-                  AND r.bucket=CAST(s.ts_ms / ? AS INTEGER)
-                  AND r.host=s.host AND r.device=s.device AND r.lane=s.lane
-                  AND r.model=s.model AND r.config=s.config AND r.session=s.session)
-              GROUP BY bucket,host,device,lane,model,config,session,role
+                  AND r.bucket=s.bucket AND r.host=s.host AND r.device=s.device
+                  AND r.lane=s.lane AND r.model=s.model AND r.config=s.config
+                  AND r.session=s.session)
             """, (resolution * 1000, round(edge_start * 1000), round(end * 1000),
-                  resolution, resolution * 1000)).fetchall()
+                  resolution)).fetchall()
             fields = ("host","device","lane","model","config","session","role","bucket",
                       "samples","valid_samples","token_count","tps_sum","tps_peak")
             return [dict(zip(fields, row)) for row in sorted(rows + edge, key=lambda row: (row[7], row[2]))]

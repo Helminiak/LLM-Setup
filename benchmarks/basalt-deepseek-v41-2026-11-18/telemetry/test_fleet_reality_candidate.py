@@ -308,6 +308,29 @@ class CandidateTests(unittest.TestCase):
             reality.STORE = old_store
             reality.SNAPSHOTS.clear()
 
+    def test_unavailable_lane_marks_model_counts_as_lower_bounds(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            for host in reality.HOSTS:
+                reality.SNAPSHOTS[host] = {"at": 100, "health": "online", "gpus": [],
+                    "models": [{"id": "s", "model": "m", "device": "Metal",
+                                "state": "idle", "rate": 0}]}
+            reality.SNAPSHOTS["mac-air"]["models"][0]["state"] = "unavailable"
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                summary = reality.fleet_payload(60)["summary"]
+            self.assertEqual(summary["reporting_hosts"], summary["configured_hosts"])
+            self.assertTrue(summary["loaded_models_partial"])
+            self.assertTrue(summary["generating_models_partial"])
+            self.assertTrue(summary["active_workers_partial"])
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
     def test_same_model_on_two_lanes_has_distinct_legend_statistics(self):
         old_store = reality.STORE
         reality.STORE = reality.FleetStore(":memory:")

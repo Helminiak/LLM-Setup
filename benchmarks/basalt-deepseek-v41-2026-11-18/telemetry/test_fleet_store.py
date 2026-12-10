@@ -36,6 +36,18 @@ class StoreTests(unittest.TestCase):
         self.assertEqual({r["model"] for r in rows}, {"model-a", "model-b"})
         self.assertEqual(self.store.summary(999, 1002, now=1001)["output_tokens"], 8)
 
+    def test_history_recovers_uncompacted_buckets_after_maintenance_gap(self):
+        self.store.ingest([sample(1000, tokens=4), sample(1300, tokens=8),
+                           sample(1600, tokens=12)])
+        self.store.compact(now=1200)
+        rows = self.store.history(900, 2000, 60)
+        self.assertEqual(sum(r["token_count"] or 0 for r in rows), 24)
+        self.assertEqual(len(rows), 3)
+        self.store.compact(now=2000)
+        again = self.store.history(900, 2000, 60)
+        self.assertEqual(sum(r["token_count"] or 0 for r in again), 24)
+        self.assertEqual(len(again), 3)
+
     def test_two_aliases_for_same_lane_instant_count_once(self):
         first = sample(1000)
         second = sample(1000, model="alias-for-same-engine", session="same-other-route")
