@@ -63,6 +63,7 @@ benchmarks and research recommendations are never local qualification.
 | Looped Qwen4 | `sliderforthewin` | RESEARCHED | no GGUF; needs conversion | no |
 | Mubit sparse engram | NGram-Memory-512 | DEFERRED | full model, would replace baseline | no |
 | dymoo Pi-Hermes LoRA (raw) | fails tensor compatibility on fused quant | REJECTED | PR #41 screen | no |
+| Magnitude 0.3.24 (MacBook Air M3) | engine `0.3.24` rev 95; `empero-ai/Qwen3.8-9B-Distill-GGUF` Q4_K_M, file sha256 `df13d660…` | TESTED | 3/3 Hermes tasks; 52.7 acc/h vs MLX 68.3; 64 k retrieval verified; −59 % sustained; see section O | no (MLX baseline retained) |
 
 ### A2. Daily LoRA intelligence, incorporated (PR #39 registry, 2026-12-08 revision)
 
@@ -1020,3 +1021,34 @@ Q8 engram on memory grounds.
    `models/gsq-iq3-mtp-patched/` (rollback: keep the unpatched file, which is untouched).
 5. **Hidden suites are not in a fresh checkout**, so ENG05/ENG06 silently grade as rejected until they
    are restored from `origin/baseline/base-gsq-001`.
+
+## O. MacBook Air M3 16 GB — Magnitude 0.3.24 qualification (2026-12-09)
+
+Independent, parallel to the dual-5090 lane. Host `Mac15,12`, Apple M3, 16 GB unified, macOS 27.2.1.
+Engine `@magnitudedev/cli@0.3.24` (rev 95), CLI-only install in `~/.magnitude/cli/0.3.24`, pinned;
+artifact `magnitude-cli-only-darwin-arm64.tar.gz` sha256 `6cd91f26…`, installer verified checksum and
+Apple signatures before install. No OS Python, Homebrew, LaunchDaemon or second gateway was touched.
+
+Baseline preserved: `keXjos/Qwen3.8-9B-mlx-4Bit` rev `3833d022…` on mlx 0.32.5 / mlx-lm 0.32.2,
+Python 3.12.16, `:10240`, `--max-tokens 4096 --temp 0 --prompt-cache-size 4 --chat-template-args
+{"enable_thinking": false}`. It was stopped for each comparison and restored with byte-identical argv.
+
+Arm A (dense 9B, `Qwen3.8-9B-Q4_K_M`, file sha256 `df13d660…`, rev `760121cd…`, reasoning none):
+decode 20.1–23.8 t/s vs MLX 31.1–31.5; verified retrieval at 39,368 prompt tokens on both; prefill
+NOT QUALIFIED as a speed comparison (shared-prefix ladder, cache reuse unrecorded): Magnitude
+204/179/150/198/118 t/s and MLX 149/152/136/107/99 t/s at 2.5/5/9.8/19.7/39.4 k tokens, MLX cooled at
+the first four rungs and hot at 39.4 k; 4/5 semantic on both with the same
+failure (character reversal); coding and JSON probes pass on both; 3/3 Hermes engineering tasks accepted,
+52.7 accepted tasks/h vs MLX 68.3, 64,631 tokens/task vs 56,450; footprint 5,847 MB vs 6,619 MB.
+
+Sustained 600 s: 11.3 s → 18.0 s per identical request (wall +59 %, throughput ≈ −37 %), no firmware thermal warning, RSS and swap flat.
+Reasoning: `reasoning_effort: none|high` is exposed and kept out of `content`, but reasoning tokens are
+charged to `max_tokens`; `high` with `max_tokens: 64` returned empty content. The MLX thinking-budget trap
+is therefore not resolved, only made switchable. Use `none` for agent turns, `high` with ≥1024 tokens.
+
+Arm B (`Qwen4-35B-A3B` NVFP4, rev `8cc98e98…`, 45.58 GB package, PLE table streamed from shard 2 at ~2 KB/token):
+44 GB on disk, 15 GB free while running, footprint 7,524 MB, decode 6.3 t/s without drafter (DFlash2
+costs 37 % on this host and is not used), 5/5 semantic, 4 k retrieval pass, one Hermes task accepted in
+1,093 s → 3.3 accepted tasks/h. Batch/background worker only; not promoted. 262 k advertised context not
+attempted; the "64 k" rung is 39,368 actual tokens and already drove free pages to 78 MB on the 9B arm. Full report:
+`docs/macbook-air-magnitude-qualification-20261209.md`.

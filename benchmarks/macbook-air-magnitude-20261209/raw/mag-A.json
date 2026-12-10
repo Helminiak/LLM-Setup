@@ -1,0 +1,192 @@
+{
+ "label": "mag-A-q4km",
+ "base": "http://127.0.0.1:10100/inference/v1",
+ "model": "hf:empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q4_K_M.gguf",
+ "started": 1796863910.3024452,
+ "mem_start": {
+  "Pages free": "4891",
+  "Pages active": "231720",
+  "Pages inactive": "229576",
+  "Pages speculative": "1111",
+  "Pages throttled": "0",
+  "Pages wired down": "464101",
+  "Pages purgeable": "1706",
+  "\"Translation faults\"": "1178832843",
+  "Pages copy-on-write": "39200944",
+  "Pages zero filled": "522110552",
+  "Pages reactivated": "30782640",
+  "Pages purged": "7850566",
+  "File-backed pages": "251171",
+  "Anonymous pages": "211236",
+  "Pages stored in compressor": "176130",
+  "Pages occupied by compressor": "80786",
+  "Decompressions": "25616686",
+  "Compressions": "44274473",
+  "Pageins": "47556394",
+  "Pageouts": "37041",
+  "Swapins": "1710629",
+  "Swapouts": "3703698",
+  "swap": "total = 4096.00M  used = 2862.75M  free = 1233.25M  (encrypted)"
+ },
+ "sem": [
+  {
+   "id": "capital_au",
+   "ok": true,
+   "text": "Canberra",
+   "wall": 2.46
+  },
+  {
+   "id": "arith",
+   "ok": true,
+   "text": "391",
+   "wall": 0.54
+  },
+  {
+   "id": "reverse",
+   "ok": false,
+   "text": "setderts",
+   "wall": 0.51
+  },
+  {
+   "id": "symbol",
+   "ok": true,
+   "text": "W",
+   "wall": 0.41
+  },
+  {
+   "id": "weight",
+   "ok": true,
+   "text": "equal",
+   "wall": 0.6
+  }
+ ],
+ "code": {
+  "ok": true,
+  "why": "pass",
+  "wall": 13.28,
+  "usage": {
+   "prompt_tokens": 38,
+   "completion_tokens": 218,
+   "total_tokens": 256,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "text": "```python\ndef merge(intervals: list[list[int]]) -> list[list[int]]:\n    \"\"\"\n    Merge overlapping closed integer intervals and return them sorted.\n\n    Args:\n        intervals: A list of [start, end] integer intervals.\n\n    Returns:\n        A list of merged, non-overlapping intervals sorted by start.\n    \"\"\"\n    if not intervals:\n        return []\n\n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n\n    merged = [intervals[0]]\n\n    for current_start, current_end in intervals[1:]:\n        last_start, last_end = merged[-1]\n\n        # If current interval overlaps or touches"
+ },
+ "json": {
+  "ok": true,
+  "obj": {
+   "severity": "high",
+   "count": 1,
+   "tags": [
+    "error",
+    "retry-exhausted",
+    "database"
+   ]
+  },
+  "wall": 3.19
+ },
+ "tp": [
+  {
+   "rep": 0,
+   "wall": 4.98,
+   "ttft": 4.193,
+   "pt": null,
+   "ct": 17,
+   "decode_tps": 21.6
+  },
+  {
+   "rep": 1,
+   "wall": 0.95,
+   "ttft": 0.109,
+   "pt": null,
+   "ct": 17,
+   "decode_tps": 20.11
+  },
+  {
+   "rep": 2,
+   "wall": 5.06,
+   "ttft": 4.348,
+   "pt": null,
+   "ct": 17,
+   "decode_tps": 23.81
+  }
+ ],
+ "ctx": [
+  {
+   "target": 4096,
+   "ok": true,
+   "pt": 2504,
+   "wall": 12.32,
+   "text": "ZX-4471-QP"
+  },
+  {
+   "target": 8192,
+   "ok": true,
+   "pt": 4952,
+   "wall": 27.65,
+   "text": "ZX-4471-QP"
+  },
+  {
+   "target": 16384,
+   "ok": true,
+   "pt": 9848,
+   "wall": 65.6,
+   "text": "ZX-4471-QP"
+  }
+ ],
+ "sustained": [],
+ "mem_after_ctx": {
+  "Pages free": "30154",
+  "Pages active": "199499",
+  "Pages inactive": "197592",
+  "Pages speculative": "1451",
+  "Pages throttled": "0",
+  "Pages wired down": "486858",
+  "Pages purgeable": "3286",
+  "\"Translation faults\"": "1179866456",
+  "Pages copy-on-write": "39238120",
+  "Pages zero filled": "522629992",
+  "Pages reactivated": "30839746",
+  "Pages purged": "7851655",
+  "File-backed pages": "194013",
+  "Anonymous pages": "204529",
+  "Pages stored in compressor": "204917",
+  "Pages occupied by compressor": "96631",
+  "Decompressions": "25670044",
+  "Compressions": "44350021",
+  "Pageins": "47573988",
+  "Pageouts": "37046",
+  "Swapins": "1716529",
+  "Swapouts": "3703698",
+  "swap": "total = 4096.00M  used = 2766.75M  free = 1329.25M  (encrypted)"
+ },
+ "mem_end": {
+  "Pages free": "30142",
+  "Pages active": "199517",
+  "Pages inactive": "197586",
+  "Pages speculative": "1451",
+  "Pages throttled": "0",
+  "Pages wired down": "486858",
+  "Pages purgeable": "3286",
+  "\"Translation faults\"": "1179867358",
+  "Pages copy-on-write": "39238377",
+  "Pages zero filled": "522630099",
+  "Pages reactivated": "30839746",
+  "Pages purged": "7851655",
+  "File-backed pages": "194013",
+  "Anonymous pages": "204541",
+  "Pages stored in compressor": "204917",
+  "Pages occupied by compressor": "96631",
+  "Decompressions": "25670048",
+  "Compressions": "44350021",
+  "Pageins": "47573990",
+  "Pageouts": "37046",
+  "Swapins": "1716529",
+  "Swapouts": "3703698",
+  "swap": "total = 4096.00M  used = 2766.75M  free = 1329.25M  (encrypted)"
+ },
+ "ended": 1796864047.934829,
+ "sem_pass": 4
+}

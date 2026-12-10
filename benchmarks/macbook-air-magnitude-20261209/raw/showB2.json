@@ -1,0 +1,293 @@
+{
+  "model": {
+    "modelId": "hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf",
+    "legacyAliases": [
+      "qwen4-35b-a3b:gguf:nvfp4"
+    ],
+    "origin": {
+      "_tag": "Added",
+      "repository": "magnitudedev/Qwen4-35B-A3B-GGUF",
+      "commit": "8cc98e98b3d032819822cb24e6f1c3053e81af16"
+    },
+    "explore": {
+      "groupId": "qwen4-35b-a3b",
+      "description": "Multimodal MoE model with hyper-connections, block-pooled sparse attention, n-gram memory, and low active compute.",
+      "releaseDate": "2026-12-03",
+      "parameterization": {
+        "architecture": "mixtureOfExperts",
+        "totalParameters": 35000000000,
+        "activeParameters": 3000000000
+      },
+      "developer": {
+        "lab": "alibaba",
+        "name": "Alibaba",
+        "country": "CN"
+      },
+      "quant": {
+        "repository": "magnitudedev/Qwen4-35B-A3B-GGUF",
+        "revision": "6205f4e2717c518d64219e7e67013b1553b12290",
+        "path": "NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf",
+        "name": "NVFP4",
+        "downloadBytes": 44790217184
+      },
+      "projector": {
+        "path": "mmproj-BF16.gguf",
+        "sizeBytes": 902822368
+      },
+      "drafter": {
+        "method": {
+          "_tag": "DFlash2"
+        },
+        "repository": "magnitudedev/Qwen4-35B-A3B-GGUF",
+        "commit": "6205f4e2717c518d64219e7e67013b1553b12290",
+        "path": "Qwen4-35B-A3B-DFlash2-BF16.gguf",
+        "sizeBytes": 790364160
+      },
+      "quantizationAware": false,
+      "intelligence": 48
+    },
+    "presentation": {
+      "displayName": "Qwen4 35B-A3B",
+      "variantLabel": "NVFP4",
+      "description": "Multimodal MoE model with hyper-connections, block-pooled sparse attention, n-gram memory, and low active compute.",
+      "sourceLabel": "Hugging Face",
+      "variantOf": "hf:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+      "developer": {
+        "lab": "alibaba",
+        "name": "Alibaba",
+        "country": "CN"
+      },
+      "license": "apache-2.0",
+      "sourceUrls": [
+        "https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF"
+      ]
+    },
+    "drafterPending": false,
+    "drafterWithheld": true,
+    "drafterWithheldReason": "NotFasterOnThisMachine",
+    "drafterChoice": {
+      "_tag": "Auto"
+    },
+    "contextChoice": {
+      "_tag": "Auto"
+    },
+    "storageBytes": 44790217184,
+    "servingState": {
+      "_tag": "Assessed",
+      "metadata": {
+        "format": "gguf",
+        "architecture": "qwen4exp",
+        "quantization": "NVFP4",
+        "quantizationName": "4-bit",
+        "storageBytes": 44790217184,
+        "maximumContextLength": 1048576
+      },
+      "capabilities": {
+        "vision": true,
+        "tools": true,
+        "structuredOutput": true,
+        "reasoning": {
+          "supported": true,
+          "efforts": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ],
+          "defaultEffort": "high"
+        }
+      },
+      "assessment": {
+        "_tag": "Fits",
+        "profile": {
+          "contextLength": 1048576
+        },
+        "served": {
+          "contextLength": 393216
+        },
+        "memory": {
+          "totalRequiredBytes": 12062261516,
+          "requiredSystemMemoryBytes": 12062261516,
+          "breakdown": {
+            "weightsBytes": 7103196464,
+            "contextBytes": 4756418624,
+            "overheadBytes": 202646428
+          }
+        },
+        "residency": {
+          "_tag": "Streamed",
+          "bank": {
+            "experts": 256,
+            "slots": 35,
+            "floorSlots": 6,
+            "coldExperts": {
+              "_tag": "Disk"
+            }
+          },
+          "performance": {
+            "_tag": "Estimated",
+            "samples": [
+              {
+                "contextTokens": 25000,
+                "estimatedTokensPerSecond": 3.7849235373141523
+              },
+              {
+                "contextTokens": 50000,
+                "estimatedTokensPerSecond": 3.7409483709573235
+              },
+              {
+                "contextTokens": 75000,
+                "estimatedTokensPerSecond": 3.697983320252943
+              },
+              {
+                "contextTokens": 393216,
+                "estimatedTokensPerSecond": 3.0234175738015314
+              }
+            ]
+          },
+          "floorPerformance": {
+            "_tag": "Estimated",
+            "samples": [
+              {
+                "contextTokens": 25000,
+                "estimatedTokensPerSecond": 2.946778176815136
+              },
+              {
+                "contextTokens": 50000,
+                "estimatedTokensPerSecond": 2.920053837958129
+              },
+              {
+                "contextTokens": 75000,
+                "estimatedTokensPerSecond": 2.8938098688224043
+              },
+              {
+                "contextTokens": 393216,
+                "estimatedTokensPerSecond": 2.5967458147905065
+              }
+            ]
+          }
+        },
+        "placement": {
+          "deviceBytes": 6334436544,
+          "hostBytes": 0,
+          "diskBytes": 15642132480,
+          "lookupDiskBytes": 21885825024
+        }
+      }
+    },
+    "acquisitionState": {
+      "_tag": "Installed",
+      "installation": {
+        "installedBytes": 44790217184
+      },
+      "residencyState": {
+        "_tag": "Ready",
+        "allocation": {
+          "contextWindowTokens": 393216,
+          "memoryDomains": [
+            {
+              "modelBytes": 4724966084,
+              "contextBytes": 126388416,
+              "computeBytes": 496117406,
+              "auxiliaryBytes": 0
+            }
+          ],
+          "promptGroupPlaces": {
+            "held": 1,
+            "capacity": 768
+          },
+          "streaming": {
+            "experts": 256,
+            "slots": 6,
+            "floorSlots": 6,
+            "ceilingSlots": 92,
+            "tiers": [
+              {
+                "bytes": 651172032
+              }
+            ],
+            "diskBytes": 17652252672,
+            "tables": [
+              {
+                "records": 6,
+                "floorRecords": 6,
+                "ceilingRecords": 227,
+                "bytes": 10616832,
+                "lastResize": {
+                  "_tag": "Shrank",
+                  "to": 6,
+                  "by": 2,
+                  "atUnixMs": 1796870579863
+                }
+              }
+            ],
+            "lastResize": {
+              "_tag": "Shrank",
+              "to": 6,
+              "by": 5,
+              "atUnixMs": 1796870571521
+            }
+          }
+        },
+        "device": {
+          "backend": "metal"
+        },
+        "devices": [
+          {
+            "backend": "metal"
+          }
+        ]
+      }
+    }
+  },
+  "hidden": false,
+  "drafterCandidates": [
+    {
+      "category": "CuratedDrafter",
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Qwen4-35B-A3B-GGUF",
+        "commit": "6205f4e2717c518d64219e7e67013b1553b12290",
+        "path": "Qwen4-35B-A3B-DFlash2-BF16.gguf"
+      },
+      "name": "Magnitude DFlash2 for Qwen4 35B-A3B",
+      "label": "Trained for Qwen4 35B-A3B",
+      "sizeBytes": 790364160,
+      "lineage": "Exact",
+      "verdict": {
+        "_tag": "Bound",
+        "method": {
+          "_tag": "DFlash2"
+        },
+        "memoryBytes": 1315030117
+      },
+      "automatic": false,
+      "onThisComputer": false,
+      "method": {
+        "_tag": "DFlash2"
+      }
+    },
+    {
+      "category": "BuiltIn",
+      "reference": {
+        "_tag": "Embedded"
+      },
+      "name": "MTP heads",
+      "label": "Built into this model",
+      "sizeBytes": 0,
+      "lineage": "Exact",
+      "verdict": {
+        "_tag": "Bound",
+        "method": {
+          "_tag": "Mtp"
+        },
+        "memoryBytes": 2982243575
+      },
+      "automatic": false,
+      "onThisComputer": true,
+      "method": {
+        "_tag": "Mtp"
+      }
+    }
+  ]
+}
