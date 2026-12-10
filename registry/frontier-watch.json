@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "updated": "2026-12-09",
+  "purpose": "Permanent daily frontier watch. Deterministic; no model calls. Run by scripts/frontier_watch.py.",
+  "entries": [
+    {
+      "id": "magnitude-engine",
+      "kind": "github-releases",
+      "repo": "magnitudedev/magnitude",
+      "pinned": "@magnitudedev/cli@0.3.24",
+      "note": "MacBook Air local engine. Re-run the Mac Arm A/B suite only on a material release change."
+    },
+    {
+      "id": "magnitude-qwen4-35b-package",
+      "kind": "hf-model",
+      "repo": "magnitudedev/Qwen4-35B-A3B-GGUF",
+      "pinned": "8cc98e98b3d032819822cb24e6f1c3053e81af16",
+      "note": "Arm B package (NVFP4 + DFlash2 + PLE shard)."
+    },
+    {
+      "id": "qwen38-9b-gguf",
+      "kind": "hf-model",
+      "repo": "empero-ai/Qwen3.8-9B-Distill-GGUF",
+      "pinned": "760121cd70bb4c36b2b5ec58eb765e0df5987efe",
+      "note": "Arm A Q4_K_M, file sha256 df13d66021cef676f82be74053220fd75af6bf2a6a7fb77f5222ab9e50744a7a."
+    },
+    {
+      "id": "qwen38-9b-mlx",
+      "kind": "hf-model",
+      "repo": "keXjos/Qwen3.8-9B-mlx-4Bit",
+      "pinned": "3833d0220ac862d6de38448c0cd414bd2ca29d00",
+      "note": "Mac production baseline; do not overwrite without a qualification."
+    }
+  ]
+}
