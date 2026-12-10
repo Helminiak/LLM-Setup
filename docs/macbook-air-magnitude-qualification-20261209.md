@@ -13,10 +13,7 @@ Hermes engineering tasks, and is **faster on long prompts** but **~30 % slower o
 | metric | MLX baseline | Magnitude 0.3.24 | winner |
 |---|---|---|---|
 | decode, short output | 31.1–31.5 tok/s | 20.1–23.8 tok/s | MLX |
-| prefill @ 2.5 k prompt | 149 tok/s (cooled) | 204 tok/s | Magnitude 1.4× |
-| prefill @ 9.8 k prompt | 136 tok/s (cooled) | 150 tok/s | Magnitude 1.1× |
-| prefill @ 19.7 k prompt | 107 tok/s (cooled) | 198 tok/s | Magnitude 1.9× |
-| prefill @ 39.4 k prompt | 99 tok/s | 118 tok/s | Magnitude 1.2× |
+| prefill speed | not qualified at this SHA — shared-prefix ladder, cache reuse unrecorded (section 6) | same | — |
 | usable context verified | 19.7 k and 39.4 k actual tokens | 19.7 k and 39.4 k actual tokens | tie |
 | 5-case semantic | 4/5 | 4/5 (same case fails) | tie |
 | coding task (executed tests) | pass | pass | tie |
@@ -27,7 +24,7 @@ Hermes engineering tasks, and is **faster on long prompts** but **~30 % slower o
 
 Both engines fail the same character-reversal probe; neither is a quality upgrade on the
 9B dense lineage. **Magnitude is not a drop-in replacement for short-turn engineering work,
-but it is the better long-context runtime on this host.** Arm B (Qwen4-35B-A3B) is a different
+but its long-context speed advantage is not yet qualified.** Arm B (Qwen4-35B-A3B) is a different
 trade: 5/5 semantic probes at 6.3 tok/s and 3.3 accepted tasks/hour (section 9). The production
 recommendation is section 10.
 

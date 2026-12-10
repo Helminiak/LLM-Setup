@@ -1035,18 +1035,18 @@ Python 3.12.16, `:10240`, `--max-tokens 4096 --temp 0 --prompt-cache-size 4 --ch
 
 Arm A (dense 9B, `Qwen3.8-9B-Q4_K_M`, file sha256 `df13d660…`, rev `760121cd…`, reasoning none):
 decode 20.1–23.8 t/s vs MLX 31.1–31.5; prefill 204/179/150/198/118 t/s at 2.5/5/9.8/19.7/39.4 k
-tokens vs MLX 121/125/113/105/99; verified 64 k retrieval on both; 4/5 semantic on both with the same
+tokens vs MLX 149/152/136/107 cooled (121/125/113/105 hot); verified retrieval at 39,368 prompt tokens on both; 4/5 semantic on both with the same
 failure (character reversal); coding and JSON probes pass on both; 3/3 Hermes engineering tasks accepted,
 52.7 accepted tasks/h vs MLX 68.3, 64,631 tokens/task vs 56,450; footprint 5,847 MB vs 6,619 MB.
 
-Sustained 600 s: 11.3 s → 18.0 s per identical request (−59 %), no firmware thermal warning, RSS and swap flat.
+Sustained 600 s: 11.3 s → 18.0 s per identical request (wall +59 %, throughput ≈ −37 %), no firmware thermal warning, RSS and swap flat.
 Reasoning: `reasoning_effort: none|high` is exposed and kept out of `content`, but reasoning tokens are
 charged to `max_tokens`; `high` with `max_tokens: 64` returned empty content. The MLX thinking-budget trap
 is therefore not resolved, only made switchable. Use `none` for agent turns, `high` with ≥1024 tokens.
 
 Arm B (`Qwen4-35B-A3B` NVFP4, rev `8cc98e98…`, 45.58 GB package, PLE table streamed from shard 2 at ~2 KB/token):
 44 GB on disk, 15 GB free while running, footprint 7,524 MB, decode 6.3 t/s without drafter (DFlash2
-costs 36 % on this host and is not used), 5/5 semantic, 4 k retrieval pass, one Hermes task accepted in
+costs 37 % on this host and is not used), 5/5 semantic, 4 k retrieval pass, one Hermes task accepted in
 1,093 s → 3.3 accepted tasks/h. Batch/background worker only; not promoted. 262 k advertised context not
-attempted; 64 k already drove free pages to 78 MB on the 9B arm. Full report:
+attempted; the "64 k" rung is 39,368 actual tokens and already drove free pages to 78 MB on the 9B arm. Full report:
 `docs/macbook-air-magnitude-qualification-20261209.md`.
