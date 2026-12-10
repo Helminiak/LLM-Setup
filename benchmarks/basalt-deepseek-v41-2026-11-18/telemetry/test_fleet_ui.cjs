@@ -23,6 +23,9 @@ const covered = summary({summary:{loaded_models:4,generating_models:2,accelerato
 assert.match(covered,/Generating models/);
 assert.match(covered,/Measured accelerator utilization/);
 assert.match(covered,/40% · 3\/4/);
+const partialModels = summary({summary:{active_workers:0,active_workers_partial:true,configured_workers:4,loaded_models:2,loaded_models_partial:true,generating_models:0,generating_models_partial:true}});
+assert.match(partialModels,/≥ 0 \/ 4/);
+assert.match(partialModels,/≥ 2/);
 const series = seriesFromHosts([{key:'5090fe',label:'5090FE',hardware:'GPU',models:[{id:'same',model:'Model A',allocation:'GPU 0'}],trend:{models:{same:{points:[[100,2]]}}}}]);
 assert.equal(series[0].key,'5090fe:GPU 0');
 const graph=svg([{...series[0],points:[[100,2],[101,null],[102,3]]}],103,4);

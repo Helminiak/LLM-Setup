@@ -279,11 +279,82 @@ class CandidateTests(unittest.TestCase):
                 payload = reality.fleet_payload(60)
             summary = payload["summary"]
             self.assertEqual(summary["generating_models"], 1)
+            self.assertTrue(summary["generating_models_partial"])
             self.assertEqual(summary["accelerator_util_pct"], 40)
             self.assertEqual(summary["accelerator_util_coverage"], 0.25)
             series = next(iter(payload["hosts"][0]["trend"]["models"].values()))
             self.assertAlmostEqual(series["average_tps"], 10/60)
             self.assertEqual(series["peak_tps"], 20)
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
+    def test_no_reporting_hosts_does_not_claim_zero_loaded_models(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                summary = reality.fleet_payload(60)["summary"]
+            self.assertIsNone(summary["loaded_models"])
+            self.assertIsNone(summary["generating_models"])
+            self.assertIsNone(summary["active_workers"])
+            self.assertIsNone(summary["accelerator_util_pct"])
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
+    def test_same_model_on_two_lanes_has_distinct_legend_statistics(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            rows = []
+            for lane, device, tokens, rate in (("gpu0", "RTX 5090 GPU 0", 600, 10),
+                                               ("gpu1", "RTX 5090 GPU 1", 60, 1)):
+                rows.append({"host": "5090fe", "device": device, "lane": lane,
+                             "model": "same-model", "config": "same-config", "session": "same-session",
+                             "ts": 100, "state": "generating", "tps": rate,
+                             "output_delta": tokens, "active_requests": 1, "queued_requests": None})
+            reality.STORE.ingest(rows)
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                series = reality.fleet_payload(60)["hosts"][0]["trend"]["models"]
+            by_lane = {row["lane"]: row for row in series.values()}
+            self.assertEqual(by_lane["gpu0"]["average_tps"], 10)
+            self.assertEqual(by_lane["gpu1"]["average_tps"], 1)
+            self.assertEqual(by_lane["gpu0"]["peak_tps"], 10)
+            self.assertEqual(by_lane["gpu1"]["peak_tps"], 1)
+        finally:
+            reality.STORE.close()
+            reality.STORE = old_store
+            reality.SNAPSHOTS.clear()
+
+    def test_rollup_legend_excludes_tokens_before_window_start(self):
+        old_store = reality.STORE
+        reality.STORE = reality.FleetStore(":memory:")
+        reality.SNAPSHOTS.clear()
+        try:
+            def row(ts, tokens, rate):
+                return {"host": "5090fe", "device": "RTX 5090 GPU 0", "lane": "gpu0",
+                        "model": "one-model", "config": "cfg", "session": "s1", "ts": ts,
+                        "state": "generating", "tps": rate, "output_delta": tokens,
+                        "active_requests": 1, "queued_requests": None}
+            reality.STORE.ingest([row(1399, 3600, 100), row(1401, 360, 10)])
+            reality.STORE.compact(now=5000)
+            with patch.object(reality.time, "time", return_value=5000), patch.object(
+                reality.time, "monotonic", return_value=5000
+            ):
+                payload = reality.fleet_payload(3600)
+            series = next(iter(payload["hosts"][0]["trend"]["models"].values()))
+            self.assertAlmostEqual(series["average_tps"], 0.1)
+            self.assertEqual(series["peak_tps"], 10)
+            self.assertAlmostEqual(payload["summary"]["average_tps"], 0.1)
         finally:
             reality.STORE.close()
             reality.STORE = old_store

@@ -830,39 +830,51 @@ def fleet_payload(window=300):
         series = {}
         aligned = {}
         model_window = {}
+        start = wall_now-window
+        first_full_bucket = math.ceil(start/resolution) if resolution else None
+        def add_window_stat(item, item_resolution):
+            identity = (item["host"], item["lane"], item["model"], item["config"], item["session"])
+            stat = model_window.setdefault(identity, {"tokens": 0, "known": False, "peak": None})
+            token_delta = item.get("output_delta") if item_resolution == 0 else item.get("token_count")
+            if token_delta is not None:
+                stat["tokens"] += token_delta
+                stat["known"] = True
+            measured_peak = item.get("tps") if item_resolution == 0 else item.get("tps_peak")
+            if measured_peak is not None:
+                stat["peak"] = max(stat["peak"] or 0, measured_peak)
         for item in rows:
             host = item["host"]
-            model_key = (host, item["model"], item["config"])
-            window_stat = model_window.setdefault(model_key, {"tokens": 0, "known": False, "peak": None})
             key = "/".join((item["lane"], item["model"], item["config"], item["session"]))
             ts = item["ts_ms"]/1000 if resolution == 0 else item["bucket"]*resolution
             rate = item["tps"] if resolution == 0 else (
                 item["tps_sum"]/item["valid_samples"] if item["valid_samples"] else None)
             state = item.get("state", "historical")
-            token_delta = item.get("output_delta") if resolution == 0 else item.get("token_count")
-            if token_delta is not None:
-                window_stat["tokens"] += token_delta
-                window_stat["known"] = True
-            measured_peak = rate if resolution == 0 else item.get("tps_peak")
-            if measured_peak is not None:
-                window_stat["peak"] = max(window_stat["peak"] or 0, measured_peak)
+            if resolution == 0 or item["bucket"] >= first_full_bucket:
+                add_window_stat(item, resolution)
             series.setdefault(host, {}).setdefault(key, {"name": item["model"], "device": item["device"],
-                                                       "config": item["config"],
+                                                       "config": item["config"], "lane": item["lane"],
+                                                       "session": item["session"],
                                                        "bucket_seconds": resolution or 1,
                                                        "points": []})["points"].append([ts, rate, state])
             if rate is not None:
                 bucket = int(ts) if resolution == 0 else ts
                 aligned.setdefault(bucket, {})[item["lane"]] = rate
+        if resolution and first_full_bucket*resolution > start:
+            for item in STORE.history(start, min(wall_now+0.001, first_full_bucket*resolution), 0):
+                add_window_stat(item, 0)
         for host in hosts:
             host["trend"] = {"models": series.get(host["key"], {}),
                              "stale": host["health"] != "online"}
             for lane_series in host["trend"]["models"].values():
-                stat = model_window.get((host["key"], lane_series["name"], lane_series["config"]))
+                stat = model_window.get((host["key"], lane_series["lane"], lane_series["name"],
+                                         lane_series["config"], lane_series["session"]))
                 if stat:
                     lane_series["average_tps"] = stat["tokens"]/window if stat["known"] else None
                     lane_series["peak_tps"] = stat["peak"]
             for model in host["models"]:
-                stat = model_window.get((host["key"], model["model"], model.get("config_fingerprint", "unknown")))
+                lane = f"{host['key']}:{model.get('port') or model.get('alias') or model['device']}"
+                stat = model_window.get((host["key"], lane, model["model"],
+                                         model.get("config_fingerprint", "unknown"), str(model["id"])))
                 if stat:
                     model["rolling_average_tps"] = stat["tokens"]/window if stat["known"] else None
                     model["rolling_basis"] = "effective wall interval" if stat["known"] else None
@@ -885,6 +897,7 @@ def fleet_payload(window=300):
         loaded_models = sum(m["state"] in ("generating", "prefill", "idle", "loaded")
                             for host in hosts for m in host["models"])
         generating_models = sum(m["state"] == "generating" for host in hosts for m in host["models"])
+        models_partial = known_hosts < len(HOSTS)
         accelerator_util = [gpu["util"] for host in hosts if host["health"] == "online"
                             for gpu in host["gpus"] if isinstance(gpu.get("util"), (int, float))
                             and not isinstance(gpu["util"], bool) and math.isfinite(gpu["util"])]
@@ -893,9 +906,12 @@ def fleet_payload(window=300):
                    "average_tps": measured["effective_wall_tps"],
                    "peak_tps": measured["peak_aligned_tps"],
                    "total_output_tokens": measured["output_tokens"],
-                   "active_workers": active_workers, "configured_workers": 4,
-                   "loaded_models": loaded_models,
-                   "generating_models": generating_models,
+                   "active_workers": active_workers if known_hosts else None,
+                   "active_workers_partial": models_partial, "configured_workers": 4,
+                   "loaded_models": loaded_models if known_hosts else None,
+                   "loaded_models_partial": models_partial,
+                   "generating_models": generating_models if known_hosts else None,
+                   "generating_models_partial": models_partial,
                    "accelerator_util_pct": sum(accelerator_util)/len(accelerator_util) if accelerator_util else None,
                    "accelerator_util_coverage": len(accelerator_util)/4,
                    "active_requests": measured["active_requests"],
