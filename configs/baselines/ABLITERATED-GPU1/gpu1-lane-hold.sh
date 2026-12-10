@@ -15,7 +15,12 @@ systemctl --user start "$UNIT" || exit 1
 stop_unit() { systemctl --user stop "$UNIT" >/dev/null 2>&1 || true; exit 0; }
 trap stop_unit TERM INT HUP
 
-while systemctl --user is-active --quiet "$UNIT"; do
-  sleep 2
+# Stay attached through the whole lifecycle, including "deactivating", so llama-swap does not
+# consider the model stopped while ExecStopPost is still handing GPU1 back to production.
+while :; do
+  st=$(systemctl --user show -p ActiveState --value "$UNIT" 2>/dev/null || echo unknown)
+  case "$st" in
+    active|activating|deactivating|reloading) sleep 2 ;;
+    *) exit 0 ;;
+  esac
 done
-exit 0

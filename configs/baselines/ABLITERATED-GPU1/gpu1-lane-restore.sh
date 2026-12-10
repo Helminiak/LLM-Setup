@@ -23,8 +23,8 @@ ledger() {
     "$(date -Is)" "$1" "$LABEL" "$OWN_UNIT" "$(gpu1_used)" "$(systemctl --user is-active "$PROD_UNIT" 2>/dev/null)" >>"$LEDGER"
 }
 
-exec 9>>"$LOCK" 2>/dev/null || { log "RESTORE-WARN: cannot open lane lock; continuing"; }
-flock -w 120 9 2>/dev/null
+exec 9>>"$LOCK" 2>/dev/null || { log "RESTORE-FAIL: cannot open lane lock; not mutating shared lane state"; exit 1; }
+flock -w 120 9 || { log "RESTORE-FAIL: another transition holds the GPU1 lock for 120 s; lane left as-is"; exit 1; }
 
 # Only the unit that currently claims the lane may hand it back.
 if [ -r "$CLAIM" ] && [ "$(cat "$CLAIM" 2>/dev/null)" != "$OWN_UNIT" ]; then
@@ -46,21 +46,30 @@ fi
 
 rm -f "$CLAIM"
 
-# 2) Restore production if it is not already up.
-if [ "$(systemctl --user is-active "$PROD_UNIT" 2>/dev/null)" != active ]; then
-  log "starting $PROD_UNIT"
-  systemctl --user start "$PROD_UNIT" || { ledger "restore-failed"; exit 1; }
-fi
-
-# 3) Wait for the production endpoint to answer.
-for i in $(seq 1 300); do
-  if curl -sf -m 3 "http://127.0.0.1:${PROD_PORT}/health" >/dev/null 2>&1; then
-    log "production lane $PROD_UNIT ready after ${i}s"
-    ledger "lane-restored"
-    exit 0
+# 2) Restore production, with retries. ExecStopPost is the last hook, so a failed start must
+# leave a loud marker rather than a silent empty lane.
+ok=0
+for attempt in 1 2; do
+  if [ "$(systemctl --user is-active "$PROD_UNIT" 2>/dev/null)" != active ]; then
+    log "starting $PROD_UNIT (attempt $attempt)"
+    systemctl --user start "$PROD_UNIT" 2>/dev/null || true
   fi
-  sleep 1
+  # The production lane needs 70-110 s to serve at 262144 ctx, so wait 240 s per attempt and do
+  # not stop the unit between attempts (a restart would only buy a second cold load).
+  for i in $(seq 1 240); do
+    if curl -sf -m 3 "http://127.0.0.1:${PROD_PORT}/health" >/dev/null 2>&1; then
+      ok=1; log "production lane $PROD_UNIT healthy after ${i}s (attempt $attempt)"; break
+    fi
+    sleep 1
+  done
+  [ "$ok" = 1 ] && break
+  sleep 5
 done
-log "RESTORE-FAIL: $PROD_UNIT did not become healthy in 300 s"
+if [ "$ok" = 1 ]; then
+  ledger "lane-restored"
+  exit 0
+fi
+printf 'GPU1 has no healthy resident: %s did not come up after 3 attempts at %s\n' "$PROD_UNIT" "$(date -Is)" >"$STATE/RESTORE-FAILED"
+log "RESTORE-FAIL: $PROD_UNIT not healthy after 3 attempts; marker written"
 ledger "restore-failed"
 exit 1

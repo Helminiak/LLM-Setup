@@ -28,5 +28,7 @@ ExecStart=/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build
   --image-min-tokens 1024 --spec-type draft-mtp --spec-draft-n-max 2
 ExecStopPost=/home/joe/bin/gpu1-lane-restore.sh abl-optional gsq-lane-gpu1-abliterated.service
 TimeoutStartSec=300
-TimeoutStopSec=180
+# Long enough for ExecStartPre's drain+VRAM wait and, on stop, for ExecStopPost's lock wait,
+# VRAM wait and up to three production-start attempts.
+TimeoutStopSec=900
 Restart=no

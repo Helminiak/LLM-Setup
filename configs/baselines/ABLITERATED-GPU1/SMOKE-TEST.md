@@ -27,3 +27,12 @@ Measured performance (same launch flags as production, MTP depth 2):
 Limitations: no LoRA adapter; no ngram-mod speculative decoding (not in the production lane either);
 resident-interval interruption of the 46 h production observation on GPU1 is recorded in
 /home/joe/wt-model-storage-20261208/LANE-INTERRUPTION-20261209.md and the lane ledger.
+
+Receipts: evidence/receipts-20261209.json (load, identity, chat, tool call, token accounting, 61812-token context with needle, memory, reality snapshot)
+and evidence/recovery-20261209.json. Streaming and reasoning raw responses are evidence/streaming.sse and evidence/reasoning.json.
+
+Independent review finding (CHANGES_REQUIRED at 6b79b63) fixed and re-verified:
+- restore waited 90 s per attempt, so a 262144-ctx cold load missed it and needed 3 attempts (230 s total). Now 240 s per attempt, no restart between attempts; re-verified: attempt 1, production healthy 42 s, total restore 51 s.
+- drain now needs three consecutive explicit idle readings and fails closed on unknown or malformed data; a claim held by another unit blocks the take; the claim is cleared only after production is healthy.
+- hold child stays attached through deactivating, so llama-swap does not consider the model stopped while production is still being restored.
+- loading any other llama-swap model evicts this one (default swap group), so a Hermes auxiliary request for q35-gpu1 will hand GPU1 back to production. Expected, not a defect.

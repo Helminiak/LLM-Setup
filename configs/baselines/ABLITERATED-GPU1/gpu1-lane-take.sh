@@ -31,12 +31,12 @@ fail() { log "TAKE-FAIL: $*"; ledger "take-failed"; exit 1; }
 exec 9>>"$LOCK" || fail "cannot open lane lock"
 flock -w 240 9 || fail "another lane transition holds the GPU1 lock for 240 s"
 
-# 0) A different lane unit already claims GPU1.
+# 0) Another lane owns the claim. Strict: any claim that is not ours blocks the take until
+# gpu1-lane-restore.sh clears it, whatever state that unit happens to report.
 if [ -r "$CLAIM" ]; then
   holder=$(cat "$CLAIM" 2>/dev/null)
-  if [ -n "${holder:-}" ] && [ "$holder" != "$OWN_UNIT" ] &&
-     [ "$(systemctl --user is-active "$holder" 2>/dev/null)" = active ]; then
-    fail "GPU1 is claimed by active unit '$holder'"
+  if [ -n "${holder:-}" ] && [ "$holder" != "$OWN_UNIT" ]; then
+    fail "GPU1 is claimed by '$holder' (claim not cleared); refusing to take the lane"
   fi
 fi
 
@@ -56,21 +56,26 @@ if ss -ltn 2>/dev/null | grep -qE '(^|[[:space:]])(127\.0\.0\.1|\*|0\.0\.0\.0):1
   fail "port 18998 is already bound by another process"
 fi
 
-# 2) Drain: never stop the production lane under an in-flight request.
+# 2) Drain: never stop the production lane under an in-flight request. Strict parse: only three
+# consecutive readings that explicitly say is_processing is false count as idle. A transport
+# error, a malformed body or a missing field is unknown and therefore fail-closed.
 if [ "$prod_active" = active ]; then
-  busy=2
+  idle=0
   for _ in $(seq 1 120); do
     busy=$(curl -sf -m 3 "http://127.0.0.1:${PROD_PORT}/slots" 2>/dev/null |
       /usr/bin/python3 -c 'import json,sys
 try:
-    print(int(any(s.get("is_processing") for s in json.load(sys.stdin))))
+    s=json.load(sys.stdin)
+    f=[x for x in s if "is_processing" in x]
+    print("1" if (len(f)!=len(s) or any(x["is_processing"] is not False for x in f) or not s) else "0")
 except Exception:
-    print(2)' 2>/dev/null)
-    [ "${busy:-2}" = 0 ] && break
-    [ "${busy:-2}" = 2 ] && break
-    sleep 1
+    print("2")' 2>/dev/null)
+    case "${busy:-2}" in
+      0) idle=$((idle+1)); [ "$idle" -ge 3 ] && break ;;
+      *) idle=0; sleep 1 ;;
+    esac
   done
-  [ "${busy:-2}" != 1 ] || fail "production lane still processing a request after the 120 s drain window"
+  [ "$idle" -ge 3 ] || fail "production lane never reported three consecutive explicit idle readings (last=$busy)"
 
   log "stopping $PROD_UNIT"
   systemctl --user stop "$PROD_UNIT" || fail "systemctl stop $PROD_UNIT failed"
@@ -80,8 +85,10 @@ fi
 #    here: it began 3 s after the stop and could not allocate 15.9 GB.
 for i in $(seq 1 90); do
   used=$(gpu1_used)
-  if [ -n "${used:-}" ] && [ "$used" -lt "$FREE_MIB" ]; then
-    log "GPU1 free (${used} MiB) after ${i}s"
+  uuid=$(nvidia-smi --id=1 --query-gpu=uuid --format=csv,noheader 2>/dev/null | tr -d ' ')
+  apps=$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader 2>/dev/null | grep -c "${uuid:-none}")
+  if [ -n "${used:-}" ] && [ "$used" -lt "$FREE_MIB" ] && [ "${apps:-1}" -eq 0 ]; then
+    log "GPU1 free (${used} MiB, 0 compute apps) after ${i}s"
     printf '%s\n' "$OWN_UNIT" >"$CLAIM"
     ledger "lane-taken"
     exit 0

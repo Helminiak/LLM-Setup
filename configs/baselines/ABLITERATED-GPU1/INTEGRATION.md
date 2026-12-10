@@ -32,9 +32,10 @@ effort, sampling and MTP depth as gsq-lane-gpu1-mtp002.service: build-sm120 llam
 --reasoning-effort xhigh --spec-type draft-mtp --spec-draft-n-max 2`.
 
 Deliberate differences: (1) no `--lora` (owner decision, adapter not qualified on this
-derivative); (2) `MemoryMax=20G` instead of 16G, because the parent lane reached its 16G
-cap (16G peak / 3.5G swap peak). Measured here: cgroup peak 12.03 GB, VmHWM 7.73 GB, so
-the 20G cap is headroom, not a behaviour change.
+derivative); (2) `MemoryMax=20G` instead of 16G. That is a larger allowance, not a
+behaviour change: the parent lane saturated its 16G cap (16G peak / 3.5G swap peak), while
+this lane measured a 12.03 GB cgroup peak and 7.73 GB VmHWM, so the extra headroom was not
+required by this run and costs nothing while unused.
 
 Inherited and verified active at runtime, not just on the command line: MTP draft context
 created against this file ("creating MTP draft context against the target model '<file>'"),
@@ -48,9 +49,14 @@ GPU1 has one resident. The standing owner is `gsq-lane-gpu1-mtp002.service` (:18
 BASE-GSQ-002, fronted by QwenGuard on :19098). The abliterated lane is
 `gsq-lane-gpu1-abliterated.service` (:18998) and it cannot run beside it.
 
-- `ExecStartPre=/home/joe/bin/gpu1-lane-take.sh` waits for an idle slot, stops the standing
-  lane, and waits until GPU1 really releases VRAM (fail-closed, ≤90 s) before llama-server
-  starts. A flock plus a claim file serialise every handoff.
+- `ExecStartPre=/home/joe/bin/gpu1-lane-take.sh` requires three consecutive explicit idle
+  readings from `/slots`, stops the standing lane, and waits until GPU1 really releases VRAM
+  *and* carries no compute application (fail-closed, ≤90 s) before llama-server starts. A
+  flock plus a claim file serialise every handoff; a claim held by another unit blocks the
+  take until that unit's restore clears it. One residual race is documented and accepted: the
+  only admission path for the standing lane is QwenGuard (:19098), which has no drain fence,
+  so a request that arrives between the last idle reading and `systemctl stop` fails once and
+  is visible in the llama-server journal. Production is restarted immediately afterwards.
 - `ExecStopPost=/home/joe/bin/gpu1-lane-restore.sh` starts the standing lane again after any
   exit path: clean stop, load failure, crash, llama-swap unload or ttl expiry.
 - llama-swap never spawns llama-server for this model. Its `cmd` is
@@ -75,16 +81,37 @@ returned the model's answer end to end (on-demand load included). Interactive: `
 session, provider `codebreaker` → `qwen4-abliterated`.
 
 Idle unload is `ttl: 600`, so an unused lane returns to production after ten minutes.
-`unloadTimeout: 300` covers the restore (measured 52-62 s).
+`unloadTimeout: 300` covers the restore (52-62 s measured). The hold child stays attached
+through `deactivating` as well, so llama-swap treats the model as stopped only after
+ExecStopPost has handed GPU1 back. If llama-swap were to force-kill the hold child, the unit
+keeps running under systemd; `systemctl --user stop gsq-lane-gpu1-abliterated.service` is then
+the recovery step and ExecStopPost still restores production.
 
-## Rollback
+## Rollback (ordered, verified)
 
-```
+```sh
+# 0) exact pre-change copy taken 2026-12-09 22:36:
+ls /home/joe/.config/llama-swap/config.yaml.bak-pre-abliterated-2026*
+
+# 1) stop accepting new loads and unload the alternative; ExecStopPost restores production
+curl -s -X POST http://127.0.0.1:8080/api/models/unload/qwen4-35b-a3b-gsq-rco-iq3s-abliterated
 systemctl --user stop gsq-lane-gpu1-abliterated.service
-cp /home/joe/.config/llama-swap/config.yaml.bak-pre-abliterated-* /home/joe/.config/llama-swap/config.yaml
+systemctl --user is-active gsq-lane-gpu1-abliterated.service    # expect inactive
+systemctl --user is-active gsq-lane-gpu1-mtp002.service         # expect active
+curl -sf http://127.0.0.1:18999/health                          # expect 200
+test ! -e /home/joe/.local/state/inference-lane-lease/gpu1.claim # expect no stale claim
+
+# 2) remove the model entry, then confirm llama-swap no longer advertises it
+cp /home/joe/.config/llama-swap/config.yaml.bak-pre-abliterated-2026* /home/joe/.config/llama-swap/config.yaml
+/home/joe/.local/bin/llama-swap -config /home/joe/.config/llama-swap/config.yaml -validate
+curl -s http://127.0.0.1:8080/v1/models | grep -c qwen4-abliterated   # expect 0
+
+# 3) remove the Hermes registry entries and confirm
 hermes -p hermes-supervisor config unset providers.codebreaker.models.qwen4-35b-a3b-gsq-rco-iq3s-abliterated
 hermes -p hermes-supervisor config unset providers.codebreaker.models.qwen4-abliterated
 ```
 Removing `gsq-lane-gpu1-abliterated.service` and `/home/joe/bin/gpu1-lane-*.sh` is optional:
-none of them is enabled at boot and none is referenced by the production lane. The production
-lane and its unit were never modified.
+none is enabled at boot and the production lane does not reference them. Keep
+`/home/joe/.local/state/inference-lane-lease/gpu1.lane.lock` — it is the shared flock inode;
+deleting it while a transition runs would split the lock. The production lane and its unit were
+never modified.
