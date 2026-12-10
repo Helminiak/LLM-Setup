@@ -611,8 +611,11 @@ def publish(host, sample, oldest=None):
                 delta = None
             if row["state"] == "idle":
                 rate = 0.0
-            active_requests = sum(slot_state(slot)[1] in ("prefill", "generating") for slot in slots
-                                  if isinstance(slot, dict)) if isinstance(slots, list) else None
+            slot_partial = isinstance(slots, list) and any(
+                not isinstance(slot, dict) or slot_state(slot)[1] is None for slot in slots)
+            active_requests = (sum(slot_state(slot)[1] in ("prefill", "generating") for slot in slots)
+                               if isinstance(slots, list) and not slot_partial else None)
+            row["slot_partial"] = slot_partial
             row["rate_label"] = rate_label(rate, row["state"])
             row["telemetry_at"] = sample_wall
             row["config_fingerprint"] = row.get("fingerprint") or "unknown"
@@ -897,9 +900,13 @@ def fleet_payload(window=300):
         loaded_models = sum(m["state"] in ("generating", "prefill", "idle", "loaded")
                             for host in hosts for m in host["models"])
         generating_models = sum(m["state"] == "generating" for host in hosts for m in host["models"])
-        models_partial = known_hosts < len(HOSTS) or any(
-            m["state"] in ("unavailable", "stale", "offline", "error")
-            for host in hosts for m in host["models"])
+        unknown_models = [(host, m) for host in hosts for m in host["models"]
+                          if m["state"] in ("unavailable", "stale", "offline", "error")
+                          or m.get("slot_partial")]
+        models_partial = known_hosts < len(HOSTS) or bool(unknown_models)
+        workers_partial = known_hosts < len(HOSTS) or any(
+            not (host["key"] == "5090fe" and m["device"] == "CPU")
+            for host, m in unknown_models)
         accelerator_util = [gpu["util"] for host in hosts if host["health"] == "online"
                             for gpu in host["gpus"] if isinstance(gpu.get("util"), (int, float))
                             and not isinstance(gpu["util"], bool) and math.isfinite(gpu["util"])]
@@ -909,7 +916,7 @@ def fleet_payload(window=300):
                    "peak_tps": measured["peak_aligned_tps"],
                    "total_output_tokens": measured["output_tokens"],
                    "active_workers": active_workers if known_hosts else None,
-                   "active_workers_partial": models_partial, "configured_workers": 4,
+                   "active_workers_partial": workers_partial, "configured_workers": 4,
                    "loaded_models": loaded_models if known_hosts else None,
                    "loaded_models_partial": models_partial,
                    "generating_models": generating_models if known_hosts else None,

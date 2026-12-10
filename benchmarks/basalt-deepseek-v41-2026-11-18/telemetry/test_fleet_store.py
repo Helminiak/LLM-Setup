@@ -48,6 +48,14 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(sum(r["token_count"] or 0 for r in again), 24)
         self.assertEqual(len(again), 3)
 
+    def test_new_lane_in_latest_compacted_bucket_remains_visible(self):
+        self.store.ingest([sample(1000)])
+        self.store.compact(now=1200)
+        self.store.ingest([sample(1001, lane="gpu1", device="GPU-uuid-1", tokens=7)])
+        rows = self.store.history(900, 2000, 60)
+        self.assertEqual({r["lane"]: r["token_count"] for r in rows},
+                         {"gpu0": 4, "gpu1": 7})
+
     def test_two_aliases_for_same_lane_instant_count_once(self):
         first = sample(1000)
         second = sample(1000, model="alias-for-same-engine", session="same-other-route")

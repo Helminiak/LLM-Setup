@@ -230,7 +230,7 @@ class FleetStore:
                                      (resolution,)).fetchone()[0]
             recent_start = (int(end // resolution) - 1) * resolution
             edge_start = max(start, min(recent_start,
-                                        (newest + 1) * resolution if newest is not None else start))
+                                        newest * resolution if newest is not None else start))
             edge = self.db.execute("""
               WITH raw AS MATERIALIZED (
               SELECT host,device,lane,model,config,session,role,

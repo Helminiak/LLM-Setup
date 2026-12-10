@@ -326,6 +326,14 @@ class CandidateTests(unittest.TestCase):
             self.assertTrue(summary["loaded_models_partial"])
             self.assertTrue(summary["generating_models_partial"])
             self.assertTrue(summary["active_workers_partial"])
+            reality.SNAPSHOTS["mac-air"]["models"][0]["state"] = "idle"
+            reality.SNAPSHOTS["5090fe"]["models"][0]["slot_partial"] = True
+            with patch.object(reality.time, "time", return_value=100), patch.object(
+                reality.time, "monotonic", return_value=100
+            ):
+                summary = reality.fleet_payload(60)["summary"]
+            self.assertTrue(summary["generating_models_partial"])
+            self.assertTrue(summary["active_workers_partial"])
         finally:
             reality.STORE.close()
             reality.STORE = old_store
