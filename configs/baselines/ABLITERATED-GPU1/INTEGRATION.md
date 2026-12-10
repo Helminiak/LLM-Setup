@@ -87,29 +87,36 @@ ExecStopPost has handed GPU1 back. If llama-swap were to force-kill the hold chi
 keeps running under systemd; `systemctl --user stop gsq-lane-gpu1-abliterated.service` is then
 the recovery step and ExecStopPost still restores production.
 
-## Rollback (ordered, verified)
+## Rollback (ordered, verified, fails loudly)
+
+Fence admission first: while the llama-swap entry exists, a request can reload the lane, so the
+entry is removed before anything is unloaded. Commands are chained so a failed check stops the
+sequence instead of leaving a half-restored host.
 
 ```sh
-# 0) exact pre-change copy taken 2026-12-09 22:36:
-ls /home/joe/.config/llama-swap/config.yaml.bak-pre-abliterated-2026*
+BK=/home/joe/.config/llama-swap/config.yaml.bak-pre-abliterated-20261209T223618   # exact pre-change copy
+test -f "$BK" && grep -q qwen4-35b-a3b-gsq-rco-iq3s-abliterated "$BK" && { echo "backup already contains the entry"; exit 1; }
 
-# 1) stop accepting new loads and unload the alternative; ExecStopPost restores production
-curl -s -X POST http://127.0.0.1:8080/api/models/unload/qwen4-35b-a3b-gsq-rco-iq3s-abliterated
+# 1) stop accepting new loads: remove the entry, validate, reload llama-swap
+cp "$BK" /home/joe/.config/llama-swap/config.yaml
+/home/joe/.local/bin/llama-swap -config /home/joe/.config/llama-swap/config.yaml -validate
+curl -s http://127.0.0.1:8080/v1/models | grep -c qwen4-abliterated && { echo "entry still advertised"; exit 1; }
+
+# 2) unload/stop the lane; ExecStopPost restores production
 systemctl --user stop gsq-lane-gpu1-abliterated.service
-systemctl --user is-active gsq-lane-gpu1-abliterated.service    # expect inactive
+systemctl --user is-active gsq-lane-gpu1-abliterated.service   # expect inactive
 systemctl --user is-active gsq-lane-gpu1-mtp002.service         # expect active
 curl -sf http://127.0.0.1:18999/health                          # expect 200
-test ! -e /home/joe/.local/state/inference-lane-lease/gpu1.claim # expect no stale claim
+test ! -e /home/joe/.local/state/inference-lane-lease/gpu1.claim
 
-# 2) remove the model entry, then confirm llama-swap no longer advertises it
-cp /home/joe/.config/llama-swap/config.yaml.bak-pre-abliterated-2026* /home/joe/.config/llama-swap/config.yaml
-/home/joe/.local/bin/llama-swap -config /home/joe/.config/llama-swap/config.yaml -validate
-curl -s http://127.0.0.1:8080/v1/models | grep -c qwen4-abliterated   # expect 0
-
-# 3) remove the Hermes registry entries and confirm
+# 3) remove the Hermes registry entries (new sessions stop seeing it)
 hermes -p hermes-supervisor config unset providers.codebreaker.models.qwen4-35b-a3b-gsq-rco-iq3s-abliterated
 hermes -p hermes-supervisor config unset providers.codebreaker.models.qwen4-abliterated
 ```
+The restore script clears the claim once GPU1's previous resident is gone and before it starts
+the production unit, so a failed production start still leaves no stale claim; a start failure
+writes `RESTORE-FAILED` in the lane state directory and ledgers `restore-failed`.
+
 Removing `gsq-lane-gpu1-abliterated.service` and `/home/joe/bin/gpu1-lane-*.sh` is optional:
 none is enabled at boot and the production lane does not reference them. Keep
 `/home/joe/.local/state/inference-lane-lease/gpu1.lane.lock` — it is the shared flock inode;

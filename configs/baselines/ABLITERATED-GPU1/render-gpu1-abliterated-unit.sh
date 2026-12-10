@@ -1,93 +1,154 @@
 #!/usr/bin/env python3
 """Render the abliterated GPU1 lane unit from the production lane unit.
 
-The production unit is the parent configuration. This renderer copies its ExecStart argv
-verbatim and changes only what makes the abliterated model a different lane: model file,
-PLE/mmproj paths, alias, port, and the absence of the behavioural LoRA. When the parent
-lane gains a flag, kernel build or qualified optimisation, re-rendering propagates it.
-Usage: render.py [--check|--install]
+The parent unit is authoritative. This renderer parses its ExecStart with systemd's own
+quoting and continuation rules, normalises the flags whose spelling varies (-m/--model,
+-a/--alias, --ple/--shard), drops every adapter flag, and asserts the two invariants the
+lane depends on: the model path is this derivative, and no LoRA is loaded. It then verifies
+the installed unit's argv as systemd parsed it, and rolls back if that differs.
+Usage: render-gpu1-abliterated-unit.sh [--check|--install|--stdout]
 """
-import re, subprocess, sys, pathlib
+import pathlib, subprocess, sys
 
 PARENT = pathlib.Path("/home/joe/.config/systemd/user/gsq-lane-gpu1-mtp002.service")
 TARGET = pathlib.Path("/home/joe/.config/systemd/user/gsq-lane-gpu1-abliterated.service")
+UNIT = "gsq-lane-gpu1-abliterated.service"
 D = "/home/joe/models/gsq-iq3-abliterated"
 REPL = {"model": D + "/Qwen4-35B-A3B-GSQ-RCO-Abliterated-IQ3_S-00001-of-00002.gguf",
         "ple": D + "/Qwen4-35B-A3B-ngram-BF16.gguf",
         "mmproj": D + "/mmproj-Qwen4-35B-A3B-BF16.gguf",
         "alias": "qwen4-35b-a3b-gsq-rco-iq3s-abliterated", "port": "18996"}
-DROP = {"--lora"}
+TAKES = {"-m": "model", "--model": "model", "--ple": "ple", "--shard": "ple",
+         "--mmproj": "mmproj", "-a": "alias", "--alias": "alias", "--port": "port"}
+ADAPTER_PREFIX = "--lora"
 
-def parent_argv():
-    txt = PARENT.read_text().splitlines()
-    out, grab = [], False
-    for line in txt:
-        if line.startswith("ExecStart="):
-            grab = True; line = line[len("ExecStart="):]
-        elif grab and not line.startswith((" ", "\t")) and not line.rstrip().endswith("\\"):
-            grab = False
-        if grab:
-            out.append(line.rstrip().rstrip("\\").strip())
-        elif out:
+def execstart_value(path):
+    """Return the raw ExecStart value, joining systemd line continuations."""
+    lines = path.read_text().splitlines()
+    idx = next((k for k, l in enumerate(lines) if l.startswith("ExecStart=")), None)
+    if idx is None:
+        raise SystemExit("parent has no ExecStart")
+    parts = [lines[idx][len("ExecStart="):]]
+    k = idx + 1
+    while k < len(lines):
+        prev = parts[-1]
+        if not prev.rstrip().endswith("\\"):
             break
-    return " ".join(out).split()
+        nxt = lines[k]
+        if nxt.lstrip().startswith("#"):
+            raise SystemExit("comment inside the parent ExecStart continuation: unsupported")
+        parts[-1] = prev.rstrip()[:-1]
+        parts.append(nxt)
+        k += 1
+    return "".join(parts)
+
+
+def tokenize(value):
+    """systemd-style split: whitespace separates, '..' literal, ".." with backslash escapes."""
+    toks, cur, i, quoted = [], [], 0, None
+    while i < len(value):
+        c = value[i]
+        if quoted:
+            if c == "\\" and quoted == '"' and i + 1 < len(value):
+                cur.append(value[i + 1]); i += 2; continue
+            if c == quoted:
+                quoted = None; i += 1; continue
+            cur.append(c); i += 1; continue
+        if c in " \t":
+            if cur: toks.append("".join(cur)); cur = []
+            i += 1; continue
+        if c in "\"'":
+            quoted = c; i += 1; continue
+        if c == "\\" and i + 1 < len(value):
+            cur.append(value[i + 1]); i += 2; continue
+        cur.append(c); i += 1
+    if quoted:
+        raise SystemExit("unterminated quote in parent ExecStart")
+    if cur: toks.append("".join(cur))
+    return toks
 
 def transform(argv):
     out, i = [], 0
-    takes = {"-m": "model", "--ple": "ple", "--shard": None, "--mmproj": "mmproj",
-             "--alias": "alias", "-a": "alias", "--port": "port"}
     while i < len(argv):
         a = argv[i]
-        if a in DROP:
-            i += 2; continue
-        if a in takes and i + 1 < len(argv):
-            key = takes[a]
-            out += [a, REPL[key] if key else argv[i + 1]]
-            i += 2; continue
+        if a == ADAPTER_PREFIX or a.startswith(ADAPTER_PREFIX + "-"):
+            i += 2 if (a in ("--lora", "--lora-scaled") and i + 1 < len(argv)) else 1
+            continue
+        if a in TAKES and i + 1 < len(argv):
+            out += [a, REPL[TAKES[a]]]; i += 2; continue
         out.append(a); i += 1
     return out
 
+def invariants(argv):
+    bad = [t for t in argv if t == ADAPTER_PREFIX or t.startswith(ADAPTER_PREFIX + "-")]
+    if bad:
+        raise SystemExit("adapter flag survived rendering: %s" % bad)
+    mflag = "-m" if "-m" in argv else ("--model" if "--model" in argv else None)
+    model = argv[argv.index(mflag) + 1] if mflag else None
+    if model != REPL["model"]:
+        raise SystemExit("model path not replaced (found %r)" % (model,))
+    for flag in ("--alias", "--port", "--ple", "--mmproj"):
+        if flag not in argv:
+            raise SystemExit("required flag %s missing from the parent command" % flag)
+
 def render():
-    av = transform(parent_argv())
-    exe = av[0]
-    body = ["ExecStart=" + exe + " " + " ".join(av[1:])]
+    argv = transform(tokenize(execstart_value(PARENT)))
+    invariants(argv)
     head = f"""[Unit]
-Description=Qwen4-35B-A3B GSQ-RCO IQ3_S ABLITERATED — GPU1 :18998 (optional, not a default)
+Description=Qwen4-35B-A3B GSQ-RCO IQ3_S ABLITERATED — GPU1 :{REPL['port']} (optional, not a default)
 Documentation=file://{D}/INTEGRATION.md
 After=network.target
 # GENERATED by /home/joe/bin/render-gpu1-abliterated-unit.sh from {PARENT.name}.
 # Do not hand-edit: re-render instead, so parent-lane flag changes propagate.
-# Downstream of the standing GPU1 lane: takes it through an explicit logged handoff
-# (ExecStartPre) and hands it back on every exit path (ExecStopPost).
 
 [Service]
 Type=simple
 WorkingDirectory={D}
 Environment=CUDA_VISIBLE_DEVICES=1
 # Parent runs MemoryMax=16G and saturated it (16G peak / 3.5G swap peak). 20G is a larger
-# allowance for this lane; measured cgroup peak is 12.03 GB, so it is unused headroom.
+# allowance for this lane; measured cgroup peak is 10.6-12.0 GB, so it is unused headroom.
 MemoryMax=20G
-ExecStartPre=/home/joe/bin/gpu1-lane-take.sh abl-optional gsq-lane-gpu1-abliterated.service
-"""
-    tail = f"""ExecStopPost=/home/joe/bin/gpu1-lane-restore.sh abl-optional gsq-lane-gpu1-abliterated.service
+ExecStartPre=/home/joe/bin/gpu1-lane-take.sh abl-optional {UNIT}
+ExecStart={" ".join(argv)}
+ExecStopPost=/home/joe/bin/gpu1-lane-restore.sh abl-optional {UNIT}
 TimeoutStartSec=300
-# Covers ExecStopPost: lock wait, VRAM wait, up to two production-start attempts of 240 s.
+# Covers ExecStopPost: 120 s lock wait + 90 s VRAM wait + a 420 s restore budget.
 TimeoutStopSec=900
 Restart=no
 """
-    return head + "\n".join(body) + "\n" + tail
+    return head, argv
+
+def installed_argv():
+    out = subprocess.run(["systemctl", "--user", "show", "-p", "ExecStart", "--value", UNIT],
+                         capture_output=True, text=True).stdout
+    marker = "argv[]="
+    if marker not in out:
+        return None
+    body = out.split(marker, 1)[1].split(" ;", 1)[0]
+    return tokenize(body)
 
 if __name__ == "__main__":
-    new = render()
     mode = sys.argv[1] if len(sys.argv) > 1 else "--stdout"
-    if mode == "--check":
+    text, argv = render()
+    if mode == "--stdout":
+        sys.stdout.write(text)
+    elif mode == "--check":
         cur = TARGET.read_text() if TARGET.exists() else ""
-        if cur == new:
-            print("up to date with %s" % PARENT.name); sys.exit(0)
-        print("DRIFT: %s differs from the parent-derived rendering" % TARGET.name); sys.exit(1)
-    if mode == "--install":
-        TARGET.write_text(new)
+        if cur != text:
+            print("DRIFT: installed unit differs from the parent-derived rendering"); sys.exit(1)
+        got = installed_argv()
+        if got != argv:
+            print("DRIFT: systemd parsed a different argv than rendered"); sys.exit(1)
+        print("up to date with %s (argv verified by systemd)" % PARENT.name)
+    elif mode == "--install":
+        prev = TARGET.read_text() if TARGET.exists() else None
+        TARGET.write_text(text)
         subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
-        print("installed %s (%d argv tokens)" % (TARGET.name, len(transform(parent_argv()))))
-        sys.exit(0)
-    sys.stdout.write(new)
+        got = installed_argv()
+        if got != argv:
+            if prev is not None:
+                TARGET.write_text(prev); subprocess.run(["systemctl", "--user", "daemon-reload"])
+            raise SystemExit("install rejected: systemd parsed %r" % (got,))
+        print("installed %s: %d tokens, argv confirmed by systemd" % (TARGET.name, len(argv)))
+    else:
+        raise SystemExit("usage: --check | --install | --stdout")

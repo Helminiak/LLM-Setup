@@ -1,5 +1,5 @@
 import json,urllib.request,threading,time,subprocess
-EP="http://127.0.0.1:18998"
+EP="http://127.0.0.1:18998"  # HISTORICAL fixture: port was 18998 at test time, lane is now 18996
 d=json.load(open("/tmp/doc.json"));doc=d["doc"]
 peak=0;stop=False
 def samp():

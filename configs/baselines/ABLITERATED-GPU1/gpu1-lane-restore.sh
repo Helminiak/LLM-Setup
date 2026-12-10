@@ -49,27 +49,30 @@ rm -f "$CLAIM"
 # 2) Restore production, with retries. ExecStopPost is the last hook, so a failed start must
 # leave a loud marker rather than a silent empty lane.
 ok=0
+# Hard wall-clock budget for the whole restore. It must stay well inside the unit's
+# TimeoutStopSec (900 s): 420 s of restore plus the lock wait (120 s) and VRAM wait (90 s)
+# still leaves headroom, and nothing here can run unbounded on a slow or hung production load.
+DEADLINE=$(( $(date +%s) + 420 ))
 for attempt in 1 2; do
+  [ "$(date +%s)" -lt "$DEADLINE" ] || break
   if [ "$(systemctl --user is-active "$PROD_UNIT" 2>/dev/null)" != active ]; then
     log "starting $PROD_UNIT (attempt $attempt)"
     systemctl --user start "$PROD_UNIT" 2>/dev/null || true
   fi
-  # The production lane needs 70-110 s to serve at 262144 ctx, so wait 240 s per attempt and do
-  # not stop the unit between attempts (a restart would only buy a second cold load).
-  for i in $(seq 1 240); do
-    if curl -sf -m 3 "http://127.0.0.1:${PROD_PORT}/health" >/dev/null 2>&1; then
-      ok=1; log "production lane $PROD_UNIT healthy after ${i}s (attempt $attempt)"; break
+  while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+    if curl -sf -m 2 "http://127.0.0.1:${PROD_PORT}/health" >/dev/null 2>&1; then
+      ok=1; log "production lane $PROD_UNIT healthy (attempt $attempt, $(( DEADLINE - $(date +%s) )) s of budget left)"; break
     fi
-    sleep 1
+    sleep 2
   done
   [ "$ok" = 1 ] && break
-  sleep 5
+  sleep 3
 done
 if [ "$ok" = 1 ]; then
   ledger "lane-restored"
   exit 0
 fi
-printf 'GPU1 has no healthy resident: %s did not come up after 3 attempts at %s\n' "$PROD_UNIT" "$(date -Is)" >"$STATE/RESTORE-FAILED"
-log "RESTORE-FAIL: $PROD_UNIT not healthy after 3 attempts; marker written"
+printf 'GPU1 has no healthy resident: %s did not come up within the 420 s restore budget at %s\n' "$PROD_UNIT" "$(date -Is)" >"$STATE/RESTORE-FAILED"
+log "RESTORE-FAIL: $PROD_UNIT not healthy within the restore budget; marker written"
 ledger "restore-failed"
 exit 1
