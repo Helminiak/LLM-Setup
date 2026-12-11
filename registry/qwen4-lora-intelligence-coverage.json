@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "observed_at": "2026-12-08T13:33:10Z",
+  "baseline": "2026-12-07",
+  "coverage": {
+    "direct_ui_reported": 83,
+    "direct_ui_pages": 3,
+    "unique_visible": 83,
+    "retained_registry": 86,
+    "previous": 58,
+    "newly_seen": 28,
+    "removed_confirmed": 0,
+    "not_seen_in_current_listing": 3,
+    "listing_only": 71,
+    "api": "inaccessible",
+    "descendant_traversal": "incomplete",
+    "complete": false
+  },
+  "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
+  "material_updates": [
+    "Pi-Agent v3 clean local n=24 receipt; prior contaminated comparison withdrawn",
+    "GDN-SAPO v1.1.1 same c15 hash, multiplicity correction weakens evidence",
+    "KVLink local preliminary receipt and follow-up dispatched"
+  ],
+  "sources": [
+    "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
+    "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+    "https://huggingface.co/AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
+    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393"
+  ],
+  "next": "Inspect harness-hub cards when accessible; reconcile clean KVLink follow-up, pin hashes, complete descendants and incomplete metadata."
+}
