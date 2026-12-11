@@ -1,0 +1,34 @@
+{
+  "source": "read-only sanitized worker receipt and isolated candidate v2 SQLite queries",
+  "worker_receipt": {
+    "task": "fleet-reality-mini-20261209-04",
+    "status": "completed",
+    "requested_model": "bonsai25-27b-pascal",
+    "actual_model": "bonsai25-pascal-64k",
+    "finish_reason": "stop",
+    "file_mtime_unix": 1796847105.5400665
+  },
+  "candidate_request_record": {
+    "backend_task": "1543441",
+    "host": "mini-pc",
+    "device": "GTX 1080 Ti",
+    "model": "Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+    "configuration_fingerprint": "f6babfe33baef4a6",
+    "finished_unix": 1796847107.2076821,
+    "generated_tokens": null,
+    "observed_slot_tokens": 67,
+    "sampled_decode_seconds": 2.277548313140869,
+    "sampled_average_tps": 29.417597691968684,
+    "basis": "sampled",
+    "outcome": "completed"
+  },
+  "candidate_sample_window": {
+    "first_sample_unix": 1796847100.118,
+    "last_sample_unix": 1796847111.889,
+    "sample_count": 28,
+    "sampled_peak_tps": 33.4,
+    "peak_sample_unix": 1796847106.287,
+    "peak_sample_output_delta": 13
+  },
+  "attribution_limit": "The worker task ID is not present in the backend slot record. The match to backend task 1543441 is inferred from model identity and a 1.67-second completion-time difference. The sampled TPS and observed slot tokens are not an exact delivered-output receipt."
+}

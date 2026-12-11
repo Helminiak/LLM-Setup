@@ -244,6 +244,9 @@ def get_slots(port):
 
 ACC = {}  # alias -> [bucket_start, tokens, active_seconds]
 LAST = {}   # alias -> last completed request's timings (BASALT)
+LAST_RUN = {}  # alias -> average t/s of its most recent completed generation run
+RUN = {}       # alias -> in-flight run accumulator
+LAST_FEED = {} # (host, alias) -> wall time of the last sample appended for a remote host
 LAST_T = {} # port -> last /v1/status poll time
 PORT_OWNER = {} # port -> (pid, alias); reset counters when process or alias changes
 
@@ -345,6 +348,8 @@ def tps_payload(window):
             stats[alias]["now"] = None
         if alias in LAST:
             stats[alias]["last"] = LAST[alias]
+        if alias in LAST_RUN:
+            stats[alias]["last_run"] = LAST_RUN[alias]
         for t, r, tk, ac in p:
             b = buckets.setdefault(int(t), [0.0, 0.0, 0.0])
             b[0] += r; b[1] += tk; b[2] = max(b[2], ac)
@@ -594,6 +599,37 @@ def publish(host, sample, oldest=None):
             models.append({**row, "rate": rate})
         # Any identity not re-observed this round (failed read, lifecycle state, removed) loses
         # its baseline: counters only carries identities just observed generating.
+        # Average of each model's most recent completed execution: accumulate while the counter
+        # rate is non-zero, freeze the average when the run ends, expose as stats[alias]["last_run"].
+        for m in models:
+            alias, rate = m["model"], m.get("rate")
+            if rate:
+                run = RUN.setdefault(alias, {"tokens": 0.0, "secs": 0.0, "last": now})
+                dt = min(2.0, max(0.0, now - run["last"]))
+                run["tokens"] += rate * dt; run["secs"] += dt; run["last"] = now
+            elif alias in RUN:
+                done = RUN.pop(alias)
+                if done["secs"] > 0.25:
+                    LAST_RUN[alias] = {"avg": round(done["tokens"] / done["secs"], 1),
+                                       "tokens": round(done["tokens"]),
+                                       "seconds": round(done["secs"], 1),
+                                       "at": round(time.time())}
+        # Remote hosts (Mini, Mac) are only ever seen through publish(); without this their rate
+        # never reaches the series, so their row showed a state but no throughput.
+        if host != "5090fe":
+            wall = time.time()
+            for m in models:
+                rate = m.get("rate")
+                if not rate:
+                    continue
+                key = (host, m["model"])
+                prev = LAST_FEED.get(key)
+                dt = min(3.0, max(0.0, wall - prev)) if prev else 0.0
+                LAST_FEED[key] = wall
+                if dt:
+                    with LOCK:
+                        SAMPLES.setdefault(m["model"], collections.deque(maxlen=MAXPTS)).append(
+                            (wall, rate, rate * dt, dt))
         SNAPSHOTS[host] = {"at": oldest if oldest is not None else now,
                            "health": health, "models": models, "gpus": gpus, "counters": counters}
 
@@ -637,15 +673,24 @@ def mini_line(line, received, wall=None):
 
 def poll_mini():
     """One SSH reader using the existing MagicDNS route, with bounded reconnects."""
+    # Windows rejects a command line over 8191 chars, so the probe is shipped once and invoked by
+    # path; piping it base64-encoded always exceeded the limit and the Mini never reported.
+    probe_local = Path(__file__).with_name("mini-runtime-probe.py")
+    probe_remote = "C:/AI/mini-supervisor/bin/mini-runtime-probe.py"
+    machine = registry_machine("mini-pc")
+    try:
+        subprocess.run(["scp", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+                        "-o", f"HostName={machine['fqdn']}", str(probe_local),
+                        f"herdr-mini-pc:{probe_remote}"], timeout=60, check=False)
+    except Exception:
+        pass
     while True:
         try:
             machine = registry_machine("mini-pc")
-            probe = Path(__file__).with_name("mini-runtime-probe.py").read_bytes()
-            blob = base64.b64encode(probe).decode("ascii")
-            cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
+            cmd = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4",
                    "-o", "ServerAliveInterval=2", "-o", "ServerAliveCountMax=2",
                    "-o", f"HostName={machine['fqdn']}", "herdr-mini-pc",
-                   f"""python -c "exec(__import__('base64').b64decode('{blob}'))" """]
+                   f"python {probe_remote}"]
             with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
                 buffer = b""
                 try:
@@ -706,7 +751,7 @@ h2{margin:0 0 4px}.sub{opacity:.65;margin-bottom:16px}
 .rb.on{background:#4f8cff;color:#fff;border-color:#4f8cff}
 .tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.tt th{text-align:left;opacity:.6;font-weight:500}.tt td,.tt th{padding:3px 10px 3px 0}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-</style></head><body><h2>What's really running</h2><div class="sub" id="sum">loading…</div>
+</style></head><body><h2>What's really running</h2><div class="sub" id="sum">loading…</div><div id="headline" style="font-size:15px;font-weight:600;margin:6px 0 10px"></div>
 <div class="card"><div class="name">Fleet: live tokens per second</div><div id="fleetActive" class="sub">Waiting for fleet telemetry…</div><div id="fleetHosts"></div></div>
 <div class="card"><div class="row"><span class="name">Tokens per second</span><span id="range" style="margin-left:auto"></span></div>
 <canvas id="tpsChart" style="width:100%;height:180px;display:block;margin-top:8px"></canvas><div id="tpsStats"></div></div>
@@ -744,6 +789,7 @@ function draw(d){
  const X=t=>L+pw*(t-t0)/d.window,Y=v=>T+ph*(1-v/ymax);
  c.font='11px system-ui';c.fillStyle=fg;c.strokeStyle='rgba(128,128,128,.25)';c.lineWidth=1;
  for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.fillText(String(Math.round(v)),4,y+4)}
+ c.fillText('t/s',4,Math.max(9,T-1));
  c.fillText('-'+(d.window>=60?(d.window/60)+' min':d.window+' s'),L,h-5);c.fillText('now',w-R-22,h-5);
  const line=(pts,col,lw)=>{if(!pts.length)return;c.strokeStyle=col;c.lineWidth=lw;c.beginPath();pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};
  names.forEach((n,i)=>line(d.series[n],COLORS[i%COLORS.length],1.6));
@@ -751,13 +797,15 @@ function draw(d){
 }
 function statsHtml(d){
  const names=Object.keys(d.series).sort();
- const row=(label,st,col)=>`<tr><td><span class="sw" style="background:${col}"></span>${label}</td><td>${f1(st.now)}</td><td>${f1(st.avg)}</td><td>${f1(st.peak)}</td><td>${st.tokens==null?'–':st.tokens}</td></tr>`;
- let h='<table class="tt"><tr><th>Model</th><th>Now t/s</th><th>Avg t/s (while generating)</th><th>Peak t/s</th><th>Tokens in window</th></tr>';
+ const row=(label,st,col)=>`<tr><td><span class="sw" style="background:${col}"></span>${label}</td><td>${f1(st.now)}</td><td>${f1(st.avg)}</td><td>${f1(st.peak)}</td><td>${st.last_run?f1(st.last_run.avg)+' ('+st.last_run.tokens+'t/'+st.last_run.seconds+'s)':'–'}</td><td>${st.tokens==null?'–':st.tokens}</td></tr>`;
+ let h='<table class="tt"><tr><th>Model</th><th>Now t/s</th><th>Avg t/s (while generating)</th><th>Peak t/s</th><th>Last run avg</th><th>Tokens in window</th></tr>';
  h+=names.map((n,i)=>row(n,d.stats[n]||{},COLORS[i%COLORS.length])).join('');
  if(names.length>1)h+=row('All models',d.stats.__total__||{},'currentColor');
  return h+'</table>'+(names.length?'':'<div class="sub">No data yet.</div>');
 }
-async function tpsTick(){try{const d=await (await fetch('/_reality/tps?window='+W)).json();draw(d);document.getElementById('tpsStats').innerHTML=statsHtml(d)}catch(e){}}
+async function tpsTick(){try{const d=await (await fetch('/_reality/tps?window='+W)).json();draw(d);document.getElementById('tpsStats').innerHTML=statsHtml(d);
+ const T=d.stats.__total__||{};document.getElementById('headline').innerHTML=
+ 'Current <b>'+f1(T.now)+'</b> t/s &nbsp;·&nbsp; Average <b>'+f1(T.avg)+'</b> t/s &nbsp;·&nbsp; Peak <b>'+f1(T.peak)+'</b> t/s'}catch(e){}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STATES={idle:'Loaded · idle',prefill:'Prompt processing',generating:'Generating tokens',
   loading:'Loading',unloading:'Unloading',offline:'Offline',unavailable:'Telemetry unavailable',online:'Online'};
