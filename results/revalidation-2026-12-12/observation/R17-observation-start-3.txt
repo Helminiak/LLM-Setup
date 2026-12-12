@@ -1,0 +1,26 @@
+# R17 — 48-hour observation started on the DDR5-6400 configuration
+generated 2026-12-12T10:52:13.457170-05:00
+
+effective_started_at  2026-12-12T10:13:37-05:00
+target_end_48h        2026-12-14T10:13:37-05:00
+boot_id               ad89f390-65e7-491a-b552-8fb729a4b208   (boot 2026-12-12 01:07:05)
+memory                DDR5-6400 34-45-45-108 (owner-accepted); dmidecode: not readable without privilege (dmidecode needs root); owner-accepted 6400 value is from FREEZE-20261212
+memqual verdict       Verdict: PASS: 60 min SAT + VT3 with zero errors
+basalt-gpu0           active/running pid 229106 since Sat 2026-12-12 09:34:33 EST
+gsq-iq3s-262144       active/running pid 281426 since Sat 2026-12-12 10:13:37 EST
+guard :19097          200 (3.9 ms)
+guard :19098          200 (1.1 ms)
+qualification lock    absent
+stale STOP archived   /home/joe/work/p0-stability-20261210/evidence/p0-stability-20261210/OBSERVATION-STOP-20261211T2234-memory-window.txt
+
+## what this record is and is not
+It starts the model-qualification observation interval on the owner-accepted memory
+configuration. It is not the boot-capture gate: p0-boot-capture.service never ran on this
+boot (no journal entries, no R16 receipt), so gate E is recorded as NOT SATISFIED and
+stays outstanding for the next owner-triggered reboot.
+
+## interval rules
+The existing zero-model sampler keeps its stop conditions. Any lane restart, unit state
+drift, gateway restart, Xid/NVRM line, sustained low memory or sustained non-200 ends the
+interval. Because draining a production lane trips the unit-drift stop, candidate GPU
+work cannot run inside the interval; the candidate queue starts after it closes.
