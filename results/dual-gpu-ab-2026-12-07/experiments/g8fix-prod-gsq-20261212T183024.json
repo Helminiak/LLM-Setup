@@ -1,0 +1,54 @@
+{
+ "summary": {
+  "arm": "g8fix-prod-gsq",
+  "requests": 1,
+  "decided_attempts": 1,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 1,
+  "attempted_acceptance": 1,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 109.8,
+  "truncations": 0,
+  "median_wall_ms": 32752,
+  "completion_tokens": 7235,
+  "reasoning_tokens": 5613,
+  "reasoning_per_accepted": 5613.0,
+  "tokens_per_accepted": 7235.0
+ },
+ "rows": [
+  {
+   "id": "g08",
+   "wall_ms": 32752,
+   "ttft_ms": 1046.144,
+   "decode_tps": 228.23446475452837,
+   "prefill_tps": 70.73595986785757,
+   "completion_tokens": 7235,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 5613,
+   "reasoning_chars": 22451,
+   "finish_reason": "stop",
+   "text_sha256": "84a130cec64e73eb",
+   "chars": 5415,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/g8fix-prod-gsq/g08/rep0",
+   "ok": true
+  }
+ ],
+ "endpoint": "127.0.0.1:18999",
+ "arm": "g8fix-prod-gsq",
+ "spec": {
+  "id": "g8fix-prod-gsq",
+  "endpoint": "127.0.0.1:18999",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/g8-retest.jsonl",
+  "sampling": {},
+  "reasoning_effort": "xhigh",
+  "variable": "g08 re-run for prod-gsq after a 4096-token completion returned zero characters (finish_reason=length): infrastructure, not a model failure"
+ }
+}

@@ -45,7 +45,17 @@ def main():
         return 1
     text = open(raw, errors="replace").read()
     blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, re.S)
-    code = max(blocks, key=len) if blocks else text
+    if blocks:
+        code = max(blocks, key=len)
+    else:
+        # Tolerate an unterminated fence: models routinely emit the opening ```python and never close
+        # it. Without this the extracted "code" still contains the fence marker and fails to import,
+        # which scores a formatting slip as a wrong answer. Correctness of the code is what is graded.
+        m = re.search(r"```(?:python|py)?[ \t]*\n(.*)\Z", text, re.S)
+        code = m.group(1) if m else text
+        code = code.rstrip()
+        if code.endswith("```"):
+            code = code[:-3]
     fn_name = task["fn"]
     if fn_name not in code:
         m = re.search(r"((?:from |import ).*)", text, re.S)

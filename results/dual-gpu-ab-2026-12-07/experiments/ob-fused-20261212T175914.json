@@ -1,0 +1,402 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "high",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-fixed-ofblock.jsonl",
+  "repeats": 1,
+  "artifacts": {
+   "model": "9ac1d6d207656af4",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 0,
+  "port": 18997,
+  "adapter": {
+   "path": "/home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf",
+   "scale": 1.0
+  },
+  "id": "ob-fused",
+  "lane": "gpu0",
+  "variable": "order-flow authored block (of01-of13) at 4096 for a configuration that has no complete of-block run yet",
+  "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+  "pre_registered_expectation": "best screening result on the old corpus. This suite decides whether that survives on order-flow work.",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "summary": {
+  "arm": "ob-fused",
+  "requests": 13,
+  "decided_attempts": 13,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 13,
+  "attempted_acceptance": 13,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 1189.51,
+  "truncations": 0,
+  "median_wall_ms": 1189,
+  "completion_tokens": 5298,
+  "reasoning_tokens": 2384,
+  "reasoning_per_accepted": 183.4,
+  "tokens_per_accepted": 407.5,
+  "distinct_completions": 13,
+  "spec": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+   "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "alias": "exp-local",
+   "ctx": 262144,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "spec_draft_n_max": 2,
+   "reasoning_effort": "high",
+   "memory_max": "16G",
+   "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-fixed-ofblock.jsonl",
+   "repeats": 1,
+   "artifacts": {
+    "model": "9ac1d6d207656af4",
+    "ple": "7acac59cc1bc60d7",
+    "mmproj": "93d26db1c905ea7f"
+   },
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "mode": "server",
+   "gpu": 0,
+   "port": 18997,
+   "adapter": {
+    "path": "/home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf",
+    "scale": 1.0
+   },
+   "id": "ob-fused",
+   "lane": "gpu0",
+   "variable": "order-flow authored block (of01-of13) at 4096 for a configuration that has no complete of-block run yet",
+   "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+   "pre_registered_expectation": "best screening result on the old corpus. This suite decides whether that survives on order-flow work.",
+   "rollback": {
+    "baseline": "BASE-GSQ-001",
+    "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+    "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+   }
+  },
+  "repeats": 1,
+  "unit": "exp-ob-fused-18997",
+  "finished_at": "2026-12-12T17:59:14-0500"
+ },
+ "rows": [
+  {
+   "id": "of01",
+   "wall_ms": 3434,
+   "ttft_ms": 346.068,
+   "decode_tps": 215.6908789679013,
+   "prefill_tps": 855.3232312724667,
+   "completion_tokens": 666,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 100,
+   "reasoning_chars": 399,
+   "finish_reason": "stop",
+   "text_sha256": "8864537e6f499dca",
+   "chars": 2191,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of01/rep0",
+   "ok": true
+  },
+  {
+   "id": "of02",
+   "wall_ms": 1117,
+   "ttft_ms": 91.612,
+   "decode_tps": 182.7167889770855,
+   "prefill_tps": 1320.787669737589,
+   "completion_tokens": 184,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2,
+   "reasoning_chars": 7,
+   "finish_reason": "stop",
+   "text_sha256": "411df8f047c62499",
+   "chars": 692,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of02/rep0",
+   "ok": true
+  },
+  {
+   "id": "of03",
+   "wall_ms": 638,
+   "ttft_ms": 87.432,
+   "decode_tps": 252.95923687411897,
+   "prefill_tps": 1463.9948760179338,
+   "completion_tokens": 132,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 24,
+   "reasoning_chars": 94,
+   "finish_reason": "stop",
+   "text_sha256": "4158f5747bf3881c",
+   "chars": 351,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of03/rep0",
+   "ok": true
+  },
+  {
+   "id": "of04",
+   "wall_ms": 755,
+   "ttft_ms": 88.904,
+   "decode_tps": 255.19145508322933,
+   "prefill_tps": 1777.1978763610186,
+   "completion_tokens": 167,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2,
+   "reasoning_chars": 7,
+   "finish_reason": "stop",
+   "text_sha256": "9134d788c7ef43c4",
+   "chars": 467,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of04/rep0",
+   "ok": true
+  },
+  {
+   "id": "of05",
+   "wall_ms": 729,
+   "ttft_ms": 78.958,
+   "decode_tps": 213.16810436710392,
+   "prefill_tps": 1380.480761924061,
+   "completion_tokens": 136,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 35,
+   "reasoning_chars": 141,
+   "finish_reason": "stop",
+   "text_sha256": "8a8b0ff0b280af90",
+   "chars": 372,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of05/rep0",
+   "ok": true
+  },
+  {
+   "id": "of06",
+   "wall_ms": 541,
+   "ttft_ms": 90.624,
+   "decode_tps": 270.84649948261375,
+   "prefill_tps": 1831.744350282486,
+   "completion_tokens": 118,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 4,
+   "reasoning_chars": 16,
+   "finish_reason": "stop",
+   "text_sha256": "0bcdaadb0056fa65",
+   "chars": 365,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of06/rep0",
+   "ok": true
+  },
+  {
+   "id": "of07",
+   "wall_ms": 2066,
+   "ttft_ms": 100.156,
+   "decode_tps": 195.9372262264542,
+   "prefill_tps": 2246.4954670713687,
+   "completion_tokens": 383,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 130,
+   "reasoning_chars": 520,
+   "finish_reason": "stop",
+   "text_sha256": "b352ef63827d7b39",
+   "chars": 830,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of07/rep0",
+   "ok": true
+  },
+  {
+   "id": "of08",
+   "wall_ms": 2825,
+   "ttft_ms": 87.229,
+   "decode_tps": 223.77816567634366,
+   "prefill_tps": 2029.1416845315205,
+   "completion_tokens": 607,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 315,
+   "reasoning_chars": 1261,
+   "finish_reason": "stop",
+   "text_sha256": "5170920ea047235f",
+   "chars": 1042,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of09",
+   "wall_ms": 1302,
+   "ttft_ms": 89.057,
+   "decode_tps": 184.2492054253016,
+   "prefill_tps": 2346.8115925755415,
+   "completion_tokens": 221,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 41,
+   "reasoning_chars": 165,
+   "finish_reason": "stop",
+   "text_sha256": "f41c0a0f968b87f6",
+   "chars": 767,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of09/rep0",
+   "ok": true
+  },
+  {
+   "id": "of10",
+   "wall_ms": 857,
+   "ttft_ms": 82.927,
+   "decode_tps": 205.50568410039887,
+   "prefill_tps": 1784.7022079660424,
+   "completion_tokens": 155,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 24,
+   "reasoning_chars": 98,
+   "finish_reason": "stop",
+   "text_sha256": "abbc12c2384a82e3",
+   "chars": 484,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of10/rep0",
+   "ok": true
+  },
+  {
+   "id": "of11",
+   "wall_ms": 2975,
+   "ttft_ms": 91.878,
+   "decode_tps": 229.75574310793874,
+   "prefill_tps": 2133.2636757439213,
+   "completion_tokens": 659,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 386,
+   "reasoning_chars": 1544,
+   "finish_reason": "stop",
+   "text_sha256": "440cc5ff2b7c4c40",
+   "chars": 1126,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of11/rep0",
+   "ok": true
+  },
+  {
+   "id": "of12",
+   "wall_ms": 1189,
+   "ttft_ms": 83.396,
+   "decode_tps": 233.22937878940124,
+   "prefill_tps": 1810.6383999232578,
+   "completion_tokens": 254,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 129,
+   "reasoning_chars": 517,
+   "finish_reason": "stop",
+   "text_sha256": "423057fff1363413",
+   "chars": 384,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of12/rep0",
+   "ok": true
+  },
+  {
+   "id": "of13",
+   "wall_ms": 8589,
+   "ttft_ms": 79.358,
+   "decode_tps": 190.15751753894017,
+   "prefill_tps": 1625.5449986138763,
+   "completion_tokens": 1616,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1192,
+   "reasoning_chars": 4767,
+   "finish_reason": "stop",
+   "text_sha256": "7844f082c00b4e07",
+   "chars": 1352,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-fused/of13/rep0",
+   "ok": true
+  }
+ ]
+}

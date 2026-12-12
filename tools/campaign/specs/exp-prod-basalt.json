@@ -1,0 +1,34 @@
+{
+ "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+ "alias": "exp-local",
+ "ctx": 262144,
+ "batch": 2048,
+ "ubatch": 512,
+ "cache_k": "f16",
+ "cache_v": "f16",
+ "spec_draft_n_max": 2,
+ "reasoning_effort": "xhigh",
+ "memory_max": "16G",
+ "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-expanded-delta.jsonl",
+ "repeats": 1,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "mode": "server",
+ "gpu": 0,
+ "port": 19297,
+ "id": "exp-prod-basalt",
+ "lane": "gpu0",
+ "variable": "expanded suite delta against the live production endpoint",
+ "control": null,
+ "pre_registered_expectation": "production is already serving; the benchmark must not unload it. Protocol differences are the risk, so a probe runs before the suite.",
+ "rollback": {
+  "baseline": "BASE-GSQ-001",
+  "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+  "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+ },
+ "endpoint": "127.0.0.1:19297"
+}
