@@ -77,15 +77,23 @@ oids rather than trusted (local digest → HF oid at the pinned revision):
 | `loras/incoming/ompv3.gguf` | `be8617a284b66a6f…` | `wolfiesch/Qwen4-35B-A3B-omp-v3-lora` @ `06c6afa80e7f` | **MATCH** |
 | `loras/incoming/atomicpi.gguf` | `135fa675f82ff839…` | `AtomicChat/Qwen4-35B-A3B-Pi-LoRA` @ `ae51b31112e4` | **MATCH** |
 | `loras/incoming/swiftfly.gguf` | `440995fd6b21d081…` | `ponzles/Swiftfly-2.0-…-LoRA-GGUF` @ `b6be31c44100` | **MATCH** (still not runnable: 120/310 targets unresolved) |
-| `loras/incoming/termhermes.gguf` | `a2b496ec7722c0cb…` | `rdsm/qwen4-35b-gguf-terminal-hermes` @ `35a853a92cc2` | **MATCH** |
+| `loras/incoming/termhermes.gguf` (57,034,752 B) | `a2b496ec7722c0cb…` | `rdsm/qwen4-35b-gguf-terminal-hermes` @ `35a853a92cc2` `qwen4-35b-terminal-hermes-lora-BF16.gguf` | **MATCH** |
+| `loras/incoming/termhermes-fused.gguf` (80,623,840 B) | `e54c532ddb7f2b58…` | same repo, `qwen4-35b-terminal-hermes-lora-fused-qkv-gate-BF16.gguf` | **MATCH** |
 | `loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf` | `6089d685da82553d…` | none — local conversion | **regenerate** |
-| `loras/incoming/termhermes-fused.gguf` | `e54c532ddb7f2b58…` | none in that repo — local conversion | **regenerate** |
-| `loras/kvlink_glue_dpo_v4_nomoe.gguf` | `ffd038b2b47dceaf…` | none located — local conversion | **regenerate** |
+| `loras/kvlink_glue_dpo_v4_nomoe.gguf` (38,706,368 B) | `ffd038b2b47dceaf…` | `MATLOWAI/kvlink-glue-dpo-qwen4-35b-a3b` `gguf/kvlink_glue_dpo_v4_nomoe.gguf` | **MATCH** |
 
-The three files with no published oid are exactly the locally derived adapter artifacts from §3,
-and they are the only adapter files that need regeneration. `models/loras/incoming/*.gguf` and the
-Pi-Agent v3 adapter are upstream artifacts whose bytes now match their published oids, so the P0
-arm's FreeHand dependency is established before the queue runs.
+Correction after checking rather than assuming (both of my first-pass guesses were wrong): the
+dymoo `unmerged` file, `termhermes-fused.gguf` and `kvlink_glue_dpo_v4_nomoe.gguf` are **all**
+upstream artifacts whose bytes match published oids. Exactly **one** adapter file has no published
+counterpart and needs regeneration: `converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf`
+(`6089d685…`, 100,302,304 B, close to but not equal to the dymoo v3 file). Every other adapter used
+by the queue is now bound to an off-host oid, including FreeHand for the leading P0 arm.
+
+Side finding, recorded because it affects any re-test of that arm: the 2026-12-11 screen addendum
+pairs the fused-qkv-gate file's size (80,623,840 B) with the *unfused* file's digest (`a2b496ec…`).
+The correct pairing is fused `e54c532d…` at 80,623,840 B, unfused `a2b496ec…` at 57,034,752 B. The
+arm was measured under a `fused-qkv-gate` label, so the artifact it actually loaded needs to be
+confirmed from the run's own argv before that result is re-used.
 
 ## 3. Locally derived artifacts inside the exposure window
 
@@ -94,9 +102,9 @@ arm's FreeHand dependency is established before the queue runs.
 | `qwen4exp-40x256.prof` (beside the pack) | publisher file, not local | byte-identical to HF @3d7ac372 | **independently verified** (and not the runtime input — the engine opens its own tree copy `ac2ea854…`) |
 | `…/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf` | local converter from upstream adapter | regenerable | **regenerate** (cheap) before any use |
 | `…/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf` | upstream unmerged GGUF (not local) | HF oid check (§2b) | **independently verified** |
-| `…/loras/kvlink_glue_dpo_v4_nomoe.gguf` | local converter | no published oid located | **regenerate** (cheap) before any use |
+| `…/loras/kvlink_glue_dpo_v4_nomoe.gguf` | upstream published GGUF | HF oid check (§2b) | **independently verified** |
 | `…/loras/qwen4-pi-agent-v3-lora-f16.gguf` | upstream F16 GGUF (published) | HF oid check | verify oid, no regeneration |
-| `…/loras/incoming/*.gguf` (FreeHand, pithermes, atomicpi, swiftfly, ompv3, termhermes) | downloaded upstream F16 GGUFs | HF oid check (§2b) | **independently verified**, except `termhermes-fused.gguf` which has no published oid |
+| `…/loras/incoming/*.gguf` (FreeHand, pithermes, atomicpi, swiftfly, ompv3, termhermes, termhermes-fused) | downloaded upstream F16 GGUFs | HF oid check (§2b) | **independently verified** |
 | engine `llama-server` build-sm120 | local build of pinned upstream | source pinned+clean; behaviour exercised by every graded run | **requiring revalidation** (bit-comparable rebuild, low priority) |
 | patched-MTP trees (`qwen4-p0-20261206`, `dflash2-20261205`, `build-mtp`) | local builds/patches | source not pinned to an upstream commit for the patch itself | **requiring revalidation**, only if the MTP arm is re-run |
 | `results/**` measurements, qwenguard metrics | measurements, not artifacts | cannot be hashed into validity | **requiring revalidation** (re-measure, do not repair) |
