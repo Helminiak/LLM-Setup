@@ -1,0 +1,45 @@
+{
+ "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+ "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+ "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+ "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+ "alias": "exp-local",
+ "ctx": 262144,
+ "batch": 2048,
+ "ubatch": 512,
+ "cache_k": "f16",
+ "cache_v": "f16",
+ "spec_draft_n_max": 2,
+ "reasoning_effort": "medium",
+ "memory_max": "16G",
+ "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+ "repeats": 4,
+ "artifacts": {
+  "model": "9ac1d6d207656af4",
+  "ple": "7acac59cc1bc60d7",
+  "mmproj": "93d26db1c905ea7f"
+ },
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "mode": "server",
+ "gpu": 1,
+ "port": 18999,
+ "adapter": {
+  "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+  "scale": 1.0
+ },
+ "id": "p4a-freehand-effort-medium",
+ "lane": "gpu0",
+ "variable": "FreeHand IQ4_XS stack at reasoning_effort=medium (server flag)",
+ "control": "p0a-freehand-iq4xs-high",
+ "pre_registered_expectation": "the 2026-12-11 effort-medium/off arms errored 24/24 and were retired as 'template rejection'. That attribution was never separated from a model or engine failure. This arm starts the server with --reasoning-effort medium; if the flag is refused at startup the rejection is an engine/config limit, not a model result, and the arm is BLOCKED rather than retired.",
+ "rollback": {
+  "baseline": "BASE-GSQ-001",
+  "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+  "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+ }
+}

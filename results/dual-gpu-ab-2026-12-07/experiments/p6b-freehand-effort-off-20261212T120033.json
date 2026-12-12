@@ -1,0 +1,260 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "off",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+  "repeats": 4,
+  "artifacts": {
+   "model": "9ac1d6d207656af4",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 1,
+  "port": 18999,
+  "adapter": {
+   "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+   "scale": 1.0
+  },
+  "id": "p6b-freehand-effort-off",
+  "lane": "gpu0",
+  "variable": "FreeHand IQ4_XS stack at reasoning_effort=off (server flag)",
+  "control": "p0a-freehand-iq4xs-high",
+  "pre_registered_expectation": "the template lists 'off' as supported, so the 2026-12-11 effort-off arms that errored 24/24 were NOT a value rejection like 'medium'. This arm separates three possibilities: server refuses the flag at startup (config limit), server accepts but requests fail (template/interaction defect), or it runs (the historical errors were a harness artefact).",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "summary": {
+  "arm": "p6b-freehand-effort-off",
+  "requests": 24,
+  "decided_attempts": 0,
+  "first_pass_of_decided": null,
+  "truncated_rate": null,
+  "errors": 24,
+  "accepted": 0,
+  "attempted_acceptance": 0,
+  "first_pass_rate": null,
+  "accepted_per_hour": 0.0,
+  "truncations": 0,
+  "median_wall_ms": 0,
+  "completion_tokens": 0,
+  "reasoning_tokens": 0,
+  "reasoning_per_accepted": null,
+  "tokens_per_accepted": null,
+  "distinct_completions": 0,
+  "spec": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+   "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "alias": "exp-local",
+   "ctx": 262144,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "spec_draft_n_max": 2,
+   "reasoning_effort": "off",
+   "memory_max": "16G",
+   "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+   "repeats": 4,
+   "artifacts": {
+    "model": "9ac1d6d207656af4",
+    "ple": "7acac59cc1bc60d7",
+    "mmproj": "93d26db1c905ea7f"
+   },
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "mode": "server",
+   "gpu": 1,
+   "port": 18999,
+   "adapter": {
+    "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+    "scale": 1.0
+   },
+   "id": "p6b-freehand-effort-off",
+   "lane": "gpu0",
+   "variable": "FreeHand IQ4_XS stack at reasoning_effort=off (server flag)",
+   "control": "p0a-freehand-iq4xs-high",
+   "pre_registered_expectation": "the template lists 'off' as supported, so the 2026-12-11 effort-off arms that errored 24/24 were NOT a value rejection like 'medium'. This arm separates three possibilities: server refuses the flag at startup (config limit), server accepts but requests fail (template/interaction defect), or it runs (the historical errors were a harness artefact).",
+   "rollback": {
+    "baseline": "BASE-GSQ-001",
+    "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+    "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+   }
+  },
+  "repeats": 4,
+  "unit": "exp-p6b-freehand-effort-off-18999",
+  "finished_at": "2026-12-12T12:00:33-0500"
+ },
+ "rows": [
+  {
+   "id": "eng05-fix",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 3
+  },
+  {
+   "id": "eng05-fresh",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng06-analyser",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "num-half-even",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "serialize-contract",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 1
+  },
+  {
+   "id": "longctx-retrieval",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng05-fix",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng05-fresh",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng06-analyser",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "num-half-even",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "serialize-contract",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "longctx-retrieval",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng05-fix",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng05-fresh",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng06-analyser",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "num-half-even",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "serialize-contract",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "longctx-retrieval",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng05-fix",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng05-fresh",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "eng06-analyser",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "num-half-even",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "serialize-contract",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  },
+  {
+   "id": "longctx-retrieval",
+   "ok": false,
+   "error": "HTTP 500: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 106, column 28 in source:\\n...== 'off' -%}\u21b5        {{- raise_exception('Conflicting thinking settings: enable_...\\n                                           ^\\nError: Jinja Exception: Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.\",\"type\":\"server_error\"}}",
+   "wall_ms": 0
+  }
+ ]
+}
