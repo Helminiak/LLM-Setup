@@ -1,0 +1,72 @@
+{
+ "record": "OBSERVATION-START-3",
+ "written_at": "2026-12-12T10:52:13.457170-05:00",
+ "authority": "Owner directive 2026-12-12: P0 historical model qualification revalidation; a 48-hour production observation is to run while historical artifacts and results are revalidated against independent references.",
+ "interval": {
+  "effective_started_at": "2026-12-12T10:13:37-05:00",
+  "target_end_48h": "2026-12-14T10:13:37-05:00",
+  "basis": "later of the two production lane starts on the DDR5-6400 boot; both guards answered 200 together at write time and both lanes then executed the same six graded engineering tasks concurrently"
+ },
+ "hardware": {
+  "memory_configuration": "DDR5-6400, timings 34-45-45-108, non-ECC, 4x16 GB single-rank (owner-accepted)",
+  "dimms_reporting_6400": "not readable without privilege (dmidecode needs root); owner-accepted 6400 value is from FREEZE-20261212",
+  "boot_id": "ad89f390-65e7-491a-b552-8fb729a4b208",
+  "boot_time": "2026-12-12 01:07:05",
+  "qualification_report": "/home/joe/.local/state/memqual-20261212/logs/REPORT.md",
+  "qualification_head": [
+   "# Memory qualification run \u2014 2026-12-12T01:30:16-05:00",
+   "",
+   "**Verdict:** PASS: 60 min SAT + VT3 with zero errors"
+  ],
+  "prior_failure_evidence": "2026-12-11T22:37:53 stressapptest miscompare at DDR5-6800 (maintenance-20261211/memory-test-20261211/sat2.log)"
+ },
+ "lanes": {
+  "basalt-gpu0.service": {
+   "ActiveState": "active",
+   "SubState": "running",
+   "ActiveEnterTimestamp": "Sat 2026-12-12 09:34:33 EST",
+   "MainPID": "229106",
+   "NRestarts": "0",
+   "MemoryMax": "51539607552",
+   "MemorySwapMax": "0"
+  },
+  "gsq-iq3s-262144.service": {
+   "ActiveState": "active",
+   "SubState": "running",
+   "ActiveEnterTimestamp": "Sat 2026-12-12 10:13:37 EST",
+   "MainPID": "281426",
+   "NRestarts": "0",
+   "MemoryMax": "17179869184",
+   "MemorySwapMax": "17179869184"
+  },
+  "guard_19097": [
+   200,
+   3.9
+  ],
+  "guard_19098": [
+   200,
+   1.1
+  ]
+ },
+ "qualification_lock_present": false,
+ "stop_records": {
+  "present_before": [
+   "OBSERVATION-STOP-20261211T0205.txt",
+   "OBSERVATION-STOP-20261211T1428-false-positive.txt",
+   "OBSERVATION-STOP.txt"
+  ],
+  "archived": "/home/joe/work/p0-stability-20261210/evidence/p0-stability-20261210/OBSERVATION-STOP-20261211T2234-memory-window.txt",
+  "new_stop_created": false
+ },
+ "sampler": {
+  "script": "/home/joe/.hermes/profiles/hermes-supervisor/scripts/obs48h_sample.py",
+  "cron_id": "e1820747ecf8",
+  "state_rebaselined": true,
+  "rule": "the sampler's numeric stop conditions are unchanged; any lane restart or unit state drift inside the interval ends it",
+  "consequence": "candidate GPU work is NOT permitted inside the interval, because it requires draining a production lane and the drain itself trips the unit-drift stop condition. The candidate queue starts only after the interval closes cleanly."
+ },
+ "gates": {
+  "artifact_integrity": "independent-reference check running, see artifact-independent-check-20261212.json",
+  "boot_capture_gate_E": "NOT SATISFIED. p0-boot-capture.service is enabled but has no journal entries and no R16 receipt exists, so it did not execute at the 2026-12-12T01:07 boot. Gate E (unattended boot recovery with guard health captured at boot) remains outstanding and requires the next owner-triggered reboot. This observation does not depend on it and does not claim it."
+ }
+}
