@@ -63,16 +63,40 @@ clean working tree, and the binary self-reports `version: 1.1.0-dev (build 1, co
 That binds the binary to a pinned source, not to an independently built one. A bit-comparable
 rebuild was not attempted in this pass.
 
+### 2b. Candidate adapters checked the same way
+
+The P0 arm depends on the FreeHand adapter, so the adapter set was checked against published LFS
+oids rather than trusted (local digest → HF oid at the pinned revision):
+
+| Local file | Local SHA-256 | HF reference | Result |
+|---|---|---|---|
+| `loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf` | `ef65ec7e1c07e137…` | `jamesarslan/Qwen4-35B-A3B-FreeHand-LoRA` @ `7f6d5f82afce` | **MATCH** |
+| `loras/qwen4-pi-agent-v3-lora-f16.gguf` | `a5f6a4c7c62042cf…` | `jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA` @ `8c7bd7f57076` `…v3-LoRA-F16.gguf` | **MATCH** |
+| `loras/incoming/pithermes.gguf` | `e8a9281464c8e126…` | `dymoo/Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA` @ `102f5e0653ed` `gguf/…v3-f16.gguf` | **MATCH** |
+| `adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf` | `017e35fd7c0659c8…` | same repo, `…unmerged-f16.gguf` | **MATCH** — so this file is the upstream unmerged artifact, not a local conversion |
+| `loras/incoming/ompv3.gguf` | `be8617a284b66a6f…` | `wolfiesch/Qwen4-35B-A3B-omp-v3-lora` @ `06c6afa80e7f` | **MATCH** |
+| `loras/incoming/atomicpi.gguf` | `135fa675f82ff839…` | `AtomicChat/Qwen4-35B-A3B-Pi-LoRA` @ `ae51b31112e4` | **MATCH** |
+| `loras/incoming/swiftfly.gguf` | `440995fd6b21d081…` | `ponzles/Swiftfly-2.0-…-LoRA-GGUF` @ `b6be31c44100` | **MATCH** (still not runnable: 120/310 targets unresolved) |
+| `loras/incoming/termhermes.gguf` | `a2b496ec7722c0cb…` | `rdsm/qwen4-35b-gguf-terminal-hermes` @ `35a853a92cc2` | **MATCH** |
+| `loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf` | `6089d685da82553d…` | none — local conversion | **regenerate** |
+| `loras/incoming/termhermes-fused.gguf` | `e54c532ddb7f2b58…` | none in that repo — local conversion | **regenerate** |
+| `loras/kvlink_glue_dpo_v4_nomoe.gguf` | `ffd038b2b47dceaf…` | none located — local conversion | **regenerate** |
+
+The three files with no published oid are exactly the locally derived adapter artifacts from §3,
+and they are the only adapter files that need regeneration. `models/loras/incoming/*.gguf` and the
+Pi-Agent v3 adapter are upstream artifacts whose bytes now match their published oids, so the P0
+arm's FreeHand dependency is established before the queue runs.
+
 ## 3. Locally derived artifacts inside the exposure window
 
 | Artifact | Derived how | Integrity route | Disposition |
 |---|---|---|---|
 | `qwen4exp-40x256.prof` (beside the pack) | publisher file, not local | byte-identical to HF @3d7ac372 | **independently verified** (and not the runtime input — the engine opens its own tree copy `ac2ea854…`) |
 | `…/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf` | local converter from upstream adapter | regenerable | **regenerate** (cheap) before any use |
-| `…/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf` | local converter | regenerable | **regenerate** (cheap) before any use |
-| `…/loras/kvlink_glue_dpo_v4_nomoe.gguf` | local converter | regenerable | **regenerate** (cheap) before any use |
+| `…/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf` | upstream unmerged GGUF (not local) | HF oid check (§2b) | **independently verified** |
+| `…/loras/kvlink_glue_dpo_v4_nomoe.gguf` | local converter | no published oid located | **regenerate** (cheap) before any use |
 | `…/loras/qwen4-pi-agent-v3-lora-f16.gguf` | upstream F16 GGUF (published) | HF oid check | verify oid, no regeneration |
-| `…/loras/incoming/*.gguf` (FreeHand, pithermes, atomicpi, swiftfly, ompv3, termhermes) | downloaded upstream F16 GGUFs | HF oid check | verify oid, no regeneration |
+| `…/loras/incoming/*.gguf` (FreeHand, pithermes, atomicpi, swiftfly, ompv3, termhermes) | downloaded upstream F16 GGUFs | HF oid check (§2b) | **independently verified**, except `termhermes-fused.gguf` which has no published oid |
 | engine `llama-server` build-sm120 | local build of pinned upstream | source pinned+clean; behaviour exercised by every graded run | **requiring revalidation** (bit-comparable rebuild, low priority) |
 | patched-MTP trees (`qwen4-p0-20261206`, `dflash2-20261205`, `build-mtp`) | local builds/patches | source not pinned to an upstream commit for the patch itself | **requiring revalidation**, only if the MTP arm is re-run |
 | `results/**` measurements, qwenguard metrics | measurements, not artifacts | cannot be hashed into validity | **requiring revalidation** (re-measure, do not repair) |
