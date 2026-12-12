@@ -1,0 +1,142 @@
+{
+ "summary": {
+  "arm": "gt-prod-basalt",
+  "requests": 5,
+  "decided_attempts": 5,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 5,
+  "attempted_acceptance": 5,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 969.48,
+  "truncations": 0,
+  "median_wall_ms": 4982,
+  "completion_tokens": 9814,
+  "reasoning_tokens": 7805,
+  "reasoning_per_accepted": 1561.0,
+  "tokens_per_accepted": 1962.8
+ },
+ "rows": [
+  {
+   "id": "g07",
+   "wall_ms": 1170,
+   "ttft_ms": 68.7,
+   "decode_tps": 608.5,
+   "prefill_tps": 1077.1,
+   "completion_tokens": 439,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 239,
+   "reasoning_chars": 956,
+   "finish_reason": "stop",
+   "text_sha256": "ffe1aef902003c78",
+   "chars": 775,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-basalt/g07/rep0",
+   "ok": true
+  },
+  {
+   "id": "g08",
+   "wall_ms": 5220,
+   "ttft_ms": 55.3,
+   "decode_tps": 593.0,
+   "prefill_tps": 1338.2,
+   "completion_tokens": 3061,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2452,
+   "reasoning_chars": 9808,
+   "finish_reason": "stop",
+   "text_sha256": "1d0fc3c354069579",
+   "chars": 3292,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-basalt/g08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of08",
+   "wall_ms": 4982,
+   "ttft_ms": 98.3,
+   "decode_tps": 503.9,
+   "prefill_tps": 1943.0,
+   "completion_tokens": 2458,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1895,
+   "reasoning_chars": 7581,
+   "finish_reason": "stop",
+   "text_sha256": "82524884f470f686",
+   "chars": 2103,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-basalt/of08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of09",
+   "wall_ms": 1676,
+   "ttft_ms": 106.4,
+   "decode_tps": 668.0,
+   "prefill_tps": 2095.9,
+   "completion_tokens": 1047,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 836,
+   "reasoning_chars": 3343,
+   "finish_reason": "stop",
+   "text_sha256": "506397e0603049b8",
+   "chars": 941,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-basalt/of09/rep0",
+   "ok": true
+  },
+  {
+   "id": "of11",
+   "wall_ms": 5413,
+   "ttft_ms": 70.9,
+   "decode_tps": 527.2,
+   "prefill_tps": 2961.9,
+   "completion_tokens": 2809,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2383,
+   "reasoning_chars": 9531,
+   "finish_reason": "stop",
+   "text_sha256": "819c57a4dcd67a03",
+   "chars": 2473,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-basalt/of11/rep0",
+   "ok": true
+  }
+ ],
+ "endpoint": "127.0.0.1:19297",
+ "arm": "gt-prod-basalt",
+ "spec": {
+  "id": "gt-prod-basalt",
+  "endpoint": "127.0.0.1:19297",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/gate-retest-8192.jsonl",
+  "sampling": {},
+  "reasoning_effort": "xhigh",
+  "variable": "risk-gate retest at 8192 so the gate is evaluated under one budget for every configuration"
+ }
+}

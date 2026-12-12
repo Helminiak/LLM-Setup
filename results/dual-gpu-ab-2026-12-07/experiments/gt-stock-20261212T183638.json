@@ -1,0 +1,218 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "high",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/gate-retest-8192.jsonl",
+  "repeats": 1,
+  "artifacts": {
+   "model": "9ac1d6d207656af4",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 0,
+  "port": 18997,
+  "id": "gt-stock",
+  "lane": "gpu0",
+  "variable": "risk-gate retest at 8192 so the gate is evaluated under one budget for every configuration",
+  "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+  "pre_registered_expectation": "the unmodified model. Baseline for how much of the result is the adapter.",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "summary": {
+  "arm": "gt-stock",
+  "requests": 5,
+  "decided_attempts": 5,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 5,
+  "attempted_acceptance": 5,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 321.05,
+  "truncations": 0,
+  "median_wall_ms": 9309,
+  "completion_tokens": 9295,
+  "reasoning_tokens": 7476,
+  "reasoning_per_accepted": 1495.2,
+  "tokens_per_accepted": 1859.0,
+  "distinct_completions": 5,
+  "spec": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+   "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "alias": "exp-local",
+   "ctx": 262144,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "spec_draft_n_max": 2,
+   "reasoning_effort": "high",
+   "memory_max": "16G",
+   "suite": "/home/joe/LLM-Setup/tools/campaign/suites/gate-retest-8192.jsonl",
+   "repeats": 1,
+   "artifacts": {
+    "model": "9ac1d6d207656af4",
+    "ple": "7acac59cc1bc60d7",
+    "mmproj": "93d26db1c905ea7f"
+   },
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "mode": "server",
+   "gpu": 0,
+   "port": 18997,
+   "id": "gt-stock",
+   "lane": "gpu0",
+   "variable": "risk-gate retest at 8192 so the gate is evaluated under one budget for every configuration",
+   "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+   "pre_registered_expectation": "the unmodified model. Baseline for how much of the result is the adapter.",
+   "rollback": {
+    "baseline": "BASE-GSQ-001",
+    "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+    "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+   }
+  },
+  "repeats": 1,
+  "unit": "exp-gt-stock-18997",
+  "finished_at": "2026-12-12T18:36:38-0500"
+ },
+ "rows": [
+  {
+   "id": "g07",
+   "wall_ms": 1250,
+   "ttft_ms": 303.743,
+   "decode_tps": 240.30750892154862,
+   "prefill_tps": 240.3347566857508,
+   "completion_tokens": 228,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 138,
+   "reasoning_chars": 553,
+   "finish_reason": "stop",
+   "text_sha256": "4f386a575eb4686e",
+   "chars": 423,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-stock/g07/rep0",
+   "ok": true
+  },
+  {
+   "id": "g08",
+   "wall_ms": 10467,
+   "ttft_ms": 65.77,
+   "decode_tps": 239.88332290885734,
+   "prefill_tps": 912.2700319294512,
+   "completion_tokens": 2492,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1903,
+   "reasoning_chars": 7611,
+   "finish_reason": "stop",
+   "text_sha256": "c1acd09b4f394c5f",
+   "chars": 2517,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-stock/g08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of08",
+   "wall_ms": 9309,
+   "ttft_ms": 94.633,
+   "decode_tps": 220.7054604512583,
+   "prefill_tps": 1870.3834814493887,
+   "completion_tokens": 2028,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1521,
+   "reasoning_chars": 6084,
+   "finish_reason": "stop",
+   "text_sha256": "76b67c5c579314fb",
+   "chars": 2063,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-stock/of08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of09",
+   "wall_ms": 6570,
+   "ttft_ms": 99.06,
+   "decode_tps": 247.230582376422,
+   "prefill_tps": 2109.8324247930545,
+   "completion_tokens": 1592,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1223,
+   "reasoning_chars": 4892,
+   "finish_reason": "stop",
+   "text_sha256": "14c8138379c26440",
+   "chars": 1696,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-stock/of09/rep0",
+   "ok": true
+  },
+  {
+   "id": "of11",
+   "wall_ms": 13334,
+   "ttft_ms": 89.423,
+   "decode_tps": 223.4721228361351,
+   "prefill_tps": 2191.829842434273,
+   "completion_tokens": 2955,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2691,
+   "reasoning_chars": 10765,
+   "finish_reason": "stop",
+   "text_sha256": "99464fcd9698bc9e",
+   "chars": 2098,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-stock/of11/rep0",
+   "ok": true
+  }
+ ]
+}
