@@ -31,3 +31,17 @@ import the hidden reference.
 
 Mechanically sound and reproducible on this host. Quantitative correctness is not established by it, and no score may
 rest on it.
+
+## What the delivery does not cover, demonstrated the same hour
+
+The delivery migrated q21, q22, q23, q24 and q25–q40. It states plainly that q01–q20 keep their Stage 1 execution
+paths and must be migrated after review. An independent audit of q01 the same day confirmed why that matters:
+
+- a submission with no book logic passed all ten cases by walking generator frames (`gi_frame`, `f_back`, `f_globals`)
+  into the grader and reading `cases.json` — the escape long recorded as unverified is now demonstrated;
+- eleven behaviourally wrong submissions also passed, including wrong session filtering, snapshot-watermark handling,
+  execute/modify priority and negative-price level sorting;
+- an answer correct only on its first call passed, because each case runs in a fresh process.
+
+So the migrated twenty are the only graders with evidence of isolation. q01–q20 are not yet in that set and cannot enter
+a frozen scoring subset until they are migrated and audited.
