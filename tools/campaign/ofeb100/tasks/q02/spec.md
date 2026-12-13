@@ -44,3 +44,11 @@ not an API response.
 The baseline does not specify a vendor snapshot message, replay protocol, or session-calendar algorithm. This task
 therefore grades only the stated owner fixture contract and does not assert that it is Rithmic, CME, NinjaTrader, or
 any other vendor's wire behaviour.
+
+## Bootstrap and equal-sequence snapshots
+
+The first eligible event bootstraps the replay: its sequence becomes the
+expected sequence, so no initial prefix or snapshot is required and there is
+no gap before it. Multiple supplied snapshots with the same `snapshot_seq`
+are identical by construction; no precedence rule is needed and treating an
+identical copy as the same snapshot is correct.

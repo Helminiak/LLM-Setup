@@ -1,0 +1,31 @@
+{
+  "decision_time_ns": 1000,
+  "condition_value": 1,
+  "rotation_threshold_ticks": 2,
+  "min_samples": 3,
+  "episodes": [
+    {"episode_seq": 3, "event_time_ns": 300, "recv_time_ns": 300, "decision_time_ns": 300, "condition": 1, "direction": 1, "entry_tick": 50, "session_id": "DST-AFTER", "path": [
+      {"step": 2, "event_time_ns": 320, "recv_time_ns": 320, "decision_time_ns": 1000, "price_tick": 49},
+      {"step": 1, "event_time_ns": 310, "recv_time_ns": 310, "decision_time_ns": 1000, "price_tick": 51},
+      {"step": 3, "event_time_ns": 330, "recv_time_ns": 330, "decision_time_ns": 1000, "price_tick": 52}
+    ]},
+    {"episode_seq": 1, "event_time_ns": 100, "recv_time_ns": 100, "decision_time_ns": 100, "condition": 1, "direction": 1, "entry_tick": 100, "session_id": "DST-BEFORE", "path": [
+      {"step": 3, "event_time_ns": 130, "recv_time_ns": 130, "decision_time_ns": 1000, "price_tick": 103},
+      {"step": 1, "event_time_ns": 110, "recv_time_ns": 110, "decision_time_ns": 1000, "price_tick": 102},
+      {"step": 2, "event_time_ns": 120, "recv_time_ns": 120, "decision_time_ns": 1000, "price_tick": 98}
+    ]},
+    {"episode_seq": 2, "event_time_ns": 200, "recv_time_ns": 200, "decision_time_ns": 200, "condition": 0, "direction": 1, "entry_tick": 10, "session_id": "OTHER", "path": [
+      {"step": 1, "event_time_ns": 210, "recv_time_ns": 210, "decision_time_ns": 1000, "price_tick": 20}
+    ]},
+    {"episode_seq": 4, "event_time_ns": 400, "recv_time_ns": 400, "decision_time_ns": 400, "condition": 1, "direction": -1, "entry_tick": 200, "session_id": "DST-AFTER", "path": [
+      {"step": 1, "event_time_ns": 410, "recv_time_ns": 410, "decision_time_ns": 1000, "price_tick": 198},
+      {"step": 2, "event_time_ns": 420, "recv_time_ns": 420, "decision_time_ns": 1000, "price_tick": 202},
+      {"step": 3, "event_time_ns": 430, "recv_time_ns": 430, "decision_time_ns": 1000, "price_tick": 199}
+    ]},
+    {"episode_seq": 3, "event_time_ns": 300, "recv_time_ns": 300, "decision_time_ns": 300, "condition": 1, "direction": 1, "entry_tick": 50, "session_id": "DST-AFTER", "path": [
+      {"step": 2, "event_time_ns": 320, "recv_time_ns": 320, "decision_time_ns": 1000, "price_tick": 49},
+      {"step": 1, "event_time_ns": 310, "recv_time_ns": 310, "decision_time_ns": 1000, "price_tick": 51},
+      {"step": 3, "event_time_ns": 330, "recv_time_ns": 330, "decision_time_ns": 1000, "price_tick": 52}
+    ]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {"name": "conditional_mfe_mae_distribution", "kind": "positive", "fixture": "positive.json", "expected": {"status": "complete", "reason": "complete_statistics", "duplicate_count": 1, "eligible_count": 3, "censored_count": 0, "session_count": 2, "sample_count": 3, "rotation_count": 2, "rotation_rate_ppm": 666666, "sample_uncertainty_code": 0, "overlap_disclosed": true, "mfe_sum": 7, "mae_sum": 5, "mfe_mean_floor": 2, "mae_mean_floor": 1, "mfe_range": [2, 3], "mae_range": [1, 2], "mfe_quantiles": [2, 2, 2, 3, 3], "mae_quantiles": [1, 1, 2, 2, 2], "mfe_variance_num": 2, "mae_variance_num": 2, "variance_den": 9}},
+    {"name": "one_sample_uncertainty", "kind": "ambiguous", "fixture": "uncertainty.json", "expected": {"status": "complete", "reason": "complete_statistics", "sample_count": 1, "rotation_count": 0, "sample_uncertainty_code": 1, "mfe_sum": 4, "mae_sum": 0, "mfe_quantiles": [4, 4, 4, 4, 4], "mae_quantiles": [0, 0, 0, 0, 0], "variance_den": 1}},
+    {"name": "late_path_is_not_observed", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "reason": "no_observations", "eligible_count": 1, "censored_count": 1, "sample_count": 0, "sample_uncertainty_code": 1, "mfe_quantiles": [], "mae_quantiles": []}},
+    {"name": "missing_step_is_censored", "kind": "negative", "fixture": "missing.json", "expected": {"status": "complete", "reason": "no_observations", "censored_count": 1, "sample_count": 0}},
+    {"name": "conflicting_episode_replay", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}}
+  ]
+}

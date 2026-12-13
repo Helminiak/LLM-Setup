@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {"name": "balance_with_duplicate_and_cancel", "kind": "positive", "fixture": "clear.json", "expected": {"status": "complete", "reason": "complete", "duplicate_count": 1, "last_seq": 5, "session_count": 1, "auction_count": 1, "failed_auction_count": 0, "balanced_auction_count": 1, "total_matched_qty": 6, "total_imbalance_qty": 0, "max_imbalance_qty": 0, "initiative_qty": 6, "responsive_qty": 6, "auctions": [{"buy_qty": 6, "sell_qty": 6, "matched_qty": 6, "balance_ppm": 1000000, "imbalance_qty": 0, "initiative_qty": 6, "responsive_qty": 6, "failed": false}]}},
+    {"name": "failed_large_imbalance", "kind": "positive", "fixture": "failed.json", "expected": {"status": "complete", "reason": "complete", "failed_auction_count": 1, "balanced_auction_count": 0, "total_imbalance_qty": 7, "max_imbalance_qty": 7, "initiative_qty": 13, "responsive_qty": 0, "auctions": [{"buy_qty": 10, "sell_qty": 3, "matched_qty": 0, "balance_ppm": 300000, "imbalance_qty": 7, "initiative_qty": 13, "responsive_qty": 0, "failed": true}]}},
+    {"name": "small_imbalance_not_failed", "kind": "boundary", "fixture": "small_imbalance.json", "expected": {"status": "complete", "reason": "complete", "failed_auction_count": 0, "balanced_auction_count": 1, "auctions": [{"buy_qty": 4, "sell_qty": 2, "matched_qty": 0, "balance_ppm": 500000, "imbalance_qty": 2, "initiative_qty": 4, "responsive_qty": 2, "failed": false}]}},
+    {"name": "ambiguous_aggressor_abstention", "kind": "ambiguous", "fixture": "ambiguous.json", "expected": {"status": "abstain", "reason": "ambiguous_aggressor"}},
+    {"name": "receive_time_causality", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "reason": "no_closed_auction", "auction_count": 0, "last_seq": 2}},
+    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "reason": "complete", "last_seq": 4, "auction_count": 1, "total_imbalance_qty": 0, "auctions": [{"buy_qty": 5, "sell_qty": 5, "matched_qty": 5, "balance_ppm": 1000000, "imbalance_qty": 0, "initiative_qty": 0, "responsive_qty": 10, "failed": false}]}},
+    {"name": "unrecovered_gap", "kind": "negative", "fixture": "unrecovered.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
+    {"name": "conflicting_duplicate", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}},
+    {"name": "repeated_local_time_sessions", "kind": "positive", "fixture": "dst.json", "expected": {"status": "complete", "session_count": 2, "auction_count": 2, "failed_auction_count": 0}}
+  ]
+}

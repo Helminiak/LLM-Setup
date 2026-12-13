@@ -1,0 +1,10 @@
+{
+  "decision_time_ns": 1000,
+  "min_imbalance_qty": 3,
+  "snapshots": [],
+  "events": [
+    {"seq": 1, "kind": "auction_open", "reference_tick": 100, "event_time_ns": 100, "recv_time_ns": 100, "decision_time_ns": 1000, "session_id": "RTH-4"},
+    {"seq": 2, "kind": "execute", "price_tick": 100, "qty": 2, "aggressor": "unknown", "event_time_ns": 200, "recv_time_ns": 200, "decision_time_ns": 1000, "session_id": "RTH-4"},
+    {"seq": 3, "kind": "auction_close", "matched_qty": 2, "event_time_ns": 300, "recv_time_ns": 300, "decision_time_ns": 1000, "session_id": "RTH-4"}
+  ]
+}

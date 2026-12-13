@@ -37,3 +37,19 @@ queue semantics, and the meaning of an unobserved aggressor are not specified by
 only its declared owner fixture semantics and requires the candidate to abstain where that evidence is missing.
 
 The budget is 8192 tokens and grader timeout is 300 seconds.
+
+## Input validation and result vocabulary
+
+The complete reason vocabulary is fixed. `absorption` uses
+`replenishment_after_aggressive_trades`; `exhaustion` uses
+`level_consumed_with_continuation`; `abstain` uses exactly
+`unknown_aggressor_direction`, `insufficient_aggressive_volume`,
+`conflicting_absorption_and_exhaustion_evidence`, or `insufficient_evidence`,
+as applicable. If no eligible target book event or target trade exists,
+`final_displayed_qty` is 0.
+
+Inputs are well-formed only when `target_side` is A or B, all required fields
+for the event kind are present, all prices, quantities, thresholds, and
+timestamps are integers, quantities and thresholds are non-negative, and
+`aggressor` is exactly buy, sell, or unknown. Any malformed argument or event
+must be rejected by raising `ValueError` before returning a result.

@@ -1,0 +1,468 @@
+{
+  "provenance": "[OWNER] Fixed expectations for synthetic causal volume baselines.",
+  "api": "minute_baseline",
+  "cases": [
+    {
+      "name": "twenty_scheduled_sessions",
+      "kind": "positive",
+      "rule": "[OWNER] Keep an early close, unsealed slot and gap within the 20-session window, retaining a certified zero and a historical outlier.",
+      "input": "fixtures/twenty_scheduled_sessions.json",
+      "expected": {
+        "status": "HIGH",
+        "current_qty": 100,
+        "baseline": {
+          "prior_sessions": 20,
+          "matched_slots": 19,
+          "observed": 17,
+          "mean": [
+            190,
+            17
+          ],
+          "sample_variance": [
+            16600,
+            272
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_historical_republication",
+      "kind": "causality",
+      "rule": "[OWNER] Exclude an old slot revision with a historical source time and a receipt just after decision.",
+      "input": "fixtures/late_historical_republication.json",
+      "expected": {
+        "status": "HIGH",
+        "current_qty": 40,
+        "baseline": {
+          "prior_sessions": 3,
+          "matched_slots": 3,
+          "observed": 3,
+          "mean": [
+            30,
+            3
+          ],
+          "sample_variance": [
+            0,
+            6
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "replay_gap_recovery_and_publication",
+      "kind": "positive",
+      "rule": "[OWNER] Count a timely retransmission once, bridge a target gap with a snapshot, and ignore revisions above the highest eligible seal.",
+      "input": "fixtures/replay_gap_recovery_and_publication.json",
+      "expected": {
+        "status": "NORMAL",
+        "current_qty": 20,
+        "baseline": {
+          "prior_sessions": 2,
+          "matched_slots": 2,
+          "observed": 2,
+          "mean": [
+            30,
+            2
+          ],
+          "sample_variance": [
+            100,
+            2
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "stale_target_seal_cannot_mask_gap",
+      "kind": "negative",
+      "rule": "[OWNER] Use the latest eligible published version even when its adjustment chain is incomplete.",
+      "input": "fixtures/stale_target_seal_cannot_mask_gap.json",
+      "expected": {
+        "status": "MISSING_CURRENT",
+        "current_qty": null,
+        "baseline": {
+          "prior_sessions": 1,
+          "matched_slots": 1,
+          "observed": 1,
+          "mean": [
+            7,
+            1
+          ],
+          "sample_variance": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_snapshot_cannot_recover",
+      "kind": "causality",
+      "rule": "[OWNER] An authoritative snapshot received after decision does not recover the current published frontier.",
+      "input": "fixtures/future_snapshot_cannot_recover.json",
+      "expected": {
+        "status": "MISSING_CURRENT",
+        "current_qty": null,
+        "baseline": {
+          "prior_sessions": 1,
+          "matched_slots": 1,
+          "observed": 1,
+          "mean": [
+            7,
+            1
+          ],
+          "sample_variance": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "sample_variance_gate",
+      "kind": "boundary",
+      "rule": "[OWNER] An observation at three population deviations lies inside three sample deviations.",
+      "input": "fixtures/sample_variance_gate.json",
+      "expected": {
+        "status": "NORMAL",
+        "current_qty": 4,
+        "baseline": {
+          "prior_sessions": 2,
+          "matched_slots": 2,
+          "observed": 2,
+          "mean": [
+            2,
+            2
+          ],
+          "sample_variance": [
+            4,
+            2
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "exact_high_gate_at_large_quantities",
+      "kind": "boundary",
+      "rule": "[OWNER] Classify equality at the positive three-deviation threshold with exact integer variance.",
+      "input": "fixtures/exact_high_gate_at_large_quantities.json",
+      "expected": {
+        "status": "HIGH",
+        "current_qty": 9007199254740995,
+        "baseline": {
+          "prior_sessions": 3,
+          "matched_slots": 3,
+          "observed": 3,
+          "mean": [
+            27021597764222976,
+            3
+          ],
+          "sample_variance": [
+            6,
+            6
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "just_inside_high_gate",
+      "kind": "boundary",
+      "rule": "[OWNER] Keep the exact large observation two sample deviations above its mean normal.",
+      "input": "fixtures/just_inside_high_gate.json",
+      "expected": {
+        "status": "NORMAL",
+        "current_qty": 9007199254740994,
+        "baseline": {
+          "prior_sessions": 3,
+          "matched_slots": 3,
+          "observed": 3,
+          "mean": [
+            27021597764222976,
+            3
+          ],
+          "sample_variance": [
+            6,
+            6
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "exact_low_gate",
+      "kind": "boundary",
+      "rule": "[OWNER] Classify equality at the negative three-deviation threshold as low.",
+      "input": "fixtures/exact_low_gate.json",
+      "expected": {
+        "status": "LOW",
+        "current_qty": 6,
+        "baseline": {
+          "prior_sessions": 3,
+          "matched_slots": 3,
+          "observed": 3,
+          "mean": [
+            27,
+            3
+          ],
+          "sample_variance": [
+            6,
+            6
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "zero_dispersion_at_mean",
+      "kind": "positive",
+      "rule": "[OWNER] A certified zero target is normal when it equals the zero-dispersion historical mean.",
+      "input": "fixtures/zero_dispersion_at_mean.json",
+      "expected": {
+        "status": "NORMAL",
+        "current_qty": 0,
+        "baseline": {
+          "prior_sessions": 2,
+          "matched_slots": 2,
+          "observed": 2,
+          "mean": [
+            0,
+            2
+          ],
+          "sample_variance": [
+            0,
+            2
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "insufficient_history_reports_dispersion",
+      "kind": "negative",
+      "rule": "[OWNER] Report available sample dispersion while withholding a label when support is below the supplied minimum.",
+      "input": "fixtures/insufficient_history_reports_dispersion.json",
+      "expected": {
+        "status": "INSUFFICIENT_HISTORY",
+        "current_qty": 30,
+        "baseline": {
+          "prior_sessions": 2,
+          "matched_slots": 2,
+          "observed": 2,
+          "mean": [
+            22,
+            2
+          ],
+          "sample_variance": [
+            4,
+            2
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "overnight_missing_not_zero",
+      "kind": "negative",
+      "rule": "[OWNER] Use the minute after local midnight even when the session opened the preceding local day, and do not impute missing volume.",
+      "input": "fixtures/overnight_missing_not_zero.json",
+      "expected": {
+        "status": "INSUFFICIENT_HISTORY",
+        "current_qty": 14,
+        "baseline": {
+          "prior_sessions": 1,
+          "matched_slots": 1,
+          "observed": 0,
+          "mean": null,
+          "sample_variance": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "clock_jump_at_session_close",
+      "kind": "positive",
+      "rule": "[OWNER] Match local 03:00 at different UTC minutes across the offset transition and allow a decision on the exact close.",
+      "input": "fixtures/clock_jump_at_session_close.json",
+      "expected": {
+        "status": "HIGH",
+        "current_qty": 21,
+        "baseline": {
+          "prior_sessions": 2,
+          "matched_slots": 2,
+          "observed": 2,
+          "mean": [
+            40,
+            2
+          ],
+          "sample_variance": [
+            0,
+            2
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "spring_skips_requested_minute",
+      "kind": "negative",
+      "rule": "[OWNER] A forward clock shift can remove the requested local minute from target session.",
+      "input": "fixtures/spring_skips_requested_minute.json",
+      "expected": {
+        "status": "NO_TARGET_SLOT",
+        "current_qty": null,
+        "baseline": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fall_fold_is_missing_history",
+      "kind": "boundary",
+      "rule": "[OWNER] Exclude a repeated historical wall-clock minute even when only one of its two slots was published.",
+      "input": "fixtures/fall_fold_is_missing_history.json",
+      "expected": {
+        "status": "NORMAL",
+        "current_qty": 4,
+        "baseline": {
+          "prior_sessions": 3,
+          "matched_slots": 2,
+          "observed": 2,
+          "mean": [
+            8,
+            2
+          ],
+          "sample_variance": [
+            0,
+            2
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fall_fold_target_unobservable",
+      "kind": "negative",
+      "rule": "[OWNER] A repeated target minute has no unique slot even after both UTC slots end.",
+      "input": "fixtures/fall_fold_target_unobservable.json",
+      "expected": {
+        "status": "NO_TARGET_SLOT",
+        "current_qty": null,
+        "baseline": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "decision_before_target_minute_end",
+      "kind": "negative",
+      "rule": "[OWNER] Reject a decision made one nanosecond before the target minute closes.",
+      "input": "fixtures/decision_before_target_minute_end.json",
+      "expected": {
+        "status": "DECISION_OUTSIDE_SLOT",
+        "current_qty": null,
+        "baseline": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "decision_after_session_close",
+      "kind": "negative",
+      "rule": "[OWNER] Reject a decision after the target session close even when its slot is available.",
+      "input": "fixtures/decision_after_session_close.json",
+      "expected": {
+        "status": "DECISION_OUTSIDE_SLOT",
+        "current_qty": null,
+        "baseline": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}
