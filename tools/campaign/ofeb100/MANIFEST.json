@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T10:09:40-05:00",
+ "updated_at": "2026-12-13T11:07:41-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -738,6 +738,25 @@
    "in_scope": true,
    "deferred": "validator and sandbox refinement",
    "next_action": "import q37/q38, author q39/q40, act on the challenge verdicts, then freeze and begin qualification"
+  },
+  {
+   "at": "2026-12-13T11:07:41-05:00",
+   "scope_revision": "github comment 7667150812",
+   "architecture": "native Kanban accepted; bridge is executor only; scope re-read every 20 min with receipts",
+   "active": {
+    "5090fe": "q45 authoring",
+    "macbook_air": "q34 correction",
+    "claude": "independent review batch 2 (q21 q22 q25 q26 q29 q30 q31)"
+   },
+   "board": {
+    "cards": 100,
+    "ready": 57,
+    "review": 39,
+    "blocked": 2,
+    "running": 2
+   },
+   "note": "review backlog is the constraint: 39 cards await independent acceptance, Claude reviews about seven per run",
+   "next_action": "apply batch-2 verdicts to their cards, dispatch batch 3, keep authoring filling the idle host"
   }
  ],
  "scope_revision": "7667150812",
