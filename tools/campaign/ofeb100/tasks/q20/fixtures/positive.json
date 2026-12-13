@@ -1,0 +1,11 @@
+{
+  "decision_time_ns": 100, "max_position_contracts": 5, "risk_budget_cents": 100000, "tick_value_cents": 1250,
+  "commission_cents_per_contract_side": 5, "slippage_ticks": 0, "max_event_age_ns": 1000, "snapshots": [],
+  "events": [
+    {"seq": 4, "event_time_ns": 40, "recv_time_ns": 40, "decision_time_ns": 40, "session_id": "DST-B", "kind": "execution", "order_id": "O1", "fill_id": "F2", "side": "buy", "price_tick": 101, "qty": 1, "state": "filled"},
+    {"seq": 1, "event_time_ns": 10, "recv_time_ns": 10, "decision_time_ns": 10, "session_id": "DST-A", "kind": "signal", "signal_id": "SIG1", "order_id": "O1", "target_position_contracts": 3, "stop_tick": 99},
+    {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "DST-A", "kind": "execution", "order_id": "O1", "fill_id": "F1", "side": "buy", "price_tick": 100, "qty": 2, "state": "filled"},
+    {"seq": 3, "event_time_ns": 30, "recv_time_ns": 30, "decision_time_ns": 30, "session_id": "DST-B", "kind": "heartbeat"},
+    {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "DST-A", "kind": "execution", "order_id": "O1", "fill_id": "F1", "side": "buy", "price_tick": 100, "qty": 2, "state": "filled"}
+  ]
+}

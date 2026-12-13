@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {"name": "partial_execution_reconciliation", "kind": "risk", "invariants": ["partial_fill_correctness", "position_reconciliation", "no_duplicate_execution"], "fixture": "positive.json", "expected": {"status": "complete", "reason": "complete", "duplicate_count": 1, "last_seq": 4, "session_count": 2, "disposition": "active", "position_state": "active", "position_contracts": 3, "target_position_contracts": 3, "authorized_order_id": null, "authorized_remaining": 0, "stop_tick": 99, "average_entry_tick_floor": 100, "realized_cents": 0, "net_realized_cents": -15, "commission_cents": 15, "slippage_cents": 0, "unrealized_gross_cents": 0, "remaining_position_risk_cents": 3765, "fill_count": 2, "emergency_inhibited": false}},
+    {"name": "unauthorized_execution_rejected", "kind": "risk", "invariants": ["no_unauthorized_size_increase"], "fixture": "unauthorized.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
+    {"name": "stop_risk_includes_execution_cost", "kind": "risk", "invariants": ["no_risk_budget_violation"], "fixture": "risk.json", "expected": {"status": "abstain", "reason": "risk_budget_violation"}},
+    {"name": "replayed_fill_rejected", "kind": "risk", "invariants": ["no_duplicate_execution"], "fixture": "duplicate.json", "expected": {"status": "abstain", "reason": "duplicate_fill"}},
+    {"name": "flatten_before_reversal", "kind": "risk", "invariants": ["no_unintended_reversal"], "fixture": "reversal.json", "expected": {"status": "abstain", "reason": "unintended_reversal"}},
+    {"name": "position_limit_is_deterministic", "kind": "risk", "invariants": ["deterministic_limits"], "fixture": "limits.json", "expected": {"status": "abstain", "reason": "deterministic_limits"}},
+    {"name": "late_execution_not_admitted", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 1, "position_contracts": 0, "authorized_remaining": 1}},
+    {"name": "unknown_order_state_abstains", "kind": "risk", "invariants": ["failsafe_on_stale_or_unknown"], "fixture": "unknown.json", "expected": {"status": "abstain", "reason": "unknown_order_state"}},
+    {"name": "emergency_inhibits_fill", "kind": "risk", "invariants": ["emergency_inhibition"], "fixture": "emergency.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
+    {"name": "heartbeat_controls_recovery", "kind": "positive", "fixture": "resume.json", "expected": {"status": "complete", "position_contracts": 1, "emergency_inhibited": false, "fill_count": 1}},
+    {"name": "snapshot_recovery", "kind": "negative", "fixture": "recovery.json", "expected": {"status": "recovered", "reason": "complete", "last_seq": 3, "position_contracts": 1, "average_entry_tick_floor": 100}}
+  ]
+}

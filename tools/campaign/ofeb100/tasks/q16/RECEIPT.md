@@ -8,7 +8,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 
 ## File hashes (sha256)
 
-- `cases.json` 62fba0f2f9e7f1b996c8ec7b540125608b4bd1308e7572b169fb6687be2a2d4f
+- `cases.json` 3886ba58a6f45cf551fc603be95b47c546f8ba02f085d4790188d5661c109ca3
 - `fixtures/causality.json` 82508cc95e6f387afd27e75299d98e2e43d11b28e850ffb8956c604a5d98ecb2
 - `fixtures/conflicting.json` ed2fbb87a330077cc0264134d51506a02c48d3ef54589b62fa6c3891a29831cf
 - `fixtures/positive.json` 5d17960ee4bc788cad8fdb05c7ba3b1f6553288fe39b08e99e0d9da778506495

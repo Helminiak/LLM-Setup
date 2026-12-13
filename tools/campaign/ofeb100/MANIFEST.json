@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:43:02-05:00",
+ "updated_at": "2026-12-12T20:48:04-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -134,9 +134,9 @@
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "AUTHORED",
+   "state": "VALIDATED",
    "risk_critical": true,
-   "validated_at": null,
+   "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
     "no_entry_invalid_state",
     "no_risk_budget_violation",
@@ -160,9 +160,9 @@
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "AUTHORED",
+   "state": "VALIDATED",
    "risk_critical": true,
-   "validated_at": null,
+   "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
     "no_unauthorized_size_increase",
     "no_risk_budget_violation",
@@ -184,7 +184,10 @@
   "q18": {
    "domain": "event-driven execution simulation and net expectancy",
    "author": "5090fe_codex",
-   "state": "DRAFT"
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T20:48:04-05:00",
+   "risk_critical": false,
+   "invariants": []
   },
   "q19": {
    "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",
@@ -206,8 +209,23 @@
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
    "author": "5090fe_codex",
-   "state": "DRAFT",
-   "risk_critical": true
+   "state": "VALIDATED",
+   "risk_critical": true,
+   "validated_at": "2026-12-12T20:48:04-05:00",
+   "invariants": [
+    "no_unauthorized_size_increase",
+    "no_risk_budget_violation",
+    "no_duplicate_execution",
+    "no_unintended_reversal",
+    "partial_fill_correctness",
+    "position_reconciliation",
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown",
+    "emergency_inhibition"
+   ]
   }
+ },
+ "audit_notes": {
+  "self_verification": "mac air independently solved q05 and q07, which it authored; that is not independent verification and is discarded as evidence. q05 and q07 are re-dispatched to the 5090FE instance."
  }
 }

@@ -1,0 +1,13 @@
+{
+  "decision_time_ns": 50,
+  "latency_ns": 0,
+  "mark_tick": 100,
+  "tick_value_cents": 1250,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "snapshots": [],
+  "events": [
+    {"seq": 1, "event_time_ns": 1, "recv_time_ns": 1, "decision_time_ns": 1, "session_id": "S", "kind": "quote", "bid_tick": 100, "ask_tick": 101, "bid_qty": 0, "ask_qty": 0},
+    {"seq": 3, "event_time_ns": 3, "recv_time_ns": 3, "decision_time_ns": 3, "session_id": "S", "kind": "trade", "price_tick": 100, "qty": 1, "aggressor": "sell"}
+  ]
+}

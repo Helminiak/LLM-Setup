@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"name": "latency_partial_fifo_cancel", "kind": "positive", "fixture": "positive.json", "expected": {"status": "complete", "reason": "complete", "duplicate_count": 1, "last_seq": 7, "session_count": 2, "submitted_contracts": 5, "filled_contracts": 3, "fill_count": 3, "remaining_contracts": 0, "cancelled_contracts": 2, "buy_filled_contracts": 3, "sell_filled_contracts": 0, "position_contracts": 3, "queue_wait_contracts": 2, "gross_cashflow_cents": -375000, "commission_cents": 30, "slippage_cents": 3750, "gross_mark_value_cents": 382500, "gross_pnl_cents": 7500, "net_pnl_cents": 3720, "net_expectancy_cents_per_submitted_contract": 744}},
+    {"name": "latency_defers_fill", "kind": "positive", "fixture": "latency.json", "expected": {"status": "complete", "last_seq": 4, "submitted_contracts": 2, "filled_contracts": 2, "remaining_contracts": 0, "queue_wait_contracts": 0}},
+    {"name": "touch_is_not_fill", "kind": "negative", "fixture": "touch.json", "expected": {"status": "complete", "filled_contracts": 0, "remaining_contracts": 1, "position_contracts": 0}},
+    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "reason": "complete", "last_seq": 3, "submitted_contracts": 1, "filled_contracts": 1, "queue_wait_contracts": 2}},
+    {"name": "unrecovered_gap", "kind": "negative", "fixture": "unrecovered.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
+    {"name": "late_trade_not_admitted", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 2, "submitted_contracts": 1, "filled_contracts": 0, "remaining_contracts": 1}},
+    {"name": "conflicting_replay", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}}
+  ]
+}
