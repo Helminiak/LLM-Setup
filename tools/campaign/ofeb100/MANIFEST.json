@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T21:22:30-05:00",
+ "updated_at": "2026-12-12T21:24:10-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -132,11 +132,11 @@
   "q12": {
    "domain": "conditional rotational statistics and uncertainty",
    "author": "5090fe_codex",
-   "state": "REJECTED",
-   "validated_at": "2026-12-12T21:18:02-05:00",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T21:24:10-05:00",
    "reason": "third pass: distributional encodings unstated \u2014 grader expects mfe_range as a [min,max] pair while the verifier emitted the scalar width (expected [2,3], got 1)",
    "verified_at": "2026-12-12T21:22:30-05:00",
-   "note": "second repair: q10 preserves last_seq/duplicate/session counts on the no_closed_auction path with zero-filled aggregates; q12 defines eligible_count as condition-selected horizon-eligible episodes before direction and path filtering"
+   "note": "third repair: mfe_range/mae_range as [min,max] pairs, quantiles as ordered five-item lists at 0/250k/500k/750k/1M ppm, empty-observation encoding stated"
   },
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
