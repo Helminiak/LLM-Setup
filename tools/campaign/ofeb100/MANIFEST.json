@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T23:58:20-05:00",
+ "updated_at": "2026-12-13T00:03:23-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -560,7 +560,8 @@
   "tasks": 20,
   "check_portable": "PASS 20/20",
   "validated": "PASS 20/20",
-  "note": "every check command runs from a foreign working directory and every task passes all machine gates"
+  "note": "20 of 20 PASS after GRADER CLEAN was changed from text search to AST inspection",
+  "at_after_validator_fix": "2026-12-13T00:03:23-05:00"
  },
  "sandbox_defect_2": {
   "at": "2026-12-12T23:54:52-05:00",
@@ -598,5 +599,17 @@
    "detail": "Sonnet 5.5 flagged the q13/q15 second-round review prompt as [cyber] and refused to answer; the work is benchmark quality assurance, not security testing",
    "action": "prompt rephrased in neutral terms (guarantees, edges, counter-examples) and relaunched; the first-round prompt of the same kind had been accepted"
   }
- ]
+ ],
+ "reuse_corrections": {
+  "dispatched_at": "2026-12-13T00:03:23-05:00",
+  "tasks": [
+   "q04",
+   "q06",
+   "q09",
+   "q10",
+   "q11",
+   "q12"
+  ],
+  "scope": "Provenance section per spec plus reconciliation of the six contradictions found against the register; documentation and definitions only, no assertion weakened"
+ }
 }
