@@ -104,7 +104,7 @@ different times. The bridge treats a quota block as an eligibility fact, not as 
 A provider usage limit seen in a run log parks that card in native `scheduled` with the stated reset time, so the
 card returns by itself. Recorded example: q03 scheduled to 2026-12-13T15:03 when the Mac allowance hit 2 %.
 
-### Model selection — resolved 2026-12-13
+### Model selection — Astra Medium, per the 2026-12-13 owner amendment
 
 The owner directed **GPT-6.2 Sol High** for all automated dispatch, with **GPT-6.3 Astra reserved for manually
 authorized sessions** and never used for automatic dispatch, fallback or escalation. The bridge now enforces the
@@ -137,3 +137,28 @@ catalog changes again.
 carries a model rejection, an authentication failure or a quota wall; the process is stopped, the card is reopened,
 and the log tail is attached as evidence. Before this, fifty minutes of rejected 5090FE dispatches were booked as
 productive running cards — the same error as trusting an exit status instead of an output.
+
+
+### Astra Medium pinned (owner amendment, 2026-12-13)
+
+Default for automated dispatch on both accounts is **gpt-6.3-astra at medium**, with the executable pinned to the
+0.177.3 install. Effort never rises by itself: not on a card's priority, not on escalation, not on retry. Astra High
+and Extra High remain owner-authorized only.
+
+Verified through the exact non-interactive form the bridge uses, on 5090FE:
+
+    codex exec -C <packet> --sandbox workspace-write --skip-git-repo-check \
+        -c model_reasoning_effort=medium -c model=gpt-6.3-astra ...
+    -> BRIDGE-ASTRA-MEDIUM-OK, 6,410 tokens
+
+MacBook Air (0.177.3, same model family) could not be confirmed the same way: its five-hour allowance was exhausted
+and the API refused on quota, not on the model — `usage limit ... try again at 3:03 PM`, with no model rejection in
+the response. That is a quota wall, so the Mac's Astra availability is **unconfirmed** until its first dispatch after
+15:03. `OFEB_CODEX_MODEL` and `OFEB_CODEX_EFFORT` override both constants if the catalog changes.
+
+### A closing verdict is not any occurrence of a word
+
+Workers legitimately write `BLOCKED:` notes inside reports that end `VALIDATED`, and the reaper read any occurrence,
+so four sound cards were marked blocked — q01, q02, q04 and BB-1, the last being the backbone fix itself. The verdict
+is now taken from the closing lines only, and a delivered RECEIPT.md outranks a mid-report note. All four were
+unblocked and returned to the queue.
