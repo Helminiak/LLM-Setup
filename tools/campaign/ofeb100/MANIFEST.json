@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T21:06:58-05:00",
+ "updated_at": "2026-12-12T21:10:30-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -202,11 +202,13 @@
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",
    "author": "macbook_air_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "validated_at": "2026-12-12T20:43:02-05:00",
    "risk_critical": false,
    "invariants": [],
-   "note": "independent solution failed with IndexError inside the verifier's own module; under investigation before any defect is attributed to the task"
+   "note": "verifier bug, not a task defect",
+   "independent": "accepted after the verifier corrected its own implementation (q17 aggregate indexing, q19 transition kinds)",
+   "verified_at": "2026-12-12T21:10:30-05:00"
   },
   "q18": {
    "domain": "event-driven execution simulation and net expectancy",
@@ -221,7 +223,7 @@
   "q19": {
    "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",
    "author": "macbook_air_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:43:02-05:00",
    "invariants": [
@@ -234,7 +236,9 @@
     "failsafe_on_stale_or_unknown"
    ],
    "limitation": "uses the owner's synthetic adapter contract; real Rithmic wire mapping, fill identity across reconnects and cancel/replace race semantics remain unverified and are declared outside the scored interface",
-   "note": "independent solution disagrees on when a sequence gap exists; under investigation"
+   "note": "verifier bug, not a task defect",
+   "independent": "accepted after the verifier corrected its own implementation (q17 aggregate indexing, q19 transition kinds)",
+   "verified_at": "2026-12-12T21:10:30-05:00"
   },
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
@@ -259,6 +263,7 @@
  },
  "audit_notes": {
   "self_verification": "mac air independently solved q05 and q07, which it authored; that is not independent verification and is discarded as evidence. q05 and q07 are re-dispatched to the 5090FE instance.",
-  "false_alarm_cli": "A scan appeared to show all twenty graders requiring a CLI entry point that no prompt documents. That was wrong: the stdin/argv code is the graders' own child harness, which imports the candidate module and calls the named function. No candidate is asked for a CLI. Recorded so the false alarm is not later mistaken for a defect."
+  "false_alarm_cli": "A scan appeared to show all twenty graders requiring a CLI entry point that no prompt documents. That was wrong: the stdin/argv code is the graders' own child harness, which imports the candidate module and calls the named function. No candidate is asked for a CLI. Recorded so the false alarm is not later mistaken for a defect.",
+  "verifier_errors": "Two apparent task failures were verifier errors: q17 indexed a two-item aggregate as five metrics, and q19 tested kind == 'delta' when the transitions are ack/fill/submit. Both tasks passed once the verifier fixed its own code. An exception in a verifier is evidence about the verifier first."
  }
 }

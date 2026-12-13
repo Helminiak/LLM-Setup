@@ -111,3 +111,16 @@ child harness, which imports the candidate module and calls the named function. 
 
 q17 and q19 are not being attributed to the task until the verifier establishes whether the fault is its own
 bug or an ambiguous sentence. An exception in a verifier's module is evidence about the verifier first.
+
+## Round 9 — q17 and q19 cleared (verifier bugs, not task defects)
+
+Both failures were caused by the verifier's own implementation, which it found and fixed when asked to
+establish whether the fault was its own or the specification's:
+
+- **q17**: indexed a two-item aggregate as if it held five metrics → IndexError on ten cases. Fixed, then accepted.
+- **q19**: tested `kind == "delta"` when the transitions are `ack`, `fill`, `submit` → false `sequence_gap` in
+  eleven cases and a wrong approval in one. Fixed, then accepted.
+
+That is the value of refusing to attribute a failure to the task on the strength of another model's stack trace.
+Had these been recorded as defects, two sound assignments would have been sent back for repair and the verifier's
+bugs would have gone into the record as task faults.
