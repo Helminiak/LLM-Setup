@@ -149,3 +149,14 @@ BLOCKED rather than invent a resolution if no unique reading exists.
 q18 has now failed three times on the same assertion by three different routes: no rule, then an unstated rule,
 now two rules that contradict each other. One final round is dispatched, with the choice narrowed to a single
 governing rule or an explicit BLOCKED marking.
+
+## Round 12 — q10 accepted, q12 rejected on output encoding
+
+| Task | Verdict | Detail |
+|---|---|---|
+| q10 | **ACCEPTED** | the second repair holds: metadata preservation on `no_closed_auction` is now determinate and the independent solution passes |
+| q12 | **REJECTED** | `eligible_count` is now settled, but `mfe_range` fails: expected `[2, 3]`, verifier emitted `1`. Its note names it — "the text leaves the range and quantile encodings open" — so the grader expects an interval pair while the prompt never says so |
+
+q12 has now been rejected three times on three different fields: denominator, status, and now encoding. Each fix
+was correct and revealed the next unstated detail. That is a contract written faster than it was specified, not a
+verifier that keeps changing its mind.

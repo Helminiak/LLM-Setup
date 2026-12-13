@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T21:18:02-05:00",
+ "updated_at": "2026-12-12T21:22:30-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -114,11 +114,12 @@
   "q10": {
    "domain": "auction-state recognition",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "validated_at": "2026-12-12T21:18:02-05:00",
    "reason": "second round: zero-fill instruction conflicts with replay-metadata expectations (last_seq expected 2, produced 0); the contract contradicts itself",
-   "verified_at": "2026-12-12T21:11:04-05:00",
-   "note": "second repair: q10 preserves last_seq/duplicate/session counts on the no_closed_auction path with zero-filled aggregates; q12 defines eligible_count as condition-selected horizon-eligible episodes before direction and path filtering"
+   "verified_at": "2026-12-12T21:22:30-05:00",
+   "note": "second repair: q10 preserves last_seq/duplicate/session counts on the no_closed_auction path with zero-filled aggregates; q12 defines eligible_count as condition-selected horizon-eligible episodes before direction and path filtering",
+   "independent": "accepted after the second repair (metadata preservation on the no_closed_auction path)"
   },
   "q11": {
    "domain": "causal 20-session minute-of-day baseline",
@@ -131,10 +132,10 @@
   "q12": {
    "domain": "conditional rotational statistics and uncertainty",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "REJECTED",
    "validated_at": "2026-12-12T21:18:02-05:00",
-   "reason": "second round: eligible_count expected 3, verifier counted 4 under the written rule; denominator still not uniquely determined",
-   "verified_at": "2026-12-12T21:11:04-05:00",
+   "reason": "third pass: distributional encodings unstated \u2014 grader expects mfe_range as a [min,max] pair while the verifier emitted the scalar width (expected [2,3], got 1)",
+   "verified_at": "2026-12-12T21:22:30-05:00",
    "note": "second repair: q10 preserves last_seq/duplicate/session counts on the no_closed_auction path with zero-filled aggregates; q12 defines eligible_count as condition-selected horizon-eligible episodes before direction and path filtering"
   },
   "q13": {

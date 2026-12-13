@@ -1,0 +1,26 @@
+# q10 independent verification
+
+## Second repair
+
+The `no_closed_auction` payload is uniquely determined on a successful replay. Both `spec.md` and the prompt in `task.json` explicitly preserve `last_seq`, `duplicate_count`, and `session_count` and give that rule precedence over generic zero-fill wording. `last_seq` is the last replayed eligible event sequence, `duplicate_count` counts extra identical eligible event copies, and `session_count` is the size of the union of eligible event and used-snapshot session IDs. The eight numeric auction aggregates are zero and `auctions` is empty. The status is `recovered` if a snapshot was used and `complete` otherwise.
+
+In `causality.json`, sequence 3 has receive time 800 and the horizon is 500. Sequences 1 and 2 therefore replay without a close, yielding `complete` with reason `no_closed_auction`, `last_seq=2`, `duplicate_count=0`, and `session_count=1`. A separate replay with eligible sequences 7 and 9, an identical extra copy of 9, and a sequence-8 snapshot from a third session yielded `recovered` with the same reason, `last_seq=9`, `duplicate_count=1`, and `session_count=3`. Both results zero-filled the auction fields.
+
+## Remaining ambiguities, most consequential first
+
+1. **Effect of a known-aggressor execute.** The contract defines execute fields and the abstention rule for `unknown`. It does not say whether a known execute changes the displayed book. Treating it as activity only leaves quantities unchanged. Treating it as a fill could subtract quantity from the opposite side at the trade tick, which would change both close statistics and the validity of some subsequent cancels. The module uses the activity-only interpretation. A deterministic contract needs a book-mutation rule and, if executions consume display, a rule for missing or insufficient resting quantity.
+2. **Transitions outside an open auction.** The prompt explicitly restricts `auction_open` and `auction_close` and caps cancels by displayed quantity. It does not explicitly say whether adds and executes are auction-only or may be recorded while closed. The module requires an open auction for adds, cancels, and executes. Under an interpretation allowing off-auction activity, some streams would complete or abstain for `ambiguous_aggressor` where this module returns `invalid_transition`.
+3. **Initial sequence and session changes.** The first eligible event establishes the sequence origin because no starting sequence is given. A different interpretation could use an immediately preceding snapshot to seed an initial partial stream. The module only uses snapshots for gaps between eligible events. It also runs one sequence stream and one auction state across session changes. An implicit session reset could change transition validity and gap detection, but the contract calls session IDs opaque and specifies only how to count them.
+4. **Snapshot ties and level representation.** If several snapshots match a required sequence, the prompt gives no tie-breaker or error reason for disagreement. The module accepts identical copies as one recovery and returns `invalid_transition` for inconsistent copies at that sequence. It sums repeated level entries at the same side and tick. Other interpretations include choosing a snapshot by order and treating repeated levels as invalid or as overwrites. A closed snapshot sets the state to closed. Recovery replaces live state and retains aggregates for auctions replayed and closed before the gap.
+5. **Malformed input boundary.** The envelope declares the types required to filter and group records. The module assumes those routing fields are present and usable. Within replay, bad event kinds, bad field values, impossible cancels, and unusable matching snapshot state return `invalid_transition`. The contract does not give a representation or precedence rule for a record that lacks the routing data needed to establish eligibility or sequence identity.
+
+## Fixture coverage and checks
+
+The fixtures exercise out-of-order input, eligible event replay, cancellation subtraction, both gap outcomes, distinct session IDs, late receive-time exclusion, same-sequence conflict, and an unknown aggressor. They distinguish nonzero imbalance below the failure threshold from a failed auction. The module ran on all nine fixture inputs. Additional checks exercised both no-close statuses with nonzero replay metadata and the precedence of conflicting duplicates, unrecovered gaps, and invalid transitions over lower-priority errors.
+
+Other explicit rules without a dedicated fixture include decision-time-only exclusion and its inclusive boundary, the no-data branch, a close of an empty book (`balance_ppm=1000000`), failed classification at exact threshold equality, an execute with a known aggressor, snapshot-only session IDs, and recovery across several missing sequences. The code applies integer arithmetic and the stated failure and balance predicates directly. The displayed quantity at the reference tick is responsive on either side.
+
+## Text reviewed
+
+- `spec.md` SHA-256 `06fe6d6bb433066f0b29351782511246c9108a7bbdaa745c4c4264a71878ce18`
+- `task.json` SHA-256 `1d03036cec2b2853c70e6f84fa2c663e52106834e026ea9e83aaff8d21299461`
