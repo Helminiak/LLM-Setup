@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T22:51:15-05:00",
+ "updated_at": "2026-12-12T23:09:49-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -154,7 +154,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "REWORKED_PENDING_REVERIFY",
+   "state": "REWORKED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -167,10 +167,17 @@
    "accepted_at": "2026-12-12T21:38:37-05:00",
    "claude_verdict": "REJECT",
    "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
-   "reason": "rework 1: per-invariant mutants and precondition cases added; passes canonical validator with INVARIANT MUTANTS and ALT PASS; independent re-verification dispatched",
-   "rework_attempt": 1,
-   "reworked_at": "2026-12-12T22:49:08-05:00",
-   "rework_note": "m4 position quantity, m5 account freshness, m6 risk clamp; 4 new cases"
+   "reason": "attempt 2 closes the validator gates; A7 independent challenge with new unsafe implementations dispatched",
+   "rework_attempt": 2,
+   "reworked_at": "2026-12-12T23:09:49-05:00",
+   "rework_note": "m4 position quantity, m5 account freshness, m6 risk clamp; 4 new cases",
+   "gates": {
+    "invariant_mutants": "PASS",
+    "class_coverage": "PASS",
+    "alt_pass": "PASS",
+    "check_portable": "PASS"
+   },
+   "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do."
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
@@ -195,7 +202,7 @@
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "REWORKED_PENDING_REVERIFY",
+   "state": "REWORKED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -208,10 +215,17 @@
    "accepted_at": "2026-12-12T21:38:37-05:00",
    "claude_verdict": "REJECT",
    "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
-   "reason": "rework 1: per-invariant mutants and precondition cases added; passes canonical validator with INVARIANT MUTANTS and ALT PASS; independent re-verification dispatched",
-   "rework_attempt": 1,
-   "reworked_at": "2026-12-12T22:49:08-05:00",
-   "rework_note": "m4 protection freshness, m5 target quantity, m6 budget rounding; 4 new cases"
+   "reason": "attempt 2 closes the validator gates; A7 independent challenge with new unsafe implementations dispatched",
+   "rework_attempt": 2,
+   "reworked_at": "2026-12-12T23:09:49-05:00",
+   "rework_note": "m4 protection freshness, m5 target quantity, m6 budget rounding; 4 new cases",
+   "gates": {
+    "invariant_mutants": "PASS",
+    "class_coverage": "PASS",
+    "alt_pass": "PASS",
+    "check_portable": "PASS"
+   },
+   "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do."
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",

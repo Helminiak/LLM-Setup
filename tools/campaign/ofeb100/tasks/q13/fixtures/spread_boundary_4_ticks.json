@@ -1,0 +1,52 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "open_ns": 900,
+      "close_ns": 1100
+    }
+  ],
+  "decision_time_ns": 1000,
+  "events": [
+    {
+      "session": 1,
+      "seq": 10,
+      "kind": "snapshot",
+      "event_time_ns": 970,
+      "recv_time_ns": 970,
+      "groups": {
+        "trend": {
+          "observed_ns": 950,
+          "trend_ticks": 3
+        },
+        "flow": {
+          "observed_ns": 950,
+          "buy_qty": 10,
+          "sell_qty": 3,
+          "unknown_qty": 3
+        },
+        "market": {
+          "observed_ns": 950,
+          "bid_ticks": 100,
+          "ask_ticks": 104,
+          "volatility_ticks": 4
+        },
+        "account": {
+          "observed_ns": 950,
+          "position_qty": 0,
+          "working_entry_qty": 0,
+          "used_risk_cents": 3000
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_age_ns": 50,
+    "max_entry_qty": 2,
+    "risk_limit_cents": 40000,
+    "commission_cents_per_contract_side": 100,
+    "fee_cents_per_contract_side": 50,
+    "entry_slip_ticks": 1,
+    "stop_slip_ticks": 2
+  }
+}
