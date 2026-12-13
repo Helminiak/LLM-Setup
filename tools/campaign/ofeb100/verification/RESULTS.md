@@ -124,3 +124,17 @@ establish whether the fault was its own or the specification's:
 That is the value of refusing to attribute a failure to the task on the strength of another model's stack trace.
 Had these been recorded as defects, two sound assignments would have been sent back for repair and the verifier's
 bugs would have gone into the record as task faults.
+
+## Round 10 — q10 and q12, second verification after repair
+
+The first repair worked where it was aimed: the verifier now agrees on `status` in every case for both tasks.
+Each still fails on one assertion, and in both the verifier names the cause rather than merely disagreeing.
+
+| Task | Remaining failure | Verifier's own explanation |
+|---|---|---|
+| q10 | `last_seq` expected 2, produced 0 | "The zero-fill instruction conflicts with the replay-counting rules" — the contract tells the candidate to zero-fill on one path while the grader expects replay metadata preserved on another |
+| q12 | `eligible_count` expected 3, produced 4 | it counted unique horizon-eligible episodes before selection under the written rule and got 4 |
+
+Both are internal contradictions or undetermined denominators, not verifier errors — the verifier states which
+sentence produces its answer. A second repair round is dispatched, with the instruction to mark the assignment
+BLOCKED rather than invent a resolution if no unique reading exists.
