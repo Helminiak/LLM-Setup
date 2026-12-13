@@ -2,7 +2,7 @@
 
 [OWNER] Implement `reconcile(data)`. Return the decision for one account and one outright ES contract. A strategy cache and an execution router disagree after restart. The router is the only source of authoritative working orders. Rebuild its as-of-decision set from a verified recovery snapshot and subsequent order reports, then identify the corrections the strategy cache needs. The function has no side effects.
 
-[OWNER] Submit your entire answer as one ```python fenced block containing a module defining `reconcile(data)`. Use integer arithmetic. Inputs are valid built-in JSON values. Return built-in dictionaries, lists, integers and nulls (`None` in Python), with strings limited to the status vocabulary below. The same inputs may be passed repeatedly in one process. The grader inspects the second returned value. The implementation must run offline with no file, process or environment access. If used, imports are limited to `collections`, `dataclasses`, `fractions`, `functools`, `itertools`, `math`, `operator` and `typing`.
+[OWNER] Submit your entire answer as one ```python fenced block containing a module defining `reconcile(data)`. Use integer arithmetic. Inputs are valid built-in JSON values. Return built-in dictionaries, lists, integers and nulls (`None` in Python), with strings limited to the status vocabulary below. The grader passes fresh equivalent inputs twice in one process and checks both returned values. The implementation must run offline with no file, process or environment access. If used, imports are limited to `collections`, `dataclasses`, `fractions`, `functools`, `itertools`, `math`, `operator` and `typing`.
 
 ## Inputs
 

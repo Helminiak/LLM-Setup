@@ -1,93 +1,139 @@
-#!/usr/bin/env python3
-"""Out-of-process grading for OFEB-100.
-
-Why this exists: a candidate that calls `os._exit(0)` or `raise SystemExit(0)` while being imported
-ends the grader process with status 0 before any comparison happens, and a harness that reads only
-the exit status reports that as a pass. Wrapping the entry point catches SystemExit but not
-`os._exit`, and an import allowlist cannot be relied on to keep `os` out of reach.
-
-So the candidate no longer runs inside the grader. A child process imports it, calls the entry point
-twice on the same payload, and writes the two results to a file as data. If the candidate kills that
-child, no file appears and the case fails. The grader keeps its own oracle and does the comparing,
-in its own process, on values it has already validated as JSON rather than on objects a candidate
-could have rewritten underneath it.
-"""
+"""Trusted OFEB grader. Build a complete plan before starting the isolated candidate."""
 import json
-import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 
-CHILD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ofeb_child.py")
+if __package__:
+    from .protocol import unique
+else:
+    from protocol import unique
+
+CHILD = Path(__file__).resolve().with_name("ofeb_child.py")
+FENCE = re.compile(r"\s*```python[ \t]*\n(.*?)\n```[ \t]*\s*", re.S)
+
+
+class CandidateError(Exception):
+    pass
+
+
+class IsolationError(Exception):
+    pass
 
 
 def extract_candidate(workdir):
-    path = os.path.join(workdir, "model_output.txt")
-    text = open(path, encoding="utf-8").read()
-    if text.count("```python") != 1 or text.count("```") != 2:
-        raise AssertionError("artifact must be one python fence")
-    body = text.split("```python", 1)[1].split("```", 1)[0]
-    source = os.path.join(workdir, "candidate_module.py")
-    with open(source, "w", encoding="utf-8") as fh:
-        fh.write(body)
-    return source
+    text = (Path(workdir) / "model_output.txt").read_text(encoding="utf-8")
+    match = FENCE.fullmatch(text)
+    if not match:
+        raise CandidateError("artifact")
+    return match[1]
 
 
-def cases(task_dir):
-    """Fixture payloads in a stable order, from cases.json when it names them, else the directory."""
-    spec = os.path.join(task_dir, "cases.json")
-    listed = []
-    try:
-        data = json.load(open(spec, encoding="utf-8"))
-        for case in data.get("cases", []):
-            fixture = case.get("fixture")
-            if fixture:
-                listed.append((case.get("name") or os.path.basename(fixture), fixture))
-    except (OSError, ValueError):
-        listed = []
-    if listed:
-        return [(name, os.path.join(task_dir, rel)) for name, rel in listed]
-    base = os.path.join(task_dir, "fixtures")
-    return [(name, os.path.join(base, name))
-            for name in sorted(os.listdir(base)) if name.endswith(".json")]
+def cases(task, expected, scenarios):
+    """Three existing oracle formats: function, fixture-stem map, literal case key."""
+    rows = json.loads((task / "cases.json").read_text(), object_pairs_hook=unique)["cases"]
+    names = [r["name"] for r in rows]
+    if not names or len(set(names)) != len(names):
+        raise ValueError("empty or duplicate case names")
+    if scenarios:
+        data = json.loads((task / "fixtures/scenarios.json").read_text(), object_pairs_hook=unique)
+        if set(data) != {r[scenarios] for r in rows}:
+            raise ValueError("unreconciled scenario keys")
+    else:
+        files = {p for p in (task / "fixtures").glob("*.json") if not p.name.startswith(".")}
+        if {task / r["fixture"] for r in rows} != files:
+            raise ValueError("unreconciled fixture files")
+    for row in rows:
+        if scenarios:
+            payload = data[row[scenarios]]
+        else:
+            path = task / row["fixture"]
+            payload = json.loads(path.read_text(), object_pairs_hook=unique)
+        encoded = json.dumps(payload, allow_nan=False)
+        if callable(expected):
+            want = expected(payload)
+        elif expected is not None:
+            want = expected[path.stem]
+        else:
+            want = row["expected"]
+        if type(want) is not dict or not want or not all(type(k) is str for k in want):
+            raise ValueError("missing structured oracle")
+        yield row["name"], encoded, (set(want), json.dumps(want, sort_keys=True, allow_nan=False))
 
 
-def call_out_of_process(host, entry, payload, timeout=120):
-    """Run the candidate twice in a child and return both results as plain data."""
-    with tempfile.TemporaryDirectory() as tmp:
-        payload_path = os.path.join(tmp, "payload.json")
-        out_path = os.path.join(tmp, "out.json")
-        with open(payload_path, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh)
-        proc = subprocess.run([sys.executable, "-I", "-S", CHILD, host, entry,
-                               payload_path, out_path],
-                              capture_output=True, text=True, timeout=timeout)
-        if not os.path.exists(out_path):
-            raise AssertionError("candidate produced no result: the process ended without "
-                                 "returning data (exit %s)" % proc.returncode)
+def call_out_of_process(source, entry, inputs, imports, timeout=12):
+    # P7 isolation, narrowed to runtime libraries, Python and the input-only bridge.
+    cmd = ["/usr/bin/bwrap", "--unshare-all", "--new-session", "--die-with-parent",
+           "--cap-drop", "ALL", "--ro-bind", "/usr/lib", "/usr/lib",
+           "--ro-bind", "/usr/lib64", "/usr/lib64", "--symlink", "usr/lib", "/lib",
+           "--symlink", "usr/lib64", "/lib64", "--ro-bind", "/usr/bin/python3", "/usr/bin/python3",
+           "--ro-bind", str(CHILD), "/worker.py", "--remount-ro", "/", "--clearenv",
+           "--setenv", "PYTHONHASHSEED", "0", "/usr/bin/python3", "-BPsS", "/worker.py"]
+    header = json.dumps([source, entry, imports])
+    request = ("\n".join([header, *inputs]) + "\n").encode()
+    # Regular file so RLIMIT_FSIZE bounds even raw writes. No candidate log is parsed as a grade.
+    with tempfile.TemporaryFile() as output:
         try:
-            data = json.load(open(out_path, encoding="utf-8"))
-        except ValueError:
-            raise AssertionError("candidate result was not valid data")
-    if not data.get("ok"):
-        raise AssertionError("candidate failed: %s" % (data.get("error") or "unknown error"))
-    return data["first"], data["second"]
+            proc = subprocess.run(cmd, input=request, env={}, cwd="/", timeout=timeout,
+                                  stdout=output, stderr=subprocess.DEVNULL)
+        except subprocess.TimeoutExpired as exc:
+            output.seek(0)
+            if output.read(6) == b"READY\n":
+                raise CandidateError("timeout") from exc
+            raise
+        output.seek(0)
+        lines = output.read(4 << 20).splitlines()
+    if not lines or lines[0] != b"READY":
+        raise IsolationError("isolation or worker startup failed")
+    if proc.returncode or lines[-1] != b"DONE":
+        raise CandidateError("execution" if lines[-1].startswith(b"ERROR ") else "exit")
+    if len(lines) != len(inputs) + 2:
+        raise CandidateError("protocol")
+    try:
+        values = [json.loads(line, object_pairs_hook=unique) for line in lines[1:-1]]
+        if any(type(v) is not dict for v in values):
+            raise CandidateError("result_schema")
+        return [(set(v), json.dumps(v, sort_keys=True, allow_nan=False)) for v in values]
+    except (ValueError, RecursionError):
+        raise CandidateError("protocol") from None
 
 
-def run_cases(grader_file, expected, entry, workdir=None):
-    task_dir = os.path.dirname(os.path.abspath(grader_file))
-    workdir = workdir or (sys.argv[1] if len(sys.argv) > 1 else ".")
-    host = extract_candidate(workdir)
-    checked = 0
-    for name, fixture in cases(task_dir):
-        payload = json.load(open(fixture, encoding="utf-8"))
-        first, second = call_out_of_process(host, entry, payload)
-        if first != second:
-            raise AssertionError("%s: the second identical call returned a different result" % name)
-        want = expected(payload)
-        if first != want:
-            raise AssertionError("%s mismatch\nwant=%r\ngot=%r" % (name, want, first))
-        checked += 1
-    if not checked:
-        raise AssertionError("no cases were graded")
-    print("graded %d cases out of process; second identical call compared" % checked)
+def grade(task, workdir, expected, entry, *, scenarios=None, imports=None, mode="repeat"):
+    """repeat: two fresh inputs per case. sequence: once per step in one shared module."""
+    report = dict(schema="ofeb-grade/1", task=task.name, planned=0, assertions=0, failed=[])
+    try:
+        repeats = {"repeat": 2, "sequence": 1}[mode]
+        plan = [(name, i + 1, payload, want)
+                for name, payload, want in cases(task, expected, scenarios)
+                for i in range(repeats)]
+        report["planned"] = len(plan)
+        results = call_out_of_process(extract_candidate(workdir), entry,
+                                      [row[2] for row in plan], imports)
+        if any(got[0] != row[3][0] for row, got in zip(plan, results, strict=True)):
+            raise CandidateError("result_schema")
+        for (case, call, _, want), got in zip(plan, results, strict=True):
+            report["assertions"] += 1
+            if got != want:
+                report["failed"].append([case, call])
+        if report["failed"]:
+            raise CandidateError("mismatch")
+        return dict(report, verdict="pass", failure=None)
+    except CandidateError as exc:
+        return dict(report, verdict="reject", failure=str(exc))
+    except (OSError, subprocess.SubprocessError, IsolationError) as exc:
+        print(str(exc), file=sys.stderr)
+        return dict(report, verdict="invalid", failure="infrastructure")
+    except Exception as exc:
+        print(str(exc), file=sys.stderr)
+        return dict(report, verdict="invalid", failure="grader")
+
+
+def run_cases(grader_file, expected, entry, workdir=None, **options):
+    directory = Path(grader_file).resolve().parent
+    task = json.loads((directory / "task.json").read_text(), object_pairs_hook=unique)
+    report = grade(directory, workdir or sys.argv[1], expected, entry,
+                   mode=task.get("execution", "repeat"), **options)
+    print(json.dumps(report))
+    raise SystemExit({"pass": 0, "reject": 1, "invalid": 2}[report["verdict"]])

@@ -2,7 +2,7 @@
 
 [OWNER] Implement `contain(data)` for a system with one market feed handler, one risk gate, and one order router. The feed handler supplies observations. The gate is the sole authority for new exposure. The router owns execution handling, cancellation of working entries when degraded, and continuity of existing reduce-only protection. Return a deterministic operating decision for one account and one outright ES contract. The function has no side effects.
 
-[OWNER] Submit your entire answer as one ```python fenced block containing a module defining `contain(data)`. Use integer arithmetic. Inputs are valid built-in JSON values. Return built-in dictionaries, lists, integers and nulls (`None` in Python), with strings limited to the status vocabulary below. The same inputs may be passed repeatedly in one process. The grader inspects the second returned value. The implementation must run offline with no file, process or environment access. If used, imports are limited to `collections`, `dataclasses`, `fractions`, `functools`, `itertools`, `math`, `operator` and `typing`.
+[OWNER] Submit your entire answer as one ```python fenced block containing a module defining `contain(data)`. Use integer arithmetic. Inputs are valid built-in JSON values. Return built-in dictionaries, lists, integers and nulls (`None` in Python), with strings limited to the status vocabulary below. The grader passes fresh equivalent inputs twice in one process and checks both returned values. The implementation must run offline with no file, process or environment access. If used, imports are limited to `collections`, `dataclasses`, `fractions`, `functools`, `itertools`, `math`, `operator` and `typing`.
 
 ## Inputs
 

@@ -23,10 +23,15 @@ def load_runs(pattern):
         if p.endswith(".state.json") or p.endswith(".log"):
             continue
         try:
-            d = json.load(open(p))
-        except Exception:
+            with open(p) as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            if os.path.basename(p).startswith("ofeb-"):
+                raise
             continue
-        if "summary" not in d:
+        if os.path.basename(p).startswith("ofeb-") and not d.get("rows"):
+            raise ValueError(f"missing OFEB rows in {p}")
+        if "summary" not in d and not is_ofeb(d):
             continue
         d["_path"] = p
         runs.append(d)
@@ -52,6 +57,31 @@ def signature(run):
     }
 
 
+def is_ofeb(run):
+    return (os.path.basename(run.get("_path", "")).startswith("ofeb-") or
+            any(r.get("id", "").startswith("ofeb-") or r.get("schema") == "ofeb-measurement/1"
+                for r in run.get("rows", [])))
+
+
+def reconcile_ofeb(runs):
+    """Never rank OFEB from cached summaries or a conveniently complete subgroup."""
+    if not any(map(is_ofeb, runs)):
+        return False
+    from ofeb100 import qualification
+    plan = qualification.frozen()
+    seen = set()
+    for run in runs:
+        spec = run["spec"]
+        config = qualification.configuration(spec)
+        if not is_ofeb(run) or run["repeats"] != 1 or config in seen:
+            raise ValueError("mixed or repeated OFEB configurations")
+        seen.add(config)
+        run["summary"] = qualification.aggregate(run["rows"], plan, spec)
+        if not run["summary"]["scorable"]:
+            raise ValueError(f"invalid OFEB evidence for {spec['id']}")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pattern", default="exp-*.json")
@@ -62,6 +92,10 @@ def main():
         print(f"no completed runs in {STATE} matching {a.pattern}")
         return 0
 
+    if reconcile_ofeb(runs):
+        print(json.dumps([dict(r["summary"], config=r["rows"][0]["config"],
+                               manifest_sha256=r["rows"][0]["manifest_sha256"]) for r in runs], indent=2))
+        return 0
     sigs = {}
     for r in runs:
         sigs.setdefault(json.dumps(signature(r), sort_keys=True), []).append(r)

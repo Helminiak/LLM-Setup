@@ -51,5 +51,5 @@ condition fails, the status is `ANALYSIS_VALID_FOR_STATED_CLAIM` and both `defec
 ## Arithmetic and determinism
 
 The candidate copies integer estimates and interval endpoints without float conversion. The grader calls the API twice
-in one process with deep-copied identical inputs and grades the second return value. A stateful or nondeterministic
+in one process with deep-copied identical inputs and grades both results. A stateful or nondeterministic
 answer therefore fails.

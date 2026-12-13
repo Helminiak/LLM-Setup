@@ -1,6 +1,6 @@
 # Q23 — Reconcile price structure with signed tape
 
-[OWNER] Implement `assess(payload)` in Python 3. Return the entire answer in a single ```python fenced block with no surrounding text. The grader calls the API twice in one process with identical input values and grades only the second return value. Use Python's standard library. Filesystem, network, environment and subprocess access are prohibited.
+[OWNER] Implement `assess(payload)` in Python 3. Return the entire answer in a single ```python fenced block with no surrounding text. The grader calls the API twice in one process with identical input values and grades both results. Use Python's standard library. Filesystem, network, environment and subprocess access are prohibited.
 
 ## Input
 
