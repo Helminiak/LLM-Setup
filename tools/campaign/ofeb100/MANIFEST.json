@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T22:49:08-05:00",
+ "updated_at": "2026-12-12T22:51:15-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -484,5 +484,20 @@
   ],
   "stage1_finding": "sound but not traceable: q03,q07,q09,q13,q14 cite no existing engineering; q05's MBO-first choice must be recorded; q06 must not require stop-order identification; q10 must not imply the Flow42 17-state classifier",
   "required_correction": "add a Provenance section to each spec.md naming register IDs; no assertion or expected value changes"
+ },
+ "acceptance_standard": {
+  "document": "tools/campaign/ofeb100/ACCEPTANCE-STANDARD.md",
+  "applied_at": "2026-12-12T22:51:15-05:00",
+  "rules": [
+   "A1 behavioural equivalence needs evidence, not provenance",
+   "A2 no superiority claims without quantitative comparison",
+   "A3 five test classes per capital-critical invariant",
+   "A4 staleness never outranks authority: fills and emergency events are never discarded for age",
+   "A5 mandatory capital coverage matrix",
+   "A6 preserve F4 methodology",
+   "A7 independent challenge with new unsafe implementations",
+   "A8 preserve 55/74 discovery-holdout split",
+   "A9 reuse first, targeted verification second"
+  ]
  }
 }

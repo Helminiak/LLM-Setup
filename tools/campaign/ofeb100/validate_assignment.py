@@ -247,6 +247,30 @@ def main():
 
 
 def report(res, adir, tid, task, args):
+    # A3: every declared invariant needs multiple cases including a boundary case
+    declared_all = set(task.get("invariants") or [])
+    if declared_all:
+        try:
+            _cj = json.load(open(os.path.join(adir, "cases.json")))
+            _cl = _cj["cases"] if isinstance(_cj, dict) else _cj
+        except Exception:
+            _cl = []
+        cls_cov = {}
+        for c in _cl:
+            if not isinstance(c, dict):
+                continue
+            for name in (c.get("invariants") or []):
+                d = cls_cov.setdefault(name, {"cases": 0, "boundary": 0})
+                d["cases"] += 1
+                blob = (str(c.get("name", "")) + " " + str(c.get("kind", ""))).lower()
+                if "boundary" in blob or "exact" in blob or c.get("boundary"):
+                    d["boundary"] += 1
+        thin = [n for n in sorted(declared_all)
+                if cls_cov.get(n, {}).get("cases", 0) < 2 or cls_cov.get(n, {}).get("boundary", 0) < 1]
+        res.add("CLASS COVERAGE", not thin,
+                ("invariants needing >=2 cases including a boundary case: %s" % thin) if thin
+                else "every invariant has multiple cases including a boundary case")
+
     res.add("VALIDATED", res.ok)
     if args.json:
         print(json.dumps({"task": tid, "ok": res.ok,

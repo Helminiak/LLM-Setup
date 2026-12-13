@@ -101,3 +101,21 @@ E05; statistical failure modes → E03, E04 and the frozen-definitions gate; com
 architectural reasoning → E02, E06, E10; defective hypotheses → the `[HYPOTHESIS]` items in E01 and E05; capital
 constraints → E03 cost model; data integrity → E08; evidence sufficiency → E04 sample floors; adversarial audit →
 E04 screens.
+
+## Acceptance standard (binding, supersedes the checks below where stricter)
+
+`ACCEPTANCE-STANDARD.md` governs. Its requirements that change authoring practice:
+
+- **A3** — every declared invariant needs five classes: positive, negative, boundary, interaction, and an
+  independently written mutation. The validator enforces at least two cases per invariant including a boundary case;
+  the rest is verified by independent challenge.
+- **A4** — age filtering applies to market observations only. Execution reports and emergency-control events are
+  never discarded for age. Build the filter so this is true by construction.
+- **A5** — capital-critical assignments must exercise long, short, partial fill, non-integral average entry, realised
+  and unrealised P&L, costs charged once, a cancellation race, reconnect reconciliation and emergency recovery.
+- **A6** — statistical assignments reuse `aggregate.py` / `label_outcomes.py` methodology: causal definitions fixed
+  first, LOSO minimum at every stop, session-block bootstrap, BH correction, frozen definitions before validation
+  data.
+- **A1** — provenance alone is not behavioural equivalence: citing Flow42 or TTW behaviour requires an artefact.
+- **A2** — no claim of superiority over a commercial reference without a quantitative comparison on the same events.
+- **A8** — the 55 discovery / 74 holdout marker split is preserved; holdout markers are never consumed.
