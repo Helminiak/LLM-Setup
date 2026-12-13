@@ -1,5 +1,7 @@
 def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_ticks, min_exit_liquidity_contracts):
-    data = [e for e in events if e.get("recv_time_ns", 10**30) <= decision_time_ns and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns]
+    data = [e for e in events if type(e.get("recv_time_ns")) is int
+            and e["recv_time_ns"] <= decision_time_ns
+            and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns]
     if not data:
         return {"status": "abstain", "reason": "no_data", "disposition": "abstain"}
     uniq, dup, sessions = {}, 0, set()
@@ -23,7 +25,17 @@ def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_t
     snaps = {s.get("snapshot_seq"): s for s in snapshots}
 
     def bad(reason):
+        if first is not None and reason in ("unrecovered_gap", "unknown_flow_direction"):
+            return result("breach_before_" + reason)
         return {"status": "abstain", "reason": reason, "disposition": "abstain"}
+
+    def result(reason="complete"):
+        liq = sum(book["buy" if side == "long" else "sell"].values())
+        return {"status": "recovered" if recovered else "complete", "reason": reason,
+                "disposition": "invalidate" if first is not None else "hold", "duplicate_count": dup,
+                "last_seq": last, "session_count": len(sessions), "thesis_side": side, "entry_tick": entry,
+                "net_flow_contracts": flow, "adverse_move_ticks": adverse, "exit_liquidity_contracts": liq,
+                "invalidation_seq": first, "invalidation_code": code}
 
     def recover(s):
         nonlocal side, entry, book, flow, adverse, recovered, evidence
@@ -83,13 +95,13 @@ def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_t
         elif kind == "trade":
             if side is None:
                 return bad("no_thesis")
-            if e.get("aggressor") == "unknown":
-                return bad("unknown_flow_direction")
-            if e.get("aggressor") not in ("buy", "sell"):
+            if e.get("aggressor") not in ("buy", "sell", "unknown"):
                 return bad("invalid_transition")
             p, q = e.get("price_tick"), e.get("qty")
             if not isinstance(p, int) or isinstance(p, bool) or not isinstance(q, int) or isinstance(q, bool) or q <= 0:
                 return bad("invalid_transition")
+            if e["aggressor"] == "unknown":
+                return bad("unknown_flow_direction")
             supportive = (side == "long" and e["aggressor"] == "buy") or (side == "short" and e["aggressor"] == "sell")
             flow += q if supportive else -q
             adverse = max(adverse, max(0, entry - p if side == "long" else p - entry))
@@ -107,9 +119,4 @@ def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_t
         last = seq
     if side is None:
         return bad("no_thesis")
-    liq = sum(book["buy" if side == "long" else "sell"].values())
-    return {"status": "recovered" if recovered else "complete", "reason": "complete",
-            "disposition": "invalidate" if first is not None else "hold", "duplicate_count": dup,
-            "last_seq": last, "session_count": len(sessions), "thesis_side": side, "entry_tick": entry,
-            "net_flow_contracts": flow, "adverse_move_ticks": adverse, "exit_liquidity_contracts": liq,
-            "invalidation_seq": first, "invalidation_code": code}
+    return result()

@@ -57,7 +57,7 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
     gross_realized = commission = slippage = realized_commission = 0
     partial_exit_count = 0
     cancellation_count = 0
-    emergency_inhibited = False
+    active_inhibits = set()
     fill_ids = set()
     recovered = False
     last_seq = None
@@ -190,11 +190,13 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                 return _short("invalid_transition")
             cancellation_count += 1
         elif kind == "emergency_inhibit":
-            emergency_inhibited = True
-        elif kind == "emergency_release":
-            if not emergency_inhibited:
+            if not isinstance(e.get("control_id"), str):
                 return _short("invalid_transition")
-            emergency_inhibited = False
+            active_inhibits.add(e["control_id"])
+        elif kind == "emergency_release":
+            if not isinstance(e.get("control_id"), str) or not active_inhibits:
+                return _short("invalid_transition")
+            active_inhibits.discard(e["control_id"])
         else:
             return _short("invalid_transition")
         last_seq = seq
@@ -202,6 +204,6 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             return _short("risk_budget_violation")
     if thesis is None:
         return _short("no_campaign")
-    if emergency_inhibited:
+    if active_inhibits:
         return _short("emergency_inhibited")
     return output("recovered" if recovered else "complete")

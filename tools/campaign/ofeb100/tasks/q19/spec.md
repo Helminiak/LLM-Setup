@@ -1,6 +1,6 @@
 # q19 — Rithmic integration boundary and order lifecycle reconciliation
 
-[OWNER] Implement `reconcile(data)` in Python. Your entire answer must be one ```python fenced block containing the module defining that function. Return a plain dictionary using strings, integers and null (`None`). The grader passes a decoded fixture to the function. Use Python built-ins or public computation helpers from `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator` and `typing`. Use exact integer arithmetic with no file access, network, processes, environment access or interpreter introspection. The decision recommends at most one send. The exercise does not transmit orders.
+[OWNER] Implement `reconcile(data)` in Python. Your entire answer must be one ```python fenced block containing the module defining that function. Return a plain dictionary using strings, integers and null (`None`). The grader passes a decoded fixture to the function. Use Python built-ins or public computation helpers from `bisect`, `collections`, `copy`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `math`, `operator` and `typing`. Use exact integer arithmetic with no file access, network, processes, environment access or interpreter introspection. The decision recommends at most one send. The exercise does not transmit orders.
 
 [OWNER] The fixture is a normalized synthetic lifecycle journal at an adapter boundary. Its record names, sequence and epoch meanings, snapshot atomicity and replay identity are exercise requirements. The actual Rithmic wire/API mapping, fill identity and replay behavior across reconnects, cancel/replace races, and snapshot synchronization guarantees require verified bridge evidence before using this policy in production. They are outside the scored synthetic interface. The exercise uses integer contract quantities and does not consume prices or calculate monetary P&L.
 
@@ -30,7 +30,7 @@
 | `reduce_ack` | `order_id, leaves_qty` | A `working` order's leaves become the supplied strictly smaller positive quantity. |
 | `fill` | `exec_id, order_id, qty` | First check the execution ID. If seen with the same order and quantity, skip the fill even if the order no longer exists. If seen with different values, state is unknown. Otherwise require a `working` or `pending_cancel` order, with fill qty at most its leaves. Add side times qty to position, subtract qty from leaves, remember the execution, and remove a fully filled order. |
 
-[OWNER] Every delta other than `submit` and an exact duplicate fill needs an existing order in a permitted phase. An invalid transition requires fresh authoritative evidence before any admission. Used intent IDs in the final state include both the snapshot/replayed IDs and `sent_intent_ids`. The local list is consulted for admission after replay, so a journal `submit` that also appears in the durable local list is valid. A pending cancellation reserves leaves until an actual cancel acknowledgement or fill releases them.
+[OWNER] Every delta other than `submit` and an exact duplicate fill needs an existing order in a permitted phase. An invalid transition requires fresh authoritative evidence before any admission. A durable sent ID is reconciled once it appears in the snapshot or replayed used IDs. After replay, any unresolved durable send blocks every new send, for entry and reduce alike. A request for the same unresolved ID is still blocked by the existing duplicate-intent check unless an earlier reason applies. A journal `submit` may share an ID with the durable local list. A pending cancellation reserves leaves until an actual cancel acknowledgement or fill releases them.
 
 ## Admission, outputs and precedence
 
@@ -41,7 +41,7 @@
 1. `disconnected`: there is no usable current connection.
 2. `missing_snapshot`: no eligible snapshot for the current connection.
 3. `sequence_gap`: required delta coverage is incomplete. This takes precedence over conflicting copies or invalid transitions.
-4. `unknown_state`: a relevant sequence conflicts or a replayed transition is invalid.
+4. `unknown_state`: a relevant sequence conflicts, a replayed transition is invalid, or a durable sent ID other than the requested ID is unresolved.
 5. `stale_state`: the watermark is absent, ineligible or older than the age limit.
 6. `pending_ack`: an outstanding submission still awaits acknowledgement, so admission is inhibited even if its size is known.
 7. `duplicate_intent`: the new intent ID is used or recorded as sent.

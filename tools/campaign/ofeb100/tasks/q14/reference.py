@@ -15,7 +15,8 @@ def _short(status, reason, disposition="abstain"):
 
 
 def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_ticks, min_exit_liquidity_contracts):
-    eligible = [e for e in events if e.get("recv_time_ns", 10**30) <= decision_time_ns
+    eligible = [e for e in events if type(e.get("recv_time_ns")) is int
+                and e["recv_time_ns"] <= decision_time_ns
                 and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns]
     if not eligible:
         return _short("abstain", "no_data")
@@ -45,7 +46,18 @@ def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_t
     invalidation_code = "none"
     last_seq = None
 
+    def result(reason="complete"):
+        liquidity = sum((buy if thesis["side"] == "long" else sell).values())
+        return {"status": "recovered" if recovered else "complete", "reason": reason,
+                "disposition": "invalidate" if invalidation_seq is not None else "hold",
+                "duplicate_count": duplicate_count, "last_seq": last_seq, "session_count": len(sessions),
+                "thesis_side": thesis["side"], "entry_tick": thesis["entry"], "net_flow_contracts": flow,
+                "adverse_move_ticks": adverse, "exit_liquidity_contracts": liquidity,
+                "invalidation_seq": invalidation_seq, "invalidation_code": invalidation_code}
+
     def bad(reason):
+        if invalidation_seq is not None and reason in ("unrecovered_gap", "unknown_flow_direction"):
+            return result("breach_before_" + reason)
         return _short("abstain", reason)
 
     def restore(snap):
@@ -134,10 +146,4 @@ def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_t
         last_seq = seq
     if thesis is None:
         return bad("no_thesis")
-    liquidity = sum((buy if thesis["side"] == "long" else sell).values())
-    return {"status": "recovered" if recovered else "complete", "reason": "complete",
-            "disposition": "invalidate" if invalidation_seq is not None else "hold",
-            "duplicate_count": duplicate_count, "last_seq": last_seq, "session_count": len(sessions),
-            "thesis_side": thesis["side"], "entry_tick": thesis["entry"], "net_flow_contracts": flow,
-            "adverse_move_ticks": adverse, "exit_liquidity_contracts": liquidity,
-            "invalidation_seq": invalidation_seq, "invalidation_code": invalidation_code}
+    return result()

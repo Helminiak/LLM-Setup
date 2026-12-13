@@ -861,6 +861,709 @@
       },
       "classes": ["interaction"],
       "invariants": ["position_reconciliation"]
+    },
+    {
+      "name": "conflicting_visible_delta_copies_are_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/conflicting_visible_delta_copies_are_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "cancel_ack_without_pending_cancel_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "partial_fill_correctness"
+      ],
+      "input": "fixtures/cancel_ack_without_pending_cancel_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "submit_reusing_outstanding_order_id_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "no_duplicate_execution"
+      ],
+      "input": "fixtures/submit_reusing_outstanding_order_id_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "submit_reusing_snapshot_intent_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "no_duplicate_execution"
+      ],
+      "input": "fixtures/submit_reusing_snapshot_intent_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "current_epoch_snapshot_before_connect_is_ineligible",
+      "kind": "causality",
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "position_reconciliation"
+      ],
+      "input": "fixtures/current_epoch_snapshot_before_connect_is_ineligible.json",
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 2
+      }
+    },
+    {
+      "name": "disconnected_newest_epoch_blocks_fallback",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "position_reconciliation"
+      ],
+      "input": "fixtures/disconnected_newest_epoch_blocks_fallback.json",
+      "expected": {
+        "action": "hold",
+        "reason": "disconnected",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "sell_entry_exceeds_aggregate_cap",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/sell_entry_exceeds_aggregate_cap.json",
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": -2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "sell_entry_at_aggregate_cap",
+      "kind": "positive",
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/sell_entry_at_aggregate_cap.json",
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": -2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 2
+      }
+    },
+    {
+      "name": "aggregate_cap_counts_every_working_order",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/aggregate_cap_counts_every_working_order.json",
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 2,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "flat_position_still_obeys_capacity",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "position_reconciliation"
+      ],
+      "input": "fixtures/flat_position_still_obeys_capacity.json",
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": 0,
+        "position_adjustment_qty": -4,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "zero_capacity_blocks_new_entry",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/zero_capacity_blocks_new_entry.json",
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": 0,
+        "position_adjustment_qty": -4,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "opposite_pending_ack_inhibits_entry",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/opposite_pending_ack_inhibits_entry.json",
+      "expected": {
+        "action": "hold",
+        "reason": "pending_ack",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "pending_ack_inhibits_otherwise_safe_reduce",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/pending_ack_inhibits_otherwise_safe_reduce.json",
+      "expected": {
+        "action": "hold",
+        "reason": "pending_ack",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "execution_id_reused_on_another_order_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/execution_id_reused_on_another_order_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "unreconciled_durable_send_blocks_new_intent",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/unreconciled_durable_send_blocks_new_intent.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "accounted_durable_sends_leave_capacity_available",
+      "kind": "positive",
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/accounted_durable_sends_leave_capacity_available.json",
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 2
+      }
+    },
+    {
+      "name": "unresolved_send_blocks_otherwise_safe_reduce",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/unresolved_send_blocks_otherwise_safe_reduce.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "older_unresolved_send_blocks_after_newer_send_reconciles",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/older_unresolved_send_blocks_after_newer_send_reconciles.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "same_side_reduce_is_reversal_risk",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_unintended_reversal",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/same_side_reduce_is_reversal_risk.json",
+      "expected": {
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "opposing_working_leaves_block_entry_while_position_aligned",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "input": "fixtures/opposing_working_leaves_block_entry_while_position_aligned.json",
+      "expected": {
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "sell_entry_against_long_position",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "input": "fixtures/sell_entry_against_long_position.json",
+      "expected": {
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "fill_above_working_leaves_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "partial_fill_correctness",
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/fill_above_working_leaves_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "synthetic_fill_before_ack_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "partial_fill_correctness",
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/synthetic_fill_before_ack_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "equal_leaves_reduce_ack_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "partial_fill_correctness",
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/equal_leaves_reduce_ack_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "duplicate_ack_of_working_order_is_unknown",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/duplicate_ack_of_working_order_is_unknown.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unknown_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "late_lower_sequence_snapshot_cannot_overwrite_position",
+      "kind": "causality",
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "input": "fixtures/late_lower_sequence_snapshot_cannot_overwrite_position.json",
+      "expected": {
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": -2,
+        "position_adjustment_qty": -4,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "capacity_uses_authoritative_not_smaller_local_position",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "position_reconciliation",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/capacity_uses_authoritative_not_smaller_local_position.json",
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": 2,
+        "position_adjustment_qty": 2,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "fresh_journal_does_not_refresh_stale_watermark",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "input": "fixtures/fresh_journal_does_not_refresh_stale_watermark.json",
+      "expected": {
+        "action": "hold",
+        "reason": "stale_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "disconnect_wins_source_time_tie_when_listed_first",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "input": "fixtures/disconnect_wins_source_time_tie_when_listed_first.json",
+      "expected": {
+        "action": "hold",
+        "reason": "disconnected",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "prior_epoch_watermark_leaves_current_epoch_stale",
+      "kind": "risk",
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_entry_invalid_state"
+      ],
+      "input": "fixtures/prior_epoch_watermark_leaves_current_epoch_stale.json",
+      "expected": {
+        "action": "hold",
+        "reason": "stale_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "reversal_precedes_size_limit",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_unintended_reversal",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/reversal_precedes_size_limit.json",
+      "expected": {
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "stale_state_precedes_duplicate_intent",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_duplicate_execution"
+      ],
+      "input": "fixtures/stale_state_precedes_duplicate_intent.json",
+      "expected": {
+        "action": "hold",
+        "reason": "stale_state",
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "send_qty": 0
+      }
+    },
+    {
+      "name": "opposite_pending_ack_inhibits_otherwise_safe_reduce",
+      "kind": "risk",
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "no_unauthorized_size_increase"
+      ],
+      "input": "fixtures/opposite_pending_ack_inhibits_otherwise_safe_reduce.json",
+      "expected": {
+        "action": "hold",
+        "reason": "pending_ack",
+        "position_qty": 2,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      }
     }
   ]
 }

@@ -99,6 +99,9 @@ def reconstruct(data):
     state = replay(snapshots[base][0], (deltas[seq][0] for seq in suffix))
     if state is None:
         return "unknown_state", None
+    _, _, used = state
+    if set(data["sent_intent_ids"]) - used - {data["intent"]["id"]}:
+        return "unknown_state", None
     if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None
     return None, state

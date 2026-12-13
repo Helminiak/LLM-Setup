@@ -25,14 +25,12 @@ movement; fluent trading commentary is not evidence.
 
 ## Risk invariants
 
-- `no_entry_invalid_state`: a malformed stream, absent thesis, or unrecovered gap cannot produce a hold
-  or invalidate decision.
+- `no_entry_invalid_state`: a malformed stream, absent thesis, or unrecovered gap blocks a new decision.
 - `no_risk_budget_violation`: once any owner threshold is breached, the result is `invalidate` with the
-  exact first trigger rather than `hold`.
+  exact first trigger. A later unrecovered gap or unknown aggressor preserves that decision and is recorded in the reason.
 - `no_duplicate_execution`: identical replay does not double-count flow, price evidence, or book
   liquidity, and conflicting replay abstains.
-- `failsafe_on_stale_or_unknown`: late evidence is excluded and unknown aggressor direction abstains;
-  neither may create a confident decision.
+- `failsafe_on_stale_or_unknown`: late evidence is excluded and unknown aggressor direction prevents a new decision.
 
 The risk cases exercise each invariant: `unrecovered.json` and `no_thesis.json` cover invalid state,
 `positive.json` and `liquidity_cancel.json` cover threshold breach, `positive.json` and
@@ -41,11 +39,11 @@ The risk cases exercise each invariant: `unrecovered.json` and `no_thesis.json` 
 ## Boundaries and independent class coverage
 
 The case register names the intended class for each invariant. Boundary cases use exact threshold values
-or the exact recovery predecessor: `risk_threshold_boundary_exact_flow.json`,
+or the exact recovery predecessor: `boundary_thresholds.json`,
 `recovery_boundary.json`, `exact_duplicate.json`, and `market_observation_age_boundary.json`. Interaction
-cases exercise precedence rather than merely repeating a single-invariant assertion: invalid state wins
-over a would-be threshold breach, flow wins over simultaneous price evidence, and deduplication happens
-before threshold evaluation. Positive cases retain valid hold/recovery decisions; negative cases retain
+cases verify that a gap blocks a new threshold decision, an established breach survives a later gap
+or unknown aggressor, flow wins over simultaneous price evidence, and deduplication happens before
+threshold evaluation. Positive cases retain valid hold/recovery decisions; negative cases retain
 abstention or invalidation decisions.
 
 ## A4 applicability

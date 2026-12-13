@@ -70,8 +70,11 @@ def main():
         payload = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures", c["fixture"])))
         try:
             got = invoke(code, payload)
-            for k, v in c["expected"].items():
-                if got.get(k) != v:
+            expected = c["expected"]
+            if c.get("exact") and json.dumps(got, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                raise AssertionError("expected %r got %r" % (expected, got))
+            for k, v in expected.items():
+                if k not in got or got[k] != v:
                     raise AssertionError("%s expected %r got %r" % (k, v, got.get(k)))
             print("ASSERT %s PASS" % c["name"])
         except Exception as e:

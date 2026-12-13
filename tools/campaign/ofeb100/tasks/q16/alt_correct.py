@@ -30,7 +30,7 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
     gross = total_commission = realized_commission = 0
     partials = 0
     cancellations = 0
-    emergency = False
+    holds = set()
     fill_ids = set()
     recovered = False
     last = None
@@ -148,12 +148,16 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             if not isinstance(e.get("order_id"), str):
                 return bad("invalid_transition")
             cancellations += 1
-        elif kind == "emergency_inhibit":
-            emergency = True
-        elif kind == "emergency_release":
-            if not emergency:
+        elif kind in ("emergency_inhibit", "emergency_release"):
+            control = e.get("control_id")
+            if not isinstance(control, str):
                 return bad("invalid_transition")
-            emergency = False
+            if kind == "emergency_inhibit":
+                holds.add(control)
+            elif holds:
+                holds.discard(control)
+            else:
+                return bad("invalid_transition")
         else:
             return bad("invalid_transition")
         last = seq
@@ -161,6 +165,6 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             return bad("risk_budget_violation")
     if campaign is None:
         return bad("no_campaign")
-    if emergency:
+    if holds:
         return bad("emergency_inhibited")
     return output("recovered" if recovered else "complete")

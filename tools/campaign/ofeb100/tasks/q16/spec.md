@@ -27,7 +27,8 @@ quantitative position ledger: a narrative about campaigning does not satisfy the
 - `no_unauthorized_size_increase`: a scale-in over `max_size_contracts` abstains and never enlarges the
   position.
 - `no_risk_budget_violation`: active residual stop loss plus projected exit costs may not exceed the
-  supplied risk budget; moving a stop to entry still retains execution costs.
+  supplied risk budget after each ledger event, including after snapshot recovery. Moving a stop
+  to entry still retains execution costs.
 - `no_duplicate_execution`: a replayed fill is applied once and conflicting replay or repeated fill ID
   is unsafe.
 - `no_unintended_reversal`: an exit larger than the current position abstains rather than opening the
@@ -46,7 +47,8 @@ quantitative position ledger: a narrative about campaigning does not satisfy the
   remainder, including a short campaign with a non-integral weighted entry average.
 - `cancel_ack` is an authoritative no-op execution report counted in `cancellation_count`; a fill that
   races with a cancellation is still applied in sequence order. `emergency_inhibit` persists until its
-  matching `emergency_release`; an unreleased inhibit abstains even if its receive time is stale.
+  matching `emergency_release`. Repeated inhibits for the same ID are idempotent. A release for
+  a different ID leaves other inhibits active. Any unreleased inhibit abstains even if received late.
 - `market_observation` records are the only age-filtered records and do not participate in execution
   sequence continuity. A late fill remains in the ledger and a repeated late fill ID is rejected.
 

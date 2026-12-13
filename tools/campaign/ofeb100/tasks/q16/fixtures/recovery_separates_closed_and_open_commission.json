@@ -1,0 +1,3 @@
+{"decision_time_ns": 100, "mark_tick": 100, "max_size_contracts": 4, "risk_budget_cents": 100000, "commission_cents_per_contract_side": 10, "slippage_ticks": 1, "snapshots": [{"snapshot_seq": 3, "session_id": "s2", "campaign_side": "long", "stop_tick": 99, "lots": [{"price_tick": 100, "qty": 2}], "gross_realized_cents": 2500, "commission_cents": 40, "slippage_cents": 0, "partial_exit_count": 1, "fill_ids": ["a"]}], "events": [
+ {"seq": 4, "event_time_ns": 40, "recv_time_ns": 40, "decision_time_ns": 40, "session_id": "s1", "kind": "partial_exit", "fill_id": "b", "side": "sell", "price_tick": 101, "qty": 1}
+]}

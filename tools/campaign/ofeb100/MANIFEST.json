@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T00:03:23-05:00",
+ "updated_at": "2026-12-13T00:11:55-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -186,7 +186,7 @@
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "GATES_PASSED_PENDING_A7",
+   "state": "GATES_PASSED_REPLAY_CLEAN_PENDING_FRESH_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -208,7 +208,10 @@
     "alt_pass": "PASS",
     "check_portable": "PASS"
    },
-   "gates_at": "2026-12-12T23:24:02-05:00"
+   "gates_at": "2026-12-12T23:24:02-05:00",
+   "guided_at": "2026-12-13T00:11:55-05:00",
+   "replay": "36 of 36 challenger answers rejected by an assertion, 0 marked correct, 0 by a crash",
+   "gate_note": ""
   },
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
@@ -245,7 +248,7 @@
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "GATES_PASSED_PENDING_A7",
+   "state": "GATES_PASSED_REPLAY_CLEAN_PENDING_FRESH_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -269,7 +272,13 @@
     "alt_pass": "PASS",
     "check_portable": "PASS"
    },
-   "gates_at": "2026-12-12T23:24:02-05:00"
+   "gates_at": "2026-12-12T23:24:02-05:00",
+   "guided_at": "2026-12-13T00:11:55-05:00",
+   "replay": "52 of 52 challenger answers rejected by an assertion, 0 marked correct, 0 by a crash",
+   "gate_note": "emergency release now matches control_id; short side, recovered state and flattening costs graded",
+   "blocked_items": [
+    "F8 edge: market observations have no observable effect on the ledger \u2014 BLOCKED, needs an owner-defined rule"
+   ]
   },
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",
@@ -299,7 +308,7 @@
   "q19": {
    "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",
    "author": "macbook_air_codex",
-   "state": "GATES_PASSED_PENDING_A7",
+   "state": "GATES_PASSED_REPLAY_CLEAN_PENDING_FRESH_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:43:02-05:00",
    "invariants": [
@@ -323,7 +332,10 @@
     "check_portable": "PASS"
    },
    "gates_at": "2026-12-12T23:24:02-05:00",
-   "rework_note": "mutants m6-m10 rewritten to violate behaviourally and rejected by output assertions after the sandbox fix exposed them as import failures"
+   "rework_note": "mutants m6-m10 rewritten to violate behaviourally and rejected by output assertions after the sandbox fix exposed them as import failures",
+   "guided_at": "2026-12-13T00:11:55-05:00",
+   "replay": "46 of 46 challenger answers rejected by an assertion, 0 marked correct, 0 by a crash",
+   "gate_note": "new entries and reductions blocked while a durable send is unresolved"
   },
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
