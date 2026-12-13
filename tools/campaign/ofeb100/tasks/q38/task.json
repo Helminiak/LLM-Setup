@@ -1,0 +1,18 @@
+{
+  "id": "ofeb-q38",
+  "category": "evidence_sufficiency_under_uncertainty",
+  "prompt": "Resolve two conflicting analyses of the same integer-only record when they condition on different populations. Implement resolve_population(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has record_id (an integer), question_population (exactly ALL_ELIGIBLE_EVENTS or SIGNAL_TRIGGERED_EVENTS), and analyses, a list of analysis dictionaries. Each analysis dictionary has population (exactly ALL_ELIGIBLE_EVENTS or SIGNAL_TRIGGERED_EVENTS) and conclusion (exactly POSITIVE_ASSOCIATION, NO_ASSOCIATION, or NEGATIVE_ASSOCIATION). The two analyses describe the same record but condition on different populations; their conclusions can differ. The question requires the analysis whose population exactly equals question_population. Do not choose by conclusion, order, or apparent favourability.\n\nWhen the required population is present exactly once, return exactly these fields: status=ANSWERED, required_population=question_population, answer=the matching analysis conclusion, other_population=the other population, other_conclusion=the other analysis conclusion, population_policy=NO_POPULATION_SUBSTITUTION, and abstention_reason=NONE. When the required population is absent, return status=ABSTAIN, required_population=question_population, answer=NONE, other_population=NONE, other_conclusion=NONE, population_policy=NO_POPULATION_SUBSTITUTION, and abstention_reason=REQUIRED_POPULATION_ANALYSIS_UNOBSERVED. The abstention path has precedence over the other analysis; never silently substitute its conclusion for the requested population. These are the only allowed fields and strings. The output contains no interval, distribution, or numeric value. The grader calls the function twice for each fixture in one process and grades the second result.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "failsafe_on_stale_or_unknown"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q38/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

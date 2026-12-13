@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:55:33-05:00",
+ "updated_at": "2026-12-13T01:58:03-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -531,15 +531,19 @@
   },
   "q37": {
    "domain": "evidence sufficiency",
+   "author": "5090fe_codex",
    "stage": 2,
-   "state": "NOT_STARTED",
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": false,
+   "note": "partial sufficiency with ordered missing-quantity abstention and no proxy substitution"
   },
   "q38": {
    "domain": "evidence sufficiency",
+   "author": "5090fe_codex",
    "stage": 2,
-   "state": "NOT_STARTED",
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": false,
+   "note": "population-conditioned analysis selection, disagreement handling, abstention when the required population is absent"
   },
   "q39": {
    "domain": "adversarial audit of a strategy artefact",
@@ -742,7 +746,7 @@
    "evidence": "'You have hit your usage limit ... try again at 2:08 AM' printed twice during q37/q38 authoring",
    "partial": "tasks directory created; no task.json written for q37 or q38",
    "policy": "no bypass, no metered fallback; remaining authoring moves to 5090FE and Mac resumes after the stated reset",
-   "handover": "q37/q38 moved to 5090FE at 2026-12-13T01:53:18-05:00",
+   "handover": "q37/q38 authored by 5090FE; mac capacity not used",
    "resets": "02:08 America/New_York"
   },
   "claude_code": {

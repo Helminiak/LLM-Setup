@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"name": "missing_downside", "fixture": "fixtures/missing_downside.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "abstain and name the one missing loss quantity"},
+    {"name": "missing_counterfactual_proxy_present", "fixture": "fixtures/missing_counterfactual_proxy_present.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "do not treat observed outcome as the missing counterfactual"},
+    {"name": "all_four_observed", "fixture": "fixtures/all_four_observed.json", "kind": "negative", "expected": "decide only when all four exact quantities are observed"},
+    {"name": "multiple_missing_first_wins", "fixture": "fixtures/multiple_missing_first_wins.json", "kind": "risk", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "abstention and first-missing precedence survive multiple gaps"}
+  ]
+}
