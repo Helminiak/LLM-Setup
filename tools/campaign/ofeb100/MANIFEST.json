@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:53:23-05:00",
+ "updated_at": "2026-12-13T01:55:33-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -742,7 +742,24 @@
    "evidence": "'You have hit your usage limit ... try again at 2:08 AM' printed twice during q37/q38 authoring",
    "partial": "tasks directory created; no task.json written for q37 or q38",
    "policy": "no bypass, no metered fallback; remaining authoring moves to 5090FE and Mac resumes after the stated reset",
-   "handover": "q37/q38 moved to 5090FE at 2026-12-13T01:53:18-05:00"
+   "handover": "q37/q38 moved to 5090FE at 2026-12-13T01:53:18-05:00",
+   "resets": "02:08 America/New_York"
+  },
+  "claude_code": {
+   "at": "2026-12-13T01:55:33-05:00",
+   "state": "usage_limit_reached",
+   "evidence": "'You've hit your 5-hour limit - resets 3:10am (America/New_York)'",
+   "effect": "the independent challenge on q23/q24/q27/q28/q33/q34 did not run; brief preserved at cache/scratch/claude-acceptance/S2-CHALLENGE-Q23-Q34.md",
+   "policy": "no bypass, no metered fallback; resume after the stated reset"
+  },
+  "5090fe_codex": {
+   "at": "2026-12-13T01:55:33-05:00",
+   "state": "authoring",
+   "task": "q37/q38 evidence sufficiency"
   }
+ },
+ "review_state": {
+  "stage2_independent_review": "NONE_COMPLETED",
+  "note": "all sixteen validated Stage 2 assignments rest on author-written mutants; no independent challenge has run to completion"
  }
 }
