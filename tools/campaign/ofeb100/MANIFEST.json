@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T12:25:22-05:00",
+ "updated_at": "2026-12-13T13:12:15-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -822,6 +822,22 @@
    "MacBook Air removed from dispatch rotation",
    "local ST-1 attempt preserved as evidence only at /home/joe/.local/state/ofeb100/preserved/st1-local-attempt (patch sha 8e363a229c25e5537780d18b24ffabfd38363fdc4949d8104123d9beff4402cd, not applied)"
   ],
-  "resume_on": "owner notification of delivery, then independent architectural acceptance by Claude before any dependent work resumes"
+  "resume_on": "owner notification of delivery, then independent architectural acceptance by Claude before any dependent work resumes",
+  "delivered": {
+   "commit": "327a6699b7c020bc457253bb43d3d13ea1ef0b02",
+   "pr": 82,
+   "integrated_as": "27ed2d6",
+   "verdict": "ACCEPT WITH CAVEATS (Claude, independent)",
+   "accepted_scope": "the backbone replaces the old graders: no route from a submission to the key, oracle or parent, and no pass without correct values for every planned input",
+   "not_authorized": "scores, freeze, or any Stage 1 (q01-q20) task, which the delivery did not migrate",
+   "carried_defects": [
+    "BB-1 C1 self-inflicted invalid makes the arm unscorable",
+    "BB-1 C2 single-attempt bypass by adding a spec key",
+    "BB-1 C3 protocol marker checked only by the official consumer",
+    "BB-1 C4 false rejection of sys.stdout.write",
+    "BB-1 C5 whole input stream readable before any sequence task",
+    "BB-2 q27/q28 average, cancellation and rounding defects"
+   ]
+  }
  }
 }
