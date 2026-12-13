@@ -28,3 +28,21 @@ grader may not require vocabulary the prompt does not fix.
 The verifier's own notes name both gaps without being told what failed, which corroborates that these are
 specification defects rather than verifier errors. Both dispatched for correction with the instruction not to
 weaken any assertion.
+
+## Round 3 — q06 and q08 re-verified after repair
+
+The repaired prompts were given to a verifier with no access to the reference, grader or expected answers.
+
+| Task | Round 2 | Round 3 | Note |
+|---|---|---|---|
+| q06 | REJECTED | **ACCEPTED** | verifier states every required `status`, `label` and `reason` string is now enumerated and unambiguous |
+| q08 | REJECTED | **ACCEPTED** | same; `complete_classification` and the status precedence are now explicit |
+
+The verifier still records genuine residual gaps that are not defects but boundaries: metrics and `last_seq`
+on a failed replay are unspecified in both, and q06 leaves `levels_consumed` type and scope open. Those are
+recorded rather than repaired because they do not change any graded verdict — and if a model run shows a
+candidate losing points on them, they become defects at that point.
+
+Also recorded: the supervisor's own harness first reported both as REJECTED because it passed a relative
+grader path resolved against the temporary workdir. Re-run with an absolute path, both are accepted. The
+error was in my measurement, not in the assignments.
