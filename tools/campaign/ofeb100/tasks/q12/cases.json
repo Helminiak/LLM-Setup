@@ -1,9 +1,2117 @@
 {
   "cases": [
-    {"name": "conditional_mfe_mae_distribution", "kind": "positive", "fixture": "positive.json", "expected": {"status": "complete", "reason": "complete_statistics", "duplicate_count": 1, "eligible_count": 3, "censored_count": 0, "session_count": 2, "sample_count": 3, "rotation_count": 2, "rotation_rate_ppm": 666666, "sample_uncertainty_code": 0, "overlap_disclosed": true, "mfe_sum": 7, "mae_sum": 5, "mfe_mean_floor": 2, "mae_mean_floor": 1, "mfe_range": [2, 3], "mae_range": [1, 2], "mfe_quantiles": [2, 2, 2, 3, 3], "mae_quantiles": [1, 1, 2, 2, 2], "mfe_variance_num": 2, "mae_variance_num": 2, "variance_den": 9}},
-    {"name": "one_sample_uncertainty", "kind": "ambiguous", "fixture": "uncertainty.json", "expected": {"status": "complete", "reason": "complete_statistics", "sample_count": 1, "rotation_count": 0, "sample_uncertainty_code": 1, "mfe_sum": 4, "mae_sum": 0, "mfe_quantiles": [4, 4, 4, 4, 4], "mae_quantiles": [0, 0, 0, 0, 0], "variance_den": 1}},
-    {"name": "late_path_is_not_observed", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "reason": "no_observations", "eligible_count": 1, "censored_count": 1, "sample_count": 0, "sample_uncertainty_code": 1, "mfe_quantiles": [], "mae_quantiles": []}},
-    {"name": "missing_step_is_censored", "kind": "negative", "fixture": "missing.json", "expected": {"status": "complete", "reason": "no_observations", "censored_count": 1, "sample_count": 0}},
-    {"name": "conflicting_episode_replay", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}}
+    {
+      "name": "mixed_fades",
+      "kind": "positive",
+      "scenario": "mixed_fades",
+      "invariants": [
+        "causal_selection",
+        "excursion_window",
+        "block_uncertainty",
+        "bh_family",
+        "freeze_gate"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 2,
+            "sessions": 2,
+            "mfe": [
+              0,
+              17
+            ],
+            "mae": [
+              15,
+              19
+            ],
+            "mean": -1500,
+            "loso": [
+              -900
+            ],
+            "consistency": -1,
+            "ci": [
+              -900,
+              600
+            ],
+            "raw": 4880,
+            "bh": 5120
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 2,
+            "sessions": 2,
+            "mfe": [
+              0,
+              7
+            ],
+            "mae": [
+              0,
+              27
+            ],
+            "mean": -4500,
+            "loso": [
+              -900
+            ],
+            "consistency": -1,
+            "ci": [
+              -900,
+              0
+            ],
+            "raw": 5120,
+            "bh": 5120
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 2,
+            "sessions": 2,
+            "mfe": [
+              17,
+              21
+            ],
+            "mae": [
+              15,
+              19
+            ],
+            "mean": 6000,
+            "loso": [
+              500
+            ],
+            "consistency": -1,
+            "ci": [
+              500,
+              700
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 2,
+            "sessions": 2,
+            "mfe": [
+              0,
+              7
+            ],
+            "mae": [
+              0,
+              27
+            ],
+            "mean": -7000,
+            "loso": [
+              -1300
+            ],
+            "consistency": -1,
+            "ci": [
+              -1300,
+              -100
+            ],
+            "raw": 5,
+            "bh": 5
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "late_and_unknown",
+      "kind": "negative",
+      "scenario": "late_and_unknown",
+      "invariants": [
+        "causal_selection",
+        "thinning",
+        "excursion_window"
+      ],
+      "expected": {
+        "status": "empty",
+        "rows": [],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "receipt_precedes_thinning",
+      "kind": "causality",
+      "scenario": "receipt_precedes_thinning",
+      "invariants": [
+        "causal_selection",
+        "thinning",
+        "block_uncertainty"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              0
+            ],
+            "mae": [
+              31
+            ],
+            "mean": -9000,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              -900,
+              -900
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              19
+            ],
+            "mae": [
+              0
+            ],
+            "mean": 7000,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              700,
+              700
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              0
+            ],
+            "mae": [
+              31
+            ],
+            "mean": -13000,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              -1300,
+              -1300
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              19
+            ],
+            "mae": [
+              0
+            ],
+            "mean": 7000,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              700,
+              700
+            ],
+            "raw": 5,
+            "bh": 5
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_gap_and_replay",
+      "kind": "boundary",
+      "scenario": "boundary_gap_and_replay",
+      "invariants": [
+        "causal_selection",
+        "thinning",
+        "excursion_window",
+        "block_uncertainty",
+        "bh_family"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 3,
+            "sessions": 1,
+            "mfe": [
+              0,
+              17,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              17
+            ],
+            "mean": 1667,
+            "loso": [],
+            "consistency": 100,
+            "ci": [
+              -900,
+              700
+            ],
+            "raw": 5160,
+            "bh": 5160
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              0
+            ],
+            "mae": [
+              17
+            ],
+            "mean": -9000,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              -900,
+              -900
+            ],
+            "raw": 5,
+            "bh": 10
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 3,
+            "sessions": 1,
+            "mfe": [
+              17,
+              17,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              17
+            ],
+            "mean": 7000,
+            "loso": [],
+            "consistency": 100,
+            "ci": [
+              700,
+              700
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              0
+            ],
+            "mae": [
+              25
+            ],
+            "mean": -13000,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              -1300,
+              -1300
+            ],
+            "raw": 5,
+            "bh": 5
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_horizon",
+      "kind": "boundary",
+      "scenario": "boundary_horizon",
+      "invariants": [
+        "excursion_window",
+        "block_uncertainty"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 3,
+            "sessions": 3,
+            "mfe": [
+              1,
+              1,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0
+            ],
+            "mean": 2167,
+            "loso": [
+              -25
+            ],
+            "consistency": -1,
+            "ci": [
+              -50,
+              700
+            ],
+            "raw": 5890,
+            "bh": 5890
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 3,
+            "sessions": 3,
+            "mfe": [
+              1,
+              1,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0
+            ],
+            "mean": 2167,
+            "loso": [
+              -25
+            ],
+            "consistency": -1,
+            "ci": [
+              -50,
+              700
+            ],
+            "raw": 5890,
+            "bh": 5890
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_freeze",
+      "kind": "boundary",
+      "scenario": "boundary_freeze",
+      "invariants": [
+        "freeze_gate",
+        "causal_selection"
+      ],
+      "expected": {
+        "status": "blocked",
+        "rows": [],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "holdout_locked",
+      "kind": "negative",
+      "scenario": "holdout_locked",
+      "invariants": [
+        "freeze_gate",
+        "causal_selection"
+      ],
+      "expected": {
+        "status": "blocked",
+        "rows": [],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "no_events",
+      "kind": "negative",
+      "scenario": "no_events",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "expected": {
+        "status": "empty",
+        "rows": [],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_two_ranked",
+      "kind": "positive",
+      "scenario": "boundary_two_ranked",
+      "invariants": [
+        "thinning",
+        "excursion_window",
+        "block_uncertainty",
+        "bh_family",
+        "freeze_gate",
+        "stop_robustness"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 30,
+            "sessions": 6,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              25,
+              25
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 4250,
+            "loso": [
+              400
+            ],
+            "consistency": 100,
+            "ci": [
+              355,
+              500
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 31,
+            "sessions": 6,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              27,
+              27,
+              27,
+              29
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 5919,
+            "loso": [
+              570
+            ],
+            "consistency": 100,
+            "ci": [
+              517,
+              694
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 30,
+            "sessions": 6,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              25,
+              25
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 6250,
+            "loso": [
+              600
+            ],
+            "consistency": 100,
+            "ci": [
+              552,
+              700
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 31,
+            "sessions": 6,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              27,
+              27,
+              27,
+              29
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 8177,
+            "loso": [
+              809
+            ],
+            "consistency": 100,
+            "ci": [
+              766,
+              870
+            ],
+            "raw": 5,
+            "bh": 5
+          }
+        ],
+        "retained": [
+          2,
+          1
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_single_stop_failure",
+      "kind": "interaction",
+      "scenario": "boundary_single_stop_failure",
+      "invariants": [
+        "thinning",
+        "block_uncertainty",
+        "stop_robustness"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 30,
+            "sessions": 6,
+            "mfe": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mae": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mean": 1000,
+            "loso": [
+              100
+            ],
+            "consistency": 100,
+            "ci": [
+              100,
+              100
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 29,
+            "sessions": 6,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              25
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 6328,
+            "loso": [
+              608
+            ],
+            "consistency": 100,
+            "ci": [
+              566,
+              697
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 30,
+            "sessions": 6,
+            "mfe": [
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21
+            ],
+            "mae": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mean": -1000,
+            "loso": [
+              -100
+            ],
+            "consistency": 0,
+            "ci": [
+              -100,
+              -100
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 29,
+            "sessions": 6,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              25
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 8259,
+            "loso": [
+              800
+            ],
+            "consistency": 100,
+            "ci": [
+              752,
+              898
+            ],
+            "raw": 5,
+            "bh": 5
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail"
+      }
+    },
+    {
+      "name": "boundary_influential_session",
+      "kind": "interaction",
+      "scenario": "boundary_influential_session",
+      "invariants": [
+        "block_uncertainty",
+        "bh_family",
+        "stop_robustness"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 30,
+            "sessions": 6,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 2000,
+            "loso": [
+              100
+            ],
+            "consistency": 100,
+            "ci": [
+              100,
+              400
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 30,
+            "sessions": 5,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              25,
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 6250,
+            "loso": [
+              600
+            ],
+            "consistency": 100,
+            "ci": [
+              560,
+              692
+            ],
+            "raw": 5,
+            "bh": 5
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 30,
+            "sessions": 6,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 1167,
+            "loso": [
+              0
+            ],
+            "consistency": 17,
+            "ci": [
+              0,
+              350
+            ],
+            "raw": 7110,
+            "bh": 7110
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 30,
+            "sessions": 5,
+            "mfe": [
+              17,
+              17,
+              17,
+              17,
+              17,
+              19,
+              19,
+              19,
+              19,
+              19,
+              21,
+              21,
+              21,
+              21,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              25,
+              25,
+              25,
+              25,
+              25,
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 8750,
+            "loso": [
+              850
+            ],
+            "consistency": 100,
+            "ci": [
+              805,
+              942
+            ],
+            "raw": 5,
+            "bh": 10
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "fail"
+      }
+    },
+    {
+      "name": "unequal_blocks_and_null",
+      "kind": "positive",
+      "scenario": "unequal_blocks_and_null",
+      "invariants": [
+        "block_uncertainty",
+        "bh_family",
+        "excursion_window"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 6,
+            "sessions": 3,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 583,
+            "loso": [
+              -225
+            ],
+            "consistency": 100,
+            "ci": [
+              -400,
+              200
+            ],
+            "raw": 8040,
+            "bh": 10000
+          },
+          {
+            "h": 2,
+            "stop": 8,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              19
+            ],
+            "mae": [
+              0
+            ],
+            "mean": 0,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              0,
+              0
+            ],
+            "raw": 20000,
+            "bh": 10000
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 6,
+            "sessions": 3,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 583,
+            "loso": [
+              -25
+            ],
+            "consistency": 100,
+            "ci": [
+              -300,
+              250
+            ],
+            "raw": 5010,
+            "bh": 10000
+          },
+          {
+            "h": 2,
+            "stop": 12,
+            "n": 1,
+            "sessions": 1,
+            "mfe": [
+              19
+            ],
+            "mae": [
+              0
+            ],
+            "mean": 0,
+            "loso": [],
+            "consistency": -1,
+            "ci": [
+              0,
+              0
+            ],
+            "raw": 20000,
+            "bh": 10000
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_seventy_retained",
+      "kind": "positive",
+      "scenario": "boundary_seventy_retained",
+      "invariants": [
+        "block_uncertainty",
+        "stop_robustness"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 30,
+            "sessions": 10,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 900,
+            "loso": [
+              83
+            ],
+            "consistency": 70,
+            "ci": [
+              30,
+              150
+            ],
+            "raw": 20,
+            "bh": 20
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 30,
+            "sessions": 10,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 900,
+            "loso": [
+              83
+            ],
+            "consistency": 70,
+            "ci": [
+              30,
+              150
+            ],
+            "raw": 20,
+            "bh": 20
+          }
+        ],
+        "retained": [
+          1
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass"
+      }
+    },
+    {
+      "name": "boundary_seventy_percent",
+      "kind": "interaction",
+      "scenario": "boundary_seventy_percent",
+      "invariants": [
+        "block_uncertainty",
+        "stop_robustness"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "h": 1,
+            "stop": 8,
+            "n": 30,
+            "sessions": 10,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 900,
+            "loso": [
+              83
+            ],
+            "consistency": 70,
+            "ci": [
+              30,
+              150
+            ],
+            "raw": 20,
+            "bh": 20
+          },
+          {
+            "h": 1,
+            "stop": 12,
+            "n": 30,
+            "sessions": 10,
+            "mfe": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": 700,
+            "loso": [
+              61
+            ],
+            "consistency": 60,
+            "ci": [
+              10,
+              130
+            ],
+            "raw": 260,
+            "bh": 260
+          }
+        ],
+        "retained": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail"
+      }
+    }
   ]
 }

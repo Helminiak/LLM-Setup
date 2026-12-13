@@ -1,0 +1,47 @@
+{
+  "decision_time_ns": 10,
+  "max_position_contracts": 3,
+  "risk_budget_cents": 100000,
+  "tick_value_cents": 1250,
+  "commission_cents_per_contract_side": 3,
+  "slippage_ticks": 1,
+  "max_event_age_ns": 100,
+  "snapshots": [],
+  "events": [
+    {
+      "seq": 1,
+      "event_time_ns": 1,
+      "recv_time_ns": 1,
+      "decision_time_ns": 1,
+      "session_id": "S",
+      "kind": "signal",
+      "signal_id": "S1",
+      "order_id": "O1",
+      "target_position_contracts": -2,
+      "stop_tick": 110
+    },
+    {
+      "seq": 2,
+      "event_time_ns": 2,
+      "recv_time_ns": 2,
+      "decision_time_ns": 2,
+      "session_id": "S",
+      "kind": "execution",
+      "order_id": "O1",
+      "fill_id": "F1",
+      "side": "sell",
+      "price_tick": 105,
+      "qty": 2,
+      "state": "filled"
+    },
+    {
+      "seq": 3,
+      "kind": "stop_update",
+      "stop_tick": 104,
+      "recv_time_ns": 9,
+      "event_time_ns": 3,
+      "decision_time_ns": 9,
+      "session_id": "S"
+    }
+  ]
+}

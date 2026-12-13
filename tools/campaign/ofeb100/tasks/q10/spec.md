@@ -1,71 +1,31 @@
-# Q10 — auction-state recognition, balance, imbalance, and activity
-
-## Objective and contract
-
-The candidate implements `solve(events, snapshots, decision_time_ns, min_imbalance_qty) -> dict` in one
-fenced Python module. The complete synthetic event and output contract is in `task.json`. The protocol is
-deliberately owner-defined; it is not a claim about CME, MDP, MBO, Rithmic, or any other wire schema.
+# Q10 — Recognize the first auction excursion
 
 ## Provenance
 
-- Builds on E06 (Flow42 Auction Engine/Structure-Tape evidence) and E01 (matrix status for auction states).
-- The initiative/responsive split is a behavioural reference to E06; q10's replay and aggregate fields are
-  implemented as `[OWNER]` synthetic semantics, not a port of the commercial classifier.
-- E01 explicitly records the Flow42 17-state classifier as not built in our engineering because prior-session
-  levels were not available until 09:14 ET; q10 therefore does not claim to implement or reproduce those 17 states.
-- Q10's `failed` flag deliberately means zero matched quantity plus an imbalance threshold at auction close.
-  This differs from E02's breakout failure, which requires a breakout and a return at least one tick inside the
-  level within its failure window; q10 has no prior-level price path to apply that rule.
-- The assignment adds causal sequence recovery, exact balance arithmetic, and unknown-aggressor abstention.
-  Flow42 output is `[VENDOR]`/`[HYPOTHESIS]` behavioural context only.
+[VENDOR] E05, evidence/THEORY_OF_OPERATION.md lines 7–12 and 21–22, records prior value and separate auction and tape outputs from inspection. E06 (EVIDENCE-REGISTER.md, Auction Engine dossier summary) describes 17 states and separate Structure and Tape Agreement scores. These are behavioural references only. The dossier itself is absent from this packet.
+
+[OWNER] E01, evidence/FLOW42-MATRIX.md, Auction Engine row, marks local coverage partial and the 17-state classifier unbuilt. The register flags Q10 as contradictory. Developing levels in E02 profile_levels cannot supply the missing prior session. We supply fixed synthetic prior levels and keep structure separate from tape. We reuse E02 evidence/flow_engine.py defaults and _detect_breakouts (lines 37 and 450–479) for the two-tick break, anchored level, one-tick return and failure before 60-second acceptance. The executable test accepts a touch at maturity despite the docstring saying beyond. We explicitly adopt the executable ordering. Single-excursion selection, snapshot revisions, balance and abstention rules below are additions.
 
 ## Boundaries
 
-- `[EXCHANGE]` motivates sequence continuity and recovery, but the event schema, auction matching, and failure
-  rule are `[OWNER]` semantics.
-- The commercial 17-state classifier is `[VENDOR]` reference material and is outside this graded interface;
-  predictive auction claims remain `[HYPOTHESIS]`.
+[OWNER] Synthetic inference only, non-risk-critical. No order or control events, trading decisions, profile estimation, continuous path inference, cooldown, multi-break tracking or holdout markers. Session IDs avoid clock conversion even through DST. Corrections replace whole samples. No order modifications or cancels enter this feed. Budget 8192 tokens, check timeout 300 seconds, reference grading under 60 seconds.
 
-## Provenance-tagged rules
+[VENDOR] No Flow42 classifier replication, proprietary thresholds or wire behaviour are scored.
+[EXCHANGE] No exchange rules or message encodings are assumed.
+[EMPIRICAL] No measured performance or equivalence is claimed.
+[HYPOTHESIS] Predictive value remains untested and ungraded.
 
-- Packet sequence continuity and recovery before trusting a discontinuous feed are `[EXCHANGE]` facts
-  recorded in `BASELINE.md`; the JSON event and snapshot fields here are `[OWNER]` fixture semantics.
-- Prices and quantities are integer ticks and contracts `[OWNER]`; the assignment needs no money arithmetic.
-- Initiative/responsive classification relative to the auction reference tick, balance in ppm, and the
-  failed-auction threshold are `[OWNER]` definitions, not market laws.
-- An unknown aggressor is unobservable evidence, so abstention is required `[OWNER]`. Whether a real ES
-  auction state predicts a later return is not specified and would be `[HYPOTHESIS]`, not a graded claim.
-- Session IDs are opaque owner labels `[OWNER]`; repeated local wall-clock times must not merge them. The
-  task reports only counts so a candidate is never graded on an unstated session-name vocabulary.
+## Candidate contract
 
-## Timing, replay, and recovery
+[OWNER] Return exactly one fenced ```python block and nothing else. Define classify(data) as a deterministic Python 3 function using integer arithmetic only. No imports, I/O, process, environment or network access. Each case runs twice with fresh inputs in one module. Both results count.
 
-The decision horizon uses receive time and the event's declared decision time `[OWNER]`; event time is
-descriptive. Identical replay is counted, conflicting replay is unsafe, and sequence gaps require the
-explicit immediately-preceding snapshot `[OWNER]`. Out-of-order input is normal because replay is by seq.
-The fixtures cover cancellation accounting, a recovered and an unrecovered gap, a DST-like repeated local
-time represented by distinct session IDs, a late receive-time close, and ambiguous aggressor evidence.
+[OWNER] data is a dict with integer session, decision_time_ns, prior (null or a dict with integer low < high known before session start), and events (list). Each sample is a dict of integers: session, seq (starts at 1 per session), revision (nonnegative), event_time_ns, recv_time_ns, price (ticks relative to a fixed session origin), delta (signed net aggressive contracts, positive for net buying). Only delta can also be null, meaning unknown. Times are nonnegative nanoseconds on one absolute clock. Inputs meet this schema.
 
-`balanced_auction_count` counts exactly the auctions whose `failed` value is false. It is not a balance-ppm
-threshold and is not restricted to zero imbalance; an auction with a nonzero imbalance below the failure
-threshold is therefore balanced.
+[OWNER] Return exactly a dict with string keys state, reason, tape and integer key direction. Apply these rules in order. For every abstention return state "abstain", direction 0, tape "unknown" and the indicated reason.
 
-Status and reason semantics are exhaustive and ordered. After horizon filtering, no eligible event returns
-`status="abstain", reason="no_data"`. Conflicting same-sequence copies return `"abstain",
-"conflicting_duplicate"`; an unrecovered sequence gap returns `"abstain", "unrecovered_gap"`; any
-malformed transition returns `"abstain", "invalid_transition"`; and an eligible unknown-aggressor execute
-returns `"abstain", "ambiguous_aggressor"`. If replay succeeds with no closed auction, return
-`status="complete"` and reason `"no_closed_auction"`, or `status="recovered"` with that same reason when
-a snapshot was used. If replay succeeds with one or more closed auctions, return `status="complete"` and
-reason `"complete"`, or `status="recovered"` with that reason after snapshot recovery. Successful outputs
-use the full schema. For a successful `no_closed_auction` result, replay metadata is preserved:
-`duplicate_count`, `last_seq`, and `session_count` report the replay that actually ran; only the auction aggregate
-statistics and `auctions` are zero-filled. This replay-metadata rule governs over generic zero-fill wording.
-Abstention outputs may contain only status and reason. These checks take precedence in the stated order, so no
-successful status is returned after an abstention case.
+1. [OWNER] Null prior gives "no_prior". Keep only matching session samples with BOTH times <= decision_time_ns. Empty gives "no_data". For each seq retain highest visible revision, ignoring list order. Tied winners identical in event_time_ns, price and delta count once regardless of receipt. Any disagreement among winners gives "conflict". If sequences are not contiguous from 1 to the highest visible seq, return "gap". Late replay can fill gaps. Event times strictly increase in seq order after reconciliation. No unseen tail is assumed.
+2. [OWNER] In seq order find the first price >= high + 2 (direction 1, edge high) or <= low - 2 (direction -1, edge low). Without a break, at least two samples ALL inside [low, high] give state "balance", direction 0, tape "neutral". Otherwise abstain with "insufficient" (including a one-tick excursion without a break).
+3. [OWNER] From that first break, inspect each later sample in order. First test direction * (price - edge) <= -1. If true, settle as "failed_auction". Otherwise if event_time_ns minus break event_time_ns >= 60000000000, settle as "imbalance". This order also applies at or after the deadline and on a jump across the opposite edge. Stop at first settlement. With none, abstain with "pending" even if the decision clock has advanced. Only observations settle an excursion.
+4. [OWNER] Both settled states report the original break direction. Sum delta from break through settlement inclusive. Any null in that span yields tape "unknown". Otherwise direction times sum positive gives "agree", negative "oppose", zero "neutral". Tape never changes structure. Every non-abstaining result has reason "ok".
 
-## Missing specification
-
-The baseline supplies no vendor auction message schema, auction matching algorithm, aggressor convention,
-or vendor definition of initiative. This assignment therefore supplies all fields and definitions as
-`[OWNER]` synthetic semantics and does not grade any external behaviour.
+[OWNER] Example with prior [0,10], visible prices 12 then 9 exactly 60 seconds apart and deltas 3 then -5 gives {"state":"failed_auction","reason":"ok","direction":1,"tape":"oppose"}.

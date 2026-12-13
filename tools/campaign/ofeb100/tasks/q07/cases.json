@@ -6,7 +6,6 @@
       "name": "normalized_not_raw_delta",
       "kind": "positive",
       "rule": "[OWNER] Use volume in both buckets, preserve exact ticks, and include a trade stamped at the split in the current bucket.",
-      "input": "fixtures/normalized_not_raw_delta.json",
       "expected": {
         "label": "BEARISH_DIVERGENCE",
         "reason": "robust_opposition",
@@ -33,14 +32,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "fail",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/normalized_not_raw_delta.json",
+      "invariants": [
+        "causal_replay",
+        "normalized_shift"
+      ]
     },
     {
       "name": "current_regime_price_gate",
       "kind": "negative",
       "rule": "[OWNER] Apply the initiative price minimum to a balanced-to-initiative split.",
-      "input": "fixtures/current_regime_price_gate.json",
       "expected": {
         "label": "NO_DIVERGENCE",
         "reason": "price_below_threshold",
@@ -67,14 +72,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "fail"
+      },
+      "fixture": "fixtures/current_regime_price_gate.json",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ]
     },
     {
       "name": "bullish_exact_thresholds",
       "kind": "positive",
       "rule": "[OWNER] Resolve same-time updates and marks by sequence, include endpoint volume, and pass exact initiative gates.",
-      "input": "fixtures/bullish_exact_thresholds.json",
       "expected": {
         "label": "BULLISH_DIVERGENCE",
         "reason": "robust_opposition",
@@ -101,14 +112,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/bullish_exact_thresholds.json",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ]
     },
     {
       "name": "unknown_direction_straddles",
       "kind": "ambiguous",
       "rule": "[OWNER] Unknown trades permit outcomes on both sides of the divergence gate.",
-      "input": "fixtures/unknown_direction_straddles.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "unknown_direction_straddles_gate",
@@ -135,14 +152,21 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "fail"
-      }
+        "m3": "fail",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/unknown_direction_straddles.json",
+      "invariants": [
+        "normalized_shift",
+        "unknown_bounds"
+      ],
+      "boundary": true
     },
     {
       "name": "unknown_direction_robust",
       "kind": "positive",
       "rule": "[OWNER] Worst-case assignment of both buckets' unknown contracts still passes the gate.",
-      "input": "fixtures/unknown_direction_robust.json",
       "expected": {
         "label": "BEARISH_DIVERGENCE",
         "reason": "robust_opposition",
@@ -169,14 +193,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "fail"
-      }
+        "m3": "fail",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/unknown_direction_robust.json",
+      "invariants": [
+        "normalized_shift",
+        "unknown_bounds"
+      ]
     },
     {
       "name": "exact_fraction_just_below_gate",
       "kind": "negative",
       "rule": "[OWNER] An imbalance two contracts from the gate remains below it even at large quantities.",
-      "input": "fixtures/exact_fraction_just_below_gate.json",
       "expected": {
         "label": "NO_DIVERGENCE",
         "reason": "delta_below_threshold",
@@ -203,14 +233,19 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/exact_fraction_just_below_gate.json",
+      "invariants": [
+        "normalized_shift"
+      ]
     },
     {
       "name": "prior_correction_arrives_in_current",
       "kind": "positive",
       "rule": "[OWNER] Apply the last correction to its original bucket and ignore the busted unknown print.",
-      "input": "fixtures/prior_correction_arrives_in_current.json",
       "expected": {
         "label": "BULLISH_DIVERGENCE",
         "reason": "robust_opposition",
@@ -237,14 +272,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/prior_correction_arrives_in_current.json",
+      "invariants": [
+        "causal_replay",
+        "normalized_shift"
+      ]
     },
     {
       "name": "current_volume_floor_on_prior",
       "kind": "negative",
       "rule": "[OWNER] The prior bucket must pass the current regime volume gate after a legal split switch.",
-      "input": "fixtures/current_volume_floor_on_prior.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "insufficient_volume",
@@ -254,14 +295,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "fail"
+      },
+      "fixture": "fixtures/current_volume_floor_on_prior.json",
+      "invariants": [
+        "causal_replay",
+        "auction_gates"
+      ]
     },
     {
       "name": "intrawindow_auction_change",
       "kind": "ambiguous",
       "rule": "[OWNER] A second-half regime change makes its aggregate incomparable under the contract.",
-      "input": "fixtures/intrawindow_auction_change.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "unstable_auction",
@@ -271,14 +318,19 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/intrawindow_auction_change.json",
+      "invariants": [
+        "auction_gates"
+      ]
     },
     {
       "name": "endpoint_auction_change",
       "kind": "boundary",
       "rule": "[OWNER] The current bucket includes the end timestamp and therefore its regime update.",
-      "input": "fixtures/endpoint_auction_change.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "unstable_auction",
@@ -288,14 +340,19 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/endpoint_auction_change.json",
+      "invariants": [
+        "auction_gates"
+      ]
     },
     {
       "name": "missing_exact_end_mark",
       "kind": "ambiguous",
       "rule": "[OWNER] An earlier mark cannot substitute for the missing endpoint.",
-      "input": "fixtures/missing_exact_end_mark.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "missing_boundary_mark",
@@ -305,14 +362,19 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/missing_exact_end_mark.json",
+      "invariants": [
+        "causal_replay"
+      ]
     },
     {
       "name": "late_trade_sequence",
       "kind": "causality",
       "rule": "[OWNER] The late trade cannot repair a gap for this decision.",
-      "input": "fixtures/late_trade_sequence.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "sequence_gap",
@@ -322,14 +384,21 @@
         "reference": "pass",
         "m1": "fail",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/late_trade_sequence.json",
+      "invariants": [
+        "causal_replay",
+        "auction_gates"
+      ],
+      "boundary": true
     },
     {
       "name": "cutoff_recovery",
       "kind": "positive",
       "rule": "[OWNER] A retransmission at decision restores the certified tape once.",
-      "input": "fixtures/cutoff_recovery.json",
       "expected": {
         "label": "BEARISH_DIVERGENCE",
         "reason": "robust_opposition",
@@ -356,14 +425,21 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "fail",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/cutoff_recovery.json",
+      "invariants": [
+        "causal_replay",
+        "normalized_shift"
+      ],
+      "boundary": true
     },
     {
       "name": "late_seal",
       "kind": "causality",
       "rule": "[OWNER] Marks and trades are insufficient before the completeness marker arrives.",
-      "input": "fixtures/late_seal.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "unsealed_window",
@@ -373,14 +449,19 @@
         "reference": "pass",
         "m1": "fail",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/late_seal.json",
+      "invariants": [
+        "causal_replay"
+      ]
     },
     {
       "name": "recovery_anchor_starts_new_window",
       "kind": "positive",
       "rule": "[OWNER] A recovery anchor certifies a subsequent window with restarted local evidence.",
-      "input": "fixtures/recovery_anchor_starts_new_window.json",
       "expected": {
         "label": "BEARISH_DIVERGENCE",
         "reason": "robust_opposition",
@@ -407,14 +488,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "fail",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/recovery_anchor_starts_new_window.json",
+      "invariants": [
+        "causal_replay",
+        "auction_gates"
+      ]
     },
     {
       "name": "missing_sequence_with_later_anchor",
       "kind": "ambiguous",
       "rule": "[OWNER] An interior recovery marker cannot replace the original certified history.",
-      "input": "fixtures/missing_sequence_with_later_anchor.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "sequence_gap",
@@ -424,14 +511,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/missing_sequence_with_later_anchor.json",
+      "invariants": [
+        "causal_replay",
+        "auction_gates"
+      ]
     },
     {
       "name": "session_close_before_decision",
       "kind": "boundary",
       "rule": "[OWNER] The UTC close is exclusive even if the end mark is still inside the session.",
-      "input": "fixtures/session_close_before_decision.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "session_boundary",
@@ -441,14 +534,20 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/session_close_before_decision.json",
+      "invariants": [
+        "causal_replay",
+        "auction_gates"
+      ]
     },
     {
       "name": "missing_anchor",
       "kind": "ambiguous",
       "rule": "[OWNER] A sealed increment range cannot establish the missing opening state.",
-      "input": "fixtures/missing_anchor.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "missing_anchor",
@@ -458,7 +557,562 @@
         "reference": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "alt_correct": "pass",
+        "m4": "pass"
+      },
+      "fixture": "fixtures/missing_anchor.json",
+      "invariants": [
+        "causal_replay"
+      ]
+    },
+    {
+      "name": "receive_offset_-1",
+      "kind": "boundary",
+      "fixture": "fixtures/receive_offset_-1.json",
+      "rule": "[OWNER] Only eligible retransmissions can fill the gap.",
+      "invariants": [
+        "causal_replay",
+        "normalized_shift"
+      ],
+      "expected": {
+        "label": "BEARISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 100,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            60,
+            60
+          ],
+          "current_delta_bounds": [
+            4,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -800,
+          "shift_high_num": -800,
+          "shift_den": 2000
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "initiative_bps_4999",
+      "kind": "boundary",
+      "fixture": "fixtures/initiative_bps_4999.json",
+      "rule": "[OWNER] A half-share shift meets a 5000 bp minimum exactly.",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "BULLISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -4,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "possible_bps_3999",
+      "kind": "boundary",
+      "fixture": "fixtures/possible_bps_3999.json",
+      "rule": "[OWNER] The most opposed allocation yields exactly 4000 bp. Price qualifies.",
+      "invariants": [
+        "normalized_shift",
+        "unknown_bounds"
+      ],
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unknown_direction_straddles_gate",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 10,
+          "current_volume": 10,
+          "prior_delta_bounds": [
+            4,
+            4
+          ],
+          "current_delta_bounds": [
+            0,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -40,
+          "shift_high_num": 0,
+          "shift_den": 100
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "initiative_ticks_5",
+      "kind": "boundary",
+      "fixture": "fixtures/initiative_ticks_5.json",
+      "rule": "[OWNER] The split update sets a four-tick floor even at the exact share gate.",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "BULLISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -5,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "receive_offset_0",
+      "kind": "boundary",
+      "fixture": "fixtures/receive_offset_0.json",
+      "rule": "[OWNER] Only eligible retransmissions can fill the gap.",
+      "invariants": [
+        "causal_replay",
+        "normalized_shift"
+      ],
+      "expected": {
+        "label": "BEARISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 100,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            60,
+            60
+          ],
+          "current_delta_bounds": [
+            4,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -800,
+          "shift_high_num": -800,
+          "shift_den": 2000
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "initiative_bps_5000",
+      "kind": "boundary",
+      "fixture": "fixtures/initiative_bps_5000.json",
+      "rule": "[OWNER] A half-share shift meets a 5000 bp minimum exactly.",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "BULLISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -4,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "possible_bps_4000",
+      "kind": "boundary",
+      "fixture": "fixtures/possible_bps_4000.json",
+      "rule": "[OWNER] The most opposed allocation yields exactly 4000 bp. Price qualifies.",
+      "invariants": [
+        "normalized_shift",
+        "unknown_bounds"
+      ],
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unknown_direction_straddles_gate",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 10,
+          "current_volume": 10,
+          "prior_delta_bounds": [
+            4,
+            4
+          ],
+          "current_delta_bounds": [
+            0,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -40,
+          "shift_high_num": 0,
+          "shift_den": 100
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "initiative_ticks_4",
+      "kind": "boundary",
+      "fixture": "fixtures/initiative_ticks_4.json",
+      "rule": "[OWNER] The split update sets a four-tick floor even at the exact share gate.",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "BULLISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -4,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "receive_offset_1",
+      "kind": "boundary",
+      "fixture": "fixtures/receive_offset_1.json",
+      "rule": "[OWNER] Only eligible retransmissions can fill the gap.",
+      "invariants": [
+        "causal_replay",
+        "normalized_shift"
+      ],
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "initiative_bps_5001",
+      "kind": "boundary",
+      "fixture": "fixtures/initiative_bps_5001.json",
+      "rule": "[OWNER] A half-share shift meets a 5000 bp minimum exactly.",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "NO_DIVERGENCE",
+        "reason": "delta_below_threshold",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -4,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail"
+      }
+    },
+    {
+      "name": "possible_bps_4001",
+      "kind": "boundary",
+      "fixture": "fixtures/possible_bps_4001.json",
+      "rule": "[OWNER] The most opposed allocation yields exactly 4000 bp. Price qualifies.",
+      "invariants": [
+        "normalized_shift",
+        "unknown_bounds"
+      ],
+      "expected": {
+        "label": "NO_DIVERGENCE",
+        "reason": "delta_below_threshold",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 10,
+          "current_volume": 10,
+          "prior_delta_bounds": [
+            4,
+            4
+          ],
+          "current_delta_bounds": [
+            0,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -40,
+          "shift_high_num": 0,
+          "shift_den": 100
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "initiative_ticks_3",
+      "kind": "boundary",
+      "fixture": "fixtures/initiative_ticks_3.json",
+      "rule": "[OWNER] The split update sets a four-tick floor even at the exact share gate.",
+      "invariants": [
+        "normalized_shift",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "NO_DIVERGENCE",
+        "reason": "price_below_threshold",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -3,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail"
+      }
+    },
+    {
+      "name": "price_before_uncertainty",
+      "kind": "boundary",
+      "fixture": "fixtures/price_before_uncertainty.json",
+      "rule": "[OWNER] A weak move takes precedence over straddling delta.",
+      "invariants": [
+        "unknown_bounds",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "NO_DIVERGENCE",
+        "reason": "price_below_threshold",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 10,
+          "current_volume": 10,
+          "prior_delta_bounds": [
+            4,
+            4
+          ],
+          "current_delta_bounds": [
+            0,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -40,
+          "shift_high_num": 0,
+          "shift_den": 100
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "gap_before_state_change",
+      "kind": "boundary",
+      "fixture": "fixtures/gap_before_state_change.json",
+      "rule": "[OWNER] An incomplete tape outranks an apparent regime break.",
+      "invariants": [
+        "causal_replay",
+        "auction_gates"
+      ],
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
+      }
+    },
+    {
+      "name": "transition_at_split",
+      "kind": "boundary",
+      "fixture": "fixtures/transition_at_split.json",
+      "rule": "[OWNER] Transition prevents classification even with sufficient volume.",
+      "invariants": [
+        "auction_gates",
+        "normalized_shift"
+      ],
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unstable_auction",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass"
       }
     }
   ]

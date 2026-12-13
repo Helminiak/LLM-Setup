@@ -8,13 +8,13 @@ TRANSITIONS = {
     "reject": ("pending_ack", None),
     "cancel_request": ("working", "pending_cancel"),
     "cancel_ack": ("pending_cancel", None),
-    "cancel_reject": ("pending_cancel", "working"),
     "reduce_ack": ("working", "working"),
 }
 
 
 class Ledger:
     def __init__(self, snapshot):
+        self.cash = self.basis = self.volume = 0
         self.position = snapshot["position_qty"]
         self.pending = {o["order_id"]: copy.deepcopy(o) for o in snapshot["orders"]}
         self.intents = set(snapshot["used_intent_ids"])
@@ -55,11 +55,22 @@ class Ledger:
         qty = event["qty"]
         execution = event["exec_id"]
         identity = (number, qty)
+        if "price_ticks" in event:
+            identity += (event["price_ticks"],)
         if execution in self.executions:
             return self.executions[execution] == identity
         if order is None or order["phase"] == "pending_ack" or qty > order["leaves_qty"]:
             return False
         self.executions[execution] = identity
+        if "price_ticks" in event:
+            signed = qty * order["side"]
+            amount = signed * event["price_ticks"] * 1250
+            self.cash -= amount
+            self.volume += qty
+            if signed * self.position < 0:
+                self.basis += signed * (self.basis // self.position)
+            else:
+                self.basis += amount
         self.position += qty * order["side"]
         order["leaves_qty"] -= qty
         if order["leaves_qty"] == 0:
@@ -121,9 +132,6 @@ def reconstruct(data):
     for seq in sequences[1:]:
         if not ledger.append(selected[seq]):
             return None, "unknown_state"
-    known = ledger.intents | {data["intent"]["id"]}
-    if any(intent not in known for intent in data["sent_intent_ids"]):
-        return None, "unknown_state"
     if watermark is None or watermark["event_time_ns"] < now - data["max_age_ns"]:
         return None, "stale_state"
     return ledger, None
@@ -131,6 +139,12 @@ def reconstruct(data):
 
 def admission(data, ledger, reservations):
     intent = data["intent"]
+    stopped = False
+    for control in sorted(data.get("controls", []), key=lambda row: row["serial"]):
+        if max(control["event_time_ns"], control["recv_time_ns"]) <= data["decision_time_ns"]:
+            stopped = control["kind"] == "halt"
+    if stopped:
+        return "inhibited"
     submitted = ledger.intents.union(data["sent_intent_ids"])
     if any(order["phase"] == "pending_ack" for order in ledger.pending.values()):
         return "pending_ack"
@@ -166,4 +180,17 @@ def reconcile(data):
                       buy_leaves_qty=reservations[1], sell_leaves_qty=reservations[-1])
         if reason == "approved":
             result.update(action="send", send_qty=data["intent"]["qty"])
+    if "mark_ticks" in data:
+        result["accounting"] = None
+        if ledger is not None:
+            p = ledger.position
+            market = p * data["mark_ticks"] * 1250
+            gross = ledger.cash + market
+            fees = ledger.volume * 625
+            result["accounting"] = dict(
+                average_cents=ledger.basis // p if p else 0,
+                realised_cents=ledger.cash + ledger.basis,
+                unrealised_cents=market - ledger.basis,
+                gross_cents=gross, cost_cents=fees, net_cents=gross - fees,
+                risk_cents=1250 * abs(p))
     return result

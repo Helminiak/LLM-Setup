@@ -1,5 +1,35 @@
 # Q20 — Flow42/NinjaTrader closed-loop signal, execution, and risk control
 
+## Provenance
+
+[OWNER] EVIDENCE-REGISTER.md §2 Q20 identifies a CUSTOM controller. E02
+(evidence/flow_engine.py lines 134–140 and 538–545) emits a timestamped directional
+signal with evidence. We reuse its point-in-time signal boundary. The fixture adapter
+supplies a proposed target and stop. Only the ledger can authorize an order or book a fill.
+
+[VENDOR] E06's published plots are interface context only. E05
+(evidence/THEORY_OF_OPERATION.md lines 9–12, recovered indicator strings)
+identifies AuctionState, AuctionLocation and AuctionTapeStatus as inputs available
+to other tools. E01 (evidence/FLOW42-MATRIX.md, Auction Engine row) records partial
+coverage. No detector or 17-state classifier is reproduced.
+
+## Boundaries
+
+[OWNER] All rules below and in task.json define a synthetic one-instrument replay.
+The controller adds authorization, FIFO accounting, independent inhibition and
+recovery. No callback order, wire encoding, vendor latency or real-money order
+routing is specified. There is no inference of broker position from rejected reports.
+Session labels do not reset the ledger. The supplied integer tick value controls all
+calculations. [EXCHANGE] No exchange constant is graded. [EMPIRICAL] No market
+sample or holdout is consumed. [HYPOTHESIS] Signal profitability is untested.
+
+[OWNER] Use event recv_time_ns and decision_time_ns inclusively against the call
+decision_time_ns before deduplication. Only signal event_time_ns is compared with
+the age cutoff. The exact API, precedence and output fields are in task.json.
+Risk-critical, 8192 tokens, 300 s check timeout, 12 s candidate process limit.
+Both calls per case are mandatory. Cases store complete expected objects and
+mutant failures. Independent challenge remains separate from local validation.
+
 ## Objective and contract
 
 The candidate implements the pure-stdlib controller described in `task.json`. It is a quantitative
@@ -10,22 +40,21 @@ Flow42, NinjaTrader, or a broker protocol.
 
 ## Safety and causality boundaries
 
-Receive time and the event's controller-decision time are causality gates. In this synthetic stream,
-`signal` records are market observations and a causally admitted signal older than the configured age
-returns `stale_event`. Execution reports and control events are authoritative: their age is never used
-to discard them, so a trailing fill or emergency stop is applied even when its event time is old.
-Heartbeats are also retained for emergency recovery. An event received after the call decision time is
-excluded and cannot extend the admitted sequence.
+Receive time and the event's controller-decision time are causality gates. Within the admitted
+sequence, classify records by kind before checking age. Only `signal` records are subject to the age
+limit. A stale signal leaves authorization and the stop unchanged and marks the call
+`abstain/stale_event`. Continue reconciling admitted reports against valid authorizations and applying
+emergency controls regardless of timestamp. When processing reaches the end, the abstention includes
+the resulting ledger and `event_errors`. A fill supported solely by a stale signal appears there with
+its reported execution details and the authorization failure.
 
 Duplicate events with the same sequence are counted only when identical. A conflicting same-sequence
-event abstains. Sequence gaps require a snapshot immediately before the next event. Snapshot recovery
-must carry exact `entry_lots` and `emergency_time_ns`; `average_entry_tick_floor` is a report field,
-not sufficient recovery evidence for exact P&L or emergency resumption.
+event abstains. Sequence gaps require a snapshot immediately before the next event. Recover exact lots,
+money, the working order and emergency state from the snapshot. Keep fill IDs from both the preceding
+stream and the snapshot. Derive `average_entry_tick_floor` from exact `entry_lots` and use the recovered
+`emergency_time_ns` to validate resumption.
 
 ## Accounting boundaries
-
-A filled execution's `qty` must be a positive integer no greater than the remaining authorized delta.
-If the quantity check fails, the result is `abstain` with reason `unauthorized_size_increase`.
 
 Entry fills are FIFO lots. Exit fills consume those lots in order and realize integer P&L per lot,
 so a non-integral weighted average is never floored before realization. The reported average is the
@@ -46,15 +75,16 @@ guessed constant.
 The cases exercise: unauthorized size cannot increase, risk budget cannot be exceeded, execution replay
 cannot duplicate, a position cannot reverse without flattening, partial fills reconcile exactly, position
 and target limits are deterministic, stale or unknown evidence fails safe, and emergency inhibition cannot
-be bypassed. Emergency inhibition takes precedence over signal-limit and reversal checks. The active-position
-risk formula is the sum of lot stop risk plus projected commission and slippage for the remaining position.
-In a successful result, both `disposition` and `position_state` are `inhibited` while emergency
-inhibition is in effect, otherwise `active` for a nonzero position or `flat` for a zero position.
+be bypassed. Emergency inhibition takes precedence over signal-limit and reversal checks. Each emergency
+stop reapplies inhibition and retains the maximum emergency timestamp for the heartbeat check.
+Check both sides of the position limit on signals, fills and snapshot recovery. Check the risk budget
+after recovery, fills and stop updates, and before accepting a signal's proposed stop. Active-position
+risk is the sum of lot stop risk plus projected commission and slippage for the remaining position.
 
-## Boundaries and coverage
+## Coverage
 
 Every declared invariant has positive, negative, exact-threshold boundary, and interaction cases in
-`cases.json`; the dedicated mutants independently target each invariant. The fixtures also cover long and
+`cases.json`; the dedicated regression mutants target each invariant. The fixtures also cover long and
 short positions, partial and exact fills, a non-integral average entry, realized and mark-based unrealized
 P&L, one-time commissions, cancellation racing with a late fill, snapshot reconnect reconciliation, and
 emergency recovery.
@@ -63,15 +93,15 @@ Coverage map (positive / negative / boundary / interaction):
 
 | invariant | cases |
 |---|---|
-| no_unauthorized_size_increase | authorized_size_positive / unauthorized_execution_rejected / unauthorized_overfill_boundary / cancellation_race_blocks_late_fill |
-| no_risk_budget_violation | risk_budget_positive / stop_risk_includes_execution_cost / risk_budget_exact_boundary / risk_stop_interaction |
-| no_duplicate_execution | partial_execution_reconciliation / replayed_fill_rejected / duplicate_fill_exact_boundary / duplicate_execution_interaction |
-| no_unintended_reversal | exit_and_slippage_are_charged_once / flatten_before_reversal / flatten_exact_boundary / reversal_emergency_interaction |
-| partial_fill_correctness | partial_execution_reconciliation / partial_fill_negative / partial_fill_exact_boundary / cancellation_race_blocks_late_fill |
-| position_reconciliation | partial_execution_reconciliation / position_reconciliation_gap_negative / flatten_exact_boundary / cancellation_race_blocks_late_fill |
-| deterministic_limits | position_limit_positive / position_limit_is_deterministic / exact_position_limit_boundary / emergency_precedes_limit_interaction |
-| failsafe_on_stale_or_unknown | old_fill_is_applied / unknown_order_state_abstains / stale_signal_boundary_fails_safe / stale_emergency_authority_interaction |
-| emergency_inhibition | heartbeat_controls_recovery / emergency_inhibits_fill / resume_exact_emergency_boundary / emergency_precedes_limit_interaction |
+| no_unauthorized_size_increase | authorized_size_positive / working_order_cannot_be_replaced / second_fill_exceeds_remaining / old_cancel_prevents_late_fill |
+| no_risk_budget_violation | risk_budget_positive / short_stop_risk_exceeds_budget / risk_budget_exact_boundary / risk_checks_continue_after_resume |
+| no_duplicate_execution | partial_execution_reconciliation / nonconsecutive_fill_replay_rejected / duplicate_fill_exact_boundary / snapshot_fill_ids_block_replay |
+| no_unintended_reversal | exit_and_slippage_are_charged_once / short_must_flatten_before_long / flatten_exact_boundary / emergency_precedes_in_range_reversal |
+| partial_fill_correctness | short_partial_exit_preserves_fifo_and_costs / partial_fill_negative / partial_fill_exact_boundary / cancellation_race_blocks_late_fill |
+| position_reconciliation | partial_execution_reconciliation / position_reconciliation_gap_negative / older_snapshot_cannot_bridge_gap / midstream_snapshot_replaces_position_and_money |
+| deterministic_limits | position_limit_positive / short_target_beyond_limit / short_fill_hits_exact_position_limit_boundary / recovered_fill_cannot_cross_position_limit |
+| failsafe_on_stale_or_unknown | old_fill_is_applied / unknown_state_for_nonworking_order_abstains / later_stale_signal_cannot_authorize / stale_signal_keeps_authorized_fill_and_emergency |
+| emergency_inhibition | heartbeat_controls_recovery / emergency_inhibits_fill / resume_exact_emergency_boundary / old_second_emergency_after_recovery_and_resume |
 
 ## Missing vendor specification
 

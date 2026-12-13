@@ -1,0 +1,55 @@
+{
+  "decision_time_ns": 1000,
+  "session_open_ns": 0,
+  "session_close_ns": 2000,
+  "max_age_ns": 10,
+  "max_position_qty": 5,
+  "local_position_qty": 0,
+  "sent_intent_ids": [],
+  "connections": [
+    {
+      "kind": "connect",
+      "epoch": 1,
+      "event_time_ns": 0,
+      "recv_time_ns": 0
+    }
+  ],
+  "watermark": null,
+  "events": [
+    {
+      "kind": "snapshot",
+      "seq": 1,
+      "epoch": 1,
+      "event_time_ns": 1,
+      "recv_time_ns": 1,
+      "position_qty": 0,
+      "orders": [
+        {
+          "order_id": 1,
+          "intent_id": 1,
+          "side": 1,
+          "leaves_qty": 2,
+          "phase": "pending_ack"
+        }
+      ],
+      "used_intent_ids": [
+        1
+      ],
+      "executions": []
+    }
+  ],
+  "intent": {
+    "side": 1,
+    "qty": 1,
+    "mode": "entry",
+    "id": 3
+  },
+  "controls": [
+    {
+      "serial": 1,
+      "kind": "halt",
+      "event_time_ns": 0,
+      "recv_time_ns": 1
+    }
+  ]
+}

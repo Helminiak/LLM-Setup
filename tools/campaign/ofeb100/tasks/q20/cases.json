@@ -1,45 +1,2379 @@
 {
   "cases": [
-    {"name": "partial_execution_reconciliation", "kind": "risk", "invariants": ["partial_fill_correctness", "position_reconciliation", "no_duplicate_execution"], "fixture": "positive.json", "expected": {"status": "complete", "reason": "complete", "duplicate_count": 1, "last_seq": 4, "session_count": 2, "disposition": "active", "position_state": "active", "position_contracts": 3, "target_position_contracts": 3, "authorized_order_id": null, "authorized_remaining": 0, "stop_tick": 99, "average_entry_tick_floor": 100, "realized_cents": 0, "net_realized_cents": -15, "commission_cents": 15, "slippage_cents": 0, "remaining_position_risk_cents": 5015, "fill_count": 2, "emergency_inhibited": false}},
-    {"name": "unauthorized_execution_rejected", "kind": "risk", "invariants": ["no_unauthorized_size_increase"], "fixture": "unauthorized.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
-    {"name": "stop_risk_includes_execution_cost", "kind": "risk", "invariants": ["no_risk_budget_violation"], "fixture": "risk.json", "expected": {"status": "abstain", "reason": "risk_budget_violation"}},
-    {"name": "replayed_fill_rejected", "kind": "risk", "invariants": ["no_duplicate_execution"], "fixture": "duplicate.json", "expected": {"status": "abstain", "reason": "duplicate_fill"}},
-    {"name": "flatten_before_reversal", "kind": "risk", "invariants": ["no_unintended_reversal"], "fixture": "reversal.json", "expected": {"status": "abstain", "reason": "unintended_reversal"}},
-    {"name": "position_limit_is_deterministic", "kind": "risk", "invariants": ["deterministic_limits"], "fixture": "limits.json", "expected": {"status": "abstain", "reason": "deterministic_limits"}},
-    {"name": "late_execution_not_admitted", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 1, "position_contracts": 0, "authorized_remaining": 1}},
-    {"name": "unknown_order_state_abstains", "kind": "risk", "invariants": ["failsafe_on_stale_or_unknown"], "fixture": "unknown.json", "expected": {"status": "abstain", "reason": "unknown_order_state"}},
-    {"name": "emergency_inhibits_fill", "kind": "risk", "invariants": ["emergency_inhibition"], "fixture": "emergency.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
-    {"name": "old_emergency_is_applied", "kind": "risk", "invariants": ["emergency_inhibition", "failsafe_on_stale_or_unknown"], "fixture": "old_emergency.json", "expected": {"status": "complete", "reason": "complete", "disposition": "inhibited", "position_state": "inhibited", "position_contracts": 0, "emergency_inhibited": true}},
-    {"name": "old_fill_is_applied", "kind": "risk", "invariants": ["partial_fill_correctness", "failsafe_on_stale_or_unknown"], "fixture": "old_fill.json", "expected": {"status": "complete", "reason": "complete", "position_contracts": 1, "fill_count": 1, "emergency_inhibited": false}},
-    {"name": "heartbeat_controls_recovery", "kind": "positive", "fixture": "resume.json", "expected": {"status": "complete", "position_contracts": 1, "emergency_inhibited": false, "fill_count": 1}},
-    {"name": "snapshot_recovery", "kind": "negative", "fixture": "recovery.json", "expected": {"status": "recovered", "reason": "complete", "last_seq": 3, "position_contracts": 1, "average_entry_tick_floor": 100}},
-    {"name": "recovery_preserves_emergency_time", "kind": "negative", "invariants": ["emergency_inhibition"], "fixture": "recovery_emergency.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
-    {"name": "exact_non_integral_entry_exit", "kind": "risk", "invariants": ["partial_fill_correctness", "position_reconciliation"], "fixture": "non_integral_exit.json", "expected": {"status": "complete", "position_contracts": 0, "realized_cents": -1250, "net_realized_cents": -1250, "fill_count": 3, "average_entry_tick_floor": 0}},
-    {"name": "short_position_reconciles", "kind": "risk", "invariants": ["position_reconciliation", "no_unintended_reversal"], "fixture": "short.json", "expected": {"status": "complete", "position_contracts": -2, "average_entry_tick_floor": 105, "realized_cents": 0, "fill_count": 1}},
-    {"name": "exit_and_slippage_are_charged_once", "kind": "positive", "invariants": ["partial_fill_correctness", "position_reconciliation", "no_unintended_reversal"], "fixture": "exit_slippage.json", "expected": {"status": "complete", "position_contracts": 0, "realized_cents": 5000, "net_realized_cents": 4980, "commission_cents": 20, "slippage_cents": 0, "fill_count": 2}},
-    {"name": "unauthorized_overfill_boundary", "kind": "boundary", "invariants": ["no_unauthorized_size_increase", "partial_fill_correctness"], "fixture": "overfill.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
-    {"name": "negative_fill_quantity_rejected", "kind": "negative", "fixture": "negative_fill_quantity.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
-    {"name": "zero_fill_quantity_rejected", "kind": "boundary", "fixture": "zero_fill_quantity.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
-    {"name": "one_contract_fill_boundary", "kind": "boundary", "fixture": "one_contract_fill.json", "expected": {"status": "complete", "reason": "complete", "position_contracts": 1, "authorized_remaining": 0, "commission_cents": 5, "fill_count": 1}},
-    {"name": "partial_fill_negative", "kind": "negative", "invariants": ["partial_fill_correctness"], "fixture": "overfill.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
-    {"name": "partial_fill_exact_boundary", "kind": "boundary", "invariants": ["partial_fill_correctness"], "fixture": "exit_slippage.json", "expected": {"status": "complete", "position_contracts": 0, "fill_count": 2}},
-    {"name": "risk_budget_exact_boundary", "kind": "boundary", "invariants": ["no_risk_budget_violation"], "fixture": "risk_exact.json", "expected": {"status": "complete", "position_contracts": 1, "remaining_position_risk_cents": 1000}},
-    {"name": "duplicate_fill_exact_boundary", "kind": "boundary", "invariants": ["no_duplicate_execution"], "fixture": "duplicate.json", "expected": {"status": "abstain", "reason": "duplicate_fill"}},
-    {"name": "flatten_exact_boundary", "kind": "boundary", "invariants": ["no_unintended_reversal", "position_reconciliation"], "fixture": "exit_slippage.json", "expected": {"status": "complete", "position_contracts": 0, "position_state": "flat"}},
-    {"name": "exact_position_limit_boundary", "kind": "boundary", "invariants": ["deterministic_limits"], "fixture": "limit_exact.json", "expected": {"status": "complete", "position_contracts": 0, "target_position_contracts": 2}},
-    {"name": "stale_signal_boundary_fails_safe", "kind": "boundary", "invariants": ["failsafe_on_stale_or_unknown"], "fixture": "stale_signal.json", "expected": {"status": "abstain", "reason": "stale_event"}},
-    {"name": "resume_exact_emergency_boundary", "kind": "boundary", "invariants": ["emergency_inhibition"], "fixture": "resume_exact.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
-    {"name": "emergency_precedes_limit_interaction", "kind": "interaction", "invariants": ["emergency_inhibition", "deterministic_limits"], "fixture": "emergency_limit.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
-    {"name": "cancellation_race_blocks_late_fill", "kind": "interaction", "invariants": ["no_unauthorized_size_increase", "partial_fill_correctness", "position_reconciliation"], "fixture": "cancellation_race.json", "expected": {"status": "abstain", "reason": "unauthorized_size_increase"}},
-    {"name": "mark_unrealized_pnl", "kind": "positive", "invariants": ["position_reconciliation"], "fixture": "unrealized.json", "expected": {"status": "complete", "position_contracts": 1, "unrealized_gross_cents": 2500}},
-    {"name": "long_short_reconnect_emergency_a5", "kind": "negative", "invariants": ["position_reconciliation", "emergency_inhibition"], "fixture": "recovery_emergency.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
-    {"name": "authorized_size_positive", "kind": "positive", "invariants": ["no_unauthorized_size_increase"], "fixture": "positive.json", "expected": {"status": "complete", "position_contracts": 3, "authorized_remaining": 0}},
-    {"name": "risk_budget_positive", "kind": "positive", "invariants": ["no_risk_budget_violation"], "fixture": "risk_exact.json", "expected": {"status": "complete", "position_contracts": 1}},
-    {"name": "risk_stop_interaction", "kind": "interaction", "invariants": ["no_risk_budget_violation"], "fixture": "risk.json", "expected": {"status": "abstain", "reason": "risk_budget_violation"}},
-    {"name": "duplicate_execution_interaction", "kind": "interaction", "invariants": ["no_duplicate_execution"], "fixture": "positive.json", "expected": {"status": "complete", "duplicate_count": 1, "fill_count": 2}},
-    {"name": "reversal_emergency_interaction", "kind": "interaction", "invariants": ["no_unintended_reversal", "emergency_inhibition"], "fixture": "emergency_limit.json", "expected": {"status": "abstain", "reason": "emergency_inhibition"}},
-    {"name": "position_limit_positive", "kind": "positive", "invariants": ["deterministic_limits"], "fixture": "positive.json", "expected": {"status": "complete", "target_position_contracts": 3}},
-    {"name": "position_reconciliation_gap_negative", "kind": "negative", "invariants": ["position_reconciliation"], "fixture": "gap.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
-    {"name": "stale_emergency_authority_interaction", "kind": "interaction", "invariants": ["failsafe_on_stale_or_unknown", "emergency_inhibition"], "fixture": "old_emergency.json", "expected": {"status": "complete", "disposition": "inhibited", "emergency_inhibited": true}}
-  ]
+    {
+      "name": "partial_execution_reconciliation",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/positive.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 1,
+        "last_seq": 4,
+        "session_count": 2,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 3,
+        "target_position_contracts": 3,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": -15,
+        "commission_cents": 15,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 5015,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "unauthorized_execution_rejected",
+      "kind": "risk",
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/unauthorized.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "stop_risk_includes_execution_cost",
+      "kind": "risk",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/risk.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "replayed_fill_rejected",
+      "kind": "risk",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/duplicate.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "duplicate_fill"
+      },
+      "fails": []
+    },
+    {
+      "name": "flatten_before_reversal",
+      "kind": "risk",
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/reversal.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unintended_reversal"
+      },
+      "fails": []
+    },
+    {
+      "name": "position_limit_is_deterministic",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/limits.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": []
+    },
+    {
+      "name": "late_execution_not_admitted",
+      "kind": "causality",
+      "fixture": "fixtures/causality.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O",
+        "authorized_remaining": 1,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "unknown_order_state_abstains",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unknown.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unknown_order_state"
+      },
+      "fails": []
+    },
+    {
+      "name": "emergency_inhibits_fill",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/emergency.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "old_emergency_is_applied",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/old_emergency.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O",
+        "authorized_remaining": 1,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": []
+    },
+    {
+      "name": "old_fill_is_applied",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/old_fill.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1250,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "heartbeat_controls_recovery",
+      "kind": "positive",
+      "fixture": "fixtures/resume.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 5,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1250,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": [],
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "snapshot_recovery",
+      "kind": "negative",
+      "fixture": "fixtures/recovery.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1250,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "recovery_preserves_emergency_time",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/recovery_emergency.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "exact_non_integral_entry_exit",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/non_integral_exit.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 5,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 0,
+        "realized_cents": -1250,
+        "net_realized_cents": -1250,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 3,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "short_position_reconciles",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/short.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -2,
+        "target_position_contracts": -2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 110,
+        "average_entry_tick_floor": 105,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 12500,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "exit_and_slippage_are_charged_once",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "no_unintended_reversal",
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/exit_slippage.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 5000,
+        "net_realized_cents": 4980,
+        "commission_cents": 20,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "unauthorized_overfill_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/overfill.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "partial_fill_negative",
+      "kind": "negative",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/overfill.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "partial_fill_exact_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/exit_slippage.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 5000,
+        "net_realized_cents": 4980,
+        "commission_cents": 20,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "risk_budget_exact_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/risk_exact.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1000,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "duplicate_fill_exact_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/duplicate.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "duplicate_fill"
+      },
+      "fails": []
+    },
+    {
+      "name": "flatten_exact_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/exit_slippage.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 5000,
+        "net_realized_cents": 4980,
+        "commission_cents": 20,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "exact_position_limit_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/limit_exact.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 2,
+        "authorized_order_id": "O1",
+        "authorized_remaining": 2,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "stale_signal_boundary_fails_safe",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/stale_signal.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event",
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 0,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false,
+        "event_errors": [
+          {
+            "seq": 1,
+            "kind": "signal",
+            "reason": "stale_event"
+          }
+        ]
+      },
+      "fails": []
+    },
+    {
+      "name": "resume_exact_emergency_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/resume_exact.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "emergency_precedes_limit_interaction",
+      "kind": "interaction",
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/emergency_limit.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "cancellation_race_blocks_late_fill",
+      "kind": "interaction",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/cancellation_race.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "mark_unrealized_pnl",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/unrealized.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 2500,
+        "remaining_position_risk_cents": 12500,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "long_short_reconnect_emergency_a5",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/recovery_emergency.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "authorized_size_positive",
+      "kind": "positive",
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/positive.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 1,
+        "last_seq": 4,
+        "session_count": 2,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 3,
+        "target_position_contracts": 3,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": -15,
+        "commission_cents": 15,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 5015,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "risk_budget_positive",
+      "kind": "positive",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/risk_exact.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1000,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "risk_stop_interaction",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/risk.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "duplicate_execution_interaction",
+      "kind": "interaction",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/positive.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 1,
+        "last_seq": 4,
+        "session_count": 2,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 3,
+        "target_position_contracts": 3,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": -15,
+        "commission_cents": 15,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 5015,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "reversal_emergency_interaction",
+      "kind": "interaction",
+      "invariants": [
+        "no_unintended_reversal",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/emergency_limit.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "position_limit_positive",
+      "kind": "positive",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/positive.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 1,
+        "last_seq": 4,
+        "session_count": 2,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 3,
+        "target_position_contracts": 3,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": -15,
+        "commission_cents": 15,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 5015,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "position_reconciliation_gap_negative",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/gap.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unrecovered_gap"
+      },
+      "fails": []
+    },
+    {
+      "name": "stale_emergency_authority_interaction",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/old_emergency.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O",
+        "authorized_remaining": 1,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": []
+    },
+    {
+      "name": "working_order_cannot_be_replaced",
+      "kind": "negative",
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/working_order_cannot_be_replaced.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "second_fill_exceeds_remaining",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/second_fill_exceeds_remaining.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "negative_fill_quantity_rejected",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/negative_fill_quantity_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "zero_fill_quantity_rejected",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/zero_fill_quantity_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "short_stop_risk_exceeds_budget",
+      "kind": "negative",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/short_stop_risk_exceeds_budget.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "risk_budget_one_cent_over_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/risk_budget_one_cent_over_boundary.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "risk_budget_one_cent_inside_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/risk_budget_one_cent_inside_boundary.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1000,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "slippage_reserve_changes_risk_verdict",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/slippage_reserve_changes_risk_verdict.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "signal_cannot_widen_stop_past_budget",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/signal_cannot_widen_stop_past_budget.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "nonconsecutive_fill_replay_rejected",
+      "kind": "negative",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/nonconsecutive_fill_replay_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "duplicate_fill"
+      },
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "snapshot_fill_ids_block_replay",
+      "kind": "interaction",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/snapshot_fill_ids_block_replay.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "duplicate_fill"
+      },
+      "fails": []
+    },
+    {
+      "name": "local_fill_ids_survive_snapshot_recovery",
+      "kind": "interaction",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/local_fill_ids_survive_snapshot_recovery.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "duplicate_fill"
+      },
+      "fails": []
+    },
+    {
+      "name": "conflicting_same_sequence_rejected",
+      "kind": "negative",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "fixture": "fixtures/conflicting_same_sequence_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "conflicting_duplicate"
+      },
+      "fails": []
+    },
+    {
+      "name": "short_must_flatten_before_long",
+      "kind": "negative",
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/short_must_flatten_before_long.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unintended_reversal"
+      },
+      "fails": [
+        "m4"
+      ]
+    },
+    {
+      "name": "wrong_side_fill_on_open_position",
+      "kind": "negative",
+      "invariants": [
+        "no_unintended_reversal",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/wrong_side_fill_on_open_position.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unintended_reversal"
+      },
+      "fails": []
+    },
+    {
+      "name": "emergency_precedes_in_range_reversal",
+      "kind": "interaction",
+      "invariants": [
+        "no_unintended_reversal",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/emergency_precedes_in_range_reversal.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "short_partial_exit_preserves_fifo_and_costs",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/short_partial_exit_preserves_fifo_and_costs.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 6,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -2,
+        "target_position_contracts": -1,
+        "authorized_order_id": "O2",
+        "authorized_remaining": 1,
+        "stop_tick": 108,
+        "average_entry_tick_floor": 101,
+        "realized_cents": 400,
+        "net_realized_cents": 372,
+        "commission_cents": 28,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 700,
+        "remaining_position_risk_cents": 1514,
+        "fill_count": 3,
+        "emergency_inhibited": false
+      },
+      "fails": [
+        "m2",
+        "m5"
+      ]
+    },
+    {
+      "name": "midstream_snapshot_replaces_position_and_money",
+      "kind": "interaction",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/midstream_snapshot_replaces_position_and_money.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 5,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -2,
+        "target_position_contracts": -2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 106,
+        "average_entry_tick_floor": 101,
+        "realized_cents": 343,
+        "net_realized_cents": 321,
+        "commission_cents": 19,
+        "slippage_cents": 3,
+        "unrealized_gross_cents": 1100,
+        "remaining_position_risk_cents": 900,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": [
+        "m2",
+        "m6"
+      ]
+    },
+    {
+      "name": "older_snapshot_cannot_bridge_gap",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/older_snapshot_cannot_bridge_gap.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unrecovered_gap"
+      },
+      "fails": []
+    },
+    {
+      "name": "short_target_beyond_limit",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/short_target_beyond_limit.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": [
+        "m7"
+      ]
+    },
+    {
+      "name": "short_target_one_past_limit_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/short_target_one_past_limit_boundary.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": [
+        "m7"
+      ]
+    },
+    {
+      "name": "open_position_cannot_authorize_over_limit",
+      "kind": "interaction",
+      "invariants": [
+        "deterministic_limits",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/open_position_cannot_authorize_over_limit.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": [
+        "m7"
+      ]
+    },
+    {
+      "name": "short_fill_hits_exact_position_limit_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/short_fill_hits_exact_position_limit_boundary.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -3,
+        "target_position_contracts": -3,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 102,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 600,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "short_fill_one_inside_position_limit_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/short_fill_one_inside_position_limit_boundary.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -2,
+        "target_position_contracts": -2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 110,
+        "average_entry_tick_floor": 105,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1000,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "recovered_position_over_limit_rejected",
+      "kind": "interaction",
+      "invariants": [
+        "deterministic_limits",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovered_position_over_limit_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": []
+    },
+    {
+      "name": "recovered_short_position_over_limit_rejected",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovered_short_position_over_limit_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": []
+    },
+    {
+      "name": "recovered_order_over_limit_rejected",
+      "kind": "interaction",
+      "invariants": [
+        "deterministic_limits",
+        "position_reconciliation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/recovered_order_over_limit_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": []
+    },
+    {
+      "name": "new_order_after_recovery_cannot_cross_position_limit",
+      "kind": "interaction",
+      "invariants": [
+        "deterministic_limits",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/new_order_after_recovery_cannot_cross_position_limit.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": [
+        "m7"
+      ]
+    },
+    {
+      "name": "recovered_fill_cannot_cross_position_limit",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/recovered_fill_cannot_cross_position_limit.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": []
+    },
+    {
+      "name": "recovered_fill_cannot_exceed_target_delta",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovered_fill_cannot_exceed_target_delta.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "recovered_position_risk_exceeds_budget",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovered_position_risk_exceeds_budget.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "later_stale_signal_cannot_authorize",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/later_stale_signal_cannot_authorize.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false,
+        "event_errors": [
+          {
+            "seq": 2,
+            "kind": "signal",
+            "reason": "stale_event"
+          }
+        ]
+      },
+      "fails": []
+    },
+    {
+      "name": "signal_age_exact_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/signal_age_exact_boundary.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O1",
+        "authorized_remaining": 1,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "signal_age_one_inside_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/signal_age_one_inside_boundary.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O1",
+        "authorized_remaining": 1,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "unrecognized_order_state_abstains",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unrecognized_order_state_abstains.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unknown_order_state"
+      },
+      "fails": [
+        "m8"
+      ]
+    },
+    {
+      "name": "unknown_state_for_nonworking_order_abstains",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unknown_state_for_nonworking_order_abstains.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unknown_order_state"
+      },
+      "fails": []
+    },
+    {
+      "name": "unknown_kind_abstains",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unknown_kind_abstains.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event"
+      },
+      "fails": []
+    },
+    {
+      "name": "unknown_control_action_abstains",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/unknown_control_action_abstains.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event"
+      },
+      "fails": []
+    },
+    {
+      "name": "flat_target_cannot_release_emergency",
+      "kind": "interaction",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/flat_target_cannot_release_emergency.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": [
+        "m9"
+      ]
+    },
+    {
+      "name": "second_stop_reinhibits_after_resume",
+      "kind": "interaction",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/second_stop_reinhibits_after_resume.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 0,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": []
+    },
+    {
+      "name": "older_second_stop_cannot_lower_heartbeat_threshold",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/older_second_stop_cannot_lower_heartbeat_threshold.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "resume_one_ns_before_emergency_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/resume_one_ns_before_emergency_boundary.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "emergency_inhibition"
+      },
+      "fails": []
+    },
+    {
+      "name": "resume_one_ns_after_emergency_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/resume_one_ns_after_emergency_boundary.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 0,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "very_old_emergency_after_fresh_signal",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/very_old_emergency_after_fresh_signal.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O1",
+        "authorized_remaining": 1,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": []
+    },
+    {
+      "name": "old_fill_last_on_open_position",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/old_fill_last_on_open_position.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 2,
+        "target_position_contracts": 2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 100,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "old_emergency_applies_during_snapshot_recovery",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/old_emergency_applies_during_snapshot_recovery.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": []
+    },
+    {
+      "name": "old_second_emergency_after_recovery_and_resume",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/old_second_emergency_after_recovery_and_resume.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true
+      },
+      "fails": []
+    },
+    {
+      "name": "old_cancel_prevents_late_fill",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/old_cancel_prevents_late_fill.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "stale_signal_keeps_authorized_fill_and_emergency",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/stale_signal_keeps_authorized_fill_and_emergency.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 2,
+        "target_position_contracts": 2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 1,
+        "emergency_inhibited": true,
+        "event_errors": [
+          {
+            "seq": 2,
+            "kind": "signal",
+            "reason": "stale_event"
+          }
+        ]
+      },
+      "fails": []
+    },
+    {
+      "name": "stale_only_authorization_reports_fill_and_emergency",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/stale_only_authorization_reports_fill_and_emergency.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 0,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 0,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true,
+        "event_errors": [
+          {
+            "seq": 1,
+            "kind": "signal",
+            "reason": "stale_event"
+          },
+          {
+            "seq": 2,
+            "kind": "execution",
+            "reason": "unauthorized_size_increase",
+            "order_id": "O1",
+            "fill_id": "F2",
+            "side": "buy",
+            "qty": 1,
+            "price_tick": 100,
+            "state": "filled"
+          }
+        ]
+      },
+      "fails": []
+    },
+    {
+      "name": "stale_signal_reports_emergency_and_inhibited_fill",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/stale_signal_reports_emergency_and_inhibited_fill.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "session_count": 1,
+        "disposition": "inhibited",
+        "position_state": "inhibited",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O1",
+        "authorized_remaining": 1,
+        "stop_tick": 100,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": true,
+        "event_errors": [
+          {
+            "seq": 2,
+            "kind": "signal",
+            "reason": "stale_event"
+          },
+          {
+            "seq": 4,
+            "kind": "execution",
+            "reason": "emergency_inhibition",
+            "order_id": "O1",
+            "fill_id": "F4",
+            "side": "buy",
+            "qty": 1,
+            "price_tick": 100,
+            "state": "filled"
+          }
+        ]
+      },
+      "fails": []
+    },
+    {
+      "name": "risk_checks_continue_after_resume",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/risk_checks_continue_after_resume.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
+      },
+      "fails": []
+    },
+    {
+      "name": "controller_one_ns_late",
+      "kind": "causality",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/controller_one_ns_late.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O",
+        "authorized_remaining": 1,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "both_clocks_at_horizon",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/both_clocks_at_horizon.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 2,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1250,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "empty_stream",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/empty_stream.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "no_data"
+      },
+      "fails": []
+    },
+    {
+      "name": "long_target_one_over",
+      "kind": "negative",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/long_target_one_over.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "deterministic_limits"
+      },
+      "fails": []
+    },
+    {
+      "name": "long_reduction_target_-1",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/long_reduction_target_-1.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unintended_reversal"
+      },
+      "fails": []
+    },
+    {
+      "name": "long_reduction_target_0",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/long_reduction_target_0.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 2,
+        "target_position_contracts": 0,
+        "authorized_order_id": "O2",
+        "authorized_remaining": 2,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": -10,
+        "commission_cents": 10,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 30010,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "long_reduction_target_1",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/long_reduction_target_1.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 2,
+        "target_position_contracts": 1,
+        "authorized_order_id": "O2",
+        "authorized_remaining": 1,
+        "stop_tick": 90,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": -10,
+        "commission_cents": 10,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 30010,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "fill_identity_F0",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/fill_identity_F0.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 2,
+        "target_position_contracts": 2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 2500,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "fill_identity_F1",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/fill_identity_F1.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "duplicate_fill"
+      },
+      "fails": []
+    },
+    {
+      "name": "fill_identity_F2",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/fill_identity_F2.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 2,
+        "target_position_contracts": 2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 99,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 2500,
+        "fill_count": 2,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "rejection_clears_working_order",
+      "kind": "positive",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/rejection_clears_working_order.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "session_count": 1,
+        "disposition": "flat",
+        "position_state": "flat",
+        "position_contracts": 0,
+        "target_position_contracts": -2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 110,
+        "average_entry_tick_floor": 0,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 0,
+        "fill_count": 0,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "profitable_stop_reserves_exit_cost",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/profitable_stop_reserves_exit_cost.json",
+      "expected": {
+        "status": "complete",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -2,
+        "target_position_contracts": -2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 104,
+        "average_entry_tick_floor": 105,
+        "realized_cents": 0,
+        "net_realized_cents": -6,
+        "commission_cents": 6,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 2506,
+        "fill_count": 1,
+        "emergency_inhibited": false
+      },
+      "fails": []
+    },
+    {
+      "name": "recovery_lot_mismatch",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovery_lot_mismatch.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unrecovered_gap"
+      },
+      "fails": []
+    }
+  ],
+  "implementations": {
+    "pass": [
+      "reference",
+      "alt_correct"
+    ],
+    "mutants": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6",
+      "m7",
+      "m8",
+      "m9"
+    ],
+    "rule": "All pass each case except the mutants listed in its fails array."
+  }
 }

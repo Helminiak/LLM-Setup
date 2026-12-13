@@ -1,41 +1,33 @@
-# Q18 — causal event-driven execution simulation
+# Q18 • What survives execution costs?
 
-## Objective and contract
+## Provenance
 
-The candidate implements the pure-stdlib `solve` module described in `task.json`. It must model
-activation latency, displayed queue ahead, FIFO working orders, partial fills, cancellation, integer
-cash accounting, and marked net expectancy. Narrative execution commentary is not evidence.
+[OWNER] OFEB-100 t_f319caba, validation exercise, non-risk-critical. PROMPT.md and the Q18 register row govern this packet. The Q41–100 map has no Q18 row. Score one point for full agreement. Budget 8192 tokens, 300 s check timeout.
 
-## Provenance-tagged rules
+[EMPIRICAL] E08 via E01, evidence/FLOW42-MATRIX.md, final section, reports grouping by execution boundaries in a 5.9 h exporter sample. E02 evidence/flow_engine.py on_trade and _agg_complete illustrate grouping. Reuse one aggressor sweep with several prints as one event. These are behavioural references only.
 
-- Packet sequence continuity and recovery before trusting a discontinuous feed are `[EXCHANGE]` concepts
-  recorded in `BASELINE.md`; all event fields, snapshots, and queue semantics here are `[OWNER]` synthetic
-  fixture semantics.
-- Integer ticks, contracts, and cents are `[OWNER]` representation requirements consistent with the
-  `[EXCHANGE]` ES tick value in `BASELINE.md`; no floating-point price or money arithmetic is accepted.
-- Activation latency, displayed quantity ahead, FIFO ordering, touch-not-fill behavior, and cancellation
-  timing are `[OWNER]` assumptions. They are not claims about CME, Rithmic, or NinjaTrader behavior.
-- Commission, slippage, mark valuation, and floor expectancy are `[OWNER]` accounting definitions.
-- `fill_count` increments once per positive-quantity order-trade allocation: one trade matching two resting orders counts as two fills, a partial fill of one order counts as one fill event regardless of quantity, and `filled_contracts` is the sum of contracts in those fill events.
-- Cancellation arbitration is `[OWNER]`: a cancel removes only the named order's unfilled remainder and never
-  reverses already-filled contracts or their accounting. The cancel's effective time, `event_time_ns +
-  latency_ns`, governs eligibility: a trade processed before that time may fill the order, while a trade
-  processed at or after that time cannot fill its canceled remainder. Sequence order orders events with the
-  same processing timestamp after due actions; it does not override latency or make a cancel effective at its
-  request time. Queue-ahead is consumed before working orders; a cancel while that queue is draining leaves
-  prior queue-wait counts unchanged, removes the remaining order, and cannot promote or refill it.
-- Receive-time filtering and sequence recovery are `[OWNER]` evidence rules; opaque session IDs are
-  `[OWNER]` labels, so repeated IDs can represent a DST-like boundary without a vendor calendar claim.
+[OWNER] E03 evidence/label_outcomes.py outcome and its header supply conservative stop precedence, eight-tick target, 8/12 stops and one tick round trip. This task adds passive queue depletion, receipt-time revisions, partial fills and explicit range ties. Passive fills replace E03's slipped entry. The fixture supplies the horizon.
 
-## Causality and missing specification
+## Boundaries
 
-Only evidence received by the decision horizon and explicitly decision-authorized by that horizon may
-affect the result. The baseline does not specify a vendor queue model or order-event wire contract. This
-assignment supplies a complete synthetic model and does not grade external venue behavior.
+[EXCHANGE] ES outright tick value is 1250 cents per contract per BASELINE.md and [CME contract specifications](https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500/specs).
 
-## Risk and quality notes
+[HYPOTHESIS] Actual latency, queue priority and counterfactual fills are unknown. [VENDOR] No vendor protocol, detector equivalence or true order type is asserted or scored.
 
-The grader checks that a quote touch alone cannot fill, latency delays eligibility, queue priority is FIFO,
-partial fills leave outstanding quantity, and commission/slippage are charged once. Fixtures include
-missing sequence recovery, duplicate and late events, out-of-order input, cancellation, and repeated
-opaque sessions.
+[OWNER] Only synthetic separate trials are used. No markers, calendar inference, live controls or cross-session state. Expectancy here is descriptive accounting. Uncertainty is unestimated even for profitable samples. No inference or selection is licensed. E04 evidence/aggregate.py would require frozen definitions before validation, session controls, LOSO at every stop, session-block bootstrap and BH for research evaluation.
+
+## Candidate contract
+
+[OWNER] Implement simulate(batch) in Python 3. Return only one fenced ```python block closed with ``` on its own line, no prose. Use integer arithmetic exclusively. Optional imports are collections, itertools, math, typing. No I/O, environment access, processes or network. Both calls on fresh copies in the same process must return identical correct native JSON objects. No extra keys.
+
+[OWNER] batch has only trials, a list of independent single-session replays. Each trial has integer fields side (+1 long or -1 short), limit (ticks relative to 5000 ES points), size (positive contracts), ahead (nonnegative contracts), live_ns, cancel_ns, end_ns (strictly increasing), stop (8 or 12), decision_time_ns, last_seq (nonnegative expected sequence count at decision) and a list events. Times are integer UTC nanoseconds. Inputs satisfy this schema.
+
+[OWNER] Each event has seq (positive), rev (nonnegative), event_time_ns, recv_time_ns (at least event time) and kind. Use only seq 1 through last_seq received by decision_time_ns inclusive. Keep highest visible rev per seq, identical duplicates count once. A revision replaces an entire record. Replay in seq order (nondecreasing event time, even on shuffled delivery). Any missing sequence invalidates the entire trial, even after an apparent exit. A late replay can restore it at a later decision.
+
+[OWNER] During [live_ns,cancel_ns) by event time only "sweep" events matter. Each has aggressor (+1 buy, -1 sell, 0 unknown) and prints, a list of [tick price,positive contracts] pairs, possibly empty after a bust. Only opposite aggression at exactly limit consumes ahead first then fills up to size at limit. Ignore unknown aggression, other levels and mere touches. Accumulate across sweeps. Cancel remaining entry at cancel_ns.
+
+[OWNER] From cancel_ns inclusive through end_ns inclusive use only "range" events with low, high, close ticks (low <= close <= high). No exits before cancel. For filled quantity exit all at first range touching or crossing limit - side*stop ("stop") or limit + side*8 ("target"), exactly at that barrier. Stop wins simultaneous hits. Otherwise close at the end_ns range close ("time") or mark at the latest visible range close ("open", use limit if none). At or after end_ns the end range is guaranteed on complete inputs. Nothing after exit affects P&L.
+
+[OWNER] Return rows in trial order and the following batch totals. Each row has exactly status, filled, realized, unrealized, gross, costs, net, risk. Missing data takes precedence ("unknown", all numbers zero), then zero fill ("unfilled", all numbers zero), then the four filled statuses above. All amounts are cents. Gross = side*(exit or mark price minus limit)*filled*1250, allocated entirely to realized on exit or unrealized while open, other field zero. Each executed side costs 400 commission plus 225 fees per contract. No extra slippage. Net = gross minus costs. Risk is additional loss from mark to modeled stop including remaining exit fees for open contracts, gross + filled*(stop*1250+625), otherwise zero. It is no gap guarantee.
+
+[OWNER] Top-level keys are rows, closed, net_closed, expectancy, uncertainty. Count only stop, target and time trials in closed. Sum their net in net_closed. Expectancy per closed trial is the unreduced pair [net_closed,closed], or [] if none (both totals zero). uncertainty is always "unestimated".

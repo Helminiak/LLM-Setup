@@ -1,43 +1,33 @@
-from collections import Counter
+def assess(data):
+    t = data["decision_time_ns"]
+    s = data["start_ns"]
+    sign = data["direction"]
+    rows = sorted(data["events"], key=lambda x: x["rev"])
+    seen = {x["id"]: x for x in rows if x["recv_time_ns"] <= t}
+    origin = min((i for i in seen if seen[i]["event_time_ns"] == s), default=None)
+    offsets = {i: (r["price"] - data["level"]) * sign for i, r in seen.items()}
+    d = offsets.get(origin)
 
+    active = [x for x in seen.values() if t - x["event_time_ns"] < 30 * 10**9]
+    lots = {a: sum(x["qty"] for x in active if x["side"] == a) for a in (-1, 0, 1)}
+    edges = [lots[1] - lots[-1] + a * lots[0] for a in (-1, 1)]
+    if max(edges) < 0:
+        tape = "sell"
+    elif min(edges) > 0:
+        tape = "buy"
+    elif lots[0]:
+        tape = "uncertain"
+    else:
+        tape = "flat" if active else "empty"
 
-def assess(payload):
-    end = payload["decision_time_ns"]
-    start = end - 10_000_000_000
-    snapshot = payload["structure"]
-    signed_structure = None
-    if snapshot and start <= snapshot["event_time_ns"] <= end >= snapshot["recv_time_ns"]:
-        lower, upper = payload["opening_range_ticks"]
-        mark = snapshot["price_ticks"]
-        signed_structure = int(mark - upper >= 2) - int(lower - mark >= 2)
-
-    eligible = {
-        trade["event_id"]: (trade["side"], trade["contracts"])
-        for trade in payload["tape"]
-        if start <= trade["event_time_ns"] <= end >= trade["recv_time_ns"]
-    }
-    lots = Counter()
-    for side, contracts in eligible.values():
-        lots[side] += contracts
-
-    known = lots["buy"] + lots["sell"]
-    delta = lots["buy"] - lots["sell"]
-    signed_tape = None if known < 20 else int(delta >= 5) - int(delta <= -5)
-    labels = {-1: "short", 0: "neutral", 1: "long", None: "unknown"}
-
-    reason = "aligned"
-    if signed_structure != signed_tape:
-        reason = "opposed"
-    if 0 in (signed_structure, signed_tape):
-        reason = "neutral_evidence"
-    if None in (signed_structure, signed_tape):
-        reason = "missing_evidence"
-
-    return dict(
-        structure=labels[signed_structure],
-        tape=labels[signed_tape],
-        known_contracts=known,
-        delta_contracts=delta,
-        decision=labels[signed_structure] if reason == "aligned" else "abstain",
-        reason=reason,
-    )
+    state, result = "accepted", "abstain"
+    if d is None or d < 2:
+        state, result = ("missing" if d is None else "unbroken"), "no_attempt"
+    elif min(offsets.values()) < 0:
+        state, result = "failed", "failed_break"
+    elif t - s < 60 * 10**9:
+        state, result = "pending", "wait"
+    elif tape in ("sell", "buy"):
+        result = "agreement" if tape == {1: "buy", -1: "sell"}[sign] else "conflict"
+    return {"structure": state, "distance": d, "finding": result,
+            "tape": tape, "bounds": edges}

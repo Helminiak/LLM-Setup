@@ -1,484 +1,862 @@
 {
   "cases": [
     {
-      "name": "aligned_long_exact_structure_and_volume",
+      "name": "upper_exact",
+      "scenario": "upper_exact",
       "kind": "positive",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "long",
-        "known_contracts": 20,
-        "delta_contracts": 6,
-        "decision": "long",
-        "reason": "aligned"
-      },
       "invariants": [
-        "opposed_direction_abstention",
-        "known_side_sufficiency",
-        "causal_market_window"
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          5,
+          5
+        ],
+        "tape": "buy",
+        "finding": "agreement"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      },
-      "boundary": true
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
     },
     {
-      "name": "aligned_short_exact_delta",
+      "name": "lower_duplicate",
+      "scenario": "lower_duplicate",
       "kind": "positive",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "short",
-        "tape": "short",
-        "known_contracts": 25,
-        "delta_contracts": -5,
-        "decision": "short",
-        "reason": "aligned"
-      },
       "invariants": [
-        "opposed_direction_abstention",
-        "known_side_sufficiency"
+        "visible_revision",
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -7,
+          -7
+        ],
+        "tape": "sell",
+        "finding": "agreement"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      },
-      "boundary": true
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass"
+      }
     },
     {
-      "name": "opposed_long_structure_short_tape",
+      "name": "upper_opposed",
+      "scenario": "upper_opposed",
       "kind": "negative",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "abstain",
-        "reason": "opposed"
-      },
       "invariants": [
-        "opposed_direction_abstention"
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -5,
+          -5
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
-        "m1": "fail",
+        "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "opposed_short_structure_long_tape",
-      "kind": "negative",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "short",
-        "tape": "long",
-        "known_contracts": 20,
-        "delta_contracts": 20,
-        "decision": "abstain",
-        "reason": "opposed"
-      },
-      "invariants": [
-        "opposed_direction_abstention"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "upper_structure_one_tick_inside",
+      "name": "lower_opposed",
+      "scenario": "lower_opposed",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "neutral",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "abstain",
-        "reason": "neutral_evidence"
-      },
       "invariants": [
-        "opposed_direction_abstention"
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 3,
+        "structure": "accepted",
+        "bounds": [
+          1,
+          11
+        ],
+        "tape": "buy",
+        "finding": "conflict"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass"
       }
     },
     {
-      "name": "lower_structure_one_tick_inside",
+      "name": "zero_endpoint",
+      "scenario": "zero_endpoint",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "neutral",
-        "tape": "long",
-        "known_contracts": 20,
-        "delta_contracts": 20,
-        "decision": "abstain",
-        "reason": "neutral_evidence"
-      },
       "invariants": [
-        "opposed_direction_abstention"
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -10,
+          0
+        ],
+        "tape": "uncertain",
+        "finding": "abstain"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "upper_structure_one_tick_beyond",
+      "name": "straddle",
+      "scenario": "straddle",
+      "kind": "ambiguous",
+      "invariants": [
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -11,
+          1
+        ],
+        "tape": "uncertain",
+        "finding": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "negative_by_one",
+      "scenario": "negative_by_one",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "long",
-        "known_contracts": 21,
-        "delta_contracts": 5,
-        "decision": "long",
-        "reason": "aligned"
-      },
       "invariants": [
-        "opposed_direction_abstention",
-        "known_side_sufficiency"
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -9,
+          -1
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "lower_structure_one_tick_beyond",
+      "name": "balanced",
+      "scenario": "balanced",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "short",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "short",
-        "reason": "aligned"
-      },
       "invariants": [
-        "opposed_direction_abstention"
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          0,
+          0
+        ],
+        "tape": "flat",
+        "finding": "abstain"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "known_floor_one_below_with_unknown_aggressor",
-      "kind": "negative",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "unknown",
-        "known_contracts": 19,
-        "delta_contracts": -19,
-        "decision": "abstain",
-        "reason": "missing_evidence"
-      },
-      "invariants": [
-        "known_side_sufficiency",
-        "opposed_direction_abstention"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "fail"
-      },
-      "boundary": true,
-      "interaction": true
-    },
-    {
-      "name": "unknown_side_with_enough_known",
-      "kind": "positive",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "short",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "short",
-        "reason": "aligned"
-      },
-      "invariants": [
-        "known_side_sufficiency"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "duplicate_buy_and_positive_delta_one_inside",
+      "name": "left_excluded",
+      "scenario": "left_excluded",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "neutral",
-        "known_contracts": 20,
-        "delta_contracts": 4,
-        "decision": "abstain",
-        "reason": "neutral_evidence"
-      },
       "invariants": [
-        "known_side_sufficiency",
-        "opposed_direction_abstention"
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          0,
+          0
+        ],
+        "tape": "empty",
+        "finding": "abstain"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail"
       }
     },
     {
-      "name": "negative_delta_one_inside",
+      "name": "left_neighbors",
+      "scenario": "left_neighbors",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "short",
-        "tape": "neutral",
-        "known_contracts": 20,
-        "delta_contracts": -4,
-        "decision": "abstain",
-        "reason": "neutral_evidence"
-      },
       "invariants": [
-        "known_side_sufficiency",
-        "opposed_direction_abstention"
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          1,
+          1
+        ],
+        "tape": "buy",
+        "finding": "agreement"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "late_receipt_would_create_opposition",
-      "kind": "causality",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "long",
-        "known_contracts": 20,
-        "delta_contracts": 20,
-        "decision": "long",
-        "reason": "aligned"
-      },
+      "name": "one_ns_early",
+      "scenario": "one_ns_early",
+      "kind": "boundary",
       "invariants": [
-        "causal_market_window",
-        "opposed_direction_abstention"
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "pending",
+        "bounds": [
+          -1,
+          -1
+        ],
+        "tape": "sell",
+        "finding": "wait"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "inside_at_deadline",
+      "scenario": "inside_at_deadline",
+      "kind": "interaction",
+      "invariants": [
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "failed",
+        "bounds": [
+          4,
+          4
+        ],
+        "tape": "buy",
+        "finding": "failed_break"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "fail",
-        "m3": "pass"
-      },
-      "boundary": true,
-      "interaction": true
-    },
-    {
-      "name": "lower_window_one_ns_outside_and_inside",
-      "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "short",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "short",
-        "reason": "aligned"
-      },
-      "invariants": [
-        "causal_market_window"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "future_event_and_trade_at_cutoff",
-      "kind": "causality",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "long",
-        "known_contracts": 20,
-        "delta_contracts": 20,
-        "decision": "long",
-        "reason": "aligned"
-      },
+      "name": "old_failure_rebound",
+      "scenario": "old_failure_rebound",
+      "kind": "negative",
       "invariants": [
-        "causal_market_window",
-        "opposed_direction_abstention"
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
       ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      },
-      "boundary": true
-    },
-    {
-      "name": "old_structure_cannot_create_conflict",
-      "kind": "interaction",
-      "fixture": "fixtures/scenarios.json",
       "expected": {
-        "structure": "unknown",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "abstain",
-        "reason": "missing_evidence"
+        "distance": 2,
+        "structure": "failed",
+        "bounds": [
+          5,
+          5
+        ],
+        "tape": "buy",
+        "finding": "failed_break"
       },
-      "invariants": [
-        "causal_market_window",
-        "opposed_direction_abstention"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "structure_arrives_after_cutoff",
-      "kind": "causality",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "unknown",
-        "tape": "short",
-        "known_contracts": 20,
-        "delta_contracts": -20,
-        "decision": "abstain",
-        "reason": "missing_evidence"
-      },
-      "invariants": [
-        "causal_market_window"
-      ],
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "fail",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     },
     {
-      "name": "missing_tape_outranks_neutral_structure",
-      "kind": "interaction",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "neutral",
-        "tape": "unknown",
-        "known_contracts": 0,
-        "delta_contracts": 0,
-        "decision": "abstain",
-        "reason": "missing_evidence"
-      },
-      "invariants": [
-        "known_side_sufficiency",
-        "opposed_direction_abstention"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "missing_structure_with_neutral_tape",
-      "kind": "negative",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "unknown",
-        "tape": "neutral",
-        "known_contracts": 20,
-        "delta_contracts": 0,
-        "decision": "abstain",
-        "reason": "missing_evidence"
-      },
-      "invariants": [
-        "known_side_sufficiency",
-        "opposed_direction_abstention"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      },
-      "interaction": true
-    },
-    {
-      "name": "integer_totals_preserve_exact_delta",
+      "name": "touch_only",
+      "scenario": "touch_only",
       "kind": "boundary",
-      "fixture": "fixtures/scenarios.json",
-      "expected": {
-        "structure": "long",
-        "tape": "long",
-        "known_contracts": 18014398509481991,
-        "delta_contracts": 5,
-        "decision": "long",
-        "reason": "aligned"
-      },
       "invariants": [
-        "known_side_sufficiency",
-        "opposed_direction_abstention"
+        "break_path",
+        "conflict_reporting"
       ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -1,
+          -1
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
       "implementations": {
         "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "under_trigger",
+      "scenario": "under_trigger",
+      "kind": "boundary",
+      "invariants": [
+        "break_path",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 1,
+        "structure": "unbroken",
+        "bounds": [
+          -5,
+          -5
+        ],
+        "tape": "sell",
+        "finding": "no_attempt"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "missing_origin",
+      "scenario": "missing_origin",
+      "kind": "negative",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": null,
+        "structure": "missing",
+        "bounds": [
+          5,
+          5
+        ],
+        "tape": "buy",
+        "finding": "no_attempt"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "empty_input",
+      "scenario": "empty_input",
+      "kind": "ambiguous",
+      "invariants": [
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": null,
+        "structure": "missing",
+        "bounds": [
+          0,
+          0
+        ],
+        "tape": "empty",
+        "finding": "no_attempt"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "same_time_id",
+      "scenario": "same_time_id",
+      "kind": "interaction",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -5,
+          -5
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "late_failure",
+      "scenario": "late_failure",
+      "kind": "causality",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          5,
+          5
+        ],
+        "tape": "buy",
+        "finding": "agreement"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "revision_boundary_-1",
+      "scenario": "revision_boundary_-1",
+      "kind": "boundary",
+      "invariants": [
+        "visible_revision",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          2,
+          2
+        ],
+        "tape": "buy",
+        "finding": "agreement"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "revision_boundary_0",
+      "scenario": "revision_boundary_0",
+      "kind": "boundary",
+      "invariants": [
+        "visible_revision",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          2,
+          2
+        ],
+        "tape": "buy",
+        "finding": "agreement"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "revision_boundary_1",
+      "scenario": "revision_boundary_1",
+      "kind": "boundary",
+      "invariants": [
+        "visible_revision",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -2,
+          -2
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "older_arrives_last",
+      "scenario": "older_arrives_last",
+      "kind": "positive",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          5,
+          5
+        ],
+        "tape": "buy",
+        "finding": "agreement"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "retracted_failure",
+      "scenario": "retracted_failure",
+      "kind": "interaction",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -5,
+          -5
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "lower_return",
+      "scenario": "lower_return",
+      "kind": "interaction",
+      "invariants": [
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "failed",
+        "bounds": [
+          -2,
+          -2
+        ],
+        "tape": "sell",
+        "finding": "failed_break"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "future_trade",
+      "scenario": "future_trade",
+      "kind": "causality",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "accepted",
+        "bounds": [
+          -5,
+          -5
+        ],
+        "tape": "sell",
+        "finding": "conflict"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "first_in_window",
+      "scenario": "first_in_window",
+      "kind": "boundary",
+      "invariants": [
+        "visible_revision",
+        "break_path",
+        "tape_bounds",
+        "conflict_reporting"
+      ],
+      "expected": {
+        "distance": 2,
+        "structure": "pending",
+        "bounds": [
+          0,
+          2
+        ],
+        "tape": "uncertain",
+        "finding": "wait"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
       }
     }
   ]

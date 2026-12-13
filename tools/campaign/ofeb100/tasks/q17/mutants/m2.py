@@ -1,112 +1,68 @@
-"""Re-select on the held-out panel when attributing the frozen model's outcomes."""
+# violates: causality
+from fractions import Fraction
 
 
-def score_order(order, session_close, cutoff, side_cost, exit_slip):
-    decision = order["decision_time_ns"]
-    expiry = order["expires_ns"]
-    feature = order["feature"]
-    if max(feature["event_time_ns"], feature["recv_time_ns"]) > decision:
-        return 0, 0, 0, 1, 0
-
-    side = order["side"]
-    limit = order["limit_ticks"]
-    prints = {}
-    for trade in order["prints"]:
-        if (
-            decision < trade["event_time_ns"] <= expiry
-            and trade["recv_time_ns"] <= expiry
-            and trade["aggressor"] == -side
-            and side * (limit - trade["price_ticks"]) > 0
-        ):
-            prints[trade["id"]] = trade["qty"]
-    qty = min(order["qty"], sum(prints.values()))
-    if not qty:
-        return 0, 0, 0, 0, 1
-
-    quote = order["exit_quote"]
-    if (
-        quote is None
-        or not expiry <= quote["event_time_ns"] < session_close
-        or quote["recv_time_ns"] > cutoff
-    ):
-        return None
-    mark = quote["bid_ticks"] if side == 1 else quote["ask_ticks"]
-    gross = qty * 1250 * (side * (mark - limit) - exit_slip)
-    return gross, gross - 2 * qty * side_cost, qty, 0, 0
+def rounded(value, scale):
+    return round(value * scale)
 
 
-def score_panel(data, events, phase, cutoff):
-    rows = {
-        (event["strategy"], event["session"]): event["orders"]
-        for event in events
-        if max(event["event_time_ns"], event["recv_time_ns"]) <= cutoff
-    }
-    side_cost = (
-        data["commission_cents_per_contract_side"]
-        + data["fee_cents_per_contract_side"]
-    )
-    scores = {}
-    for strategy in data["strategies"]:
-        totals = [0] * 5
-        for session in data["sessions"]:
-            if session["phase"] != phase:
-                continue
-            orders = rows.get((strategy, session["id"]))
-            if orders is None:
-                return None
-            for order in orders:
-                result = score_order(
-                    order, session["close_ns"], cutoff, side_cost, data["exit_slip_ticks"]
-                )
-                if result is None:
-                    return None
-                totals = [old + increment for old, increment in zip(totals, result)]
-        scores[strategy] = totals
-    return scores
-
-
-def winner(scores):
-    return min(scores, key=lambda strategy: (-scores[strategy][1], strategy))
+def screen(rows):
+    count = sum(n for n, x in rows)
+    total = sum(x for n, x in rows)
+    signs = [x > 0 for n, x in rows if n >= 3]
+    if count < 30 or len(rows) < 6 or not signs:
+        return False
+    worst = min(Fraction(total - x, count - n) for n, x in rows)
+    return (rounded(Fraction(total, count), 1000) > 0
+            and rounded(worst, 100) > 0
+            and rounded(Fraction(sum(signs), len(signs)), 100) >= 70)
 
 
 def audit(data):
-    outcome = dict.fromkeys(
-        (
-            "selected_strategy", "training_net_cents", "test_winner",
-            "test_winner_net_cents", "selection_uplift_cents",
-            "test_realized_gross_cents", "test_realized_net_cents",
-            "test_unrealized_gross_cents", "test_unrealized_net_cents",
-            "test_remaining_risk_cents", "test_filled_qty", "test_leaked_orders",
-            "test_unfilled_orders",
-        )
-    )
-    decision = data["decision_time_ns"]
-    sealed = data["sealed_seq"]
-    observed = {}
-    for event in data["events"]:
-        if 1 <= event["seq"] <= sealed and max(event["event_time_ns"], event["recv_time_ns"]) <= decision:
-            earlier_copy = observed.get(event["seq"])
-            if earlier_copy is None or event["recv_time_ns"] < earlier_copy["recv_time_ns"]:
-                observed[event["seq"]] = event
-    if len(observed) != sealed:
-        return dict(outcome, status="sequence_gap")
+    freeze = data["freeze"]
+    leak = int(freeze < data["last_edit"] or freeze >= data["first_access"])
+    last = {}
+    crowded = 0
+    late = 0
+    for e in sorted(data["trace"], key=lambda r: r["decision_time_ns"]):
+        t = e["decision_time_ns"]
+        late += int(e["event_time_ns"] > t)
+        key = (e["h"], e["session"])
+        if key in last and t - last[key] < 120000000000:
+            crowded += 1
+        else:
+            last[key] = t
 
-    events = [observed[seq] for seq in sorted(observed)]
-    training = score_panel(data, events, "train", data["freeze_time_ns"])
-    if training is None:
-        return dict(outcome, status="training_incomplete")
-    selected = winner(training)
-    outcome.update(selected_strategy=selected, training_net_cents=training[selected][1])
+    overlap = 0
+    ends = {}
+    for e in sorted(data["trace"], key=lambda x: x["decision_time_ns"]):
+        key = (e["h"], e["session"])
+        t = e["decision_time_ns"]
+        overlap += int(key in ends and t < ends[key])
+        ends[key] = t + 900000000000
 
-    test = score_panel(data, events, "test", decision)
-    if test is None:
-        return dict(outcome, status="test_incomplete")
-    test_winner = winner(test)
-    gross, net, qty, leaked, unfilled = test[test_winner]
-    return dict(
-        outcome, status="complete", test_winner=test_winner, test_winner_net_cents=test[test_winner][1],
-        selection_uplift_cents=test[test_winner][1] - net, test_realized_gross_cents=gross,
-        test_realized_net_cents=net, test_unrealized_gross_cents=0, test_unrealized_net_cents=0,
-        test_remaining_risk_cents=0, test_filled_qty=qty, test_leaked_orders=leaked,
-        test_unfilled_orders=unfilled,
-    )
+    tests = data["tests"]
+    adjusted = {}
+    passes = {}
+    for stop in (8, 12):
+        family = [r for r in tests if r["stop"] == stop]
+        raw = {}
+        for r in family:
+            h = r["h"]
+            raw[h] = max(1, 2 * min(r["tails"]))
+            passes[h, stop] = screen(r["sessions"])
+        cap = Fraction(1)
+        for rank, h in reversed(list(enumerate(sorted(raw, key=raw.get), 1))):
+            cap = min(cap, Fraction(raw[h] * len(raw), 2000 * rank))
+            adjusted[h, stop] = rounded(cap, 10000)
+
+    scores = {}
+    for h in {r["h"] for r in tests}:
+        if all(passes.get((h, s), False) for s in (8, 12)):
+            scores[h] = min(r["ci"][0] for r in tests if r["h"] == h)
+    keep = sorted(scores, key=lambda h: (-scores[h], h))[:5]
+    mismatch = int(keep != data["claimed"])
+    return dict(overlap=overlap, freeze_error=leak, late=late, thinned=crowded,
+                bh=[[h, s, adjusted[h, s]] for h, s in sorted(adjusted)],
+                retained=keep, selection_error=mismatch,
+                clean=int(not (leak or late or crowded or mismatch)))

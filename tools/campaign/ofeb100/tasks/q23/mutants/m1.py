@@ -1,63 +1,55 @@
-# violates: opposed_direction_abstention
-WINDOW_NS = 10_000_000_000
-
-
-def assess(payload):
-    cutoff = payload["decision_time_ns"]
-
-    def available(row):
-        return (
-            cutoff - WINDOW_NS <= row["event_time_ns"] <= cutoff
-            and row["recv_time_ns"] <= cutoff
-        )
-
-    snapshot = payload["structure"]
-    low, high = payload["opening_range_ticks"]
-    structure = "unknown"
-    if snapshot is not None and available(snapshot):
-        price = snapshot["price_ticks"]
-        if price >= high + 2:
-            structure = "long"
-        elif price <= low - 2:
-            structure = "short"
-        else:
-            structure = "neutral"
-
-    totals = {"buy": 0, "sell": 0}
-    seen = set()
-    for row in payload["tape"]:
-        if row["event_id"] in seen or not available(row):
+# violates: visible_revision
+def assess(data):
+    start, now = data["start_ns"], data["decision_time_ns"]
+    latest = {}
+    for row in data["events"]:
+        if row["event_time_ns"] > now:
             continue
-        seen.add(row["event_id"])
-        if row["side"] in totals:
-            totals[row["side"]] += row["contracts"]
-    known = totals["buy"] + totals["sell"]
-    delta = totals["buy"] - totals["sell"]
+        key = row["id"]
+        if key not in latest or row["rev"] > latest[key]["rev"]:
+            latest[key] = row
 
-    if known < 20:
-        tape = "unknown"
-    elif delta >= 5:
-        tape = "long"
-    elif delta <= -5:
-        tape = "short"
+    direction = data["direction"]
+    distance = None
+    structure = "missing"
+    known = unknown = volume = 0
+    for row in sorted(latest.values(), key=lambda r: (r["event_time_ns"], r["id"])):
+        time = row["event_time_ns"]
+        offset = direction * (row["price"] - data["level"])
+        if time == start and distance is None:
+            distance = offset
+            structure = "pending" if offset >= 2 else "unbroken"
+        elif structure == "pending" and offset <= -1:
+            structure = "failed"
+        if time > now - 30000000000:
+            volume += row["qty"]
+            known += row["side"] * row["qty"]
+            if row["side"] == 0:
+                unknown += row["qty"]
+
+    if structure == "pending" and now - start >= 60000000000:
+        structure = "accepted"
+    low, high = known - unknown, known + unknown
+    if not volume:
+        tape = "empty"
+    elif low > 0:
+        tape = "buy"
+    elif high < 0:
+        tape = "sell"
+    elif low == high == 0:
+        tape = "flat"
     else:
-        tape = "neutral"
+        tape = "uncertain"
 
-    decision = "abstain"
-    if "unknown" in (structure, tape):
-        reason = "missing_evidence"
-    elif "neutral" in (structure, tape):
-        reason = "neutral_evidence"
-    elif structure != tape:
-        decision, reason = structure, "opposed"
+    if structure == "accepted":
+        if tape not in ("buy", "sell"):
+            finding = "abstain"
+        elif (tape == "buy") == (direction == 1):
+            finding = "agreement"
+        else:
+            finding = "conflict"
     else:
-        decision, reason = structure, "aligned"
-
-    return {
-        "structure": structure,
-        "tape": tape,
-        "known_contracts": known,
-        "delta_contracts": delta,
-        "decision": decision,
-        "reason": reason,
-    }
+        finding = {"missing": "no_attempt", "unbroken": "no_attempt",
+                   "failed": "failed_break", "pending": "wait"}[structure]
+    return dict(distance=distance, structure=structure, bounds=[low, high],
+                tape=tape, finding=finding)

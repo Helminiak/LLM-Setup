@@ -1,0 +1,24 @@
+{
+  "id": "ofeb-q41",
+  "category": "liquidity_formation",
+  "prompt": "[OWNER] Implement a pure Python 3 function `assess(data)`. Return your entire answer\nas one ```python fenced block ending with ```, containing the module and no prose.\nUse only integer arithmetic, no I/O or external state. Standard library only.\nEach input is called twice with fresh copies in one process. Both returns must match.\n\n[OWNER] Input is a dict with integer `decision_time_ns` and list `events`. Each event\nhas integer `event_time_ns`, `recv_time_ns`, positive integer `seq` and string\n`kind`. Times are absolute nanoseconds with event time at or before receipt.\nKeep only receipts at or before decision time. Collapse identical sequence numbers\n(retransmissions differ only in receipt time), then process in increasing sequence\norder regardless of arrival or array order. Use only the suffix beginning at the\nhighest visible RESET, including it. Without a RESET, or if any sequence through\nthe highest visible sequence in this suffix is missing, abstain with GAP.\nA RESET starts an empty epoch at any sequence. No trailing sequence is promised.\n\n[OWNER] The only other kinds are TRADE and BUST. A BUST has integer `target` naming\nan earlier TRADE sequence in this epoch. Remove that observation entirely after\nchecking continuity. Remaining observations are self-contained. Each TRADE has\n`side` (passive BID or ASK), `id` (positive integer passive ID or 0 for unknown),\nand positive integers `before` (displayed lots of that order immediately before\nexecution), `qty` (lots executed, at most before), and nonnegative integer `after`\n(display of that same order at the end of its nonoverlapping observation, zero if\ngone). IDs are scoped by side and epoch. Quotes may change between observations.\nAny surviving unknown ID gives abstention ID. Next, if either side has fewer than\n30 executed lots in total, abstain with THIN, including for an empty epoch.\n\n[OWNER] For each side sum all surviving qty as V and sum per-trade\n`min(qty, max(0, after - (before - qty)))` as R. Include even small orders.\nA side qualifies if at least one individual ID there executed at least 30 lots\nAND at least four times its own maximum before across surviving trades.\nFlag a side only if it qualifies and its R/V exceeds the other side's R/V by\nat least 1/4 (inclusive, compare by exact cross multiplication). Both sides\nmay qualify. Never fall back to a weaker side. With adequate data and no flag\nreturn NONE, including ties.\n\n[OWNER] Return exactly a dict with keys `state`, `reason`, `bid`, `ask`.\nAbstentions have state ABSTAIN, reason GAP, ID or THIN in that precedence,\nand both lists empty. Otherwise state is BID or ASK with reason ASYMMETRY,\nor NONE with reason NO_SIGNAL. Each lowercase side key then contains\n[V, R, qualifying_ID_count] as a list of three integers. A flag reports\nevidence consistent with formation only.",
+  "seed": 0,
+  "max_tokens": 8192,
+  "risk_critical": false,
+  "execution": "repeat",
+  "causality_probe": true,
+  "invariants": [
+    "epoch_integrity",
+    "receipt_cutoff",
+    "restoration_rate",
+    "individual_support"
+  ],
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q41/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

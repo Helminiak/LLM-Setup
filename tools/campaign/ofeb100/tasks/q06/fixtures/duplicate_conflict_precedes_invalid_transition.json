@@ -1,0 +1,120 @@
+{
+  "events": [
+    {
+      "seq": 1,
+      "kind": "quote",
+      "side": "A",
+      "price_tick": 100,
+      "qty": 30,
+      "event_time_ns": 1,
+      "recv_time_ns": 101,
+      "decision_time_ns": 101,
+      "session_id": "session-A"
+    },
+    {
+      "seq": 2,
+      "kind": "quote",
+      "side": "A",
+      "price_tick": 101,
+      "qty": 30,
+      "event_time_ns": 2,
+      "recv_time_ns": 102,
+      "decision_time_ns": 102,
+      "session_id": "session-A"
+    },
+    {
+      "seq": 3,
+      "kind": "quote",
+      "side": "A",
+      "price_tick": 102,
+      "qty": 30,
+      "event_time_ns": 3,
+      "recv_time_ns": 103,
+      "decision_time_ns": 103,
+      "session_id": "session-A"
+    },
+    {
+      "seq": 4,
+      "kind": "quote",
+      "side": "A",
+      "price_tick": 103,
+      "qty": 30,
+      "event_time_ns": 4,
+      "recv_time_ns": 104,
+      "decision_time_ns": 104,
+      "session_id": "session-A"
+    },
+    {
+      "seq": 5,
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 100,
+      "qty": 31,
+      "event_time_ns": 1000000000,
+      "recv_time_ns": 1000000100,
+      "decision_time_ns": 1000000100,
+      "session_id": "session-A",
+      "aggressor": "buy",
+      "aggressor_order_id": 1
+    },
+    {
+      "seq": 6,
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 101,
+      "qty": 30,
+      "event_time_ns": 2000000000,
+      "recv_time_ns": 2000000100,
+      "decision_time_ns": 2000000100,
+      "session_id": "session-A",
+      "aggressor": "buy",
+      "aggressor_order_id": 2
+    },
+    {
+      "seq": 7,
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 102,
+      "qty": 30,
+      "event_time_ns": 3000000000,
+      "recv_time_ns": 3000000100,
+      "decision_time_ns": 3000000100,
+      "session_id": "session-A",
+      "aggressor": "buy",
+      "aggressor_order_id": 2
+    },
+    {
+      "seq": 8,
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 103,
+      "qty": 30,
+      "event_time_ns": 4000000000,
+      "recv_time_ns": 4000000100,
+      "decision_time_ns": 4000000100,
+      "session_id": "session-A",
+      "aggressor": "buy",
+      "aggressor_order_id": 3
+    },
+    {
+      "seq": 5,
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 100,
+      "qty": 32,
+      "event_time_ns": 1000000000,
+      "recv_time_ns": 1000000100,
+      "decision_time_ns": 1000000100,
+      "session_id": "session-A",
+      "aggressor": "buy",
+      "aggressor_order_id": 1
+    }
+  ],
+  "snapshots": [],
+  "side": "A",
+  "start_price_tick": 100,
+  "decision_time_ns": 1000000000000,
+  "min_sweep_levels": 4,
+  "min_sweep_qty": 120,
+  "min_cancel_qty": 5
+}

@@ -1,12 +1,60 @@
-def solve(events, snapshots, decision_time_ns, min_imbalance_qty):
-    # Activity defect: reverses the price-relative initiative rule.
-    es = sorted([e for e in events if e.get("recv_time_ns", 10**30) <= decision_time_ns and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns], key=lambda e: e.get("seq", 0))
-    opened = False; ref = 0; book = {"buy": {}, "sell": {}}; out = []
-    for e in es:
-        if e.get("kind") == "auction_open": opened = True; ref = e.get("reference_tick"); book = {"buy": {}, "sell": {}}
-        elif e.get("kind") == "add" and opened: book[e.get("side")][e.get("price_tick")] = book[e.get("side")].get(e.get("price_tick"), 0) + e.get("qty", 0)
-        elif e.get("kind") == "cancel" and opened: book[e.get("side")][e.get("price_tick")] -= e.get("qty", 0)
-        elif e.get("kind") == "auction_close" and opened:
-            b = sum(book["buy"].values()); s = sum(book["sell"].values()); ini = sum(q for p,q in book["buy"].items() if p < ref) + sum(q for p,q in book["sell"].items() if p > ref); im=abs(b-s)
-            out.append({"buy_qty":b,"sell_qty":s,"matched_qty":e.get("matched_qty"),"balance_ppm":(1000000*min(b,s))//max(b,s) if max(b,s) else 1000000,"imbalance_qty":im,"initiative_qty":ini,"responsive_qty":b+s-ini,"failed":e.get("matched_qty")==0 and im>=min_imbalance_qty}); opened=False
-    return {"status":"complete","reason":"complete","initiative_qty":sum(a["initiative_qty"] for a in out),"responsive_qty":sum(a["responsive_qty"] for a in out),"auctions":out}
+# violates: excursion
+def classify(data):
+    def abstain(reason):
+        return dict(state="abstain", reason=reason, direction=0, tape="unknown")
+
+    prior = data["prior"]
+    if prior is None:
+        return abstain("no_prior")
+    cutoff = data["decision_time_ns"]
+    latest = {}
+    for e in data["events"]:
+        if e["session"] != data["session"]:
+            continue
+        if e["recv_time_ns"] > cutoff or e["event_time_ns"] > cutoff:
+            continue
+        seq, rev = e["seq"], e["revision"]
+        if seq not in latest or rev > latest[seq][0]:
+            latest[seq] = rev, set()
+        if rev == latest[seq][0]:
+            latest[seq][1].add((e["event_time_ns"], e["price"], e["delta"]))
+    if not latest:
+        return abstain("no_data")
+    if any(len(values) > 1 for _, values in latest.values()):
+        return abstain("conflict")
+    if max(latest) != len(latest):
+        return abstain("gap")
+
+    low, high = prior["low"], prior["high"]
+    inside = True
+    direction = total = 0
+    known = True
+    for seq in sorted(latest):
+        time, price, delta = next(iter(latest[seq][1]))
+        if not direction:
+            inside = inside and low <= price <= high
+            if price > high:
+                direction, edge = 1, high
+            elif price <= low - 2:
+                direction, edge = -1, low
+            else:
+                continue
+            start = time
+        if delta is None:
+            known = False
+        else:
+            total += delta * direction
+        if direction * (price - edge) <= -1:
+            state = "failed_auction"
+        elif time - start >= 60000000000:
+            state = "imbalance"
+        else:
+            continue
+        tape = "agree" if total > 0 else "oppose" if total < 0 else "neutral"
+        return dict(state=state, reason="ok", direction=direction,
+                    tape=tape if known else "unknown")
+    if direction:
+        return abstain("pending")
+    if inside and len(latest) >= 2:
+        return dict(state="balance", reason="ok", direction=0, tape="neutral")
+    return abstain("insufficient")

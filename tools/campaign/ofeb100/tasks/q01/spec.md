@@ -12,8 +12,7 @@ Python values (dict with string keys, list, str, int, None). Do not read files o
 access the network, spawn processes, or perform other external I/O. The module runs in an isolated
 Python subprocess. Use pure Python or the following standard-library modules if needed: `bisect`,
 `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator`, `typing`. Use these for ordinary computation. The grader
-disallows reflective interpreter access and attribute-based string formatting. Use f-strings
-if needed.
+checks both calls on fresh copies of each input in one process. Do not use reflection.
 
 [OWNER] Use integer arithmetic throughout. Prices are integer ticks relative to a synthetic
 reference price of 0, quantities are integer contracts, and money is outside this task. Integers can
@@ -84,3 +83,32 @@ grader budget. Each mandatory case compares the full result, including exact Pyt
 The replay cases cover amendments, both sides' price sorting, full and partial executions,
 corrections, duplicate and reordered records, visible gaps, replay and snapshot recovery, receipt
 cutoffs and UTC session boundaries. Case expectations are fixed independently of the reference.
+
+## Provenance
+
+[OWNER] The Q01 row of EVIDENCE-REGISTER.md points to E02, evidence/flow_engine.py
+lines 142–181. Reuse its order ID lookup, replacement of displayed size, removal of the
+old level contribution and deletion of empty levels. This exercise adds explicit order
+queues, execution decrements, point-in-time recovery and probe quantities. Its valid
+input guarantees remove the need for fallback handling of unknown IDs.
+
+[EMPIRICAL] E08, summarized in E01 (evidence/FLOW42-MATRIX.md, line 25), reports both
+aggressor and passive IDs on 73% of TRADE records in a 5.9-hour exporter sample.
+This supports using IDs when available. The capture summary is context only.
+Every synthetic execute names its passive order explicitly.
+
+## Boundaries
+
+[OWNER] The three scored properties are receive_cutoff (inclusive receipt within
+the chosen session), contiguous_replay (snapshot plus unbroken suffix before
+publishing), and displayed_priority (order and quantity ahead under the supplied
+rules). On a visible gap, suppress even a known prefix. On a late recovery,
+retain the gap until recovery is visible. Each invocation starts from its input.
+
+[EXCHANGE] BASELINE.md, Market data, distinguishes individual order updates
+from aggregated depth. No exchange message layout or recovery timing is scored.
+[VENDOR] No commercial detector or vendor feed is an oracle here.
+[HYPOTHESIS] Actual queue priority and fill likelihood cannot be established
+from these IDs. Only the stated synthetic priority convention is graded.
+[OWNER] Aggressor classification, hidden orders, trading decisions, and capital
+controls are outside this reconstruction task.

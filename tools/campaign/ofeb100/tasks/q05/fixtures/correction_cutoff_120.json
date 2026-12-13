@@ -1,0 +1,68 @@
+{
+  "window_start_ns": 1000000000000000000,
+  "window_end_ns": 1000000000000000100,
+  "decision_time_ns": 1000000000000000120,
+  "sessions": [
+    {
+      "session": "s",
+      "open_ns": 999999999999999999,
+      "close_ns": 1000000000000000200
+    }
+  ],
+  "side": "ask",
+  "level_ticks": 9007199254740993,
+  "thresholds": {
+    "min_cycles": 1,
+    "min_refill_qty": 1,
+    "max_refill_ns": 3
+  },
+  "events": [
+    {
+      "session": "s",
+      "kind": "snapshot",
+      "event_time_ns": 1000000000000000000,
+      "recv_time_ns": 1000000000000000000,
+      "through_seq": 0,
+      "orders": {
+        "a": 5
+      }
+    },
+    {
+      "session": "s",
+      "kind": "trade",
+      "event_time_ns": 1000000000000000010,
+      "recv_time_ns": 1000000000000000010,
+      "order_id": "a",
+      "qty": 5,
+      "trade_id": "t10",
+      "price_ticks": 9007199254740993,
+      "aggressor": "buy",
+      "seq": 1
+    },
+    {
+      "session": "s",
+      "kind": "modify",
+      "event_time_ns": 1000000000000000012,
+      "recv_time_ns": 1000000000000000012,
+      "order_id": "a",
+      "qty": 5,
+      "seq": 2
+    },
+    {
+      "session": "s",
+      "kind": "correct",
+      "event_time_ns": 1000000000000000020,
+      "recv_time_ns": 1000000000000000120,
+      "trade_id": "t10",
+      "qty": 4,
+      "seq": 3
+    },
+    {
+      "session": "s",
+      "kind": "seal",
+      "event_time_ns": 1000000000000000100,
+      "recv_time_ns": 1000000000000000100,
+      "through_seq": 3
+    }
+  ]
+}

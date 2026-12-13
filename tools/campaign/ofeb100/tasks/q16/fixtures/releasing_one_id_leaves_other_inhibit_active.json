@@ -1,7 +1,0 @@
-{"decision_time_ns": 100, "mark_tick": 100, "max_size_contracts": 4, "risk_budget_cents": 100000, "commission_cents_per_contract_side": 0, "slippage_ticks": 0, "snapshots": [], "events": [
- {"seq": 1, "event_time_ns": 10, "recv_time_ns": 10, "decision_time_ns": 10, "session_id": "s1", "kind": "campaign_open", "campaign_side": "long", "stop_tick": 99},
- {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "s1", "kind": "entry_fill", "fill_id": "a", "side": "buy", "price_tick": 100, "qty": 2},
- {"seq": 3, "event_time_ns": 30, "recv_time_ns": 30, "decision_time_ns": 30, "session_id": "s1", "kind": "emergency_inhibit", "control_id": "A"},
- {"seq": 4, "event_time_ns": 40, "recv_time_ns": 40, "decision_time_ns": 40, "session_id": "s1", "kind": "emergency_inhibit", "control_id": "B"},
- {"seq": 5, "event_time_ns": 50, "recv_time_ns": 50, "decision_time_ns": 50, "session_id": "s1", "kind": "emergency_release", "control_id": "B"}
-]}

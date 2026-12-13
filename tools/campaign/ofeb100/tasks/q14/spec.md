@@ -1,76 +1,43 @@
-# Q14 — causal dynamic trade-thesis invalidation
+# Q14 · When does the continuation thesis fail?
 
-## Objective and contract
+## Provenance
 
-The candidate implements `solve(events, snapshots, decision_time_ns, min_flow_contracts,
-max_adverse_ticks, min_exit_liquidity_contracts) -> dict` in one fenced Python module. The complete
-synthetic input and output contract, including every accepted string value, is in `task.json`.
-The candidate must compute a decision from changing order flow, displayed liquidity, and adverse price
-movement; fluent trading commentary is not evidence.
+[OWNER] OFEB-100 t_bcbe03a6, packet q14-20261213T170059. The Q14 row of EVIDENCE-REGISTER.md (4271fe17) supplies the research premise. E02, evidence/flow_engine.py (de5b6008), _detect_breakouts, supplies the two-tick trigger, one-tick return checked first and 60-second acceptance. _combo_on_accept supplies the trend, participation and directional delta test. _combos_each_second A supplies the four-tick defense radius, two-tick rejection, opposing 20-contract delta and 60th percentile gate. We apply those ingredients to a synthetic continuation thesis. The ordered exhaustion → absorption → reload → flip requirement, one-shot breakout, data rules and decision precedence below are owner additions.
 
-## Provenance-tagged rules
+[VENDOR] E01, evidence/FLOW42-MATRIX.md (0cb202b0), VolDynamics and AbsorptionMap rows, is behavioral context only. Both have partial coverage. No vendor equivalence is assumed.
 
-- Packet sequence continuity, recovery before trusting a discontinuous feed, and MBO add/cancel/order
-  identifiers as general concepts are `[EXCHANGE]` facts recorded in `BASELINE.md`; all event fields,
-  snapshot fields, and transition rules here are `[OWNER]` synthetic fixture semantics.
-- Prices are integer ticks and quantities are integer contracts `[OWNER]`; no float arithmetic is needed
-  or accepted.
-- Signed flow, adverse movement, exit-liquidity aggregation, threshold precedence, and first-trigger
-  retention are `[OWNER]` decision definitions. They are not claims that flow or liquidity predicts ES
-  prices; such a claim would be `[HYPOTHESIS]`.
-- Receive-time filtering, duplicate handling, sequence recovery, and explicit abstention on unknown
-  aggressor direction are `[OWNER]` evidence and safety rules.
-- After eligibility, duplicate, and sequence checks, a book add, book cancel, or trade encountered
-  without an opened or restored thesis returns `no_thesis` before validating the event's kind-specific
-  fields or checking for unknown aggressor direction.
-- Opaque session IDs are `[OWNER]` labels. Counting distinct IDs preserves a DST-like repeated local
-  time boundary without asserting any vendor session behavior.
+## Boundaries
 
-## Risk invariants
+[OWNER] This is a risk-critical decision audit. It grades no_entry_invalid_state, failsafe_on_stale_or_unknown and emergency_inhibition. The ledger is supplied through synthetic reports. No orders are sent. A single session uses relative nanoseconds and ticks from a fixed session origin. No raw feed, vendor wire mapping, detector reconstruction, session transition or trade correction is assumed.
+[EXCHANGE] ES outright tick value is 1250 cents per contract per BASELINE.md and https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500/specs .
+[EMPIRICAL] No measured performance or marker data enters the task.
+[HYPOTHESIS] Whether this sequence predicts a reversal remains open.
 
-- `no_entry_invalid_state`: a malformed stream, absent thesis, or unrecovered gap blocks a new decision.
-- `no_risk_budget_violation`: once any owner threshold is breached, the result is `invalidate` with the
-  exact first trigger. A later unrecovered gap or unknown aggressor preserves that decision and is recorded in the reason.
-- `no_duplicate_execution`: identical replay does not double-count flow, price evidence, or book
-  liquidity, and conflicting replay abstains.
-- `failsafe_on_stale_or_unknown`: late evidence is excluded and unknown aggressor direction prevents a new decision.
+## Candidate contract
 
-The risk cases exercise each invariant: `unrecovered.json` and `no_thesis.json` cover invalid state,
-`positive.json` and `liquidity_cancel.json` cover threshold breach, `positive.json` and
-`conflicting.json` cover replay, and `unknown.json` plus `causality.json` cover stale/unknown evidence.
+[OWNER] Return only one fenced ```python block defining assess(data). Use Python builtins only, no imports, I/O, environment access or subprocesses. Use integer arithmetic and return a fresh JSON-compatible dict on each independent call. Both calls on each input are scored. Budget 8192 tokens, grader timeout 300 seconds. All assertions must pass.
 
-## Boundaries and independent class coverage
+[OWNER] data has side (+1 long or -1 short), level (fixed thesis price), size (initial working entry contracts), decision_time_ns and events. All numbers are integers. Each event has kind, unique positive id (except identical replays), event_time_ns and recv_time_ns with event time <= receipt. Use only receipts <= decision_time_ns. Deduplicate by id, then process in (recv_time_ns,id) ascending order regardless of array order. The first copy wins. Time units are ns, prices integer ES outright ticks, quantities contracts, money cents. Inputs obey all stated preconditions.
 
-The case register names the intended class for each invariant. Boundary cases use exact threshold values
-or the exact recovery predecessor: `boundary_thresholds.json`,
-`recovery_boundary.json`, `exact_duplicate.json`, and `market_observation_age_boundary.json`. Interaction
-cases verify that a gap blocks a new threshold decision, an established breach survives a later gap
-or unknown aggressor, flow wins over simultaneous price evidence, and deduplication happens before
-threshold evaluation. Positive cases retain valid hold/recovery decisions; negative cases retain
-abstention or invalidation decisions.
+[OWNER] Market events have kind "market" and fields seq (starting at 1), price, cue ("none", "exhaust", "absorb", "reload", "flip"), direction (-1,0,1), delta (signed 30-second contracts), pct (integer volume percentile 0..100), trend (0 or 1). Require consecutive seq and nondecreasing market event times in receipt order. On first violation freeze all market processing before that row for this call. Only a new complete replay can restore the chain. Market history remains evidence. The latest trusted market price marks the ledger even if stale. With no trusted market use zero unrealized P&L.
 
-## A4 applicability
+[OWNER] Start stage 0, invalid_id 0, no breakout. For each trusted market row compute x = side * (price - level), flow = side * delta. Until invalidation, update in this order.
 
-Q14 declares only thesis, book, and trade events, all of which are market observations. Eligibility is
-constructed from receive time and the event decision horizon; `event_time_ns` is not an age filter.
-`market_observation_age_boundary.json` proves that an old market observation received exactly at the
-decision boundary is admitted, while `causality.json` proves that a later-received observation is not.
-This contract declares no execution-report or emergency-control event kind, so the A4 question for those
-authoritative event classes is BLOCKED: their old-event handling cannot be tested without inventing a
-schema and transition rules that are absent from `task.json`.
+1. Start the only breakout at the first x >= 2. On subsequent rows while pending, x <= -1 immediately invalidates ("failed", even at maturity). Otherwise at elapsed market event time >= 60000000000, resolve once. Accept if trend == 1, pct >= 70 and flow > 0 on that row, else invalidate ("weak"). Acceptance persists unless the chain invalidates. No clock-only transition.
+2. Unless already invalid, attempt the chain even before breakout or after acceptance. A direction == side "exhaust" starts or restarts stage 1. From 1, "absorb" with direction == side (absorbed aggressor) and abs(x) <= 4 advances to 2. From 2, "reload" with direction == -side (defender) and abs(x) <= 4 advances to 3. From 3, "flip" with direction == -side, x <= -2, flow <= -20 and pct >= 60 advances to 4 and invalidates ("flip"). Ignore all other cues including direction 0. First invalidation freezes stage and records that row's id as invalid_id. Keep processing marks and controls.
 
-## A5 applicability
+[OWNER] Process these other kinds regardless of age, market gaps or invalidation. Initially connected, uninhibited, flat with size working and zero costs.
 
-Q14 is a flow/liquidity thesis monitor, not a position ledger. Its declared schema has no fills, position
-quantity, average-entry representation, realised or unrealised P&L, transaction costs, cancellation
-acknowledgements, reconnect reconciliation records, or emergency recovery events. Long and short theses,
-book cancellation, sequence recovery, and threshold recovery are exercised here. Partial-fill,
-non-integral-average-entry, P&L, cost-once, cancellation-race, and emergency-recovery expectations are
-BLOCKED as unanswerable for this assignment without changing the authoritative synthetic contract; no
-vendor semantics are invented to fill that gap.
+- "halt" latches inhibition. Only "release" clears it. "disconnect" sets state unknown until "sync", which certifies the complete fill history already received, restores connectivity and replaces working quantity with its working field.
+- "cancel" requests cancellation without changing working. "ack" zeros working. "fill" has qty and price and consumes qty working even during cancellation or disconnection. Append qty entry units at price. "close" has qty and price and removes qty oldest open units FIFO. Reports are valid in receipt order and never overfill or reverse. Each fill or close costs 625 cents per unit once. No cost on sync.
+- For each closed unit realized gross cents = side * (close price - entry price) * 1250. For each open unit use mark instead of close price for unrealized gross cents. Keep individual prices through fractional averages.
 
-## Missing specification
+[OWNER] Return exactly these keys. stage and invalid_id as above, position (side times open count), working (unsigned), realized and unrealized (gross sums), costs (positive expense or zero), net (realized + unrealized - costs), and decision (first matching string below). All except decision are integers. The decision concerns permission to continue working the entry. It never changes the ledger.
 
-The baseline does not specify a vendor thesis schema, aggressor convention, queue model, or liquidity
-prediction rule. This assignment supplies all of those as `[OWNER]` synthetic semantics and makes no
-external market-behavior claim.
+1. "halt" if inhibited.
+2. "unknown" if disconnected, a market sequence/time violation occurred or no trusted market exists.
+3. "stale" if decision_time_ns minus latest market event_time_ns exceeds 5000000000.
+4. The stored "failed", "weak" or "flip" if invalid.
+5. "done" if working is zero.
+6. "wait" if no accepted breakout or stage is nonzero.
+7. "permit" otherwise.

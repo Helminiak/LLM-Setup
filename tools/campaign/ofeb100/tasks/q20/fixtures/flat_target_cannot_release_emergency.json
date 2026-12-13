@@ -1,0 +1,15 @@
+{
+  "decision_time_ns": 1000,
+  "max_position_contracts": 3,
+  "risk_budget_cents": 100000,
+  "tick_value_cents": 100,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "max_event_age_ns": 1000,
+  "events": [
+    {"seq": 1, "event_time_ns": 1, "recv_time_ns": 1, "decision_time_ns": 1, "session_id": "S", "kind": "control", "action": "emergency_stop"},
+    {"seq": 2, "event_time_ns": 2, "recv_time_ns": 2, "decision_time_ns": 2, "session_id": "S", "kind": "signal", "signal_id": "S2", "order_id": "O1", "target_position_contracts": 0, "stop_tick": 100},
+    {"seq": 3, "event_time_ns": 3, "recv_time_ns": 3, "decision_time_ns": 3, "session_id": "S", "kind": "heartbeat"}
+  ],
+  "snapshots": []
+}

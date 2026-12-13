@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "kind": "order",
+      "recv_time_ns": 5,
+      "event_time_ns": 1,
+      "seq": 1,
+      "id": 1,
+      "c": 0,
+      "qty": 2,
+      "price": 100
+    },
+    {
+      "kind": "fill",
+      "recv_time_ns": 10,
+      "event_time_ns": 1,
+      "seq": 2,
+      "id": 1,
+      "qty": 1,
+      "price": 100
+    },
+    {
+      "kind": "order",
+      "recv_time_ns": 15,
+      "event_time_ns": 1,
+      "seq": 3,
+      "id": 3,
+      "c": 1,
+      "qty": 1,
+      "price": 106
+    },
+    {
+      "kind": "fill",
+      "recv_time_ns": 20,
+      "event_time_ns": 1,
+      "seq": 4,
+      "id": 3,
+      "qty": 1,
+      "price": 105
+    },
+    {
+      "kind": "mark",
+      "recv_time_ns": 99,
+      "event_time_ns": 95,
+      "price": 102
+    }
+  ],
+  "decision_time_ns": 100,
+  "target": 0,
+  "add": 1,
+  "cap": 4,
+  "budget": 100000,
+  "stops": [
+    100,
+    108
+  ]
+}

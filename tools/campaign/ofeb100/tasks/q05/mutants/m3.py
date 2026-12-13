@@ -1,3 +1,4 @@
+# violates: uncertainty_precedence
 # Resolve competing evidence with native-first precedence.
 """Exact replay for the synthetic iceberg evidence contract."""
 

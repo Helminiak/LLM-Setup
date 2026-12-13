@@ -45,3 +45,38 @@
 [HYPOTHESIS] The predictive value of these patterns in ES is unvalidated and outside grading.
 
 [OWNER] This non-risk-critical code assignment has an 8192-token completion budget and a 300-second grader budget. The hidden cases compare the complete result with fixed integer expectations.
+
+
+## Provenance
+
+[OWNER] This is an in-place correction of q05, card `t_30b262ad`, preserving the original replay and classification contract and all 17 original expected results. It builds on register E02, E08 and E09, with E01 as the comparison artifact. The audited missing test paths are now exercised in 71 fixed cases, including foreign-session records, reversed watermarks and session-open boundaries; no live data or marker corpus is used. Earlier work is reused from packet q05-20261213T140102 after reading its checkpoint; this revision adds 12 cases and seven targeted mutants to that 59-case correction.
+
+[OWNER] Reused directly: the ingredients of passive-order identity, displayed depth and accumulated executions. Local `evidence/flow_engine.py`, `on_mbo` (lines 155–182), passive-ID tracking in `on_trade` (lines 213–232), and `ice_top` (lines 296–299) document that engineering. The synthetic certified window, correction normalization, next-mutation cycle accounting and attribution bounds are owner additions; this assignment does not copy the engine's detector.
+
+[VENDOR] E09 names TTW IcebergDetector as a behavioral reference. E01's supplied artifact `evidence/FLOW42-MATRIX.md` (line 20) records our proxy using executed >= 4 times displayed maximum and >= 30 lots, and mentions a vendor minimum-duration default. These are evidence of the existing comparison/proxy, not a vendor signal trace or a mathematical truth about origin. q05 deliberately derives compatible structure from MBO rather than applying that threshold: none of those constants is a scored gate. It makes no claim of behavioral equivalence or superiority to TTW or Flow42.
+
+[EMPIRICAL] E08 and `evidence/FLOW42-MATRIX.md` (line 25) report 73 percent of trade records having both aggressor and passive IDs in the recorded exporter sample. This motivates explicit missing-ID abstention; the synthetic tests neither reproduce that measurement nor calibrate on it.
+
+## Boundaries
+
+[OWNER] Every input field, synthetic event kind, sequence certificate, timestamp convention, threshold, label, reason, and interval in this task is owner-defined. The fixtures are synthetic and consume neither discovery nor holdout markers. Inputs obey the schema, nonnegative correction quantities, valid correction references and monotonic source times stated above; invalid display operations and incomplete certified ranges are deliberately admitted for abstention tests. Sequence completeness does not establish authenticity of real feed certificates.
+
+[EXCHANGE] No exchange wire layout, refresh semantics or order-type flag is assumed. Prices use integer ticks only; the task performs no monetary or exchange-contract conversion.
+
+[VENDOR] Real vendor order-ID normalization, native reserve refresh semantics, synthetic parent linkage and duration settings are outside the scored API. A compatible label does not verify native or synthetic iceberg origin.
+
+[EMPIRICAL] No performance estimate, confidence level, calibrated probability or vendor comparison is inferred from the fixtures. The integer interval [0, credited total] is an attribution bound for observed credits only. The empty certified tape yields zero metrics, [0, 0] and NO_PATTERN/below_thresholds; it does not prove hidden reserve is absent.
+
+[HYPOTHESIS] Iceberg origin and predictive trading value remain unresolved by this interface. Neither is graded as established fact.
+
+## Grading and invariants
+
+[OWNER] `infer` is called twice with independently decoded copies of each case in the same candidate process. Both results, including the second, are compared. Results must be independent of previous calls. An exception, exit during import or either call, timeout or missing result rejects the submission; candidate output cannot substitute for a grade. The subprocess guard is not a claim of operating-system sandbox qualification.
+
+[OWNER] The non-capital-critical invariants are `causal_evidence` (receive cutoff and session bounds), `sequence_integrity` (certified complete deduplicated window), `display_replay` (valid live-ID transitions), `replenishment_accounting` (one next-mutation opportunity and exact capped credits), `conjunctive_thresholds` (both independent inclusive gates), and `uncertainty_precedence` (specified abstention order and zero attribution lower bound). Cases identify relevant invariants and boundary cases. Independent acceptance/challenge remains a separate review step; author mutants do not establish independent acceptance.
+
+## Correction record
+
+[OWNER] Relative to the main-checkout 17-case q05: replay equations, the reference implementation, API, strings, thresholds and all original expectations remain unchanged. Added 54 fixed cases, a separately structured alternative implementation, six tagged non-capital invariants and 31 tagged mutants. The grader now calls each input twice in one process, snapshots and checks both returns, and emits the trusted ofeb-grade/1 envelope. Candidate exits cannot replace a completed comparison plan. Added the mandatory provenance and boundaries above. No shared source is edited.
+
+[OWNER] The last card audit specifically asks for independent threshold gates, session filtering, invalid operations, opportunity accounting, unknown-direction precedence, reversed watermarks and inclusive session open. Cases and MUTATION-COVERAGE.json identify the targeted counterexamples. Foreign-session records are irrelevant input noise; only the selected session is replayed. Marker and increment filtering must occur before interpreting their contents. All 17 original cases are retained even where a newly added case targets the same rule more narrowly.

@@ -1,3 +1,4 @@
+# violates: displayed_priority
 # [OWNER] Defect under test. Treat every amendment as a cancel-replace.
 def unavailable(status, next_seq=None):
     return {

@@ -1,0 +1,74 @@
+{
+  "trials": [
+    {
+      "side": 1,
+      "limit": 0,
+      "size": 3,
+      "ahead": 2,
+      "live_ns": 10,
+      "cancel_ns": 20,
+      "end_ns": 40,
+      "stop": 8,
+      "decision_time_ns": 40,
+      "last_seq": 4,
+      "events": [
+        {
+          "kind": "sweep",
+          "event_time_ns": 10,
+          "recv_time_ns": 10,
+          "rev": 0,
+          "aggressor": -1,
+          "prints": [
+            [
+              0,
+              1
+            ]
+          ],
+          "seq": 1
+        },
+        {
+          "kind": "sweep",
+          "event_time_ns": 19,
+          "recv_time_ns": 19,
+          "rev": 0,
+          "aggressor": -1,
+          "prints": [
+            [
+              -1,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "seq": 2
+        },
+        {
+          "kind": "range",
+          "event_time_ns": 20,
+          "recv_time_ns": 20,
+          "rev": 0,
+          "low": -7,
+          "high": 8,
+          "close": 2,
+          "seq": 3
+        },
+        {
+          "kind": "range",
+          "event_time_ns": 40,
+          "recv_time_ns": 40,
+          "rev": 0,
+          "low": -9,
+          "high": 0,
+          "close": -1,
+          "seq": 4
+        }
+      ]
+    }
+  ]
+}

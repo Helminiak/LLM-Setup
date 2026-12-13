@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "seq": 1,
+      "kind": "quote",
+      "side": "A",
+      "price_tick": 100,
+      "qty": 10,
+      "event_time_ns": 1,
+      "recv_time_ns": 101,
+      "decision_time_ns": 101,
+      "session_id": "session-A"
+    },
+    {
+      "seq": 3,
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 100,
+      "qty": 31,
+      "event_time_ns": 3,
+      "recv_time_ns": 103,
+      "decision_time_ns": 103,
+      "session_id": "session-A",
+      "aggressor": "buy",
+      "aggressor_order_id": 1
+    }
+  ],
+  "snapshots": [],
+  "side": "A",
+  "start_price_tick": 100,
+  "decision_time_ns": 1000000000000,
+  "min_sweep_levels": 4,
+  "min_sweep_qty": 120,
+  "min_cancel_qty": 5
+}

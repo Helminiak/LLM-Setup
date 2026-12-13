@@ -1,5 +1,5 @@
 # violates: no_unintended_reversal
-"""Allow a reduction based on the new quantity alone, ignoring same-side leaves."""
+"""Recover the authoritative order ledger and evaluate one candidate intent."""
 
 
 def visible(record, decision):
@@ -11,7 +11,20 @@ def conflict(copies):
     return any(payload != payloads[0] for payload in payloads[1:])
 
 
+def account(book, position, side, qty, ticks):
+    value = ticks * 1250
+    book["cost_cents"] += qty * 625
+    avg = book["average_cents"]
+    if position * side >= 0:
+        book["average_cents"] = (abs(position) * avg + qty * value) // (abs(position) + qty)
+    else:
+        book["realised_cents"] += side * qty * (avg - value)
+        if qty == abs(position):
+            book["average_cents"] = 0
+
+
 def replay(snapshot, deltas):
+    book = dict(average_cents=0, realised_cents=0, cost_cents=0)
     position = snapshot["position_qty"]
     orders = {order["order_id"]: dict(order) for order in snapshot["orders"]}
     used = set(snapshot["used_intent_ids"])
@@ -26,6 +39,8 @@ def replay(snapshot, deltas):
         if kind == "fill":
             key = delta["exec_id"]
             identity = order_id, delta["qty"]
+            if "price_ticks" in delta:
+                identity += (delta["price_ticks"],)
             if key in executions:
                 if executions[key] != identity:
                     return None
@@ -55,13 +70,15 @@ def replay(snapshot, deltas):
             order["leaves_qty"] = delta["leaves_qty"]
         elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
             executions[key] = identity
+            if "price_ticks" in delta:
+                account(book, position, order["side"], delta["qty"], delta["price_ticks"])
             position += order["side"] * delta["qty"]
             order["leaves_qty"] -= delta["qty"]
             if not order["leaves_qty"]:
                 del orders[order_id]
         else:
             return None
-    return position, orders, used
+    return position, orders, used, book
 
 
 def reconstruct(data):
@@ -106,6 +123,9 @@ def reconstruct(data):
 
 
 def admit(data, position, orders, used, leaves):
+    controls = [c for c in data.get("controls", []) if visible(c, data["decision_time_ns"])]
+    if controls and max(controls, key=lambda c: c["serial"])["kind"] == "halt":
+        return "inhibited"
     if any(order["phase"] == "pending_ack" for order in orders.values()):
         return "pending_ack"
     intent = data["intent"]
@@ -132,16 +152,24 @@ def reconcile(data):
     result = dict.fromkeys(
         ("position_qty", "position_adjustment_qty", "buy_leaves_qty", "sell_leaves_qty")
     )
+    if "mark_ticks" in data:
+        result["accounting"] = None
     if state is None:
         return dict(result, action="hold", reason=reason, send_qty=0)
 
-    position, orders, used = state
+    position, orders, used, book = state
     leaves = {1: 0, -1: 0}
     for order in orders.values():
         leaves[order["side"]] += order["leaves_qty"]
     reason = admit(data, position, orders, used, leaves)
     approved = reason == "approved"
+    if "mark_ticks" in data:
+        book["risk_cents"] = abs(position) * 1250
+        book["unrealised_cents"] = position * (data["mark_ticks"] * 1250 - book["average_cents"])
+        book["gross_cents"] = book["realised_cents"] + book["unrealised_cents"]
+        book["net_cents"] = book["gross_cents"] - book["cost_cents"]
     return dict(
+        **({"accounting": book} if "mark_ticks" in data else {}),
         action="send" if approved else "hold", reason=reason,
         position_qty=position, position_adjustment_qty=position - data["local_position_qty"],
         buy_leaves_qty=leaves[1], sell_leaves_qty=leaves[-1],

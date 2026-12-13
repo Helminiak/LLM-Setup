@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "kind": "mark",
+      "recv_time_ns": 99,
+      "event_time_ns": 95,
+      "price": 102
+    },
+    {
+      "kind": "release",
+      "recv_time_ns": 90,
+      "event_time_ns": 1
+    },
+    {
+      "kind": "halt",
+      "recv_time_ns": 90,
+      "event_time_ns": 1
+    }
+  ],
+  "decision_time_ns": 100,
+  "target": 0,
+  "add": 1,
+  "cap": 6,
+  "budget": 100000,
+  "stops": [
+    100,
+    108
+  ]
+}

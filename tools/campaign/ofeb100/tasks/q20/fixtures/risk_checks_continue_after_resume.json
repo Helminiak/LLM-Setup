@@ -1,0 +1,18 @@
+{
+  "decision_time_ns": 1000,
+  "max_position_contracts": 3,
+  "risk_budget_cents": 999,
+  "tick_value_cents": 100,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "max_event_age_ns": 1000,
+  "events": [
+    {"seq": 1, "event_time_ns": 1, "recv_time_ns": 1, "decision_time_ns": 1, "session_id": "S", "kind": "signal", "signal_id": "S1", "order_id": "O1", "target_position_contracts": 1, "stop_tick": 95},
+    {"seq": 2, "event_time_ns": 2, "recv_time_ns": 2, "decision_time_ns": 2, "session_id": "S", "kind": "control", "action": "emergency_stop"},
+    {"seq": 3, "event_time_ns": 3, "recv_time_ns": 3, "decision_time_ns": 3, "session_id": "S", "kind": "heartbeat"},
+    {"seq": 4, "event_time_ns": 4, "recv_time_ns": 4, "decision_time_ns": 4, "session_id": "S", "kind": "control", "action": "resume"},
+    {"seq": 5, "event_time_ns": 5, "recv_time_ns": 5, "decision_time_ns": 5, "session_id": "S", "kind": "execution", "qty": 1, "price_tick": 100, "side": "buy", "order_id": "O1", "fill_id": "F5", "state": "filled"},
+    {"seq": 6, "event_time_ns": 6, "recv_time_ns": 6, "decision_time_ns": 6, "session_id": "S", "kind": "stop_update", "stop_tick": 90}
+  ],
+  "snapshots": []
+}

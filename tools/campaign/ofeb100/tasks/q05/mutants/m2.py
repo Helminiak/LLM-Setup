@@ -1,3 +1,4 @@
+# violates: replenishment_accounting
 # Treat a new order after one maker depletes as refill even when the price remains displayed.
 """Exact replay for the synthetic iceberg evidence contract."""
 

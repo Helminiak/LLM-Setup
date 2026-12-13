@@ -1,3 +1,4 @@
+# violates: receive_cutoff
 # [OWNER] Defect under test. Use source time as the eligibility gate.
 def unavailable(status, next_seq=None):
     return {

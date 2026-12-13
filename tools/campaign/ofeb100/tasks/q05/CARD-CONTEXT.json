@@ -1,0 +1,85 @@
+{
+  "task": {
+    "id": "t_30b262ad",
+    "title": "q05 iceberg inference with uncertainty",
+    "body": "Assignment q05. Stage ?. Domain: iceberg inference with uncertainty.\n\nAuthor: macbook_air_codex\nState at import: PROVISIONALLY_ACCEPTED\n"
+  },
+  "reviews": [
+    {
+      "author": "hermes-supervisor",
+      "body": "Validated at import; independent review pending. Not accepted."
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Independent quantitative audit: DEFECTIVE \u2014 Hand arithmetic matches the reference on every case checked, but several stated rules are never exercised: in-memory variants of the reference that break them still pass all 17 cases, including one that ignores the cycle threshold and one that ignores the credited-quantity threshold.\n\nDefects: Conjunctive qualification gate unexercised: dropping either min_cycles or min_refill_qty passes all cases; 'Cancellation never opens an opportunity' unexercised, as is cancel consuming a pending one; the remaining_depth_and_cancel rule text claims cancel coverage; Non-target trades and corrections not consuming an opportunity, and a consuming hit opening a new one, are unexercised; Display-replay invalidity for add/modify/cancel (reused ID, unseen or canceled modify, zero-qty cancel) is unexercised; only trade underflow is tested; Abstention precedence untested for missing_snapshot vs unsealed_window and unknown_aggressor vs missing_maker_id; No increment is stamped at window start or end, so inclusive source-window edges are unexercised; spec.md lacks the Provenance and Boundaries sections the evidence register requires, and does not record the choice not to apply the vendor iceberg threshold (E09)"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "CHANGES REQUESTED: audit returned DEFECTIVE; returning to rework so it is not re-audited in a loop"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=claude outcome=rejected"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Dispatched to 5090fe (pid 3007752, packet /home/joe/.local/state/ofeb100/packets/q05-20261213T134107)."
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=5090fe outcome=review"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Independent quantitative audit: DEFECTIVE \u2014 Hand arithmetic matches the reference on the checked cases, but several normative rules, including the two-part qualification gate and abstention precedence, are never exercised: ten wrong variants of the reference pass all 17 cases. spec.md also lacks the Provenance and Boundaries sections that the evidence register requires.\n\nDefects: No case separates min_cycles from min_refill_qty: AND-to-OR, ignoring the quantity gate, and ignoring the cycle gate all pass; No case has a cancel consume a pending opportunity; No case has a non-depleting attributed hit consume a pending opportunity; No case shows an ignored, opposite-side, off-price or busted trade leaving a pending opportunity open; No case exercises unknown_aggressor precedence over missing_maker_id; No case covers adding a seen ID, modifying a canceled ID, or canceling a zero-depth ID; spec.md has no Provenance section (E02, E08, E09) and does not record the choice to derive from MBO instead of the E09 vendor threshold, which register section 3 requires for Q05; spec.md has no Boundaries section, required by register binding rule 3"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "CHANGES REQUESTED: audit returned DEFECTIVE; returning to rework so it is not re-audited in a loop"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=claude outcome=rejected"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Independent quantitative audit: DEFECTIVE \u2014 Hand arithmetic matches the reference on the checked cases, but several normative rules, including the two-part qualification gate and abstention precedence, are never exercised: ten wrong variants of the reference pass all 17 cases. spec.md also lacks the Provenance and Boundaries sections that the evidence register requires.\n\nDefects: No case separates min_cycles from min_refill_qty: AND-to-OR, ignoring the quantity gate, and ignoring the cycle gate all pass; No case has a cancel consume a pending opportunity; No case has a non-depleting attributed hit consume a pending opportunity; No case shows an ignored, opposite-side, off-price or busted trade leaving a pending opportunity open; No case exercises unknown_aggressor precedence over missing_maker_id; No case covers adding a seen ID, modifying a canceled ID, or canceling a zero-depth ID; spec.md has no Provenance section (E02, E08, E09) and does not record the choice to derive from MBO instead of the E09 vendor threshold, which register section 3 requires for Q05; spec.md has no Boundaries section, required by register binding rule 3"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=claude outcome=rejected"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Independent quantitative audit: DEFECTIVE \u2014 Hand arithmetic matches the reference on the checked cases, but several normative rules, including the two-part qualification gate and abstention precedence, are never exercised: ten wrong variants of the reference pass all 17 cases. spec.md also lacks the Provenance and Boundaries sections that the evidence register requires.\n\nDefects: No case separates min_cycles from min_refill_qty: AND-to-OR, ignoring the quantity gate, and ignoring the cycle gate all pass; No case has a cancel consume a pending opportunity; No case has a non-depleting attributed hit consume a pending opportunity; No case shows an ignored, opposite-side, off-price or busted trade leaving a pending opportunity open; No case exercises unknown_aggressor precedence over missing_maker_id; No case covers adding a seen ID, modifying a canceled ID, or canceling a zero-depth ID; spec.md has no Provenance section (E02, E08, E09) and does not record the choice to derive from MBO instead of the E09 vendor threshold, which register section 3 requires for Q05; spec.md has no Boundaries section, required by register binding rule 3"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=claude outcome=rejected"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Dispatched to 5090fe (pid 3044209, packet /home/joe/.local/state/ofeb100/packets/q05-20261213T140102)."
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=5090fe outcome=review"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Independent quantitative audit: DEFECTIVE \u2014 Hand arithmetic matches the reference on every case checked, including the exact-lag and exclusive-close boundaries, but several normative spec rules are exercised by no case: reference variants that break them still pass all 17 cases.\n\nDefects: Family threshold conjunction untested: AND->OR, ignoring min_cycles, or ignoring min_refill_qty all pass (no case has one threshold met and the other not); Session filtering of events untested: no fixture mixes sessions; Invalid operations untested: reused add ID, cancel of a zero-quantity order, modify of a canceled ID (only trade underflow is covered); Opportunity rules untested: cancel never opens one, cancel consumes one, non-effective trades do not consume one; Abstention precedence unknown_aggressor over missing_maker_id untested; Seal watermark below snapshot watermark and session open bound untested"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "CHANGES REQUESTED: audit returned DEFECTIVE; returning to rework so it is not re-audited in a loop"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "executor=claude outcome=rejected"
+    },
+    {
+      "author": "hermes-supervisor",
+      "body": "Dispatched to 5090fe (pid 3078435, packet /home/joe/.local/state/ofeb100/packets/q05-20261213T142101)."
+    }
+  ]
+}

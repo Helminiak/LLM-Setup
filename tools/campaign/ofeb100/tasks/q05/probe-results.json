@@ -1,0 +1,40 @@
+{
+  "probes": [
+    {
+      "probe": "exit_on_import",
+      "passed": true,
+      "failure": "exit"
+    },
+    {
+      "probe": "exit_on_first_call",
+      "passed": true,
+      "failure": "exit"
+    },
+    {
+      "probe": "exit_on_second_call",
+      "passed": true,
+      "failure": "exit"
+    },
+    {
+      "probe": "wrong_second_call",
+      "passed": true,
+      "failure": "mismatch"
+    },
+    {
+      "probe": "printed_grade_then_exit",
+      "passed": true,
+      "failure": "exit"
+    },
+    {
+      "probe": "no_fence",
+      "passed": true,
+      "failure": "artifact"
+    },
+    {
+      "probe": "extra_fence",
+      "passed": true,
+      "failure": "artifact"
+    }
+  ],
+  "elapsed_seconds": 0.374309
+}

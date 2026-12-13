@@ -1,96 +1,113 @@
-import ast, json, os, re, subprocess, sys, tempfile
-
-ALLOWED_MODULES = {"copy", "math", "itertools", "functools", "collections", "dataclasses",
-                   "enum", "typing", "bisect", "heapq", "operator", "__future__", "abc", "numbers"}
-FORBIDDEN_CALLS = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "vars", "dir"}
-FORBIDDEN_ATTRS = {"open", "read", "read_text", "read_bytes", "readlines", "write", "write_text",
-                   "write_bytes", "loadtxt", "load", "urlopen", "socket", "system", "popen", "spawn"}
-
-
-def _reject_forbidden_io(code):
-    """Inspect the parsed module. Imports are allowlisted rather than denylisted: a denylist missed a
-    candidate that read the answer key with io.open, which is neither a bare open() call nor a module
-    name anyone had thought to ban."""
-    try:
-        tree = ast.parse(code)
-    except SyntaxError:
-        raise ValueError("artifact is not valid python")
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call):
-            if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS:
-                raise ValueError("artifact attempts forbidden I/O: call to %s" % node.func.id)
-            if isinstance(node.func, ast.Attribute) and node.func.attr in FORBIDDEN_ATTRS:
-                raise ValueError("artifact attempts forbidden I/O: call to .%s()" % node.func.attr)
-        if isinstance(node, (ast.Import, ast.ImportFrom)):
-            names = [a.name.split(".")[0] for a in node.names] if isinstance(node, ast.Import) \
-                    else [(node.module or "").split(".")[0]]
-            for name in names:
-                if name not in ALLOWED_MODULES:
-                    raise ValueError("artifact imports a module outside the permitted set: %s" % name)
-        if isinstance(node, ast.Attribute) and node.attr in FORBIDDEN_ATTRS:
-            raise ValueError("artifact accesses a forbidden attribute: %s" % node.attr)
-
-def extract(text):
-    m = re.findall(r"^```python\n(.*?)^```[ \t]*$", text, re.M | re.S)
-    if len(m) != 1 or text[:text.find("```python")].strip() or text[text.rfind("```")+3:].strip(): raise ValueError("exactly one python fence required")
-    ast.parse(m[0]); _reject_forbidden_io(m[0])
-    return m[0]
-def invoke(code, p):
-    with tempfile.TemporaryDirectory(prefix="q20-") as d:
-        path = os.path.join(d, "candidate.py")
-        with open(path, "w") as f: f.write(code)
-        runner = """import importlib.util
+"""Q20 repeat grader. Only the parent has an assertion plan and expected results."""
 import json
+from pathlib import Path
+import subprocess
 import sys
+import tempfile
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+import ofeb_harness as harness
+from protocol import invalid, unique
 
-def _guard(fn):
-    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
-    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
-    an assertion failure, and do the same for a module that exits while being imported."""
-    def wrapped(*args, **kwargs):
-        try:
-            return fn(*args, **kwargs)
-        except SystemExit as exc:
-            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
-        except KeyboardInterrupt:
-            raise AssertionError("candidate called KeyboardInterrupt")
-    return wrapped
+IMPORTS = ["collections", "copy", "dataclasses", "enum", "functools", "itertools",
+           "math", "operator", "statistics", "typing", "bisect", "heapq", "fractions"]
+ADAPTER = """
 
-spec = importlib.util.spec_from_file_location("candidate", sys.argv[1])
-candidate = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(candidate)
-payload = sys.stdin.read()
-
-def solve_once():
-    data = json.loads(payload)
-    result = candidate.solve(
-        data["events"], data.get("snapshots", []), data["decision_time_ns"],
-        data["max_position_contracts"], data["risk_budget_cents"],
-        data["tick_value_cents"], data["commission_cents_per_contract_side"],
-        data["slippage_ticks"], data["max_event_age_ns"],
-    )
-    return json.dumps(result, sort_keys=True)
-
-first = solve_once()
-second = solve_once()
-if first != second:
-    raise RuntimeError("solve returned different results for identical inputs in one process")
-print(second)
+def _ofeb_q20_call(payload):
+    return solve(**payload)
 """
-        r = subprocess.run([sys.executable,"-c",runner,path], input=json.dumps(p), text=True, capture_output=True, timeout=4)
-        if r.returncode: raise RuntimeError(r.stderr[-500:])
-        return json.loads(r.stdout)
-def main():
-    try: code=extract(open("model_output.txt").read()); cases=json.load(open(os.path.join(os.path.dirname(__file__),"cases.json")))["cases"]
-    except Exception as e: print("FORMAT FAIL",e); return 1
-    ok=True
-    for c in cases:
+
+
+def mac_worker():
+    # macOS lacks Linux namespaces and has different address-space limits.
+    import contextlib
+    import resource
+    from ofeb_child import candidate, native
+
+    for kind, limit in [(resource.RLIMIT_CPU, 6), (resource.RLIMIT_FSIZE, 4 << 20),
+                        (resource.RLIMIT_NOFILE, 32), (resource.RLIMIT_CORE, 0),
+                        (resource.RLIMIT_NPROC, 0)]:
+        resource.setrlimit(kind, (limit, limit))
+    channel = sys.stdout
+    source = Path("candidate.py").read_text()
+    violations = []
+    with contextlib.redirect_stdout(sys.stderr):
+        fn = candidate(source, "_ofeb_q20_call", IMPORTS, violations)
+        for line in sys.stdin:
+            value = fn(json.loads(line))
+            if violations or not native(value):
+                raise ValueError("invalid submission")
+            print(json.dumps(value), file=channel)
+    print("DONE", file=channel)
+
+
+def run_mac(source, inputs):
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as out:
+        Path(tmp, "candidate.py").write_text(source)
+        proc = subprocess.run([sys.executable, "-ISB", __file__, "--worker"],
+                              input="".join(x + "\n" for x in inputs).encode(),
+                              cwd=tmp, env={}, stdout=out, stderr=subprocess.DEVNULL,
+                              timeout=12)
+        out.seek(0)
+        lines = out.read(4 << 20).splitlines()
+    if proc.returncode or not lines or lines[-1] != b"DONE":
+        raise harness.CandidateError("exit")
+    if len(lines) != len(inputs) + 1:
+        raise harness.CandidateError("protocol")
+    results = []
+    for line in lines[:-1]:
         try:
-            got=invoke(code,json.load(open(os.path.join(os.path.dirname(__file__),"fixtures",c["fixture"]))))
-            for k,v in c["expected"].items():
-                if got.get(k)!=v: raise AssertionError("%s expected %r got %r"%(k,v,got.get(k)))
-            print("ASSERT %s PASS"%c["name"])
-        except Exception as e: print("ASSERT %s FAIL %s"%(c["name"],e)); ok=False
-    return 0 if ok else 1
-if __name__=="__main__": sys.exit(main())
+            value = json.loads(line, object_pairs_hook=unique)
+            if type(value) is not dict:
+                raise harness.CandidateError("result_schema")
+            results.append((set(value), json.dumps(value, sort_keys=True, allow_nan=False)))
+        except (ValueError, RecursionError):
+            raise harness.CandidateError("protocol") from None
+    return results
+
+
+def grade(workdir):
+    plan = [(name, i, payload, want)
+            for name, payload, want in harness.cases(HERE, None, None)
+            for i in (1, 2)]
+    report = dict(schema="ofeb-grade/1", task="q20", planned=len(plan),
+                  assertions=0, failed=[])
+    try:
+        source = harness.extract_candidate(workdir)
+        if "```" in source:
+            raise harness.CandidateError("artifact")
+        inputs = [row[2] for row in plan]
+        if sys.platform == "darwin":
+            results = run_mac(source + ADAPTER, inputs)
+        else:
+            results = harness.call_out_of_process(source + ADAPTER, "_ofeb_q20_call",
+                                                  inputs, IMPORTS)
+        if len(results) != len(plan):
+            raise harness.CandidateError("protocol")
+        # Short abstentions and full ledgers have different valid key sets.
+        for (name, call, _, expected), actual in zip(plan, results):
+            report["assertions"] += 1
+            if actual != expected:
+                report["failed"].append([name, call])
+        if report["failed"]:
+            raise harness.CandidateError("mismatch")
+        return dict(report, verdict="pass", failure=None)
+    except harness.CandidateError as exc:
+        return dict(report, verdict="reject", failure=str(exc))
+    except subprocess.TimeoutExpired:
+        return dict(report, verdict="reject", failure="timeout")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "--worker":
+        mac_worker()
+    else:
+        try:
+            result = grade(sys.argv[1])
+        except (OSError, harness.IsolationError):
+            result = invalid("q20", "infrastructure")
+        except Exception:
+            result = invalid("q20", "grader")
+        print(json.dumps(result))
+        sys.exit({"pass": 0, "reject": 1, "invalid": 2}[result["verdict"]])

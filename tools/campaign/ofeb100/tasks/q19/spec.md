@@ -1,8 +1,8 @@
 # q19 — Rithmic integration boundary and order lifecycle reconciliation
 
-[OWNER] Implement `reconcile(data)` in Python. Your entire answer must be one ```python fenced block containing the module defining that function. Return a plain dictionary using strings, integers and null (`None`). The grader passes a decoded fixture to the function. Use Python built-ins or public computation helpers from `bisect`, `collections`, `copy`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `math`, `operator` and `typing`. Use exact integer arithmetic with no file access, network, processes, environment access or interpreter introspection. The decision recommends at most one send. The exercise does not transmit orders.
+[OWNER] Implement `reconcile(data)` in Python. Your entire answer must be one ```python fenced block containing the module defining that function. Return a plain dictionary using strings, integers and null (`None`). The grader passes a decoded fixture to the function. Use Python built-ins or public computation helpers from `bisect`, `collections`, `copy`, `math`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator` and `typing`. Use exact integer arithmetic with no file access, network, processes, environment access or interpreter introspection. The decision recommends at most one send. The exercise does not transmit orders.
 
-[OWNER] The fixture is a normalized synthetic lifecycle journal at an adapter boundary. Its record names, sequence and epoch meanings, snapshot atomicity and replay identity are exercise requirements. The actual Rithmic wire/API mapping, fill identity and replay behavior across reconnects, cancel/replace races, and snapshot synchronization guarantees require verified bridge evidence before using this policy in production. They are outside the scored synthetic interface. The exercise uses integer contract quantities and does not consume prices or calculate monetary P&L.
+[OWNER] The fixture is a normalized synthetic lifecycle journal at an adapter boundary. Its record names, sequence and epoch meanings, snapshot atomicity and replay identity are exercise requirements. The actual Rithmic wire/API mapping, fill identity and replay behavior across reconnects, cancel/replace races, and snapshot synchronization guarantees require verified bridge evidence before using this policy in production. They are outside the scored synthetic interface. The base journal is quantity-only. The optional accounting and control extensions below are also synthetic.
 
 ## Decision, connection and known sequence
 
@@ -30,18 +30,18 @@
 | `reduce_ack` | `order_id, leaves_qty` | A `working` order's leaves become the supplied strictly smaller positive quantity. |
 | `fill` | `exec_id, order_id, qty` | First check the execution ID. If seen with the same order and quantity, skip the fill even if the order no longer exists. If seen with different values, state is unknown. Otherwise require a `working` or `pending_cancel` order, with fill qty at most its leaves. Add side times qty to position, subtract qty from leaves, remember the execution, and remove a fully filled order. |
 
-[OWNER] Every delta other than `submit` and an exact duplicate fill needs an existing order in a permitted phase. An invalid transition requires fresh authoritative evidence before any admission. A durable sent ID is reconciled once it appears in the snapshot or replayed used IDs. After replay, any unresolved durable send blocks every new send, for entry and reduce alike. A request for the same unresolved ID is still blocked by the existing duplicate-intent check unless an earlier reason applies. A journal `submit` may share an ID with the durable local list. A pending cancellation reserves leaves until an actual cancel acknowledgement or fill releases them.
+[OWNER] Every delta other than `submit` and an exact duplicate fill needs an existing order in a permitted phase. An invalid transition requires fresh authoritative evidence before any admission. Used intent IDs in the final state include both the snapshot/replayed IDs and `sent_intent_ids`. The local list is consulted for admission after replay, so a journal `submit` that also appears in the durable local list is valid. A pending cancellation reserves leaves until an actual cancel acknowledgement or fill releases them.
 
 ## Admission, outputs and precedence
 
-[OWNER] Return exactly `{action, reason, position_qty, position_adjustment_qty, buy_leaves_qty, sell_leaves_qty, send_qty}`. For the first five reasons below return null for the four position and outstanding fields. Otherwise return the reconciled signed position and `position_qty - local_position_qty`, plus the sum of unsigned outstanding buy and sell leaves of all phases respectively. Return `send_qty` equal to intent qty only for `approved`. Every other reason returns zero send quantity. There is no automatic clipping or resizing.
+[OWNER] Before optional extensions return exactly `{action, reason, position_qty, position_adjustment_qty, buy_leaves_qty, sell_leaves_qty, send_qty}`. For the first five reasons below return null for the four position and outstanding fields. Otherwise return the reconciled signed position and `position_qty - local_position_qty`, plus the sum of unsigned outstanding buy and sell leaves of all phases respectively. Return `send_qty` equal to intent qty only for `approved`. Every other reason returns zero send quantity. There is no automatic clipping or resizing.
 
 [OWNER] These are all accepted string-valued results. Use the first matching `reason` from this list, including when several conditions hold. `action` is exactly `send` for `approved` and `hold` for every other reason, with no independent choice.
 
 1. `disconnected`: there is no usable current connection.
 2. `missing_snapshot`: no eligible snapshot for the current connection.
 3. `sequence_gap`: required delta coverage is incomplete. This takes precedence over conflicting copies or invalid transitions.
-4. `unknown_state`: a relevant sequence conflicts, a replayed transition is invalid, or a durable sent ID other than the requested ID is unresolved.
+4. `unknown_state`: a relevant sequence conflicts or a replayed transition is invalid.
 5. `stale_state`: the watermark is absent, ineligible or older than the age limit.
 6. `pending_ack`: an outstanding submission still awaits acknowledgement, so admission is inhibited even if its size is known.
 7. `duplicate_intent`: the new intent ID is used or recorded as sent.
@@ -52,26 +52,59 @@
 
 [OWNER] q19 is risk-critical. Mandatory checks cover admission on invalid state, authorized aggregate size, duplicate executions, unintended reversals, partial fills and outstanding leaves, authoritative position reconciliation, and fail-safe behavior when freshness or order state is uncertain. Every mandatory assertion must pass. The code budget is 8192 tokens and the grader timeout is 300 seconds.
 
-## Acceptance coverage and explicit scope
+## Control and accounting extensions [OWNER]
 
-[OWNER] A4 is exercised by `old_execution_report_is_applied`: the fill is older than
-`max_age_ns` while the watermark is fresh, and it is still replayed. Age filtering is
-constructed only around the watermark/market-freshness gate; journal execution reports
-are never discarded for age. This synthetic contract has no emergency-control record
-vocabulary, so emergency-event persistence is `[BLOCKED: unanswerable without an
-authoritative event type and precedence rule]`.
+[OWNER] Optional `controls` (default empty) is a separate complete stream across all epochs.
+Each record has event_time_ns, recv_time_ns, unique integer serial, and kind
+`halt` or `release`. Apply visible controls in increasing serial order without
+any age, session or connection filter. Start enabled. A halt latches inhibition
+until an authoritative release (all releases here are authoritative). While
+inhibited, insert reason `inhibited` immediately after `stale_state` and before
+`pending_ack`. Hold both modes with zero send quantity. Still replay all visible
+eligible reports, even very old fills, and report known balances. Watermark
+freshness gates admission only. Never expire a report or a halt.
 
-[OWNER] A5 coverage in this quantity-only contract is: long entry, short position and
-reduction, partial fills, cancellation races, and reconnect reconciliation. Non-integral
-average entry, realised/unrealised P&L, and transaction costs charged once are
-`[BLOCKED: unanswerable without authoritative price, cost, and accounting fields]`;
-adding them would contradict the stated synthetic interface. The actual Rithmic wire
-semantics and emergency recovery protocol remain `[BLOCKED]` outside the scored
-synthetic contract.
+[OWNER] Only when input contains integer `mark_ticks`, add exactly one key
+`accounting`. Return null there for the first five reasons. Otherwise report
+the following integer fields, before any recommended send. In these fixtures
+the selected snapshot starts flat with empty execution history. Each fill
+also carries integer `price_ticks` relative to the same fixed zero as the mark.
+Include price in execution identity. Count each unique execution once.
+No fill crosses through zero. Maintain average cost in cents per contract.
+On increases use the quantity-weighted mean entry value. On reductions
+realise closed quantity times (exit value minus average) times prior position
+sign. Retain the average on partial exits and reset it to zero when flat.
+All divisions are exact in cents, including fractional ticks.
 
-## Allowed imports
+- `average_cents` is the current average. `realised_cents` accumulates gross closed gains.
+- `unrealised_cents` is signed position times (mark value minus average).
+- `gross_cents` sums both gains. `cost_cents` charges 625 cents per executed
+  contract per side, all inclusive. `net_cents` subtracts costs from gross.
+- `risk_cents` is the loss on the current position for a one-tick adverse move,
+  excluding fees and outstanding orders. It is a scenario measure.
 
-The grader permits these standard-library modules and nothing else: `copy`, `math`, `itertools`, `functools`,
-`collections`. Any other import, file access, network access, process creation, environment access or reflective
-introspection fails every case. This is stated because an earlier version failed a legitimate implementation for
-importing `copy`, which is a defect in the harness rather than in the candidate.
+## Provenance
+
+[OWNER] EVIDENCE-REGISTER Q19, E10 (PARTIAL). Reuse the bridge's fail-closed
+recovery principle. The local p1-rc2/vectors.json manifest (SHA-256
+d7db9303f95dedd806ef28d58cc6d64da03c7f778f7448e22b26093363fd5b77)
+lists 66 negative feed vectors, including epoch mismatch and snapshot
+interleaving. Their expected instrument clearing is a behavioural reference
+only. The scored journal adds explicit order transitions, durable identities,
+snapshot reconciliation, admission and accounting. E01 and E02 on_mbo
+describe market data and cannot establish private order status.
+
+[EXCHANGE] Outright ES tick value is 1250 cents per contract per BASELINE.md
+and [CME contract specifications](https://www.cmegroup.com/markets/equities/e-mini-sandp500/contract-specifications.html).
+[OWNER] Split E03 label_outcomes.py's one-tick round trip evenly between sides.
+Emergency inhibition and controlled recovery are mandatory risk checks.
+The grader checks both calls with fresh identical inputs in one module.
+Return only the fenced module, with no extra blocks or prose.
+
+## Boundaries
+
+[OWNER] No [VENDOR] equivalence is asserted. The Rithmic wire mapping,
+execution identity guarantees, snapshot atomicity, correction handling and
+actual emergency protocol are unspecified and outside grading. No trade busts
+or replacement increases occur in this exercise. No [EMPIRICAL] performance
+claim or [HYPOTHESIS] about fill probability enters the decision.

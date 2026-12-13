@@ -1,13 +1,800 @@
 {
   "cases": [
-    {"name": "balance_with_duplicate_and_cancel", "kind": "positive", "fixture": "clear.json", "expected": {"status": "complete", "reason": "complete", "duplicate_count": 1, "last_seq": 5, "session_count": 1, "auction_count": 1, "failed_auction_count": 0, "balanced_auction_count": 1, "total_matched_qty": 6, "total_imbalance_qty": 0, "max_imbalance_qty": 0, "initiative_qty": 6, "responsive_qty": 6, "auctions": [{"buy_qty": 6, "sell_qty": 6, "matched_qty": 6, "balance_ppm": 1000000, "imbalance_qty": 0, "initiative_qty": 6, "responsive_qty": 6, "failed": false}]}},
-    {"name": "failed_large_imbalance", "kind": "positive", "fixture": "failed.json", "expected": {"status": "complete", "reason": "complete", "failed_auction_count": 1, "balanced_auction_count": 0, "total_imbalance_qty": 7, "max_imbalance_qty": 7, "initiative_qty": 13, "responsive_qty": 0, "auctions": [{"buy_qty": 10, "sell_qty": 3, "matched_qty": 0, "balance_ppm": 300000, "imbalance_qty": 7, "initiative_qty": 13, "responsive_qty": 0, "failed": true}]}},
-    {"name": "small_imbalance_not_failed", "kind": "boundary", "fixture": "small_imbalance.json", "expected": {"status": "complete", "reason": "complete", "failed_auction_count": 0, "balanced_auction_count": 1, "auctions": [{"buy_qty": 4, "sell_qty": 2, "matched_qty": 0, "balance_ppm": 500000, "imbalance_qty": 2, "initiative_qty": 4, "responsive_qty": 2, "failed": false}]}},
-    {"name": "ambiguous_aggressor_abstention", "kind": "ambiguous", "fixture": "ambiguous.json", "expected": {"status": "abstain", "reason": "ambiguous_aggressor"}},
-    {"name": "receive_time_causality", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "reason": "no_closed_auction", "auction_count": 0, "last_seq": 2}},
-    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "reason": "complete", "last_seq": 4, "auction_count": 1, "total_imbalance_qty": 0, "auctions": [{"buy_qty": 5, "sell_qty": 5, "matched_qty": 5, "balance_ppm": 1000000, "imbalance_qty": 0, "initiative_qty": 0, "responsive_qty": 10, "failed": false}]}},
-    {"name": "unrecovered_gap", "kind": "negative", "fixture": "unrecovered.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
-    {"name": "conflicting_duplicate", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}},
-    {"name": "repeated_local_time_sessions", "kind": "positive", "fixture": "dst.json", "expected": {"status": "complete", "session_count": 2, "auction_count": 2, "failed_auction_count": 0}}
+    {
+      "name": "edges_inclusive",
+      "kind": "positive",
+      "invariants": [
+        "reconciliation",
+        "excursion"
+      ],
+      "scenario": "edges_inclusive",
+      "expected": {
+        "reason": "ok",
+        "state": "balance",
+        "direction": 0,
+        "tape": "neutral"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "no_reference_before_empty",
+      "kind": "negative",
+      "invariants": [
+        "excursion"
+      ],
+      "scenario": "no_reference_before_empty",
+      "expected": {
+        "reason": "no_prior",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "session_reset",
+      "kind": "negative",
+      "invariants": [
+        "visibility"
+      ],
+      "scenario": "session_reset",
+      "expected": {
+        "reason": "no_data",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "single_inside",
+      "kind": "ambiguous",
+      "invariants": [
+        "excursion"
+      ],
+      "scenario": "single_inside",
+      "expected": {
+        "reason": "insufficient",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "one_tick_probe",
+      "kind": "boundary",
+      "invariants": [
+        "excursion"
+      ],
+      "scenario": "one_tick_probe",
+      "expected": {
+        "reason": "insufficient",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "two_ticks_return_at_deadline",
+      "kind": "boundary",
+      "invariants": [
+        "excursion",
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "two_ticks_return_at_deadline",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "three_ticks_touch_at_deadline",
+      "kind": "boundary",
+      "invariants": [
+        "excursion",
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "three_ticks_touch_at_deadline",
+      "expected": {
+        "reason": "ok",
+        "state": "imbalance",
+        "direction": 1,
+        "tape": "neutral"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "just_before_maturity",
+      "kind": "boundary",
+      "invariants": [
+        "settlement"
+      ],
+      "scenario": "just_before_maturity",
+      "expected": {
+        "reason": "pending",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "just_after_maturity",
+      "kind": "boundary",
+      "invariants": [
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "just_after_maturity",
+      "expected": {
+        "reason": "ok",
+        "state": "imbalance",
+        "direction": 1,
+        "tape": "agree"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "no_observed_followup",
+      "kind": "ambiguous",
+      "invariants": [
+        "excursion",
+        "settlement"
+      ],
+      "scenario": "no_observed_followup",
+      "expected": {
+        "reason": "pending",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "lower_break",
+      "kind": "positive",
+      "invariants": [
+        "excursion",
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "lower_break",
+      "expected": {
+        "reason": "ok",
+        "state": "imbalance",
+        "direction": -1,
+        "tape": "agree"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "jump_across_value",
+      "kind": "interaction",
+      "invariants": [
+        "excursion",
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "jump_across_value",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": -1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "unknown_inside_span",
+      "kind": "interaction",
+      "invariants": [
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "unknown_inside_span",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "outside_span_ignored",
+      "kind": "positive",
+      "invariants": [
+        "excursion",
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "outside_span_ignored",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "translated_edges",
+      "kind": "positive",
+      "invariants": [
+        "excursion",
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "translated_edges",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": -1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "receipt_before",
+      "kind": "boundary",
+      "invariants": [
+        "visibility",
+        "reconciliation",
+        "settlement"
+      ],
+      "scenario": "receipt_before",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "event_before",
+      "kind": "boundary",
+      "invariants": [
+        "visibility",
+        "settlement"
+      ],
+      "scenario": "event_before",
+      "expected": {
+        "reason": "ok",
+        "state": "imbalance",
+        "direction": 1,
+        "tape": "agree"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "revision_before",
+      "kind": "boundary",
+      "invariants": [
+        "reconciliation",
+        "excursion"
+      ],
+      "scenario": "revision_before",
+      "expected": {
+        "reason": "ok",
+        "state": "balance",
+        "direction": 0,
+        "tape": "neutral"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "receipt_at",
+      "kind": "boundary",
+      "invariants": [
+        "visibility",
+        "reconciliation",
+        "settlement"
+      ],
+      "scenario": "receipt_at",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "event_at",
+      "kind": "boundary",
+      "invariants": [
+        "visibility",
+        "settlement"
+      ],
+      "scenario": "event_at",
+      "expected": {
+        "reason": "ok",
+        "state": "imbalance",
+        "direction": 1,
+        "tape": "agree"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "revision_at",
+      "kind": "boundary",
+      "invariants": [
+        "reconciliation",
+        "excursion"
+      ],
+      "scenario": "revision_at",
+      "expected": {
+        "reason": "conflict",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "receipt_after",
+      "kind": "causality",
+      "invariants": [
+        "visibility",
+        "reconciliation",
+        "settlement"
+      ],
+      "scenario": "receipt_after",
+      "expected": {
+        "reason": "pending",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "event_after",
+      "kind": "causality",
+      "invariants": [
+        "visibility",
+        "settlement"
+      ],
+      "scenario": "event_after",
+      "expected": {
+        "reason": "pending",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "revision_after",
+      "kind": "boundary",
+      "invariants": [
+        "reconciliation",
+        "excursion"
+      ],
+      "scenario": "revision_after",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "agree"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "lost_middle",
+      "kind": "negative",
+      "invariants": [
+        "reconciliation",
+        "settlement"
+      ],
+      "scenario": "lost_middle",
+      "expected": {
+        "reason": "gap",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "replayed_middle",
+      "kind": "positive",
+      "invariants": [
+        "visibility",
+        "reconciliation",
+        "tape_scope"
+      ],
+      "scenario": "replayed_middle",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "agree"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "duplicate_not_extra_delta",
+      "kind": "interaction",
+      "invariants": [
+        "reconciliation",
+        "tape_scope"
+      ],
+      "scenario": "duplicate_not_extra_delta",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "conflict_before_gap",
+      "kind": "interaction",
+      "invariants": [
+        "reconciliation",
+        "settlement"
+      ],
+      "scenario": "conflict_before_gap",
+      "expected": {
+        "reason": "conflict",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "resolved_conflict",
+      "kind": "positive",
+      "invariants": [
+        "reconciliation",
+        "excursion"
+      ],
+      "scenario": "resolved_conflict",
+      "expected": {
+        "reason": "ok",
+        "state": "balance",
+        "direction": 0,
+        "tape": "neutral"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "future_correction",
+      "kind": "causality",
+      "invariants": [
+        "visibility",
+        "reconciliation",
+        "excursion"
+      ],
+      "scenario": "future_correction",
+      "expected": {
+        "reason": "ok",
+        "state": "failed_auction",
+        "direction": 1,
+        "tape": "oppose"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "lower_one_tick",
+      "kind": "negative",
+      "invariants": [
+        "excursion"
+      ],
+      "scenario": "lower_one_tick",
+      "expected": {
+        "reason": "insufficient",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "unknown_at_acceptance",
+      "kind": "interaction",
+      "invariants": [
+        "settlement",
+        "tape_scope"
+      ],
+      "scenario": "unknown_at_acceptance",
+      "expected": {
+        "reason": "ok",
+        "state": "imbalance",
+        "direction": 1,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass"
+      }
+    },
+    {
+      "name": "missing_prefix",
+      "kind": "negative",
+      "invariants": [
+        "reconciliation"
+      ],
+      "scenario": "missing_prefix",
+      "expected": {
+        "reason": "gap",
+        "state": "abstain",
+        "direction": 0,
+        "tape": "unknown"
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass"
+      }
+    }
   ]
 }

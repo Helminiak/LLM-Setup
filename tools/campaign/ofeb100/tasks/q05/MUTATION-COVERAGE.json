@@ -1,0 +1,182 @@
+{
+  "m04_ignore_cycle_gate": [
+    "same_cycle_outside",
+    "new_cycle_outside"
+  ],
+  "m05_ignore_quantity_gate": [
+    "same_quantity_outside",
+    "new_quantity_outside"
+  ],
+  "m06_or_gates": [
+    "same_cycle_outside",
+    "same_quantity_outside",
+    "new_cycle_outside",
+    "new_quantity_outside"
+  ],
+  "m07_cancel_does_not_consume": [
+    "cancel_consumes_pending"
+  ],
+  "m08_partial_hit_does_not_consume": [
+    "partial_hit_consumes_pending"
+  ],
+  "m09_ignored_trade_consumes": [
+    "offprice_preserves_pending",
+    "opposite_preserves_pending",
+    "busted_preserves_pending"
+  ],
+  "m1": [
+    "late_retransmission",
+    "late_seal",
+    "correction_cutoff_121"
+  ],
+  "m10_correction_consumes": [
+    "busted_preserves_pending",
+    "correction_preserves_pending"
+  ],
+  "m11_modify_canceled": [
+    "modify_canceled_id"
+  ],
+  "m12_reuse_seen_id": [
+    "add_depleted_id",
+    "add_canceled_id"
+  ],
+  "m13_cancel_zero_depth": [
+    "cancel_zero_id"
+  ],
+  "m14_wrong_abstention_precedence": [
+    "unknown_precedes_missing_and_invalid"
+  ],
+  "m15_exclusive_window_start": [
+    "window_start_inclusive"
+  ],
+  "m16_exclusive_window_end": [
+    "window_end_inclusive"
+  ],
+  "m17_cancel_opens_opportunity": [
+    "cancel_never_opens"
+  ],
+  "m18_consuming_hit_cannot_open": [
+    "consuming_hit_opens_next"
+  ],
+  "m19_exclusive_receive_cutoff": [
+    "retransmission_at_cutoff",
+    "correction_cutoff_120"
+  ],
+  "m2": [
+    "remaining_depth_and_cancel"
+  ],
+  "m20_positive_origin_lower_bound": [
+    "native_exact_lag_and_refill",
+    "synthetic_on_bid",
+    "competing_patterns",
+    "retransmission_at_cutoff",
+    "fresh_snapshot_after_gap",
+    "same_cycle_exact",
+    "same_cycle_outside",
+    "same_quantity_inside",
+    "same_quantity_exact",
+    "same_quantity_outside",
+    "new_cycle_exact",
+    "new_cycle_outside",
+    "new_quantity_inside",
+    "new_quantity_exact",
+    "new_quantity_outside",
+    "consuming_hit_opens_next",
+    "offprice_preserves_pending",
+    "opposite_preserves_pending",
+    "busted_preserves_pending",
+    "correction_preserves_pending",
+    "window_start_inclusive",
+    "window_end_inclusive",
+    "lag_one_inside",
+    "duplicate_markers_and_increment",
+    "same_cycle_two_exact",
+    "same_cycle_three_inside",
+    "new_cycle_two_exact",
+    "new_cycle_three_inside",
+    "session_open_one_inside",
+    "session_open_exact",
+    "foreign_session_cannot_poison",
+    "last_correction_wins",
+    "busted_unknown_is_ignored",
+    "busted_missing_maker_is_ignored",
+    "session_close_one_inside"
+  ],
+  "m21_uncapped_credit": [
+    "native_exact_lag_and_refill",
+    "synthetic_on_bid",
+    "retransmission_at_cutoff",
+    "fresh_snapshot_after_gap",
+    "session_open_one_inside",
+    "session_open_exact",
+    "foreign_session_cannot_poison",
+    "session_close_one_inside"
+  ],
+  "m22_seal_before_snapshot": [
+    "missing_snapshot_precedes_seal"
+  ],
+  "m23_modify_unseen": [
+    "modify_unseen_id",
+    "modify_canceled_id"
+  ],
+  "m24_strict_thresholds": [
+    "native_exact_lag_and_refill",
+    "synthetic_on_bid",
+    "competing_patterns",
+    "retransmission_at_cutoff",
+    "fresh_snapshot_after_gap",
+    "same_cycle_exact",
+    "same_quantity_inside",
+    "same_quantity_exact",
+    "new_cycle_exact",
+    "new_quantity_inside",
+    "new_quantity_exact",
+    "consuming_hit_opens_next",
+    "offprice_preserves_pending",
+    "opposite_preserves_pending",
+    "busted_preserves_pending",
+    "correction_preserves_pending",
+    "window_start_inclusive",
+    "window_end_inclusive",
+    "lag_one_inside",
+    "duplicate_markers_and_increment",
+    "same_cycle_two_exact",
+    "new_cycle_two_exact",
+    "session_open_one_inside",
+    "session_open_exact",
+    "foreign_session_cannot_poison",
+    "last_correction_wins",
+    "busted_unknown_is_ignored",
+    "busted_missing_maker_is_ignored",
+    "session_close_one_inside"
+  ],
+  "m25_foreign_session": [
+    "foreign_session_cannot_poison",
+    "foreign_session_cannot_recover_gap"
+  ],
+  "m26_reversed_range": [
+    "seal_watermark_below_snapshot"
+  ],
+  "m27_ignore_session_open": [
+    "session_open_one_outside"
+  ],
+  "m28_exclusive_session_open": [
+    "session_open_exact"
+  ],
+  "m29_first_correction_wins": [
+    "correction_changes_depletion",
+    "last_correction_wins"
+  ],
+  "m3": [
+    "competing_patterns"
+  ],
+  "m30_uncorrected_unknown": [
+    "correction_changes_depletion",
+    "busted_preserves_pending",
+    "busted_unknown_is_ignored"
+  ],
+  "m31_ignore_source_window": [
+    "increment_before_window",
+    "increment_after_window"
+  ]
+}

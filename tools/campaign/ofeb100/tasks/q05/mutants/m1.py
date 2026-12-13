@@ -1,3 +1,4 @@
+# violates: causal_evidence
 # Use the finalized tape to backfill a live decision.
 """Exact replay for the synthetic iceberg evidence contract."""
 

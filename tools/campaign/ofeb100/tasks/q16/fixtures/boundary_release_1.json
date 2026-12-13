@@ -1,0 +1,84 @@
+{
+  "events": [
+    {
+      "kind": "order",
+      "recv_time_ns": 5,
+      "event_time_ns": 1,
+      "seq": 1,
+      "id": 1,
+      "c": 0,
+      "qty": 3,
+      "price": 100
+    },
+    {
+      "kind": "fill",
+      "recv_time_ns": 10,
+      "event_time_ns": 1,
+      "seq": 2,
+      "id": 1,
+      "qty": 1,
+      "price": 100
+    },
+    {
+      "kind": "cancel",
+      "recv_time_ns": 15,
+      "event_time_ns": 1,
+      "id": 1,
+      "seq": 3
+    },
+    {
+      "kind": "fill",
+      "recv_time_ns": 20,
+      "event_time_ns": 1,
+      "seq": 4,
+      "id": 1,
+      "qty": 1,
+      "price": 103
+    },
+    {
+      "kind": "down",
+      "recv_time_ns": 55,
+      "event_time_ns": 1
+    },
+    {
+      "kind": "halt",
+      "recv_time_ns": 60,
+      "event_time_ns": 1
+    },
+    {
+      "kind": "sync",
+      "recv_time_ns": 70,
+      "event_time_ns": 1,
+      "through": 5,
+      "lots": [
+        [
+          100
+        ],
+        []
+      ],
+      "orders": [],
+      "realized": 0,
+      "costs": 625
+    },
+    {
+      "kind": "mark",
+      "recv_time_ns": 99,
+      "event_time_ns": 95,
+      "price": 102
+    },
+    {
+      "kind": "release",
+      "recv_time_ns": 101,
+      "event_time_ns": 1
+    }
+  ],
+  "decision_time_ns": 100,
+  "target": 0,
+  "add": 1,
+  "cap": 6,
+  "budget": 100000,
+  "stops": [
+    100,
+    108
+  ]
+}

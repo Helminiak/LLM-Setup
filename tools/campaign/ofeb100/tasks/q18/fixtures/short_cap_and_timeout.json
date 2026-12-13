@@ -1,0 +1,52 @@
+{
+  "trials": [
+    {
+      "side": -1,
+      "limit": 7,
+      "size": 3,
+      "ahead": 2,
+      "live_ns": 10,
+      "cancel_ns": 20,
+      "end_ns": 40,
+      "stop": 12,
+      "decision_time_ns": 40,
+      "last_seq": 3,
+      "events": [
+        {
+          "kind": "sweep",
+          "event_time_ns": 11,
+          "recv_time_ns": 11,
+          "rev": 0,
+          "aggressor": 1,
+          "prints": [
+            [
+              7,
+              9
+            ]
+          ],
+          "seq": 1
+        },
+        {
+          "kind": "range",
+          "event_time_ns": 24,
+          "recv_time_ns": 24,
+          "rev": 0,
+          "low": 0,
+          "high": 18,
+          "close": 8,
+          "seq": 2
+        },
+        {
+          "kind": "range",
+          "event_time_ns": 40,
+          "recv_time_ns": 40,
+          "rev": 0,
+          "low": 1,
+          "high": 9,
+          "close": 3,
+          "seq": 3
+        }
+      ]
+    }
+  ]
+}

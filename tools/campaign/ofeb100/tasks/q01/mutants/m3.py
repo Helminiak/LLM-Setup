@@ -1,3 +1,4 @@
+# violates: contiguous_replay
 # [OWNER] Defect under test. Resume from the next present sequence when a gap appears.
 def unavailable(status, next_seq=None):
     return {

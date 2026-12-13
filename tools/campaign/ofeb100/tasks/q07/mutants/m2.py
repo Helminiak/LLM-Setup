@@ -1,3 +1,4 @@
+# violates: normalized_shift
 # Normalize a raw contract delta change by current volume only.
 """Exact interval calculation for the synthetic auction comparison."""
 

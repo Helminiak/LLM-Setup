@@ -1,467 +1,610 @@
 {
-  "provenance": "[OWNER] Fixed expectations for synthetic causal volume baselines.",
-  "api": "minute_baseline",
   "cases": [
     {
-      "name": "twenty_scheduled_sessions",
+      "name": "five_including_zero",
       "kind": "positive",
-      "rule": "[OWNER] Keep an early close, unsealed slot and gap within the 20-session window, retaining a certified zero and a historical outlier.",
-      "input": "fixtures/twenty_scheduled_sessions.json",
+      "boundary": true,
+      "invariants": [
+        "prior_window",
+        "visible_only",
+        "matched_bucket",
+        "session_snapshot",
+        "sample_floor",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/five_including_zero.json",
       "expected": {
-        "status": "HIGH",
-        "current_qty": 100,
-        "baseline": {
-          "prior_sessions": 20,
-          "matched_slots": 19,
-          "observed": 17,
-          "mean": [
-            190,
-            17
-          ],
-          "sample_variance": [
-            16600,
-            272
-          ]
-        }
+        "sessions": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "mean": [
+          41,
+          5
+        ],
+        "loso_min": [
+          13,
+          4
+        ],
+        "ci95": [
+          5,
+          93
+        ]
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "fail"
+      }
+    },
+    {
+      "name": "six_short_midnight",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "prior_window",
+        "visible_only",
+        "matched_bucket",
+        "session_snapshot",
+        "sample_floor",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/six_short_midnight.json",
+      "expected": {
+        "sessions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mean": [
+          42,
+          6
+        ],
+        "loso_min": [
+          35,
+          5
+        ],
+        "ci95": [
+          42,
+          42
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass"
+      }
+    },
+    {
+      "name": "empty_history",
+      "kind": "negative",
+      "boundary": false,
+      "invariants": [
+        "prior_window",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/empty_history.json",
+      "expected": {
+        "sessions": [],
+        "mean": [],
+        "loso_min": [],
+        "ci95": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass"
+      }
+    },
+    {
+      "name": "four_plus_replays",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "session_snapshot",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/four_plus_replays.json",
+      "expected": {
+        "sessions": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "mean": [],
+        "loso_min": [],
+        "ci95": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "pass"
+      }
+    },
+    {
+      "name": "window_edges",
+      "kind": "boundary",
+      "boundary": true,
+      "invariants": [
+        "prior_window",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/window_edges.json",
+      "expected": {
+        "sessions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "mean": [
+          410,
+          20
+        ],
+        "loso_min": [
+          380,
+          19
+        ],
+        "ci95": [
+          359,
+          459
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
         "m2": "fail",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "fail"
       }
     },
     {
-      "name": "late_historical_republication",
-      "kind": "causality",
-      "rule": "[OWNER] Exclude an old slot revision with a historical source time and a receipt just after decision.",
-      "input": "fixtures/late_historical_republication.json",
+      "name": "no_gap_backfill",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "prior_window",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/no_gap_backfill.json",
       "expected": {
-        "status": "HIGH",
-        "current_qty": 40,
-        "baseline": {
-          "prior_sessions": 3,
-          "matched_slots": 3,
-          "observed": 3,
-          "mean": [
-            30,
-            3
-          ],
-          "sample_variance": [
-            0,
-            6
-          ]
-        }
+        "sessions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "mean": [],
+        "loso_min": [],
+        "ci95": []
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "fail",
-        "m2": "pass",
-        "m3": "pass"
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass"
       }
     },
     {
-      "name": "replay_gap_recovery_and_publication",
-      "kind": "positive",
-      "rule": "[OWNER] Count a timely retransmission once, bridge a target gap with a snapshot, and ignore revisions above the highest eligible seal.",
-      "input": "fixtures/replay_gap_recovery_and_publication.json",
-      "expected": {
-        "status": "NORMAL",
-        "current_qty": 20,
-        "baseline": {
-          "prior_sessions": 2,
-          "matched_slots": 2,
-          "observed": 2,
-          "mean": [
-            30,
-            2
-          ],
-          "sample_variance": [
-            100,
-            2
-          ]
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "stale_target_seal_cannot_mask_gap",
-      "kind": "negative",
-      "rule": "[OWNER] Use the latest eligible published version even when its adjustment chain is incomplete.",
-      "input": "fixtures/stale_target_seal_cannot_mask_gap.json",
-      "expected": {
-        "status": "MISSING_CURRENT",
-        "current_qty": null,
-        "baseline": {
-          "prior_sessions": 1,
-          "matched_slots": 1,
-          "observed": 1,
-          "mean": [
-            7,
-            1
-          ],
-          "sample_variance": null
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "future_snapshot_cannot_recover",
+      "name": "late_and_skew",
       "kind": "causality",
-      "rule": "[OWNER] An authoritative snapshot received after decision does not recover the current published frontier.",
-      "input": "fixtures/future_snapshot_cannot_recover.json",
+      "boundary": true,
+      "invariants": [
+        "visible_only",
+        "session_snapshot",
+        "sample_floor",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/late_and_skew.json",
       "expected": {
-        "status": "MISSING_CURRENT",
-        "current_qty": null,
-        "baseline": {
-          "prior_sessions": 1,
-          "matched_slots": 1,
-          "observed": 1,
-          "mean": [
-            7,
-            1
-          ],
-          "sample_variance": null
-        }
+        "sessions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "mean": [
+          63,
+          6
+        ],
+        "loso_min": [
+          35,
+          5
+        ],
+        "ci95": [
+          21,
+          110
+        ]
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "sample_variance_gate",
-      "kind": "boundary",
-      "rule": "[OWNER] An observation at three population deviations lies inside three sample deviations.",
-      "input": "fixtures/sample_variance_gate.json",
-      "expected": {
-        "status": "NORMAL",
-        "current_qty": 4,
-        "baseline": {
-          "prior_sessions": 2,
-          "matched_slots": 2,
-          "observed": 2,
-          "mean": [
-            2,
-            2
-          ],
-          "sample_variance": [
-            4,
-            2
-          ]
-        }
-      },
-      "implementations": {
-        "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "fail"
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "fail",
+        "m13": "fail",
+        "m14": "fail"
       }
     },
     {
-      "name": "exact_high_gate_at_large_quantities",
-      "kind": "boundary",
-      "rule": "[OWNER] Classify equality at the positive three-deviation threshold with exact integer variance.",
-      "input": "fixtures/exact_high_gate_at_large_quantities.json",
+      "name": "late_fifth",
+      "kind": "causality",
+      "boundary": true,
+      "invariants": [
+        "visible_only",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/late_fifth.json",
       "expected": {
-        "status": "HIGH",
-        "current_qty": 9007199254740995,
-        "baseline": {
-          "prior_sessions": 3,
-          "matched_slots": 3,
-          "observed": 3,
-          "mean": [
-            27021597764222976,
-            3
-          ],
-          "sample_variance": [
-            6,
-            6
-          ]
-        }
+        "sessions": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "mean": [],
+        "loso_min": [],
+        "ci95": []
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "pass"
       }
     },
     {
-      "name": "just_inside_high_gate",
-      "kind": "boundary",
-      "rule": "[OWNER] Keep the exact large observation two sample deviations above its mean normal.",
-      "input": "fixtures/just_inside_high_gate.json",
+      "name": "adjacent_buckets",
+      "kind": "interaction",
+      "boundary": true,
+      "invariants": [
+        "matched_bucket",
+        "session_snapshot",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/adjacent_buckets.json",
       "expected": {
-        "status": "NORMAL",
-        "current_qty": 9007199254740994,
-        "baseline": {
-          "prior_sessions": 3,
-          "matched_slots": 3,
-          "observed": 3,
-          "mean": [
-            27021597764222976,
-            3
-          ],
-          "sample_variance": [
-            6,
-            6
-          ]
-        }
+        "sessions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "mean": [
+          58,
+          6
+        ],
+        "loso_min": [
+          30,
+          5
+        ],
+        "ci95": [
+          14,
+          110
+        ]
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "fail"
       }
     },
     {
-      "name": "exact_low_gate",
-      "kind": "boundary",
-      "rule": "[OWNER] Classify equality at the negative three-deviation threshold as low.",
-      "input": "fixtures/exact_low_gate.json",
+      "name": "wrong_side_and_minute",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "matched_bucket",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/wrong_side_and_minute.json",
       "expected": {
-        "status": "LOW",
-        "current_qty": 6,
-        "baseline": {
-          "prior_sessions": 3,
-          "matched_slots": 3,
-          "observed": 3,
-          "mean": [
-            27,
-            3
-          ],
-          "sample_variance": [
-            6,
-            6
-          ]
-        }
+        "sessions": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "mean": [],
+        "loso_min": [],
+        "ci95": []
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "pass"
       }
     },
     {
-      "name": "zero_dispersion_at_mean",
+      "name": "withdraw_restore",
+      "kind": "interaction",
+      "boundary": true,
+      "invariants": [
+        "visible_only",
+        "session_snapshot",
+        "sample_floor",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/withdraw_restore.json",
+      "expected": {
+        "sessions": [
+          11,
+          12,
+          14,
+          15,
+          16
+        ],
+        "mean": [
+          54,
+          5
+        ],
+        "loso_min": [
+          26,
+          4
+        ],
+        "ci95": [
+          10,
+          101
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "fail"
+      }
+    },
+    {
+      "name": "withdraw_fifth",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "visible_only",
+        "session_snapshot",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/withdraw_fifth.json",
+      "expected": {
+        "sessions": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "mean": [],
+        "loso_min": [],
+        "ci95": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "pass"
+      }
+    },
+    {
+      "name": "large_unequal_totals",
       "kind": "positive",
-      "rule": "[OWNER] A certified zero target is normal when it equals the zero-dispersion historical mean.",
-      "input": "fixtures/zero_dispersion_at_mean.json",
+      "boundary": true,
+      "invariants": [
+        "prior_window",
+        "matched_bucket",
+        "exact_summary"
+      ],
+      "fixture": "fixtures/large_unequal_totals.json",
       "expected": {
-        "status": "NORMAL",
-        "current_qty": 0,
-        "baseline": {
-          "prior_sessions": 2,
-          "matched_slots": 2,
-          "observed": 2,
-          "mean": [
-            0,
-            2
-          ],
-          "sample_variance": [
-            0,
-            2
-          ]
-        }
+        "sessions": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "mean": [
+          63050394783186974,
+          7
+        ],
+        "loso_min": [
+          54043195528445971,
+          6
+        ],
+        "ci95": [
+          63050394783186957,
+          63050394783186994
+        ]
       },
-      "implementations": {
+      "outcomes": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "insufficient_history_reports_dispersion",
-      "kind": "negative",
-      "rule": "[OWNER] Report available sample dispersion while withholding a label when support is below the supplied minimum.",
-      "input": "fixtures/insufficient_history_reports_dispersion.json",
-      "expected": {
-        "status": "INSUFFICIENT_HISTORY",
-        "current_qty": 30,
-        "baseline": {
-          "prior_sessions": 2,
-          "matched_slots": 2,
-          "observed": 2,
-          "mean": [
-            22,
-            2
-          ],
-          "sample_variance": [
-            4,
-            2
-          ]
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "overnight_missing_not_zero",
-      "kind": "negative",
-      "rule": "[OWNER] Use the minute after local midnight even when the session opened the preceding local day, and do not impute missing volume.",
-      "input": "fixtures/overnight_missing_not_zero.json",
-      "expected": {
-        "status": "INSUFFICIENT_HISTORY",
-        "current_qty": 14,
-        "baseline": {
-          "prior_sessions": 1,
-          "matched_slots": 1,
-          "observed": 0,
-          "mean": null,
-          "sample_variance": null
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "clock_jump_at_session_close",
-      "kind": "positive",
-      "rule": "[OWNER] Match local 03:00 at different UTC minutes across the offset transition and allow a decision on the exact close.",
-      "input": "fixtures/clock_jump_at_session_close.json",
-      "expected": {
-        "status": "HIGH",
-        "current_qty": 21,
-        "baseline": {
-          "prior_sessions": 2,
-          "matched_slots": 2,
-          "observed": 2,
-          "mean": [
-            40,
-            2
-          ],
-          "sample_variance": [
-            0,
-            2
-          ]
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "spring_skips_requested_minute",
-      "kind": "negative",
-      "rule": "[OWNER] A forward clock shift can remove the requested local minute from target session.",
-      "input": "fixtures/spring_skips_requested_minute.json",
-      "expected": {
-        "status": "NO_TARGET_SLOT",
-        "current_qty": null,
-        "baseline": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "fall_fold_is_missing_history",
-      "kind": "boundary",
-      "rule": "[OWNER] Exclude a repeated historical wall-clock minute even when only one of its two slots was published.",
-      "input": "fixtures/fall_fold_is_missing_history.json",
-      "expected": {
-        "status": "NORMAL",
-        "current_qty": 4,
-        "baseline": {
-          "prior_sessions": 3,
-          "matched_slots": 2,
-          "observed": 2,
-          "mean": [
-            8,
-            2
-          ],
-          "sample_variance": [
-            0,
-            2
-          ]
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "fall_fold_target_unobservable",
-      "kind": "negative",
-      "rule": "[OWNER] A repeated target minute has no unique slot even after both UTC slots end.",
-      "input": "fixtures/fall_fold_target_unobservable.json",
-      "expected": {
-        "status": "NO_TARGET_SLOT",
-        "current_qty": null,
-        "baseline": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "decision_before_target_minute_end",
-      "kind": "negative",
-      "rule": "[OWNER] Reject a decision made one nanosecond before the target minute closes.",
-      "input": "fixtures/decision_before_target_minute_end.json",
-      "expected": {
-        "status": "DECISION_OUTSIDE_SLOT",
-        "current_qty": null,
-        "baseline": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "decision_after_session_close",
-      "kind": "negative",
-      "rule": "[OWNER] Reject a decision after the target session close even when its slot is available.",
-      "input": "fixtures/decision_after_session_close.json",
-      "expected": {
-        "status": "DECISION_OUTSIDE_SLOT",
-        "current_qty": null,
-        "baseline": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "fail"
       }
     }
   ]

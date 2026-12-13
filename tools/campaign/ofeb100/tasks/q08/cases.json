@@ -1,11 +1,884 @@
 {
   "cases": [
-    {"name": "clear_bid_ask_classification", "kind": "positive", "fixture": "clear.json", "expected": {"status": "complete", "reason": "complete_classification", "duplicate_count": 1, "last_seq": 3, "sessions": ["RTH-20261212"], "label": "classified", "buy_qty": 4, "sell_qty": 2, "unknown_qty": 0, "total_qty": 6, "buy_trades": 1, "sell_trades": 1, "unknown_trades": 0, "signed_imbalance_qty": 2, "unknown_share_ppm": 0, "classification_bias_range_qty": [2, 2]}},
-    {"name": "unknown_inside_and_locked_direction", "kind": "ambiguous", "fixture": "unknown.json", "expected": {"status": "complete", "reason": "unknown_aggressor_direction", "label": "abstain", "buy_qty": 0, "sell_qty": 0, "unknown_qty": 8, "total_qty": 8, "unknown_trades": 2, "signed_imbalance_qty": 0, "unknown_share_ppm": 1000000, "classification_bias_range_qty": [-8, 8]}},
-    {"name": "receive_time_causality", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 2, "label": "classified", "reason": "complete_classification", "buy_qty": 4, "sell_qty": 0, "unknown_qty": 0, "total_qty": 4, "signed_imbalance_qty": 4}},
-    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "last_seq": 3, "label": "classified", "reason": "complete_classification", "buy_qty": 2, "sell_qty": 0, "unknown_qty": 0, "total_qty": 2}},
-    {"name": "dst_sessions_and_duplicate", "kind": "positive", "fixture": "dst_duplicate.json", "expected": {"status": "complete", "duplicate_count": 1, "last_seq": 4, "sessions": ["DST-20261101-A", "DST-20261101-B"], "label": "classified", "buy_qty": 3, "sell_qty": 0, "unknown_qty": 0, "total_qty": 3, "classification_bias_range_qty": [3, 3]}},
-    {"name": "unrecovered_gap", "kind": "negative", "fixture": "unrecovered.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
-    {"name": "conflicting_duplicate", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}}
+    {
+      "name": "late_sign_no_id",
+      "kind": "positive",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/late_sign_no_id.json",
+      "expected": {
+        "groups": [
+          [
+            2,
+            5,
+            1,
+            "observed"
+          ],
+          [
+            12,
+            4,
+            -1,
+            "observed"
+          ]
+        ],
+        "buy": 5,
+        "sell": 4,
+        "unknown": 0,
+        "delta": 1,
+        "bounds": [
+          1,
+          1
+        ],
+        "fallback_delta": 1,
+        "bias": 0,
+        "direction": "buy"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "sell_with_unsigned_tail",
+      "kind": "positive",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/sell_with_unsigned_tail.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            10,
+            -1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 0,
+        "sell": 10,
+        "unknown": 4,
+        "delta": -10,
+        "bounds": [
+          -14,
+          -6
+        ],
+        "fallback_delta": -14,
+        "bias": -4,
+        "direction": "sell"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "id_without_side",
+      "kind": "ambiguous",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/id_without_side.json",
+      "expected": {
+        "groups": [
+          [
+            7,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 0,
+        "sell": 0,
+        "unknown": 4,
+        "delta": 0,
+        "bounds": [
+          -4,
+          4
+        ],
+        "fallback_delta": -4,
+        "bias": -4,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "contradiction",
+      "kind": "negative",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/contradiction.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            5,
+            1,
+            "observed"
+          ],
+          [
+            2,
+            6,
+            0,
+            "conflict"
+          ]
+        ],
+        "buy": 5,
+        "sell": 0,
+        "unknown": 6,
+        "delta": 5,
+        "bounds": [
+          -1,
+          11
+        ],
+        "fallback_delta": -1,
+        "bias": -6,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "empty",
+      "kind": "boundary",
+      "invariants": [
+        "causal_snapshot",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/empty.json",
+      "expected": {
+        "groups": [],
+        "buy": 0,
+        "sell": 0,
+        "unknown": 0,
+        "delta": 0,
+        "bounds": [
+          0,
+          0
+        ],
+        "fallback_delta": 0,
+        "bias": 0,
+        "direction": "flat"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "balanced",
+      "kind": "positive",
+      "invariants": [
+        "bias_bounds",
+        "group_evidence"
+      ],
+      "fixture": "fixtures/balanced.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            4,
+            -1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            1,
+            "observed"
+          ]
+        ],
+        "buy": 4,
+        "sell": 4,
+        "unknown": 0,
+        "delta": 0,
+        "bounds": [
+          0,
+          0
+        ],
+        "fallback_delta": 0,
+        "bias": 0,
+        "direction": "flat"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "buy_margin_3",
+      "kind": "boundary",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/buy_margin_3.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            3,
+            1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 3,
+        "sell": 0,
+        "unknown": 4,
+        "delta": 3,
+        "bounds": [
+          -1,
+          7
+        ],
+        "fallback_delta": -1,
+        "bias": -4,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "buy_margin_4",
+      "kind": "boundary",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/buy_margin_4.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            4,
+            1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 4,
+        "sell": 0,
+        "unknown": 4,
+        "delta": 4,
+        "bounds": [
+          0,
+          8
+        ],
+        "fallback_delta": 0,
+        "bias": -4,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "buy_margin_5",
+      "kind": "boundary",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/buy_margin_5.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            5,
+            1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 5,
+        "sell": 0,
+        "unknown": 4,
+        "delta": 5,
+        "bounds": [
+          1,
+          9
+        ],
+        "fallback_delta": 1,
+        "bias": -4,
+        "direction": "buy"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "sell_margin_3",
+      "kind": "boundary",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/sell_margin_3.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            3,
+            -1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 0,
+        "sell": 3,
+        "unknown": 4,
+        "delta": -3,
+        "bounds": [
+          -7,
+          1
+        ],
+        "fallback_delta": -7,
+        "bias": -4,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "sell_margin_4",
+      "kind": "boundary",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/sell_margin_4.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            4,
+            -1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 0,
+        "sell": 4,
+        "unknown": 4,
+        "delta": -4,
+        "bounds": [
+          -8,
+          0
+        ],
+        "fallback_delta": -8,
+        "bias": -4,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail"
+      }
+    },
+    {
+      "name": "sell_margin_5",
+      "kind": "boundary",
+      "invariants": [
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/sell_margin_5.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            5,
+            -1,
+            "observed"
+          ],
+          [
+            2,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 0,
+        "sell": 5,
+        "unknown": 4,
+        "delta": -5,
+        "bounds": [
+          -9,
+          -1
+        ],
+        "fallback_delta": -9,
+        "bias": -4,
+        "direction": "sell"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "exact_cutoff_replay",
+      "kind": "boundary",
+      "invariants": [
+        "causal_snapshot",
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/exact_cutoff_replay.json",
+      "expected": {
+        "groups": [
+          [
+            3,
+            5,
+            1,
+            "observed"
+          ]
+        ],
+        "buy": 5,
+        "sell": 0,
+        "unknown": 0,
+        "delta": 5,
+        "bounds": [
+          5,
+          5
+        ],
+        "fallback_delta": 5,
+        "bias": 0,
+        "direction": "buy"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "late_correction",
+      "kind": "causality",
+      "invariants": [
+        "causal_snapshot",
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/late_correction.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            4,
+            0,
+            "missing"
+          ]
+        ],
+        "buy": 0,
+        "sell": 0,
+        "unknown": 4,
+        "delta": 0,
+        "bounds": [
+          -4,
+          4
+        ],
+        "fallback_delta": -4,
+        "bias": -4,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "future_event",
+      "kind": "causality",
+      "invariants": [
+        "causal_snapshot"
+      ],
+      "fixture": "fixtures/future_event.json",
+      "expected": {
+        "groups": [],
+        "buy": 0,
+        "sell": 0,
+        "unknown": 0,
+        "delta": 0,
+        "bounds": [
+          0,
+          0
+        ],
+        "fallback_delta": 0,
+        "bias": 0,
+        "direction": "flat"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "cancel_replay",
+      "kind": "negative",
+      "invariants": [
+        "causal_snapshot"
+      ],
+      "fixture": "fixtures/cancel_replay.json",
+      "expected": {
+        "groups": [],
+        "buy": 0,
+        "sell": 0,
+        "unknown": 0,
+        "delta": 0,
+        "bounds": [
+          0,
+          0
+        ],
+        "fallback_delta": 0,
+        "bias": 0,
+        "direction": "flat"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "session_restart",
+      "kind": "interaction",
+      "invariants": [
+        "causal_snapshot",
+        "group_evidence",
+        "bias_bounds"
+      ],
+      "fixture": "fixtures/session_restart.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            4,
+            0,
+            "missing"
+          ],
+          [
+            2,
+            5,
+            1,
+            "observed"
+          ]
+        ],
+        "buy": 5,
+        "sell": 0,
+        "unknown": 4,
+        "delta": 5,
+        "bounds": [
+          1,
+          9
+        ],
+        "fallback_delta": 1,
+        "bias": -4,
+        "direction": "buy"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "fail",
+        "m11": "fail",
+        "m12": "pass"
+      }
+    },
+    {
+      "name": "large_contracts",
+      "kind": "boundary",
+      "invariants": [
+        "bias_bounds",
+        "group_evidence"
+      ],
+      "fixture": "fixtures/large_contracts.json",
+      "expected": {
+        "groups": [
+          [
+            1,
+            9007199254740993,
+            0,
+            "missing"
+          ],
+          [
+            2,
+            9007199254740992,
+            -1,
+            "observed"
+          ]
+        ],
+        "buy": 0,
+        "sell": 9007199254740992,
+        "unknown": 9007199254740993,
+        "delta": -9007199254740992,
+        "bounds": [
+          -18014398509481985,
+          1
+        ],
+        "fallback_delta": -18014398509481985,
+        "bias": -9007199254740993,
+        "direction": "abstain"
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass"
+      }
+    }
   ]
 }

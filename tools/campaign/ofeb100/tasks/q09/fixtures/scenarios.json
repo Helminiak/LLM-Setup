@@ -1,0 +1,1018 @@
+{
+  "weighted_split": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 8
+      },
+      {
+        "session": 2,
+        "id": 4,
+        "revision": 1,
+        "event_time_ns": 54,
+        "recv_time_ns": 90,
+        "tick": 1,
+        "qty": 3
+      }
+    ]
+  },
+  "rank_and_cap": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 16
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 16
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 90,
+        "tick": 1,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 4,
+        "revision": 1,
+        "event_time_ns": 54,
+        "recv_time_ns": 90,
+        "tick": 2,
+        "qty": 16
+      },
+      {
+        "session": 2,
+        "id": 5,
+        "revision": 1,
+        "event_time_ns": 55,
+        "recv_time_ns": 90,
+        "tick": 3,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 6,
+        "revision": 1,
+        "event_time_ns": 56,
+        "recv_time_ns": 90,
+        "tick": 4,
+        "qty": 16
+      },
+      {
+        "session": 2,
+        "id": 7,
+        "revision": 1,
+        "event_time_ns": 57,
+        "recv_time_ns": 90,
+        "tick": 5,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 8,
+        "revision": 1,
+        "event_time_ns": 58,
+        "recv_time_ns": 90,
+        "tick": 6,
+        "qty": 16
+      }
+    ]
+  },
+  "cancel_all": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": 1,
+        "qty": 3
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 2,
+        "event_time_ns": 51,
+        "recv_time_ns": 98,
+        "tick": 1,
+        "qty": 0
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 101,
+        "tick": 2,
+        "qty": 4
+      }
+    ]
+  },
+  "prior_only": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 1,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": 4,
+        "qty": 99
+      }
+    ]
+  },
+  "empty": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": []
+  },
+  "late_replacement": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 99,
+        "tick": 2,
+        "qty": 4
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 100,
+        "tick": 1,
+        "qty": 5
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 2,
+        "event_time_ns": 51,
+        "recv_time_ns": 101,
+        "tick": 3,
+        "qty": 40
+      }
+    ]
+  },
+  "boundary_session_replay": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 1,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 100,
+        "tick": -1,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 99,
+        "tick": 1,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 100,
+        "tick": 1,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 101,
+        "tick": 4,
+        "qty": 8
+      },
+      {
+        "session": 3,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 100,
+        "tick": -1,
+        "qty": 9
+      }
+    ]
+  },
+  "boundary_revision": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 3,
+        "event_time_ns": 51,
+        "recv_time_ns": 99,
+        "tick": -2,
+        "qty": 9
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 2,
+        "event_time_ns": 51,
+        "recv_time_ns": 100,
+        "tick": 1,
+        "qty": 4
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 98,
+        "tick": 2,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 4,
+        "event_time_ns": 51,
+        "recv_time_ns": 101,
+        "tick": -2,
+        "qty": 0
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 100,
+        "tick": 0,
+        "qty": 1
+      }
+    ]
+  },
+  "cancel_reordered": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 100,
+        "tick": 4,
+        "qty": 12
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 2,
+        "event_time_ns": 52,
+        "recv_time_ns": 98,
+        "tick": 4,
+        "qty": 0
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 99,
+        "tick": 3,
+        "qty": 5
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 100,
+        "tick": 3,
+        "qty": 5
+      },
+      {
+        "session": 2,
+        "id": 4,
+        "revision": 1,
+        "event_time_ns": 54,
+        "recv_time_ns": 99,
+        "tick": 3,
+        "qty": 5
+      }
+    ]
+  },
+  "boundary_nodes_0": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 12
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 8
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 10
+      }
+    ]
+  },
+  "boundary_area_0": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 15
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 69
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 16
+      }
+    ]
+  },
+  "boundary_peak_0": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 9
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 10
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 2
+      }
+    ]
+  },
+  "boundary_nodes_1": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 13
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 7
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 10
+      }
+    ]
+  },
+  "boundary_area_1": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 15
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 70
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 15
+      }
+    ]
+  },
+  "boundary_peak_1": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 10
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 10
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 2
+      }
+    ]
+  },
+  "boundary_nodes_2": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 14
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 6
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 10
+      }
+    ]
+  },
+  "boundary_area_2": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 15
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 71
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 14
+      }
+    ]
+  },
+  "boundary_peak_2": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 11
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 10
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 2
+      }
+    ]
+  },
+  "plateau_valley": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 15
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 3
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 3
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 90,
+        "tick": 1,
+        "qty": 15
+      }
+    ]
+  },
+  "upper_zero_tie": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 7
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 10
+      },
+      {
+        "session": 2,
+        "id": 4,
+        "revision": 1,
+        "event_time_ns": 54,
+        "recv_time_ns": 90,
+        "tick": 2,
+        "qty": 6
+      }
+    ]
+  },
+  "exhaust_upper": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 6
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 90,
+        "tick": 1,
+        "qty": 10
+      }
+    ]
+  },
+  "fractional_target": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 3
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 13
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 3
+      }
+    ]
+  },
+  "beyond_float_precision": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 999999999999999999
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 1000000000000000000
+      }
+    ]
+  },
+  "flat": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 50,
+        "recv_time_ns": 90,
+        "tick": -2,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 51,
+        "recv_time_ns": 90,
+        "tick": -1,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 52,
+        "recv_time_ns": 90,
+        "tick": 0,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 53,
+        "recv_time_ns": 90,
+        "tick": 1,
+        "qty": 1
+      }
+    ]
+  },
+  "adjacent_large": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 10,
+        "recv_time_ns": 50,
+        "tick": 0,
+        "qty": 20
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 11,
+        "recv_time_ns": 51,
+        "tick": 1,
+        "qty": 19
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 12,
+        "recv_time_ns": 52,
+        "tick": 2,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 13,
+        "recv_time_ns": 53,
+        "tick": 3,
+        "qty": 2
+      },
+      {
+        "session": 2,
+        "id": 4,
+        "revision": 1,
+        "event_time_ns": 14,
+        "recv_time_ns": 54,
+        "tick": 4,
+        "qty": 1
+      }
+    ]
+  },
+  "distinct_high_rank": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 10,
+        "recv_time_ns": 50,
+        "tick": 0,
+        "qty": 15
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 11,
+        "recv_time_ns": 51,
+        "tick": 1,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 12,
+        "recv_time_ns": 52,
+        "tick": 2,
+        "qty": 20
+      },
+      {
+        "session": 2,
+        "id": 3,
+        "revision": 1,
+        "event_time_ns": 13,
+        "recv_time_ns": 53,
+        "tick": 3,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 4,
+        "revision": 1,
+        "event_time_ns": 14,
+        "recv_time_ns": 54,
+        "tick": 4,
+        "qty": 18
+      },
+      {
+        "session": 2,
+        "id": 5,
+        "revision": 1,
+        "event_time_ns": 15,
+        "recv_time_ns": 55,
+        "tick": 5,
+        "qty": 1
+      },
+      {
+        "session": 2,
+        "id": 6,
+        "revision": 1,
+        "event_time_ns": 16,
+        "recv_time_ns": 56,
+        "tick": 6,
+        "qty": 17
+      }
+    ]
+  },
+  "boundary_side_equal": {
+    "session": 2,
+    "decision_time_ns": 100,
+    "trades": [
+      {
+        "session": 2,
+        "id": 0,
+        "revision": 1,
+        "event_time_ns": 10,
+        "recv_time_ns": 50,
+        "tick": 0,
+        "qty": 4
+      },
+      {
+        "session": 2,
+        "id": 1,
+        "revision": 1,
+        "event_time_ns": 11,
+        "recv_time_ns": 51,
+        "tick": 1,
+        "qty": 10
+      },
+      {
+        "session": 2,
+        "id": 2,
+        "revision": 1,
+        "event_time_ns": 12,
+        "recv_time_ns": 52,
+        "tick": 2,
+        "qty": 4
+      }
+    ]
+  }
+}

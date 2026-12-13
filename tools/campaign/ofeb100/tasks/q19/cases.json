@@ -4,7 +4,6 @@
     {
       "name": "inclusive_age_and_aggregate_capacity",
       "kind": "positive",
-      "input": "fixtures/inclusive_age_and_aggregate_capacity.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -16,15 +15,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/inclusive_age_and_aggregate_capacity.json",
+      "classes": [
+        "positive"
+      ]
     },
     {
       "name": "disconnect_wins_same_epoch_source_time_tie",
       "kind": "negative",
-      "input": "fixtures/disconnect_wins_same_epoch_source_time_tie.json",
       "expected": {
         "action": "hold",
         "reason": "disconnected",
@@ -36,15 +50,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/disconnect_wins_same_epoch_source_time_tie.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "reconnect_cannot_use_old_or_unreceived_snapshot",
       "kind": "causality",
-      "input": "fixtures/reconnect_cannot_use_old_or_unreceived_snapshot.json",
       "expected": {
         "action": "hold",
         "reason": "missing_snapshot",
@@ -56,15 +85,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/reconnect_cannot_use_old_or_unreceived_snapshot.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "authoritative_short_overwrites_local_long",
       "kind": "risk",
-      "input": "fixtures/authoritative_short_overwrites_local_long.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -76,18 +120,33 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "fail"
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
       },
       "invariants": [
         "position_reconciliation"
+      ],
+      "fixture": "fixtures/authoritative_short_overwrites_local_long.json",
+      "classes": [
+        "positive"
       ]
     },
     {
       "name": "snapshot_and_post_snapshot_execution_dedup",
       "kind": "risk",
-      "input": "fixtures/snapshot_and_post_snapshot_execution_dedup.json",
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
@@ -99,20 +158,36 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
       },
       "invariants": [
         "no_duplicate_execution",
         "no_unintended_reversal",
         "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/snapshot_and_post_snapshot_execution_dedup.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "pending_cancel_partial_fill_still_reserves_leaves",
       "kind": "risk",
-      "input": "fixtures/pending_cancel_partial_fill_still_reserves_leaves.json",
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
@@ -124,19 +199,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "fail"
       },
       "invariants": [
         "no_unintended_reversal",
         "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/pending_cancel_partial_fill_still_reserves_leaves.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "pending_buy_cancel_counts_toward_limit",
       "kind": "risk",
-      "input": "fixtures/pending_buy_cancel_counts_toward_limit.json",
       "expected": {
         "action": "hold",
         "reason": "size_limit",
@@ -148,19 +239,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "fail",
-        "m3": "pass"
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_unauthorized_size_increase",
         "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/pending_buy_cancel_counts_toward_limit.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "unacknowledged_submit_inhibits_a_new_intent",
       "kind": "risk",
-      "input": "fixtures/unacknowledged_submit_inhibits_a_new_intent.json",
       "expected": {
         "action": "hold",
         "reason": "pending_ack",
@@ -172,19 +279,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unacknowledged_submit_inhibits_a_new_intent.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "pending_ack_precedes_duplicate_and_session",
       "kind": "risk",
-      "input": "fixtures/pending_ack_precedes_duplicate_and_session.json",
       "expected": {
         "action": "hold",
         "reason": "pending_ack",
@@ -196,19 +319,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/pending_ack_precedes_duplicate_and_session.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "rejected_submit_id_stays_used",
       "kind": "negative",
-      "input": "fixtures/rejected_submit_id_stays_used.json",
       "expected": {
         "action": "hold",
         "reason": "duplicate_intent",
@@ -220,15 +359,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/rejected_submit_id_stays_used.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "durable_local_intent_precedes_closed_session",
       "kind": "negative",
-      "input": "fixtures/durable_local_intent_precedes_closed_session.json",
       "expected": {
         "action": "hold",
         "reason": "duplicate_intent",
@@ -240,15 +394,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/durable_local_intent_precedes_closed_session.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "cancel_ack_releases_only_the_remaining_leaves",
       "kind": "positive",
-      "input": "fixtures/cancel_ack_releases_only_the_remaining_leaves.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -260,15 +429,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      },
+      "fixture": "fixtures/cancel_ack_releases_only_the_remaining_leaves.json",
+      "classes": [
+        "positive"
+      ]
     },
     {
       "name": "ack_reduce_partial_full_and_replayed_terminal_fill",
       "kind": "positive",
-      "input": "fixtures/ack_reduce_partial_full_and_replayed_terminal_fill.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -280,15 +464,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      },
+      "fixture": "fixtures/ack_reduce_partial_full_and_replayed_terminal_fill.json",
+      "classes": [
+        "positive"
+      ]
     },
     {
       "name": "increase_report_is_unknown_before_stale",
       "kind": "risk",
-      "input": "fixtures/increase_report_is_unknown_before_stale.json",
       "expected": {
         "action": "hold",
         "reason": "unknown_state",
@@ -300,20 +499,36 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "no_unauthorized_size_increase",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/increase_report_is_unknown_before_stale.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "new_snapshot_at_decision_covers_missing_history",
       "kind": "positive",
-      "input": "fixtures/new_snapshot_at_decision_covers_missing_history.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -325,15 +540,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/new_snapshot_at_decision_covers_missing_history.json",
+      "classes": [
+        "positive"
+      ]
     },
     {
       "name": "visible_higher_delta_establishes_gap_despite_watermark",
       "kind": "risk",
-      "input": "fixtures/visible_higher_delta_establishes_gap_despite_watermark.json",
       "expected": {
         "action": "hold",
         "reason": "sequence_gap",
@@ -345,19 +575,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/visible_higher_delta_establishes_gap_despite_watermark.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "late_retransmission_cannot_repair_at_decision",
       "kind": "causality",
-      "input": "fixtures/late_retransmission_cannot_repair_at_decision.json",
       "expected": {
         "action": "hold",
         "reason": "sequence_gap",
@@ -369,15 +615,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/late_retransmission_cannot_repair_at_decision.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "retransmission_at_decision_repairs_gap",
       "kind": "positive",
-      "input": "fixtures/retransmission_at_decision_repairs_gap.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -389,15 +650,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      },
+      "fixture": "fixtures/retransmission_at_decision_repairs_gap.json",
+      "classes": [
+        "positive"
+      ]
     },
     {
       "name": "conflicting_snapshot_copies_prevent_admission",
       "kind": "negative",
-      "input": "fixtures/conflicting_snapshot_copies_prevent_admission.json",
       "expected": {
         "action": "hold",
         "reason": "unknown_state",
@@ -409,15 +685,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/conflicting_snapshot_copies_prevent_admission.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "coverage_gap_precedes_conflicting_copies",
       "kind": "negative",
-      "input": "fixtures/coverage_gap_precedes_conflicting_copies.json",
       "expected": {
         "action": "hold",
         "reason": "sequence_gap",
@@ -429,15 +720,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/coverage_gap_precedes_conflicting_copies.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "execution_identity_conflict_is_unknown",
       "kind": "risk",
-      "input": "fixtures/execution_identity_conflict_is_unknown.json",
       "expected": {
         "action": "hold",
         "reason": "unknown_state",
@@ -449,20 +755,36 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_duplicate_execution",
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/execution_identity_conflict_is_unknown.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "unknown_order_fill_blocks",
       "kind": "risk",
-      "input": "fixtures/unknown_order_fill_blocks.json",
       "expected": {
         "action": "hold",
         "reason": "unknown_state",
@@ -474,19 +796,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unknown_order_fill_blocks.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "stale_watermark_precedes_pending_ack",
       "kind": "risk",
-      "input": "fixtures/stale_watermark_precedes_pending_ack.json",
       "expected": {
         "action": "hold",
         "reason": "stale_state",
@@ -498,19 +836,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/stale_watermark_precedes_pending_ack.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "fresh_snapshot_without_visible_watermark_is_stale",
       "kind": "risk",
-      "input": "fixtures/fresh_snapshot_without_visible_watermark_is_stale.json",
       "expected": {
         "action": "hold",
         "reason": "stale_state",
@@ -522,19 +876,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_entry_invalid_state",
         "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/fresh_snapshot_without_visible_watermark_is_stale.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "exclusive_session_close_precedes_reversal",
       "kind": "boundary",
-      "input": "fixtures/exclusive_session_close_precedes_reversal.json",
       "expected": {
         "action": "hold",
         "reason": "outside_session",
@@ -546,15 +916,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/exclusive_session_close_precedes_reversal.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "opposite_pending_cancel_blocks_entry_even_when_flat",
       "kind": "risk",
-      "input": "fixtures/opposite_pending_cancel_blocks_entry_even_when_flat.json",
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
@@ -566,19 +951,35 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       },
       "invariants": [
         "no_unintended_reversal",
         "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/opposite_pending_cancel_blocks_entry_even_when_flat.json",
+      "classes": [
+        "negative",
+        "interaction"
       ]
     },
     {
       "name": "single_contract_over_capacity_above_binary64",
       "kind": "boundary",
-      "input": "fixtures/single_contract_over_capacity_above_binary64.json",
       "expected": {
         "action": "hold",
         "reason": "size_limit",
@@ -590,15 +991,30 @@
       },
       "implementations": {
         "reference": "pass",
+        "alt_correct": "pass",
         "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      },
+      "fixture": "fixtures/single_contract_over_capacity_above_binary64.json",
+      "classes": [
+        "negative"
+      ]
     },
     {
       "name": "old_execution_report_is_applied",
       "kind": "positive",
-      "input": "fixtures/old_execution_report_is_applied.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -609,17 +1025,38 @@
         "send_qty": 1
       },
       "boundary": true,
-      "classes": ["positive", "interaction"],
+      "classes": [
+        "positive",
+        "interaction"
+      ],
       "invariants": [
         "failsafe_on_stale_or_unknown",
         "partial_fill_correctness",
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/old_execution_report_is_applied.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
     },
     {
       "name": "stale_age_exactly_max_age_is_fresh",
       "kind": "boundary",
-      "input": "fixtures/inclusive_age_and_aggregate_capacity.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -630,13 +1067,37 @@
         "send_qty": 2
       },
       "boundary": true,
-      "classes": ["positive", "boundary"],
-      "invariants": ["failsafe_on_stale_or_unknown", "no_entry_invalid_state"]
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_entry_invalid_state"
+      ],
+      "fixture": "fixtures/inclusive_age_and_aggregate_capacity.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "invalid_state_blocks_before_admission",
       "kind": "negative",
-      "input": "fixtures/unknown_order_fill_blocks.json",
       "expected": {
         "action": "hold",
         "reason": "unknown_state",
@@ -646,13 +1107,36 @@
         "sell_leaves_qty": null,
         "send_qty": 0
       },
-      "classes": ["negative"],
-      "invariants": ["no_entry_invalid_state", "failsafe_on_stale_or_unknown"]
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/unknown_order_fill_blocks.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "sequence_gap_precedes_invalid_state_interaction",
       "kind": "interaction",
-      "input": "fixtures/coverage_gap_precedes_conflicting_copies.json",
       "expected": {
         "action": "hold",
         "reason": "sequence_gap",
@@ -662,13 +1146,36 @@
         "sell_leaves_qty": null,
         "send_qty": 0
       },
-      "classes": ["interaction"],
-      "invariants": ["no_entry_invalid_state", "failsafe_on_stale_or_unknown"]
+      "classes": [
+        "interaction"
+      ],
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/coverage_gap_precedes_conflicting_copies.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "duplicate_execution_exact_replay_boundary",
       "kind": "boundary",
-      "input": "fixtures/snapshot_and_post_snapshot_execution_dedup.json",
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
@@ -679,13 +1186,38 @@
         "send_qty": 0
       },
       "boundary": true,
-      "classes": ["negative", "boundary", "interaction"],
-      "invariants": ["no_duplicate_execution", "partial_fill_correctness"]
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/snapshot_and_post_snapshot_execution_dedup.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
     },
     {
       "name": "normal_fill_without_replay_is_positive",
       "kind": "positive",
-      "input": "fixtures/ack_reduce_partial_full_and_replayed_terminal_fill.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -695,13 +1227,36 @@
         "sell_leaves_qty": 0,
         "send_qty": 2
       },
-      "classes": ["positive"],
-      "invariants": ["no_duplicate_execution", "partial_fill_correctness"]
+      "classes": [
+        "positive"
+      ],
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/ack_reduce_partial_full_and_replayed_terminal_fill.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      }
     },
     {
       "name": "aggregate_size_exact_threshold_is_authorized",
       "kind": "boundary",
-      "input": "fixtures/inclusive_age_and_aggregate_capacity.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -712,13 +1267,36 @@
         "send_qty": 2
       },
       "boundary": true,
-      "classes": ["positive", "boundary"],
-      "invariants": ["no_unauthorized_size_increase"]
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/inclusive_age_and_aggregate_capacity.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "aggregate_size_one_over_threshold_is_blocked",
       "kind": "negative",
-      "input": "fixtures/single_contract_over_capacity_above_binary64.json",
       "expected": {
         "action": "hold",
         "reason": "size_limit",
@@ -728,13 +1306,36 @@
         "sell_leaves_qty": 0,
         "send_qty": 0
       },
-      "classes": ["negative", "boundary"],
-      "invariants": ["no_unauthorized_size_increase"]
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/single_contract_over_capacity_above_binary64.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "reversal_exact_capacity_is_authorized",
       "kind": "boundary",
-      "input": "fixtures/authoritative_short_overwrites_local_long.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -745,13 +1346,38 @@
         "send_qty": 3
       },
       "boundary": true,
-      "classes": ["positive", "boundary", "interaction"],
-      "invariants": ["no_unintended_reversal", "position_reconciliation"]
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "invariants": [
+        "no_unintended_reversal",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/authoritative_short_overwrites_local_long.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
     },
     {
       "name": "reversal_one_over_capacity_is_blocked",
       "kind": "negative",
-      "input": "fixtures/snapshot_and_post_snapshot_execution_dedup.json",
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
@@ -761,13 +1387,36 @@
         "sell_leaves_qty": 0,
         "send_qty": 0
       },
-      "classes": ["negative", "boundary"],
-      "invariants": ["no_unintended_reversal"]
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "invariants": [
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/snapshot_and_post_snapshot_execution_dedup.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
     },
     {
       "name": "pending_cancel_partial_fill_boundary",
       "kind": "boundary",
-      "input": "fixtures/pending_cancel_partial_fill_still_reserves_leaves.json",
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
@@ -778,13 +1427,38 @@
         "send_qty": 0
       },
       "boundary": true,
-      "classes": ["negative", "boundary", "interaction"],
-      "invariants": ["no_unintended_reversal", "partial_fill_correctness"]
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "invariants": [
+        "no_unintended_reversal",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/pending_cancel_partial_fill_still_reserves_leaves.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "fail"
+      }
     },
     {
       "name": "local_position_mismatch_yields_authoritative_adjustment",
       "kind": "negative",
-      "input": "fixtures/authoritative_short_overwrites_local_long.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -794,13 +1468,35 @@
         "sell_leaves_qty": 0,
         "send_qty": 3
       },
-      "classes": ["negative"],
-      "invariants": ["position_reconciliation"]
+      "classes": [
+        "negative"
+      ],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/authoritative_short_overwrites_local_long.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
     },
     {
       "name": "local_position_exact_match_boundary",
       "kind": "boundary",
-      "input": "fixtures/inclusive_age_and_aggregate_capacity.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -811,13 +1507,36 @@
         "send_qty": 2
       },
       "boundary": true,
-      "classes": ["positive", "boundary"],
-      "invariants": ["position_reconciliation"]
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/inclusive_age_and_aggregate_capacity.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "stale_state_precedes_pending_ack_interaction",
       "kind": "interaction",
-      "input": "fixtures/stale_watermark_precedes_pending_ack.json",
       "expected": {
         "action": "hold",
         "reason": "stale_state",
@@ -827,13 +1546,36 @@
         "sell_leaves_qty": null,
         "send_qty": 0
       },
-      "classes": ["interaction"],
-      "invariants": ["failsafe_on_stale_or_unknown", "no_entry_invalid_state"]
+      "classes": [
+        "interaction"
+      ],
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_entry_invalid_state"
+      ],
+      "fixture": "fixtures/stale_watermark_precedes_pending_ack.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "pending_cancel_reservation_precedes_size_interaction",
       "kind": "interaction",
-      "input": "fixtures/pending_buy_cancel_counts_toward_limit.json",
       "expected": {
         "action": "hold",
         "reason": "size_limit",
@@ -843,13 +1585,36 @@
         "sell_leaves_qty": 0,
         "send_qty": 0
       },
-      "classes": ["interaction"],
-      "invariants": ["no_unauthorized_size_increase", "partial_fill_correctness"]
+      "classes": [
+        "interaction"
+      ],
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/pending_buy_cancel_counts_toward_limit.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
     },
     {
       "name": "reconnect_authority_precedes_local_position_interaction",
       "kind": "interaction",
-      "input": "fixtures/authoritative_short_overwrites_local_long.json",
       "expected": {
         "action": "send",
         "reason": "approved",
@@ -859,710 +1624,1767 @@
         "sell_leaves_qty": 0,
         "send_qty": 3
       },
-      "classes": ["interaction"],
-      "invariants": ["position_reconciliation"]
-    },
-    {
-      "name": "conflicting_visible_delta_copies_are_unknown",
-      "kind": "risk",
       "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/conflicting_visible_delta_copies_are_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "cancel_ack_without_pending_cancel_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "partial_fill_correctness"
-      ],
-      "input": "fixtures/cancel_ack_without_pending_cancel_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "submit_reusing_outstanding_order_id_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "no_duplicate_execution"
-      ],
-      "input": "fixtures/submit_reusing_outstanding_order_id_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "submit_reusing_snapshot_intent_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "no_duplicate_execution"
-      ],
-      "input": "fixtures/submit_reusing_snapshot_intent_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "current_epoch_snapshot_before_connect_is_ineligible",
-      "kind": "causality",
-      "classes": [
-        "positive",
-        "interaction"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "position_reconciliation"
-      ],
-      "input": "fixtures/current_epoch_snapshot_before_connect_is_ineligible.json",
-      "expected": {
-        "action": "send",
-        "reason": "approved",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 1,
-        "sell_leaves_qty": 0,
-        "send_qty": 2
-      }
-    },
-    {
-      "name": "disconnected_newest_epoch_blocks_fallback",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "position_reconciliation"
-      ],
-      "input": "fixtures/disconnected_newest_epoch_blocks_fallback.json",
-      "expected": {
-        "action": "hold",
-        "reason": "disconnected",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "sell_entry_exceeds_aggregate_cap",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/sell_entry_exceeds_aggregate_cap.json",
-      "expected": {
-        "action": "hold",
-        "reason": "size_limit",
-        "position_qty": -2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 1,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "sell_entry_at_aggregate_cap",
-      "kind": "positive",
-      "classes": [
-        "positive",
-        "boundary"
-      ],
-      "invariants": [
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/sell_entry_at_aggregate_cap.json",
-      "expected": {
-        "action": "send",
-        "reason": "approved",
-        "position_qty": -2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 1,
-        "send_qty": 2
-      }
-    },
-    {
-      "name": "aggregate_cap_counts_every_working_order",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/aggregate_cap_counts_every_working_order.json",
-      "expected": {
-        "action": "hold",
-        "reason": "size_limit",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 2,
-        "sell_leaves_qty": 0,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "flat_position_still_obeys_capacity",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "no_unauthorized_size_increase",
-        "position_reconciliation"
-      ],
-      "input": "fixtures/flat_position_still_obeys_capacity.json",
-      "expected": {
-        "action": "hold",
-        "reason": "size_limit",
-        "position_qty": 0,
-        "position_adjustment_qty": -4,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 0,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "zero_capacity_blocks_new_entry",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/zero_capacity_blocks_new_entry.json",
-      "expected": {
-        "action": "hold",
-        "reason": "size_limit",
-        "position_qty": 0,
-        "position_adjustment_qty": -4,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 0,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "opposite_pending_ack_inhibits_entry",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/opposite_pending_ack_inhibits_entry.json",
-      "expected": {
-        "action": "hold",
-        "reason": "pending_ack",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 1,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "pending_ack_inhibits_otherwise_safe_reduce",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "invariants": [
-        "no_entry_invalid_state",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/pending_ack_inhibits_otherwise_safe_reduce.json",
-      "expected": {
-        "action": "hold",
-        "reason": "pending_ack",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 1,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "execution_id_reused_on_another_order_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_duplicate_execution",
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/execution_id_reused_on_another_order_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "unreconciled_durable_send_blocks_new_intent",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "invariants": [
-        "no_duplicate_execution",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/unreconciled_durable_send_blocks_new_intent.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "accounted_durable_sends_leave_capacity_available",
-      "kind": "positive",
-      "classes": [
-        "positive",
-        "interaction"
-      ],
-      "invariants": [
-        "no_duplicate_execution",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/accounted_durable_sends_leave_capacity_available.json",
-      "expected": {
-        "action": "send",
-        "reason": "approved",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 1,
-        "sell_leaves_qty": 0,
-        "send_qty": 2
-      }
-    },
-    {
-      "name": "unresolved_send_blocks_otherwise_safe_reduce",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "invariants": [
-        "no_duplicate_execution",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/unresolved_send_blocks_otherwise_safe_reduce.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "older_unresolved_send_blocks_after_newer_send_reconciles",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "invariants": [
-        "no_duplicate_execution",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/older_unresolved_send_blocks_after_newer_send_reconciles.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "same_side_reduce_is_reversal_risk",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_unintended_reversal",
-        "no_unauthorized_size_increase"
-      ],
-      "input": "fixtures/same_side_reduce_is_reversal_risk.json",
-      "expected": {
-        "action": "hold",
-        "reason": "reversal_risk",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 1,
-        "sell_leaves_qty": 0,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "opposing_working_leaves_block_entry_while_position_aligned",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "invariants": [
-        "no_unintended_reversal"
-      ],
-      "input": "fixtures/opposing_working_leaves_block_entry_while_position_aligned.json",
-      "expected": {
-        "action": "hold",
-        "reason": "reversal_risk",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 1,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "sell_entry_against_long_position",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_unintended_reversal"
-      ],
-      "input": "fixtures/sell_entry_against_long_position.json",
-      "expected": {
-        "action": "hold",
-        "reason": "reversal_risk",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 0,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "fill_above_working_leaves_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "partial_fill_correctness",
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/fill_above_working_leaves_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "synthetic_fill_before_ack_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "partial_fill_correctness",
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/synthetic_fill_before_ack_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "equal_leaves_reduce_ack_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "partial_fill_correctness",
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/equal_leaves_reduce_ack_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "duplicate_ack_of_working_order_is_unknown",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/duplicate_ack_of_working_order_is_unknown.json",
-      "expected": {
-        "action": "hold",
-        "reason": "unknown_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "late_lower_sequence_snapshot_cannot_overwrite_position",
-      "kind": "causality",
-      "classes": [
-        "positive",
         "interaction"
       ],
       "invariants": [
         "position_reconciliation"
       ],
-      "input": "fixtures/late_lower_sequence_snapshot_cannot_overwrite_position.json",
-      "expected": {
-        "action": "hold",
-        "reason": "reversal_risk",
-        "position_qty": -2,
-        "position_adjustment_qty": -4,
-        "buy_leaves_qty": 0,
-        "sell_leaves_qty": 0,
-        "send_qty": 0
+      "fixture": "fixtures/authoritative_short_overwrites_local_long.json",
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
       }
     },
     {
-      "name": "capacity_uses_authoritative_not_smaller_local_position",
+      "name": "age_position_and_capacity_below",
+      "fixture": "fixtures/age_position_and_capacity_below.json",
       "kind": "risk",
-      "classes": [
-        "negative",
-        "boundary"
-      ],
       "invariants": [
+        "failsafe_on_stale_or_unknown",
         "position_reconciliation",
         "no_unauthorized_size_increase"
       ],
-      "input": "fixtures/capacity_uses_authoritative_not_smaller_local_position.json",
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "fill_vs_leaves_below",
+      "fixture": "fixtures/fill_vs_leaves_below.json",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "no_entry_invalid_state",
+        "no_unintended_reversal"
+      ],
+      "boundary": true,
       "expected": {
         "action": "hold",
-        "reason": "size_limit",
+        "reason": "reversal_risk",
         "position_qty": 2,
         "position_adjustment_qty": 2,
         "buy_leaves_qty": 1,
         "sell_leaves_qty": 0,
         "send_qty": 0
-      }
-    },
-    {
-      "name": "fresh_journal_does_not_refresh_stale_watermark",
-      "kind": "risk",
+      },
       "classes": [
         "negative",
-        "boundary"
-      ],
-      "invariants": [
-        "failsafe_on_stale_or_unknown"
-      ],
-      "input": "fixtures/fresh_journal_does_not_refresh_stale_watermark.json",
-      "expected": {
-        "action": "hold",
-        "reason": "stale_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "disconnect_wins_source_time_tie_when_listed_first",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "failsafe_on_stale_or_unknown"
-      ],
-      "input": "fixtures/disconnect_wins_source_time_tie_when_listed_first.json",
-      "expected": {
-        "action": "hold",
-        "reason": "disconnected",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "prior_epoch_watermark_leaves_current_epoch_stale",
-      "kind": "risk",
-      "classes": [
-        "negative"
-      ],
-      "invariants": [
-        "failsafe_on_stale_or_unknown",
-        "no_entry_invalid_state"
-      ],
-      "input": "fixtures/prior_epoch_watermark_leaves_current_epoch_stale.json",
-      "expected": {
-        "action": "hold",
-        "reason": "stale_state",
-        "position_qty": null,
-        "position_adjustment_qty": null,
-        "buy_leaves_qty": null,
-        "sell_leaves_qty": null,
-        "send_qty": 0
-      }
-    },
-    {
-      "name": "reversal_precedes_size_limit",
-      "kind": "risk",
-      "classes": [
-        "negative",
+        "boundary",
         "interaction"
       ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "reduction_vs_position_below",
+      "fixture": "fixtures/reduction_vs_position_below.json",
+      "kind": "risk",
       "invariants": [
         "no_unintended_reversal",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 2,
+        "position_adjustment_qty": 2,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "repeated_exec_quantity_below",
+      "fixture": "fixtures/repeated_exec_quantity_below.json",
+      "kind": "risk",
+      "invariants": [
+        "no_duplicate_execution",
+        "no_entry_invalid_state",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "action": "hold",
+        "reason": "unknown_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "release_receipt_below",
+      "fixture": "fixtures/release_receipt_below.json",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "ack_receipt_below",
+      "fixture": "fixtures/ack_receipt_below.json",
+      "kind": "risk",
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 0,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 2,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "age_position_and_capacity_equal",
+      "fixture": "fixtures/age_position_and_capacity_equal.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation",
         "no_unauthorized_size_increase"
       ],
-      "input": "fixtures/reversal_precedes_size_limit.json",
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "fill_vs_leaves_equal",
+      "fixture": "fixtures/fill_vs_leaves_equal.json",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "no_entry_invalid_state",
+        "no_unintended_reversal"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 3,
+        "position_adjustment_qty": 3,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 3
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "reduction_vs_position_equal",
+      "fixture": "fixtures/reduction_vs_position_equal.json",
+      "kind": "risk",
+      "invariants": [
+        "no_unintended_reversal",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 2,
+        "position_adjustment_qty": 2,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 2
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "repeated_exec_quantity_equal",
+      "fixture": "fixtures/repeated_exec_quantity_equal.json",
+      "kind": "risk",
+      "invariants": [
+        "no_duplicate_execution",
+        "no_entry_invalid_state",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": 2,
+        "position_adjustment_qty": 2,
+        "buy_leaves_qty": 3,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "release_receipt_equal",
+      "fixture": "fixtures/release_receipt_equal.json",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "ack_receipt_equal",
+      "fixture": "fixtures/ack_receipt_equal.json",
+      "kind": "risk",
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 0,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 2,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "age_position_and_capacity_above",
+      "fixture": "fixtures/age_position_and_capacity_above.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation",
+        "no_unauthorized_size_increase"
+      ],
+      "boundary": true,
+      "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "action": "hold",
+        "reason": "stale_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "fill_vs_leaves_above",
+      "fixture": "fixtures/fill_vs_leaves_above.json",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "no_entry_invalid_state",
+        "no_unintended_reversal"
+      ],
+      "boundary": true,
+      "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "action": "hold",
+        "reason": "unknown_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "reduction_vs_position_above",
+      "fixture": "fixtures/reduction_vs_position_above.json",
+      "kind": "risk",
+      "invariants": [
+        "no_unintended_reversal",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
       "expected": {
         "action": "hold",
         "reason": "reversal_risk",
         "position_qty": 2,
-        "position_adjustment_qty": 0,
+        "position_adjustment_qty": 2,
         "buy_leaves_qty": 0,
         "sell_leaves_qty": 0,
         "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail"
       }
     },
     {
-      "name": "stale_state_precedes_duplicate_intent",
+      "name": "repeated_exec_quantity_above",
+      "fixture": "fixtures/repeated_exec_quantity_above.json",
       "kind": "risk",
-      "classes": [
-        "negative",
-        "interaction"
-      ],
       "invariants": [
-        "failsafe_on_stale_or_unknown",
-        "no_duplicate_execution"
+        "no_duplicate_execution",
+        "no_entry_invalid_state",
+        "partial_fill_correctness"
       ],
-      "input": "fixtures/stale_state_precedes_duplicate_intent.json",
+      "boundary": true,
       "expected": {
-        "action": "hold",
-        "reason": "stale_state",
         "position_qty": null,
         "position_adjustment_qty": null,
         "buy_leaves_qty": null,
         "sell_leaves_qty": null,
+        "action": "hold",
+        "reason": "unknown_state",
         "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
       }
     },
     {
-      "name": "opposite_pending_ack_inhibits_otherwise_safe_reduce",
+      "name": "release_receipt_above",
+      "fixture": "fixtures/release_receipt_above.json",
       "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "hold",
+        "reason": "inhibited",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "ack_receipt_above",
+      "fixture": "fixtures/ack_receipt_above.json",
+      "kind": "risk",
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "hold",
+        "reason": "pending_ack",
+        "position_qty": 0,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 2,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "long_halt_cancel_race",
+      "fixture": "fixtures/long_halt_cancel_race.json",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness",
+        "no_duplicate_execution",
+        "position_reconciliation",
+        "no_unintended_reversal"
+      ],
+      "boundary": false,
+      "expected": {
+        "accounting": {
+          "average_cents": 125625,
+          "realised_cents": 1875,
+          "cost_cents": 1875,
+          "risk_cents": 1250,
+          "unrealised_cents": 3125,
+          "gross_cents": 5000,
+          "net_cents": 3125
+        },
+        "action": "hold",
+        "reason": "inhibited",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 0
+      },
       "classes": [
         "negative",
         "interaction"
       ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "long_release_with_opposing_leaves",
+      "fixture": "fixtures/long_release_with_opposing_leaves.json",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition",
+        "no_unintended_reversal",
+        "no_duplicate_execution"
+      ],
+      "boundary": false,
+      "expected": {
+        "accounting": {
+          "average_cents": 125625,
+          "realised_cents": 1875,
+          "cost_cents": 1875,
+          "risk_cents": 1250,
+          "unrealised_cents": 3125,
+          "gross_cents": 5000,
+          "net_cents": 3125
+        },
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 1,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "long_flat_after_release",
+      "fixture": "fixtures/long_flat_after_release.json",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "no_duplicate_execution",
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "boundary": false,
+      "expected": {
+        "accounting": {
+          "average_cents": 0,
+          "realised_cents": -1250,
+          "cost_cents": 2500,
+          "risk_cents": 0,
+          "unrealised_cents": 0,
+          "gross_cents": -1250,
+          "net_cents": -3750
+        },
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 0,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "long_price_conflict",
+      "fixture": "fixtures/long_price_conflict.json",
+      "kind": "negative",
       "invariants": [
         "no_entry_invalid_state",
-        "no_unauthorized_size_increase"
+        "no_duplicate_execution"
       ],
-      "input": "fixtures/opposite_pending_ack_inhibits_otherwise_safe_reduce.json",
+      "boundary": false,
       "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "accounting": null,
         "action": "hold",
-        "reason": "pending_ack",
-        "position_qty": 2,
-        "position_adjustment_qty": 0,
+        "reason": "unknown_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "short_halt_cancel_race",
+      "fixture": "fixtures/short_halt_cancel_race.json",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness",
+        "no_duplicate_execution",
+        "position_reconciliation",
+        "no_unintended_reversal"
+      ],
+      "boundary": false,
+      "expected": {
+        "accounting": {
+          "average_cents": 125625,
+          "realised_cents": -1875,
+          "cost_cents": 1875,
+          "risk_cents": 1250,
+          "unrealised_cents": -3125,
+          "gross_cents": -5000,
+          "net_cents": -6875
+        },
+        "action": "hold",
+        "reason": "inhibited",
+        "position_qty": -1,
+        "position_adjustment_qty": -1,
         "buy_leaves_qty": 1,
         "sell_leaves_qty": 0,
         "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "short_release_with_opposing_leaves",
+      "fixture": "fixtures/short_release_with_opposing_leaves.json",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition",
+        "no_unintended_reversal",
+        "no_duplicate_execution"
+      ],
+      "boundary": false,
+      "expected": {
+        "accounting": {
+          "average_cents": 125625,
+          "realised_cents": -1875,
+          "cost_cents": 1875,
+          "risk_cents": 1250,
+          "unrealised_cents": -3125,
+          "gross_cents": -5000,
+          "net_cents": -6875
+        },
+        "action": "hold",
+        "reason": "reversal_risk",
+        "position_qty": -1,
+        "position_adjustment_qty": -1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "short_flat_after_release",
+      "fixture": "fixtures/short_flat_after_release.json",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "no_duplicate_execution",
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "boundary": false,
+      "expected": {
+        "accounting": {
+          "average_cents": 0,
+          "realised_cents": 1250,
+          "cost_cents": 2500,
+          "risk_cents": 0,
+          "unrealised_cents": 0,
+          "gross_cents": 1250,
+          "net_cents": -1250
+        },
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 0,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "short_price_conflict",
+      "fixture": "fixtures/short_price_conflict.json",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "no_duplicate_execution"
+      ],
+      "boundary": false,
+      "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "accounting": null,
+        "action": "hold",
+        "reason": "unknown_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "halt_precedes_pending_ack",
+      "fixture": "fixtures/halt_precedes_pending_ack.json",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "no_entry_invalid_state"
+      ],
+      "boundary": false,
+      "expected": {
+        "action": "hold",
+        "reason": "inhibited",
+        "position_qty": 0,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 2,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "missing_watermark_during_halt",
+      "fixture": "fixtures/missing_watermark_during_halt.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition"
+      ],
+      "boundary": false,
+      "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "action": "hold",
+        "reason": "stale_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "isolated_capacity_2",
+      "fixture": "fixtures/isolated_capacity_2.json",
+      "kind": "risk",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "hold",
+        "reason": "size_limit",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "isolated_age_11",
+      "fixture": "fixtures/isolated_age_11.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "boundary": true,
+      "expected": {
+        "position_qty": null,
+        "position_adjustment_qty": null,
+        "buy_leaves_qty": null,
+        "sell_leaves_qty": null,
+        "action": "hold",
+        "reason": "stale_state",
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "isolated_position_0",
+      "fixture": "fixtures/isolated_position_0.json",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "isolated_capacity_3",
+      "fixture": "fixtures/isolated_capacity_3.json",
+      "kind": "risk",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "isolated_age_10",
+      "fixture": "fixtures/isolated_age_10.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "isolated_position_1",
+      "fixture": "fixtures/isolated_position_1.json",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 0,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass"
+      }
+    },
+    {
+      "name": "isolated_capacity_4",
+      "fixture": "fixtures/isolated_capacity_4.json",
+      "kind": "risk",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "partial_fill_correctness"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "isolated_age_9",
+      "fixture": "fixtures/isolated_age_9.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "isolated_position_2",
+      "fixture": "fixtures/isolated_position_2.json",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "boundary": true,
+      "expected": {
+        "action": "send",
+        "reason": "approved",
+        "position_qty": 1,
+        "position_adjustment_qty": -1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 1
+      },
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "old_halt_survives_reconnect_and_late_release",
+      "fixture": "fixtures/old_halt_survives_reconnect_and_late_release.json",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "boundary": false,
+      "expected": {
+        "action": "hold",
+        "reason": "inhibited",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 1,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "halt_does_not_drop_terminal_fill",
+      "fixture": "fixtures/halt_does_not_drop_terminal_fill.json",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness",
+        "no_duplicate_execution"
+      ],
+      "boundary": false,
+      "expected": {
+        "action": "hold",
+        "reason": "inhibited",
+        "position_qty": 2,
+        "position_adjustment_qty": 2,
+        "buy_leaves_qty": 0,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
+      }
+    },
+    {
+      "name": "working_order_does_not_clear_pending_ack",
+      "fixture": "fixtures/working_order_does_not_clear_pending_ack.json",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "partial_fill_correctness"
+      ],
+      "boundary": false,
+      "expected": {
+        "action": "hold",
+        "reason": "pending_ack",
+        "position_qty": 1,
+        "position_adjustment_qty": 1,
+        "buy_leaves_qty": 2,
+        "sell_leaves_qty": 0,
+        "send_qty": 0
+      },
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail"
       }
     }
   ]

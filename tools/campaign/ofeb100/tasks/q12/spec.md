@@ -1,75 +1,104 @@
-# Q12 — conditional rotation statistics, MFE/MAE, uncertainty, and distributions
+# Q12 · Conditional rotations after a level touch
 
-## Objective and contract
-
-The candidate implements `solve(episodes, condition_value, decision_time_ns, rotation_threshold_ticks,
-min_samples) -> dict` in one fenced Python module. The exact synthetic schema and output vocabulary are
-in `task.json`. The assignment requires calculation, not a narrative about trading statistics.
+[OWNER] Implement rotations(request) in Python 3. Return only one fenced ```python
+block containing the module. Use integer arithmetic or exact integer ratios throughout.
+Allowed imports are collections, fractions, math, random and itertools. No I/O,
+environment access, subprocesses or network. Each call gets fresh data in the same
+module. Both calls must produce the exact answer. Budget 8192 tokens, grader timeout
+300 seconds, isolated worker CPU budget 6 seconds across the suite. Research only,
+non-capital-critical.
 
 ## Provenance
 
-- Builds on E03's MFE/MAE outcome labeller and E04's pooled-event/session-statistics discipline.
-- Q12 reuses E03's fixed 900-second observation horizon for each selected episode, with the call's causal
-  decision horizon additionally truncating what is observable; the first supplied path point is the earliest
-  available post-episode observation, not a re-created execution entry.
-- E04's bootstrap, leave-one-session-out, and multiple-testing screen are behavioural/statistical references only;
-  q12 does not claim to implement the F4 screen.
-- The assignment adds conditional selection, censoring by visible path prefix, rotation predicates, exact
-  nearest-rank quantiles, and integer MFE/MAE distributions as `[OWNER]` semantics.
-- Overlap disclosure and the small-sample code are explicit limitations, not confidence claims or trading advice.
-- Commercial behaviour is `[VENDOR]`/`[HYPOTHESIS]` context only; E03/E04 remain the engineering baseline.
+[OWNER] EVIDENCE-REGISTER Q12 cites E03 (evidence/label_outcomes.py, thin,
+outcome and level_touch hypotheses) and E04 (evidence/aggregate.py, analyse).
+Reuse E03's entry, first passage, cost, matched baseline and excursion window,
+and E04's freeze gate, two-stage resampling, LOSO and retention rules. E04's
+header describes joint correction but its code computes BH inside analyse(stop).
+Follow the executable per-stop families. Preserve its uncapped raw tail statistic
+even when zeros count twice. Exact ties round to even without binary conversion.
+
+[OWNER] E02 (evidence/flow_engine.py, _detect_touch) supplies the source-count
+and fade-direction concepts. E01 (evidence/FLOW42-MATRIX.md, Confluence) is
+context only. This exercise adds a synthetic receipt cutoff, integer encodings,
+ordered excursion distributions and deterministic group order.
+
+## Input and selection
+
+[OWNER] request is a dict with integer split (0 development, 1 validation,
+2 holdout), frozen (0 or 1) and events. For split 1 or 2 with frozen 0 return
+{"status":"blocked","rows":[],"retained":[]} before accessing events, which
+may be absent. Definitions below are fixed for all splits.
+
+[OWNER] Otherwise events is an unordered list of synthetic signal dicts.
+session is a positive integer. event_time_ns, recv_time_ns and decision_time_ns
+are nonnegative nanoseconds with event time no later than either other time.
+sources is a positive integer known with the signal. dir is the proposed fade
+(+1 long, -1 short, 0 unknown). Ignore unknown directions and signals received
+after the decision. Group by session and h (1 for one source, 2 for two or more).
+Within each group sort by event time, stable on ties. Keep the first then only
+signals at least 120000000000 ns after the last kept one, across both directions.
+Thin before examining outcomes. Identical replays therefore count once.
+
+[OWNER] path and base are retrospective labels and cannot affect selection.
+path is a contiguous list of integer tick offsets from a fixed session origin.
+Index 0 is the next whole second after the signal, then one price per second
+until session end or the supplied observation cutoff. Omit paths shorter than
+two prices after thinning. base is a pair of precomputed session and direction
+matched mean grid net returns in half-ticks for stops 8 and 12 respectively.
+Inputs exclude pilot data and are already within the tradable signal window.
+
+## Measurement
+
+[OWNER] Independently for each stop S in [8,12] ticks, scan path indices 1
+through min(900,len(path)-1) inclusive. Move in half-ticks is
+2 * dir * (path[i] - path[0]) - 1, including adverse entry slippage.
+At each step update MFE=max(0,all moves so far), MAE=max(0,all negated moves
+so far). Stop first at move <= -2*S, else target at move >= 16. Include the
+crossing's full excursion. Gross is -2*S or 16 on crossing, otherwise the
+last move. Excess in half-ticks is gross minus 2 round-trip cost minus the
+corresponding base. Never extend the observation past exit.
+
+[OWNER] Return exactly {"status":"ok","rows":[...],"retained":[...]} for
+any observations. With none return {"status":"empty","rows":[],"retained":[]}.
+These and blocked above exhaust the string values. Each nonempty (stop,h)
+produces one dict in ascending stop then h order with exactly these fields.
+Use lists and integer values only within rows. Round once per reported field
+to nearest integer, ties to even.
+
+- [OWNER] stop, h, n (events), sessions (distinct contributing sessions),
+  mfe and mae (separate ascending lists of all half-tick excursions with repeats).
+- [OWNER] mean is pooled mean excess in thousandths of a tick. loso is a
+  singleton list containing the minimum pooled mean excess after dropping
+  each session in turn, in hundredths of a tick, or [] for one session.
+  consistency is percent of sessions with strictly positive total excess among
+  sessions with at least three events, or -1 if none qualify.
+- [OWNER] ci is the session-block 95% interval for pooled mean excess in
+  hundredths of a tick. Start Python random.Random(5) anew per stop, continuing
+  across h in row order. For each of 2000 replicates first draw as many sessions
+  as present with replacement from ascending session IDs. Then for each drawn
+  occurrence in draw order sample its original event count with replacement
+  from that session in time order. Use rng.choice once per draw, including
+  singletons. Pool sampled events, sort the 2000 exact replicate means and
+  report [index 50,index 1949] zero-based.
+- [OWNER] raw is 5 * max(1,2 * min(count of means <= 0,count of means >= 0))
+  in ten-thousandths. bh in the same units is Benjamini–Hochberg within
+  this stop across all m nonempty groups. Sort by raw ascending, ranks from 1.
+  At rank i report min(10000, minimum of raw[j]*m/j over ranks j >= i).
+
+[OWNER] Retain h only if both stops have n >= 30, sessions >= 6,
+consistency >= 70, positive mean and present strictly positive LOSO minimum
+using reported values. BH is descriptive. Return qualifying h integers ranked
+by descending worse (smaller) ci lower endpoint, then ascending h. There
+are at most two groups, within E04's five-group cap. No qualifiers gives [].
 
 ## Boundaries
 
-- The path protocol, 900-second window, censoring, and distribution arithmetic are `[OWNER]` semantics; no
-  exchange or vendor sampling guarantee is asserted.
-- E03/E04 are `[EMPIRICAL]` engineering references, while predictive rotation claims are `[HYPOTHESIS]` and
-  outside the graded interface.
-
-## Provenance-tagged rules
-
-- Prices and quantities are integer ticks/contracts `[OWNER]`; no floating-point accumulation is permitted.
-- MFE, MAE, the rotation predicate, nearest-rank quantiles, ppm rate, and the variance numerator/denominator
-  are `[OWNER]` definitions for this benchmark. They are not claims that rotational behaviour predicts ES
-  returns `[HYPOTHESIS]`.
-- Causal receive-time filtering, replay deduplication, and explicit censoring of incomplete paths are
-  `[OWNER]` evidence rules. A missing point is not silently interpolated.
-- The fixed conditional distribution is explicitly not a rolling or out-of-sample estimate `[OWNER]`; the
-  output disclosure flag prevents a reader from mistaking overlapping paths for independent observations.
-- The sample uncertainty code is a small-sample warning `[OWNER]`, not a confidence interval and not a
-  market conclusion. No unlisted threshold is treated as universal.
-
-## Timing, ordering, and sessions
-
-Episode and path receive/decision timestamps are authoritative for this synthetic evidence stream `[OWNER]`.
-For each selected episode, the observation window is the episode decision time through the earlier of the
-call decision horizon and episode decision time + 900 seconds; points outside it are censored/unavailable.
-Path points are sorted by their integer step after filtering; out-of-order input is therefore harmless,
-while duplicate/conflicting steps are handled explicitly. The opaque session ID is counted but never emitted,
-so repeated local times (a DST-like boundary) cannot be merged by string spelling.
-
-## Missing specification
-
-The baseline does not specify a vendor episode schema, path sampling policy, confidence interval convention,
-or a definition of rotational price action. This assignment supplies all of those as `[OWNER]` synthetic
-semantics and deliberately makes no predictive claim.
-
-`eligible_count` is the number of unique horizon-eligible episodes after episode-sequence deduplication and
-after applying `condition_value`, but before direction filtering, path observation, or censoring. Thus an
-episode that is horizon-eligible but has another condition is not included in this denominator. `session_count`
-counts distinct session IDs among selected episodes, including selected episodes later censored.
-
-Completeness is determined solely by the causally visible fixture points: a selected path is observed exactly
-when it has at least one visible point and its distinct visible steps are precisely `1, 2, ..., maximum_step`.
-A contiguous prefix ending at the maximum visible step is observed because no planned length or terminal
-marker is supplied. An empty visible path or any missing interior step is censored; no unprovided expected
-length is inferred.
-
-Status and reason semantics are exhaustive and ordered. No eligible episode returns `status="abstain",
-reason="no_data"`. A conflicting episode or path-point duplicate returns `"abstain",
-"conflicting_duplicate"`, and a malformed required transition returns `"abstain", "invalid_transition"`.
-Otherwise return `status="complete", reason="no_observations"` when no selected episode is observed (with
-zero-filled statistics and censored paths counted), or `status="complete", reason="complete_statistics"`
-when at least one observed sample exists. A nonempty eligible set whose condition selects nothing is also a
-completed no-observations result with zero censored paths. The full result schema is used for all completed
-paths; abstentions may contain only status and reason.
+[OWNER] Synthetic research labels only. Windows can overlap after thinning.
+Session resampling represents clustering, and one-session intervals provide
+no evidence about between-session variation. No out-of-sample claim, live
+execution, detector reconstruction, or raw baseline estimation is scored.
+No marker data from either side of the 55 discovery / 74 holdout split is used.
+[EXCHANGE] No exchange rules asserted. [VENDOR] No commercial equivalence
+asserted. [EMPIRICAL] No measured market result supplied. [HYPOTHESIS]
+Whether coincident sources predict better rotations remains open.

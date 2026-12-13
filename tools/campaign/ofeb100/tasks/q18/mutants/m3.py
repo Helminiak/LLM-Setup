@@ -1,7 +1,62 @@
-def solve(events, snapshots, decision_time_ns, latency_ns, mark_tick, tick_value_cents, commission_cents_per_contract_side, slippage_ticks):
-    # Defect: uses every received event, including evidence that arrived after the decision horizon.
-    evs = sorted(events, key=lambda e: e.get("seq", 0))
-    subs = sum(e.get("qty", 0) for e in evs if e.get("kind") == "submit")
-    fills = sum(e.get("qty", 0) for e in evs if e.get("kind") == "trade")
-    fills = min(subs, fills)
-    return {"status": "complete", "reason": "complete", "duplicate_count": 0, "last_seq": evs[-1].get("seq", 0) if evs else 0, "session_count": 1, "submitted_contracts": subs, "filled_contracts": fills, "fill_count": fills, "remaining_contracts": subs - fills, "cancelled_contracts": 0, "buy_filled_contracts": fills, "sell_filled_contracts": 0, "position_contracts": fills, "queue_wait_contracts": 0, "gross_cashflow_cents": -fills * 100 * tick_value_cents, "commission_cents": fills * commission_cents_per_contract_side, "slippage_cents": fills * slippage_ticks * tick_value_cents, "gross_mark_value_cents": fills * mark_tick * tick_value_cents, "gross_pnl_cents": fills * (mark_tick - 100) * tick_value_cents, "net_pnl_cents": 0, "net_expectancy_cents_per_submitted_contract": 0}
+# violates: stop_first
+def replay(t):
+    visible = {}
+    for e in t["events"]:
+        s = e["seq"]
+        if s <= t["last_seq"] and e["recv_time_ns"] <= t["decision_time_ns"]:
+            if s not in visible or visible[s]["rev"] < e["rev"]:
+                visible[s] = e
+    row = dict(status="unknown", filled=0, realized=0, unrealized=0,
+               gross=0, costs=0, net=0, risk=0)
+    if len(visible) != t["last_seq"]:
+        return row
+
+    side, price, stop = t["side"], t["limit"], t["stop"]
+    ahead, qty, move = t["ahead"], 0, 0
+    state = "open"
+    for s in sorted(visible):
+        e = visible[s]
+        at = e["event_time_ns"]
+        if at < t["live_ns"] or at > t["end_ns"]:
+            continue
+        if at < t["cancel_ns"]:
+            if e["kind"] == "sweep" and e["aggressor"] == -side:
+                for level, volume in e["prints"]:
+                    if level != price:
+                        continue
+                    used = min(ahead, volume)
+                    ahead -= used
+                    qty += min(t["size"] - qty, volume - used)
+        elif qty and e["kind"] == "range":
+            moves = [side * (e[k] - price) for k in ("low", "high")]
+            if min(moves) <= -stop and max(moves) < 8:
+                state, move = "stop", -stop
+                break
+            if max(moves) >= 8:
+                state, move = "target", 8
+                break
+            move = side * (e["close"] - price)
+            if at == t["end_ns"]:
+                state = "time"
+                break
+
+    if not qty:
+        row["status"] = "unfilled"
+        return row
+    gross = move * qty * 1250
+    costs = qty * (625 if state == "open" else 1250)
+    row.update(status=state, filled=qty, gross=gross, costs=costs, net=gross-costs)
+    if state == "open":
+        row["unrealized"] = gross
+        row["risk"] = gross + qty * (stop * 1250 + 625)
+    else:
+        row["realized"] = gross
+    return row
+
+
+def simulate(batch):
+    rows = [replay(t) for t in batch["trials"]]
+    outcomes = [r["net"] for r in rows if r["status"] in ("stop", "target", "time")]
+    total, n = sum(outcomes), len(outcomes)
+    return dict(rows=rows, closed=n, net_closed=total,
+                expectancy=[total, n] if n else [], uncertainty="unestimated")

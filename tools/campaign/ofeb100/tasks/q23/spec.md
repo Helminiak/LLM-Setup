@@ -1,47 +1,86 @@
-# Q23 — Reconcile price structure with signed tape
-
-[OWNER] Implement `assess(payload)` in Python 3. Return the entire answer in a single ```python fenced block with no surrounding text. The grader calls the API twice in one process with identical input values and grades both results. Use Python's standard library. Filesystem, network, environment and subprocess access are prohibited.
-
-## Input
-
-[OWNER] The input is a dict with exactly the following keys. Prices are integer ES outright ticks relative to 5000.00 index points. Quantities are integer contracts. The fixture timestamps are integers in UTC nanoseconds on a synthetic clock. All rows refer to one ES outright instrument and one session. Session selection and opening-range construction are upstream.
-
-| Key | Value |
-|---|---|
-| `decision_time_ns` | Decision cutoff. |
-| `opening_range_ticks` | Closed interval `[low, high]` in ascending order, with distinct endpoints. The range is already frozen and available at the cutoff. |
-| `structure` | An object with `event_time_ns`, `recv_time_ns` and `price_ticks`, or `None` when no price snapshot exists. |
-| `tape` | Unordered list of trade objects. Each has `event_id` (integer), `event_time_ns`, `recv_time_ns`, `side` (`buy`, `sell` or `unknown`) and `contracts` (positive integer). Repeated IDs are identical copies. The empty list supplies zero known contracts and delta zero. |
-
-[OWNER] Inputs conform to the schema. A source clock can report an event time later than receipt time. For a structure snapshot or tape row to count, event time must be in the closed interval `[decision_time_ns - 10_000_000_000, decision_time_ns]` and receipt time must be at or before the cutoff. Discard rows outside this interval or received after the cutoff. Count each admissible tape ID once.
-
-## Evidence and precedence
-
-[OWNER] Determine structure and tape independently. Each direction field is exactly one of `long`, `short`, `neutral` or `unknown`.
-
-- Structure is `unknown` if its snapshot is missing or inadmissible. Otherwise, it is `long` at least 2 ticks above the frozen high, `short` at least 2 ticks below the frozen low, and `neutral` everywhere else.
-- Compute `known_contracts` as buy plus sell contracts and `delta_contracts` as buy minus sell contracts over admissible unique IDs. An `unknown` side contributes to neither. Tape is `unknown` below 20 known contracts regardless of delta. With at least 20 known contracts, it is `long` for delta at least +5, `short` for delta at most -5, and `neutral` in between.
-
-[OWNER] Return a dict with exactly `structure`, `tape`, `known_contracts`, `delta_contracts`, `decision` and `reason`. The contract names directional disagreement through `opposed` and the two direction fields. Apply the first matching row.
-
-| Condition | `decision` | `reason` |
-|---|---|---|
-| Either direction is `unknown` | `abstain` | `missing_evidence` |
-| Either direction is `neutral` | `abstain` | `neutral_evidence` |
-| Directions are opposite | `abstain` | `opposed` |
-| Both are `long` | `long` | `aligned` |
-| Both are `short` | `short` | `aligned` |
+# Q23 — Does the tape support the observed break?
 
 ## Provenance
 
-- [OWNER] E02, [flow_engine.py](../../evidence/flow_engine.py), computes signed trade participation in `on_trade` and `on_second`. Its `_detect_breakouts` uses signed price displacement from an opening-range level, and `_combo_on_accept` tests whether signed delta supports the breakout. This assignment reuses signed displacement and delta. The fixtures start from a frozen range and supply their own causal tape window and sufficiency floor. The E02 implementation signs non-buy trades as sells. This contract excludes `unknown` sides from both volume and delta because their contribution cannot be signed.
-- [VENDOR] E05, [THEORY_OF_OPERATION.md](../../evidence/THEORY_OF_OPERATION.md), pipeline steps 3 and 5, is a decompilation-derived analysis identifying separate session breakout and tape data and a classifier context with tape status. E01, [FLOW42-MATRIX.md](../../evidence/FLOW42-MATRIX.md), records a coverage gap for the 17-state Auction Engine and a difference between TTW's decaying Market Volume Imbalance and Flow42's footprint diagonal imbalance. That difference is about the statistic computed. The packet has no paired output trace to resolve event-level discrepancies.
-- [OWNER] The independent sufficiency tests and explicit abstention with both sides exposed are the assignment's additions. All examples are synthetic. No marker corpus, including holdout markers, enters the task.
+[OWNER] OFEB-100 Stage 2, conflicting market evidence, card t_99a17c1f.
+The Stage 2 domain mapping in EVIDENCE-REGISTER.md assigns E01 and E05.
+The Q41–Q100 map has no Q23 row.
+
+[VENDOR] Behavioural references only. E01 (evidence/FLOW42-MATRIX.md,
+Auction Engine row) records partial coverage of auction context and tape
+agreement. E05 (evidence/THEORY_OF_OPERATION.md, Pipeline steps 3 and 5,
+decompilation analysis) records breakout statistics and a separate TapeStatus.
+Neither supplies an oracle for this task.
+
+[OWNER] Direct reuse from E02 (evidence/flow_engine.py, defaults,
+_detect_breakouts, on_trade, participation window and _combo_on_accept):
+two ticks to initiate, one tick inside to fail before testing elapsed time,
+60 seconds to accept, and the sign of signed 30-second volume relative to
+direction. Use the executed fail_s branch even though accept_s also exists.
+The additions are a single frozen attempt, revision-aware replay, bounds on
+unknown volume and an explicit disagreement report. No trend or percentile
+gate is applied.
 
 ## Boundaries
 
-- [EXCHANGE] One ES point is 5000 cents per contract. The outright tick is 1250 cents per contract and the calendar-spread tick is 250 cents per spread. This task uses outright ticks and reports no monetary or spread quantities. [CME ES specification](https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500/specs), as pinned in [BASELINE.md](../../BASELINE.md).
-- [VENDOR] The recorded component roles are behavioural references. Vendor classifiers, imbalance fields and tape thresholds are outside the scored API.
-- [OWNER] The decision is an offline annotation. There are no orders, positions or capital controls, so the task is non-risk-critical. Budget is 8192 candidate tokens and 300 seconds for grading.
-- [EMPIRICAL] E01 reports that 73% of TRADE records carry both aggressor and passive order IDs in its exporter archive analysis. The matrix reports 391,764 aggressor groups formed from execution-start and execution-end markers over the 5.9-hour session. This measures attribution coverage. The task contains no paired observations for estimating cross-detector agreement.
-- [HYPOTHESIS] Whether agreement predicts returns remains untested. The contract grades only the annotation.
+[OWNER] Synthetic diagnostic only, non-capital-critical. No execution,
+emergency events, feed recovery, session stitching, calibration or marker
+data. The supplied snapshots are complete as specified below. Budget 8192
+tokens, check timeout 300 seconds. The grader compares both calls in one
+process, including the second, against fixed expected objects.
+[EXCHANGE] No exchange layout or rule is assumed.
+[VENDOR] No replication of the 17-state classifier, wire mapping or lifecycle
+timing is scored.
+[EMPIRICAL] No measured rates or performance claims enter the fixtures.
+[HYPOTHESIS] Whether agreement predicts continuation or divergence predicts
+reversal remains open. Neither inference earns credit.
+
+## Candidate contract
+
+[OWNER] Implement a pure Python function assess(data). Return your entire
+answer as one fenced block starting with ```python and ending with ```.
+No other text, imports, I/O, environment access, processes or network.
+Use only integers for numbers. Calls are independent and may repeat.
+
+[OWNER] Given one attempted break of a previously established level, report
+both the price evidence and the aggressor evidence as of the decision. Never
+choose a winner when they conflict. Input is a dict with exactly these keys.
+
+- level is the fixed level in ticks relative to a common session origin.
+- direction is 1 for an upper break or -1 for a lower break.
+- start_ns and decision_time_ns are integer timestamps on one clock.
+  Decision is from start through start + 60000000000 inclusive.
+- events is an unordered list of full observations. Each dict has integer
+  id, rev, event_time_ns, recv_time_ns, price, side, qty. Price uses the
+  same tick origin. Qty is positive contracts. Side is 1 buy, -1 sell,
+  0 unknown. Each id denotes one trade with fixed event time at or after
+  start. Receipt is at or after event time. Identical duplicates are possible.
+  Revisions replace the entire trade and may arrive out of order. Equal
+  (id, rev) rows are identical. Only valid inputs are tested.
+
+[OWNER] First exclude rows with either timestamp later than decision_time_ns.
+For each id keep the largest visible rev once. Use (event_time_ns, id)
+ascending for replay. The visible rows define the full observed path,
+with price held between updates. No hidden trades are imputed.
+
+[OWNER] Return a plain dict with exactly these fields on every path.
+
+- distance is the first visible start-time trade's (price - level) * direction,
+  or None if absent. Only this trade can start the attempt.
+- structure is "missing" if distance is None, "unbroken" if distance < 2,
+  otherwise "failed" if any later trade in replay order has directed distance
+  <= -1, even at the deadline and even if price subsequently recovers.
+  Otherwise use "accepted" at exactly 60000000000 ns elapsed (touching the
+  level is allowed), "pending" earlier. No restart.
+- bounds is [K-U, K+U] in contracts over the open-left, closed-right window
+  (decision_time_ns - 30000000000, decision_time_ns]. K is the sum of
+  side * qty, U the sum of unknown-side quantities. Use [0, 0] if empty.
+  Compute this independently even when structure fails or is missing.
+- tape is "buy" if the lower bound is positive, "sell" if the upper is
+  negative, "flat" for [0, 0] with trades, "empty" without trades, and
+  "uncertain" otherwise. An endpoint at zero cannot prove direction.
+- finding is "no_attempt" for missing or unbroken, "failed_break" for
+  failed, "wait" for pending. Only for accepted structure use "abstain"
+  for empty, flat or uncertain tape. Otherwise use "agreement" if buy
+  accompanies an upper break or sell a lower break, "conflict" for the
+  opposite pairing. Preserve both components in all cases.

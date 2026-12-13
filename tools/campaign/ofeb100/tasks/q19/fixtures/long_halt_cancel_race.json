@@ -1,0 +1,129 @@
+{
+  "decision_time_ns": 1000,
+  "session_open_ns": 0,
+  "session_close_ns": 2000,
+  "max_age_ns": 10,
+  "max_position_qty": 5,
+  "local_position_qty": 0,
+  "sent_intent_ids": [],
+  "connections": [
+    {
+      "kind": "connect",
+      "epoch": 1,
+      "event_time_ns": 0,
+      "recv_time_ns": 0
+    }
+  ],
+  "watermark": {
+    "seq": 7,
+    "epoch": 1,
+    "event_time_ns": 999,
+    "recv_time_ns": 999
+  },
+  "events": [
+    {
+      "kind": "snapshot",
+      "seq": 1,
+      "epoch": 1,
+      "event_time_ns": 1,
+      "recv_time_ns": 1,
+      "position_qty": 0,
+      "orders": [
+        {
+          "order_id": 1,
+          "intent_id": 1,
+          "side": 1,
+          "leaves_qty": 3,
+          "phase": "working"
+        },
+        {
+          "order_id": 2,
+          "intent_id": 2,
+          "side": -1,
+          "phase": "working",
+          "leaves_qty": 2
+        }
+      ],
+      "used_intent_ids": [
+        1,
+        2
+      ],
+      "executions": []
+    },
+    {
+      "kind": "fill",
+      "seq": 2,
+      "epoch": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 10,
+      "exec_id": 2,
+      "order_id": 1,
+      "qty": 1,
+      "price_ticks": 100
+    },
+    {
+      "epoch": 1,
+      "seq": 3,
+      "kind": "cancel_request",
+      "event_time_ns": 30,
+      "recv_time_ns": 30,
+      "order_id": 1
+    },
+    {
+      "kind": "fill",
+      "seq": 4,
+      "epoch": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 10,
+      "exec_id": 3,
+      "order_id": 1,
+      "qty": 1,
+      "price_ticks": 101
+    },
+    {
+      "epoch": 1,
+      "seq": 5,
+      "kind": "cancel_ack",
+      "event_time_ns": 50,
+      "recv_time_ns": 50,
+      "order_id": 1
+    },
+    {
+      "kind": "fill",
+      "seq": 6,
+      "epoch": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 10,
+      "exec_id": 3,
+      "order_id": 1,
+      "qty": 1,
+      "price_ticks": 101
+    },
+    {
+      "kind": "fill",
+      "seq": 7,
+      "epoch": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 10,
+      "exec_id": 4,
+      "order_id": 2,
+      "qty": 1,
+      "price_ticks": 102
+    }
+  ],
+  "intent": {
+    "side": 1,
+    "qty": 1,
+    "mode": "entry",
+    "id": 3
+  },
+  "mark_ticks": 103,
+  "controls": [
+    {
+      "serial": 4,
+      "kind": "halt",
+      "event_time_ns": 1,
+      "recv_time_ns": 999
+    }
+  ]
+}

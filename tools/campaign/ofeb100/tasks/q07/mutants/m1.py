@@ -1,3 +1,4 @@
+# violates: causal_replay
 # Use the finalized tape to backfill a live decision.
 """Exact interval calculation for the synthetic auction comparison."""
 

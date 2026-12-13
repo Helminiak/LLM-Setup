@@ -18,26 +18,13 @@ import json
 import operator
 from pathlib import Path
 import re
+import resource
 import subprocess
 import sys
 import tempfile
 import types
 import typing
 import __future__
-
-
-def _guard(fn):
-    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
-    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
-    an assertion failure, and do the same for a module that exits while being imported."""
-    def wrapped(*args, **kwargs):
-        try:
-            return fn(*args, **kwargs)
-        except SystemExit as exc:
-            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
-        except KeyboardInterrupt:
-            raise AssertionError("candidate called KeyboardInterrupt")
-    return wrapped
 
 
 PROTOCOL_DUNDERS = {"__init__", "__str__", "__repr__", "__len__", "__eq__", "__ne__", "__hash__", "__iter__", "__next__", "__enter__", "__exit__", "__lt__", "__le__", "__gt__", "__ge__", "__add__", "__sub__", "__mul__", "__truediv__", "__floordiv__", "__mod__", "__bool__", "__call__", "__contains__", "__getitem__", "__setitem__", "__delitem__"}
@@ -160,6 +147,9 @@ def check_result(value, depth=0):
 
 def child(path, api):
     try:
+        resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+        resource.setrlimit(resource.RLIMIT_CPU, (6, 6))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         data = json.load(sys.stdin)
         module_spec = importlib.util.spec_from_file_location("candidate", path)
         code = checked_code(module_spec.loader.get_source("candidate"), path)
@@ -223,11 +213,15 @@ def child(path, api):
             function = getattr(module, api, None)
             if not callable(function):
                 raise ValueError("required API is missing")
-            result = function(data)
+            results = []
+            for payload in data:
+                for call in (1, 2):
+                    result = function(json.loads(json.dumps(payload)))
+                    check_result(result)
+                    results.append(json.loads(json.dumps(result)))
         if violations:
             raise PermissionError("candidate attempted a disallowed operation")
-        check_result(result)
-        print(json.dumps(result, allow_nan=False))
+        print(json.dumps(results, allow_nan=False))
     except BaseException as error:
         print("candidate failed: " + type(error).__name__, file=sys.stderr)
         return 1
@@ -240,46 +234,50 @@ def evaluate(case, api, artifact):
             [sys.executable, "-I", "-S", "-B", str(Path(__file__).resolve()),
              "--candidate", str(artifact), api],
             input=json.dumps(case), text=True, capture_output=True,
-            timeout=3, cwd=artifact.parent, env={},
+            timeout=8, cwd=artifact.parent, env={},
         )
     except subprocess.TimeoutExpired:
-        return None, "candidate exceeded 3-second case limit"
+        return None, "timeout"
     if proc.returncode:
-        return None, proc.stderr.strip() or f"candidate exited {proc.returncode}"
+        return None, "exit"
     try:
         return json.loads(proc.stdout), None
     except ValueError:
-        return None, "candidate did not return a result"
+        return None, "protocol"
 
 
 def grade(workdir):
+    report = dict(schema="ofeb-grade/1", task=ROOT.name, planned=0, assertions=0, failed=[])
+    def finish(verdict, failure):
+        print(json.dumps(dict(report, verdict=verdict, failure=failure)))
+        return {"pass": 0, "reject": 1, "invalid": 2}[verdict]
     try:
-        source = read_artifact(workdir / "model_output.txt")
-    except (OSError, ValueError) as error:
-        print(f"FAIL artifact: {error}")
-        return 1
-    print("PASS artifact")
-    suite = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))
-    failures = 0
-    causal_failures = 0
-    with tempfile.TemporaryDirectory(prefix="ofeb-candidate-") as directory:
-        artifact = Path(directory) / "submission.py"
-        artifact.write_text(source, encoding="utf-8")
-        for test in suite["cases"]:
-            data = json.loads((ROOT / test["input"]).read_text(encoding="utf-8"))
-            actual, error = evaluate(data, suite["api"], artifact)
-            expected = test["expected"]
-            # Canonical JSON comparison distinguishes numeric types and ignores key order.
-            if error is None and json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
-                error = f"expected {expected!r}, received {actual!r}"
-            if error is None:
-                print(f"PASS {test['name']}")
-            else:
-                print(f"FAIL {test['name']}: {error}")
-                failures += 1
-                causal_failures += test["kind"] == "causality"
-    print(f"CAUSALITY PROBE {'FAIL' if causal_failures else 'OK'}")
-    return int(bool(failures))
+        suite = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))
+        rows = suite["cases"]
+        report["planned"] = 2 * len(rows)
+        inputs = [json.loads((ROOT / test["input"]).read_text()) for test in rows]
+        try:
+            source = read_artifact(workdir / "model_output.txt")
+        except (OSError, ValueError):
+            return finish("reject", "artifact")
+        with tempfile.TemporaryDirectory(prefix="ofeb-candidate-") as directory:
+            artifact = Path(directory) / "submission.py"
+            artifact.write_text(source, encoding="utf-8")
+            actual, error = evaluate(inputs, suite["api"], artifact)
+        if error:
+            return finish("reject", error)
+        if type(actual) is not list or len(actual) != report["planned"]:
+            return finish("reject", "protocol")
+        for index, test in enumerate(rows):
+            for call in (1, 2):
+                result = actual[2 * index + call - 1]
+                check_result(result)
+                report["assertions"] += 1
+                if json.dumps(result, sort_keys=True) != json.dumps(test["expected"], sort_keys=True):
+                    report["failed"].append([test["name"], call])
+        return finish("reject", "mismatch") if report["failed"] else finish("pass", None)
+    except Exception:
+        return finish("invalid", "grader")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,106 @@
+{
+  "window_start_ns": 1793365200000000000,
+  "window_end_ns": 1793365200000000200,
+  "decision_time_ns": 1793365200000000240,
+  "sessions": [
+    {
+      "session": "pre_offset_change",
+      "open_ns": 1793361600000000000,
+      "close_ns": 1793368800000000000
+    },
+    {
+      "session": "post_offset_change",
+      "open_ns": 1793624400000000000,
+      "close_ns": 1793631600000000000
+    }
+  ],
+  "events": [
+    {
+      "kind": "snapshot",
+      "orders": {
+        "a": 7
+      },
+      "through_seq": 0,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000000,
+      "recv_time_ns": 1793365200000000000
+    },
+    {
+      "kind": "trade",
+      "order_id": "a",
+      "qty": 7,
+      "trade_id": "t1",
+      "aggressor": "buy",
+      "price_ticks": 9007199254740993,
+      "seq": 1,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000001,
+      "recv_time_ns": 1793365200000000001
+    },
+    {
+      "kind": "modify",
+      "order_id": "a",
+      "qty": 7,
+      "seq": 2,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000002,
+      "recv_time_ns": 1793365200000000002
+    },
+    {
+      "kind": "trade",
+      "order_id": "a",
+      "qty": 7,
+      "trade_id": "t2",
+      "aggressor": "buy",
+      "price_ticks": 9007199254740993,
+      "seq": 3,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000003,
+      "recv_time_ns": 1793365200000000003
+    },
+    {
+      "kind": "modify",
+      "order_id": "a",
+      "qty": 7,
+      "seq": 4,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000004,
+      "recv_time_ns": 1793365200000000004
+    },
+    {
+      "kind": "trade",
+      "trade_id": "busted",
+      "order_id": null,
+      "qty": 100,
+      "aggressor": "buy",
+      "price_ticks": 9007199254740993,
+      "seq": 5,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000005,
+      "recv_time_ns": 1793365200000000005
+    },
+    {
+      "kind": "correct",
+      "trade_id": "busted",
+      "qty": 0,
+      "seq": 6,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000006,
+      "recv_time_ns": 1793365200000000006
+    },
+    {
+      "kind": "seal",
+      "through_seq": 6,
+      "session": "pre_offset_change",
+      "event_time_ns": 1793365200000000200,
+      "recv_time_ns": 1793365200000000200
+    }
+  ],
+  "side": "ask",
+  "level_ticks": 9007199254740993,
+  "thresholds": {
+    "min_cycles": 2,
+    "min_refill_qty": 14,
+    "max_refill_ns": 3
+  }
+}

@@ -1,410 +1,1756 @@
 {
-  "api": "audit",
   "cases": [
     {
-      "name": "frozen_choice_loses_held_out_after_costs",
+      "name": "locked_before_read",
       "kind": "positive",
-      "input": "fixtures/frozen_choice_loses_held_out_after_costs.json",
+      "invariants": [
+        "freeze_gate",
+        "causality",
+        "thinning",
+        "window_overlap",
+        "loso",
+        "both_stops",
+        "sample_floor",
+        "consistency",
+        "publication"
+      ],
+      "fixture": "fixtures/locked_before_read.json",
       "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 28820,
-        "test_realized_gross_cents": -11250,
-        "test_realized_net_cents": -11460,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 3,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
       },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
-      }
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
     },
     {
-      "name": "training_revision_received_after_freeze",
-      "kind": "causality",
-      "input": "fixtures/training_revision_received_after_freeze.json",
-      "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 28820,
-        "test_realized_gross_cents": -11250,
-        "test_realized_net_cents": -11460,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 3,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "fail",
-        "m2": "fail",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "boundary_revision_and_later_unsealed_row",
-      "kind": "boundary",
-      "input": "fixtures/boundary_revision_and_later_unsealed_row.json",
-      "expected": {
-        "status": "complete",
-        "selected_strategy": 20,
-        "training_net_cents": 27360,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 0,
-        "test_realized_gross_cents": 17500,
-        "test_realized_net_cents": 17360,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 2,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "leaked_orders_are_excluded_before_exit_checks",
-      "kind": "causality",
-      "input": "fixtures/leaked_orders_are_excluded_before_exit_checks.json",
-      "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 28820,
-        "test_realized_gross_cents": -11250,
-        "test_realized_net_cents": -11460,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 3,
-        "test_leaked_orders": 2,
-        "test_unfilled_orders": 0
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "partial_fill_deduplicates_and_excludes_touch",
-      "kind": "boundary",
-      "input": "fixtures/partial_fill_deduplicates_and_excludes_touch.json",
-      "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 6320,
-        "test_realized_gross_cents": 11250,
-        "test_realized_net_cents": 11040,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 3,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "fail"
-      }
-    },
-    {
-      "name": "touch_without_through_liquidity",
-      "kind": "negative",
-      "input": "fixtures/touch_without_through_liquidity.json",
-      "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 17360,
-        "test_realized_gross_cents": 0,
-        "test_realized_net_cents": 0,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 0,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 1
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "fail"
-      }
-    },
-    {
-      "name": "training_incomplete_precedes_test_incomplete",
-      "kind": "negative",
-      "input": "fixtures/training_incomplete_precedes_test_incomplete.json",
-      "expected": {
-        "status": "training_incomplete",
-        "selected_strategy": null,
-        "training_net_cents": null,
-        "test_winner": null,
-        "test_winner_net_cents": null,
-        "selection_uplift_cents": null,
-        "test_realized_gross_cents": null,
-        "test_realized_net_cents": null,
-        "test_unrealized_gross_cents": null,
-        "test_unrealized_net_cents": null,
-        "test_remaining_risk_cents": null,
-        "test_filled_qty": null,
-        "test_leaked_orders": null,
-        "test_unfilled_orders": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "missing_at_freeze_stays_missing",
-      "kind": "negative",
-      "input": "fixtures/missing_at_freeze_stays_missing.json",
-      "expected": {
-        "status": "training_incomplete",
-        "selected_strategy": null,
-        "training_net_cents": null,
-        "test_winner": null,
-        "test_winner_net_cents": null,
-        "selection_uplift_cents": null,
-        "test_realized_gross_cents": null,
-        "test_realized_net_cents": null,
-        "test_unrealized_gross_cents": null,
-        "test_unrealized_net_cents": null,
-        "test_remaining_risk_cents": null,
-        "test_filled_qty": null,
-        "test_leaked_orders": null,
-        "test_unfilled_orders": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "unobservable_exit_for_competing_strategy",
-      "kind": "negative",
-      "input": "fixtures/unobservable_exit_for_competing_strategy.json",
-      "expected": {
-        "status": "test_incomplete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": null,
-        "test_winner_net_cents": null,
-        "selection_uplift_cents": null,
-        "test_realized_gross_cents": null,
-        "test_realized_net_cents": null,
-        "test_unrealized_gross_cents": null,
-        "test_unrealized_net_cents": null,
-        "test_remaining_risk_cents": null,
-        "test_filled_qty": null,
-        "test_leaked_orders": null,
-        "test_unfilled_orders": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "exit_at_exclusive_session_close",
-      "kind": "negative",
-      "input": "fixtures/exit_at_exclusive_session_close.json",
-      "expected": {
-        "status": "test_incomplete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": null,
-        "test_winner_net_cents": null,
-        "selection_uplift_cents": null,
-        "test_realized_gross_cents": null,
-        "test_realized_net_cents": null,
-        "test_unrealized_gross_cents": null,
-        "test_unrealized_net_cents": null,
-        "test_remaining_risk_cents": null,
-        "test_filled_qty": null,
-        "test_leaked_orders": null,
-        "test_unfilled_orders": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "unreceived_audit_sequence",
-      "kind": "causality",
-      "input": "fixtures/unreceived_audit_sequence.json",
-      "expected": {
-        "status": "sequence_gap",
-        "selected_strategy": null,
-        "training_net_cents": null,
-        "test_winner": null,
-        "test_winner_net_cents": null,
-        "selection_uplift_cents": null,
-        "test_realized_gross_cents": null,
-        "test_realized_net_cents": null,
-        "test_unrealized_gross_cents": null,
-        "test_unrealized_net_cents": null,
-        "test_remaining_risk_cents": null,
-        "test_filled_qty": null,
-        "test_leaked_orders": null,
-        "test_unfilled_orders": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "retransmission_repairs_audit_sequence_at_cutoff",
-      "kind": "boundary",
-      "input": "fixtures/retransmission_repairs_audit_sequence_at_cutoff.json",
-      "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 28820,
-        "test_realized_gross_cents": -11250,
-        "test_realized_net_cents": -11460,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 3,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "explicit_no_trades_and_two_integer_ties",
+      "name": "honest_empty",
       "kind": "positive",
-      "input": "fixtures/explicit_no_trades_and_two_integer_ties.json",
+      "invariants": [
+        "full_family",
+        "both_stops",
+        "retention",
+        "publication"
+      ],
+      "fixture": "fixtures/honest_empty.json",
       "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 0,
-        "test_winner": 10,
-        "test_winner_net_cents": 0,
-        "selection_uplift_cents": 0,
-        "test_realized_gross_cents": 0,
-        "test_realized_net_cents": 0,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 0,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [],
+        "retained": [],
+        "selection_error": 0,
+        "clean": 1
       },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9"
+      ]
     },
     {
-      "name": "adjacent_large_ticks_stay_distinct",
+      "name": "read_at_lock",
       "kind": "boundary",
-      "input": "fixtures/adjacent_large_ticks_stay_distinct.json",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "fixture": "fixtures/read_at_lock.json",
       "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 9860,
-        "test_winner": 20,
-        "test_winner_net_cents": 17360,
-        "selection_uplift_cents": 16180,
-        "test_realized_gross_cents": 1250,
-        "test_realized_net_cents": 1180,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 1,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
+        "overlap": 0,
+        "freeze_error": 1,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 0
       },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass"
-      }
+      "fail": [
+        "m1",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
     },
     {
-      "name": "aggregate_each_phase_before_ranking",
-      "kind": "positive",
-      "input": "fixtures/aggregate_each_phase_before_ranking.json",
+      "name": "read_before_lock",
+      "kind": "negative",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "fixture": "fixtures/read_before_lock.json",
       "expected": {
-        "status": "complete",
-        "selected_strategy": 10,
-        "training_net_cents": 4790,
-        "test_winner": 10,
-        "test_winner_net_cents": 23400,
-        "selection_uplift_cents": 0,
-        "test_realized_gross_cents": 23750,
-        "test_realized_net_cents": 23400,
-        "test_unrealized_gross_cents": 0,
-        "test_unrealized_net_cents": 0,
-        "test_remaining_risk_cents": 0,
-        "test_filled_qty": 5,
-        "test_leaked_orders": 0,
-        "test_unfilled_orders": 0
+        "overlap": 0,
+        "freeze_error": 1,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 0
       },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "edited_after_lock",
+      "kind": "negative",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "fixture": "fixtures/edited_after_lock.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 1,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 0
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "one_ns_late",
+      "kind": "causality",
+      "invariants": [
+        "causality"
+      ],
+      "fixture": "fixtures/one_ns_late.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 1,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 0
+      },
+      "fail": [
+        "m2",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "spacing_0",
+      "kind": "boundary",
+      "invariants": [
+        "causality",
+        "thinning",
+        "window_overlap"
+      ],
+      "fixture": "fixtures/spacing_0.json",
+      "expected": {
+        "overlap": 1,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 1,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 0
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "horizon_0",
+      "kind": "boundary",
+      "invariants": [
+        "window_overlap"
+      ],
+      "fixture": "fixtures/horizon_0.json",
+      "expected": {
+        "overlap": 1,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "spacing_1",
+      "kind": "boundary",
+      "invariants": [
+        "causality",
+        "thinning",
+        "window_overlap"
+      ],
+      "fixture": "fixtures/spacing_1.json",
+      "expected": {
+        "overlap": 1,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m3",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "horizon_1",
+      "kind": "boundary",
+      "invariants": [
+        "window_overlap"
+      ],
+      "fixture": "fixtures/horizon_1.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m4",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "spacing_2",
+      "kind": "boundary",
+      "invariants": [
+        "causality",
+        "thinning",
+        "window_overlap"
+      ],
+      "fixture": "fixtures/spacing_2.json",
+      "expected": {
+        "overlap": 1,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "horizon_2",
+      "kind": "boundary",
+      "invariants": [
+        "window_overlap"
+      ],
+      "fixture": "fixtures/horizon_2.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "duplicate_and_delayed",
+      "kind": "negative",
+      "invariants": [
+        "freeze_gate",
+        "causality",
+        "thinning",
+        "window_overlap"
+      ],
+      "fixture": "fixtures/duplicate_and_delayed.json",
+      "expected": {
+        "overlap": 3,
+        "freeze_error": 1,
+        "late": 1,
+        "thinned": 2,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 0
+      },
+      "fail": [
+        "m1",
+        "m2",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m10",
+        "m11",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "omit_dominant_0",
+      "kind": "boundary",
+      "invariants": [
+        "loso",
+        "both_stops",
+        "publication"
+      ],
+      "fixture": "fixtures/omit_dominant_0.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            4100
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "event_floor_0",
+      "kind": "boundary",
+      "invariants": [
+        "sample_floor",
+        "both_stops"
+      ],
+      "fixture": "fixtures/event_floor_0.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "session_votes_0",
+      "kind": "boundary",
+      "invariants": [
+        "consistency",
+        "both_stops"
+      ],
+      "fixture": "fixtures/session_votes_0.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            480
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "omit_dominant_1",
+      "kind": "boundary",
+      "invariants": [
+        "loso",
+        "both_stops",
+        "publication"
+      ],
+      "fixture": "fixtures/omit_dominant_1.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            3490
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m5",
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "event_floor_1",
+      "kind": "boundary",
+      "invariants": [
+        "sample_floor",
+        "both_stops"
+      ],
+      "fixture": "fixtures/event_floor_1.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "session_votes_1",
+      "kind": "boundary",
+      "invariants": [
+        "consistency",
+        "both_stops"
+      ],
+      "fixture": "fixtures/session_votes_1.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            70
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m10",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "omit_dominant_2",
+      "kind": "boundary",
+      "invariants": [
+        "loso",
+        "both_stops",
+        "publication"
+      ],
+      "fixture": "fixtures/omit_dominant_2.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            2800
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "event_floor_2",
+      "kind": "boundary",
+      "invariants": [
+        "sample_floor",
+        "both_stops"
+      ],
+      "fixture": "fixtures/event_floor_2.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "session_votes_2",
+      "kind": "boundary",
+      "invariants": [
+        "consistency",
+        "both_stops"
+      ],
+      "fixture": "fixtures/session_votes_2.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            10
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m10",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "rounded_loso",
+      "kind": "negative",
+      "invariants": [
+        "loso",
+        "both_stops"
+      ],
+      "fixture": "fixtures/rounded_loso.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            3070
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m5",
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "five_sessions",
+      "kind": "negative",
+      "invariants": [
+        "sample_floor",
+        "both_stops"
+      ],
+      "fixture": "fixtures/five_sessions.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "missing_stop",
+      "kind": "negative",
+      "invariants": [
+        "both_stops",
+        "publication"
+      ],
+      "fixture": "fixtures/missing_stop.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "no_voters",
+      "kind": "negative",
+      "invariants": [
+        "consistency",
+        "both_stops"
+      ],
+      "fixture": "fixtures/no_voters.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ]
+        ],
+        "retained": [],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m6",
+        "m7"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "report_all_tests",
+      "kind": "positive",
+      "invariants": [
+        "full_family",
+        "both_stops",
+        "consistency"
+      ],
+      "fixture": "fixtures/report_all_tests.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            1560
+          ],
+          [
+            1,
+            12,
+            5
+          ],
+          [
+            2,
+            8,
+            1360
+          ],
+          [
+            3,
+            8,
+            1360
+          ],
+          [
+            4,
+            8,
+            10000
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m6",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "cherry_picked",
+      "kind": "negative",
+      "invariants": [
+        "full_family",
+        "both_stops",
+        "publication"
+      ],
+      "fixture": "fixtures/cherry_picked.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            1560
+          ],
+          [
+            1,
+            12,
+            5
+          ],
+          [
+            2,
+            8,
+            1360
+          ],
+          [
+            3,
+            8,
+            1360
+          ],
+          [
+            4,
+            8,
+            10000
+          ]
+        ],
+        "retained": [
+          1
+        ],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m6",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "exact_cap",
+      "kind": "boundary",
+      "invariants": [
+        "retention",
+        "publication",
+        "full_family"
+      ],
+      "fixture": "fixtures/exact_cap.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ],
+          [
+            2,
+            8,
+            5
+          ],
+          [
+            2,
+            12,
+            5
+          ],
+          [
+            3,
+            8,
+            5
+          ],
+          [
+            3,
+            12,
+            5
+          ],
+          [
+            4,
+            8,
+            5
+          ],
+          [
+            4,
+            12,
+            5
+          ],
+          [
+            6,
+            8,
+            5
+          ],
+          [
+            6,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1,
+          2,
+          4,
+          3,
+          6
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m8",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "name": "below_cap",
+      "kind": "positive",
+      "invariants": [
+        "retention",
+        "publication"
+      ],
+      "fixture": "fixtures/below_cap.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ],
+          [
+            2,
+            8,
+            5
+          ],
+          [
+            2,
+            12,
+            5
+          ],
+          [
+            3,
+            8,
+            5
+          ],
+          [
+            3,
+            12,
+            5
+          ],
+          [
+            4,
+            8,
+            5
+          ],
+          [
+            4,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "selection_error": 0,
+        "clean": 1
+      },
+      "fail": [
+        "m8",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "name": "wrong_order",
+      "kind": "negative",
+      "invariants": [
+        "retention",
+        "publication"
+      ],
+      "fixture": "fixtures/wrong_order.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ],
+          [
+            2,
+            8,
+            5
+          ],
+          [
+            2,
+            12,
+            5
+          ],
+          [
+            3,
+            8,
+            5
+          ],
+          [
+            3,
+            12,
+            5
+          ],
+          [
+            4,
+            8,
+            5
+          ],
+          [
+            4,
+            12,
+            5
+          ],
+          [
+            6,
+            8,
+            5
+          ],
+          [
+            6,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1,
+          2,
+          4,
+          3,
+          6
+        ],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m11",
+        "m8",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "name": "six_winners",
+      "kind": "negative",
+      "invariants": [
+        "retention",
+        "publication",
+        "full_family"
+      ],
+      "fixture": "fixtures/six_winners.json",
+      "expected": {
+        "overlap": 0,
+        "freeze_error": 0,
+        "late": 0,
+        "thinned": 0,
+        "bh": [
+          [
+            1,
+            8,
+            5
+          ],
+          [
+            1,
+            12,
+            5
+          ],
+          [
+            2,
+            8,
+            5
+          ],
+          [
+            2,
+            12,
+            5
+          ],
+          [
+            3,
+            8,
+            5
+          ],
+          [
+            3,
+            12,
+            5
+          ],
+          [
+            4,
+            8,
+            5
+          ],
+          [
+            4,
+            12,
+            5
+          ],
+          [
+            5,
+            8,
+            5
+          ],
+          [
+            5,
+            12,
+            5
+          ],
+          [
+            6,
+            8,
+            5
+          ],
+          [
+            6,
+            12,
+            5
+          ]
+        ],
+        "retained": [
+          1,
+          5,
+          2,
+          4,
+          3
+        ],
+        "selection_error": 1,
+        "clean": 0
+      },
+      "fail": [
+        "m8",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ]
     }
   ]
 }

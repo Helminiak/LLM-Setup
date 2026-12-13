@@ -1,0 +1,1064 @@
+{
+  "cases": [
+    {
+      "name": "rate_boundary_29",
+      "kind": "negative",
+      "invariants": [
+        "restoration_rate",
+        "individual_support"
+      ],
+      "scenario": "rate_boundary_29",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          40,
+          29,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "rate_boundary_30",
+      "kind": "positive",
+      "invariants": [
+        "restoration_rate",
+        "individual_support"
+      ],
+      "scenario": "rate_boundary_30",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "rate_boundary_31",
+      "kind": "positive",
+      "invariants": [
+        "restoration_rate",
+        "individual_support"
+      ],
+      "scenario": "rate_boundary_31",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          31,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "ask_lower_raw_refill",
+      "kind": "positive",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "ask_lower_raw_refill",
+      "expected": {
+        "state": "ASK",
+        "reason": "ASYMMETRY",
+        "bid": [
+          100,
+          45,
+          1
+        ],
+        "ask": [
+          40,
+          29,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "both_restore",
+      "kind": "negative",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "both_restore",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          40,
+          40,
+          1
+        ],
+        "ask": [
+          40,
+          40,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "split_identity",
+      "kind": "negative",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "split_identity",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          40,
+          40,
+          0
+        ],
+        "ask": [
+          40,
+          0,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "two_supported_and_one_small",
+      "kind": "positive",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "two_supported_and_one_small",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          100,
+          60,
+          2
+        ],
+        "ask": [
+          40,
+          14,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "peak_boundary_39",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "peak_boundary_39",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          39,
+          39,
+          0
+        ],
+        "ask": [
+          40,
+          0,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "peak_boundary_40",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "peak_boundary_40",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          40,
+          1
+        ],
+        "ask": [
+          40,
+          0,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "peak_boundary_41",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "peak_boundary_41",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          41,
+          41,
+          1
+        ],
+        "ask": [
+          40,
+          0,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "lots_boundary_29",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "lots_boundary_29",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "THIN",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "id_floor_boundary_29",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "id_floor_boundary_29",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          40,
+          0,
+          1
+        ],
+        "ask": [
+          34,
+          34,
+          0
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "lots_boundary_30",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "lots_boundary_30",
+      "expected": {
+        "state": "ASK",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          0,
+          1
+        ],
+        "ask": [
+          30,
+          30,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "id_floor_boundary_30",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "id_floor_boundary_30",
+      "expected": {
+        "state": "ASK",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          0,
+          1
+        ],
+        "ask": [
+          35,
+          35,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "lots_boundary_31",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "lots_boundary_31",
+      "expected": {
+        "state": "ASK",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          0,
+          1
+        ],
+        "ask": [
+          31,
+          31,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "id_floor_boundary_31",
+      "kind": "boundary",
+      "invariants": [
+        "individual_support",
+        "restoration_rate"
+      ],
+      "scenario": "id_floor_boundary_31",
+      "expected": {
+        "state": "ASK",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          0,
+          1
+        ],
+        "ask": [
+          36,
+          36,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "cap_and_cancel",
+      "kind": "negative",
+      "invariants": [
+        "restoration_rate",
+        "individual_support"
+      ],
+      "scenario": "cap_and_cancel",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          40,
+          10,
+          1
+        ],
+        "ask": [
+          40,
+          1,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "receipt_boundary_299",
+      "kind": "causality",
+      "invariants": [
+        "receipt_cutoff",
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "receipt_boundary_299",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "receipt_boundary_300",
+      "kind": "causality",
+      "invariants": [
+        "receipt_cutoff",
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "receipt_boundary_300",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "receipt_boundary_301",
+      "kind": "causality",
+      "invariants": [
+        "receipt_cutoff",
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "receipt_boundary_301",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "GAP",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "late_bust",
+      "kind": "causality",
+      "invariants": [
+        "receipt_cutoff",
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "late_bust",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "at_cutoff_bust",
+      "kind": "boundary",
+      "invariants": [
+        "receipt_cutoff",
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "at_cutoff_bust",
+      "expected": {
+        "state": "NONE",
+        "reason": "NO_SIGNAL",
+        "bid": [
+          30,
+          20,
+          0
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "duplicate_before_original",
+      "kind": "positive",
+      "invariants": [
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "duplicate_before_original",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "gap_over_id",
+      "kind": "ambiguous",
+      "invariants": [
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "gap_over_id",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "GAP",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "missing_reset",
+      "kind": "negative",
+      "invariants": [
+        "epoch_integrity"
+      ],
+      "scenario": "missing_reset",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "GAP",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "gap_boundary_recovery",
+      "kind": "positive",
+      "invariants": [
+        "epoch_integrity",
+        "receipt_cutoff"
+      ],
+      "scenario": "gap_boundary_recovery",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "gap_boundary_still_open",
+      "kind": "negative",
+      "invariants": [
+        "epoch_integrity",
+        "receipt_cutoff"
+      ],
+      "scenario": "gap_boundary_still_open",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "GAP",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "late_reset",
+      "kind": "causality",
+      "invariants": [
+        "epoch_integrity",
+        "receipt_cutoff"
+      ],
+      "scenario": "late_reset",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "new_epoch_empty",
+      "kind": "boundary",
+      "invariants": [
+        "epoch_integrity",
+        "receipt_cutoff"
+      ],
+      "scenario": "new_epoch_empty",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "THIN",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "unknown_over_thin",
+      "kind": "ambiguous",
+      "invariants": [
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "unknown_over_thin",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "ID",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "unknown_over_signal",
+      "kind": "ambiguous",
+      "invariants": [
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "unknown_over_signal",
+      "expected": {
+        "state": "ABSTAIN",
+        "reason": "ID",
+        "bid": [],
+        "ask": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "busted_unknown",
+      "kind": "positive",
+      "invariants": [
+        "epoch_integrity",
+        "individual_support"
+      ],
+      "scenario": "busted_unknown",
+      "expected": {
+        "state": "BID",
+        "reason": "ASYMMETRY",
+        "bid": [
+          40,
+          30,
+          1
+        ],
+        "ask": [
+          40,
+          20,
+          1
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+# violates: unknown_bounds
 # Carry unknown volume in the denominator but treat its sign as neutral.
 """Exact interval calculation for the synthetic auction comparison."""
 

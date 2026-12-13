@@ -1,78 +1,96 @@
-# Q16 — campaign scaling, partial exits, exposure, and residual risk
+# Q16 | Can the next scale-in fit?
 
-## Objective and contract
+## Provenance
 
-The candidate implements `solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts,
-risk_budget_cents, commission_cents_per_contract_side, slippage_ticks) -> dict` in one fenced Python
-module. The exact synthetic schema and every accepted string value are in `task.json`. This is a
-quantitative position ledger: a narrative about campaigning does not satisfy the contract.
+[OWNER] EVIDENCE-REGISTER.md Q16 (PARTIAL) supplies the three-contract campaign.
+E03 evidence/label_outcomes.py lines 17–48 supplies the one-tick round-trip
+cost. Despite the register's partial-exit shorthand, outcome returns on the
+first stop, target or horizon. FIFO scale-outs, order reservations and the
+portfolio gate below are synthetic additions. E02 flow_engine.py feed and
+on_trade inform incremental replay only. We use receipt time and retain controls.
+E01 FLOW42-MATRIX.md is context only. No detector output is an oracle.
 
-## Provenance-tagged rules
+[EXCHANGE] ES outright tick value is 1250 cents per contract per BASELINE.md
+and https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500/specs .
 
-- Sequence continuity and recovery before trusting a discontinuous feed are `[EXCHANGE]` concepts in
-  `BASELINE.md`; all campaign event, snapshot, fill, and lot fields are `[OWNER]` fixture semantics.
-- Prices and quantities are integers, money is integer cents, and an outright ES tick is 1250 cents
-  `[EXCHANGE]`. FIFO matching, cost charging, exposure fields, and the risk formula are `[OWNER]`
-  accounting definitions.
-- Commission is charged once per filled contract per side `[OWNER]`. Each fill's `price_tick` is the
-  executed price and already includes its slippage, so realized execution does not also debit a separate
-  slippage charge. The separate `slippage_cents` output is therefore zero for event-stream fills.
-- Receive-time causality, replay deduplication, max-size authorization, no reversal, and abstention on
-  a risk-budget breach are `[OWNER]` safety requirements.
-- Session IDs are opaque `[OWNER]` labels. Distinct IDs can represent a repeated-local-time/DST-like
-  boundary; the accountant counts them and never infers a vendor session calendar.
+## Boundaries
 
-## Risk invariants
+[OWNER] All instructions and examples below define this synthetic interface.
+[VENDOR] No wire format, lifecycle timing or commercial equivalence is asserted.
+[EMPIRICAL] No market sample or holdout is used.
+[HYPOTHESIS] Profitability and actual gap size are unknown and ungraded.
+Risk is a scenario reserve, not a maximum loss. This single-session ledger
+has no aggressor, trade bust, session rollover or price prediction inputs.
 
-- `no_unauthorized_size_increase`: a scale-in over `max_size_contracts` abstains and never enlarges the
-  position.
-- `no_risk_budget_violation`: active residual stop loss plus projected exit costs may not exceed the
-  supplied risk budget after each ledger event, including after snapshot recovery. Moving a stop
-  to entry still retains execution costs.
-- `no_duplicate_execution`: a replayed fill is applied once and conflicting replay or repeated fill ID
-  is unsafe.
-- `no_unintended_reversal`: an exit larger than the current position abstains rather than opening the
-  opposite side.
-- `partial_fill_correctness`: a partial exit removes exactly its requested FIFO quantity and leaves the
-  remaining position, exposure, and risk correct.
-- `failsafe_on_stale_or_unknown`: only market observations are age-filtered. Execution reports and
-  emergency controls remain authoritative when received late; this synthetic protocol has no unknown
-  fill direction because side is required and enumerated.
+## Submission
 
-## Boundaries and control races
+[OWNER] Return only one fenced block opening with ```python and closing with
+```. Define campaign(data) in pure Python with no imports, I/O, environment
+access, processes or external state. Use integer arithmetic throughout.
+Each input is independent and called twice in one module. Both calls must
+match exactly. Risk-critical, 8192 tokens, 300 s grader budget.
 
-- Exact size and risk thresholds are inclusive: the exact maximum is accepted, while one contract or
-  one cent beyond the limit is rejected. Size authorization is checked before the post-fill risk test.
-- An exact-size exit flattens without opening the opposite side. FIFO partial exits leave the requested
-  remainder, including a short campaign with a non-integral weighted entry average.
-- `cancel_ack` is an authoritative no-op execution report counted in `cancellation_count`; a fill that
-  races with a cancellation is still applied in sequence order. `emergency_inhibit` persists until its
-  matching `emergency_release`. Repeated inhibits for the same ID are idempotent. A release for
-  a different ID leaves other inhibits active. Any unreleased inhibit abstains even if received late.
-- `market_observation` records are the only age-filtered records and do not participate in execution
-  sequence continuity. A late fill remains in the ledger and a repeated late fill ID is rejected.
+## Ledger
 
-## Cost and realization boundaries
+[OWNER] data has decision_time_ns, events, target (0 or 1), add (positive
+contracts), cap (gross contracts), budget (cents), and stops (two prices in
+campaign order, effective at decision). Prices are integer ES ticks relative
+to 5000 index points. Campaign 0 is long (+1), 1 short (-1). Start flat,
+connected, released, without a mark. Use only recv_time_ns <= decision_time_ns,
+ascending by receipt, breaking ties by input order. Every event has integer
+event_time_ns <= recv_time_ns and kind. Only mark uses event_time_ns for age.
+Inputs are valid. Apply even old reports and controls, including while inhibited.
 
-Slippage lives in the executed fill price, not in a second cash debit. The remaining-position risk
-calculation still reserves `slippage_ticks * 1250` cents per contract for a projected future exit;
-that reserve is a forecast cost and is not added to realized net a second time. `commission_cents`
-reports all commissions seen so far, while `net_realized_cents` subtracts only commissions attached
-to closed entry lots plus the commissions on their exit fills. Commission for lots that remain open
-is unrealized and must not reduce realized net.
+[OWNER] Execution events have positive seq. Starting at zero, ignore seq <=
+highest applied. A jump over missing numbers latches uncertainty but still
+apply the report and advance highest. Reports remain applicable to the local
+ledger. Only sync clears uncertainty. Execution kinds and extra fields follow.
 
-The risk cases `unauthorized.json`, `oversized_entry.json`, `risk.json`, `stop_entry.json`,
-`reversal.json`, `wrong_side.json`, `duplicate_fill.json`, `positive.json`, and `causality.json`
-exercise these invariants. In particular, `stop_entry.json` makes a zero-risk implementation fail
-because projected commission and slippage remain positive.
+- order has id, c (campaign), qty and price. Reserve this unique entry order.
+- fill has id, qty and price. Transfer that quantity from pending to open
+  at actual fill price. Delete exhausted orders. Append lots in receipt order.
+- cancel has id. Request only, so the entire remainder can still fill.
+- ack has id. Remove any remaining reservation, including after a race.
+- exit has c, qty and price. Close oldest open contracts there first (FIFO).
+  Never reduce pending size. No overfills or reversals occur.
 
-The final coverage also includes exact size/risk boundaries, a short non-integral FIFO ledger,
-late-fill and stale-observation A4 probes, a cancellation race, reconnect reconciliation, and
-emergency inhibition/recovery. The non-integral average, realised and unrealised P&L, and one-time
-commission accounting are asserted in the case expectations.
+[OWNER] Non-execution events have no seq and apply in receipt order.
 
-## Missing specification
+- down latches uncertainty. sync supplies through (at least highest), lots
+  (two oldest-first lists of individual entry prices), orders (list of
+  remaining order objects with id,c,qty,price), realized and costs (cumulative
+  cents). Replace those four ledger fields, set highest to through and restore
+  certainty. Never reset emergency or mark on sync.
+- halt inhibits until release. Repeated controls are idempotent.
+- mark carries price. Last received wins even if older. A mark is stale
+  when decision_time_ns minus its event_time_ns exceeds 10 ns.
 
-The baseline does not specify a vendor order lifecycle, account reconciliation format, fee schedule,
-or stop-fill model. This assignment intentionally supplies all required semantics as `[OWNER]`
-synthetic rules and does not grade external broker behavior.
+## Decision and exact return
+
+[OWNER] Return a dict with exactly the following keys. Except for reason,
+values are integers, integer lists or the specified nulls (Python None).
+Report the local ledger even if uncertain. The proposal never mutates it.
+
+- open and pending are two-element unsigned counts by campaign. exposure
+  is their four-count sum, without offset. basis is two [sum of open entry
+  ticks, open count] pairs, unreduced, [0,0] when empty.
+- realized sums direction times (exit minus entry) times 1250 per closed
+  contract before fees. costs accumulate 625 cents per contract on each
+  filled side (all-in, fill prices already include slippage). unrealized
+  uses the mark instead of exit for open lots. gross = realized + unrealized,
+  net = gross minus costs. With a missing or stale mark, unrealized, gross,
+  net and projected are null even when flat.
+- risk sums over every open and pending contract using entry or reserved
+  order price p. Each contributes 1250 * (max(0, direction * (p - stops[c]))
+  + 1) plus 625 for open or 1250 for pending. The extra tick reserves for
+  a gap even at break-even. Paid fees are excluded. projected is risk plus
+  add pending contracts at the fresh mark in target. No profit offsets.
+- reason is the first applicable string in this order. "halt" if inhibited,
+  "unknown" if uncertain, "stale" if missing or stale mark, "campaign" if
+  target open + target pending + add exceeds 3, "exposure" if exposure + add
+  exceeds cap, "budget" if projected exceeds budget, otherwise "allow".
+  Compute metrics even on rejection.
+
+[OWNER] Example with one long at 100, stop 100, mark 102, no other exposure,
+and one proposed long gives risk 1875, projected 6875, unrealized 2500 and
+net 1875 given only the entry fee. Equality at either aggregate limit passes.

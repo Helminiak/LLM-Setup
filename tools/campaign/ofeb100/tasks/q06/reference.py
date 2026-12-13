@@ -1,101 +1,91 @@
-def solve(events, snapshots, side, start_price_tick, decision_time_ns, min_sweep_levels, min_sweep_qty, min_cancel_qty):
-    eligible = []
-    for i, e in enumerate(events):
-        if e.get("recv_time_ns", 10**30) <= decision_time_ns and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns:
-            eligible.append((i, e))
-    if not eligible:
-        return {"status": "abstain", "reason": "no_data"}
-    by_seq = {}
-    duplicate_count = 0
-    for _, e in eligible:
-        seq = e.get("seq")
-        if seq in by_seq:
-            if by_seq[seq] != e:
-                return {"status": "abstain", "reason": "conflicting_duplicate"}
-            duplicate_count += 1
-        else:
-            by_seq[seq] = e
-    if not by_seq:
-        return {"status": "abstain", "reason": "no_data"}
-    ordered = sorted(by_seq.values(), key=lambda e: e["seq"])
-    snap_by_seq = {s.get("snapshot_seq"): s for s in snapshots}
-    book = {}
+"""Integer oracle for the owner-defined Q06 replay and sweep contract."""
+
+
+def solve(events, snapshots, side, start_price_tick, decision_time_ns,
+          min_sweep_levels, min_sweep_qty, min_cancel_qty):
+    visible = [e for e in events if e['recv_time_ns'] <= decision_time_ns
+               and e['decision_time_ns'] <= decision_time_ns]
+    error = lambda reason: {'status': 'abstain', 'reason': reason}
+    if not visible:
+        return error('no_data')
+    unique = {}
+    duplicates = 0
+    for e in visible:
+        if e['seq'] in unique:
+            if e != unique[e['seq']]:
+                return error('conflicting_duplicate')
+            duplicates += 1
+        unique[e['seq']] = e
+    book, sessions = {}, set()
     recovered = False
-    last_seq = None
-    sessions = set()
-    target_trade_qty = 0
-    cancel_qty = 0
-    consumed = set()
-    consumed_times = {}
-    for e in ordered:
-        seq = e["seq"]
-        if last_seq is not None and seq != last_seq + 1:
-            snap = snap_by_seq.get(seq - 1)
-            if snap is None:
-                return {"status": "abstain", "reason": "unrecovered_gap"}
-            book = {}
-            for level in snap.get("levels", []):
-                key = (level.get("side"), level.get("price_tick"))
-                qty = level.get("qty")
-                if key[0] not in ("A", "B") or not isinstance(key[1], int) or not isinstance(qty, int) or qty < 0:
-                    return {"status": "abstain", "reason": "invalid_transition"}
-                book[key] = qty
+    last = None
+    trades, cancels, consumed, known = [], 0, set(), True
+    for seq in sorted(unique):
+        e = unique[seq]
+        if last is not None and seq != last + 1:
+            choices = [s for s in snapshots if s['snapshot_seq'] == seq - 1
+                       and s['recv_time_ns'] <= decision_time_ns
+                       and s['decision_time_ns'] <= decision_time_ns]
+            if not choices:
+                return error('unrecovered_gap')
+            s = choices[0]
+            book = {(x['side'], x['price_tick']): x['qty'] for x in s['levels']}
+            sessions.add(s['session_id'])
             recovered = True
-            sessions.add(snap.get("session_id"))
-        kind = e.get("kind")
-        eside = e.get("side")
-        price = e.get("price_tick")
-        qty = e.get("qty")
-        if eside not in ("A", "B") or not isinstance(price, int) or not isinstance(qty, int):
-            return {"status": "abstain", "reason": "invalid_transition"}
-        if kind == "quote":
-            if qty < 0:
-                return {"status": "abstain", "reason": "invalid_transition"}
-            book[(eside, price)] = qty
-        elif kind in ("trade", "cancel"):
-            if qty <= 0 or qty > book.get((eside, price), 0):
-                return {"status": "abstain", "reason": "invalid_transition"}
-            book[(eside, price)] -= qty
-            if kind == "cancel":
-                if eside == side:
-                    cancel_qty += qty
-            else:
-                wanted = "buy" if side == "A" else "sell"
-                if eside == side and e.get("aggressor") == wanted:
-                    target_trade_qty += qty
-                    if book[(eside, price)] == 0:
-                        consumed.add(price)
-                        consumed_times.setdefault(price, []).append(e.get("event_time_ns"))
+            # A snapshot restores depth, not executions hidden by the gap.
+            trades, cancels, consumed, known = [], 0, set(), True
+        key = (e['side'], e['price_tick'])
+        qty = e['qty']
+        if e['kind'] == 'quote':
+            book[key] = qty
         else:
-            return {"status": "abstain", "reason": "invalid_transition"}
-        sessions.add(e.get("session_id"))
-        last_seq = seq
-    direction = 1 if side == "A" else -1
-    sweep_levels = []
-    for n in range(max(0, min_sweep_levels)):
-        price = start_price_tick + direction * n
-        if price in consumed:
-            sweep_levels.append(price)
-        else:
-            break
-    sweep_times = [t for price in sweep_levels for t in consumed_times.get(price, [])]
-    within_sweep_window = bool(sweep_times) and max(sweep_times) - min(sweep_times) <= 3 * 10**9
-    is_sweep = (len(sweep_levels) >= min_sweep_levels and target_trade_qty >= min_sweep_qty
-                and within_sweep_window)
-    if is_sweep and cancel_qty >= min_cancel_qty:
-        label, reason = "abstain", "mixed_sweep_and_cancellation"
-    elif is_sweep:
-        label, reason = "sweep", "consecutive_levels_consumed"
-    elif cancel_qty >= min_cancel_qty and target_trade_qty == 0:
-        label, reason = "cancellation", "explicit_cancellation"
-    elif target_trade_qty > 0 and cancel_qty == 0:
-        label, reason = "ordinary_execution", "single_level_execution"
+            if qty > book.get(key, 0):
+                return error('invalid_transition')
+            book[key] -= qty
+            if e['side'] == side:
+                if e['kind'] == 'trade' and (e['aggressor'] == 'unknown'
+                        or e['aggressor_order_id'] is None):
+                    known = False
+                if e['kind'] == 'cancel':
+                    cancels += qty
+                elif e['aggressor'] == ('buy' if side == 'A' else 'sell'):
+                    trades.append(e)
+                    if book[key] == 0:
+                        consumed.add(e['price_tick'])
+        sessions.add(e['session_id'])
+        last = seq
+    step = 1 if side == 'A' else -1
+    prefix = []
+    p = start_price_tick
+    while p in consumed:
+        prefix.append(p)
+        p += step
+    quantity = sum(e['qty'] for e in trades)
+    # Every target trade in the contiguous replay segment contributes, including
+    # partial fills. Repeated prints sharing an aggressor ID count as one order.
+    orders = len({(e['session_id'], e['aggressor_order_id']) for e in trades
+                  if e['aggressor_order_id'] is not None})
+    duration = (max(e['event_time_ns'] for e in trades)
+                - min(e['event_time_ns'] for e in trades)) if trades else 0
+    displacement = ((trades[-1]['price_tick'] - trades[0]['price_tick']) * step
+                    if trades else 0)
+    sweep = (known and len(prefix) >= min_sweep_levels and orders >= 3
+             and quantity >= max(120, min_sweep_qty) and displacement >= 3
+             and duration <= 3000000000)
+    if not known:
+        label, reason = 'abstain', 'insufficient_aggressor_evidence'
+    elif sweep and cancels >= min_cancel_qty:
+        label, reason = 'abstain', 'mixed_sweep_and_cancellation'
+    elif sweep:
+        label, reason = 'sweep', 'consecutive_levels_consumed'
+    elif cancels >= min_cancel_qty and quantity == 0:
+        label, reason = 'cancellation', 'explicit_cancellation'
+    elif quantity > 0 and cancels == 0:
+        label, reason = 'ordinary_execution', 'single_level_execution'
     else:
-        label, reason = "abstain", "insufficient_evidence"
-    remaining = book.get((side, start_price_tick), 0)
-    return {"status": "recovered" if recovered else "complete", "reason": reason,
-            "duplicate_count": duplicate_count, "last_seq": last_seq,
-            "sessions": sorted(sessions), "label": label,
-            "target_trade_qty": target_trade_qty, "cancel_qty": cancel_qty,
-            "levels_consumed": len(consumed), "sweep_levels": sorted(sweep_levels),
-            "remaining_qty_at_start": remaining}
+        label, reason = 'abstain', 'insufficient_evidence'
+    return dict(status='recovered' if recovered else 'complete', reason=reason,
+                duplicate_count=duplicates, last_seq=last, sessions=sorted(sessions),
+                label=label, target_trade_qty=quantity, cancel_qty=cancels,
+                levels_consumed=len(consumed), sweep_levels=sorted(prefix),
+                remaining_qty_at_start=book.get((side, start_price_tick), 0))
