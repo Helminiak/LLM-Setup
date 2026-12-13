@@ -106,6 +106,15 @@ samples must carry uncertainty. Walk-forward separation is required for any out-
 require an arbitrary threshold to be treated as universally correct — if a decision depends on a threshold,
 supply it as `[OWNER]` and grade the decision against it, or require the candidate to identify it as missing.
 
+
+## String-valued results
+
+If the grader asserts on any string field other than a value the prompt enumerates, the assignment is
+defective. Every accepted string value — labels, reasons, states, dispositions — must be listed verbatim in
+the prompt, and the grader must either accept exactly those or accept a documented superset. Cross-
+verification is what catches this: an independently derived correct solution that returns a semantically
+identical but differently named string is a specification defect, not a wrong answer.
+
 ## Risk-critical assignments
 
 Q13, Q14, Q15, Q16, Q19, Q20 are risk-critical. Each must carry `"risk_critical": true` and an `invariants`

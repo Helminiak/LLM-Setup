@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T19:49:13-05:00",
+ "updated_at": "2026-12-12T19:57:10-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -27,32 +27,41 @@
    "q19",
    "q20"
   ],
-  "risk_rule": "risk-critical assignments require 100 percent of mandatory assertions; aggregate score cannot compensate."
+  "risk_rule": "risk-critical assignments require 100 percent of mandatory assertions; aggregate score cannot compensate.",
+  "hidden_material": "graders, references and mutants live only in the private Helminiak/LLM-Setup repository; candidate workspaces receive the prompt and input fixtures only, with no repository access, no network and no Hindsight retrieval, so hidden material cannot reach a candidate or a training pipeline."
  },
  "tasks": {
   "q01": {
    "domain": "individual-order MBO reconstruction",
    "author": "macbook_air_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T19:39:51-05:00"
+   "state": "INDEPENDENTLY_SOLVED",
+   "validated_at": "2026-12-12T19:39:51-05:00",
+   "independent": "accepted by author's grader",
+   "verified_at": "2026-12-12T19:57:10-05:00"
   },
   "q02": {
    "domain": "sequence-gap detection, snapshot recovery, deterministic replay",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T19:39:51-05:00"
+   "state": "INDEPENDENTLY_SOLVED",
+   "validated_at": "2026-12-12T19:39:51-05:00",
+   "independent": "accepted; two undocumented branches, clarification requested",
+   "verified_at": "2026-12-12T19:57:10-05:00"
   },
   "q03": {
    "domain": "absorption detection",
    "author": "macbook_air_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T19:39:51-05:00"
+   "state": "INDEPENDENTLY_SOLVED",
+   "validated_at": "2026-12-12T19:39:51-05:00",
+   "independent": "accepted by author's grader",
+   "verified_at": "2026-12-12T19:57:10-05:00"
   },
   "q04": {
    "domain": "absorption vs exhaustion discrimination",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T19:39:51-05:00"
+   "state": "REJECTED",
+   "validated_at": "2026-12-12T19:39:51-05:00",
+   "reason": "grader asserted a reason string the prompt never enumerates",
+   "verified_at": "2026-12-12T19:57:10-05:00"
   },
   "q05": {
    "domain": "iceberg inference with uncertainty",
