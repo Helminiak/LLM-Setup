@@ -17,3 +17,14 @@ reference and catches mutants.
 
 Lesson applied to STAGE1-BRIEF.md: every accepted string value must be enumerated in the prompt, and the
 grader may not require vocabulary the prompt does not fix.
+
+## Independent verification — round 2 (q05–q08)
+
+| Task | Author | Independent solution vs author's grader | Finding |
+|---|---|---|---|
+| q06 | 5090FE | **REJECTED** | expected `status == "complete"` with `label == "abstain"`; the prompt defines "status abstain" as the abstention return, and the verifier's `status == "abstain"` follows the written rule |
+| q08 | 5090FE | **REJECTED** | success reason `complete_classification` never enumerated; verifier used `all_trades_classified` |
+
+The verifier's own notes name both gaps without being told what failed, which corroborates that these are
+specification defects rather than verifier errors. Both dispatched for correction with the instruction not to
+weaken any assertion.
