@@ -31,3 +31,22 @@ so repeated local times (a DST-like boundary) cannot be merged by string spellin
 The baseline does not specify a vendor episode schema, path sampling policy, confidence interval convention,
 or a definition of rotational price action. This assignment supplies all of those as `[OWNER]` synthetic
 semantics and deliberately makes no predictive claim.
+
+`eligible_count` is the number of unique horizon-eligible episodes after episode-sequence deduplication and
+before applying `condition_value`, direction selection, or path observation/censoring. `session_count`
+counts distinct session IDs among selected episodes, including selected episodes later censored.
+
+Completeness is determined solely by the causally visible fixture points: a selected path is observed exactly
+when it has at least one visible point and its distinct visible steps are precisely `1, 2, ..., maximum_step`.
+A contiguous prefix ending at the maximum visible step is observed because no planned length or terminal
+marker is supplied. An empty visible path or any missing interior step is censored; no unprovided expected
+length is inferred.
+
+Status and reason semantics are exhaustive and ordered. No eligible episode returns `status="abstain",
+reason="no_data"`. A conflicting episode or path-point duplicate returns `"abstain",
+"conflicting_duplicate"`, and a malformed required transition returns `"abstain", "invalid_transition"`.
+Otherwise return `status="complete", reason="no_observations"` when no selected episode is observed (with
+zero-filled statistics and censored paths counted), or `status="complete", reason="complete_statistics"`
+when at least one observed sample exists. A nonempty eligible set whose condition selects nothing is also a
+completed no-observations result with zero censored paths. The full result schema is used for all completed
+paths; abstentions may contain only status and reason.

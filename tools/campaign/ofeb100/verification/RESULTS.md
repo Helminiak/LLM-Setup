@@ -95,3 +95,19 @@ abstains and fails a case that was meant to demonstrate successful DST replay.
 
 The clarification itself worked: the verifier confirms both the first-event bootstrap and equal-sequence
 snapshot identity are now determinate. The defect is a second, independent one in the duplicate rule.
+
+## Round 8 — q13, q15 accepted; q17 and q19 under investigation; q10/q12 repaired
+
+| Task | Verdict |
+|---|---|
+| q13 | **ACCEPTED** — risk-critical entry qualification; no required safety behaviour underdetermined |
+| q15 | **ACCEPTED** — risk-critical adaptive stop; reconciled protection, tightening and budget-safe risk reproduced |
+| q17 | **UNDER INVESTIGATION** — every failing case raised `IndexError` *inside the verifier's own module*; nine cases passed |
+| q19 | **UNDER INVESTIGATION** — the verifier's gap rule differs from the contract's in both directions |
+
+**A false alarm of mine, recorded so it is not mistaken for a defect.** A scan suggested all twenty graders
+required a CLI entry point no prompt documents. That was wrong: the `sys.stdin`/`argv` code is the graders' own
+child harness, which imports the candidate module and calls the named function. No candidate is asked for a CLI.
+
+q17 and q19 are not being attributed to the task until the verifier establishes whether the fault is its own
+bug or an ambiguous sentence. An exception in a verifier's module is evidence about the verifier first.

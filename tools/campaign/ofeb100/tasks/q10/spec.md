@@ -26,6 +26,21 @@ explicit immediately-preceding snapshot `[OWNER]`. Out-of-order input is normal 
 The fixtures cover cancellation accounting, a recovered and an unrecovered gap, a DST-like repeated local
 time represented by distinct session IDs, a late receive-time close, and ambiguous aggressor evidence.
 
+`balanced_auction_count` counts exactly the auctions whose `failed` value is false. It is not a balance-ppm
+threshold and is not restricted to zero imbalance; an auction with a nonzero imbalance below the failure
+threshold is therefore balanced.
+
+Status and reason semantics are exhaustive and ordered. After horizon filtering, no eligible event returns
+`status="abstain", reason="no_data"`. Conflicting same-sequence copies return `"abstain",
+"conflicting_duplicate"`; an unrecovered sequence gap returns `"abstain", "unrecovered_gap"`; any
+malformed transition returns `"abstain", "invalid_transition"`; and an eligible unknown-aggressor execute
+returns `"abstain", "ambiguous_aggressor"`. If replay succeeds with no closed auction, return
+`status="complete"` and reason `"no_closed_auction"`, or `status="recovered"` with that same reason when
+a snapshot was used. If replay succeeds with one or more closed auctions, return `status="complete"` and
+reason `"complete"`, or `status="recovered"` with that reason after snapshot recovery. Successful outputs
+use the full zero-filled numeric schema; abstention outputs may contain only status and reason. These
+checks take precedence in the stated order, so no successful status is returned after an abstention case.
+
 ## Missing specification
 
 The baseline supplies no vendor auction message schema, auction matching algorithm, aggressor convention,
