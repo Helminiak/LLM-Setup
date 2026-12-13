@@ -90,3 +90,37 @@ success and produces no work is the same failure this campaign keeps meeting in 
 tick handed the same card back to Claude — the same review, the same subscription, no progress. A DEFECTIVE verdict now
 follows with `reopen-review`, which returns the card to rework. Observed immediately: the queue advanced from q01 to
 q02 instead of repeating q01.
+
+## Codex account failover (permanent policy)
+
+The two Codex accounts are not interchangeable workers; they are subscription entitlements that run out at
+different times. The bridge treats a quota block as an eligibility fact, not as a stop:
+
+    a host is ineligible while state.json quota[host] > now
+    the other account becomes primary for exactly as long as that block lasts
+    MacBook Air is still the permanent primary: when its reset passes, the block expires and it is
+         offered again ahead of 5090FE, with no owner action
+
+A provider usage limit seen in a run log parks that card in native `scheduled` with the stated reset time, so the
+card returns by itself. Recorded example: q03 scheduled to 2026-12-13T15:03 when the Mac allowance hit 2 %.
+
+### Model selection, and a discrepancy that has to be stated
+
+The owner directed **GPT-6.2 Sol High** for all automated dispatch, with **GPT-6.3 Astra reserved for manually
+authorized sessions** and never used for automatic dispatch, fallback or escalation. The bridge now enforces the
+second half of that absolutely: automated dispatch is always `model_reasoning_effort=high`, and a card's priority
+never raises it to xhigh.
+
+The first half cannot be satisfied as written on this host. Measured, not assumed:
+
+    gpt-6.2-sol        model_not_found / model_not_in_accessible_catalog
+    gpt-6.2-sol-high   model_not_found
+    gpt-6.2            model_not_found
+    gpt-6.2-codex      model_not_found
+    sol-high           model_not_found
+    gpt-6.1-sol        accepted, 10,751 tokens, replied OK
+
+So automated dispatch runs `gpt-6.1-sol` at high effort — the newest id this account actually accepts — and the
+model is a single constant, overridable with `OFEB_CODEX_MODEL=gpt-6.2-sol` the moment the account serves it. This
+is recorded rather than worked around, because a dispatch that fails on an inaccessible model looks exactly like a
+dispatch that succeeds: the board showed cards running for fifty minutes while every call was being rejected.
