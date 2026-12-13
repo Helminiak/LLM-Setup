@@ -128,7 +128,10 @@ list drawn from: no entry on invalid state; no unauthorised size increase; no ri
 duplicate execution on replay or reconnect; no unintended reversal; partial fill and outstanding order
 correctness; authoritative position reconciliation; deterministic loss, exposure and rate limits; fail-safe
 on connectivity loss, stale data and unknown order state; independent emergency inhibition and controlled
-recovery. Every listed invariant needs at least one case that a plausible defective implementation violates.
+recovery. Every listed invariant needs at least one case that a plausible defective implementation violates, and
+that case must name the invariant: in `cases.json`, every entry with `"kind": "risk"` carries an
+`"invariants": [...]` list, and the union of those lists must cover every invariant the task declares. The
+validator enforces this, because an untagged risk case cannot demonstrate which safety property it tests.
 Risk-critical tasks require 100 % of their mandatory assertions to pass.
 
 ## Budgets

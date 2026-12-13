@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:29:15-05:00",
+ "updated_at": "2026-12-12T20:29:35-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -126,15 +126,16 @@
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "AUTHORED",
    "risk_critical": true,
-   "validated_at": "2026-12-12T20:29:15-05:00",
+   "validated_at": null,
    "invariants": [
     "no_entry_invalid_state",
     "no_risk_budget_violation",
     "no_duplicate_execution",
     "failsafe_on_stale_or_unknown"
-   ]
+   ],
+   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required"
   },
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
@@ -145,9 +146,9 @@
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "AUTHORED",
    "risk_critical": true,
-   "validated_at": "2026-12-12T20:29:15-05:00",
+   "validated_at": null,
    "invariants": [
     "no_unauthorized_size_increase",
     "no_risk_budget_violation",
@@ -155,7 +156,8 @@
     "no_unintended_reversal",
     "partial_fill_correctness",
     "failsafe_on_stale_or_unknown"
-   ]
+   ],
+   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required"
   },
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",

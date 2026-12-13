@@ -199,8 +199,21 @@ def main():
                 problems.append("inference domain needs an ambiguous case")
             if (task.get("causality_probe") or tid in {"q02", "q11", "q17", "q18"}) and "causality" not in kinds:
                 problems.append("needs a causality case")
-            if task.get("risk_critical") and "risk" not in kinds:
-                problems.append("risk-critical task needs a risk case")
+            if task.get("risk_critical"):
+                if "risk" not in kinds:
+                    problems.append("risk-critical task needs a risk case")
+                declared = set(task.get("invariants") or [])
+                covered = set()
+                for c in cl:
+                    if isinstance(c, dict) and c.get("kind") == "risk":
+                        covered |= set(c.get("invariants") or [])
+                missing_inv = sorted(declared - covered)
+                if missing_inv:
+                    problems.append("declared invariants with no case naming them: %s" % missing_inv)
+                untagged = [c.get("name") for c in cl if isinstance(c, dict) and c.get("kind") == "risk"
+                            and not c.get("invariants")]
+                if untagged:
+                    problems.append("risk cases without an invariants list: %s" % untagged[:4])
             res.add("CASES OK", not problems, "; ".join(problems) or "%d cases, kinds %s" % (len(cl), sorted(kinds)))
 
     return report(res, adir, tid, task, args)
