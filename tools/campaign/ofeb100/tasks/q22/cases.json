@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"name": "freeze_gate_interaction", "fixture": "fixtures/freeze_gate_interaction.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "validation access before definition freeze is the first unsupported step"},
+    {"name": "session_floor_boundary", "fixture": "fixtures/session_floor_boundary.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "five sessions cannot support the stated screen"},
+    {"name": "event_iid_dependence", "fixture": "fixtures/event_iid_dependence.json", "kind": "positive", "expected": "event-IID bootstrap does not support the confidence claim"},
+    {"name": "loso_missing", "fixture": "fixtures/loso_missing.json", "kind": "negative", "expected": "non-positive leave-one-session-out minimum is named"},
+    {"name": "multiple_testing", "fixture": "fixtures/multiple_testing.json", "kind": "negative", "expected": "unadjusted hypothesis multiplicity is named"},
+    {"name": "supported_screen", "fixture": "fixtures/supported_screen.json", "kind": "negative", "expected": "all stated screen requirements pass"}
+  ]
+}

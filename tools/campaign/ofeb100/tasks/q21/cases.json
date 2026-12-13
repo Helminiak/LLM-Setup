@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {"name": "randomized_interval_excludes_zero", "fixture": "fixtures/randomized_interval_excludes_zero.json", "kind": "positive", "expected": "positive randomized result supports the stated estimand"},
+    {"name": "uncertainty_boundary_crosses_zero", "fixture": "fixtures/uncertainty_boundary_crosses_zero.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "positive point estimate coexists with a zero-containing interval"},
+    {"name": "observational_association_only", "fixture": "fixtures/observational_association_only.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "observational result remains association only"},
+    {"name": "screen_underpowered", "fixture": "fixtures/screen_underpowered.json", "kind": "negative", "expected": "failed screen is insufficient evidence"},
+    {"name": "multiple_testing_unadjusted", "fixture": "fixtures/multiple_testing_unadjusted.json", "kind": "negative", "expected": "unadjusted multiple testing fails the screen"}
+  ]
+}

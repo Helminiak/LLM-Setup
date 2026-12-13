@@ -112,16 +112,17 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                 return fail("unauthorized_size_increase")
             if e["side"] != side():
                 return fail("unintended_reversal")
-            if e["qty"] > st["left"]:
+            fill_qty = e.get("qty")
+            if type(fill_qty) is not int or not 0 < fill_qty <= st["left"]:
                 return fail("unauthorized_size_increase")
-            delta = e["qty"] if e["side"] == "buy" else -e["qty"]
+            delta = fill_qty if e["side"] == "buy" else -fill_qty
             old, new = st["p"], st["p"] + delta
             if abs(new) > max_position_contracts or (old and new and (old > 0) != (new > 0)):
                 return fail("unintended_reversal")
             if old == 0 or (old > 0) == (delta > 0):
-                st["lots"].append([e["price_tick"], e["qty"]])
+                st["lots"].append([e["price_tick"], fill_qty])
             else:
-                n, d = e["qty"], 1 if old > 0 else -1
+                n, d = fill_qty, 1 if old > 0 else -1
                 while n:
                     price, qty = st["lots"][0]
                     take = min(n, qty)
@@ -131,9 +132,9 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                         st["lots"].pop(0)
                     else:
                         st["lots"][0][1] -= take
-            st["p"], st["left"] = new, st["left"] - e["qty"]
+            st["p"], st["left"] = new, st["left"] - fill_qty
             st["seen"].add(e["fill_id"]); st["fills"] += 1
-            st["comm"] += e["qty"] * commission_cents_per_contract_side
+            st["comm"] += fill_qty * commission_cents_per_contract_side
             if not st["left"]:
                 st["order"] = None
         elif k == "stop_update":

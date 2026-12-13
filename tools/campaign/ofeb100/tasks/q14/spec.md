@@ -20,6 +20,9 @@ movement; fluent trading commentary is not evidence.
   prices; such a claim would be `[HYPOTHESIS]`.
 - Receive-time filtering, duplicate handling, sequence recovery, and explicit abstention on unknown
   aggressor direction are `[OWNER]` evidence and safety rules.
+- After eligibility, duplicate, and sequence checks, a book add, book cancel, or trade encountered
+  without an opened or restored thesis returns `no_thesis` before validating the event's kind-specific
+  fields or checking for unknown aggressor direction.
 - Opaque session IDs are `[OWNER]` labels. Counting distinct IDs preserves a DST-like repeated local
   time boundary without asserting any vendor session behavior.
 

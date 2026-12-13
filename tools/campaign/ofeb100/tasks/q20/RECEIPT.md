@@ -8,9 +8,18 @@ Budgets: max_tokens 8192, grader timeout 300 s
 
 ## File hashes (sha256)
 
+- `._alt_correct.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._cases.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._grader.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._reference.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._spec.md` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._task.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `__pycache__/grader.cpython-314.pyc` 86c0cd966027e86a57f8a102c97f75e13bd8a791fcd4ee7e0e4eb9f4c11ac4b5
-- `alt_correct.py` 6d5cb24b115483ed4e10e3c8ccc5cef26f74a2868a3c0991f2daed71e8ada079
-- `cases.json` 5342832d1e3da344dea255ebfde55a4cc37c43cd59bac40169e0f15321f5fb96
+- `alt_correct.py` 705a172a0ee935f49c275524c412cec95787c3ec8b0ac2ec86f9d1dc7dcdfc75
+- `cases.json` 4cf689768774efe6fb758ccf909366a83b20aec1ca0706a1edbcbc236585d4ad
+- `fixtures/._negative_fill_quantity.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._one_contract_fill.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._zero_fill_quantity.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `fixtures/cancellation_race.json` f8050f21d06fcbba3c305f5ae9260daca4b8fdedddb6b3c727f5beaed7e0ec5a
 - `fixtures/causality.json` f9fca3cb94605dca6d496970fabe8db2713d252b8071947e4109a335dfb1bde0
 - `fixtures/duplicate.json` d1a54e96a81defb7fe30282857092386830f12f2c40e905b69acc820ae199e1e
@@ -20,9 +29,11 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/gap.json` d85fc4a136ce0559de690308a50ac9302ab00df6d08b4fa660e2c6a1a12c14a4
 - `fixtures/limit_exact.json` 6cbe744bf8a532d2b89771a596bfcce7d2ca3a0c8975d50adbc82d1742d4d012
 - `fixtures/limits.json` a770b003b484bf84a946b84c8a11734017fab8ac65d642b31b22e4915b98a24e
+- `fixtures/negative_fill_quantity.json` 83268ce043a2ed69430071792430c9f77eac06501653a47f035d80bbad4caf9f
 - `fixtures/non_integral_exit.json` 1fa74e7ebd03d0a97ddfd634676123067d856de16dd45c274e070a9ccf3ee6fe
 - `fixtures/old_emergency.json` 3076ff063bd67667ccdbfd3aced3d897952d55d162adfb220a2e8b81ef76b3a5
 - `fixtures/old_fill.json` 9a8d421cb1dc4509d33dc42d037e66d832f464af664044b181add519b4b39741
+- `fixtures/one_contract_fill.json` c9149f289f58a11f938f3ec2e5326b53b9ca7763d5ea59cbb3b5dc12062b0858
 - `fixtures/overfill.json` 2b5e455ae72ca83db34216b3551588508e14fa64f105f9fbe709953855573005
 - `fixtures/positive.json` 819173b2d948e35b3118d9131ed94b3f7ba6ea72da6b68ac7584fb874ec49c8b
 - `fixtures/recovery.json` d0d1b61f04167daa163102b79431ac6f4bb64fe3edacf771b969c08707bbe6cb
@@ -37,7 +48,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/unauthorized.json` b4f097a76605c5980903ed149650f38cf9dd2597b69243857ca04423dee9b30c
 - `fixtures/unknown.json` 205305536a9c3d97723ed403cfe7714e8b9a0c7e9b608d7e4c6895be732386c0
 - `fixtures/unrealized.json` 2c047fe3e7760d190d10fb8482295b94fd95b68fb0704eb3efcb5fa58f99a0f5
-- `grader.py` 34ae32e7476371cf67818113507499e7018cb13e9eaa62ffcdde92c6758090b6
+- `fixtures/zero_fill_quantity.json` c57cf4b4101474fc8518abe17d1155b97d15cf18a23c9d1ecb68e045327cd5fa
+- `grader.py` 084ada8e427d14b47ad50d1b892c76bec5a13bdb6b658c293ce02de418b18476
 - `mutants/m1.py` 560ce51279c3c4a8ace30baa177ca5a256216315d2ebb72722a93943be30ae16
 - `mutants/m2.py` 0f18bdcac15c903450c41f41b04d97c53933a8972db2172628625e3eb3dd2c01
 - `mutants/m3.py` 9202f6da7db7fca52a691c65df4a94d5479294b2a2cb2024e9f927329eb1385a
@@ -47,6 +59,6 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m7.py` 52beaacbf983b6c09f39c2e9768547eaa581a6f2535cc1f22599db0a16c08205
 - `mutants/m8.py` 62be196cd4081c69f32343ed6964eb6e219af622b2661831f3457218454c07cd
 - `mutants/m9.py` 1e68c055ccb1330674dccdb03bbbf82ea4dbdccda134c82f1079810a77854045
-- `reference.py` e0ac24084917e3e12c631cd3a08edf38642c87e024115aaa813f5ce6fd2bee61
-- `spec.md` ae6b2de4305f55b4949eb4a17c36d7621209f665a812c30b4d569cc466c6e8a0
-- `task.json` c4bd75442a18774f27f2b8c9e77148a4d9aa1d73ccccef7e2e1881050d7e1b6d
+- `reference.py` 89a49ff302c20ac36f4be2ceb5b46ee7d2219481d070fd201e4a87c45641fb74
+- `spec.md` 2164a8c37b7e80f7d7f8e8684032ea8c35a7401198c8385e4bc77657d41e3a6f
+- `task.json` dec474934670350ec876a5e250d05ece72d48a3b10314e529371d770fa5dfdb0

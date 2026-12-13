@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:06:01-05:00",
+ "updated_at": "2026-12-13T01:14:27-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -166,7 +166,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "A7_REJECTED_ROUND3",
+   "state": "BLOCKED_WITH_EVIDENCE",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -194,12 +194,15 @@
    "guided": true,
    "guided_at": "2026-12-12T23:54:52-05:00",
    "replay": "40 of 40 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception",
-   "a7_round3": "volatility above 20 untested; clock-skewed events can be dropped; an answer right only on its first call passes; super().__init__ and id() were wrongly rejected"
+   "a7_round3": "volatility above 20 untested; clock-skewed events can be dropped; an answer right only on its first call passes; super().__init__ and id() were wrongly rejected",
+   "blocked_at": "2026-12-13T01:14:27-05:00",
+   "blocker": "no case above volatility 20 so risk-distance capping passes; clock-skewed events can be dropped; an answer right only on its first call passes",
+   "decision": "two author attempts and two guided corrections exhausted; the remaining gaps are recorded and the assignment does not enter scoring. Replaceable by a distinct assignment if needed. Not weakened, not manufactured."
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "GATES_PASSED_REPLAY_CLEAN_PENDING_FRESH_A7",
+   "state": "GATES_PASSED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -208,7 +211,7 @@
     "no_duplicate_execution",
     "failsafe_on_stale_or_unknown"
    ],
-   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required",
+   "note": "no_thesis precedence now stated; cross-call purity enforced (solve called twice, second result graded)",
    "independent": "accepted by the author's grader",
    "verified_at": "2026-12-12T20:55:07-05:00",
    "accepted_at": "2026-12-12T21:38:37-05:00",
@@ -229,7 +232,7 @@
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "A7_REJECTED_ROUND3",
+   "state": "BLOCKED_WITH_EVIDENCE",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -257,7 +260,10 @@
    "guided": true,
    "guided_at": "2026-12-12T23:54:52-05:00",
    "replay": "42 of 42 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception",
-   "a7_round3": "short 40 with 2 contracts protected can be amended instead of blocked; null group filled from an older snapshot; purity across calls; super().__init__ and id() wrongly rejected"
+   "a7_round3": "short 40 with 2 contracts protected can be amended instead of blocked; null group filled from an older snapshot; purity across calls; super().__init__ and id() wrongly rejected",
+   "blocked_at": "2026-12-13T01:14:27-05:00",
+   "blocker": "short 40 with 2 protected can be amended instead of blocked; null group filled from an older snapshot; cross-call purity",
+   "decision": "two author attempts and two guided corrections exhausted; the remaining gaps are recorded and the assignment does not enter scoring. Replaceable by a distinct assignment if needed. Not weakened, not manufactured."
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
@@ -354,7 +360,7 @@
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
    "author": "5090fe_codex",
-   "state": "A7_REJECTED_GUIDED",
+   "state": "GATES_PASSED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -381,21 +387,25 @@
    "a7": "33 of 43 challenge variants passed every case; the staleness rule returns a whole-call abstain that suppresses later emergency events and fills",
    "a7_at": "2026-12-12T23:27:36-05:00",
    "guided_dispatch": true,
-   "reason": "guided correction: per-record staleness classification, position-limit and negative-quantity enforcement, risk budget on stop widening, short side and partial exits graded, mutant set rewritten"
+   "reason": "guided correction: per-record staleness classification, position-limit and negative-quantity enforcement, risk budget on stop widening, short side and partial exits graded, mutant set rewritten",
+   "note": "non-positive fill quantity now abstains as unauthorized_size_increase; inhibited enumerated for disposition and position_state; purity enforced",
+   "blocked_items": []
   },
   "q21": {
    "domain": "quantitative research judgement",
-   "author": "macbook_air_codex",
-   "state": "DRAFT",
+   "author": "5090fe_codex",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": false,
+   "note": "audits whether a positive result supports a conclusion or merely coexists with it"
   },
   "q22": {
    "domain": "quantitative research judgement",
-   "author": "macbook_air_codex",
-   "state": "DRAFT",
+   "author": "5090fe_codex",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": false,
+   "note": "identifies unsupported confidence-inference steps and the evidence required"
   },
   "q23": {
    "domain": "conflicting market evidence",

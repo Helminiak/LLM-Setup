@@ -51,9 +51,29 @@ def invoke(code, payload):
         path = os.path.join(d, "candidate.py")
         with open(path, "w") as f:
             f.write(code)
-        runner = """import importlib.util,json,sys
-spec=importlib.util.spec_from_file_location('candidate',sys.argv[1]); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-x=json.load(sys.stdin); r=m.solve(x['events'],x['snapshots'],x['decision_time_ns'],x['min_flow_contracts'],x['max_adverse_ticks'],x['min_exit_liquidity_contracts']); print(json.dumps(r,sort_keys=True))
+        runner = """import importlib.util
+import json
+import sys
+
+spec = importlib.util.spec_from_file_location("candidate", sys.argv[1])
+candidate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(candidate)
+payload = sys.stdin.read()
+
+def solve_once():
+    data = json.loads(payload)
+    result = candidate.solve(
+        data["events"], data["snapshots"], data["decision_time_ns"],
+        data["min_flow_contracts"], data["max_adverse_ticks"],
+        data["min_exit_liquidity_contracts"],
+    )
+    return json.dumps(result, sort_keys=True)
+
+first = solve_once()
+second = solve_once()
+if first != second:
+    raise RuntimeError("solve returned different results for identical inputs in one process")
+print(second)
 """
         p = subprocess.run([sys.executable, "-c", runner, path], input=json.dumps(payload), text=True, capture_output=True, timeout=4)
         if p.returncode != 0:

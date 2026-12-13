@@ -1,0 +1,18 @@
+{
+  "id": "ofeb-q21",
+  "category": "quantitative_research_judgement",
+  "prompt": "Audit a precomputed synthetic quantitative research result. Implement audit(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has claim=\"SUPPORTS_POSITIVE_NET_EXCESS\", design (exactly \"RANDOMIZED\" or \"OBSERVATIONAL\"), definitions_frozen (boolean), events_n, sessions_n, sessions_positive_n, loso_min_ticks, estimate_ticks, ci95_ticks=[low,high], tested_hypotheses_n, and bh_adjusted (boolean). All numeric fields are integers. The result is a precomputed integer-tick excess over the direction-matched baseline; do not recompute it. The inclusive interval encoding is integer ticks [low, high], so zero is in the interval when low <= 0 <= high. There is no empty interval in valid input.\n\nApply this exact screen in order: definitions_frozen must be true; events_n must be at least 30; sessions_n must be at least 6; sessions_positive_n*100 must be at least sessions_n*70; loso_min_ticks must be positive; and if tested_hypotheses_n is greater than 1, bh_adjusted must be true. A failed screen means judgement=\"INSUFFICIENT_EVIDENCE\". Otherwise, if estimate_ticks is non-positive, judgement=\"DOES_NOT_SUPPORT_CONCLUSION\". Otherwise, if the interval contains zero, judgement=\"COEXISTS_WITH_CONCLUSION\". Otherwise, an OBSERVATIONAL design is association only and gets \"COEXISTS_WITH_CONCLUSION\"; a RANDOMIZED design gets \"SUPPORTS_CONCLUSION\". Thus a positive point estimate alone never establishes the conclusion.\n\nReturn exactly these fields: judgement (one of INSUFFICIENT_EVIDENCE, DOES_NOT_SUPPORT_CONCLUSION, COEXISTS_WITH_CONCLUSION, SUPPORTS_CONCLUSION); identification (one of UNIDENTIFIED, ASSOCIATION_ONLY, CAUSAL_ESTIMAND); estimate_ticks; interval_ticks (the same two-integer inclusive pair); interval_encoding (exactly INCLUSIVE_INTEGER_TICKS); uncertainty (CI_CROSSES_ZERO or CI_EXCLUDES_ZERO); limitations (an ordered list containing only DEFINITIONS_NOT_FROZEN, TOO_FEW_EVENTS, TOO_FEW_SESSIONS, SIGN_CONSISTENCY_BELOW_70_PERCENT, LOSO_NOT_POSITIVE, MULTIPLE_TESTING_NOT_CORRECTED, CI_CROSSES_ZERO, OBSERVATIONAL_DESIGN, or no strings). The limitations order is the order just listed; CI_CROSSES_ZERO and OBSERVATIONAL_DESIGN are reported even when they cause COEXISTS_WITH_CONCLUSION, but they do not cause INSUFFICIENT_EVIDENCE. The first six limitations are screen failures and take precedence over the later judgement rules. identification is UNIDENTIFIED for insufficient evidence, ASSOCIATION_ONLY for a passing observational result, and CAUSAL_ESTIMAND for a passing randomized result. The returned interval and limitation list are the complete uncertainty report; never invent a narrower interval.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [
+    "failsafe_on_stale_or_unknown"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q21/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

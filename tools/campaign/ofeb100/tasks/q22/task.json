@@ -1,0 +1,18 @@
+{
+  "id": "ofeb-q22",
+  "category": "quantitative_research_judgement",
+  "prompt": "Audit a synthetic study that claims a confidence level for a quantitative trading result. Implement audit_confidence(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has claim_confidence_bps, events_n, sessions_n, bootstrap_unit (exactly \"SESSION_BLOCK\" or \"EVENT_IID\"), loso_min_ticks, tested_hypotheses_n, bh_adjusted, definitions_frozen_before_validation (boolean), validation_touched_before_freeze (boolean), and reported_ci_ticks=[low,high]. All numeric fields are integers. claim_confidence_bps is an integer number of basis points (9500 means 95.00%); do not convert it through float. reported_ci_ticks is an inclusive pair of integer ticks and is never empty.\n\nThe claimed confidence is supportable for this stated screen only if, in this exact precedence order, all checks pass: definitions were frozen before validation and validation was not touched before that freeze; sessions_n is at least 6; events_n is at least 30; bootstrap_unit is SESSION_BLOCK; loso_min_ticks is positive; and if tested_hypotheses_n is greater than 1, bh_adjusted is true. If a check fails, return confidence_status=\"CLAIM_UNSUPPORTED\", identify the first failed inferential step, and name the evidence needed to repair that step. If all checks pass, return confidence_status=\"CLAIM_SUPPORTED_FOR_STATED_SCREEN\", unsupported_step=\"NONE\", and needed_evidence=\"NONE\".\n\nThe exact unsupported_step values are FROZEN_DEFINITION_GATE, SESSION_SAMPLE_FLOOR, EVENT_SAMPLE_FLOOR, DEPENDENCE_MODEL, LEAVE_ONE_SESSION_OUT_STABILITY, MULTIPLE_TESTING, and NONE. The exact needed_evidence values are REPEAT_WITH_FROZEN_DEFINITIONS, ADD_INDEPENDENT_SESSIONS, ADD_INDEPENDENT_EVENTS, RECOMPUTE_WITH_SESSION_BLOCK_BOOTSTRAP, REPORT_POSITIVE_LOSO_AT_EVERY_STOP, APPLY_BH_ACROSS_ALL_TESTED_PAIRS, and NONE. Map them one-to-one in the same order. Return exactly these fields: confidence_status, unsupported_step, needed_evidence, claim_confidence_bps, reported_interval_ticks, interval_encoding (exactly INCLUSIVE_INTEGER_TICKS), and sample (a dictionary with events_n, sessions_n, tested_hypotheses_n). Do not claim that a nominal confidence percentage is identified merely because an interval was printed. The result concerns only the stated synthetic screen, not a market law.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [
+    "failsafe_on_stale_or_unknown"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q22/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

@@ -184,18 +184,19 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                 return short("unauthorized_size_increase")
             if event["side"] != required_side():
                 return short("unintended_reversal")
-            if event["qty"] > state["remaining"]:
+            fill_qty = event.get("qty")
+            if type(fill_qty) is not int or not 0 < fill_qty <= state["remaining"]:
                 return short("unauthorized_size_increase")
-            delta = event["qty"] if event["side"] == "buy" else -event["qty"]
+            delta = fill_qty if event["side"] == "buy" else -fill_qty
             old = state["pos"]
             new = old + delta
             if abs(new) > max_position_contracts or (old and new and (old > 0) != (new > 0)):
                 return short("unintended_reversal")
 
             if old == 0 or (old > 0) == (delta > 0):
-                state["lots"].append([event["price_tick"], event["qty"]])
+                state["lots"].append([event["price_tick"], fill_qty])
             else:
-                remaining = event["qty"]
+                remaining = fill_qty
                 d = 1 if old > 0 else -1
                 while remaining:
                     price, qty = state["lots"][0]
@@ -207,10 +208,10 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                     else:
                         state["lots"][0][1] = qty - take
             state["pos"] = new
-            state["remaining"] -= event["qty"]
+            state["remaining"] -= fill_qty
             state["seen"].add(event["fill_id"])
             state["fills"] += 1
-            state["comm"] += commission_cents_per_contract_side * event["qty"]
+            state["comm"] += commission_cents_per_contract_side * fill_qty
             # price_tick is the executed price and already includes slippage;
             # slippage_cents is not debited again. Risk still reserves the
             # configured amount for a future exit.

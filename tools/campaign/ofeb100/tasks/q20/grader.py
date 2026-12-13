@@ -39,9 +39,30 @@ def invoke(code, p):
     with tempfile.TemporaryDirectory(prefix="q20-") as d:
         path = os.path.join(d, "candidate.py")
         with open(path, "w") as f: f.write(code)
-        runner = """import importlib.util,json,sys
-sp=importlib.util.spec_from_file_location('candidate',sys.argv[1]); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-x=json.load(sys.stdin); print(json.dumps(m.solve(x['events'],x.get('snapshots',[]),x['decision_time_ns'],x['max_position_contracts'],x['risk_budget_cents'],x['tick_value_cents'],x['commission_cents_per_contract_side'],x['slippage_ticks'],x['max_event_age_ns']),sort_keys=True))
+        runner = """import importlib.util
+import json
+import sys
+
+spec = importlib.util.spec_from_file_location("candidate", sys.argv[1])
+candidate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(candidate)
+payload = sys.stdin.read()
+
+def solve_once():
+    data = json.loads(payload)
+    result = candidate.solve(
+        data["events"], data.get("snapshots", []), data["decision_time_ns"],
+        data["max_position_contracts"], data["risk_budget_cents"],
+        data["tick_value_cents"], data["commission_cents_per_contract_side"],
+        data["slippage_ticks"], data["max_event_age_ns"],
+    )
+    return json.dumps(result, sort_keys=True)
+
+first = solve_once()
+second = solve_once()
+if first != second:
+    raise RuntimeError("solve returned different results for identical inputs in one process")
+print(second)
 """
         r = subprocess.run([sys.executable,"-c",runner,path], input=json.dumps(p), text=True, capture_output=True, timeout=4)
         if r.returncode: raise RuntimeError(r.stderr[-500:])

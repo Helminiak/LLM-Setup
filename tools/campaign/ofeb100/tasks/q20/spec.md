@@ -24,6 +24,9 @@ not sufficient recovery evidence for exact P&L or emergency resumption.
 
 ## Accounting boundaries
 
+A filled execution's `qty` must be a positive integer no greater than the remaining authorized delta.
+If the quantity check fails, the result is `abstain` with reason `unauthorized_size_increase`.
+
 Entry fills are FIFO lots. Exit fills consume those lots in order and realize integer P&L per lot,
 so a non-integral weighted average is never floored before realization. The reported average is the
 floor of the remaining lots' weighted entry only.
@@ -45,6 +48,8 @@ cannot duplicate, a position cannot reverse without flattening, partial fills re
 and target limits are deterministic, stale or unknown evidence fails safe, and emergency inhibition cannot
 be bypassed. Emergency inhibition takes precedence over signal-limit and reversal checks. The active-position
 risk formula is the sum of lot stop risk plus projected commission and slippage for the remaining position.
+In a successful result, both `disposition` and `position_state` are `inhibited` while emergency
+inhibition is in effect, otherwise `active` for a nonzero position or `flat` for a zero position.
 
 ## Boundaries and coverage
 
