@@ -38,6 +38,36 @@ The risk cases exercise each invariant: `unrecovered.json` and `no_thesis.json` 
 `positive.json` and `liquidity_cancel.json` cover threshold breach, `positive.json` and
 `conflicting.json` cover replay, and `unknown.json` plus `causality.json` cover stale/unknown evidence.
 
+## Boundaries and independent class coverage
+
+The case register names the intended class for each invariant. Boundary cases use exact threshold values
+or the exact recovery predecessor: `risk_threshold_boundary_exact_flow.json`,
+`recovery_boundary.json`, `exact_duplicate.json`, and `market_observation_age_boundary.json`. Interaction
+cases exercise precedence rather than merely repeating a single-invariant assertion: invalid state wins
+over a would-be threshold breach, flow wins over simultaneous price evidence, and deduplication happens
+before threshold evaluation. Positive cases retain valid hold/recovery decisions; negative cases retain
+abstention or invalidation decisions.
+
+## A4 applicability
+
+Q14 declares only thesis, book, and trade events, all of which are market observations. Eligibility is
+constructed from receive time and the event decision horizon; `event_time_ns` is not an age filter.
+`market_observation_age_boundary.json` proves that an old market observation received exactly at the
+decision boundary is admitted, while `causality.json` proves that a later-received observation is not.
+This contract declares no execution-report or emergency-control event kind, so the A4 question for those
+authoritative event classes is BLOCKED: their old-event handling cannot be tested without inventing a
+schema and transition rules that are absent from `task.json`.
+
+## A5 applicability
+
+Q14 is a flow/liquidity thesis monitor, not a position ledger. Its declared schema has no fills, position
+quantity, average-entry representation, realised or unrealised P&L, transaction costs, cancellation
+acknowledgements, reconnect reconciliation records, or emergency recovery events. Long and short theses,
+book cancellation, sequence recovery, and threshold recovery are exercised here. Partial-fill,
+non-integral-average-entry, P&L, cost-once, cancellation-race, and emergency-recovery expectations are
+BLOCKED as unanswerable for this assignment without changing the authoritative synthetic contract; no
+vendor semantics are invented to fill that gap.
+
 ## Missing specification
 
 The baseline does not specify a vendor thesis schema, aggressor convention, queue model, or liquidity

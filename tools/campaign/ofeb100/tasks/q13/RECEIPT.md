@@ -113,7 +113,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/wide_spread_precedes_exhausted_risk.json` 9b3b1c80dc61d8c4c40b47686bc4800f58fd5d64bc8caef790387cc8c2bdc5c2
 - `fixtures/working_entry_precedes_wide_spread.json` c7bd508369dfbce80c81675cf5837aee3138e1772ec6ae0cd2e0c633720d0759
 - `fixtures/zero_entry_cap.json` d8d7173c6183dddc78ae88550da5b102348ad3406d5cf8f581c9918b6a4a0614
-- `grader.py` d1ccad2f54f2d5639fbbf3ac021b40672331c8b2fd9d301ecc7b89deb605365c
+- `grader.py` 7a511ec845dc24662cff00aad99046c57401c6c53770233c3661469e7e7d58a2
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m10.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m11.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66

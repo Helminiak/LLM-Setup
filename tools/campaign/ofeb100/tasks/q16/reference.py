@@ -18,14 +18,28 @@ def _levels_lots(raw):
 
 
 def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, risk_budget_cents, commission_cents_per_contract_side, slippage_ticks):
-    eligible = [e for e in events if e.get("recv_time_ns", 10**30) <= decision_time_ns
-                and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns]
+    # Age filtering is deliberately scoped to market observations.  Fills,
+    # acknowledgements, and emergency controls are authoritative reports and
+    # remain eligible even when received after the decision horizon.
+    eligible = []
+    for e in events:
+        kind = e.get("kind")
+        if e.get("decision_time_ns", decision_time_ns) > decision_time_ns:
+            continue
+        if kind == "market_observation" and e.get("recv_time_ns", 10**30) > decision_time_ns:
+            continue
+        eligible.append(e)
     if not eligible:
+        return _short("no_data")
+    # Observations inform a separate mark stream; they are not ledger
+    # sequence members and therefore cannot create an execution gap.
+    ledger_events = [e for e in eligible if e.get("kind") != "market_observation"]
+    if not ledger_events:
         return _short("no_data")
     by_seq = {}
     duplicate_count = 0
     sessions = set()
-    for e in eligible:
+    for e in ledger_events:
         seq = e.get("seq")
         if not isinstance(seq, int) or isinstance(seq, bool) or not isinstance(e.get("session_id"), str):
             return _short("invalid_transition")
@@ -42,6 +56,8 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
     lots = []
     gross_realized = commission = slippage = realized_commission = 0
     partial_exit_count = 0
+    cancellation_count = 0
+    emergency_inhibited = False
     fill_ids = set()
     recovered = False
     last_seq = None
@@ -95,7 +111,8 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                 "gross_exposure_tick_contracts": exposure, "average_entry_tick_floor": entry_sum // qty if qty else 0,
                 "gross_realized_cents": gross_realized, "net_realized_cents": gross_realized - realized_commission - slippage,
                 "unrealized_gross_cents": unreal, "commission_cents": commission, "slippage_cents": slippage,
-                "remaining_position_risk_cents": r, "partial_exit_count": partial_exit_count}
+                "remaining_position_risk_cents": r, "partial_exit_count": partial_exit_count,
+                "cancellation_count": cancellation_count}
 
     for e in ordered:
         seq = e["seq"]
@@ -110,6 +127,11 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                 return _short("unrecovered_gap")
             last_seq = seq - 1
         kind = e.get("kind")
+        if kind == "market_observation":
+            # Fresh observations are intentionally non-authoritative for this
+            # accountant; stale ones were removed before sequence handling.
+            last_seq = seq
+            continue
         if kind == "campaign_open":
             if thesis is not None or e.get("campaign_side") not in ("long", "short") or not isinstance(e.get("stop_tick"), int):
                 return _short("invalid_transition")
@@ -163,6 +185,16 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             if thesis is None or not isinstance(e.get("stop_tick"), int):
                 return _short("invalid_transition")
             thesis["stop"] = e["stop_tick"]
+        elif kind == "cancel_ack":
+            if not isinstance(e.get("order_id"), str):
+                return _short("invalid_transition")
+            cancellation_count += 1
+        elif kind == "emergency_inhibit":
+            emergency_inhibited = True
+        elif kind == "emergency_release":
+            if not emergency_inhibited:
+                return _short("invalid_transition")
+            emergency_inhibited = False
         else:
             return _short("invalid_transition")
         last_seq = seq
@@ -170,4 +202,6 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             return _short("risk_budget_violation")
     if thesis is None:
         return _short("no_campaign")
+    if emergency_inhibited:
+        return _short("emergency_inhibited")
     return output("recovered" if recovered else "complete")

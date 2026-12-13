@@ -1,0 +1,42 @@
+# RECEIPT — q14
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: True
+Invariants: ['no_entry_invalid_state', 'no_risk_budget_violation', 'no_duplicate_execution', 'failsafe_on_stale_or_unknown']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `__pycache__/reference.cpython-314.pyc` 44d6f2dfb7549260b4156af31cc8ee917d42a01a7549f514e929ee13034ecf27
+- `alt_correct.py` e6c9dc8fedd5e61bb8f09255572ce108386a6f9fb0c8b8fd0c442f821d44c626
+- `cases.json` 98ad36f77425d21ceb0b9dc60e93f7ec0f0d86012767ddca044b180b250679c2
+- `fixtures/boundary_thresholds.json` 9202979218c2ddbfcdad8e558450a9904d76f3df924dcad9e7af53b9896a724f
+- `fixtures/causality.json` 9aaff303e3c9a4bc25c5a7e3477c2424433189d94bd7c1a374a28d06b0703ebf
+- `fixtures/conflicting.json` 68f775be292505221646e03a7bd250f28261ef159a0acd8697857960da5becba
+- `fixtures/exact_duplicate.json` b165540438cbb4f04691df6df8feae90d0fff378eefb4565ff6e1934d145e178
+- `fixtures/invalid_state_boundary.json` 316be64541b95512fb490ae16dba8d31e2707a9fb41e3e3b89850914948416e9
+- `fixtures/liquidity_cancel.json` 7422c80db2e1b262b301a5fd2d966544bf70bf9ec9b7f7e83c30aecccfe228a3
+- `fixtures/market_observation_age_boundary.json` 2fb58b090299ae2cf59f531bd4fea577d5cb2b75ba63ec5e1e3f87d0867a5ed7
+- `fixtures/no_thesis.json` b7e1be514cc5429177734c9872b98cd24847e8aff430ca7f37a367e11a6c58c5
+- `fixtures/positive.json` d7b1ccf5cc548b57556a43eba22dd1bf2c4029494f678d261c6c53f3f277b2af
+- `fixtures/precedence_interaction.json` b7c48520e812f68e11105c18ba17a6d7fd2cf9b3e38a834e014b40050c4f507a
+- `fixtures/recovery.json` 62a5c6195f4f990bd2bacace742ff909ba922c75d0f2b0c0a47db70d110bd0bf
+- `fixtures/recovery_boundary.json` 1e09d21f84cd93cf67910166108c4ee88140fbb2d5a7f919337363c194c7eb9d
+- `fixtures/short_flow.json` 0a4179593fc19af1c36f3f39bfdabefec42df3aac003b9a4d17eded806899a26
+- `fixtures/short_hold.json` 87ed9aab1f6b82ddc5c5a91f5247338346bc8ad77ebeabae51e84aa48c8608fe
+- `fixtures/short_liquidity.json` 6d21ae60f32303239c9f7004fe42682fa024e78cbff1b137d39aba53cda476eb
+- `fixtures/unknown.json` 3c17122c3c7756464032e16d7766277546539fc8158a4bc32446b69ff51db5ce
+- `fixtures/unrecovered.json` 606e6184056d27d097c942d25bf335f69327a0a22ee9149043490a958fe7a90a
+- `grader.py` 6c555e2102a5554bfca358da26375b7db9f46035955bac76ed7424a50768d953
+- `mutants/__pycache__/m1.cpython-314.pyc` a9a9943954c5d4393881838567f2e4861c4fb4ff06face870680983eac56136d
+- `mutants/__pycache__/m2.cpython-314.pyc` d7239bc5a353a35df7c2eb34847b2e9cda40d0cfab7792023d7c96171701fca0
+- `mutants/__pycache__/m3.cpython-314.pyc` 9d77f7d7e06c19f2c39585eb98798171500d59447f7254d61b1f47ca22602429
+- `mutants/__pycache__/m4.cpython-314.pyc` e2c8583440ae94f80ef68304f869f132c46e254276a161694e4a12696a11b7c6
+- `mutants/m1.py` 3b454df4c43d42038d539a1e65b732fea47292d695f1db4a77dc7f9067032931
+- `mutants/m2.py` fa21293860391b2166fee4f44f266adf168099d5a16b1fd0898bf004a822d07e
+- `mutants/m3.py` d29d371ed86869bfd2d3d55c8b7ac1fd6b99bf7084cbfc790aca4943277f4ab0
+- `mutants/m4.py` 265609fbafd9c9f624915ed0a95a2cc4cbbc46df1f2828c6051f39fd82569bfc
+- `reference.py` 038f4eb032a7b7dc44da3c80b11c9ec2f728c304f6c9101e37d611e1bf660495
+- `spec.md` cbedf945205b7c93f8e49c365b016cf991c491aa48940e971f6aeeadfc4a3d8c
+- `task.json` b8c5f490f7f201d862d5627d74eee6d7dc78b8b0b88506d36f3af7cea4decab6

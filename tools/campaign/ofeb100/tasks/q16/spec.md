@@ -34,8 +34,21 @@ quantitative position ledger: a narrative about campaigning does not satisfy the
   opposite side.
 - `partial_fill_correctness`: a partial exit removes exactly its requested FIFO quantity and leaves the
   remaining position, exposure, and risk correct.
-- `failsafe_on_stale_or_unknown`: late events are excluded from the decision; this synthetic protocol
-  has no unknown fill direction because side is required and enumerated.
+- `failsafe_on_stale_or_unknown`: only market observations are age-filtered. Execution reports and
+  emergency controls remain authoritative when received late; this synthetic protocol has no unknown
+  fill direction because side is required and enumerated.
+
+## Boundaries and control races
+
+- Exact size and risk thresholds are inclusive: the exact maximum is accepted, while one contract or
+  one cent beyond the limit is rejected. Size authorization is checked before the post-fill risk test.
+- An exact-size exit flattens without opening the opposite side. FIFO partial exits leave the requested
+  remainder, including a short campaign with a non-integral weighted entry average.
+- `cancel_ack` is an authoritative no-op execution report counted in `cancellation_count`; a fill that
+  races with a cancellation is still applied in sequence order. `emergency_inhibit` persists until its
+  matching `emergency_release`; an unreleased inhibit abstains even if its receive time is stale.
+- `market_observation` records are the only age-filtered records and do not participate in execution
+  sequence continuity. A late fill remains in the ledger and a repeated late fill ID is rejected.
 
 ## Cost and realization boundaries
 
@@ -50,6 +63,11 @@ The risk cases `unauthorized.json`, `oversized_entry.json`, `risk.json`, `stop_e
 `reversal.json`, `wrong_side.json`, `duplicate_fill.json`, `positive.json`, and `causality.json`
 exercise these invariants. In particular, `stop_entry.json` makes a zero-risk implementation fail
 because projected commission and slippage remain positive.
+
+The final coverage also includes exact size/risk boundaries, a short non-integral FIFO ledger,
+late-fill and stale-observation A4 probes, a cancellation race, reconnect reconciliation, and
+emergency inhibition/recovery. The non-integral average, realised and unrealised P&L, and one-time
+commission accounting are asserted in the case expectations.
 
 ## Missing specification
 

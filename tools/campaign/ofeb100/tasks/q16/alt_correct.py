@@ -2,7 +2,16 @@ TICK_CENTS = 1250
 
 
 def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, risk_budget_cents, commission_cents_per_contract_side, slippage_ticks):
-    data = [e for e in events if e.get("recv_time_ns", 10**30) <= decision_time_ns and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns]
+    # Only market observations are age-filtered.  Execution reports and
+    # emergency controls remain authoritative after a late receive.
+    data = []
+    for e in events:
+        if e.get("decision_time_ns", decision_time_ns) > decision_time_ns:
+            continue
+        if e.get("kind") == "market_observation" and e.get("recv_time_ns", 10**30) > decision_time_ns:
+            continue
+        if e.get("kind") != "market_observation":
+            data.append(e)
     if not data:
         return {"status": "abstain", "reason": "no_data", "disposition": "abstain"}
     uniq, dup, sessions = {}, 0, set()
@@ -20,6 +29,8 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
     lots = []
     gross = total_commission = realized_commission = 0
     partials = 0
+    cancellations = 0
+    emergency = False
     fill_ids = set()
     recovered = False
     last = None
@@ -74,7 +85,8 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                 "gross_realized_cents": gross, "net_realized_cents": gross - realized_commission,
                 "unrealized_gross_cents": sum(d * (mark_tick - p) * q * TICK_CENTS for p, q in lots),
                 "commission_cents": total_commission, "slippage_cents": 0,
-                "remaining_position_risk_cents": risk(), "partial_exit_count": partials}
+                "remaining_position_risk_cents": risk(), "partial_exit_count": partials,
+                "cancellation_count": cancellations}
 
     for e in sorted(uniq.values(), key=lambda x: x["seq"]):
         seq = e["seq"]
@@ -132,6 +144,16 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             if campaign is None or not isinstance(e.get("stop_tick"), int):
                 return bad("invalid_transition")
             campaign["stop"] = e["stop_tick"]
+        elif kind == "cancel_ack":
+            if not isinstance(e.get("order_id"), str):
+                return bad("invalid_transition")
+            cancellations += 1
+        elif kind == "emergency_inhibit":
+            emergency = True
+        elif kind == "emergency_release":
+            if not emergency:
+                return bad("invalid_transition")
+            emergency = False
         else:
             return bad("invalid_transition")
         last = seq
@@ -139,4 +161,6 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             return bad("risk_budget_violation")
     if campaign is None:
         return bad("no_campaign")
+    if emergency:
+        return bad("emergency_inhibited")
     return output("recovered" if recovered else "complete")

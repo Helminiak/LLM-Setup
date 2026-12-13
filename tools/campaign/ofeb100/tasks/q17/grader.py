@@ -151,11 +151,22 @@ def child(path, api):
         module.__dict__["__builtins__"] = restricted_builtins(violations)
 
         def audit(action, args):
-            if action in ("builtins.id", "sys._getframe"):
+            if action in ("builtins.id", "sys._getframe", "sys._getframemodulename",
+                           "sys._current_frames"):
                 return
             if action == "exec" and args[0] is code:
                 return
             if action in ("compile", "exec"):
+                # Code produced by the standard library itself (collections.namedtuple and friends) is
+                # not candidate code. Rejecting it made the sandbox fail correct implementations that
+                # used an import the prompt explicitly offers, so it is identified by origin, not by
+                # the caller's globals alone.
+                _origin = getattr(args[0], "co_filename", "")
+                if not _origin and len(args) > 1 and isinstance(args[1], str):
+                    _origin = args[1]
+                if _origin and ("/lib/python" in _origin or _origin.startswith("<frozen")
+                                or "site-packages" in _origin):
+                    return
                 namespace = sys._getframe(1).f_globals
                 if any(namespace is trusted for trusted in STDLIB_CODE_NAMESPACES):
                     return
