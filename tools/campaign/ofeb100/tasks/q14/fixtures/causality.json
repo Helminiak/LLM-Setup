@@ -1,0 +1,5 @@
+{"decision_time_ns": 100, "min_flow_contracts": 1, "max_adverse_ticks": 1, "min_exit_liquidity_contracts": 1, "snapshots": [], "events": [
+ {"seq": 1, "event_time_ns": 10, "recv_time_ns": 10, "decision_time_ns": 10, "session_id": "fall-first", "kind": "thesis_open", "thesis_side": "long", "entry_tick": 100},
+ {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "fall-first", "kind": "book_add", "side": "buy", "price_tick": 99, "qty": 3},
+ {"seq": 3, "event_time_ns": 30, "recv_time_ns": 200, "decision_time_ns": 30, "session_id": "fall-second", "kind": "trade", "price_tick": 95, "qty": 9, "aggressor": "sell"}
+]}

@@ -1,0 +1,8 @@
+{"decision_time_ns": 100, "min_flow_contracts": 5, "max_adverse_ticks": 5, "min_exit_liquidity_contracts": 4, "snapshots": [], "events": [
+ {"seq": 3, "event_time_ns": 30, "recv_time_ns": 30, "decision_time_ns": 30, "session_id": "s1", "kind": "trade", "price_tick": 101, "qty": 8, "aggressor": "buy"},
+ {"seq": 1, "event_time_ns": 10, "recv_time_ns": 10, "decision_time_ns": 10, "session_id": "s1", "kind": "thesis_open", "thesis_side": "long", "entry_tick": 100},
+ {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "s1", "kind": "book_add", "side": "buy", "price_tick": 99, "qty": 5},
+ {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "s1", "kind": "book_add", "side": "buy", "price_tick": 99, "qty": 5},
+ {"seq": 4, "event_time_ns": 40, "recv_time_ns": 40, "decision_time_ns": 40, "session_id": "s1", "kind": "book_cancel", "side": "buy", "price_tick": 99, "qty": 1},
+ {"seq": 5, "event_time_ns": 50, "recv_time_ns": 50, "decision_time_ns": 50, "session_id": "s1", "kind": "trade", "price_tick": 99, "qty": 14, "aggressor": "sell"}
+]}

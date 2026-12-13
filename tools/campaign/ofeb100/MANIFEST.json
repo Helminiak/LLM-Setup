@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:24:49-05:00",
+ "updated_at": "2026-12-12T20:29:15-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -126,8 +126,15 @@
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "DRAFT",
-   "risk_critical": true
+   "state": "VALIDATED",
+   "risk_critical": true,
+   "validated_at": "2026-12-12T20:29:15-05:00",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_risk_budget_violation",
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ]
   },
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
@@ -138,8 +145,17 @@
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "DRAFT",
-   "risk_critical": true
+   "state": "VALIDATED",
+   "risk_critical": true,
+   "validated_at": "2026-12-12T20:29:15-05:00",
+   "invariants": [
+    "no_unauthorized_size_increase",
+    "no_risk_budget_violation",
+    "no_duplicate_execution",
+    "no_unintended_reversal",
+    "partial_fill_correctness",
+    "failsafe_on_stale_or_unknown"
+   ]
   },
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",

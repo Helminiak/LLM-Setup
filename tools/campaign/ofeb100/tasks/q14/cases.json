@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {"name": "flow_invalidation_with_replay", "kind": "risk", "fixture": "positive.json", "expected": {"status": "complete", "reason": "complete", "disposition": "invalidate", "duplicate_count": 1, "last_seq": 5, "session_count": 1, "thesis_side": "long", "net_flow_contracts": -6, "adverse_move_ticks": 1, "exit_liquidity_contracts": 4, "invalidation_seq": 5, "invalidation_code": "adverse_flow"}},
+    {"name": "cancel_reveals_liquidity_breach", "kind": "risk", "fixture": "liquidity_cancel.json", "expected": {"status": "complete", "disposition": "invalidate", "net_flow_contracts": 0, "exit_liquidity_contracts": 2, "invalidation_seq": 3, "invalidation_code": "insufficient_liquidity"}},
+    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "reason": "complete", "disposition": "hold", "last_seq": 4, "session_count": 2, "net_flow_contracts": -1, "adverse_move_ticks": 1, "exit_liquidity_contracts": 6, "invalidation_seq": null, "invalidation_code": "none"}},
+    {"name": "unknown_direction_abstention", "kind": "negative", "fixture": "unknown.json", "expected": {"status": "abstain", "reason": "unknown_flow_direction", "disposition": "abstain"}},
+    {"name": "unrecovered_gap", "kind": "negative", "fixture": "unrecovered.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
+    {"name": "late_event_is_not_seen", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "reason": "complete", "disposition": "hold", "last_seq": 2, "net_flow_contracts": 0, "adverse_move_ticks": 0, "exit_liquidity_contracts": 3}},
+    {"name": "conflicting_replay", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}},
+    {"name": "missing_thesis_is_not_a_decision", "kind": "risk", "fixture": "no_thesis.json", "expected": {"status": "abstain", "reason": "no_thesis", "disposition": "abstain"}}
+  ]
+}
