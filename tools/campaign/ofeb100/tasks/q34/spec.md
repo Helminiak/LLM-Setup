@@ -10,7 +10,7 @@ reason. This is a decision API. An approved quantity has no execution or stop si
 [OWNER] Return exactly one fenced ```python block containing a standalone Python 3 module with this
 API and no surrounding text. Use exact arithmetic. The grader supplies ordinary JSON-shaped
 Python objects and expects an ordinary dict with the exact fields and types below. It calls the API
-twice with equal fresh inputs in the same process and evaluates the second return. Permitted imports
+twice with equal fresh inputs in the same process and checks both returns. Permitted imports
 are bisect, collections, copy, dataclasses, decimal, enum, fractions, functools, heapq, itertools,
 json, math, operator, re, statistics and typing. Treat inputs as the only source of data.
 Filesystem, environment, network and subprocess access are forbidden. Do not mutate the input.

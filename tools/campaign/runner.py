@@ -23,6 +23,7 @@ Usage:
     runner.py --suite suites/eng-core.jsonl --endpoint http://127.0.0.1:18999 --mode request ...
 """
 import argparse
+import hashlib
 import json
 import os
 import stat
@@ -240,7 +241,16 @@ def stop_lane(unit, port=None):
     return r.returncode
 
 
-def run_task(port, task, sampling, workdir=None):
+def is_ofeb(task):
+    return task.get("id", "").startswith("ofeb-") or "ofeb100/tasks/" in (task.get("check") or {}).get("cmd", "")
+
+
+def run_task(port, task, sampling, workdir=None, ofeb_plan=None):
+    if is_ofeb(task):
+        from ofeb100 import qualification
+        if not ofeb_plan or task != ofeb_plan[task["id"]][2] or not workdir:
+            raise Refused("OFEB requires the frozen assignment and an isolated workdir")
+
     payload = {"model": sampling.get("model", "local"),
                "messages": [{"role": "user", "content": task["prompt"]}],
                "max_tokens": task.get("max_tokens", 2048),
@@ -260,7 +270,7 @@ def run_task(port, task, sampling, workdir=None):
         body = e.read().decode(errors="replace")[:400]
         return {"id": task["id"], "ok": False, "error": f"HTTP {e.code}: {body}",
                 "wall_ms": int((time.perf_counter() - t0) * 1000)}
-    except (TimeoutError, OSError) as e:
+    except (TimeoutError, OSError, json.JSONDecodeError) as e:
         # a 16k-token generation can outlast a fixed client timeout. That is a lost measurement, not
         # a reason to tear the lane down and write no results at all, which is what used to happen.
         # URLError is handled by the HTTPError clause above only for HTTP status errors; other
@@ -273,6 +283,10 @@ def run_task(port, task, sampling, workdir=None):
     usage = r.get("usage") or {}
     timings = r.get("timings") or {}
     msg = choice.get("message") or {}
+    if is_ofeb(task) and not (isinstance(msg.get("content"), str)
+                              or (msg.get("content") is None and choice.get("finish_reason") == "length")):
+        return dict(id=task["id"], ok=False, error="missing model response",
+                    completion_tokens=usage.get("completion_tokens"), wall_ms=int(wall))
     text = msg.get("content") or ""
     # this server reports reasoning as message.reasoning_content; usage carries no reasoning
     # breakdown. Record the raw size and a labelled estimate rather than a false zero.
@@ -298,6 +312,15 @@ def run_task(port, task, sampling, workdir=None):
     }
     # truncation is a failure of the arm, not of the task: record it explicitly
     out["truncated"] = out["finish_reason"] == "length"
+    if is_ofeb(task):
+        if out["finish_reason"] not in ("length", "stop"):
+            out["truncated"] = None
+        start = time.perf_counter()
+        grade = qualification.evaluate(task, workdir, text)
+        accepted, failure = qualification.decision(grade, out["truncated"])
+        return dict(out, grade=grade, accepted=accepted, failure=failure, ok=accepted is not None,
+                    text_sha256=hashlib.sha256(text.encode()).hexdigest(), workdir=str(workdir),
+                    grade_ms=int((time.perf_counter() - start) * 1000))
     chk = task.get("check")
     if chk and workdir:
         # isolate the grading directory per arm, task and repeat
@@ -317,7 +340,7 @@ def run_task(port, task, sampling, workdir=None):
         root = os.environ.get("CAMPAIGN_ROOT")
         if not root:
             root = os.path.dirname(os.path.abspath(__file__))
-            while not os.path.isdir(os.path.join(root, ".git")) and root != "/":
+            while not os.path.exists(os.path.join(root, ".git")) and root != "/":
                 root = os.path.dirname(root)
         parts = cmd.split()
         for i, part in enumerate(parts):
@@ -340,6 +363,8 @@ def run_task(port, task, sampling, workdir=None):
 
 
 def summarise(rows, arm, elapsed_s=None):
+    if any(is_ofeb(r) for r in rows):
+        raise Refused("OFEB requires qualification.aggregate with its frozen selection")
     done = [r for r in rows if r.get("ok")]
     acc = [r for r in done if r.get("accepted")]
     lat = sorted(r["wall_ms"] for r in done) or [0]
@@ -401,7 +426,8 @@ def main():
     a = ap.parse_args()
     if not a.spec:
         raise SystemExit("--spec is required")
-    spec = json.load(open(a.spec))
+    with open(a.spec) as f:
+        spec = json.load(f)
     if a.sampling:
         override = json.loads(a.sampling)
         spec["sampling"] = {**spec.get("sampling", {}), **override}
@@ -424,9 +450,16 @@ def main():
     if not pre or pre != "PASS":
         print(f"REFUSED: {pre}")
         return 1
-    tasks = [json.loads(l) for l in open(a.suite or spec["suite"]) if l.strip()]
+    with open(a.suite or spec["suite"]) as f:
+        tasks = [json.loads(line) for line in f if line.strip()]
     if len({t["id"] for t in tasks}) != len(tasks):
         raise SystemExit("duplicate task ids in suite")
+    plan = None
+    if any(is_ofeb(t) for t in tasks):
+        from ofeb100 import qualification
+        if a.repeats != 1 or a.escalate or a.serve_only:
+            raise SystemExit("OFEB requires one attempt and no retries")
+        plan = qualification.frozen(tasks)
     print(f"arm {spec['id']}  mode {mode}  tasks {len(tasks)}  repeats {a.repeats}")
 
     if a.dry_run:
@@ -436,6 +469,8 @@ def main():
         print("nothing launched (dry run)")
         return 0 if pre == "PASS" or a.allow_locked else 1
 
+    if plan:
+        evidence = qualification.reserve(RUNS, plan, spec)
     unit, endpoint = None, a.endpoint
     if mode == "server":
         if not endpoint:
@@ -465,14 +500,21 @@ def main():
 
     rows = []
     port_now = spec["port"] if mode == "server" else int(endpoint.rsplit(':', 1)[1])
+    started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     t_run = time.perf_counter()
     try:
         for rep in range(a.repeats):
             for task in tasks:
                 wd = os.path.join(RUNS, spec["id"], task["id"], f"rep{rep}")
-                r = run_task(spec["port"] if mode == "server" else int(endpoint.rsplit(':', 1)[1]),
-                             {**task, "seed": task.get("seed", 1234) + rep},
-                             spec.get("sampling", {}), workdir=wd)
+                if plan:
+                    wd = evidence / task["id"]
+                    raw = run_task(port_now, task, spec.get("sampling", {}), wd, ofeb_plan=plan)
+                    r = qualification.record(raw, plan, spec)
+                    with (evidence / (task["id"] + ".json")).open("x") as f:
+                        json.dump(r, f)
+                else:
+                    r = run_task(port_now, {**task, "seed": task.get("seed", 1234) + rep},
+                                 spec.get("sampling", {}), workdir=wd)
                 # escalate-on-failure: a cheap first attempt, a stronger retry only where the
                 # first failed. Cost is charged in full, so the throughput number stays honest.
                 if a.escalate and r.get("ok") and r.get("accepted") is False and not r.get("truncated"):
@@ -500,16 +542,22 @@ def main():
         if unit:
             stop_lane(unit, spec["port"])
 
+    if plan and plan != qualification.frozen(tasks):
+        raise Refused("OFEB freeze changed during run; retain rows as invalid evidence")
     out = {
         "spec": spec, "mode": mode, "repeats": a.repeats,
-        "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "summary": summarise(rows, spec["id"], time.perf_counter() - t_run),
+        "started": started,
+        "summary": (qualification.aggregate(rows, plan, spec) if plan else
+                    summarise(rows, spec["id"], time.perf_counter() - t_run)),
         "distinct_outputs": distinct_completions(rows),
         "rows": rows,
     }
     os.makedirs(STATE, exist_ok=True)
     path = os.path.join(STATE, f"{spec['id']}-{time.strftime('%Y%m%dT%H%M%S')}.json")
-    json.dump(out, open(path, "w"), indent=1)
+    if plan:
+        path = os.path.join(STATE, f"ofeb-{spec['id']}-{rows[0]['manifest_sha256'][:16]}-{rows[0]['config'][:16]}.json")
+    with open(path, "x" if plan else "w") as f:
+        json.dump(out, f, indent=1)
     print(json.dumps(out["summary"], indent=1))
     print(f"written {path}")
     return 0 if out["summary"]["errors"] == 0 else 2

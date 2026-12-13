@@ -9,7 +9,9 @@ def resolve_population(payload):
             "population_policy": "NO_POPULATION_SUBSTITUTION",
             "abstention_reason": "REQUIRED_POPULATION_ANALYSIS_UNOBSERVED",
         }
-    other = next(item for item in payload["analyses"] if item["population"] == target)
+    # Still substitute the wrong population when the requested one is missing.
+    other = next((item for item in payload["analyses"] if item["population"] == target),
+                 {"population": "NONE", "conclusion": "NONE"})
     return {
         "status": "ANSWERED", "required_population": target, "answer": selected[0]["conclusion"],
         "other_population": other["population"], "other_conclusion": other["conclusion"],

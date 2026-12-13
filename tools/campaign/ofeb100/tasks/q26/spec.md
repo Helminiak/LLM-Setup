@@ -55,4 +55,4 @@ precedence resolves the case where both holdout selection and survivor bias are 
 ## Arithmetic and determinism
 
 The candidate must preserve integer values and must not turn a point estimate into a claim of validity. The grader
-calls the API twice in one process on deep-copied identical inputs and grades the second result.
+calls the API twice in one process on deep-copied identical inputs and grades both results.

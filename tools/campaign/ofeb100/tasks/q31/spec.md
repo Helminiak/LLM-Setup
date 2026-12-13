@@ -28,7 +28,7 @@ fields. `proxy_policy` is always `NO_PROXY_SUBSTITUTION`. The complete string vo
 missing quantity to a distinguishing measurement are in `task.json`; no other strings are accepted.
 
 There is no interval or distribution output. All inputs and quantities are symbolic contract fields; no numeric
-conversion is performed. The grader calls the API twice in one process and compares the second return value.
+conversion is performed. The grader calls the API twice in one process and checks both return values.
 
 ## Boundaries
 

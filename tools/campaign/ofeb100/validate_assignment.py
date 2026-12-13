@@ -8,7 +8,7 @@ Checks, in order:
   FILES OK           spec, fixtures, reference, grader, >=3 mutants, cases.json present
   GRADER CLEAN       grader does not import the reference, does not read the network or environment
   REFERENCE PASS     the reference implementation, wrapped as a candidate answer, is accepted
-  MUTANT mN CAUGHT   every mutant is rejected
+  MUTANT mN CAUGHT   every mutant completes and fails a result comparison
   ALT PASS           an independently written correct alternative is accepted, if one is supplied
   DETERMINISTIC      two consecutive grading runs agree
   CASES OK           cases.json covers positive, negative, ambiguous/boundary as the brief requires
@@ -18,15 +18,16 @@ Writes RECEIPT.md in the assignment directory. Exits 0 only if the assignment va
 Nothing here needs a model, a GPU or the network.
 """
 import argparse
-import hashlib
 import ast
+import hashlib
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+from protocol import check
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TASKS = os.path.join(ROOT, "tasks")
@@ -66,17 +67,10 @@ def fence(path):
     return "```python\n" + body.rstrip("\n") + "\n```\n"
 
 
-def run_grader(adir, artifact_text, timeout=300):
-    wd = tempfile.mkdtemp(prefix="ofeb-")
-    try:
-        with open(os.path.join(wd, "model_output.txt"), "w") as f:
-            f.write(artifact_text)
-        cmd = "python3 %s ." % os.path.join(adir, "grader.py")
-        p = subprocess.run(cmd, shell=True, cwd=wd, capture_output=True, text=True, timeout=timeout)
-        tail = (p.stdout + p.stderr).strip().splitlines()[-6:]
-        return p.returncode, tail
-    finally:
-        shutil.rmtree(wd, ignore_errors=True)
+def run_grader(adir, task, artifact_text):
+    with tempfile.TemporaryDirectory(prefix="ofeb-") as wd:
+        Path(wd, "model_output.txt").write_text(artifact_text, encoding="utf-8")
+        return check(adir, task, wd)
 
 
 def check_schema(adir, task, res, tid):
@@ -93,6 +87,8 @@ def check_schema(adir, task, res, tid):
     if task.get("max_tokens") not in (4096, 8192, 12288):
         problems.append("max_tokens %r not in {4096, 8192, 12288}" % task.get("max_tokens"))
     chk = task.get("check") or {}
+    if chk.get("protocol") != "ofeb-grade/1":
+        problems.append("unmigrated check.protocol (requires ofeb-grade/1)")
     if not chk.get("cmd", "").endswith("grader.py ."):
         problems.append("check.cmd must run this assignment's grader.py with workdir '.'")
     if ("tasks/%s/" % tid) not in chk.get("cmd", ""):
@@ -185,17 +181,19 @@ def main():
                     dirty.append("grader reads the environment via os.%s" % _n.attr)
     res.add("GRADER CLEAN", not dirty, "; ".join(dirty))
 
-    if missing or dirty:
+    if missing or dirty or not res.ok:
         return report(res, adir, tid, task, args)
 
     ref = os.path.join(adir, "reference.py")
-    rc, tail = run_grader(adir, fence(ref))
-    res.add("REFERENCE PASS", rc == 0, "rc=%d %s" % (rc, tail))
+    first = run_grader(adir, task, fence(ref))
+    res.add("REFERENCE PASS", first["verdict"] == "pass", first)
+    # All probes use the declared check from an unrelated, empty working directory.
+    res.add("CHECK PORTABLE", first["verdict"] == "pass", first["failure"])
 
     inv_mutants = {}
     for m in mutants:
         src = open(os.path.join(mdir, m)).read()
-        mm = re.search(r"#\s*violates:\s*([a-z_,\s]+)", src)
+        mm = re.search(r"#[ \t]*violates:[ \t]*([a-z0-9_, \t]+)", src)
         if mm:
             for name in re.split(r"[,\s]+", mm.group(1).strip()):
                 if name:
@@ -207,19 +205,16 @@ def main():
                 "declared invariants with no mutant declaring '# violates:': %s" % uncovered if uncovered
                 else "%d/%d invariants have a dedicated mutant" % (len(declared), len(declared)))
     for m in mutants:
-        mrc, mtail = run_grader(adir, fence(os.path.join(mdir, m)))
-        res.add("MUTANT %s CAUGHT" % m.replace(".py", ""), mrc != 0, "rc=%d %s" % (mrc, mtail[-1:] if mtail else ""))
+        result = run_grader(adir, task, fence(os.path.join(mdir, m)))
+        res.add("MUTANT %s CAUGHT" % m[:-3], result["failure"] == "mismatch", result)
 
     alt = os.path.join(adir, "alt_correct.py")
     if os.path.isfile(alt):
-        pass
-    if os.path.isfile(alt):
-        arc, atail = run_grader(adir, fence(alt))
-        res.add("ALT PASS", arc == 0, "rc=%d %s" % (arc, atail))
+        result = run_grader(adir, task, fence(alt))
+        res.add("ALT PASS", result["verdict"] == "pass", result)
 
-    rc1, _ = run_grader(adir, fence(ref))
-    rc2, _ = run_grader(adir, fence(ref))
-    res.add("DETERMINISTIC", rc1 == rc2 == 0, "reference rc %d then %d" % (rc1, rc2))
+    second = run_grader(adir, task, fence(ref))
+    res.add("DETERMINISTIC", first["verdict"] == "pass" and first == second, second)
 
     cases = {}
     try:
@@ -289,33 +284,6 @@ def report(res, adir, tid, task, args):
                 ("invariants needing >=2 cases including a boundary case: %s" % thin) if thin
                 else "every invariant has multiple cases including a boundary case")
 
-    # the check command must work from a foreign working directory, the way the runner invokes it
-    _chk = task.get("check") or {}
-    if _chk.get("cmd"):
-        import tempfile as _tf, shutil as _sh
-        _wd = _tf.mkdtemp()
-        try:
-            _ref = open(os.path.join(adir, "reference.py")).read()
-            open(os.path.join(_wd, "model_output.txt"), "w").write("```python\n" + _ref.rstrip() + "\n```\n")
-            _cmd = _chk["cmd"]
-            _root = os.path.abspath(__file__)
-            while not os.path.isdir(os.path.join(_root, ".git")) and _root != "/":
-                _root = os.path.dirname(_root)
-            _parts = _cmd.split()
-            for _i, _p in enumerate(_parts):
-                if (_p.startswith("tools/") or _p.startswith("./tools/")) and not os.path.isabs(_p):
-                    _parts[_i] = os.path.join(_root, _p.lstrip("./"))
-            _r = subprocess.run(" ".join(_parts), shell=True, cwd=_wd, capture_output=True, text=True, timeout=300)
-            res.add("CHECK PORTABLE", _r.returncode == 0,
-                    "check command returns %d from a foreign cwd%s" % (
-                        _r.returncode, "" if _r.returncode == 0 else
-                        " — a relative tool path resolves against the work directory and every answer is rejected: "
-                        + (''.join(_r.stderr.splitlines()[:1])[:120])))
-        except Exception as _e:
-            res.add("CHECK PORTABLE", False, "could not run the check from a foreign cwd: %s" % _e)
-        finally:
-            _sh.rmtree(_wd, ignore_errors=True)
-
     res.add("VALIDATED", res.ok)
     if args.json:
         print(json.dumps({"task": tid, "ok": res.ok,
@@ -336,6 +304,8 @@ def write_receipt(adir, tid, task):
                 continue
             p = os.path.join(base, n)
             files[os.path.relpath(p, adir)] = sha(p)
+    for n in ("ofeb_harness.py", "ofeb_child.py", "protocol.py", "validate_assignment.py"):
+        files["../../" + n] = sha(os.path.join(ROOT, n))
     body = [
         "# RECEIPT — %s" % tid,
         "",
