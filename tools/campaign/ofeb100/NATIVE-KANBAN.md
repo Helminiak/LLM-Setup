@@ -104,23 +104,36 @@ different times. The bridge treats a quota block as an eligibility fact, not as 
 A provider usage limit seen in a run log parks that card in native `scheduled` with the stated reset time, so the
 card returns by itself. Recorded example: q03 scheduled to 2026-12-13T15:03 when the Mac allowance hit 2 %.
 
-### Model selection, and a discrepancy that has to be stated
+### Model selection — resolved 2026-12-13
 
 The owner directed **GPT-6.2 Sol High** for all automated dispatch, with **GPT-6.3 Astra reserved for manually
 authorized sessions** and never used for automatic dispatch, fallback or escalation. The bridge now enforces the
 second half of that absolutely: automated dispatch is always `model_reasoning_effort=high`, and a card's priority
 never raises it to xhigh.
 
-The first half cannot be satisfied as written on this host. Measured, not assumed:
+**Cause: a stale executable, not an entitlement.** The automated path resolved to a 0.162.1 recovery copy under
+`~/.local/state/codex/herdr-workspace/recovery/`, while two newer installs were present. The interactive session was
+already running a newer client, which is why the same account served a model the automated path could not request.
 
-    gpt-6.2-sol        model_not_found / model_not_in_accessible_catalog
-    gpt-6.2-sol-high   model_not_found
-    gpt-6.2            model_not_found
-    gpt-6.2-codex      model_not_found
-    sol-high           model_not_found
-    gpt-6.1-sol        accepted, 10,751 tokens, replied OK
+    automated then   0.162.1   gpt-6.2-sol -> model_not_found / model_not_in_accessible_catalog
+    nvm node24       0.177.3   gpt-6.2-sol -> accepted
+    node22 install   0.174.0   present, unused
+    macbook_air     0.177.3   gpt-6.2-sol -> accepted (then correctly refused for quota, not for the model)
 
-So automated dispatch runs `gpt-6.1-sol` at high effort — the newest id this account actually accepts — and the
-model is a single constant, overridable with `OFEB_CODEX_MODEL=gpt-6.2-sol` the moment the account serves it. This
-is recorded rather than worked around, because a dispatch that fails on an inaccessible model looks exactly like a
-dispatch that succeeds: the board showed cards running for fifty minutes while every call was being rejected.
+The bridge now pins the executable (`OFEB_CODEX_BIN`, default the 0.177.3 install) as well as the model, and both are
+proven through the exact non-interactive path it uses:
+
+    codex exec -C <packet> --sandbox workspace-write --skip-git-repo-check \
+        -c model_reasoning_effort=high -c model=gpt-6.2-sol ...
+    -> BRIDGE-OK, 6,420 tokens
+
+No CLI upgrade was needed and none was performed: authentication, configuration and CODEX_HOME are untouched, so
+there is nothing to roll back. `OFEB_CODEX_MODEL=gpt-6.1-sol` remains available as a fallback if the account's
+catalog changes again.
+
+### A launch is not a dispatch
+
+`launch_confirmed()` reads a run's log twelve seconds after start and refuses to record the card as running if it
+carries a model rejection, an authentication failure or a quota wall; the process is stopped, the card is reopened,
+and the log tail is attached as evidence. Before this, fifty minutes of rejected 5090FE dispatches were booked as
+productive running cards — the same error as trusting an exit status instead of an output.
