@@ -46,3 +46,17 @@ candidate losing points on them, they become defects at that point.
 Also recorded: the supervisor's own harness first reported both as REJECTED because it passed a relative
 grader path resolved against the temporary workdir. Re-run with an absolute path, both are accepted. The
 error was in my measurement, not in the assignments.
+
+## Round 4 — q10, q12, q14, q16
+
+| Task | Verdict | Finding |
+|---|---|---|
+| q14 | **ACCEPTED** | risk-critical; graded cases are determinate despite the ambiguity the verifier records about breaches that clear inside a gap |
+| q16 | **ACCEPTED** | risk-critical; cap enforcement on restored positions is underdetermined in principle but not on any graded case |
+| q10 | **REJECTED** | `balanced_auction_count` predicate unstated (verifier scored 0, grader expected 1); status complete-vs-abstain undefined |
+| q12 | **REJECTED** | `eligible_count` denominator unstated (3 vs 4); status semantics undefined; and path completeness is not determinable from the fixture contract without an expected length or completion marker |
+
+q12 contains a genuine design flaw rather than a wording gap: the contract asks the candidate to distinguish a
+complete observation from a contiguous prefix of an unfinished path while supplying neither an expected step
+count nor a terminal marker. No implementation can do that reliably, so the task cannot be accepted as written
+however the wording is improved — it needs a fixture field.

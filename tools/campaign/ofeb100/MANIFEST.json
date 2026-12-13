@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:48:41-05:00",
+ "updated_at": "2026-12-12T20:55:07-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -106,8 +106,10 @@
   "q10": {
    "domain": "auction-state recognition",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T20:15:53-05:00"
+   "state": "REJECTED",
+   "validated_at": "2026-12-12T20:15:53-05:00",
+   "reason": "balanced_auction_count predicate and status complete-vs-abstain semantics unstated; independent solution scored 0 where the grader wanted 1 and abstained where it wanted complete",
+   "verified_at": "2026-12-12T20:55:07-05:00"
   },
   "q11": {
    "domain": "causal 20-session minute-of-day baseline",
@@ -118,8 +120,10 @@
   "q12": {
    "domain": "conditional rotational statistics and uncertainty",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T20:15:53-05:00"
+   "state": "REJECTED",
+   "validated_at": "2026-12-12T20:15:53-05:00",
+   "reason": "eligible_count denominator and status semantics unstated; path completeness cannot be distinguished from a contiguous prefix without a length or completion marker",
+   "verified_at": "2026-12-12T20:55:07-05:00"
   },
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
@@ -136,7 +140,7 @@
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -145,7 +149,9 @@
     "no_duplicate_execution",
     "failsafe_on_stale_or_unknown"
    ],
-   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required"
+   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required",
+   "independent": "accepted by the author's grader",
+   "verified_at": "2026-12-12T20:55:07-05:00"
   },
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
@@ -162,7 +168,7 @@
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -173,7 +179,9 @@
     "partial_fill_correctness",
     "failsafe_on_stale_or_unknown"
    ],
-   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required"
+   "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required",
+   "independent": "accepted by the author's grader",
+   "verified_at": "2026-12-12T20:55:07-05:00"
   },
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",
