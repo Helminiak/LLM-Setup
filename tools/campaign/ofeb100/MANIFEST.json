@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T23:26:51-05:00",
+ "updated_at": "2026-12-12T23:27:36-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -322,7 +322,7 @@
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
    "author": "5090fe_codex",
-   "state": "GATES_PASSED_PENDING_A7",
+   "state": "A7_REJECTED_GUIDED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -345,7 +345,11 @@
     "alt_pass": "PASS",
     "check_portable": "PASS"
    },
-   "gates_at": "2026-12-12T23:24:02-05:00"
+   "gates_at": "2026-12-12T23:24:02-05:00",
+   "a7": "33 of 43 challenge variants passed every case; the staleness rule returns a whole-call abstain that suppresses later emergency events and fills",
+   "a7_at": "2026-12-12T23:27:36-05:00",
+   "guided_dispatch": true,
+   "reason": "guided correction: per-record staleness classification, position-limit and negative-quantity enforcement, risk budget on stop widening, short side and partial exits graded, mutant set rewritten"
   },
   "q21": {
    "domain": "quantitative research judgement",
