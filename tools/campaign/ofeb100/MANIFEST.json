@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T23:54:52-05:00",
+ "updated_at": "2026-12-12T23:56:38-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -567,5 +567,27 @@
   "finding": "graders blocked typing.NamedTuple, collections.namedtuple and function.__new__ from stdlib class construction while the prompts offered those imports",
   "fix": "audit hook now trusts any frame originating in the standard library, guarded against recursion; candidate-origin actions stay blocked",
   "impact": "a correct implementation matching the reference on 200000 random inputs scored zero"
+ },
+ "supervisor_rulings": [
+  {
+   "id": "D1",
+   "task": "q14",
+   "ruling": "a threshold breach followed by a gap or unknown aggressor yields invalidate, with the reason recording breach-before-unknown; a later unknown cannot restore an invalidated thesis",
+   "rationale": "abstaining would leave risk open on a thesis already invalidated; consistent with A4 authority precedence",
+   "status": "implemented, owner confirmation requested"
+  },
+  {
+   "id": "D2",
+   "task": "q19",
+   "ruling": "an unresolved durable send blocks all new sends, not only its own id, until reconciled",
+   "rationale": "exposure may not increase while the authoritative position is uncertain",
+   "status": "implemented, owner confirmation requested"
+  }
+ ],
+ "source_scan_defect": {
+  "at": "2026-12-12T23:56:38-05:00",
+  "finding": "ten graders rejected a correct module whose comment contained 'open(' because the artefact scan searched raw text",
+  "fix": "the scan now parses the module and inspects calls, imports and attribute access; comments and strings are ignored",
+  "verification": "every grader accepts a comment mentioning open( and still rejects a real open() call"
  }
 }

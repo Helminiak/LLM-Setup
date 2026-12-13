@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import types
+import math
 import typing
 import copy
 import __future__
@@ -41,6 +42,7 @@ EXPORTS = (
     (itertools, "accumulate chain combinations combinations_with_replacement compress count "
                 "cycle dropwhile filterfalse groupby islice permutations product repeat "
                 "starmap takewhile tee zip_longest"),
+    (math, "ceil comb fabs floor fmod gcd inf isclose isfinite isnan lcm log log2 log10 nan pi sqrt trunc"),
     (operator, "add and_ eq floordiv ge gt index invert itemgetter le lt mod mul ne neg not_ "
                "or_ pos sub xor"),
     (typing, "Any Callable Deque Dict Iterable Iterator List Literal Mapping NamedTuple "

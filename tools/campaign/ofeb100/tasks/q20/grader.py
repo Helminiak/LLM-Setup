@@ -1,9 +1,35 @@
 import ast, json, os, re, subprocess, sys, tempfile
+
+FORBIDDEN_CALLS = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint"}
+FORBIDDEN_ATTRS = {"socket", "subprocess", "urllib", "requests", "pathlib", "shutil", "http", "ftplib", "ctypes"}
+FORBIDDEN_OS = {"environ", "getenv", "system", "popen", "remove", "unlink", "rmdir", "rename", "spawn"}
+
+
+def _reject_forbidden_io(code):
+    """Inspect the parsed module, not the raw text: a comment or string mentioning open( is not a call."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        raise ValueError("artifact is not valid python")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS:
+            raise ValueError("artifact attempts forbidden I/O: call to %s" % node.func.id)
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = [a.name.split(".")[0] for a in node.names] if isinstance(node, ast.Import) else \
+                    [(node.module or "").split(".")[0]]
+            for name in names:
+                if name in FORBIDDEN_ATTRS or name == "os":
+                    raise ValueError("artifact attempts forbidden I/O: import %s" % name)
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            if node.value.id == "os" and node.attr in FORBIDDEN_OS:
+                raise ValueError("artifact attempts forbidden I/O: os.%s" % node.attr)
+            if node.value.id in FORBIDDEN_ATTRS:
+                raise ValueError("artifact attempts forbidden I/O: %s.%s" % (node.value.id, node.attr))
+
 def extract(text):
     m = re.findall(r"^```python\n(.*?)^```[ \t]*$", text, re.M | re.S)
     if len(m) != 1 or text[:text.find("```python")].strip() or text[text.rfind("```")+3:].strip(): raise ValueError("exactly one python fence required")
-    ast.parse(m[0]); bad = ("open(", "sock"+"et", "url"+"lib", "request"+"s", "sub"+"process", "os."+"environ", "os."+"getenv", "path"+"lib")
-    if any(x in m[0] for x in bad): raise ValueError("forbidden I/O")
+    ast.parse(m[0]); _reject_forbidden_io(m[0])
     return m[0]
 def invoke(code, p):
     with tempfile.TemporaryDirectory(prefix="q20-") as d:
