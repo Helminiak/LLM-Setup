@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T23:27:36-05:00",
+ "updated_at": "2026-12-12T23:54:52-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -154,7 +154,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "A7_REJECTED_GUIDED",
+   "state": "A7_REPLAY_CLEAN_PENDING_FRESH_CHALLENGE",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -178,7 +178,10 @@
     "check_portable": "PASS"
    },
    "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do.",
-   "a7": "33 of 47 challenge attempts survived the grader before guided correction"
+   "a7": "33 of 47 challenge attempts survived the grader before guided correction",
+   "guided": true,
+   "guided_at": "2026-12-12T23:54:52-05:00",
+   "replay": "40 of 40 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception"
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
@@ -210,7 +213,7 @@
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "A7_REJECTED_GUIDED",
+   "state": "A7_REPLAY_CLEAN_PENDING_FRESH_CHALLENGE",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -234,7 +237,10 @@
     "check_portable": "PASS"
    },
    "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do.",
-   "a7": "27 of 42 challenge attempts survived the grader before guided correction"
+   "a7": "27 of 42 challenge attempts survived the grader before guided correction",
+   "guided": true,
+   "guided_at": "2026-12-12T23:54:52-05:00",
+   "replay": "42 of 42 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception"
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
@@ -555,5 +561,11 @@
   "check_portable": "PASS 20/20",
   "validated": "PASS 20/20",
   "note": "every check command runs from a foreign working directory and every task passes all machine gates"
+ },
+ "sandbox_defect_2": {
+  "at": "2026-12-12T23:54:52-05:00",
+  "finding": "graders blocked typing.NamedTuple, collections.namedtuple and function.__new__ from stdlib class construction while the prompts offered those imports",
+  "fix": "audit hook now trusts any frame originating in the standard library, guarded against recursion; candidate-origin actions stay blocked",
+  "impact": "a correct implementation matching the reference on 200000 random inputs scored zero"
  }
 }

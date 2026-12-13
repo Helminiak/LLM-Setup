@@ -1,0 +1,50 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "open_ns": 900,
+      "close_ns": 1100
+    }
+  ],
+  "decision_time_ns": 1000,
+  "events": [
+    {
+      "session": 1,
+      "seq": 50,
+      "kind": "snapshot",
+      "event_time_ns": 970,
+      "recv_time_ns": 970,
+      "groups": {
+        "market": {
+          "observed_ns": 970,
+          "bid_ticks": 106,
+          "ask_ticks": 107,
+          "volatility_ticks": 3
+        },
+        "position": {
+          "observed_ns": 949,
+          "qty": 0,
+          "entry_ticks": null,
+          "realized_gross_cents": 2500,
+          "realized_costs_cents": 300
+        },
+        "protection": {
+          "observed_ns": 970,
+          "exit_side": 0,
+          "stop_qty": 0,
+          "target_qty": 0,
+          "stop_ticks": null,
+          "target_ticks": null
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_age_ns": 50,
+    "risk_budget_cents": 9000,
+    "commission_cents_per_contract_side": 100,
+    "fee_cents_per_contract_side": 50,
+    "stop_slip_ticks": 1,
+    "gap_ticks": 1
+  }
+}

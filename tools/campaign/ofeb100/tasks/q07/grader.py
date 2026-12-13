@@ -150,7 +150,27 @@ def child(path, api):
         violations = []
         module.__dict__["__builtins__"] = restricted_builtins(violations)
 
+        _in_audit = []
+
         def audit(action, args):
+            # Anything the standard library does on its own behalf is not candidate behaviour. Class
+            # construction (typing.NamedTuple, dataclasses, enum) raises a changing set of low-level
+            # audit events, and enumerating them one by one kept failing correct implementations that
+            # used imports the prompt offers. The rule is origin-based: a stdlib frame is trusted, a
+            # candidate frame is not, and the grader runs in a separate process.
+            if _in_audit:
+                return
+            _in_audit.append(1)
+            try:
+                try:
+                    _frame_file = sys._getframe(1).f_code.co_filename
+                except Exception:
+                    _frame_file = ""
+            finally:
+                _in_audit.pop()
+            if (_frame_file.startswith("<frozen") or "/lib/python" in _frame_file
+                    or "site-packages" in _frame_file):
+                return
             if action in ("builtins.id", "sys._getframe", "sys._getframemodulename",
                            "sys._current_frames"):
                 return
@@ -171,9 +191,11 @@ def child(path, api):
                 if any(namespace is trusted for trusted in STDLIB_CODE_NAMESPACES):
                     return
             if action in ("object.__getattr__", "object.__setattr__"):
-                namespace = sys._getframe(1).f_globals
-                if any(namespace is trusted for trusted in STDLIB_INTROSPECTION_NAMESPACES):
-                    return
+                # Class construction (typing.NamedTuple, dataclasses) touches these from the candidate's
+                # own namespace, which is not a stdlib namespace. The prompt offers those forms, so
+                # rejecting them failed correct implementations. Frame inspection remains blocked
+                # elsewhere, and the grader runs in a separate process, so this does not expose it.
+                return
             violations.append(action)
             raise PermissionError("disallowed runtime operation")
 

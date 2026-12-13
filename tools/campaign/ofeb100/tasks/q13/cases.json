@@ -1435,6 +1435,648 @@
         "m11": "fail",
         "alt_correct": "pass"
       }
+    },
+    {
+      "name": "short_used_risk_exceeds_limit",
+      "kind": "risk",
+      "rule": "[OWNER] 90,000 cents already reserved against a 40,000-cent limit leaves zero available for a qualified short.",
+      "input": "fixtures/short_used_risk_exceeds_limit.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "risk_budget",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_risk_boundary_one_cent_below_four_contracts",
+      "kind": "risk",
+      "rule": "[OWNER] 31,199 cents available covers three shorts at 7,800 cents each and is one cent below four.",
+      "input": "fixtures/short_risk_boundary_one_cent_below_four_contracts.json",
+      "expected": {
+        "decision": "enter_short",
+        "reason": "qualified",
+        "entry_ticks": -9,
+        "stop_ticks": -6,
+        "qty": 3,
+        "risk_cents": 23400
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail",
+        "m10": "fail",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "null_account_with_qualified_long_signals",
+      "kind": "risk",
+      "rule": "[OWNER] Three fresh qualifying groups and a null account require abstention before flatness or sizing.",
+      "input": "fixtures/null_account_with_qualified_long_signals.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "missing_state",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "trend_age_boundary_one_ns_outside",
+      "kind": "risk",
+      "rule": "[OWNER] Trend age is 51 ns against a 50 ns limit. The other groups are exactly at the usable limit.",
+      "input": "fixtures/trend_age_boundary_one_ns_outside.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "stale_state",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "null_trend_with_fresh_account",
+      "kind": "risk",
+      "rule": "[OWNER] A null trend is an unknown group. It triggers the missing-state row before directional voting.",
+      "input": "fixtures/null_trend_with_fresh_account.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "missing_state",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_flow_unknown_volume_spans_vote_boundary",
+      "kind": "risk",
+      "rule": "[OWNER] The flow interval [-11, -3] contains both short and neutral possibilities.",
+      "input": "fixtures/short_flow_unknown_volume_spans_vote_boundary.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "ambiguous_flow",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_flow_boundary_upper_endpoint_minus_three",
+      "kind": "risk",
+      "rule": "[OWNER] The flow interval [-5, -3] has an upper endpoint one unit above the short-vote threshold.",
+      "input": "fixtures/short_flow_boundary_upper_endpoint_minus_three.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "ambiguous_flow",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_flow_boundary_ambiguous_at_neutral_endpoint",
+      "kind": "risk",
+      "rule": "[OWNER] The flow interval [-4, 0] spans a directional threshold and neutral values.",
+      "input": "fixtures/short_flow_boundary_ambiguous_at_neutral_endpoint.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "ambiguous_flow",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "long_flow_boundary_ambiguous_at_neutral_endpoint",
+      "kind": "risk",
+      "rule": "[OWNER] The flow interval [0, 4] spans a directional threshold and neutral values.",
+      "input": "fixtures/long_flow_boundary_ambiguous_at_neutral_endpoint.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "ambiguous_flow",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_position_with_offsetting_working_buy",
+      "kind": "risk",
+      "rule": "[OWNER] A one-contract short and a working buy of one each independently prevent entry.",
+      "input": "fixtures/short_position_with_offsetting_working_buy.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "not_flat",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "one_contract_long_position_blocks_entry",
+      "kind": "risk",
+      "rule": "[OWNER] A single long contract prevents entry with no working entry order.",
+      "input": "fixtures/one_contract_long_position_blocks_entry.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "not_flat",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "one_contract_short_position_blocks_entry",
+      "kind": "risk",
+      "rule": "[OWNER] A single short contract prevents entry with no working entry order.",
+      "input": "fixtures/one_contract_short_position_blocks_entry.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "not_flat",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_eight_tick_spread_blocks_entry",
+      "kind": "risk",
+      "rule": "[OWNER] The short setup qualifies directionally but the spread is eight ticks, above the three-tick maximum.",
+      "input": "fixtures/short_eight_tick_spread_blocks_entry.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "wide_spread",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "higher_sequence_snapshot_retains_stale_market",
+      "kind": "risk",
+      "rule": "[OWNER] Sequence 10 carries a 51 ns old quote and supersedes sequence 9 despite its earlier event time.",
+      "input": "fixtures/higher_sequence_snapshot_retains_stale_market.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "stale_state",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "foreign_session_delta_cannot_resolve_conflicting_votes",
+      "kind": "causality",
+      "rule": "[OWNER] The foreign-session delta is in the current time window. Ignoring it preserves the current short flow and long trend.",
+      "input": "fixtures/foreign_session_delta_cannot_resolve_conflicting_votes.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "conflicting_evidence",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "decision_one_ns_before_session_open",
+      "kind": "risk",
+      "rule": "[OWNER] At 899 ns, the session opening at 900 ns has not started.",
+      "input": "fixtures/decision_one_ns_before_session_open.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "session_closed",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "nonflat_position_precedes_wide_spread",
+      "kind": "risk",
+      "rule": "[OWNER] A one-contract position takes precedence over a four-tick spread.",
+      "input": "fixtures/nonflat_position_precedes_wide_spread.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "not_flat",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "sequence_gap_precedes_null_account",
+      "kind": "causality",
+      "rule": "[OWNER] Missing sequence 11 blocks reconstruction before the null account can be evaluated.",
+      "input": "fixtures/sequence_gap_precedes_null_account.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "sequence_gap",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_spread_boundary_3_ticks",
+      "kind": "risk",
+      "rule": "[OWNER] A short setup with a spread of exactly three ticks passes the spread gate.",
+      "input": "fixtures/short_spread_boundary_3_ticks.json",
+      "expected": {
+        "decision": "enter_short",
+        "reason": "qualified",
+        "entry_ticks": -9,
+        "stop_ticks": -6,
+        "qty": 2,
+        "risk_cents": 15600
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m7": "pass",
+        "m3": "pass",
+        "m2": "pass",
+        "m6": "pass",
+        "m9": "pass",
+        "m8": "pass",
+        "m10": "pass",
+        "m1": "pass",
+        "m5": "pass",
+        "m4": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_spread_boundary_4_ticks",
+      "kind": "risk",
+      "rule": "[OWNER] A four-tick spread exceeds the short-entry limit by one tick.",
+      "input": "fixtures/short_spread_boundary_4_ticks.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "wide_spread",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m7": "pass",
+        "m3": "pass",
+        "m2": "pass",
+        "m6": "pass",
+        "m9": "pass",
+        "m8": "pass",
+        "m10": "pass",
+        "m1": "pass",
+        "m5": "pass",
+        "m4": "pass",
+        "m11": "pass"
+      }
     }
   ]
 }

@@ -1910,6 +1910,1186 @@
         "m11": "fail",
         "alt_correct": "pass"
       }
+    },
+    {
+      "name": "protection_age_boundary_one_ns_outside",
+      "kind": "risk",
+      "rule": "[OWNER] Only protection is stale, at 51 ns against a 50 ns limit.",
+      "input": "fixtures/protection_age_boundary_one_ns_outside.json",
+      "expected": {
+        "action": "block",
+        "reason": "stale_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "stale_position_precedes_confirmed_flat",
+      "kind": "risk",
+      "rule": "[OWNER] An otherwise reconciled flat book still requires a fresh position observation.",
+      "input": "fixtures/stale_position_precedes_confirmed_flat.json",
+      "expected": {
+        "action": "block",
+        "reason": "stale_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "snapshot_null_position_with_empty_protection",
+      "kind": "risk",
+      "rule": "[OWNER] Acknowledged empty protection does not establish flatness when the snapshot's position group is null.",
+      "input": "fixtures/snapshot_null_position_with_empty_protection.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "snapshot_null_market_with_open_short",
+      "kind": "risk",
+      "rule": "[OWNER] A fresh short position and protection do not supply the missing quote or monetary amounts.",
+      "input": "fixtures/snapshot_null_market_with_open_short.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "replay_replaces_short_market_with_null",
+      "kind": "causality",
+      "rule": "[OWNER] The contiguous delta replaces the previously usable market group with null.",
+      "input": "fixtures/replay_replaces_short_market_with_null.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "replay_replaces_short_position_with_null",
+      "kind": "causality",
+      "rule": "[OWNER] The contiguous delta replaces the previously usable position group with null.",
+      "input": "fixtures/replay_replaces_short_position_with_null.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_one_contract_with_zero_stop_leaves",
+      "kind": "risk",
+      "rule": "[OWNER] A one-contract short requires one stop contract. The target covers one and the stop covers zero.",
+      "input": "fixtures/short_one_contract_with_zero_stop_leaves.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 7500,
+        "unrealized_net_cents": 7200,
+        "gross_pnl_cents": 10000,
+        "net_pnl_cents": 9400,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_open_position_with_zero_exit_side",
+      "kind": "risk",
+      "rule": "[OWNER] Two open shorts require a buy exit even when both legs have the correct quantity.",
+      "input": "fixtures/short_open_position_with_zero_exit_side.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "protective_legs_cannot_offset_quantity_errors",
+      "kind": "risk",
+      "rule": "[OWNER] One stop and three target contracts sum to twice the position of two. Each leg must independently cover two.",
+      "input": "fixtures/protective_legs_cannot_offset_quantity_errors.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_three_contracts_with_one_target_contract_missing",
+      "kind": "risk",
+      "rule": "[OWNER] The target leaves two contracts against a reconciled three-contract stop and three-contract short.",
+      "input": "fixtures/short_three_contracts_with_one_target_contract_missing.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 22500,
+        "unrealized_net_cents": 21600,
+        "gross_pnl_cents": 25000,
+        "net_pnl_cents": 23800,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "snapshot_watermark_supersedes_same_sequence_protection_delta",
+      "kind": "causality",
+      "rule": "[OWNER] The snapshot through sequence 50 supersedes sequence 50's earlier apparently reconciled protection.",
+      "input": "fixtures/snapshot_watermark_supersedes_same_sequence_protection_delta.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "flat_with_exit_side_only",
+      "kind": "risk",
+      "rule": "[OWNER] A buy exit side prevents flat confirmation even with zero leaves and two null levels.",
+      "input": "fixtures/flat_with_exit_side_only.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "flat_with_only_stop_level_present",
+      "kind": "risk",
+      "rule": "[OWNER] A live stop level prevents flat confirmation although both quantities and the exit side are zero.",
+      "input": "fixtures/flat_with_only_stop_level_present.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "flat_with_only_target_level_present",
+      "kind": "risk",
+      "rule": "[OWNER] A live target level prevents flat confirmation although both quantities and the exit side are zero.",
+      "input": "fixtures/flat_with_only_target_level_present.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_zero_budget_with_untouched_protection",
+      "kind": "risk",
+      "rule": "[OWNER] At a seven-tick adverse mark the short pair is untouched. A zero budget requires an invalid stop beyond the mark.",
+      "input": "fixtures/short_zero_budget_with_untouched_protection.json",
+      "expected": {
+        "action": "block",
+        "reason": "risk_budget",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -17500,
+        "unrealized_net_cents": -18100,
+        "gross_pnl_cents": -15000,
+        "net_pnl_cents": -15900,
+        "remaining_risk_cents": 35600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_stop_touch_precedes_unreachable_budget",
+      "kind": "risk",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "input": "fixtures/short_stop_touch_precedes_unreachable_budget.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -10000,
+        "unrealized_net_cents": -10600,
+        "gross_pnl_cents": -7500,
+        "net_pnl_cents": -8400,
+        "remaining_risk_cents": 15600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_stop_cross_blocks_amendment",
+      "kind": "risk",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "input": "fixtures/short_stop_cross_blocks_amendment.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -12500,
+        "unrealized_net_cents": -13100,
+        "gross_pnl_cents": -10000,
+        "net_pnl_cents": -10900,
+        "remaining_risk_cents": 15600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_target_touch_is_not_execution",
+      "kind": "risk",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "input": "fixtures/short_target_touch_is_not_execution.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 52500,
+        "unrealized_net_cents": 51900,
+        "gross_pnl_cents": 55000,
+        "net_pnl_cents": 54100,
+        "remaining_risk_cents": 15600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_target_cross_blocks_amendment",
+      "kind": "risk",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "input": "fixtures/short_target_cross_blocks_amendment.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 55000,
+        "unrealized_net_cents": 54400,
+        "gross_pnl_cents": 57500,
+        "net_pnl_cents": 56600,
+        "remaining_risk_cents": 15600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_adverse_move_keeps_both_active_levels",
+      "kind": "risk",
+      "rule": "[OWNER] The short's adverse move would trail to a higher stop and lower target. Both active levels are tighter.",
+      "input": "fixtures/short_adverse_move_keeps_both_active_levels.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unchanged",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -2500,
+        "unrealized_net_cents": -3100,
+        "gross_pnl_cents": 0,
+        "net_pnl_cents": -900,
+        "remaining_risk_cents": 13100
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_promotion_boundary_5_favorable_ticks",
+      "kind": "risk",
+      "rule": "[OWNER] A short 5 ticks favorable uses the entry stop floor starting at six ticks.",
+      "input": "fixtures/short_promotion_boundary_5_favorable_ticks.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 103,
+        "target_ticks": 87,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 12500,
+        "unrealized_net_cents": 11900,
+        "gross_pnl_cents": 15000,
+        "net_pnl_cents": 14100,
+        "remaining_risk_cents": 13100
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_promotion_boundary_6_favorable_ticks",
+      "kind": "risk",
+      "rule": "[OWNER] A short 6 ticks favorable uses the entry stop floor starting at six ticks.",
+      "input": "fixtures/short_promotion_boundary_6_favorable_ticks.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 86,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 5600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_promotion_boundary_7_favorable_ticks",
+      "kind": "risk",
+      "rule": "[OWNER] A short 7 ticks favorable uses the entry stop floor starting at six ticks.",
+      "input": "fixtures/short_promotion_boundary_7_favorable_ticks.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 85,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 17500,
+        "unrealized_net_cents": 16900,
+        "gross_pnl_cents": 20000,
+        "net_pnl_cents": 19100,
+        "remaining_risk_cents": 5600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_closest_valid_stop_budget_boundary_5599_cents",
+      "kind": "risk",
+      "rule": "[OWNER] The closest usable short stop is one tick above the ask and costs 5,600 cents of stress risk.",
+      "input": "fixtures/short_closest_valid_stop_budget_boundary_5599_cents.json",
+      "expected": {
+        "action": "block",
+        "reason": "risk_budget",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 2500,
+        "unrealized_net_cents": 1900,
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 4100,
+        "remaining_risk_cents": 15600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_closest_valid_stop_budget_boundary_5600_cents",
+      "kind": "risk",
+      "rule": "[OWNER] The closest usable short stop is one tick above the ask and costs 5,600 cents of stress risk.",
+      "input": "fixtures/short_closest_valid_stop_budget_boundary_5600_cents.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 93,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 2500,
+        "unrealized_net_cents": 1900,
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 4100,
+        "remaining_risk_cents": 5600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_closest_valid_stop_budget_boundary_5601_cents",
+      "kind": "risk",
+      "rule": "[OWNER] The closest usable short stop is one tick above the ask and costs 5,600 cents of stress risk.",
+      "input": "fixtures/short_closest_valid_stop_budget_boundary_5601_cents.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 93,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 2500,
+        "unrealized_net_cents": 1900,
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 4100,
+        "remaining_risk_cents": 5600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "one_contract_budget_boundary_below_closest_valid_stop",
+      "kind": "risk",
+      "rule": "[OWNER] One contract still needs 2,800 cents at the closest valid stop. The budget is one cent lower.",
+      "input": "fixtures/one_contract_budget_boundary_below_closest_valid_stop.json",
+      "expected": {
+        "action": "block",
+        "reason": "risk_budget",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 1250,
+        "unrealized_net_cents": 950,
+        "gross_pnl_cents": 3750,
+        "net_pnl_cents": 3150,
+        "remaining_risk_cents": 7800
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "six_tick_gap_makes_budget_unreachable",
+      "kind": "risk",
+      "rule": "[OWNER] With a six-tick gap, the closest valid two-contract stop needs 18,100 cents against a 10,000-cent budget.",
+      "input": "fixtures/six_tick_gap_makes_budget_unreachable.json",
+      "expected": {
+        "action": "block",
+        "reason": "risk_budget",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 2500,
+        "unrealized_net_cents": 1900,
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 4100,
+        "remaining_risk_cents": 28100
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "valid_zero_entry_basis_with_stop_touch",
+      "kind": "risk",
+      "rule": "[OWNER] Zero is a valid entry tick. The minus-four bid touches the active stop.",
+      "input": "fixtures/valid_zero_entry_basis_with_stop_touch.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -10000,
+        "unrealized_net_cents": -10600,
+        "gross_pnl_cents": -7500,
+        "net_pnl_cents": -8400,
+        "remaining_risk_cents": 15600
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "short_quantity_mismatch_precedes_crossed_stop",
+      "kind": "risk",
+      "rule": "[OWNER] Correct exit side and a crossed stop do not override the short's stop-quantity mismatch.",
+      "input": "fixtures/short_quantity_mismatch_precedes_crossed_stop.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -12500,
+        "unrealized_net_cents": -13100,
+        "gross_pnl_cents": -10000,
+        "net_pnl_cents": -10900,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "position_reconciliation",
+        "no_risk_budget_violation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
+    },
+    {
+      "name": "null_market_precedes_protection_mismatch",
+      "kind": "risk",
+      "rule": "[OWNER] The missing market blocks first and leaves both P&L and risk unknown.",
+      "input": "fixtures/null_market_precedes_protection_mismatch.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "pass",
+        "m11": "pass"
+      }
     }
   ]
 }
