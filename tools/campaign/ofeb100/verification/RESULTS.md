@@ -172,3 +172,18 @@ Nineteen of twenty accepted. q18 has now failed five times, each time on a diffe
 arbitration rule, an unstated rule, two contradictory rules, and now an undefined counter. One final narrow round
 is dispatched to define what increments `fill_count`; if it cannot be made to yield the expected value under a
 stated definition, q18 is marked BLOCKED and Stage 1 freezes at nineteen with the reason recorded.
+
+## q18 — the decisive evidence
+
+The verifier's final answer on the repaired contract:
+
+> "Yes, the repaired text and the stated 10 ns latency uniquely determine `fill_count = 2` for the positive
+> fixture, with three contracts filled before B's cancel takes effect at 80 ns."
+
+So the contract is now determinate and the answer it determines is **2**, while the grader expects **3**. That
+reframes q18: it is no longer a contradiction inside the specification, it is a disagreement between a correct
+specification and an expected value that does not follow from it. The fixture has two fill-producing trades.
+
+Resolution is therefore concrete and legitimate in either direction: if 3 was intended, the fixture needs a third
+fill; if 2 was intended, the expected value is wrong and must be corrected to 2. Either way the artifacts must
+agree, and this is a fixable defect rather than a task that cannot be made determinate.
