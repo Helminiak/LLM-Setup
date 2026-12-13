@@ -36,6 +36,46 @@ def submit(source, directory=Q22):
 
 
 class Execution(unittest.TestCase):
+    def test_ready_cannot_be_erased(self):
+        r = submit("import os; os.ftruncate(1, 0); os._exit(0)")
+        self.assertEqual((r["verdict"], r["assertions"]), ("reject", 0))
+
+    def test_reply_limit_after_ready(self):
+        with self.assertRaisesRegex(h.CandidateError, "protocol"):
+            h.call_out_of_process("def fn(p): return {'x': 'x' * (4 << 20)}", "fn", ["{}"], None)
+
+    def test_direct_grader_requires_protocol(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "tasks/q22"
+            shutil.copytree(Q22, d)
+            for name in ("ofeb_harness.py", "ofeb_child.py", "protocol.py"):
+                shutil.copy(ROOT / name, tmp)
+            (d / "model_output.txt").write_text(fence(REF))
+            task = copy.deepcopy(TASK)
+            del task["check"]["protocol"]
+            for marker in (None, "ofeb-grade/2", "ofeb-grade/1"):
+                with self.subTest(marker=marker):
+                    if marker:
+                        task["check"]["protocol"] = marker
+                    (d / "task.json").write_text(json.dumps(task))
+                    proc = subprocess.run([sys.executable, "grader.py", "."], cwd=d,
+                                          capture_output=True, timeout=20)
+                    self.assertEqual((proc.returncode, json.loads(proc.stdout)["verdict"]),
+                                     (0, "pass") if marker == "ofeb-grade/1" else (2, "invalid"))
+
+    def test_stdout_write_is_discarded(self):
+        self.assertEqual(submit('import sys; sys.stdout.write("x")\n' + REF)["verdict"], "pass")
+
+    def test_no_future_input_at_load(self):
+        source = """
+import sys, json
+for line in sys.stdin:
+    print(json.dumps({"x": json.loads(line)["x"]}), file=sys.__stdout__, flush=True)
+def fn(p): return p
+"""
+        with self.assertRaises(h.CandidateError):
+            h.call_out_of_process(source, "fn", ['{"x":1}', '{"x":2}'], None, timeout=1)
+
     def test_hidden_key_and_disk(self):
         # Claude H2, both the grader module and frame-local forms.
         for src in ("import __main__; return __main__.expected(p)",
@@ -144,13 +184,16 @@ def audit_confidence(p):
         self.assertEqual((r["failure"], r["assertions"]), ("exit", 0))
 
     def test_missing_noisy_and_malformed_child_data(self):
-        for raw in (b"READY\n", b"READY\nDONE\n", b"READY\n{bad\nDONE\n",
-                    b'READY\n{"x":1,"x":2}\nDONE\n', b"READY\n{}\n{}\nDONE\n"):
+        launch = subprocess.Popen
+        for raw in (b"", b"DONE\n", b"{bad\n", b'{"x":1,"x":2}\n', b"{}\n{}\n"):
             def worker(cmd, **kw):
-                kw["stdout"].write(raw)
-                return subprocess.CompletedProcess(cmd, 0)
-            with patch.object(subprocess, "run", worker), self.assertRaises(h.CandidateError):
-                h.call_out_of_process("", "fn", ["{}"], None)
+                script = ("import sys; input(); print('READY', flush=True); "
+                          "print('LOADED', flush=True); input(); "
+                          f"sys.stdout.buffer.write({raw!r}); sys.stdout.flush(); "
+                          "print('DONE')")
+                return launch([sys.executable, "-c", script], **kw)
+            with patch.object(subprocess, "Popen", worker), self.assertRaises(h.CandidateError):
+                h.call_out_of_process("", "fn", ["{}"], None, timeout=1)
 
     def test_grader_defects_are_invalid(self):
         for stdout, rc in ((b"", 0), (b"PASS", 0), (b"{}", 1), (b"Traceback", 1)):
@@ -230,6 +273,13 @@ class Measurements(unittest.TestCase):
             self.assertIsNone(missing[key])
         with self.assertRaises(runner.Refused):
             runner.summarise(rows, "cached")
+
+    def test_notes_cannot_buy_retry(self):
+        q.reserve(self.base, self.plan, self.spec)
+        with self.assertRaises(FileExistsError):
+            q.reserve(self.base, self.plan, dict(self.spec, notes="retry"))
+        self.assertNotEqual(q.configuration(self.spec),
+                            q.configuration(dict(self.spec, sampling={"temperature": 0.5})))
 
     def test_no_cherry_picking_or_revision_mix(self):
         a, b = self.rows()

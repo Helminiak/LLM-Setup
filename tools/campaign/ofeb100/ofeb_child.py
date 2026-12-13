@@ -58,9 +58,10 @@ def main():
     channel = sys.stdout
     print("READY", file=channel, flush=True)
     violations = []
-    with contextlib.redirect_stdout(None):
+    with contextlib.redirect_stdout(sys.stderr):  # stderr is DEVNULL
         try:
             fn = candidate(source, entry, imports, violations)
+            print("LOADED", file=channel, flush=True)
             for line in sys.stdin:
                 result = fn(json.loads(line))
                 if not native(result) or violations:

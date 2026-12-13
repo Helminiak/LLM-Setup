@@ -1,15 +1,17 @@
 """Trusted OFEB grader. Build a complete plan before starting the isolated candidate."""
 import json
+import os
+import select
 from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
+import time
 
 if __package__:
-    from .protocol import unique
+    from .protocol import invalid, unique
 else:
-    from protocol import unique
+    from protocol import invalid, unique
 
 CHILD = Path(__file__).resolve().with_name("ofeb_child.py")
 FENCE = re.compile(r"\s*```python[ \t]*\n(.*?)\n```[ \t]*\s*", re.S)
@@ -72,32 +74,84 @@ def call_out_of_process(source, entry, inputs, imports, timeout=12):
            "--ro-bind", str(CHILD), "/worker.py", "--remount-ro", "/", "--clearenv",
            "--setenv", "PYTHONHASHSEED", "0", "/usr/bin/python3", "-BPsS", "/worker.py"]
     header = json.dumps([source, entry, imports])
-    request = ("\n".join([header, *inputs]) + "\n").encode()
-    # Regular file so RLIMIT_FSIZE bounds even raw writes. No candidate log is parsed as a grade.
-    with tempfile.TemporaryFile() as output:
+    deadline = time.monotonic() + timeout
+    ready = False
+    remaining = 4 << 20
+
+    def wait(readers, writers):
+        delay = deadline - time.monotonic()
+        if delay <= 0 or not any(select.select(readers, writers, [], delay)):
+            raise subprocess.TimeoutExpired(cmd, timeout)
+
+    def send(line):
+        data = memoryview((line + "\n").encode())
+        while data:
+            wait([], [proc.stdin])
+            data = data[os.write(proc.stdin.fileno(), data[:select.PIPE_BUF]):]
+
+    def receive():
+        nonlocal remaining
+        line = bytearray()
+        while True:
+            wait([proc.stdout], [])
+            # Never consume candidate bytes before recording the startup marker.
+            size = 65536 if ready else len(b"READY\n") - len(line)
+            if not size:
+                raise CandidateError("protocol")
+            chunk = os.read(proc.stdout.fileno(), min(size, remaining + 1))
+            if not chunk:
+                raise EOFError
+            remaining -= len(chunk)
+            if remaining < 0:
+                raise CandidateError("protocol")
+            line.extend(chunk)
+            if b"\n" in chunk:
+                break
+        if line.startswith(b"ERROR "):
+            raise CandidateError("execution")
+        if line.count(b"\n") != 1 or not line.endswith(b"\n"):
+            raise CandidateError("protocol")
+        return line[:-1]
+
+    with subprocess.Popen(cmd, env={}, cwd="/", stdin=subprocess.PIPE, bufsize=0,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
         try:
-            proc = subprocess.run(cmd, input=request, env={}, cwd="/", timeout=timeout,
-                                  stdout=output, stderr=subprocess.DEVNULL)
-        except subprocess.TimeoutExpired as exc:
-            output.seek(0)
-            if output.read(6) == b"READY\n":
-                raise CandidateError("timeout") from exc
-            raise
-        output.seek(0)
-        lines = output.read(4 << 20).splitlines()
-    if not lines or lines[0] != b"READY":
-        raise IsolationError("isolation or worker startup failed")
-    if proc.returncode or lines[-1] != b"DONE":
-        raise CandidateError("execution" if lines[-1].startswith(b"ERROR ") else "exit")
-    if len(lines) != len(inputs) + 2:
-        raise CandidateError("protocol")
-    try:
-        values = [json.loads(line, object_pairs_hook=unique) for line in lines[1:-1]]
-        if any(type(v) is not dict for v in values):
-            raise CandidateError("result_schema")
-        return [(set(v), json.dumps(v, sort_keys=True, allow_nan=False)) for v in values]
-    except (ValueError, RecursionError):
-        raise CandidateError("protocol") from None
+            send(header)
+            if receive() != b"READY":
+                raise IsolationError("worker startup failed")
+            ready = True
+            if receive() != b"LOADED":
+                raise CandidateError("protocol")
+            results = []
+            for payload in inputs:
+                send(payload)
+                line = receive()
+                try:
+                    value = json.loads(line, object_pairs_hook=unique)
+                    if type(value) is not dict:
+                        raise CandidateError("result_schema")
+                    results.append((set(value), json.dumps(value, sort_keys=True, allow_nan=False)))
+                except (ValueError, RecursionError):
+                    raise CandidateError("protocol") from None
+            proc.stdin.close()
+            if receive() != b"DONE":
+                raise CandidateError("protocol")
+            wait([proc.stdout], [])
+            if os.read(proc.stdout.fileno(), 1):
+                raise CandidateError("protocol")
+            if proc.wait(timeout=deadline - time.monotonic()):
+                raise CandidateError("exit")
+        except (EOFError, OSError, subprocess.TimeoutExpired, CandidateError) as exc:
+            if not ready:
+                raise IsolationError("isolation or worker startup failed") from exc
+            if isinstance(exc, CandidateError):
+                raise
+            reason = "timeout" if isinstance(exc, subprocess.TimeoutExpired) else "exit"
+            raise CandidateError(reason) from exc
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+    return results
 
 
 def grade(task, workdir, expected, entry, *, scenarios=None, imports=None, mode="repeat"):
@@ -133,7 +187,10 @@ def grade(task, workdir, expected, entry, *, scenarios=None, imports=None, mode=
 def run_cases(grader_file, expected, entry, workdir=None, **options):
     directory = Path(grader_file).resolve().parent
     task = json.loads((directory / "task.json").read_text(), object_pairs_hook=unique)
-    report = grade(directory, workdir or sys.argv[1], expected, entry,
-                   mode=task.get("execution", "repeat"), **options)
+    if task.get("check", {}).get("protocol") != "ofeb-grade/1":
+        report = invalid(directory.name, "grader")
+    else:
+        report = grade(directory, workdir or sys.argv[1], expected, entry,
+                       mode=task.get("execution", "repeat"), **options)
     print(json.dumps(report))
     raise SystemExit({"pass": 0, "reject": 1, "invalid": 2}[report["verdict"]])
