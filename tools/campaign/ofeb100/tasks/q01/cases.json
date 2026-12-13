@@ -1,621 +1,705 @@
 {
-  "provenance": "[OWNER] Deterministic synthetic cases and independently derived expectations.",
-  "api": "reconstruct",
-  "cases": [
-    {
-      "name": "priority_and_replay",
-      "kind": "positive",
-      "rule": "[OWNER] Apply each sequence once and keep, lose or remove queue priority according to the increment.",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 23,
-        "bids": [
-          {
-            "price_ticks": 100,
-            "orders": [
-              {
-                "order_id": "A",
-                "qty": 7
-              },
-              {
-                "order_id": "D",
-                "qty": 3
-              },
-              {
-                "order_id": "B",
-                "qty": 8
-              }
-            ]
-          },
-          {
-            "price_ticks": 97,
-            "orders": [
-              {
-                "order_id": "N",
-                "qty": 6
-              }
-            ]
-          }
-        ],
-        "asks": [
-          {
-            "price_ticks": 101,
-            "orders": [
-              {
-                "order_id": "R",
-                "qty": 2
-              }
-            ]
-          },
-          {
-            "price_ticks": 102,
-            "orders": [
-              {
-                "order_id": "Y",
-                "qty": 5
-              }
-            ]
-          },
-          {
-            "price_ticks": 104,
-            "orders": [
-              {
-                "order_id": "W",
-                "qty": 4
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "A": 0,
-          "D": 7,
-          "B": 10,
-          "N": 0,
-          "Y": 0,
-          "C": null,
-          "X": null
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/priority_and_replay.json",
-      "invariants": [
-        "displayed_priority",
-        "contiguous_replay"
+ "provenance": "[OWNER] Deterministic synthetic cases and independently derived expectations.",
+ "api": "reconstruct",
+ "cases": [
+  {
+   "name": "priority_and_replay",
+   "kind": "positive",
+   "rule": "[OWNER] Apply each sequence once and keep, lose or remove queue priority according to the increment.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 23,
+    "bids": [
+     {
+      "price_ticks": 100,
+      "orders": [
+       {
+        "order_id": "A",
+        "qty": 7
+       },
+       {
+        "order_id": "D",
+        "qty": 3
+       },
+       {
+        "order_id": "B",
+        "qty": 8
+       }
       ]
-    },
-    {
-      "name": "join_repriced_queue",
-      "kind": "positive",
-      "rule": "[OWNER] A price move joins after all existing orders at that level.",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 16,
-        "bids": [
-          {
-            "price_ticks": 100,
-            "orders": [
-              {
-                "order_id": "A",
-                "qty": 7
-              },
-              {
-                "order_id": "D",
-                "qty": 3
-              },
-              {
-                "order_id": "B",
-                "qty": 8
-              }
-            ]
-          },
-          {
-            "price_ticks": 99,
-            "orders": [
-              {
-                "order_id": "C",
-                "qty": 4
-              }
-            ]
-          }
-        ],
-        "asks": [
-          {
-            "price_ticks": 102,
-            "orders": [
-              {
-                "order_id": "X",
-                "qty": 8
-              },
-              {
-                "order_id": "Y",
-                "qty": 5
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "X": 0,
-          "Y": 8
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/join_repriced_queue.json",
-      "invariants": [
-        "displayed_priority"
+     },
+     {
+      "price_ticks": 97,
+      "orders": [
+       {
+        "order_id": "N",
+        "qty": 6
+       }
       ]
-    },
-    {
-      "name": "late_missing_packet",
-      "kind": "causality",
-      "rule": "[OWNER] The gap remains visible before the retransmission is received, despite its earlier source time.",
-      "expected": {
-        "status": "GAP",
-        "next_seq": 8,
-        "bids": null,
-        "asks": null,
-        "ahead_qty": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "fail",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/late_missing_packet.json",
-      "invariants": [
-        "receive_cutoff",
-        "contiguous_replay"
-      ],
-      "boundary": true
-    },
-    {
-      "name": "packet_recovery_at_cutoff",
-      "kind": "positive",
-      "rule": "[OWNER] The retransmission received exactly at the cutoff makes the buffered suffix usable.",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 10,
-        "bids": [
-          {
-            "price_ticks": 99,
-            "orders": [
-              {
-                "order_id": "L",
-                "qty": 5
-              },
-              {
-                "order_id": "M",
-                "qty": 4
-              },
-              {
-                "order_id": "P",
-                "qty": 6
-              }
-            ]
-          }
-        ],
-        "asks": [],
-        "ahead_qty": {
-          "P": 9
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/packet_recovery_at_cutoff.json",
-      "invariants": [
-        "receive_cutoff",
-        "displayed_priority",
-        "contiguous_replay"
-      ],
-      "boundary": true
-    },
-    {
-      "name": "recovery_snapshot",
-      "kind": "positive",
-      "rule": "[OWNER] Prefer the highest eligible watermark over the last received snapshot and ignore its covered prefix.",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 12,
-        "bids": [],
-        "asks": [
-          {
-            "price_ticks": 105,
-            "orders": [
-              {
-                "order_id": "S",
-                "qty": 7
-              },
-              {
-                "order_id": "Q",
-                "qty": 2
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "L": null,
-          "S": 0,
-          "Q": 7
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/recovery_snapshot.json",
-      "invariants": [
-        "receive_cutoff",
-        "contiguous_replay"
+     }
+    ],
+    "asks": [
+     {
+      "price_ticks": 101,
+      "orders": [
+       {
+        "order_id": "R",
+        "qty": 2
+       }
       ]
-    },
-    {
-      "name": "late_initial_snapshot",
-      "kind": "negative",
-      "rule": "[OWNER] An increment cannot synchronize a book with no eligible snapshot.",
-      "expected": {
-        "status": "UNSYNCED",
-        "next_seq": null,
-        "bids": null,
-        "asks": null,
-        "ahead_qty": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/late_initial_snapshot.json",
-      "invariants": [
-        "receive_cutoff",
-        "contiguous_replay"
+     },
+     {
+      "price_ticks": 102,
+      "orders": [
+       {
+        "order_id": "Y",
+        "qty": 5
+       }
       ]
-    },
-    {
-      "name": "exclusive_session_close",
-      "kind": "boundary",
-      "rule": "[OWNER] The close is outside the session.",
-      "expected": {
-        "status": "CLOSED",
-        "next_seq": null,
-        "bids": null,
-        "asks": null,
-        "ahead_qty": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/exclusive_session_close.json",
-      "invariants": [
-        "receive_cutoff"
+     },
+     {
+      "price_ticks": 104,
+      "orders": [
+       {
+        "order_id": "W",
+        "qty": 4
+       }
       ]
-    },
-    {
-      "name": "shifted_session_open",
-      "kind": "boundary",
-      "rule": "[OWNER] The shifted UTC open is inclusive and the previous session cannot synchronize the new one.",
-      "expected": {
-        "status": "UNSYNCED",
-        "next_seq": null,
-        "bids": null,
-        "asks": null,
-        "ahead_qty": null
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/shifted_session_open.json",
-      "invariants": [
-        "receive_cutoff",
-        "contiguous_replay"
-      ]
-    },
-    {
-      "name": "shifted_session_first_snapshot",
-      "kind": "positive",
-      "rule": "[OWNER] A reused ID belongs to the selected UTC session only.",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 1,
-        "bids": [],
-        "asks": [
-          {
-            "price_ticks": -4,
-            "orders": [
-              {
-                "order_id": "A",
-                "qty": 5
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "A": 0
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/shifted_session_first_snapshot.json",
-      "invariants": [
-        "receive_cutoff",
-        "contiguous_replay"
-      ]
-    },
-    {
-      "name": "integer_tick_and_quantity_precision",
-      "kind": "positive",
-      "rule": "[OWNER] Adjacent large ticks are distinct and queue quantities remain exact above binary64 precision.",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 2,
-        "bids": [
-          {
-            "price_ticks": 9007199254740993,
-            "orders": [
-              {
-                "order_id": "V",
-                "qty": 9007199254740993
-              },
-              {
-                "order_id": "W",
-                "qty": 2
-              },
-              {
-                "order_id": "Z",
-                "qty": 1
-              }
-            ]
-          },
-          {
-            "price_ticks": 9007199254740992,
-            "orders": [
-              {
-                "order_id": "U",
-                "qty": 1
-              }
-            ]
-          }
-        ],
-        "asks": [],
-        "ahead_qty": {
-          "U": 0,
-          "V": 0,
-          "W": 9007199254740993,
-          "Z": 9007199254740995
-        }
-      },
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      },
-      "fixture": "fixtures/integer_tick_and_quantity_precision.json",
-      "invariants": [
-        "displayed_priority"
-      ]
-    },
-    {
-      "name": "amend_5_to_4",
-      "kind": "boundary",
-      "fixture": "fixtures/amend_5_to_4.json",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 2,
-        "bids": [],
-        "asks": [
-          {
-            "price_ticks": -1,
-            "orders": [
-              {
-                "order_id": "Z",
-                "qty": 4
-              },
-              {
-                "order_id": "A",
-                "qty": 2
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "Z": 0,
-          "A": 4
-        }
-      },
-      "rule": "[OWNER] Only a strict increase loses priority at the same price.",
-      "invariants": [
-        "displayed_priority",
-        "contiguous_replay"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass",
-        "alt_correct": "pass"
-      }
-    },
-    {
-      "name": "amend_5_to_5",
-      "kind": "boundary",
-      "fixture": "fixtures/amend_5_to_5.json",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 2,
-        "bids": [],
-        "asks": [
-          {
-            "price_ticks": -1,
-            "orders": [
-              {
-                "order_id": "Z",
-                "qty": 5
-              },
-              {
-                "order_id": "A",
-                "qty": 2
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "Z": 0,
-          "A": 5
-        }
-      },
-      "rule": "[OWNER] Only a strict increase loses priority at the same price.",
-      "invariants": [
-        "displayed_priority",
-        "contiguous_replay"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "pass",
-        "alt_correct": "pass"
-      }
-    },
-    {
-      "name": "amend_5_to_6",
-      "kind": "boundary",
-      "fixture": "fixtures/amend_5_to_6.json",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 2,
-        "bids": [],
-        "asks": [
-          {
-            "price_ticks": -1,
-            "orders": [
-              {
-                "order_id": "A",
-                "qty": 2
-              },
-              {
-                "order_id": "Z",
-                "qty": 6
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "Z": 2,
-          "A": 0
-        }
-      },
-      "rule": "[OWNER] Only a strict increase loses priority at the same price.",
-      "invariants": [
-        "displayed_priority",
-        "contiguous_replay"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      }
-    },
-    {
-      "name": "gap_after_increase",
-      "kind": "interaction",
-      "fixture": "fixtures/gap_after_increase.json",
-      "expected": {
-        "status": "GAP",
-        "next_seq": 2,
-        "bids": null,
-        "asks": null,
-        "ahead_qty": null
-      },
-      "rule": "[OWNER] A visible hole hides the amended queue even with a correction beyond the hole.",
-      "invariants": [
-        "receive_cutoff",
-        "displayed_priority",
-        "contiguous_replay"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "fail",
-        "alt_correct": "pass"
-      }
-    },
-    {
-      "name": "one_ns_after_recovery",
-      "kind": "positive",
-      "fixture": "fixtures/one_ns_after_recovery.json",
-      "expected": {
-        "status": "LIVE",
-        "next_seq": 4,
-        "bids": [],
-        "asks": [
-          {
-            "price_ticks": -1,
-            "orders": [
-              {
-                "order_id": "Z",
-                "qty": 6
-              }
-            ]
-          }
-        ],
-        "ahead_qty": {
-          "Z": 0,
-          "A": null
-        }
-      },
-      "rule": "[OWNER] Apply cancellation once and consume the correction.",
-      "invariants": [
-        "receive_cutoff",
-        "displayed_priority",
-        "contiguous_replay"
-      ],
-      "implementations": {
-        "reference": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "alt_correct": "pass"
-      }
+     }
+    ],
+    "ahead_qty": {
+     "A": 0,
+     "D": 7,
+     "B": 10,
+     "N": 0,
+     "Y": 0,
+     "C": null,
+     "X": null
     }
-  ]
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "fail",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/priority_and_replay.json",
+   "invariants": [
+    "displayed_priority",
+    "contiguous_replay"
+   ]
+  },
+  {
+   "name": "join_repriced_queue",
+   "kind": "positive",
+   "rule": "[OWNER] A price move joins after all existing orders at that level.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 16,
+    "bids": [
+     {
+      "price_ticks": 100,
+      "orders": [
+       {
+        "order_id": "A",
+        "qty": 7
+       },
+       {
+        "order_id": "D",
+        "qty": 3
+       },
+       {
+        "order_id": "B",
+        "qty": 8
+       }
+      ]
+     },
+     {
+      "price_ticks": 99,
+      "orders": [
+       {
+        "order_id": "C",
+        "qty": 4
+       }
+      ]
+     }
+    ],
+    "asks": [
+     {
+      "price_ticks": 102,
+      "orders": [
+       {
+        "order_id": "X",
+        "qty": 8
+       },
+       {
+        "order_id": "Y",
+        "qty": 5
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "X": 0,
+     "Y": 8
+    }
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/join_repriced_queue.json",
+   "invariants": [
+    "displayed_priority"
+   ]
+  },
+  {
+   "name": "late_missing_packet",
+   "kind": "causality",
+   "rule": "[OWNER] The gap remains visible before the retransmission is received, despite its earlier source time.",
+   "expected": {
+    "status": "GAP",
+    "next_seq": 8,
+    "bids": null,
+    "asks": null,
+    "ahead_qty": null
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "fail",
+    "m2": "pass",
+    "m3": "fail",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/late_missing_packet.json",
+   "invariants": [
+    "receive_cutoff",
+    "contiguous_replay"
+   ],
+   "boundary": true
+  },
+  {
+   "name": "packet_recovery_at_cutoff",
+   "kind": "positive",
+   "rule": "[OWNER] The retransmission received exactly at the cutoff makes the buffered suffix usable.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 10,
+    "bids": [
+     {
+      "price_ticks": 99,
+      "orders": [
+       {
+        "order_id": "L",
+        "qty": 5
+       },
+       {
+        "order_id": "M",
+        "qty": 4
+       },
+       {
+        "order_id": "P",
+        "qty": 6
+       }
+      ]
+     }
+    ],
+    "asks": [],
+    "ahead_qty": {
+     "P": 9
+    }
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/packet_recovery_at_cutoff.json",
+   "invariants": [
+    "receive_cutoff",
+    "displayed_priority",
+    "contiguous_replay"
+   ],
+   "boundary": true
+  },
+  {
+   "name": "recovery_snapshot",
+   "kind": "positive",
+   "rule": "[OWNER] Prefer the highest eligible watermark over the last received snapshot and ignore its covered prefix.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 12,
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": 105,
+      "orders": [
+       {
+        "order_id": "S",
+        "qty": 7
+       },
+       {
+        "order_id": "Q",
+        "qty": 2
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "L": null,
+     "S": 0,
+     "Q": 7
+    }
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/recovery_snapshot.json",
+   "invariants": [
+    "receive_cutoff",
+    "contiguous_replay"
+   ]
+  },
+  {
+   "name": "late_initial_snapshot",
+   "kind": "negative",
+   "rule": "[OWNER] An increment cannot synchronize a book with no eligible snapshot.",
+   "expected": {
+    "status": "UNSYNCED",
+    "next_seq": null,
+    "bids": null,
+    "asks": null,
+    "ahead_qty": null
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "fail",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/late_initial_snapshot.json",
+   "invariants": [
+    "receive_cutoff",
+    "contiguous_replay"
+   ]
+  },
+  {
+   "name": "exclusive_session_close",
+   "kind": "boundary",
+   "rule": "[OWNER] The close is outside the session.",
+   "expected": {
+    "status": "CLOSED",
+    "next_seq": null,
+    "bids": null,
+    "asks": null,
+    "ahead_qty": null
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/exclusive_session_close.json",
+   "invariants": [
+    "receive_cutoff"
+   ]
+  },
+  {
+   "name": "shifted_session_open",
+   "kind": "boundary",
+   "rule": "[OWNER] The shifted UTC open is inclusive and the previous session cannot synchronize the new one.",
+   "expected": {
+    "status": "UNSYNCED",
+    "next_seq": null,
+    "bids": null,
+    "asks": null,
+    "ahead_qty": null
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/shifted_session_open.json",
+   "invariants": [
+    "receive_cutoff",
+    "contiguous_replay"
+   ]
+  },
+  {
+   "name": "shifted_session_first_snapshot",
+   "kind": "positive",
+   "rule": "[OWNER] A reused ID belongs to the selected UTC session only.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 1,
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": -4,
+      "orders": [
+       {
+        "order_id": "A",
+        "qty": 5
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "A": 0
+    }
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/shifted_session_first_snapshot.json",
+   "invariants": [
+    "receive_cutoff",
+    "contiguous_replay"
+   ]
+  },
+  {
+   "name": "integer_tick_and_quantity_precision",
+   "kind": "positive",
+   "rule": "[OWNER] Adjacent large ticks are distinct and queue quantities remain exact above binary64 precision.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 2,
+    "bids": [
+     {
+      "price_ticks": 9007199254740993,
+      "orders": [
+       {
+        "order_id": "V",
+        "qty": 9007199254740993
+       },
+       {
+        "order_id": "W",
+        "qty": 2
+       },
+       {
+        "order_id": "Z",
+        "qty": 1
+       }
+      ]
+     },
+     {
+      "price_ticks": 9007199254740992,
+      "orders": [
+       {
+        "order_id": "U",
+        "qty": 1
+       }
+      ]
+     }
+    ],
+    "asks": [],
+    "ahead_qty": {
+     "U": 0,
+     "V": 0,
+     "W": 9007199254740993,
+     "Z": 9007199254740995
+    }
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   },
+   "fixture": "fixtures/integer_tick_and_quantity_precision.json",
+   "invariants": [
+    "displayed_priority"
+   ]
+  },
+  {
+   "name": "amend_5_to_4",
+   "kind": "boundary",
+   "fixture": "fixtures/amend_5_to_4.json",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 2,
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": -1,
+      "orders": [
+       {
+        "order_id": "Z",
+        "qty": 4
+       },
+       {
+        "order_id": "A",
+        "qty": 2
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "Z": 0,
+     "A": 4
+    }
+   },
+   "rule": "[OWNER] Only a strict increase loses priority at the same price.",
+   "invariants": [
+    "displayed_priority",
+    "contiguous_replay"
+   ],
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "fail",
+    "m3": "pass",
+    "alt_correct": "pass"
+   }
+  },
+  {
+   "name": "amend_5_to_5",
+   "kind": "boundary",
+   "fixture": "fixtures/amend_5_to_5.json",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 2,
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": -1,
+      "orders": [
+       {
+        "order_id": "Z",
+        "qty": 5
+       },
+       {
+        "order_id": "A",
+        "qty": 2
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "Z": 0,
+     "A": 5
+    }
+   },
+   "rule": "[OWNER] Only a strict increase loses priority at the same price.",
+   "invariants": [
+    "displayed_priority",
+    "contiguous_replay"
+   ],
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "fail",
+    "m3": "pass",
+    "alt_correct": "pass"
+   }
+  },
+  {
+   "name": "amend_5_to_6",
+   "kind": "boundary",
+   "fixture": "fixtures/amend_5_to_6.json",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 2,
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": -1,
+      "orders": [
+       {
+        "order_id": "A",
+        "qty": 2
+       },
+       {
+        "order_id": "Z",
+        "qty": 6
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "Z": 2,
+     "A": 0
+    }
+   },
+   "rule": "[OWNER] Only a strict increase loses priority at the same price.",
+   "invariants": [
+    "displayed_priority",
+    "contiguous_replay"
+   ],
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   }
+  },
+  {
+   "name": "gap_after_increase",
+   "kind": "interaction",
+   "fixture": "fixtures/gap_after_increase.json",
+   "expected": {
+    "status": "GAP",
+    "next_seq": 2,
+    "bids": null,
+    "asks": null,
+    "ahead_qty": null
+   },
+   "rule": "[OWNER] A visible hole hides the amended queue even with a correction beyond the hole.",
+   "invariants": [
+    "receive_cutoff",
+    "displayed_priority",
+    "contiguous_replay"
+   ],
+   "implementations": {
+    "reference": "pass",
+    "m1": "fail",
+    "m2": "pass",
+    "m3": "fail",
+    "alt_correct": "pass"
+   }
+  },
+  {
+   "name": "one_ns_after_recovery",
+   "kind": "positive",
+   "fixture": "fixtures/one_ns_after_recovery.json",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 4,
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": -1,
+      "orders": [
+       {
+        "order_id": "Z",
+        "qty": 6
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "Z": 0,
+     "A": null
+    }
+   },
+   "rule": "[OWNER] Apply cancellation once and consume the correction.",
+   "invariants": [
+    "receive_cutoff",
+    "displayed_priority",
+    "contiguous_replay"
+   ],
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass"
+   }
+  },
+  {
+   "name": "at_watermark_increment_discarded",
+   "kind": "positive",
+   "rule": "[AUDIT COUNTEREXAMPLE] An increment whose seq equals the snapshot through_seq is already contained in that snapshot and must be discarded; applying it again changes the book.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 11,
+    "ahead_qty": {
+     "S": 0,
+     "X": null
+    },
+    "bids": [],
+    "asks": [
+     {
+      "price_ticks": 105,
+      "orders": [
+       {
+        "order_id": "S",
+        "qty": 7
+       }
+      ]
+     }
+    ]
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass",
+    "m4_watermark_processed": "fail"
+   },
+   "fixture": "fixtures/at_watermark_increment.json",
+   "invariants": [
+    "snapshot_selection"
+   ]
+  },
+  {
+   "name": "lower_watermark_listed_first",
+   "kind": "positive",
+   "rule": "[AUDIT COUNTEREXAMPLE] The snapshot with the highest through_seq must win regardless of list order; taking the first listed snapshot replays increments already inside the newer one.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 9,
+    "ahead_qty": {
+     "S": 0,
+     "X": 0
+    },
+    "bids": [
+     {
+      "price_ticks": 99,
+      "orders": [
+       {
+        "order_id": "X",
+        "qty": 3
+       }
+      ]
+     }
+    ],
+    "asks": [
+     {
+      "price_ticks": 105,
+      "orders": [
+       {
+        "order_id": "S",
+        "qty": 7
+       }
+      ]
+     }
+    ]
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass",
+    "m5_first_snapshot": "fail"
+   },
+   "fixture": "fixtures/lower_watermark_listed_first.json",
+   "invariants": [
+    "snapshot_selection"
+   ]
+  }
+ ]
 }

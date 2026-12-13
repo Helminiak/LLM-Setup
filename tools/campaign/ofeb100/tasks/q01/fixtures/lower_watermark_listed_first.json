@@ -1,0 +1,63 @@
+{
+ "sessions": [
+  {
+   "session": "mon",
+   "open_ns": 1741613400000000000,
+   "close_ns": 1741636800000000000
+  }
+ ],
+ "decision_time_ns": 1741613400000000030,
+ "events": [
+  {
+   "session": "mon",
+   "kind": "snapshot",
+   "event_time_ns": 1741613400000000007,
+   "recv_time_ns": 1741613400000000008,
+   "through_seq": 5,
+   "orders": [
+    {
+     "order_id": "S",
+     "side": "ask",
+     "price_ticks": 105,
+     "qty": 7
+    }
+   ]
+  },
+  {
+   "session": "mon",
+   "kind": "snapshot",
+   "event_time_ns": 1741613400000000011,
+   "recv_time_ns": 1741613400000000012,
+   "through_seq": 8,
+   "orders": [
+    {
+     "order_id": "S",
+     "side": "ask",
+     "price_ticks": 105,
+     "qty": 7
+    },
+    {
+     "order_id": "X",
+     "side": "bid",
+     "price_ticks": 99,
+     "qty": 3
+    }
+   ]
+  },
+  {
+   "session": "mon",
+   "kind": "add",
+   "seq": 6,
+   "event_time_ns": 1741613400000000009,
+   "recv_time_ns": 1741613400000000009,
+   "order_id": "X",
+   "side": "bid",
+   "price_ticks": 99,
+   "qty": 3
+  }
+ ],
+ "probes": [
+  "S",
+  "X"
+ ]
+}
