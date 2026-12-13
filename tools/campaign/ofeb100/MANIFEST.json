@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:56:37-05:00",
+ "updated_at": "2026-12-12T21:02:40-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -59,11 +59,12 @@
   "q04": {
    "domain": "absorption vs exhaustion discrimination",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "validated_at": "2026-12-12T20:15:53-05:00",
    "reason": "grader asserted a reason string the prompt never enumerates",
-   "verified_at": "2026-12-12T19:57:10-05:00",
-   "note": "fixed: reason vocabulary now enumerated in the prompt; revalidation passed"
+   "verified_at": "2026-12-12T21:02:40-05:00",
+   "note": "fixed: reason vocabulary now enumerated in the prompt; revalidation passed",
+   "independent": "accepted after the string repair"
   },
   "q05": {
    "domain": "iceberg inference with uncertainty",
@@ -202,10 +203,12 @@
   "q18": {
    "domain": "event-driven execution simulation and net expectancy",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "REJECTED",
    "validated_at": "2026-12-12T20:48:04-05:00",
    "risk_critical": false,
-   "invariants": []
+   "invariants": [],
+   "reason": "cancel/fill arbitration under latency is unstated: verifier counted 2 fills where the reference counted 3 in the latency_partial_fifo_cancel case",
+   "verified_at": "2026-12-12T21:02:40-05:00"
   },
   "q19": {
    "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",
@@ -227,7 +230,7 @@
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -240,7 +243,9 @@
     "deterministic_limits",
     "failsafe_on_stale_or_unknown",
     "emergency_inhibition"
-   ]
+   ],
+   "independent": "accepted; nine risk invariants exercised",
+   "verified_at": "2026-12-12T21:02:40-05:00"
   }
  },
  "audit_notes": {

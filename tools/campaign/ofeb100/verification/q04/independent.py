@@ -1,77 +1,82 @@
-"""Classify the supplied synthetic evidence at the decision horizon."""
+from collections.abc import Mapping
 
 
-def assess(
-    events, target_side, target_price_tick, decision_time_ns,
-    min_aggressive_qty, min_replenishment_qty,
-):
-    """Return the classification, its reason, and the observed integer metrics."""
-    direction, tick_step = {"A": ("buy", 1), "B": ("sell", -1)}[target_side]
-    continuation_price = target_price_tick + tick_step
-    eligible = sorted(
-        (
-            event for event in events
-            if event["recv_time_ns"] <= decision_time_ns
-            and event["decision_time_ns"] <= decision_time_ns
-        ),
-        key=lambda event: (event["event_time_ns"], event["recv_time_ns"]),
-    )
+def assess(events, target_side, target_price_tick, decision_time_ns,
+           min_aggressive_qty, min_replenishment_qty):
+    if target_side not in ("A", "B"):
+        raise ValueError("target_side must be A or B")
+    if any(type(value) is not int for value in (
+        target_price_tick, decision_time_ns, min_aggressive_qty, min_replenishment_qty
+    )):
+        raise ValueError("price, horizon, and thresholds must be integers")
+    if min_aggressive_qty < 0 or min_replenishment_qty < 0:
+        raise ValueError("thresholds must be non-negative")
+    if isinstance(events, (str, bytes, bytearray, Mapping)):
+        raise ValueError("events must be an iterable of event mappings")
+    try:
+        event_iterator = iter(events)
+    except TypeError as error:
+        raise ValueError("events must be an iterable of event mappings") from error
 
-    aggressive_qty = 0
-    replenished_qty = 0
-    continuation_qty = 0
-    unknown_qty = 0
-    final_displayed_qty = 0
-    unknown_direction = False
+    eligible = []
+    for event in event_iterator:
+        if not isinstance(event, Mapping):
+            raise ValueError("an event must be a mapping")
+        kind = event.get("kind")
+        if kind not in ("book", "trade") or event.get("side") not in ("A", "B"):
+            raise ValueError("invalid event kind or side")
+        quantity_fields = ("displayed_qty",) if kind == "book" else (
+            "qty", "displayed_before", "displayed_after"
+        )
+        integer_fields = ("price_tick", "event_time_ns", "recv_time_ns", "decision_time_ns")
+        if any(type(event.get(field)) is not int for field in integer_fields + quantity_fields):
+            raise ValueError("event prices, timestamps, and quantities must be integers")
+        if any(event[field] < 0 for field in quantity_fields):
+            raise ValueError("event quantities must be non-negative")
+        if kind == "trade" and event.get("aggressor") not in ("buy", "sell", "unknown"):
+            raise ValueError("invalid trade aggressor")
+        if event["recv_time_ns"] <= decision_time_ns and event["decision_time_ns"] <= decision_time_ns:
+            eligible.append(event)
+
+    eligible.sort(key=lambda event: (event["event_time_ns"], event["recv_time_ns"]))
+    aggressor = "buy" if target_side == "A" else "sell"
+    beyond_tick = target_price_tick + (1 if target_side == "A" else -1)
+    aggressive_qty = replenished_qty = continuation_qty = unknown_qty = final_displayed_qty = 0
+    has_unknown_trade = False
     for event in eligible:
         if event["side"] != target_side:
             continue
-        price = event["price_tick"]
-        kind = event["kind"]
-        if price != target_price_tick:
-            if (
-                price == continuation_price
-                and kind == "trade"
-                and event["aggressor"] == direction
-            ):
+        if event["price_tick"] != target_price_tick:
+            if (event["kind"] == "trade" and event["price_tick"] == beyond_tick
+                    and event["aggressor"] == aggressor):
                 continuation_qty += event["qty"]
             continue
-
-        if kind == "book":
+        if event["kind"] == "book":
             final_displayed_qty = event["displayed_qty"]
-        elif kind == "trade":
-            qty = event["qty"]
-            aggressor = event["aggressor"]
-            if aggressor == direction:
-                aggressive_qty += qty
-            elif aggressor == "unknown":
-                unknown_direction = True
-                unknown_qty += qty
+            continue
 
-            final_displayed_qty = event["displayed_after"]
-            remaining = max(0, event["displayed_before"] - qty)
-            replenished_qty += max(0, final_displayed_qty - remaining)
+        quantity = event["qty"]
+        if event["aggressor"] == aggressor:
+            aggressive_qty += quantity
+        if event["aggressor"] == "unknown":
+            has_unknown_trade = True
+            unknown_qty += quantity
+        final_displayed_qty = event["displayed_after"]
+        residual = max(0, event["displayed_before"] - quantity)
+        replenished_qty += max(0, final_displayed_qty - residual)
 
     enough_volume = aggressive_qty >= min_aggressive_qty
     enough_replenishment = replenished_qty >= min_replenishment_qty
     absorption_evidence = enough_volume and enough_replenishment and final_displayed_qty > 0
-
     label = "abstain"
-    if unknown_direction:
+    if has_unknown_trade:
         reason = "unknown_aggressor_direction"
     elif absorption_evidence and continuation_qty > 0:
         reason = "conflicting_absorption_and_exhaustion_evidence"
     elif absorption_evidence and continuation_qty == 0:
-        label = "absorption"
-        reason = "replenishment_without_continuation"
-    elif (
-        enough_volume
-        and final_displayed_qty == 0
-        and continuation_qty > 0
-        and not enough_replenishment
-    ):
-        label = "exhaustion"
-        reason = "depletion_with_continuation"
+        label, reason = "absorption", "replenishment_after_aggressive_trades"
+    elif enough_volume and final_displayed_qty == 0 and continuation_qty > 0 and not enough_replenishment:
+        label, reason = "exhaustion", "level_consumed_with_continuation"
     elif not enough_volume:
         reason = "insufficient_aggressive_volume"
     else:

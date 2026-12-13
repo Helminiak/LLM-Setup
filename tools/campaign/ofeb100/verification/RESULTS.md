@@ -73,3 +73,14 @@ however the wording is improved — it needs a fixture field.
 Four of four accepted. The verifier documented residual ambiguity in each (session-close semantics,
 same-timestamp regime updates, sequence-gap interpretation, correction targets) without any of them changing a
 graded verdict.
+
+## Round 6 — q04, q18, q20
+
+| Task | Verdict | Finding |
+|---|---|---|
+| q04 | **ACCEPTED** | the string repair holds: the verifier confirms no required literal is ambiguous or unenumerated, and its independent classifier passes |
+| q20 | **ACCEPTED** | risk-critical closed-loop controller; the verifier records that inhibition without an emergency timestamp and the stale-event rule admit two readings, but neither changes a graded verdict |
+| q18 | **REJECTED** | `latency_partial_fifo_cancel`: fill_count 3 expected, verifier produced 2. Cancel-versus-fill arbitration under latency, including equal-timestamp precedence, is not stated. |
+
+q18 is the fourth rejection on reporting-contract or arbitration ambiguity rather than on engine capability, and
+the only one that touches execution accounting, which is precisely where an unstated rule is most expensive.
