@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:46:23-05:00",
+ "updated_at": "2026-12-13T01:48:08-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -528,18 +528,16 @@
    "risk_critical": false
   },
   "q37": {
-   "domain": "evidence sufficiency under uncertainty",
-   "author": "5090fe_codex",
-   "state": "DRAFT",
+   "domain": "evidence sufficiency",
    "stage": 2,
-   "risk_critical": true
+   "state": "NOT_STARTED",
+   "risk_critical": false
   },
   "q38": {
-   "domain": "evidence sufficiency under uncertainty",
-   "author": "5090fe_codex",
-   "state": "DRAFT",
+   "domain": "evidence sufficiency",
    "stage": 2,
-   "risk_critical": true
+   "state": "NOT_STARTED",
+   "risk_critical": false
   },
   "q39": {
    "domain": "adversarial audit of a strategy artefact",
@@ -717,5 +715,14 @@
    "next_action": "import q23/q24 and q25/q26 when complete, validate, dispatch next domain, then freeze a scoring subset for qualification"
   }
  ],
- "scope_revision": "7667150812"
+ "scope_revision": "7667150812",
+ "resource_state": {
+  "macbook_air_codex": {
+   "at": "2026-12-13T01:48:08-05:00",
+   "state": "usage_limit_reached",
+   "evidence": "'You have hit your usage limit ... try again at 2:08 AM' printed twice during q37/q38 authoring",
+   "partial": "tasks directory created; no task.json written for q37 or q38",
+   "policy": "no bypass, no metered fallback; remaining authoring moves to 5090FE and Mac resumes after the stated reset"
+  }
+ }
 }
