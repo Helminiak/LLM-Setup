@@ -138,3 +138,14 @@ Each still fails on one assertion, and in both the verifier names the cause rath
 Both are internal contradictions or undetermined denominators, not verifier errors — the verifier states which
 sentence produces its answer. A second repair round is dispatched, with the instruction to mark the assignment
 BLOCKED rather than invent a resolution if no unique reading exists.
+
+## Round 11 — q02 accepted, q18 rejected a third time
+
+| Task | Verdict | Detail |
+|---|---|---|
+| q02 | **ACCEPTED** | the repaired duplicate rule is determinate and `dst_duplicate.json` now agrees with it: the two seq-11 records differ only in `recv_time_ns`, replay once, `duplicate_count=1` |
+| q18 | **REJECTED** | the repair introduced two contradictory rules on the latency path. Verifier: *"The cancel takes effect at request time plus latency. The equal-timestamp sentence also says a higher-sequence trade at the request time cannot fill. Those rules give different answers when latency is positive."* Result 2 fills against a reference 3. |
+
+q18 has now failed three times on the same assertion by three different routes: no rule, then an unstated rule,
+now two rules that contradict each other. One final round is dispatched, with the choice narrowed to a single
+governing rule or an explicit BLOCKED marking.

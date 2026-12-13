@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T21:13:37-05:00",
+ "updated_at": "2026-12-12T21:17:34-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -42,10 +42,10 @@
   "q02": {
    "domain": "sequence-gap detection, snapshot recovery, deterministic replay",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "INDEPENDENTLY_SOLVED",
    "validated_at": "2026-12-12T21:13:37-05:00",
-   "independent": "accepted; two undocumented branches, clarification requested",
-   "verified_at": "2026-12-12T21:05:10-05:00",
+   "independent": "accepted after the duplicate-identity repair",
+   "verified_at": "2026-12-12T21:17:34-05:00",
    "note": "contract repaired: duplicate identity excludes recv_time (q02); cancel/fill arbitration, timestamp ties and queue draining stated (q18)",
    "reason": "duplicate identity omits recv_time: the DST fixture has two seq-11 events differing only in recv_time_ns while the written rule makes that a conflicting duplicate, so the case demands the opposite of the stated rule"
   },
@@ -213,12 +213,12 @@
   "q18": {
    "domain": "event-driven execution simulation and net expectancy",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "REJECTED",
    "validated_at": "2026-12-12T21:13:37-05:00",
    "risk_critical": false,
    "invariants": [],
-   "reason": "cancel/fill arbitration under latency is unstated: verifier counted 2 fills where the reference counted 3 in the latency_partial_fifo_cancel case",
-   "verified_at": "2026-12-12T21:02:40-05:00",
+   "reason": "third pass: the repair introduced two contradictory rules on the latency path \u2014 cancel effective at request+latency versus a higher-sequence trade at request time cannot fill \u2014 so the verifier honours effective time and counts 2 fills where the reference counts 3",
+   "verified_at": "2026-12-12T21:17:34-05:00",
    "note": "contract repaired: duplicate identity excludes recv_time (q02); cancel/fill arbitration, timestamp ties and queue draining stated (q18)"
   },
   "q19": {
