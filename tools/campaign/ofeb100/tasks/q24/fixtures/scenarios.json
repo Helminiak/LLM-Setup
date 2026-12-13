@@ -1,0 +1,195 @@
+{
+  "fresh_display_disagrees": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "developing", "revision": 8, "session": 44, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000000, "value_area_ticks": [-4, 4]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "both_sources_agree_but_authority_still_governs": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": -5, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]},
+      {"kind": "developing", "revision": 8, "session": 44, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000000, "value_area_ticks": [-4, 4]}
+    ]
+  },
+  "canonical_lower_endpoint": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 0, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "canonical_one_tick_below": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": -1, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "canonical_one_tick_inside_lower_endpoint": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 1, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "canonical_upper_endpoint": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 10, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "canonical_one_tick_inside_upper_endpoint": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 9, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "canonical_one_tick_above": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 11, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "canonical_and_display_touch_single_price": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 0, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 0]},
+      {"kind": "developing", "revision": 1, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 199999999999998, "value_area_ticks": [-3, 0]}
+    ]
+  },
+  "display_only_cannot_supply_reference": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "developing", "revision": 8, "session": 44, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000000, "value_area_ticks": [-4, 4]}
+    ]
+  },
+  "revision_wins_over_time_and_wrong_session": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 10, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 2, "session": 41, "event_time_ns": 199999999999970, "recv_time_ns": 199999999999970, "value_area_ticks": [12, 13]},
+      {"kind": "completed", "revision": 18, "session": 43, "event_time_ns": 199999999999999, "recv_time_ns": 199999999999999, "value_area_ticks": [30, 40]},
+      {"kind": "completed", "revision": 3, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [1, 8]},
+      {"kind": "completed", "revision": 3, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [1, 8]}
+    ]
+  },
+  "new_revision_exact_cutoff_beats_older_revision": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 13, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 2, "session": 41, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "value_area_ticks": [5, 15]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "future_event_cannot_revise_reference": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 2, "session": 41, "event_time_ns": 200000000000001, "recv_time_ns": 200000000000000, "value_area_ticks": [15, 20]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]},
+      {"kind": "developing", "revision": 8, "session": 44, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000000, "value_area_ticks": [-4, 4]}
+    ]
+  },
+  "late_receipt_cannot_revise_reference": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 2, "session": 41, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000001, "value_area_ticks": [15, 20]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]},
+      {"kind": "developing", "revision": 8, "session": 44, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000000, "value_area_ticks": [-4, 4]}
+    ]
+  },
+  "future_trade_leaves_profile_available": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000001, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "late_trade_leaves_profile_available": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000001, "session": 44},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "trade_absence_has_precedence": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": null,
+    "profiles": []
+  },
+  "trade_from_prior_session_is_unusable": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 41},
+    "profiles": [
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "display_event_receipt_and_revision_priority": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "developing", "revision": 99, "session": 44, "event_time_ns": 199999999999997, "recv_time_ns": 200000000000000, "value_area_ticks": [15, 20]},
+      {"kind": "developing", "revision": 10, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 199999999999999, "value_area_ticks": [-2, 4]},
+      {"kind": "developing", "revision": 3, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 200000000000000, "value_area_ticks": [15, 20]},
+      {"kind": "developing", "revision": 4, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 200000000000000, "value_area_ticks": [7, 11]},
+      {"kind": "developing", "revision": 11, "session": 41, "event_time_ns": 199999999999999, "recv_time_ns": 200000000000000, "value_area_ticks": [-5, 4]},
+      {"kind": "developing", "revision": 12, "session": 44, "event_time_ns": 200000000000001, "recv_time_ns": 200000000000000, "value_area_ticks": [-5, 4]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "available_trade_with_no_profiles": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": []
+  }
+}

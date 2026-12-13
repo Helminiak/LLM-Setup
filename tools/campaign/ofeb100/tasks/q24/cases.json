@@ -1,0 +1,549 @@
+{
+  "cases": [
+    {
+      "name": "fresh_display_disagrees",
+      "kind": "positive",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": "above",
+        "comparison": "disagree"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "both_sources_agree_but_authority_still_governs",
+      "kind": "positive",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "below",
+        "distance_ticks": -5,
+        "display_location": "below",
+        "comparison": "agree"
+      },
+      "invariants": [
+        "completed_profile_authority"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "canonical_lower_endpoint",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "canonical_one_tick_below",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "below",
+        "distance_ticks": -1,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "canonical_one_tick_inside_lower_endpoint",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "canonical_upper_endpoint",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "canonical_one_tick_inside_upper_endpoint",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "canonical_one_tick_above",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "above",
+        "distance_ticks": 1,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "canonical_and_display_touch_single_price",
+      "kind": "interaction",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          0
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": "inside",
+        "comparison": "agree"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "closed_value_area"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "boundary": true
+    },
+    {
+      "name": "display_only_cannot_supply_reference",
+      "kind": "negative",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "missing_completed_profile",
+        "authoritative_revision": null,
+        "value_area_ticks": null,
+        "location": null,
+        "distance_ticks": null,
+        "display_location": "above",
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "completed_profile_authority"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "revision_wins_over_time_and_wrong_session",
+      "kind": "positive",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 3,
+        "value_area_ticks": [
+          1,
+          8
+        ],
+        "location": "above",
+        "distance_ticks": 2,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "completed_profile_authority"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "new_revision_exact_cutoff_beats_older_revision",
+      "kind": "boundary",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 2,
+        "value_area_ticks": [
+          5,
+          15
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_event_cannot_revise_reference",
+      "kind": "causality",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": "above",
+        "comparison": "disagree"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "boundary": true,
+      "interaction": true
+    },
+    {
+      "name": "late_receipt_cannot_revise_reference",
+      "kind": "causality",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": "above",
+        "comparison": "disagree"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "boundary": true,
+      "interaction": true
+    },
+    {
+      "name": "future_trade_leaves_profile_available",
+      "kind": "causality",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "missing_trade",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": null,
+        "distance_ticks": null,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "boundary": true
+    },
+    {
+      "name": "late_trade_leaves_profile_available",
+      "kind": "causality",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "missing_trade",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": null,
+        "distance_ticks": null,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "boundary": true
+    },
+    {
+      "name": "trade_absence_has_precedence",
+      "kind": "interaction",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "missing_trade",
+        "authoritative_revision": null,
+        "value_area_ticks": null,
+        "location": null,
+        "distance_ticks": null,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "trade_from_prior_session_is_unusable",
+      "kind": "negative",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "missing_trade",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": null,
+        "distance_ticks": null,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "completed_profile_authority"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "display_event_receipt_and_revision_priority",
+      "kind": "interaction",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "classified",
+        "authoritative_revision": 1,
+        "value_area_ticks": [
+          0,
+          10
+        ],
+        "location": "inside",
+        "distance_ticks": 0,
+        "display_location": "inside",
+        "comparison": "agree"
+      },
+      "invariants": [
+        "completed_profile_authority",
+        "causal_market_cutoff"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "available_trade_with_no_profiles",
+      "kind": "negative",
+      "fixture": "fixtures/scenarios.json",
+      "expected": {
+        "status": "missing_completed_profile",
+        "authoritative_revision": null,
+        "value_area_ticks": null,
+        "location": null,
+        "distance_ticks": null,
+        "display_location": null,
+        "comparison": "unavailable"
+      },
+      "invariants": [
+        "completed_profile_authority"
+      ],
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}
