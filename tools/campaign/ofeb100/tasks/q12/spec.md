@@ -33,7 +33,8 @@ or a definition of rotational price action. This assignment supplies all of thos
 semantics and deliberately makes no predictive claim.
 
 `eligible_count` is the number of unique horizon-eligible episodes after episode-sequence deduplication and
-before applying `condition_value`, direction selection, or path observation/censoring. `session_count`
+after applying `condition_value`, but before direction filtering, path observation, or censoring. Thus an
+episode that is horizon-eligible but has another condition is not included in this denominator. `session_count`
 counts distinct session IDs among selected episodes, including selected episodes later censored.
 
 Completeness is determined solely by the causally visible fixture points: a selected path is observed exactly

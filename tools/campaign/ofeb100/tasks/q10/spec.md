@@ -38,8 +38,11 @@ returns `"abstain", "ambiguous_aggressor"`. If replay succeeds with no closed au
 `status="complete"` and reason `"no_closed_auction"`, or `status="recovered"` with that same reason when
 a snapshot was used. If replay succeeds with one or more closed auctions, return `status="complete"` and
 reason `"complete"`, or `status="recovered"` with that reason after snapshot recovery. Successful outputs
-use the full zero-filled numeric schema; abstention outputs may contain only status and reason. These
-checks take precedence in the stated order, so no successful status is returned after an abstention case.
+use the full schema. For a successful `no_closed_auction` result, replay metadata is preserved:
+`duplicate_count`, `last_seq`, and `session_count` report the replay that actually ran; only the auction aggregate
+statistics and `auctions` are zero-filled. This replay-metadata rule governs over generic zero-fill wording.
+Abstention outputs may contain only status and reason. These checks take precedence in the stated order, so no
+successful status is returned after an abstention case.
 
 ## Missing specification
 
