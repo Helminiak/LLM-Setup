@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T22:41:16-05:00",
+ "updated_at": "2026-12-12T22:46:35-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -460,5 +460,23 @@
   "finding": "graders name invariants but do not enforce them; q16 reference double-counts slippage",
   "fix": "validate_assignment.py requires one mutant per declared invariant declaring '# violates: <invariant>' and caught; stage 2 brief requires the same plus benign-precondition check and disclosed import rules",
   "stage2": "paused at 22:44 pending reconciliation"
+ },
+ "reuse_first": {
+  "policy_applied_at": "2026-12-12T22:46:35-05:00",
+  "register": "tools/campaign/ofeb100/EVIDENCE-REGISTER.md",
+  "artifacts_recovered": [
+   "E01 FLOW42-MATRIX 0cb202b0",
+   "E02 flow_engine.py de5b6008",
+   "E03 label_outcomes.py d5c31d74",
+   "E04 aggregate.py 056c8c56",
+   "E05 Flow42 theory of operation a1971aea",
+   "E06 flow42-rea dossiers (AbsorptionMap 71c4703d, 9784 L, 63 rows)",
+   "E07 131 absorption markers 55/74 split",
+   "E08 bookmap exporter: 73% aggressor+passive IDs",
+   "E09 TTW interfaces",
+   "E10 rithmic bridge 66 vectors"
+  ],
+  "stage1_finding": "sound but not traceable: q03,q07,q09,q13,q14 cite no existing engineering; q05's MBO-first choice must be recorded; q06 must not require stop-order identification; q10 must not imply the Flow42 17-state classifier",
+  "required_correction": "add a Provenance section to each spec.md naming register IDs; no assertion or expected value changes"
  }
 }

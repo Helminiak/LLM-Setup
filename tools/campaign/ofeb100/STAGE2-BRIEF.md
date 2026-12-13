@@ -75,3 +75,29 @@ python3 tools/campaign/ofeb100/validate_assignment.py qXX
 
 It must print VALIDATED, including `ALT PASS` for the alternative implementation. An assignment that does not
 pass is not complete, whatever its prose says.
+
+## Mandatory reuse-first baseline (supersedes any independent derivation)
+
+`EVIDENCE-REGISTER.md` is binding. Before authoring an assignment you must:
+
+1. Read the register entry for your domain and the artifacts it cites — at minimum
+   `/home/joe/DR100/program/ttw/FLOW42-MATRIX.md`, the relevant functions in
+   `/home/joe/DR100/program/ttw/engine/flow_engine.py`, and for statistical domains
+   `/home/joe/DR100/program/ttw/engine/aggregate.py` and `label_outcomes.py`.
+2. Put a `## Provenance` section in `spec.md` naming the register IDs the assignment builds on, what is reused
+   directly, what is cited as a behavioural reference only, and what you are adding that the existing engineering
+   does not do.
+3. Where commercial detector behaviour (Flow42, TTW) is referenced, label it `[VENDOR]` or `[HYPOTHESIS]`. Commercial
+   output is a behavioural reference, never mathematical ground truth. If it conflicts with our MBO evidence or an
+   exchange rule, record the conflict rather than adopting either side silently.
+4. Do not require anything our evidence cannot support. Examples that are now forbidden: requiring identification of
+   true stop orders (MBO has no order-type flag), or implying an implementation of the Flow42 17-state auction
+   classifier (our own matrix records it as not built).
+5. Do not repeat a completed investigation. If you need new evidence, name the specific unresolved question first and
+   mark the assignment BLOCKED rather than inventing an answer.
+
+The five Stage 2 domains map onto evidence as follows: research judgement → E03, E04; conflicting evidence → E01,
+E05; statistical failure modes → E03, E04 and the frozen-definitions gate; complex execution → E08, E10;
+architectural reasoning → E02, E06, E10; defective hypotheses → the `[HYPOTHESIS]` items in E01 and E05; capital
+constraints → E03 cost model; data integrity → E08; evidence sufficiency → E04 sample floors; adversarial audit →
+E04 screens.
