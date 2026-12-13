@@ -2,6 +2,25 @@
 
 [OWNER] Implement `minute_baseline(case)`. Reconstruct minute volumes available at the decision and compare the target volume to the same local minute of day from the preceding 20 scheduled sessions.
 
+## Provenance
+
+- Builds on E03's point-in-time time-of-day baseline construction and E04's session-block coverage/statistics
+  discipline.
+- The causal publication, missing-versus-zero distinction, and exact integer dispersion arithmetic are reused
+  directly; adaptive production baselines remain subject to the evidence limits in E03.
+- E01 records a production adaptive-scaling floor of at least five sessions. Q11's `[OWNER]` benchmark permits
+  `min_observations` from 2 to 20 as a deliberately different small-sample construction for fixture coverage.
+- Therefore a two-observation result is not presented as an E03-compliant adaptive baseline; production reuse of
+  E03 requires the five-session floor, while q11 tests the separately declared owner threshold.
+- The assignment adds DST/offset-aware slot matching, replayed publication revisions, and causal target gating.
+- E03/E04 are `[EMPIRICAL]` engineering references; the abnormality threshold is not a market law.
+
+## Boundaries
+
+- Calendar, publication, baseline, and threshold rules are `[OWNER]`; no vendor minute-publication guarantee is
+  asserted.
+- E03/E04 are `[EMPIRICAL]` references, and any predictive interpretation is `[HYPOTHESIS]`, not part of grading.
+
 [OWNER] Return exactly one fenced ```python block with its closing fence on a separate line. Surrounding whitespace is allowed. The grader passes a decoded JSON object to `minute_baseline(case)`. Return plain dicts, lists, strings, integers and None, with string dict keys. Use pure Python. The grader also permits imports from `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator` and `typing`. The module runs in an isolated subprocess. External I/O, reflective interpreter access and attribute-based string formatting are disallowed. Use integer arithmetic throughout. Float literals, float conversion and true division are disallowed. Volumes are integer contracts and may exceed the exact binary64 range. Times are UTC epoch nanoseconds. There are no price or money fields.
 
 ## Calendar and target

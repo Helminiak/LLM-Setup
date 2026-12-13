@@ -8,6 +8,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 
 ## File hashes (sha256)
 
+- `__pycache__/reference.cpython-314.pyc` 56e374bdcb329afce15f592eecb9d7554f217dce091fd17ebdb0ffed6d8e3c93
 - `cases.json` a6d0dc5a7a7b7178202e6dc94e99abe8eddb3a03f29ee73827863323432a902b
 - `fixtures/absorption.json` e96cb5e5504b74b4765cc4c462ac3bf5968f02a4db2e5a6af926b951221a1a4e
 - `fixtures/causality.json` 7877493af6f3f269707a3e4f055b5311e52e5e80eabf1a27ff4784ae17ed09b8
@@ -19,5 +20,5 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m2.py` cbdf4d7c42de251de3de2a04b655123abf990d374e4074d2480eaa1d4a16b542
 - `mutants/m3.py` 58e854c2e359ef61d12218f493f8c1c75277e862b0e7aaa25e56b230d21187c6
 - `reference.py` 6edaa815251809b331ab00f6eb828188a3a3af68e7ee635803490481a897a447
-- `spec.md` 1424b9d936e75ae8b734c9758c5646e1fbb435c03b2a1103682d7d034bd81ed3
+- `spec.md` e40d3ee0126204d36adb0668fb63b9ff6888dd52b832bbc34317545ed66ffae8
 - `task.json` e800eeb4f21a5237b39c8d26af56fd5c3b57abd817d89fc142d05745774daecc

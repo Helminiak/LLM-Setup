@@ -26,6 +26,7 @@ def solve(events, snapshots, side, start_price_tick, decision_time_ns, min_sweep
     target_trade_qty = 0
     cancel_qty = 0
     consumed = set()
+    consumed_times = {}
     for e in ordered:
         seq = e["seq"]
         if last_seq is not None and seq != last_seq + 1:
@@ -64,6 +65,7 @@ def solve(events, snapshots, side, start_price_tick, decision_time_ns, min_sweep
                     target_trade_qty += qty
                     if book[(eside, price)] == 0:
                         consumed.add(price)
+                        consumed_times.setdefault(price, []).append(e.get("event_time_ns"))
         else:
             return {"status": "abstain", "reason": "invalid_transition"}
         sessions.add(e.get("session_id"))
@@ -76,7 +78,10 @@ def solve(events, snapshots, side, start_price_tick, decision_time_ns, min_sweep
             sweep_levels.append(price)
         else:
             break
-    is_sweep = len(sweep_levels) >= min_sweep_levels and target_trade_qty >= min_sweep_qty
+    sweep_times = [t for price in sweep_levels for t in consumed_times.get(price, [])]
+    within_sweep_window = bool(sweep_times) and max(sweep_times) - min(sweep_times) <= 3 * 10**9
+    is_sweep = (len(sweep_levels) >= min_sweep_levels and target_trade_qty >= min_sweep_qty
+                and within_sweep_window)
     if is_sweep and cancel_qty >= min_cancel_qty:
         label, reason = "abstain", "mixed_sweep_and_cancellation"
     elif is_sweep:

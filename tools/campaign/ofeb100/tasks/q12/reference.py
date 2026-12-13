@@ -49,8 +49,13 @@ def solve(episodes, condition_value, decision_time_ns, rotation_threshold_ticks,
             return {"status": "abstain", "reason": "invalid_transition"}
         points = []
         point_by_step = {}
+        episode_decision = e.get("decision_time_ns", -1)
+        observation_end = min(decision_time_ns, episode_decision + 900 * 10**9)
         for p in e.get("path", []):
-            if p.get("recv_time_ns", 10**30) > decision_time_ns or p.get("decision_time_ns", decision_time_ns) > decision_time_ns or p.get("event_time_ns", -1) <= e.get("decision_time_ns", -1):
+            if (p.get("recv_time_ns", 10**30) > decision_time_ns
+                    or p.get("decision_time_ns", decision_time_ns) > decision_time_ns
+                    or p.get("event_time_ns", -1) <= episode_decision
+                    or p.get("event_time_ns", -1) > observation_end):
                 continue
             step = p.get("step")
             if not isinstance(step, int) or isinstance(step, bool) or not isinstance(p.get("price_tick"), int):

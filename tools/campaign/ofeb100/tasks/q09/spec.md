@@ -2,6 +2,26 @@
 
 [OWNER] Implement `volume_profile(case)`. Reconstruct the traded volume at each price, the volume point of control (VPOC), high- and low-volume nodes (HVN/LVN), and a contiguous value area from the trades and corrections known at the decision.
 
+## Provenance
+
+- Builds on E02 `profile_levels` (developing VPOC/VAH/VAL/HVN) and E01 Bookmap Market Profile (PARTIAL).
+- The point-in-time price-volume profile and integer tick representation are reused directly from E02's
+  established engineering.
+- E01 is a behavioural/reference comparison only; its commercial profile is not mathematical ground truth.
+- Q09 adds certified anchor/seal watermarks, correction/reinstatement handling, causal receipt filtering, and
+  exact integer value-area coverage as `[OWNER]` benchmark semantics.
+- The benchmark deliberately differs from E02's `profile_levels` adjacent-expansion tie-break: q09 chooses the
+  lower adjacent tick, while E02's `up >= dn` chooses the upper tick on an equal tie.
+- `vpoc_plateau.json`, `gap_wins_left_ties.json`, and `exact_target_and_adjacent_tie.json` pin the deliberate
+  tie cases; no vendor rule is silently substituted.
+
+## Boundaries
+
+- `[OWNER]` defines the certified stream, corrections, nodes, and value-area arithmetic; live exchange recovery
+  and correction guarantees are not asserted.
+- Bookmap behaviour is `[VENDOR]` reference only; the benchmark's deliberate lower-tick tie rule is not a vendor
+  claim.
+
 [OWNER] Return exactly one fenced ```python block with its closing fence on a separate line. Surrounding whitespace is allowed. The grader passes a decoded JSON object to `volume_profile(case)`. Return plain dicts, lists, strings, integers and None, with string dict keys. Use pure Python. The grader also permits imports from `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator` and `typing`. The module runs in an isolated subprocess. External I/O, reflective interpreter access and attribute-based string formatting are disallowed. Use integer arithmetic throughout. Float literals, float conversion and true division are disallowed. Prices are integer ticks relative to a synthetic zero. Quantities are integer contracts. Times are UTC epoch nanoseconds. Prices, quantities and intermediate products may exceed the exact binary64 range. There is no money calculation.
 
 ## Window and sequence evidence

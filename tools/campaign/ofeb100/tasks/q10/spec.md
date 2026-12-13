@@ -6,6 +6,26 @@ The candidate implements `solve(events, snapshots, decision_time_ns, min_imbalan
 fenced Python module. The complete synthetic event and output contract is in `task.json`. The protocol is
 deliberately owner-defined; it is not a claim about CME, MDP, MBO, Rithmic, or any other wire schema.
 
+## Provenance
+
+- Builds on E06 (Flow42 Auction Engine/Structure-Tape evidence) and E01 (matrix status for auction states).
+- The initiative/responsive split is a behavioural reference to E06; q10's replay and aggregate fields are
+  implemented as `[OWNER]` synthetic semantics, not a port of the commercial classifier.
+- E01 explicitly records the Flow42 17-state classifier as not built in our engineering because prior-session
+  levels were not available until 09:14 ET; q10 therefore does not claim to implement or reproduce those 17 states.
+- Q10's `failed` flag deliberately means zero matched quantity plus an imbalance threshold at auction close.
+  This differs from E02's breakout failure, which requires a breakout and a return at least one tick inside the
+  level within its failure window; q10 has no prior-level price path to apply that rule.
+- The assignment adds causal sequence recovery, exact balance arithmetic, and unknown-aggressor abstention.
+  Flow42 output is `[VENDOR]`/`[HYPOTHESIS]` behavioural context only.
+
+## Boundaries
+
+- `[EXCHANGE]` motivates sequence continuity and recovery, but the event schema, auction matching, and failure
+  rule are `[OWNER]` semantics.
+- The commercial 17-state classifier is `[VENDOR]` reference material and is outside this graded interface;
+  predictive auction claims remain `[HYPOTHESIS]`.
+
 ## Provenance-tagged rules
 
 - Packet sequence continuity and recovery before trusting a discontinuous feed are `[EXCHANGE]` facts

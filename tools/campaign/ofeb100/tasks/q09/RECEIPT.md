@@ -16,6 +16,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `._reference.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `._spec.md` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `._task.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `__pycache__/reference.cpython-314.pyc` 5fd70859048ccad353bb226c09ead915bf5df00d1f8dc8b402ba9235b29faf95
 - `cases.json` fe29eb44e383999d4d62a36de8c3a14523b4a3854110c918fc7daabb28f66135
 - `fixtures/._anchor_after_cutoff.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `fixtures/._bust_and_external_trade.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
@@ -55,5 +56,5 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m2.py` b4d2faa5ec4723b9a3ebc7b00d58979c56f8bd088045e4688c76ad65f117ff03
 - `mutants/m3.py` 1b318e9934df989c3dc27ae24b3888662efa5403be26707ca5147ef5b64c06eb
 - `reference.py` d7872d1f913b1d585277cce480f45e1e38436852e48a044769d4b99a693046ab
-- `spec.md` 6b896b93a2fb0c5894071731ece9a963bd438864229acc406ee7bd5b8af31db1
-- `task.json` 9577d72e6f9bc02ce9ad644c3de13e930e0273a4be6b795cf4ed206e55ad0a40
+- `spec.md` d81a5c7600dcc60b71d1722f2c6dcab4329a26de6bd28b9b5fc9d23c6ef52562
+- `task.json` 86f59fa96a01175839b285c68a11f0fd0d269a077dd8fca59b9c94ebdd9b34ed

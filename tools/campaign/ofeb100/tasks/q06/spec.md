@@ -11,6 +11,27 @@ not a claim about CME, Rithmic, NinjaTrader, or any other vendor's message schem
 inference about sweeps and liquidity behaviour only as `[HYPOTHESIS]`; this assignment tests reconstruction
 of supplied evidence, not whether a sweep predicts price movement.
 
+## Provenance
+
+- Builds on E01 (TTW Sweeps/Native Stop Runs), E02 (DR100 stop-run proxy), E08 (MBO capture), and E09
+  (TTW signal interfaces).
+- The replay, book-accounting, and cancellation rules are synthetic `[OWNER]` semantics; no vendor detector is
+  reused as a direct implementation.
+- E02's behavioural stop-run proxy is at least three same-direction aggressor orders within three seconds,
+  at least 120 lots, and at least three ticks; q06 uses a deliberately narrower full-consumption predicate.
+- For q06, a sweep is valid only when all target-direction trades that consume its swept levels fall within one
+  three-second (3,000,000,000 ns) event-time window from first to last contributing trade.
+- E08 records no MBO order-type flag, so q06 never requires identifying a true stop order; “stop run” remains a
+  proxy/reference label only. The assignment adds explicit replay recovery and mixed-evidence abstention.
+- Commercial behaviour is `[VENDOR]`/`[HYPOTHESIS]` context, not mathematical ground truth.
+
+## Boundaries
+
+- Sequence continuity/recovery is an `[EXCHANGE]`-motivated discipline, while the JSON protocol and sweep window
+  are `[OWNER]` semantics.
+- `[VENDOR]`/`[HYPOTHESIS]` stop-run and sweep behaviour is reference-only; true stop-order identity is outside
+  the MBO evidence and outside the graded interface.
+
 ## Provenance-tagged rules
 
 - MDP 3.0 packet sequence numbers and the need to recover a missing sequence before trusting the book are
@@ -20,7 +41,8 @@ of supplied evidence, not whether a sweep predicts price movement.
 - For target side A, buy-aggressor trades consume asks; for target side B, sell-aggressor trades consume
   bids `[OWNER]`. This is a fixture interpretation, not an assertion about an unprovided vendor field.
 - A sweep is evidence of full consumption at consecutive target-side ticks beginning at the supplied start
-  tick and satisfying the supplied integer thresholds `[OWNER]`.
+  tick and satisfying the supplied integer thresholds `[OWNER]`; all contributing target-direction trades
+  must also fit the three-second event-time window stated above.
 - An explicit cancel is not execution evidence `[OWNER]`; when sweep and cancellation evidence coexist at
   the configured thresholds the classifier must abstain `[OWNER]`.
 - `status` reports replay/validation outcome and `label` reports classification outcome. `status` is `abstain`

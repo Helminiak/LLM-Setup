@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T00:11:55-05:00",
+ "updated_at": "2026-12-13T00:12:45-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -69,7 +69,9 @@
    "verified_at": "2026-12-12T21:02:40-05:00",
    "note": "fixed: reason vocabulary now enumerated in the prompt; revalidation passed",
    "independent": "accepted after the string repair",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "provenance_applied_at": "2026-12-13T00:12:45-05:00",
+   "provenance": "Provenance E01/E05; narrower non-ATR exhaustion documented explicitly"
   },
   "q05": {
    "domain": "iceberg inference with uncertainty",
@@ -89,7 +91,9 @@
    "verified_at": "2026-12-12T20:48:41-05:00",
    "note": "string vocabulary completed; revalidation passed",
    "independent": "accepted by the author's grader after repair (round 3)",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "provenance_applied_at": "2026-12-13T00:12:45-05:00",
+   "provenance": "Provenance E01/E02/E08/E09; 3-second sweep window added; no stop-order identification; narrower full-consumption predicate stated"
   },
   "q07": {
    "domain": "price/delta divergence under changing auction",
@@ -118,7 +122,9 @@
    "validated_at": "2026-12-12T20:15:53-05:00",
    "independent": "accepted by the author's grader (5090FE verifier)",
    "verified_at": "2026-12-12T20:56:37-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "provenance_applied_at": "2026-12-13T00:12:45-05:00",
+   "provenance": "Provenance E01/E02; lower-tick value-area tie behaviour documented and pinned by fixtures"
   },
   "q10": {
    "domain": "auction-state recognition",
@@ -129,7 +135,9 @@
    "verified_at": "2026-12-12T21:22:30-05:00",
    "note": "second repair: q10 preserves last_seq/duplicate/session counts on the no_closed_auction path with zero-filled aggregates; q12 defines eligible_count as condition-selected horizon-eligible episodes before direction and path filtering",
    "independent": "accepted after the second repair (metadata preservation on the no_closed_auction path)",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "provenance_applied_at": "2026-12-13T00:12:45-05:00",
+   "provenance": "Provenance E01/E06; failed-auction divergence clarified; 17-state classifier excluded as not built"
   },
   "q11": {
    "domain": "causal 20-session minute-of-day baseline",
@@ -138,7 +146,9 @@
    "validated_at": "2026-12-12T20:15:53-05:00",
    "independent": "accepted by the author's grader (5090FE verifier)",
    "verified_at": "2026-12-12T20:56:37-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "provenance_applied_at": "2026-12-13T00:12:45-05:00",
+   "provenance": "Provenance E03/E04; two-observation path justified against the five-session production floor"
   },
   "q12": {
    "domain": "conditional rotational statistics and uncertainty",
@@ -149,7 +159,9 @@
    "verified_at": "2026-12-12T21:31:35-05:00",
    "note": "third repair: mfe_range/mae_range as [min,max] pairs, quantiles as ordered five-item lists at 0/250k/500k/750k/1M ppm, empty-observation encoding stated",
    "independent": "accepted after the third repair (distributional encodings stated)",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "provenance_applied_at": "2026-12-13T00:12:45-05:00",
+   "provenance": "Provenance E03/E04; 900-second observation horizon adopted in task and reference"
   },
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
@@ -622,6 +634,7 @@
    "q11",
    "q12"
   ],
-  "scope": "Provenance section per spec plus reconciliation of the six contradictions found against the register; documentation and definitions only, no assertion weakened"
+  "scope": "Provenance section per spec plus reconciliation of the six contradictions found against the register; documentation and definitions only, no assertion weakened",
+  "status": "complete, all six validate"
  }
 }

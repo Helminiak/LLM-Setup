@@ -10,6 +10,25 @@ The event names and fields are `[OWNER]` fixture semantics. The baseline permits
 absorption, exhaustion, sweeps, or icebergs predict continuation, but does not establish such a market law
 `[HYPOTHESIS]`; therefore this task grades reconstruction of supplied evidence and explicit uncertainty only.
 
+## Provenance
+
+- Builds on E01 (VolDynamics, PARTIAL) and E05 (Flow42 theory of operation).
+- Reuses the established distinction between absorption evidence and an exhaustion-related behavioural signal
+  as a reference only; neither source is mathematical ground truth.
+- E01's exhaustion reference is specifically “after at least one ATR of run”; the synthetic contract has no ATR,
+  run-length, or volatility input, so it does not claim to implement that condition directly.
+- This assignment deliberately defines exhaustion as observed target-level consumption followed by known
+  target-direction continuation, a narrower owner-defined proxy for the available fields.
+- The assignment adds causal receive-time filtering, integer replenishment arithmetic, and explicit abstention
+  for unknown or conflicting evidence; those are `[OWNER]` additions, not Flow42 claims.
+- Commercial behaviour is `[VENDOR]`/`[HYPOTHESIS]` context only; no vendor detector output is required.
+
+## Boundaries
+
+- `[OWNER]` covers the synthetic event schema, thresholds, and class labels; `[EXCHANGE]` message semantics are
+  not asserted.
+- `[VENDOR]`/`[HYPOTHESIS]` material is behavioural context only, not predictive or mathematical ground truth.
+
 ## Provenance-tagged rules
 
 - A target-side aggressive trade is buy-at-ask for side A and sell-at-bid for side B `[OWNER]`.
