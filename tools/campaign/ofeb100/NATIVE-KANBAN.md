@@ -68,3 +68,12 @@ Evaluated as an optional session-visibility layer only. Not adopted, nothing mig
 - No direct writes to kanban.db; every change went through the CLI.
 - No new orchestration framework, no second board per stage, no parallel authority.
 - The paused JSON watchdog (f80d0d6b7c4e) is retained only as a fallback and is not scheduled.
+
+## Scope re-read every twenty minutes
+
+The bridge re-reads the controlling scope comment (`issues/comments/7667150812`) whenever twenty
+minutes have passed since the last read, and appends a receipt to
+`/home/joe/.local/state/ofeb100/scope-reads.jsonl`: timestamp, character count, content digest and
+whether the fetch succeeded. It costs one API call and no model tokens, and it runs whether or not
+any worker is busy, so a supervisor returning from compression can see when the scope was last
+read rather than assuming it.
