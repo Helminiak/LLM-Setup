@@ -1,0 +1,14 @@
+{
+  "self_tests_passed": 1,
+  "default_action": "NONE",
+  "rules": [
+    {"min_input_ticks": -2, "max_input_ticks": 0, "expected_action": "HOLD"},
+    {"min_input_ticks": 1, "max_input_ticks": 2, "expected_action": "ENTER_LONG"}
+  ],
+  "observed_runs": [
+    {"input_ticks": -2, "observed_action": "HOLD"},
+    {"input_ticks": 0, "observed_action": "HOLD"},
+    {"input_ticks": 1, "observed_action": "ENTER_LONG"},
+    {"input_ticks": 7, "observed_action": "NONE"}
+  ]
+}

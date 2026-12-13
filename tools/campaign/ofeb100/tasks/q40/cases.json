@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"name": "mid_trace_defect_final_value_matches", "fixture": "fixtures/mid_trace_defect_final_value_matches.json", "kind": "positive", "boundary": true, "invariants": ["position_reconciliation", "deterministic_limits"], "expected": "catch a pass-marked middle-step mismatch even when the final position agrees"},
+    {"name": "initial_position_boundary_defect", "fixture": "fixtures/initial_position_boundary_defect.json", "kind": "positive", "boundary": true, "invariants": ["position_reconciliation", "deterministic_limits"], "expected": "include the stated initial position at step one"},
+    {"name": "all_pass_marks_valid", "fixture": "fixtures/all_pass_marks_valid.json", "kind": "negative", "invariants": ["position_reconciliation", "deterministic_limits"], "expected": "do not name a faulty implementation when every pass-marked trace agrees"},
+    {"name": "empty_event_sequence", "fixture": "fixtures/empty_event_sequence.json", "kind": "risk", "boundary": true, "invariants": ["position_reconciliation", "deterministic_limits"], "expected": "treat an empty expected trace as no witness, not as an unsupported fault"}
+  ]
+}

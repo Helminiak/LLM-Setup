@@ -53,7 +53,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/session_close_before_decision.json` 335a4d5a1d0d63fd1c14f35762ec563659fae34fd029ddf42e5f755c94501c11
 - `fixtures/unknown_direction_robust.json` a235159b3487efe8b1782d51c6f0e002bcb7899e002ff1adea5f84c574203274
 - `fixtures/unknown_direction_straddles.json` 69804906c82f323fe0a7d264085795c413570316b94b9536f96f8ea7dec22aeb
-- `grader.py` 8032ada8aaa0e997ad208f9f6ed568c18aa96a9bb20005aae488bc7442f3a7c7
+- `grader.py` ecf7193f2357704a46dccc54a639eaec2b49467d9416cddf51d93e9812a08f18
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
@@ -62,4 +62,4 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m3.py` 5b2e485c610b24fb60cea8cbe2a555b0d7cfdfdc01d81f8366e39daa69ef9286
 - `reference.py` f1eb4e2b5ff0454a0c36e5e271553f0e6a170000d109bff98e740214e19674f0
 - `spec.md` 8db21af4993ddf323c12ba6c5ade8a8cbd4af9a27f0ca76f311939f7479023f0
-- `task.json` 5c928ecb0ecbbd4ae5ef3a74d410e94636e02dfa95a0884d861436b5bef5a9c4
+- `task.json` 5c22802de9b49471e520caa6ddfa8973f053a1e1c77141d8f7b43870be158ca6

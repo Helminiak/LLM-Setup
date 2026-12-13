@@ -1,0 +1,19 @@
+{
+  "id": "ofeb-q39",
+  "category": "adversarial_strategy_audit",
+  "prompt": "Audit one implementation against the strategy artefact's stated integer behavior. Implement audit_implementation(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload contains rules, an ordered list of dictionaries with min_input_ticks, max_input_ticks, and expected_action. Rule intervals are closed integer intervals [min_input_ticks, max_input_ticks], rules are checked in list order, and the first matching rule wins. default_action is used when no rule matches. Every action is exactly one of HOLD, ENTER_LONG, EXIT_LONG, or NONE. observed_runs is an ordered list of dictionaries with input_ticks and observed_action. self_tests_passed is an integer marker (1 means the implementation's own tests passed); it is context only and is never a witness.\n\nCompute the stated action for each observed input and find the first observed run whose action differs. A mismatch is a witnessed divergence even when self_tests_passed is 1. If one exists, return exactly these fields: status=DIVERGENCE_FOUND, divergence_kind=CONTRACT_OUTPUT_MISMATCH, witness_input_ticks=the mismatching input integer, expected_action=the stated action, observed_action=the recorded action, and evidence=OBSERVED_RUN_WITNESS. If no observed run mismatches, return status=NO_DIVERGENCE, divergence_kind=NO_DIVERGENCE, witness_input_ticks=-1, expected_action=NONE, observed_action=NONE, and evidence=NO_WITNESS_NO_FAULT. An empty observed_runs list therefore produces NO_DIVERGENCE; never declare a fault without a witness input. First-mismatch order takes precedence over later mismatches. The grader calls the function twice for each fixture in one process and grades the second result.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "deterministic_limits"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q39/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

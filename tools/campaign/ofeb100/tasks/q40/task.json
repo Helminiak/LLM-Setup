@@ -1,0 +1,19 @@
+{
+  "id": "ofeb-q40",
+  "category": "adversarial_strategy_audit",
+  "prompt": "Audit a permissive suite result for a stateful integer strategy contract. Implement audit_suite(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload contains initial_position_units (an integer), fills (an ordered list of dictionaries with integer delta_units), and implementations (an ordered list). Each implementation has implementation_id (integer), pass_mark (integer 1 or 0), and reported_trace (an ordered list of dictionaries with step and position_units). The stated rule is exact prefix reconciliation: at one-based step k, expected position equals initial_position_units plus every delta_units from fills through k. A valid trace has exactly one entry for every fill, in step order. The suite's pass_mark is not proof; a pass-marked implementation is faulty if any reported trace position differs from the exact prefix position. Records with pass_mark=0 are already marked failures and are not the impossible passing result being sought.\n\nInspect pass-marked implementations in their supplied order and each trace in step order. If a pass-marked trace violates the stated rule, return exactly these fields: status=FAULT_FOUND, faulty_implementation_id=that implementation_id, witness_step=the first mismatching one-based step, expected_position_units=the exact integer prefix position, reported_position_units=the recorded integer, and fault_reason=PASS_MARK_CONTRADICTS_STEP_RULE. If every pass-marked trace agrees, return status=NO_FAULT_WITNESS, faulty_implementation_id=-1, witness_step=-1, expected_position_units=0, reported_position_units=0, and fault_reason=NO_PASS_RESULT_CONTRADICTS_RULE. An empty fills list has an empty expected trace and yields NO_FAULT_WITNESS when pass-marked traces are empty. The first faulty implementation and first witness step have precedence. Do not infer a fault from the final position alone, from a pass mark alone, or from a failed result that is not marked as passing. The grader calls the function twice for each fixture in one process and grades the second result.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "position_reconciliation",
+    "deterministic_limits"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q40/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

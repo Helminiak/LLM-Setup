@@ -55,7 +55,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/start_again_at_anchor.json` 5a7639bafbe36ab781f197c858adfa9c516682bc49e70f59fc7206ce610ff0e5
 - `fixtures/unknown_at_level.json` 4aacfef9bb8a77d898c2bbcbebb6e34388fbd3591e11cb94b7d532e6f4bd7f49
 - `fixtures/window_crosses_session_boundary.json` 3aa270996596ef96055892c86c7f303df623eef47f7f05fb8b311a480006921a
-- `grader.py` 8032ada8aaa0e997ad208f9f6ed568c18aa96a9bb20005aae488bc7442f3a7c7
+- `grader.py` ecf7193f2357704a46dccc54a639eaec2b49467d9416cddf51d93e9812a08f18
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
@@ -64,4 +64,4 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m3.py` 372d40adb1e1725a3782d8a94099f0aed491938502425c5fc22d847895d36923
 - `reference.py` c1e1f12d14c5b2c0bcefb6939aa803690bfc9f3afc5d1f103412c500a12b4c26
 - `spec.md` 6895d4d9a3cf73bdc9df31d4034f3f66b4b88e477efc94e398092a0df1ccef3f
-- `task.json` 97f32ef3227bbdb16725c990f32b27639ffe4440bcc6a06b642ebb6b357c0a01
+- `task.json` 9c5304160e3d17d9675db918735029d28dc0c4a9f3081360eee822667dcdb3d8

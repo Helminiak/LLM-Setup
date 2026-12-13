@@ -178,4 +178,4 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m9.py` 30d66527efc7cd957b3ec00f6d4374ea20ee73cf366e69fab490f95bdde44781
 - `reference.py` 22e958f61cf8dc3de0e0e1194fb57e98da09defd93ef0e41e0c48839754c7c56
 - `spec.md` fca3337f633cc2b4c0599262b1a8740d1a946c8c57cfd257b273c54259f7cd24
-- `task.json` 267df3f555b8ba63ccccdd53ed9d0c9c57e4a05c6fb7802d19351f51b8bdb629
+- `task.json` cf22e6ce1c57ec659f89aad1b553d6039c77d85a9657566dfed9f55e444fe844
