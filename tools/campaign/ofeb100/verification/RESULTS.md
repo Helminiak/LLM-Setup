@@ -187,3 +187,15 @@ specification and an expected value that does not follow from it. The fixture ha
 Resolution is therefore concrete and legitimate in either direction: if 3 was intended, the fixture needs a third
 fill; if 2 was intended, the expected value is wrong and must be corrected to 2. Either way the artifacts must
 agree, and this is a fixable defect rather than a task that cannot be made determinate.
+
+## Round 14 — q18 accepted. Stage 1 complete.
+
+The verifier, deriving from the stated allocation rule alone, reported:
+
+> "The positive fixture produced **`fill_count = 3`** and **`filled_contracts = 3`** because trade 4 allocated one
+> contract each to A and B, then trade 6 allocated one more to B."
+
+Its solution then passed the author's grader. The expected value now follows from the contract instead of being
+asserted against it.
+
+**Final: 20 of 20 provisionally accepted, 6 of 6 risk-critical accepted, 0 model runs.**
