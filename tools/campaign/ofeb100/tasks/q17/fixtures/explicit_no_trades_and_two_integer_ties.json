@@ -1,0 +1,60 @@
+{
+  "freeze_time_ns": 1772809320000000000,
+  "decision_time_ns": 1773064920000000000,
+  "sealed_seq": 4,
+  "commission_cents_per_contract_side": 25,
+  "fee_cents_per_contract_side": 10,
+  "exit_slip_ticks": 1,
+  "strategies": [
+    20,
+    10
+  ],
+  "sessions": [
+    {
+      "id": 2,
+      "phase": "test",
+      "open_ns": 1773064800000000000,
+      "close_ns": 1773064900000000000
+    },
+    {
+      "id": 1,
+      "phase": "train",
+      "open_ns": 1772809200000000000,
+      "close_ns": 1772809300000000000
+    }
+  ],
+  "events": [
+    {
+      "seq": 4,
+      "strategy": 20,
+      "session": 2,
+      "event_time_ns": 1773064901000000000,
+      "recv_time_ns": 1773064902000000000,
+      "orders": []
+    },
+    {
+      "seq": 3,
+      "strategy": 10,
+      "session": 2,
+      "event_time_ns": 1773064901000000000,
+      "recv_time_ns": 1773064902000000000,
+      "orders": []
+    },
+    {
+      "seq": 1,
+      "strategy": 10,
+      "session": 1,
+      "event_time_ns": 1772809301000000000,
+      "recv_time_ns": 1772809302000000000,
+      "orders": []
+    },
+    {
+      "seq": 2,
+      "strategy": 20,
+      "session": 1,
+      "event_time_ns": 1772809301000000000,
+      "recv_time_ns": 1772809302000000000,
+      "orders": []
+    }
+  ]
+}

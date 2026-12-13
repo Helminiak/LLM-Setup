@@ -1,0 +1,410 @@
+{
+  "api": "audit",
+  "cases": [
+    {
+      "name": "frozen_choice_loses_held_out_after_costs",
+      "kind": "positive",
+      "input": "fixtures/frozen_choice_loses_held_out_after_costs.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 28820,
+        "test_realized_gross_cents": -11250,
+        "test_realized_net_cents": -11460,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 3,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "training_revision_received_after_freeze",
+      "kind": "causality",
+      "input": "fixtures/training_revision_received_after_freeze.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 28820,
+        "test_realized_gross_cents": -11250,
+        "test_realized_net_cents": -11460,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 3,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "boundary_revision_and_later_unsealed_row",
+      "kind": "boundary",
+      "input": "fixtures/boundary_revision_and_later_unsealed_row.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 20,
+        "training_net_cents": 27360,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 0,
+        "test_realized_gross_cents": 17500,
+        "test_realized_net_cents": 17360,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 2,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "leaked_orders_are_excluded_before_exit_checks",
+      "kind": "causality",
+      "input": "fixtures/leaked_orders_are_excluded_before_exit_checks.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 28820,
+        "test_realized_gross_cents": -11250,
+        "test_realized_net_cents": -11460,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 3,
+        "test_leaked_orders": 2,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "partial_fill_deduplicates_and_excludes_touch",
+      "kind": "boundary",
+      "input": "fixtures/partial_fill_deduplicates_and_excludes_touch.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 6320,
+        "test_realized_gross_cents": 11250,
+        "test_realized_net_cents": 11040,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 3,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "touch_without_through_liquidity",
+      "kind": "negative",
+      "input": "fixtures/touch_without_through_liquidity.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 17360,
+        "test_realized_gross_cents": 0,
+        "test_realized_net_cents": 0,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 0,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 1
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "training_incomplete_precedes_test_incomplete",
+      "kind": "negative",
+      "input": "fixtures/training_incomplete_precedes_test_incomplete.json",
+      "expected": {
+        "status": "training_incomplete",
+        "selected_strategy": null,
+        "training_net_cents": null,
+        "test_winner": null,
+        "test_winner_net_cents": null,
+        "selection_uplift_cents": null,
+        "test_realized_gross_cents": null,
+        "test_realized_net_cents": null,
+        "test_unrealized_gross_cents": null,
+        "test_unrealized_net_cents": null,
+        "test_remaining_risk_cents": null,
+        "test_filled_qty": null,
+        "test_leaked_orders": null,
+        "test_unfilled_orders": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "missing_at_freeze_stays_missing",
+      "kind": "negative",
+      "input": "fixtures/missing_at_freeze_stays_missing.json",
+      "expected": {
+        "status": "training_incomplete",
+        "selected_strategy": null,
+        "training_net_cents": null,
+        "test_winner": null,
+        "test_winner_net_cents": null,
+        "selection_uplift_cents": null,
+        "test_realized_gross_cents": null,
+        "test_realized_net_cents": null,
+        "test_unrealized_gross_cents": null,
+        "test_unrealized_net_cents": null,
+        "test_remaining_risk_cents": null,
+        "test_filled_qty": null,
+        "test_leaked_orders": null,
+        "test_unfilled_orders": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unobservable_exit_for_competing_strategy",
+      "kind": "negative",
+      "input": "fixtures/unobservable_exit_for_competing_strategy.json",
+      "expected": {
+        "status": "test_incomplete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": null,
+        "test_winner_net_cents": null,
+        "selection_uplift_cents": null,
+        "test_realized_gross_cents": null,
+        "test_realized_net_cents": null,
+        "test_unrealized_gross_cents": null,
+        "test_unrealized_net_cents": null,
+        "test_remaining_risk_cents": null,
+        "test_filled_qty": null,
+        "test_leaked_orders": null,
+        "test_unfilled_orders": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "exit_at_exclusive_session_close",
+      "kind": "negative",
+      "input": "fixtures/exit_at_exclusive_session_close.json",
+      "expected": {
+        "status": "test_incomplete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": null,
+        "test_winner_net_cents": null,
+        "selection_uplift_cents": null,
+        "test_realized_gross_cents": null,
+        "test_realized_net_cents": null,
+        "test_unrealized_gross_cents": null,
+        "test_unrealized_net_cents": null,
+        "test_remaining_risk_cents": null,
+        "test_filled_qty": null,
+        "test_leaked_orders": null,
+        "test_unfilled_orders": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unreceived_audit_sequence",
+      "kind": "causality",
+      "input": "fixtures/unreceived_audit_sequence.json",
+      "expected": {
+        "status": "sequence_gap",
+        "selected_strategy": null,
+        "training_net_cents": null,
+        "test_winner": null,
+        "test_winner_net_cents": null,
+        "selection_uplift_cents": null,
+        "test_realized_gross_cents": null,
+        "test_realized_net_cents": null,
+        "test_unrealized_gross_cents": null,
+        "test_unrealized_net_cents": null,
+        "test_remaining_risk_cents": null,
+        "test_filled_qty": null,
+        "test_leaked_orders": null,
+        "test_unfilled_orders": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "retransmission_repairs_audit_sequence_at_cutoff",
+      "kind": "boundary",
+      "input": "fixtures/retransmission_repairs_audit_sequence_at_cutoff.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 28820,
+        "test_realized_gross_cents": -11250,
+        "test_realized_net_cents": -11460,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 3,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "explicit_no_trades_and_two_integer_ties",
+      "kind": "positive",
+      "input": "fixtures/explicit_no_trades_and_two_integer_ties.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 0,
+        "test_winner": 10,
+        "test_winner_net_cents": 0,
+        "selection_uplift_cents": 0,
+        "test_realized_gross_cents": 0,
+        "test_realized_net_cents": 0,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 0,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "adjacent_large_ticks_stay_distinct",
+      "kind": "boundary",
+      "input": "fixtures/adjacent_large_ticks_stay_distinct.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 9860,
+        "test_winner": 20,
+        "test_winner_net_cents": 17360,
+        "selection_uplift_cents": 16180,
+        "test_realized_gross_cents": 1250,
+        "test_realized_net_cents": 1180,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 1,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "aggregate_each_phase_before_ranking",
+      "kind": "positive",
+      "input": "fixtures/aggregate_each_phase_before_ranking.json",
+      "expected": {
+        "status": "complete",
+        "selected_strategy": 10,
+        "training_net_cents": 4790,
+        "test_winner": 10,
+        "test_winner_net_cents": 23400,
+        "selection_uplift_cents": 0,
+        "test_realized_gross_cents": 23750,
+        "test_realized_net_cents": 23400,
+        "test_unrealized_gross_cents": 0,
+        "test_unrealized_net_cents": 0,
+        "test_remaining_risk_cents": 0,
+        "test_filled_qty": 5,
+        "test_leaked_orders": 0,
+        "test_unfilled_orders": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

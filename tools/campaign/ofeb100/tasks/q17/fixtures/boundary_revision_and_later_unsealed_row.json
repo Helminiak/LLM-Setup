@@ -1,0 +1,280 @@
+{
+  "freeze_time_ns": 1772809320000000000,
+  "decision_time_ns": 1773064920000000000,
+  "sealed_seq": 5,
+  "commission_cents_per_contract_side": 25,
+  "fee_cents_per_contract_side": 10,
+  "exit_slip_ticks": 1,
+  "strategies": [
+    20,
+    10
+  ],
+  "sessions": [
+    {
+      "id": 2,
+      "phase": "test",
+      "open_ns": 1773064800000000000,
+      "close_ns": 1773064900000000000
+    },
+    {
+      "id": 1,
+      "phase": "train",
+      "open_ns": 1772809200000000000,
+      "close_ns": 1772809300000000000
+    }
+  ],
+  "events": [
+    {
+      "seq": 4,
+      "strategy": 20,
+      "session": 2,
+      "event_time_ns": 1773064901000000000,
+      "recv_time_ns": 1773064902000000000,
+      "orders": [
+        {
+          "side": 1,
+          "qty": 2,
+          "limit_ticks": 100,
+          "decision_time_ns": 1773064810000000000,
+          "expires_ns": 1773064830000000000,
+          "feature": {
+            "event_time_ns": 1773064808000000000,
+            "recv_time_ns": 1773064809000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1773064820000000000,
+              "recv_time_ns": 1773064820000000000,
+              "price_ticks": 99,
+              "qty": 2,
+              "aggressor": -1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1773064840000000000,
+            "recv_time_ns": 1773064841000000000,
+            "bid_ticks": 108,
+            "ask_ticks": 109
+          }
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "strategy": 10,
+      "session": 2,
+      "event_time_ns": 1773064901000000000,
+      "recv_time_ns": 1773064902000000000,
+      "orders": [
+        {
+          "side": -1,
+          "qty": 3,
+          "limit_ticks": 100,
+          "decision_time_ns": 1773064810000000000,
+          "expires_ns": 1773064830000000000,
+          "feature": {
+            "event_time_ns": 1773064808000000000,
+            "recv_time_ns": 1773064809000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1773064820000000000,
+              "recv_time_ns": 1773064820000000000,
+              "price_ticks": 101,
+              "qty": 3,
+              "aggressor": 1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1773064840000000000,
+            "recv_time_ns": 1773064841000000000,
+            "bid_ticks": 101,
+            "ask_ticks": 102
+          }
+        }
+      ]
+    },
+    {
+      "seq": 1,
+      "strategy": 10,
+      "session": 1,
+      "event_time_ns": 1772809301000000000,
+      "recv_time_ns": 1772809302000000000,
+      "orders": [
+        {
+          "side": 1,
+          "qty": 2,
+          "limit_ticks": 100,
+          "decision_time_ns": 1772809210000000000,
+          "expires_ns": 1772809230000000000,
+          "feature": {
+            "event_time_ns": 1772809208000000000,
+            "recv_time_ns": 1772809209000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1772809220000000000,
+              "recv_time_ns": 1772809220000000000,
+              "price_ticks": 99,
+              "qty": 2,
+              "aggressor": -1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1772809240000000000,
+            "recv_time_ns": 1772809241000000000,
+            "bid_ticks": 105,
+            "ask_ticks": 106
+          }
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "strategy": 20,
+      "session": 1,
+      "event_time_ns": 1772809301000000000,
+      "recv_time_ns": 1772809302000000000,
+      "orders": [
+        {
+          "side": -1,
+          "qty": 1,
+          "limit_ticks": 100,
+          "decision_time_ns": 1772809210000000000,
+          "expires_ns": 1772809230000000000,
+          "feature": {
+            "event_time_ns": 1772809208000000000,
+            "recv_time_ns": 1772809209000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1772809220000000000,
+              "recv_time_ns": 1772809220000000000,
+              "price_ticks": 101,
+              "qty": 1,
+              "aggressor": 1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1772809240000000000,
+            "recv_time_ns": 1772809241000000000,
+            "bid_ticks": 95,
+            "ask_ticks": 96
+          }
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "strategy": 20,
+      "session": 1,
+      "event_time_ns": 1772809320000000000,
+      "recv_time_ns": 1772809320000000001,
+      "orders": [
+        {
+          "side": 1,
+          "qty": 2,
+          "limit_ticks": 100,
+          "decision_time_ns": 1772809210000000000,
+          "expires_ns": 1772809230000000000,
+          "feature": {
+            "event_time_ns": 1772809208000000000,
+            "recv_time_ns": 1772809209000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1772809220000000000,
+              "recv_time_ns": 1772809220000000000,
+              "price_ticks": 99,
+              "qty": 2,
+              "aggressor": -1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1772809240000000000,
+            "recv_time_ns": 1772809241000000000,
+            "bid_ticks": 112,
+            "ask_ticks": 113
+          }
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "strategy": 20,
+      "session": 1,
+      "event_time_ns": 1772809320000000000,
+      "recv_time_ns": 1772809320000000000,
+      "orders": [
+        {
+          "side": 1,
+          "qty": 2,
+          "limit_ticks": 100,
+          "decision_time_ns": 1772809210000000000,
+          "expires_ns": 1772809230000000000,
+          "feature": {
+            "event_time_ns": 1772809208000000000,
+            "recv_time_ns": 1772809209000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1772809220000000000,
+              "recv_time_ns": 1772809220000000000,
+              "price_ticks": 99,
+              "qty": 2,
+              "aggressor": -1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1772809240000000000,
+            "recv_time_ns": 1772809241000000000,
+            "bid_ticks": 112,
+            "ask_ticks": 113
+          }
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "strategy": 10,
+      "session": 1,
+      "event_time_ns": 1772809301000000000,
+      "recv_time_ns": 1772809302000000000,
+      "orders": [
+        {
+          "side": 1,
+          "qty": 9,
+          "limit_ticks": 100,
+          "decision_time_ns": 1772809210000000000,
+          "expires_ns": 1772809230000000000,
+          "feature": {
+            "event_time_ns": 1772809208000000000,
+            "recv_time_ns": 1772809209000000000
+          },
+          "prints": [
+            {
+              "id": 1,
+              "event_time_ns": 1772809220000000000,
+              "recv_time_ns": 1772809220000000000,
+              "price_ticks": 99,
+              "qty": 9,
+              "aggressor": -1
+            }
+          ],
+          "exit_quote": {
+            "event_time_ns": 1772809240000000000,
+            "recv_time_ns": 1772809241000000000,
+            "bid_ticks": 199,
+            "ask_ticks": 200
+          }
+        }
+      ]
+    }
+  ]
+}
