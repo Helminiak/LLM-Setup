@@ -47,7 +47,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/shifted_open_at_exclusive_close.json` 3443021d4cf81d0e42bccededda5bc5a9b5a6b10651006283ea368622279ac28
 - `fixtures/split_session_window.json` faf1a1e39d5005f95836f3eb15120ba86c8fdb33024ad29d5ff71d0b6d18447d
 - `fixtures/vpoc_plateau.json` 4bda67c30cf866cc0297da47fdb7cf3d112d98239da935275d0b1060307ba33e
-- `grader.py` d1ccad2f54f2d5639fbbf3ac021b40672331c8b2fd9d301ecc7b89deb605365c
+- `grader.py` 7a511ec845dc24662cff00aad99046c57401c6c53770233c3661469e7e7d58a2
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66

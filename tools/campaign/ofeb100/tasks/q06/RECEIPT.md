@@ -24,4 +24,4 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m3.py` 72e828b557d90ad1c44ee61462f932acfd02160824348604a19b0efc5a0a88d2
 - `reference.py` cdd761971278a6d5afe397dc8b40cd2f0aeb26de69ab02e7b1e5070cf21e09e7
 - `spec.md` 9e18ee36f1e20a5b4cb7de4c98b4e2f820bcc3ff64b0e03c1c80799631e8e124
-- `task.json` 448bd5399d6a2ed1a0ba8dc39ff83eb4e0ce1c08da9040972c4d10c1fa979a6d
+- `task.json` dca9cf39eebecc2eb151d659eb7609d1a9e2faea48790ac613becfbbaa264aa1
