@@ -7,6 +7,20 @@ import sys
 import tempfile
 
 
+def _guard(fn):
+    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
+    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
+    an assertion failure, and do the same for a module that exits while being imported."""
+    def wrapped(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except SystemExit as exc:
+            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
+        except KeyboardInterrupt:
+            raise AssertionError("candidate called KeyboardInterrupt")
+    return wrapped
+
+
 def extract(text):
     matches = re.findall(r"^```python\n(.*?)^```[ \t]*$", text, re.M | re.S)
     if len(matches) != 1 or text[:text.find("```python")].strip() or text[text.rfind("```")+3:].strip():

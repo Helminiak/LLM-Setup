@@ -14,7 +14,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/required_analysis_missing.json` bab891c3e63c0777be98f32f4b0768595cfbf83475e3f89bae445b1ae73f2c94
 - `fixtures/reverse_order_same_record.json` b2ce8b71544d85c17e09d59ded0103ac253c2ec40d5c40ca952ef896fe227b16
 - `fixtures/signal_triggered_required.json` a08d16ebccf4c4c9fff915fee3ba6cde6119c49ae385493ea9b277c3bfe6256c
-- `grader.py` 1103f05a2965dda32bc16d65440fecfab3691f451360aa4ec92b84e0d06dea88
+- `grader.py` 866e270880280454174100e51266bdf488b259d6d34d2886f3240576aeb72b3a
 - `mutants/m1.py` 08e28727bbff40740df6de9a9c154a9e60216c623821117cafede1cfab6e555a
 - `mutants/m2.py` daa289adb5409428bafe7098eec022906f4ede8eef2ea1d20b3643c579135b71
 - `mutants/m3.py` 6a600d7b51383c33b4ce8ae2f029d4cac37657ba170219b431df4ac5f19c986d

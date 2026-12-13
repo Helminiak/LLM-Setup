@@ -5,6 +5,20 @@ import os
 import sys
 
 
+def _guard(fn):
+    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
+    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
+    an assertion failure, and do the same for a module that exits while being imported."""
+    def wrapped(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except SystemExit as exc:
+            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
+        except KeyboardInterrupt:
+            raise AssertionError("candidate called KeyboardInterrupt")
+    return wrapped
+
+
 def load_candidate(workdir):
     text = open(os.path.join(workdir, "model_output.txt"), encoding="utf-8").read()
     if text.count("```python") != 1 or text.count("```") != 2:
@@ -14,11 +28,14 @@ def load_candidate(workdir):
     open(path, "w", encoding="utf-8").write(body)
     spec = importlib.util.spec_from_file_location("candidate_q39", path)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    try:
+        spec.loader.exec_module(mod)
+    except SystemExit as exc:
+        raise AssertionError("candidate called SystemExit(%r) while importing" % (exc.code,))
     fn = getattr(mod, "audit_implementation", None)
     if not callable(fn):
         raise AssertionError("audit_implementation missing")
-    return fn
+    return _guard(fn)
 
 
 EXPECTED = {

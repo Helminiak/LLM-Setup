@@ -114,7 +114,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/wrong_side_short_exit_is_invalid.json` 5c9d3369a58925148e34e1513c398aca49e974b63d227f6af14e61ed42be065d
 - `fixtures/wrong_side_short_scale_is_invalid.json` 9e89635f98fc4699132209fddc9b1f348ca03b4d67e0c61d00818fd43b7e0a8e
 - `fixtures/zero_size_limit_blocks_entry.json` 6ec803b1dab7931c85e1ecb17121f25eb3656835a420e966e703b84f6760cf4e
-- `grader.py` 76c0016c72f7c263e59d06f377ba1c07a2526ef3dd583e5daefc9b07ef5c11ec
+- `grader.py` 771731d0d9a3bd95e73ae3b47499ccd506def46c27e0d1e5624f29bffc2034b0
 - `mutants/__pycache__/m1.cpython-314.pyc` f4afdc58d90ef52c6b2c80af21c1d5a31afe56a9d7c6b119c60d6cc84486e4d3
 - `mutants/__pycache__/m2.cpython-314.pyc` ddb9967d968237a7db86fb86a67693260779567804acd88caa829753cdff4a79
 - `mutants/__pycache__/m3.cpython-314.pyc` c4890f84312518272c680b8c606e115f41bb3957c96fbe7d589db29ace58f5fe

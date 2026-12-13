@@ -16,7 +16,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/overlap_precedes_repeat.json` d4993e91a8053cc63e99583ba9bb683579d73f96d75dcadb34e4439e9fd9ca15
 - `fixtures/overlapping_windows.json` 844faa2a79cae2e589a0bcfe486b25908ff49cd54facb7b88f549587677a03bc
 - `fixtures/repeated_until_pass.json` a1a552f0523ee45cc982c30e7f790a9e227cedf3a5ddc181be5ed1e3c9f6c54a
-- `grader.py` 9e51a2fb84f2025e712794295e0cbbbe60beefe87d5782784ec16d6f534a55b2
+- `grader.py` 45ec15a40e217d0af72b41d132124e17e655120e4ae304b0a6d79dd586cb7582
 - `mutants/m1.py` 61aceb983747da4bb3aaf1a59c35d0b5869a5d9cc4f1a2b45b6a04eea24ef374
 - `mutants/m2.py` 08c533e98b391ecbe126eed6a2e471310093b7c487e64d897ae951aea5a477a8
 - `mutants/m3.py` 074278abf6c5a120b1e97cac6d233cff4a206ff2a6db73af2de4c856b7936d23

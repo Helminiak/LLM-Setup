@@ -28,6 +28,20 @@ import copy
 import __future__
 
 
+def _guard(fn):
+    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
+    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
+    an assertion failure, and do the same for a module that exits while being imported."""
+    def wrapped(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except SystemExit as exc:
+            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
+        except KeyboardInterrupt:
+            raise AssertionError("candidate called KeyboardInterrupt")
+    return wrapped
+
+
 PROTOCOL_DUNDERS = {"__init__", "__str__", "__repr__", "__len__", "__eq__", "__ne__", "__hash__", "__iter__", "__next__", "__enter__", "__exit__", "__lt__", "__le__", "__gt__", "__ge__", "__add__", "__sub__", "__mul__", "__truediv__", "__floordiv__", "__mod__", "__bool__", "__call__", "__contains__", "__getitem__", "__setitem__", "__delitem__"}
 ROOT = Path(__file__).resolve().parent
 FENCE = re.compile(r"\s*```python[ \t]*\r?\n(.*?)\r?\n```[ \t]*\s*", re.DOTALL)

@@ -16,7 +16,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/realized_nonintegral_short.json` c3db430fce20b59603db555c6cf92e087e201eb498360a9c8b492f7426c3d62b
 - `fixtures/unknown_and_stale.json` 3c6df7f9d875acfc7cba492c768d61ac80116bb5283ad6557b3d92371e194698
 - `fixtures/working_duplicate_ack.json` 483374474e7666ccb6ccf2128d81060c9db40a774503d9221c1c28d339eeca68
-- `grader.py` 1edee20d6242870568a18944ea6d942bea41da4a7f7475305ff42d37b655dfdb
+- `grader.py` 4b591ab38b13fc944c26b3c01dbb81c2a2b354d23d64ebfeb9c896b3b7a96b88
 - `mutants/__pycache__/m4.cpython-314.pyc` b524032e5f88d09cde031951fcdd32e71b3b8addb112f4a349ae0aecf044e646
 - `mutants/m1.py` 2e4b182900a69ad3911f930e5e37a2af5da8d535700872174229a87078605657
 - `mutants/m2.py` 20aaafee766bb1ba0177ced19190a443843c02abd652882fe71f4cc0f82659e4

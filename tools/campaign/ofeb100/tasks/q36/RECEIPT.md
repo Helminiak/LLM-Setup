@@ -18,7 +18,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/exact_age_is_fresh.json` 2ca59fa67330dfa42bf78ffca4581da9c37c8148ef718ddeb09e083b94e6f159
 - `fixtures/midnight_boundary_and_date_disagreement.json` e20736e749f4e23a60ee7db39f75fc21514bae4db400dc9148e66462879b2266
 - `fixtures/release_after_old_control.json` 373385161627f15b1081365abb142441245ff71d1322aff09dabef0efd7ac374
-- `grader.py` 445bf14eb71b4c6e90de0f0517eac86bddeecc0439e949b8cfa4ce7e64887c8e
+- `grader.py` 499b1b8f3603ec8ec9d2182dc468b8eef3fb623bce08b3e53bae803915491301
 - `mutants/m1.py` 562ef123091f1c1e3e13891389095f1acd98fade9ee49a015229956c2020d77c
 - `mutants/m2.py` 359e1aab4ebaa4bf134c5a2b46ad9b2aac44d29a9d9d989eace2f403468a13e5
 - `mutants/m3.py` 9617a92e160cab36db97aeee9624201ecb1f8f60026ecf1584f73d4dc04d2be2

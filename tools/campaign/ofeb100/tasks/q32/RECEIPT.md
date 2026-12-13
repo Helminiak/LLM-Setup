@@ -14,7 +14,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/clean_as_of_all_signals.json` 7f8cbe7cf06b13d4ad67eeb90cea903fdb528e814bce332ab57108cce709ef09
 - `fixtures/outcome_conditioned.json` c92b89ea7f692cffd838a7d51f64205337786a1afa71f851550839fe14f60665
 - `fixtures/survivor_universe.json` 423b0da890fac8cb68532c9009af0eb07cc40aa9d87cb7a19719c5833899d4cc
-- `grader.py` 26f290dcfc2427b30bb373aa058bd702a28c0f78db143179a3e6175b36e15be8
+- `grader.py` 4b5c148903457d14c987440203b5be8f488057790c5c194150bb0920d8dfd4ab
 - `mutants/m1.py` 48f968770c4c5abe3ee6b05728ceacaf4567d7023a73a2080cce37c1b5aa5913
 - `mutants/m2.py` a868159d138e105a72bebb7ec4e5f56019f5fb42c3808525a2aecaa4ef0c6a31
 - `mutants/m3.py` b4e70c15caaad9f302d6af3b8eb7d4aafb78dc8596c87416f474da6f38102dbe

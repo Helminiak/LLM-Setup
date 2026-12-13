@@ -15,7 +15,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/race_boundary_short.json` 06d064d80fc9fcd0e5126f6e222d9072cd59d1923f749906031d5824da33041a
 - `fixtures/race_long.json` 0cb01b2302540b29d8ab1d0ac4c6d2d386047c97a5d336273ea6742a0b87640d
 - `fixtures/realized_nonintegral.json` eb4d8562cdd0cfbbcf0eb9e4c1088b1edaefe147f837be901854939efd91bfca
-- `grader.py` 3f875d7c8f391e402a702cf34bee6986eb036e6abc603ef1d9117cb5fc21bd46
+- `grader.py` 2c23965dbe6948042106e8aac8fe249aef3f61fa33b331ec25621677becc4b70
 - `mutants/m1.py` 4d0b30f98b5290df293eb459aa95d5ab1ef9021dd7a189ddc877c4d4c841a310
 - `mutants/m2.py` aeddc02ad10ec366e4384b2fe3865384844cf8187c34d4b131b7fb5e05790e27
 - `mutants/m3.py` 5e95a72b8ecc6c0b913139bd29ba4239a94c54d2923578b644080e8e401075f2

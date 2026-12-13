@@ -43,6 +43,20 @@ def invoke(code, p):
 import json
 import sys
 
+
+def _guard(fn):
+    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
+    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
+    an assertion failure, and do the same for a module that exits while being imported."""
+    def wrapped(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except SystemExit as exc:
+            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
+        except KeyboardInterrupt:
+            raise AssertionError("candidate called KeyboardInterrupt")
+    return wrapped
+
 spec = importlib.util.spec_from_file_location("candidate", sys.argv[1])
 candidate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(candidate)

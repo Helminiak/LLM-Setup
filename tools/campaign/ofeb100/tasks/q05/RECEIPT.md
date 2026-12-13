@@ -51,7 +51,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/synthetic_on_bid.json` b55ae9df0ea5032664dedeb22255018ea51e776f14870ea358adfcffd905ed6c
 - `fixtures/trade_underflow.json` c889820dd0261578ad89fb23cecf936b8d714185ed9742697aa9fb27899feb2b
 - `fixtures/unknown_aggressor.json` 8d995b58f1affcc2a4801712ea7243c56b160d947e7df3606d428bc47fcd9be5
-- `grader.py` ecf7193f2357704a46dccc54a639eaec2b49467d9416cddf51d93e9812a08f18
+- `grader.py` 96a94cdb2c2b9506a3883a48ab77d49a42e020a66b421b1059565be0d32ef5d0
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
