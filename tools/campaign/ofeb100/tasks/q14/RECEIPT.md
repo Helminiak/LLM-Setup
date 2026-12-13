@@ -8,6 +8,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 
 ## File hashes (sha256)
 
+- `__pycache__/grader.cpython-314.pyc` f324e30a8410a3e968654c9dce01bd9bcd3429aa02080a6ea79c4f474071aff5
 - `__pycache__/reference.cpython-314.pyc` 44d6f2dfb7549260b4156af31cc8ee917d42a01a7549f514e929ee13034ecf27
 - `alt_correct.py` e6c9dc8fedd5e61bb8f09255572ce108386a6f9fb0c8b8fd0c442f821d44c626
 - `cases.json` 98ad36f77425d21ceb0b9dc60e93f7ec0f0d86012767ddca044b180b250679c2
@@ -28,7 +29,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/short_liquidity.json` 6d21ae60f32303239c9f7004fe42682fa024e78cbff1b137d39aba53cda476eb
 - `fixtures/unknown.json` 3c17122c3c7756464032e16d7766277546539fc8158a4bc32446b69ff51db5ce
 - `fixtures/unrecovered.json` 606e6184056d27d097c942d25bf335f69327a0a22ee9149043490a958fe7a90a
-- `grader.py` 6c555e2102a5554bfca358da26375b7db9f46035955bac76ed7424a50768d953
+- `grader.py` 23c4a4bf15e4416a00120ae02637809d24a08a521847dcba48f62a8e7fe3c6c6
 - `mutants/__pycache__/m1.cpython-314.pyc` a9a9943954c5d4393881838567f2e4861c4fb4ff06face870680983eac56136d
 - `mutants/__pycache__/m2.cpython-314.pyc` d7239bc5a353a35df7c2eb34847b2e9cda40d0cfab7792023d7c96171701fca0
 - `mutants/__pycache__/m3.cpython-314.pyc` 9d77f7d7e06c19f2c39585eb98798171500d59447f7254d61b1f47ca22602429

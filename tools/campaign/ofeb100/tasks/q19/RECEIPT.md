@@ -112,7 +112,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/unknown_order_fill_blocks.json` 9882cf73e3f5851877c1f4774ed718841ba5b6eb63b1657f7b5659e06c3ed464
 - `fixtures/unreconciled_durable_send_blocks_new_intent.json` 3001d7551966c3d6779d34c3bff808fcb7a285fcee81f4bd18728d6d38184b45
 - `fixtures/visible_higher_delta_establishes_gap_despite_watermark.json` a1d34be39d0ad141f2175ee51bf6f4736ff870cb9ad920aa4cf2ab918d129950
-- `grader.py` 4e70934006f227f2038c0af63aab1b1707260f8390e6189c26b9ce327feeef81
+- `grader.py` cd8641d0b454ccfafe930aed625a67c16fb6ba3e4c0d1fa66e065f7683f6ee6f
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m10.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66

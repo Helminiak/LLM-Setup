@@ -19,6 +19,7 @@ Nothing here needs a model, a GPU or the network.
 """
 import argparse
 import hashlib
+import ast
 import json
 import os
 import re
@@ -161,10 +162,27 @@ def main():
     dirty = []
     if re.search(r"^\s*(from|import)\s+reference", grader_src, re.M):
         dirty.append("grader imports reference")
-    if "urllib" in grader_src or "requests" in grader_src or "socket" in grader_src:
-        dirty.append("grader touches the network")
-    if "os.environ" in grader_src:
-        dirty.append("grader reads the environment")
+    # Parse rather than substring-scan: a grader that merely NAMES a forbidden module in a denylist is not
+    # touching the network, and a comment mentioning one is not either. Only real imports and real attribute
+    # access count.
+    try:
+        _gtree = ast.parse(grader_src) if grader_src else None
+    except SyntaxError:
+        _gtree = None
+        dirty.append("grader is not valid python")
+    if _gtree is not None:
+        _net = {"urllib", "requests", "socket", "http", "ftplib", "telnetlib", "smtplib"}
+        for _n in ast.walk(_gtree):
+            if isinstance(_n, ast.Import):
+                for _a in _n.names:
+                    if _a.name.split(".")[0] in _net:
+                        dirty.append("grader imports %s" % _a.name)
+            elif isinstance(_n, ast.ImportFrom):
+                if (_n.module or "").split(".")[0] in _net:
+                    dirty.append("grader imports %s" % _n.module)
+            elif isinstance(_n, ast.Attribute) and isinstance(_n.value, ast.Name):
+                if _n.value.id == "os" and _n.attr in {"environ", "getenv"}:
+                    dirty.append("grader reads the environment via os.%s" % _n.attr)
     res.add("GRADER CLEAN", not dirty, "; ".join(dirty))
 
     if missing or dirty:
