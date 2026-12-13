@@ -1,0 +1,21 @@
+{
+  "id": "ofeb-q28",
+  "category": "complex_execution_reconnect",
+  "prompt": "Reconcile an open position and in-flight orders across a reconnect. Implement reconcile_reconnect(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has initial_position={qty,avg_entry_ticks:[numerator,denominator]}, local_orders (each {order_id,working_qty,state}), records, as_of_time_ns, market_max_age_ns, initial_mark_ticks, and fee_cents_per_contract. Every record has integer event_time_ns and recv_time_ns; process records in listed receive order. The record_kind vocabulary is exactly execution, acknowledgement, venue_snapshot, market, and emergency. An execution has order_id, exec_id, side (BUY or SELL), qty, and price_ticks. An acknowledgement has order_id, exec_id, and ack_type=FILL_ACK; it never changes position, filled quantity, working quantity, fees, or P&L. A venue_snapshot has order_id, state (WORKING, UNKNOWN, CANCELLED, or FILLED), and working_qty; it is the authoritative reconnect answer for that order. UNKNOWN means the venue no longer knows the order: working_qty must be zero and the order must not be treated as working. A market record has mark_ticks. An emergency record has action INHIBIT or RELEASE.\n\nClassify record_kind before any timestamp comparison. Only market records age out: a market record is stale exactly when as_of_time_ns-event_time_ns is greater than market_max_age_ns; stale market records do not change the mark and increment stale_market_ignored. Every execution and emergency record is applied regardless of age. A duplicate execution exec_id is ignored before any state or accounting change; an acknowledgement with the same exec_id is not a second fill. INHIBIT persists until a later RELEASE record; market freshness cannot clear it. A venue snapshot sets that order's state and working quantity; subsequent unique executions reduce WORKING quantity but never make UNKNOWN working.\n\nPosition arithmetic is exact integer arithmetic. BUY adds contracts and SELL removes contracts. Starting avg_entry_ticks is an exact reduced rational pair; [0,1] is required when starting flat. Keep the current average as a reduced [numerator,denominator] pair. Realized and unrealized P&L are integer cents using 1250 cents per outright ES tick per contract; fixtures are chosen so the exact result is integral. Fees are charged once per unique execution. Return exactly: position, filled_qty, working_qty (the sum across order_states), order_states (ascending order_id, each {order_id,state,working_qty}), avg_entry_ticks, realized_pnl_cents, unrealized_pnl_cents, fees_cents, mark_ticks, stale_market_ignored, emergency_state (CLEAR or INHIBITED), safe_to_trade. safe_to_trade is false if emergency_state=INHIBITED or any order state is UNKNOWN, otherwise true.\n\nThe grader calls the function twice in one process on equivalent deep copies. The record labels, states, and output strings are [OWNER] synthetic interface values. This task tests reconciliation policy, not an assertion about an unverified production wire mapping.\n",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown",
+    "emergency_inhibition"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q28/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

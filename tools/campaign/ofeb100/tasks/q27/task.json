@@ -1,0 +1,20 @@
+{
+  "id": "ofeb-q27",
+  "category": "complex_execution_cancel_replace",
+  "prompt": "Reconcile one synthetic cancel/replace order chain against an already-known position. Implement reconcile_cancel_replace(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has initial_position={qty,avg_entry_ticks:[numerator,denominator]}, chain={root_order_id,side (BUY or SELL),initial_qty,initial_price_ticks}, events, mark_ticks, and fee_cents_per_contract. Every event has integer event_time_ns and recv_time_ns; process events in listed receive order, never by event_time_ns. Event kinds are SUBMIT, REPLACE_REQUEST, REPLACE_ACK, FILL, and CANCEL_ACK. SUBMIT has order_id. REPLACE_REQUEST has old_order_id, new_order_id, target_total_qty, and price_ticks; target_total_qty is the desired total contracts for the whole chain, including all fills already received. REPLACE_ACK has old_order_id,new_order_id,venue_remaining_qty; venue_remaining_qty is informational and may be stale because a fill can arrive before the acknowledgement. FILL has order_id, exec_id, side, qty, and price_ticks. CANCEL_ACK has order_id. All order IDs in the chain are known. A FILL is an authoritative execution report even if it arrives after a cancel/replace request or acknowledgement. Count an execution only once by exec_id; an acknowledgement never creates a fill.\n\nThe initial order target is chain.initial_qty. A replacement changes the chain target to target_total_qty and makes new_order_id the active venue order only after REPLACE_ACK; the old order remains part of the same chain. Working quantity is max(0,target_total_qty-unique_filled_qty), never negative and never restored from venue_remaining_qty. A CANCEL_ACK for an old order cannot cancel a newer active replacement. A final CANCEL_ACK for the active order makes working quantity zero and order_status=CANCELLED unless unique_filled_qty >= target_total_qty, in which case order_status=FILLED. Otherwise status is WORKING when working_qty>0 and FILLED when it is zero because the target was filled. Accepted order_status strings, with this precedence, are WORKING, FILLED, CANCELLED.\n\nPosition arithmetic is exact integer arithmetic. BUY adds contracts and SELL removes contracts. Starting avg_entry_ticks is an exact reduced [numerator,denominator] pair; [0,1] is required when starting qty is zero. Keep the open position average as a reduced [numerator,denominator] pair. Realized and unrealized P&L are integer cents, using 1250 cents per outright ES tick per contract; fixtures are chosen so the exact result is integral. Fees are fee_cents_per_contract times each unique fill quantity, charged once. Unrealized P&L uses mark_ticks. Return exactly: order_status, working_qty, filled_qty, position, avg_entry_ticks, realized_pnl_cents, unrealized_pnl_cents, fees_cents. position is signed contracts (BUY positive, SELL negative); filled_qty is the unique quantity in this chain, regardless of whether it exceeds the target.\n\nThe grader calls the function twice in one process on equivalent deep copies; no state may leak between calls. The synthetic event labels and all output strings above are [OWNER] interface values, not claims about a Rithmic wire protocol.\n",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "no_duplicate_execution",
+    "partial_fill_correctness",
+    "position_reconciliation"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q27/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

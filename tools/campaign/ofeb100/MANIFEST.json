@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:28:02-05:00",
+ "updated_at": "2026-12-13T01:34:21-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -441,17 +441,25 @@
   },
   "q27": {
    "domain": "complex execution scenarios",
-   "author": "macbook_air_codex",
-   "state": "DRAFT",
+   "author": "5090fe_codex",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": true,
+   "note": "cancel/replace race against a partial fill: no resurrection of cancelled quantity, fill between request and acknowledgement accounted"
   },
   "q28": {
    "domain": "complex execution scenarios",
-   "author": "macbook_air_codex",
-   "state": "DRAFT",
+   "author": "5090fe_codex",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": true,
+   "note": "reconnect with in-flight orders: acknowledgement after reconnect creates no duplicate fill; an order the venue no longer knows is not assumed working",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown",
+    "emergency_inhibition"
+   ]
   },
   "q29": {
    "domain": "architectural reasoning",

@@ -1,0 +1,14 @@
+{
+  "initial_position": {"qty": -3, "avg_entry_ticks": [201, 1]},
+  "local_orders": [{"order_id":"O4","working_qty":3,"state":"WORKING"}],
+  "as_of_time_ns": 1000,
+  "market_max_age_ns": 100,
+  "initial_mark_ticks": 198,
+  "fee_cents_per_contract": 50,
+  "records": [
+    {"record_kind":"venue_snapshot","event_time_ns":900,"recv_time_ns":10,"order_id":"O4","state":"WORKING","working_qty":3},
+    {"record_kind":"execution","event_time_ns":901,"recv_time_ns":20,"order_id":"O4","exec_id":"x4","side":"BUY","qty":1,"price_ticks":199},
+    {"record_kind":"execution","event_time_ns":902,"recv_time_ns":30,"order_id":"O4","exec_id":"x5","side":"BUY","qty":2,"price_ticks":198},
+    {"record_kind":"market","event_time_ns":950,"recv_time_ns":40,"mark_ticks":198}
+  ]
+}
