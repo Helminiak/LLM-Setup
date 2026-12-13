@@ -1,0 +1,68 @@
+# OFEB-100 continuation
+
+The campaign stopped overnight on 2026-12-12 because nothing outside the conversation was ever
+scheduled to resume it. A session that ends takes its loop with it; the quota reset at 02:08 and
+03:10 passed with no worker to notice. That is a missing mechanism, not a missing instruction, and
+this file records the mechanism that replaces it.
+
+## Scheduler identity
+
+    job       f80d0d6b7c4e
+    name      OFEB-100 campaign watchdog (zero-model)
+    schedule  */5 * * * *
+    mode      no-agent (script stdout delivered directly, no model turn)
+    script    ~/.hermes/profiles/hermes-supervisor/scripts/ofeb100_watchdog.py
+    host      the running Hermes gateway, profile hermes-supervisor
+    workdir   /home/joe/LLM-Setup
+
+A tick costs no model tokens. It reads state, decides, and exits. Tokens are spent only when it
+actually launches a worker, which is the only case where tokens buy anything.
+
+## State
+
+    /home/joe/.local/state/ofeb100/state.json   active workers, quota blocks, last tick, counters
+    /home/joe/.local/state/ofeb100/events.jsonl one line per tick and per transition
+    /home/joe/.local/state/ofeb100/logs/        stdout of every dispatched run
+    /home/joe/.local/state/ofeb100/packets/     the isolated packet each worker was given
+    /home/joe/.local/state/ofeb100/STOP         owner stop flag — no dispatch at all
+    /home/joe/.local/state/ofeb100/PAUSE        owner pause flag — no dispatch, state kept
+
+The owner stops the campaign with `touch …/STOP` and resumes it by removing the file. Nothing else
+can stop it: quota exhaustion, a blocked assignment, a finished stage and a context compression are
+all recorded as states, not as endings.
+
+## What a tick decides
+
+    owner STOP or PAUSE present          no action, state preserved
+    a dispatched run is still alive      leave it alone; a long run is not a failure
+    a run finished                       record it; parse its log for a provider usage limit
+    a host is quota-blocked              skip that host until the stated reset
+    an authorised host is idle and a    prepare an isolated packet, launch one batch, record the
+      batch is pending                   pid and log so the next tick cannot repeat it
+
+Duplicate prevention is by process identity on the process's own host, not by elapsed time and not
+by assumption. Batch selection subtracts both what the manifest already records and what any live
+worker was given, so a tick that runs while a worker is mid-flight cannot hand out the same pair.
+
+## Verified behaviour
+
+    1. idle campaign, no active worker        would dispatch q41/q42 to an idle host
+    2. live worker injected on 5090fe         waiting_workers; next batch advanced to q43/q44
+    3. MacBook Air quota set in the future    excluded from idle hosts
+    4. same quota moved into the past         host becomes idle and eligible again
+    5. STOP flag present                      no action, decision recorded as owner_stop
+    6. real dispatch                          q41/q42 launched, pid alive, packet and log written
+
+Test 4 is the one that failed overnight in the only way that matters: capacity returned and nothing
+was there to use it. The watchdog now treats a quota reset as a timestamp to wait for, not as a
+reason to stop.
+
+## Limits, stated plainly
+
+It dispatches work; it does not accept it. A finished task is recorded as finished with its log, and
+the orchestrator still imports it, runs the canonical validator from the repository, and decides.
+Auto-acceptance would reintroduce exactly the failure this campaign spent a day correcting, where a
+green validator signed off code that opened a short against a breached risk limit.
+
+It runs one batch per host at a time. It does not rebalance a batch between hosts, alter
+`model_reasoning_effort`, or touch the production lanes, the guards or the 48-hour observation.
