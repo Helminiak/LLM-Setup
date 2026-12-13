@@ -1,0 +1,18 @@
+{
+  "id": "ofeb-q31",
+  "category": "defective_trading_hypotheses",
+  "prompt": "Audit whether a stated absorption hypothesis is testable from the quantities in the supplied record. Implement assess_hypothesis(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has hypothesis (exactly \"PASSIVE_LIQUIDITY_ABSORPTION_CAUSES_CONTINUATION\"), required_quantities (a non-empty ordered list), and available_quantities (a list). Quantity strings are exactly AGGRESSOR_EXECUTION_VOLUME, PASSIVE_DISPLAYED_DEPTH, PASSIVE_ORDER_ID, PASSIVE_ORDER_INTENT, ORDER_CANCEL_INTENT, FUTURE_RETURN_TICKS, and COUNTERFACTUAL_RETURN_WITHOUT_ABSORPTION. The required list states what this hypothesis needs; the available list states what this record can actually measure. Do not infer a quantity from a related field: a passive order ID is not passive intent, displayed depth is not cancel intent, and a future return is not a counterfactual return.\n\nFind the first required quantity, in the supplied order, that is absent from available_quantities. If one is absent, the result must abstain and must not silently substitute a proxy. If none is absent, the result is testable. Return exactly these fields: status (ABSTAIN or TESTABLE), missing_quantity (one of the seven quantity strings or NONE), abstention_reason (REQUIRED_QUANTITY_UNOBSERVED or NONE), proxy_policy (always NO_PROXY_SUBSTITUTION), and distinguishing_measurement. For a missing quantity, distinguishing_measurement is exactly CAPTURE_PASSIVE_ORDER_INTENT for PASSIVE_ORDER_INTENT, CAPTURE_ORDER_CANCEL_INTENT for ORDER_CANCEL_INTENT, RECORD_POST_SIGNAL_PRICE_PATH for FUTURE_RETURN_TICKS, RANDOMIZE_OR_MATCH_ABSORPTION_EXPOSURE for COUNTERFACTUAL_RETURN_WITHOUT_ABSORPTION, CAPTURE_PASSIVE_ORDER_IDS for PASSIVE_ORDER_ID, RECORD_AGGRESSOR_EXECUTIONS for AGGRESSOR_EXECUTION_VOLUME, or RECORD_DISPLAYED_DEPTH for PASSIVE_DISPLAYED_DEPTH. When no quantity is missing, distinguishing_measurement is NONE. The abstention fields have precedence over any positive-looking proxy or result. All returned strings and their meanings are enumerated here; return no other fields. The grader calls the function twice for each fixture in one process and grades the second result.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [
+    "failsafe_on_stale_or_unknown"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q31/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

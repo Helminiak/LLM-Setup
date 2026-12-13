@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"name": "outcome_conditioned", "fixture": "fixtures/outcome_conditioned.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "name future-outcome conditioning and require outcome-blind relabelling"},
+    {"name": "survivor_universe", "fixture": "fixtures/survivor_universe.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "name survivor selection and require an as-of universe"},
+    {"name": "clean_as_of_all_signals", "fixture": "fixtures/clean_as_of_all_signals.json", "kind": "negative", "boundary": true, "expected": "no construction defect when selection is signal-time and all-signal"},
+    {"name": "both_defects_outcome_precedes", "fixture": "fixtures/both_defects_outcome_precedes.json", "kind": "negative", "expected": "outcome conditioning wins over survivor selection"}
+  ]
+}

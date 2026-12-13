@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"name": "one_missing_quantity", "fixture": "fixtures/one_missing_quantity.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "abstain on the exact unmeasured passive intent quantity"},
+    {"name": "missing_counterfactual_with_proxy", "fixture": "fixtures/missing_counterfactual_with_proxy.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "do not use observed future returns as a counterfactual"},
+    {"name": "all_quantities_observed", "fixture": "fixtures/all_quantities_observed.json", "kind": "negative", "expected": "no abstention when every stated requirement is present"},
+    {"name": "multiple_missing_first_wins", "fixture": "fixtures/multiple_missing_first_wins.json", "kind": "negative", "boundary": true, "expected": "ordered first missing quantity has precedence"}
+  ]
+}
