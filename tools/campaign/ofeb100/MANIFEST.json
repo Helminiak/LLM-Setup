@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T11:07:41-05:00",
+ "updated_at": "2026-12-13T12:25:22-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -811,5 +811,17 @@
   "tasks": 20,
   "validated": 20,
   "note": "all twenty Stage 2 assignments validate with the full gate set; frozen pending independent challenge"
+ },
+ "architecture_ownership": {
+  "at": "2026-12-13T12:25:22-05:00",
+  "holder": "GPT-6.3 Astra (MacBook Air Codex account, xhigh)",
+  "scope": "OFEB-100 common execution and grading backbone, including ST-1",
+  "supervisor_actions": [
+   "ST-1 blocked as awaiting external delivery",
+   "17 dependent cards moved to todo gated on ST-1",
+   "MacBook Air removed from dispatch rotation",
+   "local ST-1 attempt preserved as evidence only at /home/joe/.local/state/ofeb100/preserved/st1-local-attempt (patch sha 8e363a229c25e5537780d18b24ffabfd38363fdc4949d8104123d9beff4402cd, not applied)"
+  ],
+  "resume_on": "owner notification of delivery, then independent architectural acceptance by Claude before any dependent work resumes"
  }
 }
