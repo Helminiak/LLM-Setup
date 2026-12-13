@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:34:21-05:00",
+ "updated_at": "2026-12-13T01:36:21-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -464,16 +464,20 @@
   "q29": {
    "domain": "architectural reasoning",
    "author": "macbook_air_codex",
-   "state": "DRAFT",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": true,
+   "note": "restart reconciliation against the router's authoritative working orders: partial fills, cancel races, duplicate reports, unverified snapshots",
+   "limitation": "mutants are author-written; independent mutation and challenge remain pending"
   },
   "q30": {
    "domain": "architectural reasoning",
    "author": "macbook_air_codex",
-   "state": "DRAFT",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": true,
+   "note": "risk-gate isolation: an outage blocks new exposure, preserves existing protection, reports the degraded state, and execution reports stay active",
+   "limitation": "mutants are author-written; independent mutation and challenge remain pending"
   },
   "q31": {
    "domain": "defective trading hypotheses",

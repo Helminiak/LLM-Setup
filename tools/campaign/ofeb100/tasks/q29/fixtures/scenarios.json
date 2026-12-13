@@ -1,0 +1,221 @@
+{
+  "verified_cancel_race": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":104},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":600},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0}
+    ]
+  },
+  "duplicate_partial_fill_delivery": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":104},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":600},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":93,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1}
+    ]
+  },
+  "confirmed_flat_empty_no_fill_delivery": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":3,"orders":[]},
+    "local_orders": [],
+    "records": []
+  },
+  "short_fifo_recovery": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":3,"orders":[]},
+    "local_orders": [],
+    "records": [
+      {"kind":"fill","event_time_ns":1,"recv_time_ns":50,"seq":1,"id":1,"side":-1,"qty":2,"price_ticks":101,"leaves":0},
+      {"kind":"fill","event_time_ns":2,"recv_time_ns":51,"seq":2,"id":2,"side":-1,"qty":1,"price_ticks":102,"leaves":0},
+      {"kind":"fill","event_time_ns":3,"recv_time_ns":52,"seq":3,"id":3,"side":1,"qty":1,"price_ticks":98,"leaves":0},
+      {"kind":"market","event_time_ns":91,"recv_time_ns":92,"price_ticks":100}
+    ]
+  },
+  "previous_generation_has_rows": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":6,"complete":1,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":104},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":600},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0}
+    ]
+  },
+  "future_generation_is_unverified": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":8,"complete":1,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":104},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":600},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0}
+    ]
+  },
+  "incomplete_current_generation_no_assumed_cancellation": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":0,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":104},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":600},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0}
+    ]
+  },
+  "authoritative_empty_drops_local": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":3,"orders":[]},
+    "local_orders": [{"id":20,"side":1,"leaves":1}],
+    "records": []
+  },
+  "report_before_snapshot_cut": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":2,"orders":[]},
+    "local_orders": [],
+    "records": [
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":1,"id":55,"side":-1,"qty":1,"price_ticks":100,"leaves":1}
+    ]
+  },
+  "report_on_snapshot_cut": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":2,"orders":[]},
+    "local_orders": [],
+    "records": [
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":2,"id":55,"side":-1,"qty":1,"price_ticks":100,"leaves":1}
+    ]
+  },
+  "report_after_snapshot_cut": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":2,"orders":[]},
+    "local_orders": [],
+    "records": [
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":3,"id":55,"side":-1,"qty":1,"price_ticks":100,"leaves":1}
+    ]
+  },
+  "old_halt_precedes_unknown_with_late_release": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":0,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":104},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":600},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0},
+      {"kind":"halt","event_time_ns":1,"recv_time_ns":100,"seq":6},
+      {"kind":"release","event_time_ns":2,"recv_time_ns":101,"seq":7},
+      {"kind":"market","event_time_ns":91,"recv_time_ns":92,"price_ticks":104}
+    ]
+  },
+  "authoritative_release_recovers_with_stale_mark": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":2,"orders":[{"id":80,"side":-1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":1,"leaves":4}]},
+    "local_orders": [{"id":90,"side":1,"leaves":1},{"id":30,"side":-1,"leaves":2},{"id":20,"side":-1,"leaves":5}],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":60,"seq":1,"id":20,"side":1,"qty":2,"price_ticks":100,"leaves":5},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":65,"seq":2,"id":20,"side":1,"qty":1,"price_ticks":101,"leaves":4},
+      {"kind":"cancel_ack","event_time_ns":30,"recv_time_ns":70,"seq":4,"id":30},
+      {"kind":"fill","event_time_ns":25,"recv_time_ns":90,"seq":3,"id":30,"side":-1,"qty":1,"price_ticks":103,"leaves":1},
+      {"kind":"fill","event_time_ns":98,"recv_time_ns":101,"seq":5,"id":20,"side":1,"qty":4,"price_ticks":50,"leaves":0},
+      {"kind":"release","event_time_ns":2,"recv_time_ns":99,"seq":7},
+      {"kind":"halt","event_time_ns":1,"recv_time_ns":100,"seq":6},
+      {"kind":"market","event_time_ns":89,"recv_time_ns":90,"price_ticks":104}
+    ]
+  },
+  "same_market_timestamp_uses_arrival_ties": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":3,"orders":[]},
+    "local_orders": [],
+    "records": [
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":1,"id":9,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":92,"recv_time_ns":93,"price_ticks":103},
+      {"kind":"market","event_time_ns":92,"recv_time_ns":97,"price_ticks":106},
+      {"kind":"market","event_time_ns":92,"recv_time_ns":97,"price_ticks":105},
+      {"kind":"market","event_time_ns":92,"recv_time_ns":96,"price_ticks":900},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":999}
+    ]
+  },
+  "fifo_reversal_ends_short": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "restart_generation": 7,
+    "fee_cents": 7,
+    "snapshot": {"generation":7,"complete":1,"as_of_seq":3,"orders":[]},
+    "local_orders": [],
+    "records": [
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":1,"id":9,"side":1,"qty":1,"price_ticks":-2,"leaves":0},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":2,"id":10,"side":1,"qty":2,"price_ticks":0,"leaves":0},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":80,"seq":3,"id":11,"side":-1,"qty":4,"price_ticks":1,"leaves":0},
+      {"kind":"market","event_time_ns":90,"recv_time_ns":91,"price_ticks":2}
+    ]
+  }
+}

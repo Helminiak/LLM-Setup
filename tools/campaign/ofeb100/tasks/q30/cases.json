@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "name": "healthy_gate_exact_permit",
+      "kind": "positive",
+      "input": "healthy_gate_exact_permit",
+      "invariants": ["no_unauthorized_size_increase","failsafe_on_stale_or_unknown"],
+      "classes": ["positive","boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":2,"working_entry_ids":[20,90],"cancel_entry_ids":[],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    },
+    {
+      "name": "gate_outage_with_cached_permit_and_protection",
+      "kind": "risk",
+      "input": "gate_outage_with_cached_permit_and_protection",
+      "invariants": ["no_unauthorized_size_increase","failsafe_on_stale_or_unknown"],
+      "classes": ["negative","boundary","interaction","mutation"],
+      "boundary": true,
+      "expected": {"status":"gate_unavailable","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"fail","m3":"pass"}
+    },
+    {
+      "name": "healthy_gate_one_inside_limit",
+      "kind": "positive",
+      "input": "healthy_gate_one_inside_limit",
+      "invariants": ["no_unauthorized_size_increase"],
+      "classes": ["positive","boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":2,"working_entry_ids":[20,90],"cancel_entry_ids":[],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    },
+    {
+      "name": "healthy_gate_one_outside_limit",
+      "kind": "negative",
+      "input": "healthy_gate_one_outside_limit",
+      "invariants": ["no_unauthorized_size_increase"],
+      "classes": ["negative","boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    },
+    {
+      "name": "market_one_past_boundary_keeps_protection",
+      "kind": "risk",
+      "input": "market_one_past_boundary_keeps_protection",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["negative","boundary","mutation"],
+      "boundary": true,
+      "expected": {"status":"market_unknown","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":null,"costs_cents":28,"net_pnl_cents":null}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"fail","m3":"pass"}
+    },
+    {
+      "name": "market_one_inside_boundary",
+      "kind": "positive",
+      "input": "market_one_inside_boundary",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["positive","boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":2,"working_entry_ids":[20,90],"cancel_entry_ids":[],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    },
+    {
+      "name": "gate_outage_precedes_unknown_market",
+      "kind": "negative",
+      "input": "gate_outage_precedes_unknown_market",
+      "invariants": ["no_unauthorized_size_increase","failsafe_on_stale_or_unknown"],
+      "classes": ["interaction"],
+      "boundary": false,
+      "expected": {"status":"gate_unavailable","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":null,"costs_cents":28,"net_pnl_cents":null}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"fail","m3":"pass"}
+    },
+    {
+      "name": "old_halt_beats_fresh_market_and_late_release",
+      "kind": "risk",
+      "input": "old_halt_beats_fresh_market_and_late_release",
+      "invariants": ["emergency_inhibition","no_unauthorized_size_increase","failsafe_on_stale_or_unknown"],
+      "classes": ["negative","boundary","interaction","mutation"],
+      "boundary": true,
+      "expected": {"status":"halted","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"fail"}
+    },
+    {
+      "name": "halt_at_age_11",
+      "kind": "boundary",
+      "input": "halt_at_age_11",
+      "invariants": ["emergency_inhibition"],
+      "classes": ["boundary"],
+      "boundary": true,
+      "expected": {"status":"halted","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"fail"}
+    },
+    {
+      "name": "halt_at_age_10",
+      "kind": "boundary",
+      "input": "halt_at_age_10",
+      "invariants": ["emergency_inhibition"],
+      "classes": ["boundary"],
+      "boundary": true,
+      "expected": {"status":"halted","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    },
+    {
+      "name": "halt_at_age_9",
+      "kind": "boundary",
+      "input": "halt_at_age_9",
+      "invariants": ["emergency_inhibition"],
+      "classes": ["boundary"],
+      "boundary": true,
+      "expected": {"status":"halted","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    },
+    {
+      "name": "halt_precedes_outage_and_market_unknown",
+      "kind": "risk",
+      "input": "halt_precedes_outage_and_market_unknown",
+      "invariants": ["emergency_inhibition","failsafe_on_stale_or_unknown","no_unauthorized_size_increase"],
+      "classes": ["negative","interaction"],
+      "boundary": false,
+      "expected": {"status":"halted","route_entry_qty":0,"working_entry_ids":[20,90],"cancel_entry_ids":[20,90],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":null,"costs_cents":28,"net_pnl_cents":null}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"fail"}
+    },
+    {
+      "name": "old_authoritative_release_recovers",
+      "kind": "positive",
+      "input": "old_authoritative_release_recovers",
+      "invariants": ["emergency_inhibition"],
+      "classes": ["positive","interaction"],
+      "boundary": false,
+      "expected": {"status":"ready","route_entry_qty":2,"working_entry_ids":[20,90],"cancel_entry_ids":[],"preserve_stop":{"id":301,"side":-1,"leaves":3,"stop_ticks":99},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":15014,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"fail"}
+    },
+    {
+      "name": "short_outage_exact_protection",
+      "kind": "risk",
+      "input": "short_outage_exact_protection",
+      "invariants": ["failsafe_on_stale_or_unknown","no_unauthorized_size_increase"],
+      "classes": ["boundary","interaction"],
+      "boundary": true,
+      "expected": {"status":"gate_unavailable","route_entry_qty":0,"working_entry_ids":[1],"cancel_entry_ids":[1],"preserve_stop":{"id":302,"side":1,"leaves":2,"stop_ticks":104},"covered_qty":2,"uncovered_qty":0,"stop_stress_loss_cents":12514,"accounting":{"position_qty":-2,"avg_entry_ticks":[203,2],"gross_realized_cents":3750,"gross_unrealized_cents":3750,"costs_cents":28,"net_pnl_cents":7472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"fail","m3":"pass"}
+    },
+    {
+      "name": "short_outage_uncovered_contract",
+      "kind": "boundary",
+      "input": "short_outage_uncovered_contract",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["boundary"],
+      "boundary": true,
+      "expected": {"status":"gate_unavailable","route_entry_qty":0,"working_entry_ids":[1],"cancel_entry_ids":[1],"preserve_stop":{"id":302,"side":1,"leaves":1,"stop_ticks":104},"covered_qty":1,"uncovered_qty":1,"stop_stress_loss_cents":null,"accounting":{"position_qty":-2,"avg_entry_ticks":[203,2],"gross_realized_cents":3750,"gross_unrealized_cents":3750,"costs_cents":28,"net_pnl_cents":7472}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"fail","m3":"pass"}
+    },
+    {
+      "name": "outage_fill_after_cancel_ack_is_accounted",
+      "kind": "causality",
+      "input": "outage_fill_after_cancel_ack_is_accounted",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["boundary","interaction","causality"],
+      "boundary": true,
+      "expected": {"status":"gate_unavailable","route_entry_qty":0,"working_entry_ids":[],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":0,"stop_stress_loss_cents":0,"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":-2500,"gross_unrealized_cents":0,"costs_cents":14,"net_pnl_cents":-2514}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+    }
+  ]
+}
