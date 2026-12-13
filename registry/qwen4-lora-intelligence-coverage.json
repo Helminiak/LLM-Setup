@@ -1,32 +1,67 @@
 {
-  "date": "2026-12-08",
-  "observed_at": "2026-12-08T13:33:10Z",
-  "baseline": "2026-12-07",
+  "date": "2026-12-13",
+  "observed_at": "2026-12-13T13:43:01Z",
+  "baseline": "2026-12-11 persisted inventory",
   "coverage": {
-    "direct_ui_reported": 83,
-    "direct_ui_pages": 3,
-    "unique_visible": 83,
-    "retained_registry": 86,
-    "previous": 58,
-    "newly_seen": 28,
+    "direct_ui_reported": 150,
+    "direct_ui_pages": 2,
+    "unique_visible": 60,
+    "retained_registry": 105,
+    "previous": 93,
+    "newly_seen": 12,
     "removed_confirmed": 0,
-    "not_seen_in_current_listing": 3,
-    "listing_only": 71,
+    "removals_assessed": false,
+    "listing_only": 84,
     "api": "inaccessible",
     "descendant_traversal": "incomplete",
-    "complete": false
+    "complete": false,
+    "artifact_dedup": "incomplete"
   },
+  "inventory_blob_sha": "7eff834d972b43ea337a9aa7e84663d1398f502f",
   "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
+  "previous_coverage_snapshot": {
+    "date": "2026-12-08",
+    "observed_at": "2026-12-08T13:33:10Z",
+    "baseline": "2026-12-07",
+    "coverage": {
+      "direct_ui_reported": 83,
+      "direct_ui_pages": 3,
+      "unique_visible": 83,
+      "retained_registry": 86,
+      "previous": 58,
+      "newly_seen": 28,
+      "removed_confirmed": 0,
+      "not_seen_in_current_listing": 3,
+      "listing_only": 71,
+      "api": "inaccessible",
+      "descendant_traversal": "incomplete",
+      "complete": false
+    },
+    "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
+    "material_updates": [
+      "Pi-Agent v3 clean local n=24 receipt; prior contaminated comparison withdrawn",
+      "GDN-SAPO v1.1.1 same c15 hash, multiplicity correction weakens evidence",
+      "KVLink local preliminary receipt and follow-up dispatched"
+    ],
+    "sources": [
+      "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+      "https://huggingface.co/AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
+      "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393"
+    ],
+    "next": "Inspect harness-hub cards when accessible; reconcile clean KVLink follow-up, pin hashes, complete descendants and incomplete metadata."
+  },
   "material_updates": [
-    "Pi-Agent v3 clean local n=24 receipt; prior contaminated comparison withdrawn",
-    "GDN-SAPO v1.1.1 same c15 hash, multiplicity correction weakens evidence",
-    "KVLink local preliminary receipt and follow-up dispatched"
+    "Historical 5090FE computational integrity unknown; corrected 122-task scorecard supersedes earlier screening for measured configurations",
+    "Third-party harness-hub seven-adapter GGUF pack discovered; no local qualification",
+    "OFEB-100 owner scope prohibits new speculative runtime work"
   ],
   "sources": [
     "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
-    "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
-    "https://huggingface.co/AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
-    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393"
+    "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B&p=1&sort=trending",
+    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7662717694",
+    "https://github.com/Helminiak/LLM-Setup/issues/25#issuecomment-7655005378",
+    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7667150812"
   ],
-  "next": "Inspect harness-hub cards when accessible; reconcile clean KVLink follow-up, pin hashes, complete descendants and incomplete metadata."
+  "next": "Complete remaining listing pages, verify manifest and hashes, reconcile remaining historical evidence; independent exact-head PR review required."
 }
