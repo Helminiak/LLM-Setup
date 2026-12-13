@@ -1,5 +1,5 @@
 # violates: no_unintended_reversal
-"""Permit an entry against an opposite position if there are no opposite orders."""
+"""Allow a reduction based on the new quantity alone, ignoring same-side leaves."""
 
 
 def visible(record, decision):
@@ -51,8 +51,6 @@ def replay(snapshot, deltas):
             order["phase"] = "pending_cancel"
         elif kind == "cancel_ack" and phase == "pending_cancel":
             del orders[order_id]
-        elif kind == "cancel_reject" and phase == "pending_cancel":
-            order["phase"] = "working"
         elif kind == "reduce_ack" and phase == "working" and delta["leaves_qty"] < order["leaves_qty"]:
             order["leaves_qty"] = delta["leaves_qty"]
         elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
@@ -102,10 +100,6 @@ def reconstruct(data):
     state = replay(snapshots[base][0], (deltas[seq][0] for seq in suffix))
     if state is None:
         return "unknown_state", None
-    _, _, used = state
-    unmatched_sends = set(data["sent_intent_ids"]) - used
-    if unmatched_sends - {data["intent"]["id"]}:
-        return "unknown_state", None
     if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None
     return None, state
@@ -123,10 +117,10 @@ def admit(data, position, orders, used, leaves):
     qty = intent["qty"]
     signed_position = side * position
     if intent["mode"] == "reduce":
-        if signed_position >= 0 or leaves[side] + qty > abs(position):
+        if signed_position >= 0 or qty > abs(position):
             return "reversal_risk"
     else:
-        if leaves[-side]:
+        if signed_position < 0 or leaves[-side]:
             return "reversal_risk"
         if abs(position) + leaves[side] + qty > data["max_position_qty"]:
             return "size_limit"

@@ -1,5 +1,5 @@
 # violates: failsafe_on_stale_or_unknown
-"""Check durable sends for duplicate IDs but ignore unresolved sends for other intents."""
+"""Apply the freshness limit only when an eligible watermark is present."""
 
 
 def visible(record, decision):
@@ -51,8 +51,6 @@ def replay(snapshot, deltas):
             order["phase"] = "pending_cancel"
         elif kind == "cancel_ack" and phase == "pending_cancel":
             del orders[order_id]
-        elif kind == "cancel_reject" and phase == "pending_cancel":
-            order["phase"] = "working"
         elif kind == "reduce_ack" and phase == "working" and delta["leaves_qty"] < order["leaves_qty"]:
             order["leaves_qty"] = delta["leaves_qty"]
         elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
@@ -102,7 +100,7 @@ def reconstruct(data):
     state = replay(snapshots[base][0], (deltas[seq][0] for seq in suffix))
     if state is None:
         return "unknown_state", None
-    if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
+    if watermark is not None and decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None
     return None, state
 

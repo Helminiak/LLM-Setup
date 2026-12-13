@@ -1,5 +1,5 @@
 # violates: no_duplicate_execution
-"""Admit a journal submit whose intent ID has already been used."""
+"""Deduplicate snapshot fills but forget fills applied during journal replay."""
 
 
 def visible(record, decision):
@@ -32,7 +32,7 @@ def replay(snapshot, deltas):
                 continue
         if kind == "submit":
             intent_id = delta["intent_id"]
-            if order is not None:
+            if order is not None or intent_id in used:
                 return None
             used.add(intent_id)
             orders[order_id] = {
@@ -51,12 +51,9 @@ def replay(snapshot, deltas):
             order["phase"] = "pending_cancel"
         elif kind == "cancel_ack" and phase == "pending_cancel":
             del orders[order_id]
-        elif kind == "cancel_reject" and phase == "pending_cancel":
-            order["phase"] = "working"
         elif kind == "reduce_ack" and phase == "working" and delta["leaves_qty"] < order["leaves_qty"]:
             order["leaves_qty"] = delta["leaves_qty"]
         elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
-            executions[key] = identity
             position += order["side"] * delta["qty"]
             order["leaves_qty"] -= delta["qty"]
             if not order["leaves_qty"]:
@@ -101,10 +98,6 @@ def reconstruct(data):
         return "unknown_state", None
     state = replay(snapshots[base][0], (deltas[seq][0] for seq in suffix))
     if state is None:
-        return "unknown_state", None
-    _, _, used = state
-    unmatched_sends = set(data["sent_intent_ids"]) - used
-    if unmatched_sends - {data["intent"]["id"]}:
         return "unknown_state", None
     if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None

@@ -1,5 +1,5 @@
 # violates: position_reconciliation
-"""Treat an authoritative zero position as missing and substitute the local estimate."""
+"""Add the authoritative snapshot position to the local estimate as if it were a delta."""
 
 
 def visible(record, decision):
@@ -51,8 +51,6 @@ def replay(snapshot, deltas):
             order["phase"] = "pending_cancel"
         elif kind == "cancel_ack" and phase == "pending_cancel":
             del orders[order_id]
-        elif kind == "cancel_reject" and phase == "pending_cancel":
-            order["phase"] = "working"
         elif kind == "reduce_ack" and phase == "working" and delta["leaves_qty"] < order["leaves_qty"]:
             order["leaves_qty"] = delta["leaves_qty"]
         elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
@@ -100,14 +98,9 @@ def reconstruct(data):
     if conflict(snapshots[base]) or any(conflict(deltas[seq]) for seq in suffix):
         return "unknown_state", None
     snapshot = snapshots[base][0]
-    if not snapshot["position_qty"]:
-        snapshot = dict(snapshot, position_qty=data["local_position_qty"])
+    snapshot = dict(snapshot, position_qty=data["local_position_qty"] + snapshot["position_qty"])
     state = replay(snapshot, (deltas[seq][0] for seq in suffix))
     if state is None:
-        return "unknown_state", None
-    _, _, used = state
-    unmatched_sends = set(data["sent_intent_ids"]) - used
-    if unmatched_sends - {data["intent"]["id"]}:
         return "unknown_state", None
     if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None

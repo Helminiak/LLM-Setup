@@ -1,5 +1,5 @@
 # violates: partial_fill_correctness
-"""Accept a fill whose quantity exceeds the outstanding leaves."""
+"""Update position on a partial fill but leave the order's reservation unchanged."""
 
 
 def visible(record, decision):
@@ -51,15 +51,12 @@ def replay(snapshot, deltas):
             order["phase"] = "pending_cancel"
         elif kind == "cancel_ack" and phase == "pending_cancel":
             del orders[order_id]
-        elif kind == "cancel_reject" and phase == "pending_cancel":
-            order["phase"] = "working"
         elif kind == "reduce_ack" and phase == "working" and delta["leaves_qty"] < order["leaves_qty"]:
             order["leaves_qty"] = delta["leaves_qty"]
-        elif kind == "fill" and phase in ("working", "pending_cancel"):
+        elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
             executions[key] = identity
             position += order["side"] * delta["qty"]
-            order["leaves_qty"] -= delta["qty"]
-            if not order["leaves_qty"]:
+            if delta["qty"] == order["leaves_qty"]:
                 del orders[order_id]
         else:
             return None
@@ -101,10 +98,6 @@ def reconstruct(data):
         return "unknown_state", None
     state = replay(snapshots[base][0], (deltas[seq][0] for seq in suffix))
     if state is None:
-        return "unknown_state", None
-    _, _, used = state
-    unmatched_sends = set(data["sent_intent_ids"]) - used
-    if unmatched_sends - {data["intent"]["id"]}:
         return "unknown_state", None
     if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None

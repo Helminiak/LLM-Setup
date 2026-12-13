@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T23:09:49-05:00",
+ "updated_at": "2026-12-12T23:24:02-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -154,7 +154,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "REWORKED_PENDING_A7",
+   "state": "A7_REJECTED_GUIDED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -177,12 +177,13 @@
     "alt_pass": "PASS",
     "check_portable": "PASS"
    },
-   "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do."
+   "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do.",
+   "a7": "33 of 47 challenge attempts survived the grader before guided correction"
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "REWORK",
+   "state": "GATES_PASSED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -197,12 +198,19 @@
    "accepted_at": "2026-12-12T21:38:37-05:00",
    "claude_verdict": "REJECT",
    "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
-   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
+   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md",
+   "gates": {
+    "invariant_mutants": "PASS",
+    "class_coverage": "PASS",
+    "alt_pass": "PASS",
+    "check_portable": "PASS"
+   },
+   "gates_at": "2026-12-12T23:24:02-05:00"
   },
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "REWORKED_PENDING_A7",
+   "state": "A7_REJECTED_GUIDED",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -225,12 +233,13 @@
     "alt_pass": "PASS",
     "check_portable": "PASS"
    },
-   "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do."
+   "scope_note": "A4/A5 execution-record requirements do not apply to these two: their interfaces carry no fill, emergency-control or release records. They apply to q19 and q20, which do.",
+   "a7": "27 of 42 challenge attempts survived the grader before guided correction"
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "REWORK",
+   "state": "GATES_PASSED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -247,7 +256,14 @@
    "accepted_at": "2026-12-12T21:38:37-05:00",
    "claude_verdict": "REJECT",
    "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
-   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
+   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md",
+   "gates": {
+    "invariant_mutants": "PASS",
+    "class_coverage": "PASS",
+    "alt_pass": "PASS",
+    "check_portable": "PASS"
+   },
+   "gates_at": "2026-12-12T23:24:02-05:00"
   },
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",
@@ -277,7 +293,7 @@
   "q19": {
    "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",
    "author": "macbook_air_codex",
-   "state": "PROVISIONALLY_ACCEPTED",
+   "state": "GATES_PASSED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:43:02-05:00",
    "invariants": [
@@ -293,12 +309,20 @@
    "note": "verifier bug, not a task defect",
    "independent": "accepted after the verifier corrected its own implementation (q17 aggregate indexing, q19 transition kinds)",
    "verified_at": "2026-12-12T21:10:30-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "gates": {
+    "invariant_mutants": "PASS",
+    "class_coverage": "PASS",
+    "alt_pass": "PASS",
+    "check_portable": "PASS"
+   },
+   "gates_at": "2026-12-12T23:24:02-05:00",
+   "rework_note": "mutants m6-m10 rewritten to violate behaviourally and rejected by output assertions after the sandbox fix exposed them as import failures"
   },
   "q20": {
    "domain": "Flow42/NinjaTrader closed-loop integration",
    "author": "5090fe_codex",
-   "state": "PROVISIONALLY_ACCEPTED",
+   "state": "GATES_PASSED_PENDING_A7",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -314,7 +338,14 @@
    ],
    "independent": "accepted; nine risk invariants exercised",
    "verified_at": "2026-12-12T21:02:40-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "gates": {
+    "invariant_mutants": "PASS",
+    "class_coverage": "PASS",
+    "alt_pass": "PASS",
+    "check_portable": "PASS"
+   },
+   "gates_at": "2026-12-12T23:24:02-05:00"
   },
   "q21": {
    "domain": "quantitative research judgement",
