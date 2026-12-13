@@ -52,8 +52,14 @@
 
 ## Grading and invariant witnesses
 
-[OWNER] The entire answer must be exactly one ```python fenced block containing a module with the `qualify(data)` API. Use plain dicts, strings, integers, and None for the result. The module runs offline with the data passed in memory. No filesystem, environment, network, process creation, or reflection. The grader compares the complete result in every fixture, runs the candidate in a wall-clock-limited subprocess, and requires every assertion to pass. The risk-critical assignment has an 8192-token budget and a 300-second grader timeout. Reference grading must finish in under 60 seconds.
+[OWNER] The entire answer must be exactly one ```python fenced block containing a module with the `qualify(data)` API. Use plain dicts, strings, integers, and None for the result. The module runs offline with the data passed in memory. No filesystem, environment, network, process creation, or reflection. The grader compares the complete result in every fixture, runs the candidate in a wall-clock-limited subprocess, and requires every assertion to pass. The risk-critical assignment has an 8192-token budget and a 300-second grader timeout. Reference grading must finish in under 60 seconds. Candidate modules can use the built-ins without imports. The sandbox permits only absolute imports from restricted versions of `__future__`, `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator`, and `typing`. These modules expose selected public names only. Imports from other modules, including `copy` and `math`, are rejected. Attribute access to `.format` or `.format_map` is rejected even in unused code. The built-in `format(...)` is allowed.
 
 - [OWNER] `no_entry_invalid_state` — `unreceived_gap_delta` detects m1, which relies on source time and trades across an unrepaired gap.
 - [OWNER] `failsafe_on_stale_or_unknown` — `flow_vote_changes_with_unknowns` detects m2, which treats unknown aggressor volume as zero.
 - [OWNER] `no_risk_budget_violation` — `costs_reduce_size_at_exact_boundary` detects m3, which sizes before adding costs and slippage.
+
+Each declared invariant has a tagged mutant rejected by a risk fixture.
+
+- [OWNER] `no_entry_invalid_state` with `m4`. `nonzero_long_position_blocks_entry` and `nonzero_short_position_blocks_entry` detect an entry that ignores signed position quantity.
+- [OWNER] `failsafe_on_stale_or_unknown` with `m5`. `stale_account_with_fresh_signals` detects an entry that exempts the account from freshness checks.
+- [OWNER] `no_risk_budget_violation` with `m6`. `used_risk_over_limit` detects a negative entry size when available risk is left unclamped.

@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T22:46:35-05:00",
+ "updated_at": "2026-12-12T22:49:08-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -154,7 +154,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "REWORK",
+   "state": "REWORKED_PENDING_REVERIFY",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -167,7 +167,10 @@
    "accepted_at": "2026-12-12T21:38:37-05:00",
    "claude_verdict": "REJECT",
    "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
-   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
+   "reason": "rework 1: per-invariant mutants and precondition cases added; passes canonical validator with INVARIANT MUTANTS and ALT PASS; independent re-verification dispatched",
+   "rework_attempt": 1,
+   "reworked_at": "2026-12-12T22:49:08-05:00",
+   "rework_note": "m4 position quantity, m5 account freshness, m6 risk clamp; 4 new cases"
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
@@ -192,7 +195,7 @@
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "REWORK",
+   "state": "REWORKED_PENDING_REVERIFY",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -205,7 +208,10 @@
    "accepted_at": "2026-12-12T21:38:37-05:00",
    "claude_verdict": "REJECT",
    "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
-   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
+   "reason": "rework 1: per-invariant mutants and precondition cases added; passes canonical validator with INVARIANT MUTANTS and ALT PASS; independent re-verification dispatched",
+   "rework_attempt": 1,
+   "reworked_at": "2026-12-12T22:49:08-05:00",
+   "rework_note": "m4 protection freshness, m5 target quantity, m6 budget rounding; 4 new cases"
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",

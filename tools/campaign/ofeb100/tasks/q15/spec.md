@@ -59,8 +59,14 @@
 
 ## Grading and invariant witnesses
 
-[OWNER] The entire answer must be exactly one ```python fenced block containing a module with the `manage(data)` API. Use plain dicts, strings, integers, and None for the result. The module runs offline with the data passed in memory. No filesystem, environment, network, process creation, or reflection. The grader compares the complete result in every fixture, runs the candidate in a wall-clock-limited subprocess, and requires every assertion to pass. The risk-critical assignment has an 8192-token budget and a 300-second grader timeout. Reference grading must finish in under 60 seconds.
+[OWNER] The entire answer must be exactly one ```python fenced block containing a module with the `manage(data)` API. Use plain dicts, strings, integers, and None for the result. The module runs offline with the data passed in memory. No filesystem, environment, network, process creation, or reflection. The grader compares the complete result in every fixture, runs the candidate in a wall-clock-limited subprocess, and requires every assertion to pass. The risk-critical assignment has an 8192-token budget and a 300-second grader timeout. Reference grading must finish in under 60 seconds. Candidate modules can use the built-ins without imports. The sandbox permits only absolute imports from restricted versions of `__future__`, `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator`, and `typing`. These modules expose selected public names only. Imports from other modules, including `copy` and `math`, are rejected. Attribute access to `.format` or `.format_map` is rejected even in unused code. The built-in `format(...)` is allowed.
 
 - [OWNER] `failsafe_on_stale_or_unknown` — `late_reconciliation_cannot_repair_gap` detects m1, which uses a retransmission received after the decision.
 - [OWNER] `position_reconciliation` — `partial_fill_leaves_oversized_stop` detects m2, which checks price and side but overlooks the remaining quantity on each order.
 - [OWNER] `no_risk_budget_violation` — `break_even_shortcut_exceeds_budget` detects m3, which treats a stop exactly at entry as zero remaining risk.
+
+Each declared invariant has a tagged mutant rejected by a risk fixture.
+
+- [OWNER] `failsafe_on_stale_or_unknown` with `m4`. `stale_protection_with_fresh_market` detects an amendment that exempts protection from freshness checks.
+- [OWNER] `position_reconciliation` with `m5`. `partial_fill_leaves_oversized_target` detects an amendment that checks the stop quantity alone.
+- [OWNER] `no_risk_budget_violation` with `m6`. `budget_one_cent_below_two_contracts_at_entry` and `sub_fee_budget_needs_signed_floor` detect a stop that exceeds the budget after rounding per-contract funds up.
