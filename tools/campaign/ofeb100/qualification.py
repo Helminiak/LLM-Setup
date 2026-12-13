@@ -65,9 +65,18 @@ def frozen(tasks=None):
 
 def configuration(spec):
     # A rename, new port or assignment to the other GPU is not a new treatment.
-    operational = {"id", "port", "gpu", "lane", "endpoint", "suite", "variable", "rollback",
-                   "control", "pre_registered_expectation", "repeats", "memory_max"}
-    return digest({k: v for k, v in spec.items() if k not in operational})
+    keys = {"mode", "binary", "model", "ple", "mmproj", "ctx", "cache_k", "cache_v",
+            "batch", "ubatch", "reasoning_effort", "spec_draft_n_max"}
+    treatment = {k: spec[k] for k in keys if k in spec}
+    for group, fields in {
+        "artifacts": ("model", "ple", "mmproj", "binary", "adapter"),
+        "adapter": ("path", "scale"),
+        "sampling": ("model", "temperature", "top_p", "top_k", "min_p", "reasoning_effort",
+                     "reasoning_budget_tokens", "repetition_penalty"),
+    }.items():
+        values = spec.get(group) or {}
+        treatment[group] = {k: values[k] for k in fields if k in values}
+    return digest(treatment)
 
 
 def reserve(root, plan, spec):
