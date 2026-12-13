@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T00:21:19-05:00",
+ "updated_at": "2026-12-13T01:06:01-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -648,5 +648,24 @@
  "sandbox_defect_3": {
   "finding": "the static attribute rule rejected every dunder, so super().__init__() failed, and id() was absent from the allowed builtins though the prompt says built-ins are usable",
   "fix": "protocol dunders allowed, introspection dunders still blocked; id added"
- }
+ },
+ "scope_checkpoints": [
+  {
+   "at": "2026-12-13T01:06:01-05:00",
+   "scope_revision": "github comment 7667150812",
+   "active": [
+    "stage1 correction: q20 oracle quantity, q20 uninhibited spec gap, q14 no_thesis precedence, cross-call purity, __future__ annotations refusal",
+    "stage2 authoring: q21/q22 on MacBook Air, q31/q32 on 5090FE"
+   ],
+   "counts": {
+    "accepted_provisional": 14,
+    "in_correction": 6,
+    "stage2_draft": 20,
+    "blocked": 1
+   },
+   "deferred": "further sandbox hardening, language-surface restriction and validator work \u2014 out of scope per the controlling comment",
+   "next_action": "dispatch stage-1 material-defect corrections to MacBook Air and stage-2 authoring to 5090FE"
+  }
+ ],
+ "scope_revision": "7667150812"
 }
