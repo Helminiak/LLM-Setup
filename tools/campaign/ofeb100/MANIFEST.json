@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:14:27-05:00",
+ "updated_at": "2026-12-13T01:17:13-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -675,6 +675,24 @@
    },
    "deferred": "further sandbox hardening, language-surface restriction and validator work \u2014 out of scope per the controlling comment",
    "next_action": "dispatch stage-1 material-defect corrections to MacBook Air and stage-2 authoring to 5090FE"
+  },
+  {
+   "at": "2026-12-13T01:17:13-05:00",
+   "scope_revision": "github comment 7667150812",
+   "active": [
+    "q23/q24 conflicting market evidence \u2014 MacBook Air",
+    "q25/q26 statistical failure modes \u2014 5090FE"
+   ],
+   "counts": {
+    "stage1_provisional": 14,
+    "stage1_blocked": 2,
+    "stage1_gates_passed_pending_review": 4,
+    "stage2_validated": 2,
+    "stage2_in_authoring": 4
+   },
+   "production": "both lanes 200 on 19297/18999/19097/19098, units active, observation sampling at 2026-12-13T01:17:13-05:00",
+   "in_scope": true,
+   "next_action": "import q23/q24 and q25/q26 when complete, validate, dispatch next domain, then freeze a scoring subset for qualification"
   }
  ],
  "scope_revision": "7667150812"
