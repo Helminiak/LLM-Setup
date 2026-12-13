@@ -77,3 +77,16 @@ minutes have passed since the last read, and appends a receipt to
 whether the fetch succeeded. It costs one API call and no model tokens, and it runs whether or not
 any worker is busy, so a supervisor returning from compression can see when the scope was last
 read rather than assuming it.
+
+## Two defects found by running it, not by reading it
+
+**A silent model change broke a lane.** The architectural session left `~/.codex/config.toml` pointing at
+`gpt-6.3-astra`, which this account cannot use; every 5090FE dispatch between 12:14 and 13:05 failed with
+`model_not_found` while the board showed cards as running. The bridge now pins the model explicitly
+(`-c model=gpt-6.1-sol`, overridable with `OFEB_CODEX_MODEL`), verified with a live dispatch. A lane that reports
+success and produces no work is the same failure this campaign keeps meeting in graders: exit status is not evidence.
+
+**A rejected card was audited forever.** `request-changes` does not remove a card from the review column, so the next
+tick handed the same card back to Claude — the same review, the same subscription, no progress. A DEFECTIVE verdict now
+follows with `reopen-review`, which returns the card to rework. Observed immediately: the queue advanced from q01 to
+q02 instead of repeating q01.
