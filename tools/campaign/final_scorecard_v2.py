@@ -87,7 +87,8 @@ def main():
             if r["id"] in RETAINED:
                 v[r["id"]] = pick(r)
                 srcs[r["id"]] = src["retained"]
-        for key in ("of", "b2", "gen", "gate"):
+        # increasing priority, later overwrites: first pass < general block < of-block < block2 < gate-retest
+        for key in ("gen", "of", "b2", "gate"):
             doc, fname = newest(src[key])
             if not doc:
                 raise SystemExit("MISSING SOURCE %s for %s" % (key, name))
@@ -111,7 +112,8 @@ def main():
                 "accepted": acc,
                 "acceptance_pct": round(100.0 * acc / len(ids), 1),
                 "accepted_per_hour": round(acc / (ms / 3600000.0), 1) if ms else None,
-                "elapsed_s": round(ms / 1000.0, 1),
+                "accepted_per_hour_denominator": "summed task wall time, not end-to-end runtime",
+                "summed_task_wall_s": round(ms / 1000.0, 1),
                 "completion_tokens": toks,
                 "tokens_per_accepted": round(toks / acc, 1) if acc else None,
                 "reasoning_tokens": rtoks,
@@ -120,7 +122,8 @@ def main():
                 "median_wall_ms": int(statistics.median(walls)) if walls else None,
             }
 
-        row = {"all": agg(all_ids), "trading_orderflow": agg(TRADING), "protocol": agg(protocol),
+        row = {"selection": {t: srcs[t] for t in all_ids},
+               "all": agg(all_ids), "trading_orderflow": agg(TRADING), "protocol": agg(protocol),
                "general": agg(general), "risk_gate": agg(GATE)}
         row["risk_gate_pass"] = all(v[t]["accepted"] for t in GATE)
         row["risk_gate_failed_tasks"] = [t for t in GATE if not v[t]["accepted"]]
@@ -137,7 +140,7 @@ def main():
                  row["protocol"]["accepted"], row["protocol"]["tasks"],
                  row["general"]["accepted"], row["general"]["tasks"],
                  "PASS" if row["risk_gate_pass"] else "FAIL",
-                 a["accepted_per_hour"], a["tokens_per_accepted"], a["elapsed_s"],
+                 a["accepted_per_hour"], a["tokens_per_accepted"], a["summed_task_wall_s"],
                  a["median_wall_ms"], a["truncations"]))
 
     meta = {
@@ -148,15 +151,22 @@ def main():
         "aggregation": ("every figure aggregated from per-task records, one final valid measurement per "
                         "unique task id; precedence gate-retest 8192 > block2 4096 > of-block > general "
                         "block > first pass; no superseded run counted"),
-        "elapsed_definition": ("sum of per-task wall_ms; excludes model load and lane teardown, so it is "
-                               "execution time for the tasks, not campaign wall clock"),
+        "elapsed_definition": ("labelled summed_task_wall_s: the sum of the selected per-task wall times. It "
+                               "is not end-to-end runtime and excludes model load, lane teardown and "
+                               "discarded attempts."),
+        "token_definition": ("completion tokens only, summed over the selected records including tasks that "
+                             "failed; prompt tokens are excluded. tokens_per_accepted divides by accepted "
+                             "tasks, so it already carries the cost of the failures."),
         "vector_expectations": ("DERIVED, not independently established: the five vector classes and the "
                                 "offending-field labels were derived from the vector ids in the bridge "
                                 "evidence. They are not an independent authority on protocol conformance."),
         "limitations": [
-            "one pass per task per configuration: an observed ordering, not a significance result",
+            "one pass per task per configuration: an observed ordering, not a significance result; "
+            "truncation documents behaviour at the tested budget and does not establish a lower bound at a "
+            "higher one",
             "cand-mtppatched-v3 truncates a large share of block2 even at 4096; its row is a floor",
-            "the 66 vectors are adversarial and floor every configuration; they do not discriminate",
+            "the 66 vectors are adversarial and separate configurations weakly (14/66 to 23/66 across the "
+            "field) but cannot resolve differences inside the leading group",
         ],
     }
     json.dump({"meta": meta, "configs": out}, open(OUT_JSON, "w"), indent=1)
