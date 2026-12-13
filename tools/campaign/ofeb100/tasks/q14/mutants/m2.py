@@ -1,3 +1,4 @@
+# violates: no_risk_budget_violation
 def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_ticks, min_exit_liquidity_contracts):
     """Defect: never applies book cancellations, overstating remaining exit liquidity."""
     events = [e for e in events if e.get("recv_time_ns", 10**30) <= decision_time_ns and e.get("decision_time_ns", decision_time_ns) <= decision_time_ns]

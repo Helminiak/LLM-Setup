@@ -40,14 +40,14 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
     snap_by_seq = {s.get("snapshot_seq"): s for s in snapshots}
     thesis = None
     lots = []
-    gross_realized = commission = slippage = 0
+    gross_realized = commission = slippage = realized_commission = 0
     partial_exit_count = 0
     fill_ids = set()
     recovered = False
     last_seq = None
 
     def restore(snap):
-        nonlocal thesis, lots, gross_realized, commission, slippage, partial_exit_count, fill_ids, recovered
+        nonlocal thesis, lots, gross_realized, commission, slippage, realized_commission, partial_exit_count, fill_ids, recovered
         if not isinstance(snap.get("session_id"), str) or snap.get("campaign_side") not in ("long", "short"):
             return False
         if not isinstance(snap.get("stop_tick"), int) or not isinstance(snap.get("gross_realized_cents"), int):
@@ -63,7 +63,10 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
         lots = restored_lots
         gross_realized = snap["gross_realized_cents"]
         commission = snap["commission_cents"]
-        slippage = snap["slippage_cents"]
+        slippage = 0
+        realized_commission = commission - sum(q for _, q in restored_lots) * commission_cents_per_contract_side
+        if realized_commission < 0:
+            return False
         partial_exit_count = snap["partial_exit_count"]
         fill_ids = set(snap["fill_ids"])
         sessions.add(snap["session_id"])
@@ -90,7 +93,7 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                 "last_seq": last_seq, "session_count": len(sessions), "campaign_side": thesis["side"],
                 "stop_tick": thesis["stop"], "aggregate_exposure_contracts": qty,
                 "gross_exposure_tick_contracts": exposure, "average_entry_tick_floor": entry_sum // qty if qty else 0,
-                "gross_realized_cents": gross_realized, "net_realized_cents": gross_realized - commission - slippage,
+                "gross_realized_cents": gross_realized, "net_realized_cents": gross_realized - realized_commission - slippage,
                 "unrealized_gross_cents": unreal, "commission_cents": commission, "slippage_cents": slippage,
                 "remaining_position_risk_cents": r, "partial_exit_count": partial_exit_count}
 
@@ -124,7 +127,6 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
             exit_side = "sell" if direction == 1 else "buy"
             qty_now = sum(x[1] for x in lots)
             fee = q * commission_cents_per_contract_side
-            slip = q * slippage_ticks * TICK_CENTS
             if kind in ("entry_fill", "scale_in"):
                 if e["side"] != entry_side:
                     return _short("invalid_transition")
@@ -145,6 +147,7 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                     lp, lq = lots[0]
                     take = min(remaining, lq)
                     gross_realized += direction * (p - lp) * take * TICK_CENTS
+                    realized_commission += take * commission_cents_per_contract_side
                     lq -= take
                     remaining -= take
                     if lq:
@@ -153,7 +156,8 @@ def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, ri
                         lots.pop(0)
                 partial_exit_count += 1
             commission += fee
-            slippage += slip
+            if kind == "partial_exit":
+                realized_commission += fee
             fill_ids.add(e["fill_id"])
         elif kind == "stop_update":
             if thesis is None or not isinstance(e.get("stop_tick"), int):

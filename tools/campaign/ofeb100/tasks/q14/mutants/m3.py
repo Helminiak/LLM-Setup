@@ -1,3 +1,4 @@
+# violates: failsafe_on_stale_or_unknown
 def solve(events, snapshots, decision_time_ns, min_flow_contracts, max_adverse_ticks, min_exit_liquidity_contracts):
     """Defect: uses event time and therefore admits a trade received after the decision horizon."""
     eligible = [e for e in events if e.get("event_time_ns", 10**30) <= decision_time_ns]

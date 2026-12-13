@@ -58,3 +58,29 @@ Every independent check in Stage 1 was a Codex instance solving from the specifi
 assignments passed that. A different model family, reading the grader adversarially and writing mutants designed to
 violate each invariant, found that the gates were open. Agreement between two instances of the same model family was
 never sufficient proof — the programme said so, and this is what it looks like when it matters.
+
+## Addendum — the runner path defect (found in batch 2)
+
+Claude found a defect that would have made the whole suite unusable with a real model:
+
+> "`check.cmd` uses a relative path, but `runner.py` runs it from the per-run work directory. Running q01's command
+> from such a directory fails with 'can't open file'. As written, every model answer to these twelve would be scored
+> as rejected. The validator hides this by building its own absolute path."
+
+Reproduced exactly: the runner invokes the check with `cwd` set to the isolated per-run work directory, so
+`python3 tools/campaign/ofeb100/tasks/q01/grader.py .` resolved to
+`<scratch>/tasks/q01/grader.py` and returned rc=2. Every answer, correct or not, would have been recorded as rejected
+— and the record would have looked like a model failure.
+
+Fixed in two places:
+1. `runner.py` resolves a relative tool path against the repository root before invoking the check, so the candidate
+   artifact stays in the work directory while the grader is found where it lives.
+2. `validate_assignment.py` gained `CHECK PORTABLE`: it runs the check command from a throwaway working directory with
+   the reference solution and fails the assignment if that does not return 0. The validator can no longer certify a
+   task whose check only works from one directory.
+
+Ten tasks carried the alternate relative form (`python3 tasks/qXX/grader.py .`) from the rework workspaces and were
+normalised.
+
+This is the third harness-level defect found by an independent party and the most consequential: the earlier two cost
+individual assignments, this one would have cost the entire measurement.

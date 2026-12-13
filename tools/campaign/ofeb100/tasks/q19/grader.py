@@ -6,6 +6,7 @@ import bisect
 import builtins
 import collections
 import contextlib
+import copy
 import dataclasses
 import enum
 import functools
@@ -32,6 +33,7 @@ EXPORTS = (
     (__future__, "annotations"),
     (bisect, "bisect bisect_left bisect_right insort insort_left insort_right"),
     (collections, "Counter OrderedDict defaultdict deque namedtuple"),
+    (copy, "copy deepcopy"),
     (dataclasses, "dataclass field fields is_dataclass replace"),
     (enum, "Enum IntEnum auto unique"),
     (functools, "cache lru_cache partial reduce total_ordering wraps"),

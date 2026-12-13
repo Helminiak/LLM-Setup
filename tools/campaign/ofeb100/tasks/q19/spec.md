@@ -1,8 +1,10 @@
-# q19 — Rithmic integration boundary and order lifecycle reconciliation
+# q19 — Synthetic order lifecycle and position reconciliation
 
-[OWNER] Implement `reconcile(data)` in Python. Your entire answer must be one ```python fenced block containing the module defining that function. Return a plain dictionary using strings, integers and null (`None`). The grader passes a decoded fixture to the function. Use Python built-ins or public computation helpers from `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator` and `typing`. Use exact integer arithmetic with no file access, network, processes, environment access or interpreter introspection. The decision recommends at most one send. The exercise does not transmit orders.
+[OWNER] Implement `reconcile(data)` in Python. Your entire answer must be one ```python fenced block containing the module defining that function. Return a plain dictionary using strings, integers and null (`None`). The grader passes a decoded fixture to the function. Use Python built-ins, `copy.copy`, `copy.deepcopy`, or public computation helpers from `bisect`, `collections`, `dataclasses`, `enum`, `functools`, `heapq`, `itertools`, `operator` and `typing`. Use exact integer arithmetic with no file access, network, processes, environment access or interpreter introspection. The decision recommends at most one send. The exercise does not transmit orders.
 
-[OWNER] The fixture is a normalized synthetic lifecycle journal at an adapter boundary. Its record names, sequence and epoch meanings, snapshot atomicity and replay identity are exercise requirements. The actual Rithmic wire/API mapping, fill identity and replay behavior across reconnects, cancel/replace races, and snapshot synchronization guarantees require verified bridge evidence before using this policy in production. They are outside the scored synthetic interface. The exercise uses integer contract quantities and does not consume prices or calculate monetary P&L.
+## Synthetic boundary
+
+[OWNER] q19 grades ledger reconstruction and admission against a normalized synthetic journal. Record names, sequence and epoch meanings, snapshot atomicity, replay identity and lifecycle transitions are supplied exercise rules. A passing solution demonstrates conformance to this synthetic contract. Vendor integration assessment needs verified `rithmic-nt8-bridge` evidence for the Rithmic wire/API mapping, acknowledgement and fill ordering, fill identity and replay across reconnects, cancel/replace races, and snapshot synchronization. Those questions are supplied here as context for the boundary. The graded submission is the Python module. The exercise uses integer contract quantities and consumes no prices or monetary P&L.
 
 ## Decision, connection and known sequence
 
@@ -27,10 +29,11 @@
 | `reject` | `order_id` | Remove an order in `pending_ack`. Its intent stays used. |
 | `cancel_request` | `order_id` | `working` becomes `pending_cancel` with the same leaves. |
 | `cancel_ack` | `order_id` | Remove a `pending_cancel` order and release its remaining leaves. |
+| `cancel_reject` | `order_id` | `pending_cancel` becomes `working` with its current leaves. |
 | `reduce_ack` | `order_id, leaves_qty` | A `working` order's leaves become the supplied strictly smaller positive quantity. |
 | `fill` | `exec_id, order_id, qty` | First check the execution ID. If seen with the same order and quantity, skip the fill even if the order no longer exists. If seen with different values, state is unknown. Otherwise require a `working` or `pending_cancel` order, with fill qty at most its leaves. Add side times qty to position, subtract qty from leaves, remember the execution, and remove a fully filled order. |
 
-[OWNER] Every delta other than `submit` and an exact duplicate fill needs an existing order in a permitted phase. An invalid transition requires fresh authoritative evidence before any admission. Used intent IDs in the final state include both the snapshot/replayed IDs and `sent_intent_ids`. The local list is consulted for admission after replay, so a journal `submit` that also appears in the durable local list is valid. A pending cancellation reserves leaves until an actual cancel acknowledgement or fill releases them.
+[OWNER] Every delta other than `submit` and an exact duplicate fill needs an existing order in a permitted phase. For a new execution on a `pending_ack` order, hold with `unknown_state`. This is the synthetic journal's acknowledgement-order rule. Vendor delivery order and any adapter normalization would need separate verification. An invalid transition requires fresh authoritative evidence before any admission. Track journal-used IDs separately from `sent_intent_ids`, and consult the latter after replay. A journal `submit` that also appears in the durable local list is valid. A pending cancellation reserves leaves until a cancel acknowledgement or fill releases them. A rejected cancel preserves the remaining leaves, including any reduction from fills during the pending cancel.
 
 ## Admission, outputs and precedence
 
@@ -41,7 +44,7 @@
 1. `disconnected`: there is no usable current connection.
 2. `missing_snapshot`: no eligible snapshot for the current connection.
 3. `sequence_gap`: required delta coverage is incomplete. This takes precedence over conflicting copies or invalid transitions.
-4. `unknown_state`: a relevant sequence conflicts or a replayed transition is invalid.
+4. `unknown_state`: a relevant sequence conflicts, a replayed transition is invalid, or a durable sent ID other than the requested intent ID is absent from the snapshot and replayed submit IDs. The latter send has unknown order state and quantity. If the requested intent is the sole unmatched sent ID, the duplicate gate still blocks it at step 7 when reached.
 5. `stale_state`: the watermark is absent, ineligible or older than the age limit.
 6. `pending_ack`: an outstanding submission still awaits acknowledgement, so admission is inhibited even if its size is known.
 7. `duplicate_intent`: the new intent ID is used or recorded as sent.

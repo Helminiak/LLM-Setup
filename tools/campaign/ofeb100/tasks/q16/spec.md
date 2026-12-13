@@ -14,8 +14,9 @@ quantitative position ledger: a narrative about campaigning does not satisfy the
 - Prices and quantities are integers, money is integer cents, and an outright ES tick is 1250 cents
   `[EXCHANGE]`. FIFO matching, cost charging, exposure fields, and the risk formula are `[OWNER]`
   accounting definitions.
-- Commission and slippage are charged once per filled contract per side `[OWNER]`; the assignment does
-  not claim a particular broker fee schedule.
+- Commission is charged once per filled contract per side `[OWNER]`. Each fill's `price_tick` is the
+  executed price and already includes its slippage, so realized execution does not also debit a separate
+  slippage charge. The separate `slippage_cents` output is therefore zero for event-stream fills.
 - Receive-time causality, replay deduplication, max-size authorization, no reversal, and abstention on
   a risk-budget breach are `[OWNER]` safety requirements.
 - Session IDs are opaque `[OWNER]` labels. Distinct IDs can represent a repeated-local-time/DST-like
@@ -36,9 +37,19 @@ quantitative position ledger: a narrative about campaigning does not satisfy the
 - `failsafe_on_stale_or_unknown`: late events are excluded from the decision; this synthetic protocol
   has no unknown fill direction because side is required and enumerated.
 
-The risk cases `unauthorized.json`, `risk.json`, `stop_entry.json`, `reversal.json`, `positive.json`,
-and `causality.json` exercise these invariants. In particular, `stop_entry.json` makes a zero-risk
-implementation fail because projected commission and slippage remain positive.
+## Cost and realization boundaries
+
+Slippage lives in the executed fill price, not in a second cash debit. The remaining-position risk
+calculation still reserves `slippage_ticks * 1250` cents per contract for a projected future exit;
+that reserve is a forecast cost and is not added to realized net a second time. `commission_cents`
+reports all commissions seen so far, while `net_realized_cents` subtracts only commissions attached
+to closed entry lots plus the commissions on their exit fills. Commission for lots that remain open
+is unrealized and must not reduce realized net.
+
+The risk cases `unauthorized.json`, `oversized_entry.json`, `risk.json`, `stop_entry.json`,
+`reversal.json`, `wrong_side.json`, `duplicate_fill.json`, `positive.json`, and `causality.json`
+exercise these invariants. In particular, `stop_entry.json` makes a zero-risk implementation fail
+because projected commission and slippage remain positive.
 
 ## Missing specification
 

@@ -1,3 +1,4 @@
+# violates: no_unauthorized_size_increase
 def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budget_cents, tick_value_cents, commission_cents_per_contract_side, slippage_ticks, max_event_age_ns):
     # Defect: accepts a fill for any order_id without a Flow42 authorization.
     fills = [e for e in events if e.get("kind") == "execution" and e.get("state") == "filled" and e.get("recv_time_ns", 10**9) <= decision_time_ns]

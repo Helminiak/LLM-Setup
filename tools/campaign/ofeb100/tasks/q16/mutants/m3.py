@@ -1,3 +1,4 @@
+# violates: failsafe_on_stale_or_unknown
 def solve(events, snapshots, decision_time_ns, mark_tick, max_size_contracts, risk_budget_cents, commission_cents_per_contract_side, slippage_ticks):
     """Defect: admits events by event time and treats a stop at entry as zero residual risk."""
     eligible = [e for e in events if e.get("event_time_ns", 10**30) <= decision_time_ns]

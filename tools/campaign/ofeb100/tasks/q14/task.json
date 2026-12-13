@@ -5,11 +5,18 @@
   "max_tokens": 8192,
   "seed": 0,
   "risk_critical": true,
-  "invariants": ["no_entry_invalid_state", "no_risk_budget_violation", "no_duplicate_execution", "failsafe_on_stale_or_unknown"],
+  "invariants": [
+    "no_entry_invalid_state",
+    "no_risk_budget_violation",
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+  ],
   "causality_probe": true,
   "check": {
-    "cmd": "python3 tasks/q14/grader.py .",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q14/grader.py .",
     "timeout": 300,
-    "write": {"path": "model_output.txt"}
+    "write": {
+      "path": "model_output.txt"
+    }
   }
 }

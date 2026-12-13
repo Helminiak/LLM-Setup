@@ -271,6 +271,33 @@ def report(res, adir, tid, task, args):
                 ("invariants needing >=2 cases including a boundary case: %s" % thin) if thin
                 else "every invariant has multiple cases including a boundary case")
 
+    # the check command must work from a foreign working directory, the way the runner invokes it
+    _chk = task.get("check") or {}
+    if _chk.get("cmd"):
+        import tempfile as _tf, shutil as _sh
+        _wd = _tf.mkdtemp()
+        try:
+            _ref = open(os.path.join(adir, "reference.py")).read()
+            open(os.path.join(_wd, "model_output.txt"), "w").write("```python\n" + _ref.rstrip() + "\n```\n")
+            _cmd = _chk["cmd"]
+            _root = os.path.abspath(__file__)
+            while not os.path.isdir(os.path.join(_root, ".git")) and _root != "/":
+                _root = os.path.dirname(_root)
+            _parts = _cmd.split()
+            for _i, _p in enumerate(_parts):
+                if (_p.startswith("tools/") or _p.startswith("./tools/")) and not os.path.isabs(_p):
+                    _parts[_i] = os.path.join(_root, _p.lstrip("./"))
+            _r = subprocess.run(" ".join(_parts), shell=True, cwd=_wd, capture_output=True, text=True, timeout=300)
+            res.add("CHECK PORTABLE", _r.returncode == 0,
+                    "check command returns %d from a foreign cwd%s" % (
+                        _r.returncode, "" if _r.returncode == 0 else
+                        " — a relative tool path resolves against the work directory and every answer is rejected: "
+                        + (''.join(_r.stderr.splitlines()[:1])[:120])))
+        except Exception as _e:
+            res.add("CHECK PORTABLE", False, "could not run the check from a foreign cwd: %s" % _e)
+        finally:
+            _sh.rmtree(_wd, ignore_errors=True)
+
     res.add("VALIDATED", res.ok)
     if args.json:
         print(json.dumps({"task": tid, "ok": res.ok,

@@ -308,7 +308,23 @@ def run_task(port, task, sampling, workdir=None):
         if "write" in chk:
             with open(os.path.join(wd, chk["write"]["path"]), "w") as f:
                 f.write(text)
-        p = subprocess.run(chk["cmd"], shell=True, cwd=wd, capture_output=True, text=True,
+        cmd = chk["cmd"]
+        # The candidate artifact lives in the per-run work directory; the grader does not. A check
+        # command that names a relative tool path must resolve against the repository root, or it
+        # fails with "can't open file" and every answer is recorded as rejected. That failure mode
+        # is indistinguishable from a model failure, so it is resolved here rather than left to
+        # whoever wrote the task spec.
+        root = os.environ.get("CAMPAIGN_ROOT")
+        if not root:
+            root = os.path.dirname(os.path.abspath(__file__))
+            while not os.path.isdir(os.path.join(root, ".git")) and root != "/":
+                root = os.path.dirname(root)
+        parts = cmd.split()
+        for i, part in enumerate(parts):
+            if (part.startswith("tools/") or part.startswith("./tools/")) and not os.path.isabs(part):
+                parts[i] = os.path.join(root, part.lstrip("./"))
+        cmd = " ".join(parts)
+        p = subprocess.run(cmd, shell=True, cwd=wd, capture_output=True, text=True,
                            timeout=chk.get("timeout", 300))
         out["check_rc"] = p.returncode
         out["check_tail"] = (p.stdout + p.stderr).strip().splitlines()[-3:]

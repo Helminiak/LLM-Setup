@@ -1,3 +1,4 @@
+# violates: no_risk_budget_violation
 def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budget_cents, tick_value_cents, commission_cents_per_contract_side, slippage_ticks, max_event_age_ns):
     # Defect: reports success after a stop update even when residual stop risk exceeds the budget.
     sig = next((e for e in events if e.get("kind") == "signal"), None)

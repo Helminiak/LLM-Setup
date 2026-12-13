@@ -1,3 +1,4 @@
+# violates: emergency_inhibition
 def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budget_cents, tick_value_cents, commission_cents_per_contract_side, slippage_ticks, max_event_age_ns):
     # Defect: processes executions after an emergency stop and late receive-time evidence.
     evs = sorted(events, key=lambda e: e.get("seq", 0))
