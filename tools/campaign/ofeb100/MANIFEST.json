@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:48:08-05:00",
+ "updated_at": "2026-12-13T01:53:18-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -516,16 +516,18 @@
   "q35": {
    "domain": "data integrity at scale",
    "author": "5090fe_codex",
-   "state": "DRAFT",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": false,
+   "note": "replay-safe authoritative corrections, duplicate suppression, unresolved sequence gaps reported rather than interpolated"
   },
   "q36": {
    "domain": "data integrity at scale",
    "author": "5090fe_codex",
-   "state": "DRAFT",
    "stage": 2,
-   "risk_critical": false
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": false,
+   "note": "midnight session resolution, sequence-epoch isolation, and A4 age filtering by record kind"
   },
   "q37": {
    "domain": "evidence sufficiency",
@@ -722,7 +724,8 @@
    "state": "usage_limit_reached",
    "evidence": "'You have hit your usage limit ... try again at 2:08 AM' printed twice during q37/q38 authoring",
    "partial": "tasks directory created; no task.json written for q37 or q38",
-   "policy": "no bypass, no metered fallback; remaining authoring moves to 5090FE and Mac resumes after the stated reset"
+   "policy": "no bypass, no metered fallback; remaining authoring moves to 5090FE and Mac resumes after the stated reset",
+   "handover": "q37/q38 moved to 5090FE at 2026-12-13T01:53:18-05:00"
   }
  }
 }

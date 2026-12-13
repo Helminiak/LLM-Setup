@@ -1,0 +1,19 @@
+{
+  "id": "ofeb-q35",
+  "category": "data_integrity_at_scale",
+  "prompt": "Reconcile a synthetic feed that can arrive out of sequence, replay duplicate packets, and carry an authoritative correction for an existing identity. Implement reconcile_feed(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has start_sequence (positive integer) and records (a list). Each record has event_id, sequence, identity, revision, value, kind, authoritative, event_time_ns, and recv_time_ns; all numeric fields are integers. kind is exactly OBSERVATION or CORRECTION. An OBSERVATION is a first-seen value. A CORRECTION is eligible to replace an earlier value only when authoritative is true and its revision is greater than the currently retained revision. event_id identifies a feed packet: a repeated event_id is a replayed duplicate and must not be applied a second time. The input order is delivery order; sequence is a per-feed integer sequence and may be out of order.\n\nReconcile records in delivery order, deduplicating by event_id. Retain at most one value per identity: a higher revision wins; an authoritative correction wins over the prior lower revision. The final list must be sorted by ascending identity and contain [identity, revision, value]. Do not synthesize a value for a missing sequence. Inspect every sequence from start_sequence through the greatest sequence present, inclusive; gap_sequences is the ascending list of absent integers. gap_status is exactly NO_GAP when that list is empty, otherwise UNRESOLVED_GAP. Return exactly these fields: final, duplicate_count, corrections_applied, gap_sequences, gap_status. corrections_applied counts final identities whose retained record is an authoritative CORRECTION, so replaying the same correction counts once. All output strings are enumerated: gap_status is only NO_GAP or UNRESOLVED_GAP. The integer event_time_ns and recv_time_ns fields are carried for fixture provenance and do not change the result. The grader calls the function twice for each fixture in one process and grades the second result.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q35/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ofeb-q36",
+  "category": "data_integrity_at_scale",
+  "prompt": "Resolve records around a session boundary where trading_date, session_date, and sequence restart can disagree. Implement reconcile_session(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has now_ns, market_max_age_ns, sessions, and records. All numeric fields are integers. Each session has session_id, trading_date, session_date, start_ns, and end_ns; intervals are half-open [start_ns,end_ns), non-overlapping, and together define the owner calendar map. A record has record_id, event_time_ns, recv_time_ns, declared_trading_date, declared_session_date, sequence_epoch, sequence, and kind. kind is exactly MARKET_OBSERVATION, EXECUTION_REPORT, EMERGENCY_CONTROL, or EMERGENCY_RELEASE. Resolve a record to the unique session whose time interval contains event_time_ns, and return resolved as [record_id, session_id, trading_date, session_date], sorted by record_id; the record's declared dates are untrusted labels. Records outside all intervals go in unresolved_record_ids and do not create an epoch group.\n\nClassify kind before applying age. A MARKET_OBSERVATION is stale only when now_ns - event_time_ns is strictly greater than market_max_age_ns; stale market IDs go in stale_market_record_ids. EXECUTION_REPORT, EMERGENCY_CONTROL, and EMERGENCY_RELEASE are always applied regardless of age; their IDs go in applied_record_ids. A market observation at exactly the maximum age is applied. Process emergency controls and releases by ascending (recv_time_ns, record_id): EMERGENCY_CONTROL activates the inhibit, and EMERGENCY_RELEASE clears it; report the final boolean emergency_active. Age filtering must never discard an execution or emergency event. Group every resolved record by [session_id, sequence_epoch], never by session alone or by date alone; epochs is sorted by session_id then sequence_epoch and each row is [session_id, sequence_epoch, minimum_sequence, maximum_sequence, record_count]. Return exactly these fields: resolved, unresolved_record_ids, applied_record_ids, stale_market_record_ids, epochs, emergency_active. The grader calls the function twice for each fixture in one process and grades the second result.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": true,
+  "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation",
+    "emergency_inhibition"
+  ],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q36/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}
