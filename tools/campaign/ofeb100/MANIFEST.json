@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:15:53-05:00",
+ "updated_at": "2026-12-12T20:24:49-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -74,8 +74,10 @@
   "q06": {
    "domain": "liquidity sweeps vs cancellations and ordinary execution",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T19:49:13-05:00"
+   "state": "REJECTED",
+   "validated_at": "2026-12-12T19:49:13-05:00",
+   "reason": "status semantics undefined for the mixed sweep+cancel case: expected status 'complete' while the prompt defines 'status abstain' for abstention",
+   "verified_at": "2026-12-12T20:24:49-05:00"
   },
   "q07": {
    "domain": "price/delta divergence under changing auction",
@@ -86,8 +88,10 @@
   "q08": {
    "domain": "aggressor classification and bias",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
-   "validated_at": "2026-12-12T19:49:13-05:00"
+   "state": "REJECTED",
+   "validated_at": "2026-12-12T19:49:13-05:00",
+   "reason": "grader asserts success reason 'complete_classification' which the prompt never enumerates; status precedence complete vs recovered also undefined",
+   "verified_at": "2026-12-12T20:24:49-05:00"
   },
   "q09": {
    "domain": "quantity-weighted volume profile, VPOC, HVN/LVN, value area",

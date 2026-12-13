@@ -115,6 +115,12 @@ the prompt, and the grader must either accept exactly those or accept a document
 verification is what catches this: an independently derived correct solution that returns a semantically
 identical but differently named string is a specification defect, not a wrong answer.
 
+The failure mode to avoid is enumerating strings only for failure paths. Before reporting an assignment
+complete, list every field whose value is a string and, for that field, every value the grader will accept
+on every path — success, recovery, abstention and rejection — and state what each value means when two of
+them could both apply. A field called `status` that can hold `complete`, `recovered` and `abstain` needs its
+precedence stated, not merely its vocabulary listed.
+
 ## Risk-critical assignments
 
 Q13, Q14, Q15, Q16, Q19, Q20 are risk-critical. Each must carry `"risk_critical": true` and an `invariants`
