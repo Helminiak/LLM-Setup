@@ -1,0 +1,21 @@
+{
+ "suite": "qual-expanded-v4.jsonl",
+ "suite_sha256": "4c0340593b04ca7686620c896a98c6a363915f4cb1e6da1796de7ca7745ebdad",
+ "tasks": 122,
+ "order_flow": 82,
+ "general": 40,
+ "graders_sha256": "bf6fea43cc553f7705a1845fbb4775936095e998a7931e6a6cdc411b799ff92e",
+ "grader_files": 28,
+ "block2_tasks": 69,
+ "max_tokens_values": [
+  1024,
+  2048,
+  4096,
+  8000,
+  8192,
+  16384,
+  49152
+ ],
+ "supersedes": "v3 (d02c9893) \u2014 2048 still truncated stock/prod-gsq reasoning on 21-27 of 66 vectors. Every NEW task now carries 4096; the 14 reused tasks keep the budgets their own suites specify (1024-49152), identical for every configuration since they are measured once and retained.",
+ "frozen_at": "2026-12-12T17:30:00-05:00"
+}

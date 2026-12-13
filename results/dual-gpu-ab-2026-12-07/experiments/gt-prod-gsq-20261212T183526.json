@@ -1,0 +1,142 @@
+{
+ "summary": {
+  "arm": "gt-prod-gsq",
+  "requests": 5,
+  "decided_attempts": 5,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 5,
+  "attempted_acceptance": 5,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 299.42,
+  "truncations": 0,
+  "median_wall_ms": 11211,
+  "completion_tokens": 14314,
+  "reasoning_tokens": 10980,
+  "reasoning_per_accepted": 2196.0,
+  "tokens_per_accepted": 2862.8
+ },
+ "rows": [
+  {
+   "id": "g07",
+   "wall_ms": 1117,
+   "ttft_ms": 78.882,
+   "decode_tps": 246.09275611373653,
+   "prefill_tps": 760.6298014756217,
+   "completion_tokens": 237,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 156,
+   "reasoning_chars": 625,
+   "finish_reason": "stop",
+   "text_sha256": "a44ad5af3c221395",
+   "chars": 378,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-gsq/g07/rep0",
+   "ok": true
+  },
+  {
+   "id": "g08",
+   "wall_ms": 27981,
+   "ttft_ms": 68.624,
+   "decode_tps": 259.36323135752383,
+   "prefill_tps": 874.3296805782235,
+   "completion_tokens": 7235,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 5613,
+   "reasoning_chars": 22451,
+   "finish_reason": "stop",
+   "text_sha256": "84a130cec64e73eb",
+   "chars": 5415,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-gsq/g08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of08",
+   "wall_ms": 11211,
+   "ttft_ms": 107.724,
+   "decode_tps": 238.25787284632221,
+   "prefill_tps": 1643.0878912777098,
+   "completion_tokens": 2646,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1848,
+   "reasoning_chars": 7392,
+   "finish_reason": "stop",
+   "text_sha256": "b6497135e9822089",
+   "chars": 2000,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-gsq/of08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of09",
+   "wall_ms": 5355,
+   "ttft_ms": 104.319,
+   "decode_tps": 231.7734348535485,
+   "prefill_tps": 2003.4701252887776,
+   "completion_tokens": 1210,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 917,
+   "reasoning_chars": 3667,
+   "finish_reason": "stop",
+   "text_sha256": "7d0dcf1d9f7aa9a9",
+   "chars": 1406,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-gsq/of09/rep0",
+   "ok": true
+  },
+  {
+   "id": "of11",
+   "wall_ms": 14343,
+   "ttft_ms": 126.329,
+   "decode_tps": 210.52389559058582,
+   "prefill_tps": 1551.5044051642933,
+   "completion_tokens": 2986,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2446,
+   "reasoning_chars": 9785,
+   "finish_reason": "stop",
+   "text_sha256": "10a356ebacd450a8",
+   "chars": 2709,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-prod-gsq/of11/rep0",
+   "ok": true
+  }
+ ],
+ "endpoint": "127.0.0.1:18999",
+ "arm": "gt-prod-gsq",
+ "spec": {
+  "id": "gt-prod-gsq",
+  "endpoint": "127.0.0.1:18999",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/gate-retest-8192.jsonl",
+  "sampling": {},
+  "reasoning_effort": "xhigh",
+  "variable": "risk-gate retest at 8192 so the gate is evaluated under one budget for every configuration"
+ }
+}

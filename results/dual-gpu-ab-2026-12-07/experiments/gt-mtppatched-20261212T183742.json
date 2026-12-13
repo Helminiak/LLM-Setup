@@ -1,0 +1,226 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "xhigh",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/gate-retest-8192.jsonl",
+  "repeats": 1,
+  "artifacts": {
+   "model": "4177fa7433d4f4d9",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 0,
+  "port": 18997,
+  "adapter": {
+   "path": "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+   "scale": 1.0
+  },
+  "id": "gt-mtppatched",
+  "lane": "gpu1",
+  "variable": "risk-gate retest at 8192 so the gate is evaluated under one budget for every configuration",
+  "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+  "pre_registered_expectation": "highest acceptance on the old corpus, lowest throughput.",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "summary": {
+  "arm": "gt-mtppatched",
+  "requests": 5,
+  "decided_attempts": 5,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 5,
+  "attempted_acceptance": 5,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 368.7,
+  "truncations": 0,
+  "median_wall_ms": 5638,
+  "completion_tokens": 6317,
+  "reasoning_tokens": 4409,
+  "reasoning_per_accepted": 881.8,
+  "tokens_per_accepted": 1263.4,
+  "distinct_completions": 5,
+  "spec": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "model": "/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+   "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "alias": "exp-local",
+   "ctx": 262144,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "spec_draft_n_max": 2,
+   "reasoning_effort": "xhigh",
+   "memory_max": "16G",
+   "suite": "/home/joe/LLM-Setup/tools/campaign/suites/gate-retest-8192.jsonl",
+   "repeats": 1,
+   "artifacts": {
+    "model": "4177fa7433d4f4d9",
+    "ple": "7acac59cc1bc60d7",
+    "mmproj": "93d26db1c905ea7f"
+   },
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "mode": "server",
+   "gpu": 0,
+   "port": 18997,
+   "adapter": {
+    "path": "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+    "scale": 1.0
+   },
+   "id": "gt-mtppatched",
+   "lane": "gpu1",
+   "variable": "risk-gate retest at 8192 so the gate is evaluated under one budget for every configuration",
+   "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+   "pre_registered_expectation": "highest acceptance on the old corpus, lowest throughput.",
+   "rollback": {
+    "baseline": "BASE-GSQ-001",
+    "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+    "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+   }
+  },
+  "repeats": 1,
+  "unit": "exp-gt-mtppatched-18997",
+  "finished_at": "2026-12-12T18:37:42-0500"
+ },
+ "rows": [
+  {
+   "id": "g07",
+   "wall_ms": 1986,
+   "ttft_ms": 579.574,
+   "decode_tps": 160.84630779435588,
+   "prefill_tps": 127.67998564462864,
+   "completion_tokens": 227,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 95,
+   "reasoning_chars": 380,
+   "finish_reason": "stop",
+   "text_sha256": "6129389be3b282de",
+   "chars": 561,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-mtppatched/g07/rep0",
+   "ok": true
+  },
+  {
+   "id": "g08",
+   "wall_ms": 7083,
+   "ttft_ms": 81.254,
+   "decode_tps": 177.9810901893043,
+   "prefill_tps": 738.4251852216506,
+   "completion_tokens": 1244,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 878,
+   "reasoning_chars": 3512,
+   "finish_reason": "stop",
+   "text_sha256": "ae2363b86a8c65fe",
+   "chars": 1666,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-mtppatched/g08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of08",
+   "wall_ms": 18029,
+   "ttft_ms": 123.127,
+   "decode_tps": 170.8256140646646,
+   "prefill_tps": 1437.540100871458,
+   "completion_tokens": 3055,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 2197,
+   "reasoning_chars": 8789,
+   "finish_reason": "stop",
+   "text_sha256": "11b80249e7504bbf",
+   "chars": 2110,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-mtppatched/of08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of09",
+   "wall_ms": 5638,
+   "ttft_ms": 118.031,
+   "decode_tps": 186.49260690022646,
+   "prefill_tps": 1770.7212511967195,
+   "completion_tokens": 1023,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 736,
+   "reasoning_chars": 2942,
+   "finish_reason": "stop",
+   "text_sha256": "dc63b7ce846800e0",
+   "chars": 743,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-mtppatched/of09/rep0",
+   "ok": true
+  },
+  {
+   "id": "of11",
+   "wall_ms": 3926,
+   "ttft_ms": 112.878,
+   "decode_tps": 202.66658493064284,
+   "prefill_tps": 1736.3879586810538,
+   "completion_tokens": 768,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 503,
+   "reasoning_chars": 2013,
+   "finish_reason": "stop",
+   "text_sha256": "391e7522e7804deb",
+   "chars": 1160,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/gt-mtppatched/of11/rep0",
+   "ok": true
+  }
+ ]
+}

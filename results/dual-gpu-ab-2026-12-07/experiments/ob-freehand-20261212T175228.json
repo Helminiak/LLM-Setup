@@ -1,0 +1,402 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "high",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-fixed-ofblock.jsonl",
+  "repeats": 1,
+  "artifacts": {
+   "model": "9ac1d6d207656af4",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 1,
+  "port": 18999,
+  "adapter": {
+   "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+   "scale": 1.0
+  },
+  "id": "ob-freehand",
+  "lane": "gpu0",
+  "variable": "order-flow authored block (of01-of13) at 4096 for a configuration that has no complete of-block run yet",
+  "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+  "pre_registered_expectation": "equal acceptance, 29% slower than fused on the old corpus.",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "summary": {
+  "arm": "ob-freehand",
+  "requests": 13,
+  "decided_attempts": 13,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 13,
+  "attempted_acceptance": 13,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 705.49,
+  "truncations": 0,
+  "median_wall_ms": 3807,
+  "completion_tokens": 10220,
+  "reasoning_tokens": 6810,
+  "reasoning_per_accepted": 523.8,
+  "tokens_per_accepted": 786.2,
+  "distinct_completions": 13,
+  "spec": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+   "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "alias": "exp-local",
+   "ctx": 262144,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "spec_draft_n_max": 2,
+   "reasoning_effort": "high",
+   "memory_max": "16G",
+   "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-fixed-ofblock.jsonl",
+   "repeats": 1,
+   "artifacts": {
+    "model": "9ac1d6d207656af4",
+    "ple": "7acac59cc1bc60d7",
+    "mmproj": "93d26db1c905ea7f"
+   },
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "mode": "server",
+   "gpu": 1,
+   "port": 18999,
+   "adapter": {
+    "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+    "scale": 1.0
+   },
+   "id": "ob-freehand",
+   "lane": "gpu0",
+   "variable": "order-flow authored block (of01-of13) at 4096 for a configuration that has no complete of-block run yet",
+   "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+   "pre_registered_expectation": "equal acceptance, 29% slower than fused on the old corpus.",
+   "rollback": {
+    "baseline": "BASE-GSQ-001",
+    "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+    "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+   }
+  },
+  "repeats": 1,
+  "unit": "exp-ob-freehand-18999",
+  "finished_at": "2026-12-12T17:52:28-0500"
+ },
+ "rows": [
+  {
+   "id": "of01",
+   "wall_ms": 5208,
+   "ttft_ms": 329.643,
+   "decode_tps": 199.08564127104805,
+   "prefill_tps": 897.9411059843528,
+   "completion_tokens": 972,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 477,
+   "reasoning_chars": 1908,
+   "finish_reason": "stop",
+   "text_sha256": "9cc9c2034322336c",
+   "chars": 1571,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of01/rep0",
+   "ok": true
+  },
+  {
+   "id": "of02",
+   "wall_ms": 3134,
+   "ttft_ms": 130.565,
+   "decode_tps": 170.05136224610575,
+   "prefill_tps": 926.741469766017,
+   "completion_tokens": 506,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 358,
+   "reasoning_chars": 1434,
+   "finish_reason": "stop",
+   "text_sha256": "d8de3f727c9ebaaa",
+   "chars": 529,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of02/rep0",
+   "ok": true
+  },
+  {
+   "id": "of03",
+   "wall_ms": 2710,
+   "ttft_ms": 92.011,
+   "decode_tps": 194.45821054548801,
+   "prefill_tps": 1391.13801610677,
+   "completion_tokens": 506,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 257,
+   "reasoning_chars": 1029,
+   "finish_reason": "stop",
+   "text_sha256": "15b943a3b738336f",
+   "chars": 888,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of03/rep0",
+   "ok": true
+  },
+  {
+   "id": "of04",
+   "wall_ms": 2870,
+   "ttft_ms": 101.105,
+   "decode_tps": 187.82685421687668,
+   "prefill_tps": 1562.731813461253,
+   "completion_tokens": 517,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 126,
+   "reasoning_chars": 502,
+   "finish_reason": "stop",
+   "text_sha256": "a591fe497eaf0615",
+   "chars": 1252,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "2/2 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of04/rep0",
+   "ok": true
+  },
+  {
+   "id": "of05",
+   "wall_ms": 4536,
+   "ttft_ms": 92.271,
+   "decode_tps": 196.03223520612326,
+   "prefill_tps": 1181.3029012365748,
+   "completion_tokens": 868,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 706,
+   "reasoning_chars": 2823,
+   "finish_reason": "stop",
+   "text_sha256": "dfa1ee3c3b81b1ec",
+   "chars": 612,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of05/rep0",
+   "ok": true
+  },
+  {
+   "id": "of06",
+   "wall_ms": 1481,
+   "ttft_ms": 101.429,
+   "decode_tps": 176.38389401025387,
+   "prefill_tps": 1636.612803044494,
+   "completion_tokens": 240,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 36,
+   "reasoning_chars": 144,
+   "finish_reason": "stop",
+   "text_sha256": "3cb85a064ed9c2c8",
+   "chars": 715,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of06/rep0",
+   "ok": true
+  },
+  {
+   "id": "of07",
+   "wall_ms": 3807,
+   "ttft_ms": 107.951,
+   "decode_tps": 195.94579720724244,
+   "prefill_tps": 2084.278978425397,
+   "completion_tokens": 722,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 367,
+   "reasoning_chars": 1468,
+   "finish_reason": "stop",
+   "text_sha256": "30b2aca01e92ea0d",
+   "chars": 931,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of07/rep0",
+   "ok": true
+  },
+  {
+   "id": "of08",
+   "wall_ms": 9569,
+   "ttft_ms": 95.682,
+   "decode_tps": 180.40176584231702,
+   "prefill_tps": 1849.8777199473254,
+   "completion_tokens": 1706,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1248,
+   "reasoning_chars": 4992,
+   "finish_reason": "stop",
+   "text_sha256": "4a5ece14055bf8e8",
+   "chars": 1584,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of08/rep0",
+   "ok": true
+  },
+  {
+   "id": "of09",
+   "wall_ms": 4631,
+   "ttft_ms": 101.16,
+   "decode_tps": 182.78973561230453,
+   "prefill_tps": 2066.0340055357847,
+   "completion_tokens": 824,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 608,
+   "reasoning_chars": 2432,
+   "finish_reason": "stop",
+   "text_sha256": "c0a3ae4ec1679ff5",
+   "chars": 983,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of09/rep0",
+   "ok": true
+  },
+  {
+   "id": "of10",
+   "wall_ms": 1773,
+   "ttft_ms": 92.708,
+   "decode_tps": 226.9617249573994,
+   "prefill_tps": 1596.4102342839883,
+   "completion_tokens": 377,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 202,
+   "reasoning_chars": 808,
+   "finish_reason": "stop",
+   "text_sha256": "648bfc52f5448efb",
+   "chars": 624,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of10/rep0",
+   "ok": true
+  },
+  {
+   "id": "of11",
+   "wall_ms": 8625,
+   "ttft_ms": 102.173,
+   "decode_tps": 179.847462533445,
+   "prefill_tps": 1918.3150147299189,
+   "completion_tokens": 1530,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 1309,
+   "reasoning_chars": 5237,
+   "finish_reason": "stop",
+   "text_sha256": "1e50ba2046d67a29",
+   "chars": 1216,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of11/rep0",
+   "ok": true
+  },
+  {
+   "id": "of12",
+   "wall_ms": 3434,
+   "ttft_ms": 117.495,
+   "decode_tps": 183.6574185088848,
+   "prefill_tps": 1285.161070683859,
+   "completion_tokens": 603,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 400,
+   "reasoning_chars": 1600,
+   "finish_reason": "stop",
+   "text_sha256": "0cef735507d969ea",
+   "chars": 694,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of12/rep0",
+   "ok": true
+  },
+  {
+   "id": "of13",
+   "wall_ms": 5212,
+   "ttft_ms": 95.054,
+   "decode_tps": 166.49268050663252,
+   "prefill_tps": 1357.1233193763544,
+   "completion_tokens": 849,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 716,
+   "reasoning_chars": 2864,
+   "finish_reason": "stop",
+   "text_sha256": "178de216b8ae2310",
+   "chars": 803,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/ob-freehand/of13/rep0",
+   "ok": true
+  }
+ ]
+}

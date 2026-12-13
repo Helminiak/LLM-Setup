@@ -1,0 +1,45 @@
+{
+ "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+ "model": "/home/joe/models/gsq-iq3-mtp-patched/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+ "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+ "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+ "alias": "exp-local",
+ "ctx": 262144,
+ "batch": 2048,
+ "ubatch": 512,
+ "cache_k": "f16",
+ "cache_v": "f16",
+ "spec_draft_n_max": 2,
+ "reasoning_effort": "xhigh",
+ "memory_max": "16G",
+ "suite": "/home/joe/LLM-Setup/tools/campaign/suites/eng-core.jsonl",
+ "repeats": 4,
+ "artifacts": {
+  "model": "4177fa7433d4f4d9",
+  "ple": "7acac59cc1bc60d7",
+  "mmproj": "93d26db1c905ea7f"
+ },
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "mode": "server",
+ "gpu": 1,
+ "port": 18999,
+ "adapter": {
+  "path": "/home/joe/models/loras/qwen4-pi-agent-v3-lora-f16.gguf",
+  "scale": 1.0
+ },
+ "id": "p0b-mtppatched-v3-xhigh",
+ "lane": "gpu1",
+ "variable": "patched-MTP foundation 4177fa74 + Pi-Agent v3 LoRA @1.0 + BF16 PLE, reasoning_effort=xhigh",
+ "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+ "pre_registered_expectation": "historical 28/48 (58.3%) at 106.7 accepted/hr and 6652 tokens/accepted, measured 2026-12-11 on hardware later shown to produce silent memory corruption; re-run rather than trusted. Foundation is the 2026-12-07 re-release (4177fa74), NOT the BASE-GSQ-001 foundation (8f6eca99) — the two must not be conflated. Adapter a5f6a4c7 = jamesarslan Pi-Agent-v3-LoRA-F16 @8c7bd7f5, verified against its published oid on 2026-12-12.",
+ "rollback": {
+  "baseline": "BASE-GSQ-001",
+  "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+  "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+ }
+}
