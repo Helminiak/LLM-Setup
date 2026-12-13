@@ -1,0 +1,105 @@
+{
+  "window_start_ns": 1793365200000000000,
+  "window_end_ns": 1793365200000000200,
+  "decision_time_ns": 1793365200000000240,
+  "sessions": [
+    {
+      "session": "pre_offset_change",
+      "open_ns": 1793361600000000000,
+      "close_ns": 1793368800000000000
+    },
+    {
+      "session": "post_offset_change",
+      "open_ns": 1793624400000000000,
+      "close_ns": 1793631600000000000
+    }
+  ],
+  "events": [
+    {
+      "session": "pre_offset_change",
+      "kind": "seal",
+      "event_time_ns": 1793365200000000200,
+      "recv_time_ns": 1793365200000000200,
+      "through_seq": 6
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "mark",
+      "event_time_ns": 1793365200000000200,
+      "recv_time_ns": 1793365200000000200,
+      "price_ticks": 9007199254740995,
+      "seq": 6
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793365200000000100,
+      "recv_time_ns": 1793365200000000100,
+      "trade_id": "c1",
+      "aggressor": "buy",
+      "qty": 12,
+      "seq": 4
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793365200000000080,
+      "recv_time_ns": 1793365200000000080,
+      "trade_id": "p2",
+      "aggressor": "sell",
+      "qty": 20,
+      "seq": 2
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793365200000000080,
+      "recv_time_ns": 1793365200000000230,
+      "trade_id": "p2",
+      "aggressor": "sell",
+      "qty": 20,
+      "seq": 2
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793365200000000000,
+      "recv_time_ns": 1793365200000000180,
+      "trade_id": "p1",
+      "aggressor": "buy",
+      "qty": 80,
+      "seq": 1
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "mark",
+      "event_time_ns": 1793365200000000100,
+      "recv_time_ns": 1793365200000000100,
+      "price_ticks": 9007199254740993,
+      "seq": 3
+    },
+    {
+      "session": "pre_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793365200000000125,
+      "recv_time_ns": 1793365200000000125,
+      "trade_id": "c2",
+      "aggressor": "sell",
+      "qty": 8,
+      "seq": 5
+    }
+  ],
+  "split_ns": 1793365200000000100,
+  "thresholds": {
+    "balanced": {
+      "min_volume": 10,
+      "min_price_ticks": 2,
+      "min_delta_shift_bps": 2000
+    },
+    "initiative": {
+      "min_volume": 12,
+      "min_price_ticks": 4,
+      "min_delta_shift_bps": 5000
+    }
+  }
+}

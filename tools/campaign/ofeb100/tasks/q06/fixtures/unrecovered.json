@@ -1,0 +1,9 @@
+{
+  "side": "A", "start_price_tick": 100, "decision_time_ns": 1000,
+  "min_sweep_levels": 2, "min_sweep_qty": 8, "min_cancel_qty": 3,
+  "snapshots": [],
+  "events": [
+    {"seq": 1, "kind": "quote", "side": "A", "price_tick": 100, "qty": 5, "event_time_ns": 100, "recv_time_ns": 100, "decision_time_ns": 1000, "session_id": "RTH-20261212"},
+    {"seq": 3, "kind": "trade", "side": "A", "price_tick": 100, "qty": 5, "aggressor": "buy", "event_time_ns": 300, "recv_time_ns": 300, "decision_time_ns": 1000, "session_id": "RTH-20261212"}
+  ]
+}

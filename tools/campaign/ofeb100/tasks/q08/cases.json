@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"name": "clear_bid_ask_classification", "kind": "positive", "fixture": "clear.json", "expected": {"status": "complete", "reason": "complete_classification", "duplicate_count": 1, "last_seq": 3, "sessions": ["RTH-20261212"], "label": "classified", "buy_qty": 4, "sell_qty": 2, "unknown_qty": 0, "total_qty": 6, "buy_trades": 1, "sell_trades": 1, "unknown_trades": 0, "signed_imbalance_qty": 2, "unknown_share_ppm": 0, "classification_bias_range_qty": [2, 2]}},
+    {"name": "unknown_inside_and_locked_direction", "kind": "ambiguous", "fixture": "unknown.json", "expected": {"status": "complete", "reason": "unknown_aggressor_direction", "label": "abstain", "buy_qty": 0, "sell_qty": 0, "unknown_qty": 8, "total_qty": 8, "unknown_trades": 2, "signed_imbalance_qty": 0, "unknown_share_ppm": 1000000, "classification_bias_range_qty": [-8, 8]}},
+    {"name": "receive_time_causality", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 2, "label": "classified", "reason": "complete_classification", "buy_qty": 4, "sell_qty": 0, "unknown_qty": 0, "total_qty": 4, "signed_imbalance_qty": 4}},
+    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "last_seq": 3, "label": "classified", "reason": "complete_classification", "buy_qty": 2, "sell_qty": 0, "unknown_qty": 0, "total_qty": 2}},
+    {"name": "dst_sessions_and_duplicate", "kind": "positive", "fixture": "dst_duplicate.json", "expected": {"status": "complete", "duplicate_count": 1, "last_seq": 4, "sessions": ["DST-20261101-A", "DST-20261101-B"], "label": "classified", "buy_qty": 3, "sell_qty": 0, "unknown_qty": 0, "total_qty": 3, "classification_bias_range_qty": [3, 3]}},
+    {"name": "unrecovered_gap", "kind": "negative", "fixture": "unrecovered.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
+    {"name": "conflicting_duplicate", "kind": "negative", "fixture": "conflicting.json", "expected": {"status": "abstain", "reason": "conflicting_duplicate"}}
+  ]
+}

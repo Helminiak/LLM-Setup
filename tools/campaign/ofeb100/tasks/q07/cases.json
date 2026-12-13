@@ -1,0 +1,465 @@
+{
+  "provenance": "[OWNER] Synthetic cases with fixed expectations derived from the specification.",
+  "api": "divergence",
+  "cases": [
+    {
+      "name": "normalized_not_raw_delta",
+      "kind": "positive",
+      "rule": "[OWNER] Use volume in both buckets, preserve exact ticks, and include a trade stamped at the split in the current bucket.",
+      "input": "fixtures/normalized_not_raw_delta.json",
+      "expected": {
+        "label": "BEARISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 100,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            60,
+            60
+          ],
+          "current_delta_bounds": [
+            4,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -800,
+          "shift_high_num": -800,
+          "shift_den": 2000
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "current_regime_price_gate",
+      "kind": "negative",
+      "rule": "[OWNER] Apply the initiative price minimum to a balanced-to-initiative split.",
+      "input": "fixtures/current_regime_price_gate.json",
+      "expected": {
+        "label": "NO_DIVERGENCE",
+        "reason": "price_below_threshold",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 20,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            10,
+            10
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": 3,
+          "shift_low_num": -240,
+          "shift_high_num": -240,
+          "shift_den": 400
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "bullish_exact_thresholds",
+      "kind": "positive",
+      "rule": "[OWNER] Resolve same-time updates and marks by sequence, include endpoint volume, and pass exact initiative gates.",
+      "input": "fixtures/bullish_exact_thresholds.json",
+      "expected": {
+        "label": "BULLISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "initiative",
+          "prior_volume": 12,
+          "current_volume": 12,
+          "prior_delta_bounds": [
+            -8,
+            -8
+          ],
+          "current_delta_bounds": [
+            -2,
+            -2
+          ],
+          "price_change_ticks": -4,
+          "shift_low_num": 72,
+          "shift_high_num": 72,
+          "shift_den": 144
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unknown_direction_straddles",
+      "kind": "ambiguous",
+      "rule": "[OWNER] Unknown trades permit outcomes on both sides of the divergence gate.",
+      "input": "fixtures/unknown_direction_straddles.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unknown_direction_straddles_gate",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 10,
+          "current_volume": 10,
+          "prior_delta_bounds": [
+            4,
+            4
+          ],
+          "current_delta_bounds": [
+            0,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -40,
+          "shift_high_num": 0,
+          "shift_den": 100
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "unknown_direction_robust",
+      "kind": "positive",
+      "rule": "[OWNER] Worst-case assignment of both buckets' unknown contracts still passes the gate.",
+      "input": "fixtures/unknown_direction_robust.json",
+      "expected": {
+        "label": "BEARISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 10,
+          "current_volume": 10,
+          "prior_delta_bounds": [
+            4,
+            8
+          ],
+          "current_delta_bounds": [
+            -6,
+            -2
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -140,
+          "shift_high_num": -60,
+          "shift_den": 100
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "exact_fraction_just_below_gate",
+      "kind": "negative",
+      "rule": "[OWNER] An imbalance two contracts from the gate remains below it even at large quantities.",
+      "input": "fixtures/exact_fraction_just_below_gate.json",
+      "expected": {
+        "label": "NO_DIVERGENCE",
+        "reason": "delta_below_threshold",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 180143985094819840,
+          "current_volume": 180143985094819840,
+          "prior_delta_bounds": [
+            180143985094819840,
+            180143985094819840
+          ],
+          "current_delta_bounds": [
+            144115188075855874,
+            144115188075855874
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -6490371073168534175375150221885440,
+          "shift_high_num": -6490371073168534175375150221885440,
+          "shift_den": 32451855365842672678315602057625600
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "prior_correction_arrives_in_current",
+      "kind": "positive",
+      "rule": "[OWNER] Apply the last correction to its original bucket and ignore the busted unknown print.",
+      "input": "fixtures/prior_correction_arrives_in_current.json",
+      "expected": {
+        "label": "BULLISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 20,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            0,
+            0
+          ],
+          "current_delta_bounds": [
+            20,
+            20
+          ],
+          "price_change_ticks": -2,
+          "shift_low_num": 400,
+          "shift_high_num": 400,
+          "shift_den": 400
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "current_volume_floor_on_prior",
+      "kind": "negative",
+      "rule": "[OWNER] The prior bucket must pass the current regime volume gate after a legal split switch.",
+      "input": "fixtures/current_volume_floor_on_prior.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "insufficient_volume",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "intrawindow_auction_change",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A second-half regime change makes its aggregate incomparable under the contract.",
+      "input": "fixtures/intrawindow_auction_change.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unstable_auction",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "endpoint_auction_change",
+      "kind": "boundary",
+      "rule": "[OWNER] The current bucket includes the end timestamp and therefore its regime update.",
+      "input": "fixtures/endpoint_auction_change.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unstable_auction",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "missing_exact_end_mark",
+      "kind": "ambiguous",
+      "rule": "[OWNER] An earlier mark cannot substitute for the missing endpoint.",
+      "input": "fixtures/missing_exact_end_mark.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "missing_boundary_mark",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_trade_sequence",
+      "kind": "causality",
+      "rule": "[OWNER] The late trade cannot repair a gap for this decision.",
+      "input": "fixtures/late_trade_sequence.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "cutoff_recovery",
+      "kind": "positive",
+      "rule": "[OWNER] A retransmission at decision restores the certified tape once.",
+      "input": "fixtures/cutoff_recovery.json",
+      "expected": {
+        "label": "BEARISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 100,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            60,
+            60
+          ],
+          "current_delta_bounds": [
+            4,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -800,
+          "shift_high_num": -800,
+          "shift_den": 2000
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_seal",
+      "kind": "causality",
+      "rule": "[OWNER] Marks and trades are insufficient before the completeness marker arrives.",
+      "input": "fixtures/late_seal.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unsealed_window",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "recovery_anchor_starts_new_window",
+      "kind": "positive",
+      "rule": "[OWNER] A recovery anchor certifies a subsequent window with restarted local evidence.",
+      "input": "fixtures/recovery_anchor_starts_new_window.json",
+      "expected": {
+        "label": "BEARISH_DIVERGENCE",
+        "reason": "robust_opposition",
+        "metrics": {
+          "prior_regime": "balanced",
+          "current_regime": "balanced",
+          "prior_volume": 100,
+          "current_volume": 20,
+          "prior_delta_bounds": [
+            60,
+            60
+          ],
+          "current_delta_bounds": [
+            4,
+            4
+          ],
+          "price_change_ticks": 2,
+          "shift_low_num": -800,
+          "shift_high_num": -800,
+          "shift_den": 2000
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "missing_sequence_with_later_anchor",
+      "kind": "ambiguous",
+      "rule": "[OWNER] An interior recovery marker cannot replace the original certified history.",
+      "input": "fixtures/missing_sequence_with_later_anchor.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "session_close_before_decision",
+      "kind": "boundary",
+      "rule": "[OWNER] The UTC close is exclusive even if the end mark is still inside the session.",
+      "input": "fixtures/session_close_before_decision.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "session_boundary",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "missing_anchor",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A sealed increment range cannot establish the missing opening state.",
+      "input": "fixtures/missing_anchor.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "missing_anchor",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

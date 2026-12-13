@@ -1,0 +1,385 @@
+{
+  "provenance": "[OWNER] Synthetic cases with fixed expectations derived from the specification.",
+  "api": "infer",
+  "cases": [
+    {
+      "name": "native_exact_lag_and_refill",
+      "kind": "positive",
+      "rule": "[OWNER] Cap the credit by the hit and accept equality at both gates.",
+      "input": "fixtures/native_exact_lag_and_refill.json",
+      "expected": {
+        "label": "NATIVE_COMPATIBLE",
+        "reason": "same_id_replenishment",
+        "metrics": {
+          "executed_qty": 16,
+          "same_id_cycles": 2,
+          "same_id_refill_qty": 12,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            12
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "synthetic_on_bid",
+      "kind": "positive",
+      "rule": "[OWNER] Count a fresh ID only after all same-level visible depth executes.",
+      "input": "fixtures/synthetic_on_bid.json",
+      "expected": {
+        "label": "SYNTHETIC_COMPATIBLE",
+        "reason": "new_id_replenishment",
+        "metrics": {
+          "executed_qty": 14,
+          "same_id_cycles": 0,
+          "same_id_refill_qty": 0,
+          "new_id_cycles": 2,
+          "new_id_refill_qty": 10,
+          "iceberg_refill_qty_bounds": [
+            0,
+            10
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "competing_patterns",
+      "kind": "ambiguous",
+      "rule": "[OWNER] Both observed signatures meet the gates, and the tape leaves origin unresolved.",
+      "input": "fixtures/competing_patterns.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "competing_patterns",
+        "metrics": {
+          "executed_qty": 20,
+          "same_id_cycles": 2,
+          "same_id_refill_qty": 10,
+          "new_id_cycles": 2,
+          "new_id_refill_qty": 10,
+          "iceberg_refill_qty_bounds": [
+            0,
+            20
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "remaining_depth_and_cancel",
+      "kind": "negative",
+      "rule": "[OWNER] Cancellation opens no cycle and maker depletion with other displayed orders cannot support a new-ID cycle.",
+      "input": "fixtures/remaining_depth_and_cancel.json",
+      "expected": {
+        "label": "NO_PATTERN",
+        "reason": "below_thresholds",
+        "metrics": {
+          "executed_qty": 5,
+          "same_id_cycles": 0,
+          "same_id_refill_qty": 0,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            0
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "intervening_mutation",
+      "kind": "negative",
+      "rule": "[OWNER] An intervening target mutation consumes a hit even when the next modify is timely.",
+      "input": "fixtures/intervening_mutation.json",
+      "expected": {
+        "label": "NO_PATTERN",
+        "reason": "below_thresholds",
+        "metrics": {
+          "executed_qty": 7,
+          "same_id_cycles": 0,
+          "same_id_refill_qty": 0,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            0
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "outside_refill_lag",
+      "kind": "negative",
+      "rule": "[OWNER] A restore one nanosecond beyond the source-time gate earns no credit.",
+      "input": "fixtures/outside_refill_lag.json",
+      "expected": {
+        "label": "NO_PATTERN",
+        "reason": "below_thresholds",
+        "metrics": {
+          "executed_qty": 7,
+          "same_id_cycles": 0,
+          "same_id_refill_qty": 0,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            0
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unknown_aggressor",
+      "kind": "ambiguous",
+      "rule": "[OWNER] An unsigned print at the measured tick could have consumed the displayed level.",
+      "input": "fixtures/unknown_aggressor.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unknown_aggressor",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "missing_maker",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A known hit without its maker ID cannot establish ID-level depletion.",
+      "input": "fixtures/missing_maker.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "missing_maker_id",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "correction_changes_depletion",
+      "kind": "negative",
+      "rule": "[OWNER] The corrected hit leaves visible size, and the last correction also busts an unsigned print.",
+      "input": "fixtures/correction_changes_depletion.json",
+      "expected": {
+        "label": "NO_PATTERN",
+        "reason": "below_thresholds",
+        "metrics": {
+          "executed_qty": 6,
+          "same_id_cycles": 0,
+          "same_id_refill_qty": 0,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            0
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "trade_underflow",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A correction that raises a hit above visible quantity invalidates replay.",
+      "input": "fixtures/trade_underflow.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "invalid_display_replay",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_retransmission",
+      "kind": "causality",
+      "rule": "[OWNER] A packet one nanosecond after decision cannot fill the known missing sequence.",
+      "input": "fixtures/late_retransmission.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "retransmission_at_cutoff",
+      "kind": "positive",
+      "rule": "[OWNER] An eligible duplicate fills the hole once, despite file and receive order.",
+      "input": "fixtures/retransmission_at_cutoff.json",
+      "expected": {
+        "label": "NATIVE_COMPATIBLE",
+        "reason": "same_id_replenishment",
+        "metrics": {
+          "executed_qty": 16,
+          "same_id_cycles": 2,
+          "same_id_refill_qty": 12,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            12
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_seal",
+      "kind": "causality",
+      "rule": "[OWNER] Uncertified completeness must produce abstention even if all increments arrived.",
+      "input": "fixtures/late_seal.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unsealed_window",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "interior_snapshot",
+      "kind": "ambiguous",
+      "rule": "[OWNER] An interior snapshot cannot reconstruct the missing beginning.",
+      "input": "fixtures/interior_snapshot.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fresh_snapshot_after_gap",
+      "kind": "positive",
+      "rule": "[OWNER] A new window can start at a recovered watermark without lower sequence history.",
+      "input": "fixtures/fresh_snapshot_after_gap.json",
+      "expected": {
+        "label": "NATIVE_COMPATIBLE",
+        "reason": "same_id_replenishment",
+        "metrics": {
+          "executed_qty": 16,
+          "same_id_cycles": 2,
+          "same_id_refill_qty": 12,
+          "new_id_cycles": 0,
+          "new_id_refill_qty": 0,
+          "iceberg_refill_qty_bounds": [
+            0,
+            12
+          ]
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "exclusive_session_close",
+      "kind": "boundary",
+      "rule": "[OWNER] The decision at the exclusive close cannot use the current session.",
+      "input": "fixtures/exclusive_session_close.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "session_boundary",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "missing_snapshot",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A sealed increment range cannot establish the missing opening state.",
+      "input": "fixtures/missing_snapshot.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "missing_snapshot",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

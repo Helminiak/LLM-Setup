@@ -1,0 +1,10 @@
+{
+  "decision_time_ns": 500,
+  "snapshots": [],
+  "events": [
+    {"seq": 1, "kind": "quote", "bid_tick": 100, "ask_tick": 101, "bid_qty": 5, "ask_qty": 5, "event_time_ns": 100, "recv_time_ns": 100, "decision_time_ns": 500, "session_id": "RTH-20261212"},
+    {"seq": 2, "kind": "trade", "price_tick": 101, "qty": 4, "event_time_ns": 400, "recv_time_ns": 300, "decision_time_ns": 500, "session_id": "RTH-20261212"},
+    {"seq": 3, "kind": "quote", "bid_tick": 101, "ask_tick": 102, "bid_qty": 5, "ask_qty": 5, "event_time_ns": 250, "recv_time_ns": 800, "decision_time_ns": 500, "session_id": "RTH-20261212"},
+    {"seq": 4, "kind": "trade", "price_tick": 102, "qty": 2, "event_time_ns": 260, "recv_time_ns": 900, "decision_time_ns": 500, "session_id": "RTH-20261212"}
+  ]
+}

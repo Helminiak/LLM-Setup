@@ -1,0 +1,97 @@
+{
+  "window_start_ns": 1793628000000000000,
+  "window_end_ns": 1793628000000000200,
+  "decision_time_ns": 1793628000000000240,
+  "sessions": [
+    {
+      "session": "pre_offset_change",
+      "open_ns": 1793361600000000000,
+      "close_ns": 1793368800000000000
+    },
+    {
+      "session": "post_offset_change",
+      "open_ns": 1793624400000000000,
+      "close_ns": 1793631600000000000
+    }
+  ],
+  "events": [
+    {
+      "session": "post_offset_change",
+      "kind": "seal",
+      "event_time_ns": 1793628000000000200,
+      "recv_time_ns": 1793628000000000200,
+      "through_seq": 430
+    },
+    {
+      "session": "post_offset_change",
+      "kind": "modify",
+      "event_time_ns": 1793628000000000022,
+      "recv_time_ns": 1793628000000000022,
+      "order_id": "a",
+      "qty": 5,
+      "seq": 430
+    },
+    {
+      "session": "post_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793628000000000014,
+      "recv_time_ns": 1793628000000000014,
+      "trade_id": "adjacent",
+      "qty": 99,
+      "order_id": "a",
+      "aggressor": "unknown",
+      "price_ticks": 9007199254740992,
+      "seq": 428
+    },
+    {
+      "session": "post_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793628000000000010,
+      "recv_time_ns": 1793628000000000010,
+      "trade_id": "hit1",
+      "qty": 7,
+      "order_id": "a",
+      "aggressor": "buy",
+      "price_ticks": 9007199254740993,
+      "seq": 426
+    },
+    {
+      "session": "post_offset_change",
+      "kind": "modify",
+      "event_time_ns": 1793628000000000013,
+      "recv_time_ns": 1793628000000000013,
+      "order_id": "a",
+      "qty": 9,
+      "seq": 427
+    },
+    {
+      "session": "post_offset_change",
+      "kind": "trade",
+      "event_time_ns": 1793628000000000020,
+      "recv_time_ns": 1793628000000000020,
+      "trade_id": "hit2",
+      "qty": 9,
+      "order_id": "a",
+      "aggressor": "buy",
+      "price_ticks": 9007199254740993,
+      "seq": 429
+    },
+    {
+      "session": "post_offset_change",
+      "kind": "snapshot",
+      "event_time_ns": 1793628000000000000,
+      "recv_time_ns": 1793628000000000000,
+      "through_seq": 425,
+      "orders": {
+        "a": 7
+      }
+    }
+  ],
+  "side": "ask",
+  "level_ticks": 9007199254740993,
+  "thresholds": {
+    "min_cycles": 2,
+    "min_refill_qty": 10,
+    "max_refill_ns": 3
+  }
+}

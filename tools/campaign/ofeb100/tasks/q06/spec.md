@@ -1,0 +1,45 @@
+# Q06 — liquidity sweeps versus cancellations and ordinary execution
+
+## Objective and contract
+
+The candidate implements `solve(events, snapshots, side, start_price_tick, decision_time_ns,
+min_sweep_levels, min_sweep_qty, min_cancel_qty) -> dict` in one fenced Python module. The complete
+synthetic event and recovery contract is stated in `task.json`.
+
+The event names, fields, sequence replay, and snapshot shape are `[OWNER]` fixture semantics. They are
+not a claim about CME, Rithmic, NinjaTrader, or any other vendor's message schema. The baseline permits
+inference about sweeps and liquidity behaviour only as `[HYPOTHESIS]`; this assignment tests reconstruction
+of supplied evidence, not whether a sweep predicts price movement.
+
+## Provenance-tagged rules
+
+- MDP 3.0 packet sequence numbers and the need to recover a missing sequence before trusting the book are
+  `[EXCHANGE]` properties recorded in `BASELINE.md`; the exact JSON protocol here is `[OWNER]`.
+- A quote is an absolute displayed quantity, a trade consumes displayed quantity, and a cancel removes
+  displayed quantity `[OWNER]`.
+- For target side A, buy-aggressor trades consume asks; for target side B, sell-aggressor trades consume
+  bids `[OWNER]`. This is a fixture interpretation, not an assertion about an unprovided vendor field.
+- A sweep is evidence of full consumption at consecutive target-side ticks beginning at the supplied start
+  tick and satisfying the supplied integer thresholds `[OWNER]`.
+- An explicit cancel is not execution evidence `[OWNER]`; when sweep and cancellation evidence coexist at
+  the configured thresholds the classifier must abstain `[OWNER]`.
+- Whether sweeps, cancellations, or ordinary execution predict continuation is not established here and is
+  only a `[HYPOTHESIS]` outside this reconstruction task.
+
+## Timing, arithmetic, and fixtures
+
+The call horizon is `decision_time_ns`. Only `recv_time_ns <= decision_time_ns` and event
+`decision_time_ns <=` the call horizon are observable `[OWNER]`; `event_time_ns` is descriptive and cannot
+make a late-arriving event visible `[OWNER]`. Eligible events are deduplicated and replayed by integer
+sequence. The fixtures cover out-of-order input, identical duplicate replay, an unrecovered gap, matching
+snapshot recovery, an explicit repeated-local-time/DST session boundary, and a late receive-time probe.
+
+Prices are integer ticks and quantities are integer contracts `[OWNER]`; no floating-point arithmetic is
+needed. A trade or cancel exceeding displayed quantity is an invalid transition `[OWNER]`. The minimum
+levels and quantity arguments are supplied task thresholds, not universal market thresholds `[OWNER]`.
+
+## Missing specification
+
+The baseline does not provide a vendor-specific sweep message, cancellation reason, queue model, or
+snapshot wire format. The assignment therefore says exactly what its synthetic fixtures mean and does not
+invent vendor behaviour. It grades only the stated evidence reconstruction and explicit abstention.
