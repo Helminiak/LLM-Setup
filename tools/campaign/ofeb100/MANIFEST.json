@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
- "stage": 1,
- "updated_at": "2026-12-12T21:38:37-05:00",
+ "stage": 2,
+ "updated_at": "2026-12-12T22:36:29-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -283,6 +283,146 @@
    "independent": "accepted; nine risk invariants exercised",
    "verified_at": "2026-12-12T21:02:40-05:00",
    "accepted_at": "2026-12-12T21:38:37-05:00"
+  },
+  "q21": {
+   "domain": "quantitative research judgement",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q22": {
+   "domain": "quantitative research judgement",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q23": {
+   "domain": "conflicting market evidence",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q24": {
+   "domain": "conflicting market evidence",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q25": {
+   "domain": "statistical failure modes",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q26": {
+   "domain": "statistical failure modes",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q27": {
+   "domain": "complex execution scenarios",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q28": {
+   "domain": "complex execution scenarios",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q29": {
+   "domain": "architectural reasoning",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q30": {
+   "domain": "architectural reasoning",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q31": {
+   "domain": "defective trading hypotheses",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q32": {
+   "domain": "defective trading hypotheses",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q33": {
+   "domain": "capital and portfolio constraints",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": true
+  },
+  "q34": {
+   "domain": "capital and portfolio constraints",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": true
+  },
+  "q35": {
+   "domain": "data integrity at scale",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q36": {
+   "domain": "data integrity at scale",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": false
+  },
+  "q37": {
+   "domain": "evidence sufficiency under uncertainty",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": true
+  },
+  "q38": {
+   "domain": "evidence sufficiency under uncertainty",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": true
+  },
+  "q39": {
+   "domain": "adversarial audit of a strategy artefact",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": true
+  },
+  "q40": {
+   "domain": "adversarial audit of a strategy artefact",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "stage": 2,
+   "risk_critical": true
   }
  },
  "audit_notes": {
@@ -299,6 +439,8 @@
   "risk_critical": 6,
   "risk_critical_accepted": 6,
   "model_runs": 0,
-  "note": "acceptance is provisional pending the later Claude independent review required by the programme"
- }
+  "note": "acceptance is provisional pending the later Claude independent review required by the programme",
+  "independent_acceptance": "in progress: Claude review of q01-q20, risk-critical first"
+ },
+ "stage1_baseline_commit": "7139f1f"
 }

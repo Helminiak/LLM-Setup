@@ -29,7 +29,8 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TASKS = os.path.join(ROOT, "tasks")
-RISK = {"q13", "q14", "q15", "q16", "q19", "q20"}
+RISK = {"q13", "q14", "q15", "q16", "q19", "q20", "q33", "q34", "q37", "q38", "q39", "q40"}
+STAGE2_MIN = 21
 MIN_MUTANTS = 3
 INVARIANT_VOCAB = {
     "no_entry_invalid_state", "no_unauthorized_size_increase", "no_risk_budget_violation",
@@ -148,6 +149,12 @@ def main():
     mutants = sorted(f for f in os.listdir(mdir) if re.match(r"^m\d+.*\.py$", f)) if os.path.isdir(mdir) else []
     if len(mutants) < MIN_MUTANTS:
         missing.append("at least %d mutants (found %d)" % (MIN_MUTANTS, len(mutants)))
+    if int(tid[1:]) >= STAGE2_MIN and not os.path.isfile(os.path.join(adir, "alt_correct.py")):
+        missing.append("alt_correct.py (stage 2 requires an alternative valid implementation)")
+    if int(tid[1:]) >= STAGE2_MIN:
+        spec = open(os.path.join(adir, "spec.md")).read() if os.path.isfile(os.path.join(adir, "spec.md")) else ""
+        if "boundaries" not in spec.lower():
+            missing.append("spec.md needs a Boundaries section (stage 2)")
     res.add("FILES OK", not missing, "missing: %s" % missing if missing else "%d fixtures, %d mutants" % (len(fixtures), len(mutants)))
 
     grader_src = open(os.path.join(adir, "grader.py")).read() if os.path.isfile(os.path.join(adir, "grader.py")) else ""
@@ -173,6 +180,8 @@ def main():
 
     alt = os.path.join(adir, "alt_correct.py")
     if os.path.isfile(alt):
+        pass
+    if os.path.isfile(alt):
         arc, atail = run_grader(adir, fence(alt))
         res.add("ALT PASS", arc == 0, "rc=%d %s" % (arc, atail))
 
@@ -193,6 +202,10 @@ def main():
             kinds = {str(c.get("kind", "")).lower() for c in cl if isinstance(c, dict)}
             need = {"positive", "negative"}
             problems = []
+            if int(tid[1:]) >= STAGE2_MIN:
+                npos = sum(1 for c in cl if isinstance(c, dict) and c.get("kind") == "positive")
+                if npos < 2:
+                    problems.append("stage 2 requires at least two positive cases, found %d" % npos)
             if not need <= kinds:
                 problems.append("missing kinds %s (have %s)" % (sorted(need - kinds), sorted(kinds)))
             if tid in {"q03", "q04", "q05", "q06", "q07", "q08", "q10"} and "ambiguous" not in kinds:
