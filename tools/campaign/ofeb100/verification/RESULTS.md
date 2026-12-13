@@ -160,3 +160,15 @@ governing rule or an explicit BLOCKED marking.
 q12 has now been rejected three times on three different fields: denominator, status, and now encoding. Each fix
 was correct and revealed the next unstated detail. That is a contract written faster than it was specified, not a
 verifier that keeps changing its mind.
+
+## Round 13 — q12 accepted; q18 fails on an undefined counter
+
+| Task | Verdict | Detail |
+|---|---|---|
+| q12 | **ACCEPTED** | after the third repair, every distributional field is uniquely determined and the independent solution passes |
+| q18 | **REJECTED** | latency is now determinate — the verifier confirms the text and the 10 ns fixture "determine two fills totaling three contracts" — but `fill_count` itself is never defined. Verifier: "The task lists the field... but never specifies the event that increments the counter." One convention gives 2, another gives 1; the grader expects 3. |
+
+Nineteen of twenty accepted. q18 has now failed five times, each time on a different specific defect: no
+arbitration rule, an unstated rule, two contradictory rules, and now an undefined counter. One final narrow round
+is dispatched to define what increments `fill_count`; if it cannot be made to yield the expected value under a
+stated definition, q18 is marked BLOCKED and Stage 1 freezes at nineteen with the reason recorded.
