@@ -1,0 +1,1634 @@
+{
+  "api": "assess_increase",
+  "cases": [
+    {
+      "name": "drawdown_one_below_strong_signal",
+      "fixture": "drawdown_one_below_strong_signal",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 6874,
+        "drawdown_cents": 2499,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "drawdown_exact_boundary_strong_signal",
+      "fixture": "drawdown_exact_boundary_strong_signal",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 6875,
+        "drawdown_cents": 2500,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "drawdown_one_above_strong_signal",
+      "fixture": "drawdown_one_above_strong_signal",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 6876,
+        "drawdown_cents": 2501,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "release_one_below_after_reconciliation",
+      "fixture": "release_one_below_after_reconciliation",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 6874,
+        "drawdown_cents": 2499,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "release_exact_boundary_after_reconciliation",
+      "fixture": "release_exact_boundary_after_reconciliation",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 6875,
+        "drawdown_cents": 2500,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "release_one_above_after_reconciliation",
+      "fixture": "release_one_above_after_reconciliation",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 6876,
+        "drawdown_cents": 2501,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "market_age_one_inside",
+      "fixture": "market_age_one_inside",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "market_age_exact_boundary",
+      "fixture": "market_age_exact_boundary",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "market_age_one_outside",
+      "fixture": "market_age_one_outside",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "stale",
+        "decision": "market_stale",
+        "approved_qty": 0,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "mutant_targets": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "newest_stale_signal_supersedes_earlier_fresh_signal",
+      "fixture": "newest_stale_signal_supersedes_earlier_fresh_signal",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "stale",
+        "decision": "market_stale",
+        "approved_qty": 0,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "mutant_targets": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "score_one_below",
+      "fixture": "score_one_below",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "weak",
+        "decision": "market_weak",
+        "approved_qty": 0,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "score_exact_boundary",
+      "fixture": "score_exact_boundary",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "score_one_above",
+      "fixture": "score_one_above",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_strong_signal_cannot_approve",
+      "fixture": "future_strong_signal_cannot_approve",
+      "kind": "causality",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative"
+      ],
+      "expected": {
+        "signal_state": "absent",
+        "decision": "market_absent",
+        "approved_qty": 0,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "old_emergency_trip_outranks_stale_market_reason",
+      "fixture": "old_emergency_trip_outranks_stale_market_reason",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "stale",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "mutant_targets": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "policy_outranks_absent_signal",
+      "fixture": "policy_outranks_absent_signal",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "interaction",
+        "negative"
+      ],
+      "expected": {
+        "signal_state": "absent",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "policy_outranks_weak_signal",
+      "fixture": "policy_outranks_weak_signal",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "interaction",
+        "negative"
+      ],
+      "expected": {
+        "signal_state": "weak",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "stale_mark_cannot_trip_control",
+      "fixture": "stale_mark_cannot_trip_control",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "interaction",
+        "positive"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "mark_age_exact_boundary_can_trip",
+      "fixture": "mark_age_exact_boundary_can_trip",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "interaction",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 3750,
+        "mark_ticks": 101,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 2500,
+        "gross_pnl_cents": 2500,
+        "cost_cents": 1875,
+        "net_pnl_cents": 625,
+        "stop_risk_cents": 13125
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "rising_peak_then_falling_mark_trips",
+      "fixture": "rising_peak_then_falling_mark_trips",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 8125,
+        "drawdown_cents": 3750,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "partial_fill_sequence_older",
+      "fixture": "partial_fill_sequence_older",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 8125,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": -3,
+        "exit_leaves": 2,
+        "stop": {
+          "id": 73,
+          "trigger_ticks": 108,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          314,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 10000,
+        "gross_pnl_cents": 10000,
+        "cost_cents": 1875,
+        "net_pnl_cents": 8125,
+        "stop_risk_cents": 24375
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "partial_fill_sequence_exact_boundary",
+      "fixture": "partial_fill_sequence_exact_boundary",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 8125,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": -3,
+        "exit_leaves": 2,
+        "stop": {
+          "id": 73,
+          "trigger_ticks": 108,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          314,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 10000,
+        "gross_pnl_cents": 10000,
+        "cost_cents": 1875,
+        "net_pnl_cents": 8125,
+        "stop_risk_cents": 24375
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "partial_fill_sequence_newer",
+      "fixture": "partial_fill_sequence_newer",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 8750,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": -2,
+        "exit_leaves": 1,
+        "stop": {
+          "id": 73,
+          "trigger_ticks": 108,
+          "qty": 2
+        },
+        "average_entry_ticks": [
+          209,
+          2
+        ],
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 11250,
+        "cost_cents": 2500,
+        "net_pnl_cents": 8750,
+        "stop_risk_cents": 16250
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ]
+    },
+    {
+      "name": "old_partial_fill_during_cancel_race_and_ack",
+      "fixture": "old_partial_fill_during_cancel_race_and_ack",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "positive",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 8750,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": -2,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 73,
+          "trigger_ticks": 108,
+          "qty": 2
+        },
+        "average_entry_ticks": [
+          209,
+          2
+        ],
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 11250,
+        "cost_cents": 2500,
+        "net_pnl_cents": 8750,
+        "stop_risk_cents": 16250
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ]
+    },
+    {
+      "name": "qualified_short_increase_does_not_resize_stop",
+      "fixture": "qualified_short_increase_does_not_resize_stop",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "positive",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 8750,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": -2,
+        "exit_leaves": 1,
+        "stop": {
+          "id": 73,
+          "trigger_ticks": 108,
+          "qty": 2
+        },
+        "average_entry_ticks": [
+          209,
+          2
+        ],
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 11250,
+        "cost_cents": 2500,
+        "net_pnl_cents": 8750,
+        "stop_risk_cents": 16250
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "partial_fill_correctness"
+      ]
+    },
+    {
+      "name": "exact_full_close_clears_protection",
+      "fixture": "exact_full_close_clears_protection",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 1875,
+        "mark_ticks": 102,
+        "position": 0,
+        "exit_leaves": 0,
+        "stop": null,
+        "average_entry_ticks": null,
+        "realized_gross_cents": 6250,
+        "unrealized_gross_cents": 0,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 3750,
+        "net_pnl_cents": 2500,
+        "stop_risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "one_contract_remains_protected",
+      "fixture": "one_contract_remains_protected",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 1250,
+        "mark_ticks": 102,
+        "position": 1,
+        "exit_leaves": 1,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 1
+        },
+        "average_entry_ticks": [
+          101,
+          1
+        ],
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 1250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 3125,
+        "net_pnl_cents": 3125,
+        "stop_risk_cents": 5625
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "partial_fill_correctness"
+      ]
+    },
+    {
+      "name": "reconcile_and_release_rearm_after_market_recovers",
+      "fixture": "reconcile_and_release_rearm_after_market_recovers",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "approve",
+        "approved_qty": 2,
+        "latched": false,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 51,
+          "trigger_ticks": 99,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 13125
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "market_recovery_without_reconcile_stays_latched",
+      "fixture": "market_recovery_without_reconcile_stays_latched",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "reconciled_market_recovery_without_release_stays_latched",
+      "fixture": "reconciled_market_recovery_without_release_stays_latched",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "negative",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 51,
+          "trigger_ticks": 99,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 13125
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "second_trip_requires_new_reconciliation",
+      "fixture": "second_trip_requires_new_reconciliation",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 51,
+          "trigger_ticks": 99,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 13125
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "older_reconciliation_cannot_authorize_release",
+      "fixture": "older_reconciliation_cannot_authorize_release",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "negative",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "future_release_cannot_clear_policy",
+      "fixture": "future_release_cannot_clear_policy",
+      "kind": "causality",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 4375,
+        "drawdown_cents": 0,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 51,
+          "trigger_ticks": 99,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 6250,
+        "cost_cents": 1875,
+        "net_pnl_cents": 4375,
+        "stop_risk_cents": 13125
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "drawdown_boundary_above_float_precision",
+      "fixture": "drawdown_boundary_above_float_precision",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "signal_state": "qualified",
+        "decision": "suppressed_by_policy",
+        "approved_qty": 0,
+        "latched": true,
+        "peak_cents": 9007199254747868,
+        "drawdown_cents": 2500,
+        "mark_ticks": 102,
+        "position": 3,
+        "exit_leaves": 0,
+        "stop": {
+          "id": 41,
+          "trigger_ticks": 98,
+          "qty": 3
+        },
+        "average_entry_ticks": [
+          301,
+          3
+        ],
+        "realized_gross_cents": 9007199254740993,
+        "unrealized_gross_cents": 6250,
+        "gross_pnl_cents": 9007199254747243,
+        "cost_cents": 1875,
+        "net_pnl_cents": 9007199254745368,
+        "stop_risk_cents": 16875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "emergency_inhibition"
+      ]
+    }
+  ]
+}

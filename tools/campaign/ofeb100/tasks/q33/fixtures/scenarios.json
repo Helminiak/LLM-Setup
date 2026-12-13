@@ -1,0 +1,1394 @@
+{
+  "portfolio_one_inside": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "portfolio_exact_boundary": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "portfolio_one_outside_each_leg_legal": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 3
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "leg_exact_boundary": {
+    "decision_time_ns": 100,
+    "leg_limit": 3,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "leg_one_inside": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "leg_one_outside_both_limits_fail": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 4
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "offset_positions_do_not_create_credit": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": -2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            -2,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 3125
+    },
+    "events": []
+  },
+  "opposite_pending_orders_reserve_independent_subsets": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [
+        {
+          "id": 8,
+          "leg": 0,
+          "qty": -3
+        }
+      ],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "snapshot_older": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "checkpoint": {
+          "seq": 9,
+          "lots": [
+            [
+              [
+                2,
+                100
+              ]
+            ],
+            [
+              [
+                -2,
+                199
+              ],
+              [
+                -1,
+                201
+              ]
+            ]
+          ],
+          "orders": [
+            {
+              "id": 21,
+              "leg": 1,
+              "qty": -1
+            }
+          ],
+          "realized_gross_cents": 5000,
+          "cost_cents": 4375
+        }
+      }
+    ]
+  },
+  "snapshot_exact_boundary": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              [
+                2,
+                100
+              ]
+            ],
+            [
+              [
+                -2,
+                199
+              ],
+              [
+                -1,
+                201
+              ]
+            ]
+          ],
+          "orders": [
+            {
+              "id": 21,
+              "leg": 1,
+              "qty": -1
+            }
+          ],
+          "realized_gross_cents": 5000,
+          "cost_cents": 4375
+        }
+      }
+    ]
+  },
+  "snapshot_newer": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "checkpoint": {
+          "seq": 11,
+          "lots": [
+            [
+              [
+                2,
+                100
+              ]
+            ],
+            [
+              [
+                -2,
+                199
+              ],
+              [
+                -1,
+                201
+              ]
+            ]
+          ],
+          "orders": [
+            {
+              "id": 21,
+              "leg": 1,
+              "qty": -1
+            }
+          ],
+          "realized_gross_cents": 5000,
+          "cost_cents": 4375
+        }
+      }
+    ]
+  },
+  "snapshot_watermark_followed_by_old_and_new_fills": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "checkpoint": {
+          "seq": 11,
+          "lots": [
+            [
+              [
+                2,
+                100
+              ]
+            ],
+            [
+              [
+                -2,
+                199
+              ],
+              [
+                -1,
+                201
+              ]
+            ]
+          ],
+          "orders": [
+            {
+              "id": 21,
+              "leg": 1,
+              "qty": -1
+            }
+          ],
+          "realized_gross_cents": 5000,
+          "cost_cents": 4375
+        }
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 91,
+        "seq": 9,
+        "id": 99,
+        "qty": 1,
+        "price_ticks": 80
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 92,
+        "seq": 11,
+        "id": 21,
+        "qty": -1,
+        "price_ticks": 200
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 1,
+        "recv_time_ns": 93,
+        "seq": 12,
+        "id": 21,
+        "qty": -1,
+        "price_ticks": 200
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 1,
+        "recv_time_ns": 94,
+        "seq": 12,
+        "id": 21,
+        "qty": -1,
+        "price_ticks": 200
+      }
+    ]
+  },
+  "race_fill_after_cancel_request_before_ack": {
+    "decision_time_ns": 94,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": -1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            -2,
+            106
+          ],
+          [
+            -1,
+            104
+          ]
+        ],
+        [
+          [
+            2,
+            200
+          ]
+        ]
+      ],
+      "orders": [
+        {
+          "id": 7,
+          "leg": 0,
+          "qty": 2
+        },
+        {
+          "id": 8,
+          "leg": 0,
+          "qty": -1
+        },
+        {
+          "id": 9,
+          "leg": 1,
+          "qty": 1
+        }
+      ],
+      "realized_gross_cents": 0,
+      "cost_cents": 3125
+    },
+    "events": [
+      {
+        "kind": "cancel_request",
+        "event_time_ns": 60,
+        "recv_time_ns": 60,
+        "id": 7
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 90,
+        "seq": 11,
+        "id": 7,
+        "qty": 1,
+        "price_ticks": 100
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 91,
+        "seq": 11,
+        "id": 7,
+        "qty": 1,
+        "price_ticks": 100
+      },
+      {
+        "kind": "cancel_ack",
+        "event_time_ns": 3,
+        "recv_time_ns": 95,
+        "seq": 12,
+        "id": 7
+      }
+    ]
+  },
+  "race_ack_removes_only_remaining_leaves": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": -1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            -2,
+            106
+          ],
+          [
+            -1,
+            104
+          ]
+        ],
+        [
+          [
+            2,
+            200
+          ]
+        ]
+      ],
+      "orders": [
+        {
+          "id": 7,
+          "leg": 0,
+          "qty": 2
+        },
+        {
+          "id": 8,
+          "leg": 0,
+          "qty": -1
+        },
+        {
+          "id": 9,
+          "leg": 1,
+          "qty": 1
+        }
+      ],
+      "realized_gross_cents": 0,
+      "cost_cents": 3125
+    },
+    "events": [
+      {
+        "kind": "cancel_request",
+        "event_time_ns": 60,
+        "recv_time_ns": 60,
+        "id": 7
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 90,
+        "seq": 11,
+        "id": 7,
+        "qty": 1,
+        "price_ticks": 100
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 91,
+        "seq": 11,
+        "id": 7,
+        "qty": 1,
+        "price_ticks": 100
+      },
+      {
+        "kind": "cancel_ack",
+        "event_time_ns": 3,
+        "recv_time_ns": 95,
+        "seq": 12,
+        "id": 7
+      }
+    ]
+  },
+  "fill_closes_and_reverses_fifo": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [
+        {
+          "id": 5,
+          "leg": 0,
+          "qty": -4
+        }
+      ],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "fill",
+        "event_time_ns": 3,
+        "recv_time_ns": 95,
+        "seq": 11,
+        "id": 5,
+        "qty": -4,
+        "price_ticks": 103
+      }
+    ]
+  },
+  "fill_flattens_leg": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [
+        {
+          "id": 5,
+          "leg": 0,
+          "qty": -3
+        }
+      ],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "fill",
+        "event_time_ns": 3,
+        "recv_time_ns": 95,
+        "seq": 11,
+        "id": 5,
+        "qty": -3,
+        "price_ticks": 103
+      }
+    ]
+  },
+  "halt_received_one_before": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 99
+      }
+    ]
+  },
+  "halt_received_exact_boundary": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 100
+      }
+    ]
+  },
+  "halt_received_one_after": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 101
+      }
+    ]
+  },
+  "halt_precedes_both_limits_even_after_reconcile": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 4
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 80
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 2,
+        "recv_time_ns": 90,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              [
+                2,
+                100
+              ]
+            ],
+            [
+              [
+                -2,
+                199
+              ],
+              [
+                -1,
+                201
+              ]
+            ]
+          ],
+          "orders": [
+            {
+              "id": 21,
+              "leg": 1,
+              "qty": -1
+            }
+          ],
+          "realized_gross_cents": 5000,
+          "cost_cents": 4375
+        }
+      }
+    ]
+  },
+  "authoritative_release_reenables_boundary_order": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 99
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 2,
+        "recv_time_ns": 100
+      }
+    ]
+  },
+  "release_does_not_waive_portfolio_limit": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 3
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 96
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 2,
+        "recv_time_ns": 100
+      }
+    ]
+  },
+  "release_after_cutoff_cannot_reenable_order": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 0,
+      "cost_cents": 2500
+    },
+    "events": [
+      {
+        "kind": "halt",
+        "event_time_ns": 1,
+        "recv_time_ns": 99
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 2,
+        "recv_time_ns": 101
+      }
+    ]
+  },
+  "integer_cents_above_float_precision": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 1,
+      "qty": 2
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ],
+          [
+            1,
+            101
+          ]
+        ],
+        [
+          [
+            1,
+            200
+          ]
+        ]
+      ],
+      "orders": [],
+      "realized_gross_cents": 9007199254740993,
+      "cost_cents": 2500
+    },
+    "events": []
+  },
+  "same_sequence_reconciliation_frees_capacity": {
+    "decision_time_ns": 100,
+    "leg_limit": 4,
+    "portfolio_limit": 6,
+    "marks": [
+      102,
+      201
+    ],
+    "proposal": {
+      "leg": 0,
+      "qty": 1
+    },
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          [
+            2,
+            100
+          ]
+        ],
+        [
+          [
+            -2,
+            199
+          ],
+          [
+            -1,
+            201
+          ]
+        ]
+      ],
+      "orders": [
+        {
+          "id": 21,
+          "leg": 1,
+          "qty": -1
+        }
+      ],
+      "realized_gross_cents": 5000,
+      "cost_cents": 4375
+    },
+    "events": [
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              [
+                2,
+                100
+              ],
+              [
+                1,
+                101
+              ]
+            ],
+            [
+              [
+                1,
+                200
+              ]
+            ]
+          ],
+          "orders": [],
+          "realized_gross_cents": 0,
+          "cost_cents": 2500
+        }
+      }
+    ]
+  }
+}

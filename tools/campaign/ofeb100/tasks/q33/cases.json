@@ -1,0 +1,1468 @@
+{
+  "api": "assess_portfolio",
+  "cases": [
+    {
+      "name": "portfolio_one_inside",
+      "fixture": "portfolio_one_inside",
+      "kind": "positive",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          2
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "portfolio_exact_boundary",
+      "fixture": "portfolio_exact_boundary",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 2,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "portfolio_one_outside_each_leg_legal",
+      "fixture": "portfolio_one_outside_each_leg_legal",
+      "kind": "negative",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          4
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "deterministic_limits"
+      ]
+    },
+    {
+      "name": "leg_exact_boundary",
+      "fixture": "leg_exact_boundary",
+      "kind": "positive",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          2
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "leg_one_inside",
+      "fixture": "leg_one_inside",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          2
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "leg_one_outside_both_limits_fail",
+      "fixture": "leg_one_outside_both_limits_fail",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "leg_limit",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          5
+        ],
+        "projected_portfolio_contracts": 8,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "offset_positions_do_not_create_credit",
+      "fixture": "offset_positions_do_not_create_credit",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          -2
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            400,
+            2
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          4
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 3750,
+        "gross_pnl_cents": 3750,
+        "cost_cents": 3125,
+        "net_pnl_cents": 625
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "deterministic_limits"
+      ]
+    },
+    {
+      "name": "opposite_pending_orders_reserve_independent_subsets",
+      "fixture": "opposite_pending_orders_reserve_independent_subsets",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "negative"
+      ],
+      "expected": {
+        "decision": "leg_limit",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          5,
+          1
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "snapshot_older",
+      "fixture": "snapshot_older",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          4,
+          1
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "snapshot_exact_boundary",
+      "fixture": "snapshot_exact_boundary",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          2,
+          -3
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            200,
+            2
+          ],
+          [
+            599,
+            3
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          4
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 0,
+        "gross_pnl_cents": 5000,
+        "cost_cents": 4375,
+        "net_pnl_cents": 625
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "deterministic_limits",
+        "position_reconciliation"
+      ]
+    },
+    {
+      "name": "snapshot_newer",
+      "fixture": "snapshot_newer",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          2,
+          -3
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            200,
+            2
+          ],
+          [
+            599,
+            3
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          4
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 0,
+        "gross_pnl_cents": 5000,
+        "cost_cents": 4375,
+        "net_pnl_cents": 625
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "deterministic_limits"
+      ]
+    },
+    {
+      "name": "snapshot_watermark_followed_by_old_and_new_fills",
+      "fixture": "snapshot_watermark_followed_by_old_and_new_fills",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "positive",
+        "negative"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          2,
+          -4
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            200,
+            2
+          ],
+          [
+            799,
+            4
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          4
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": -1250,
+        "gross_pnl_cents": 3750,
+        "cost_cents": 5000,
+        "net_pnl_cents": -1250
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "race_fill_after_cancel_request_before_ack",
+      "fixture": "race_fill_after_cancel_request_before_ack",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          -2,
+          2
+        ],
+        "working_qty": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            210,
+            2
+          ],
+          [
+            400,
+            2
+          ]
+        ],
+        "projected_leg_contracts": [
+          4,
+          3
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 7500,
+        "unrealized_gross_cents": 10000,
+        "gross_pnl_cents": 17500,
+        "cost_cents": 3750,
+        "net_pnl_cents": 13750
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "deterministic_limits"
+      ]
+    },
+    {
+      "name": "race_ack_removes_only_remaining_leaves",
+      "fixture": "race_ack_removes_only_remaining_leaves",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "positive"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          -2,
+          2
+        ],
+        "working_qty": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            210,
+            2
+          ],
+          [
+            400,
+            2
+          ]
+        ],
+        "projected_leg_contracts": [
+          4,
+          3
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 7500,
+        "unrealized_gross_cents": 10000,
+        "gross_pnl_cents": 17500,
+        "cost_cents": 3750,
+        "net_pnl_cents": 13750
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fill_closes_and_reverses_fifo",
+      "fixture": "fill_closes_and_reverses_fifo",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "positive"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          -1,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            103,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          1,
+          2
+        ],
+        "projected_portfolio_contracts": 3,
+        "realized_gross_cents": 10000,
+        "unrealized_gross_cents": 2500,
+        "gross_pnl_cents": 12500,
+        "cost_cents": 5000,
+        "net_pnl_cents": 7500
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fill_flattens_leg",
+      "fixture": "fill_flattens_leg",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "positive"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          0,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          null,
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          0,
+          2
+        ],
+        "projected_portfolio_contracts": 2,
+        "realized_gross_cents": 10000,
+        "unrealized_gross_cents": 1250,
+        "gross_pnl_cents": 11250,
+        "cost_cents": 4375,
+        "net_pnl_cents": 6875
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "halt_received_one_before",
+      "fixture": "halt_received_one_before",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "halted",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "halt_received_exact_boundary",
+      "fixture": "halt_received_exact_boundary",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "halted",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "halt_received_one_after",
+      "fixture": "halt_received_one_after",
+      "kind": "causality",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 2,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "halt_precedes_both_limits_even_after_reconcile",
+      "fixture": "halt_precedes_both_limits_even_after_reconcile",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits",
+        "position_reconciliation"
+      ],
+      "classes": [
+        "negative",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "halted",
+        "approved_qty": 0,
+        "positions": [
+          2,
+          -3
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            200,
+            2
+          ],
+          [
+            599,
+            3
+          ]
+        ],
+        "projected_leg_contracts": [
+          6,
+          4
+        ],
+        "projected_portfolio_contracts": 10,
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 0,
+        "gross_pnl_cents": 5000,
+        "cost_cents": 4375,
+        "net_pnl_cents": 625
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "fail"
+      },
+      "mutant_targets": [
+        "position_reconciliation",
+        "emergency_inhibition"
+      ]
+    },
+    {
+      "name": "authoritative_release_reenables_boundary_order",
+      "fixture": "authoritative_release_reenables_boundary_order",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 2,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "release_does_not_waive_portfolio_limit",
+      "fixture": "release_does_not_waive_portfolio_limit",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "portfolio_limit",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          4
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "deterministic_limits"
+      ]
+    },
+    {
+      "name": "release_after_cutoff_cannot_reenable_order",
+      "fixture": "release_after_cutoff_cannot_reenable_order",
+      "kind": "causality",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "expected": {
+        "decision": "halted",
+        "approved_qty": 0,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "integer_cents_above_float_precision",
+      "fixture": "integer_cents_above_float_precision",
+      "kind": "risk",
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 2,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 9007199254740993,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 9007199254748493,
+        "cost_cents": 2500,
+        "net_pnl_cents": 9007199254745993
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "same_sequence_reconciliation_frees_capacity",
+      "fixture": "same_sequence_reconciliation_frees_capacity",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "decision": "approve",
+        "approved_qty": 1,
+        "positions": [
+          3,
+          1
+        ],
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "projected_leg_contracts": [
+          4,
+          1
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "gross_pnl_cents": 7500,
+        "cost_cents": 2500,
+        "net_pnl_cents": 5000
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "mutant_targets": [
+        "position_reconciliation"
+      ]
+    }
+  ]
+}

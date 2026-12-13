@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:39:54-05:00",
+ "updated_at": "2026-12-13T01:46:23-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -497,17 +497,21 @@
   },
   "q33": {
    "domain": "capital and portfolio constraints",
-   "author": "5090fe_codex",
-   "state": "DRAFT",
+   "author": "macbook_air_codex",
    "stage": 2,
-   "risk_critical": true
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": true,
+   "note": "an order is refused when two ES maturities exceed their shared exposure cap although each leg is inside its own; 25 cases",
+   "limitation": "author-written mutants; broker protocol vectors absent so execution and reconciliation rules are synthetic"
   },
   "q34": {
    "domain": "capital and portfolio constraints",
-   "author": "5090fe_codex",
-   "state": "DRAFT",
+   "author": "macbook_air_codex",
    "stage": 2,
-   "risk_critical": true
+   "state": "DRAFT_VALIDATED",
+   "risk_critical": true,
+   "note": "a drawdown lock suppresses a qualified signal, preserves the confirmed protective stop, and attributes the refusal to policy; 34 cases",
+   "limitation": "author-written mutants; broker protocol vectors absent so execution and reconciliation rules are synthetic"
   },
   "q35": {
    "domain": "data integrity at scale",

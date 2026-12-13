@@ -1,0 +1,1799 @@
+{
+  "drawdown_one_below_strong_signal": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 6874,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "drawdown_exact_boundary_strong_signal": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 6875,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "drawdown_one_above_strong_signal": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 6876,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "release_one_below_after_reconciliation": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 6874,
+    "events": [
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 60
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 41,
+            "trigger_ticks": 98,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 3,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "release_exact_boundary_after_reconciliation": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 6875,
+    "events": [
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 60
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 41,
+            "trigger_ticks": 98,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 3,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "release_one_above_after_reconciliation": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 6876,
+    "events": [
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 60
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 41,
+            "trigger_ticks": 98,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 3,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "market_age_one_inside": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 91,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "market_age_exact_boundary": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 90,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "market_age_one_outside": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 89,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "newest_stale_signal_supersedes_earlier_fresh_signal": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 97,
+        "recv_time_ns": 98,
+        "score": 100
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 1,
+        "recv_time_ns": 100,
+        "score": 40
+      }
+    ]
+  },
+  "score_one_below": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 79
+      }
+    ]
+  },
+  "score_exact_boundary": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 80
+      }
+    ]
+  },
+  "score_one_above": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 81
+      }
+    ]
+  },
+  "future_strong_signal_cannot_approve": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 101,
+        "score": 100
+      }
+    ]
+  },
+  "old_emergency_trip_outranks_stale_market_reason": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 1,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "policy_outranks_absent_signal": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 100
+      }
+    ]
+  },
+  "policy_outranks_weak_signal": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 79
+      }
+    ]
+  },
+  "stale_mark_cannot_trip_control": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 69,
+        "recv_time_ns": 80,
+        "price_ticks": 90
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "mark_age_exact_boundary_can_trip": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 70,
+        "recv_time_ns": 80,
+        "price_ticks": 101
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "rising_peak_then_falling_mark_trips": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 72,
+        "recv_time_ns": 80,
+        "price_ticks": 103
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 81,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "partial_fill_sequence_older": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          -2,
+          105
+        ],
+        [
+          -1,
+          104
+        ]
+      ],
+      "exit_leaves": 2,
+      "stop": {
+        "id": 73,
+        "trigger_ticks": 108,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 8125,
+    "events": [
+      {
+        "kind": "cancel_request",
+        "event_time_ns": 65,
+        "recv_time_ns": 65
+      },
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 70
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "seq": 9,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 81,
+        "seq": 9,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "partial_fill_sequence_exact_boundary": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          -2,
+          105
+        ],
+        [
+          -1,
+          104
+        ]
+      ],
+      "exit_leaves": 2,
+      "stop": {
+        "id": 73,
+        "trigger_ticks": 108,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 8125,
+    "events": [
+      {
+        "kind": "cancel_request",
+        "event_time_ns": 65,
+        "recv_time_ns": 65
+      },
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 70
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "seq": 10,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 81,
+        "seq": 10,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "partial_fill_sequence_newer": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          -2,
+          105
+        ],
+        [
+          -1,
+          104
+        ]
+      ],
+      "exit_leaves": 2,
+      "stop": {
+        "id": 73,
+        "trigger_ticks": 108,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 8125,
+    "events": [
+      {
+        "kind": "cancel_request",
+        "event_time_ns": 65,
+        "recv_time_ns": 65
+      },
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 70
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "seq": 11,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 81,
+        "seq": 11,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "old_partial_fill_during_cancel_race_and_ack": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          -2,
+          105
+        ],
+        [
+          -1,
+          104
+        ]
+      ],
+      "exit_leaves": 2,
+      "stop": {
+        "id": 73,
+        "trigger_ticks": 108,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 8125,
+    "events": [
+      {
+        "kind": "cancel_request",
+        "event_time_ns": 65,
+        "recv_time_ns": 65
+      },
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 70
+      },
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "seq": 11,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "cancel_ack",
+        "event_time_ns": 3,
+        "recv_time_ns": 85,
+        "seq": 12
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "qualified_short_increase_does_not_resize_stop": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          -2,
+          105
+        ],
+        [
+          -1,
+          104
+        ]
+      ],
+      "exit_leaves": 2,
+      "stop": {
+        "id": 73,
+        "trigger_ticks": 108,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 8125,
+    "events": [
+      {
+        "kind": "fill",
+        "event_time_ns": 2,
+        "recv_time_ns": 80,
+        "seq": 11,
+        "qty": 1,
+        "price_ticks": 101
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "exact_full_close_clears_protection": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 3,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "fill",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "seq": 11,
+        "qty": 3,
+        "price_ticks": 102
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "one_contract_remains_protected": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 3,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "fill",
+        "event_time_ns": 1,
+        "recv_time_ns": 90,
+        "seq": 11,
+        "qty": 2,
+        "price_ticks": 102
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "reconcile_and_release_rearm_after_market_recovers": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 62,
+        "recv_time_ns": 65,
+        "price_ticks": 101
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 51,
+            "trigger_ticks": 99,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 83,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 1,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "market_recovery_without_reconcile_stays_latched": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 62,
+        "recv_time_ns": 65,
+        "price_ticks": 101
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 83,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 1,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "reconciled_market_recovery_without_release_stays_latched": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 62,
+        "recv_time_ns": 65,
+        "price_ticks": 101
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 51,
+            "trigger_ticks": 99,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 83,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "second_trip_requires_new_reconciliation": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 62,
+        "recv_time_ns": 65,
+        "price_ticks": 101
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 51,
+            "trigger_ticks": 99,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 83,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "trip",
+        "event_time_ns": 1,
+        "recv_time_ns": 93
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 1,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "older_reconciliation_cannot_authorize_release": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 62,
+        "recv_time_ns": 65,
+        "price_ticks": 101
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 9,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 51,
+            "trigger_ticks": 99,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 83,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 1,
+        "recv_time_ns": 95
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  },
+  "future_release_cannot_clear_policy": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 0,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 4375,
+    "events": [
+      {
+        "kind": "mark",
+        "event_time_ns": 62,
+        "recv_time_ns": 65,
+        "price_ticks": 101
+      },
+      {
+        "kind": "reconcile",
+        "event_time_ns": 1,
+        "recv_time_ns": 80,
+        "checkpoint": {
+          "seq": 10,
+          "lots": [
+            [
+              2,
+              100
+            ],
+            [
+              1,
+              101
+            ]
+          ],
+          "exit_leaves": 0,
+          "stop": {
+            "id": 51,
+            "trigger_ticks": 99,
+            "qty": 3
+          },
+          "realized_gross_cents": 0,
+          "cost_cents": 1875
+        }
+      },
+      {
+        "kind": "mark",
+        "event_time_ns": 83,
+        "recv_time_ns": 90,
+        "price_ticks": 102
+      },
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      },
+      {
+        "kind": "release",
+        "event_time_ns": 1,
+        "recv_time_ns": 101
+      }
+    ]
+  },
+  "drawdown_boundary_above_float_precision": {
+    "decision_time_ns": 100,
+    "max_age_ns": 10,
+    "trip_cents": 2500,
+    "min_score": 80,
+    "request_qty": 2,
+    "checkpoint": {
+      "seq": 10,
+      "lots": [
+        [
+          2,
+          100
+        ],
+        [
+          1,
+          101
+        ]
+      ],
+      "exit_leaves": 0,
+      "stop": {
+        "id": 41,
+        "trigger_ticks": 98,
+        "qty": 3
+      },
+      "realized_gross_cents": 9007199254740993,
+      "cost_cents": 1875
+    },
+    "mark_ticks": 102,
+    "peak_cents": 9007199254747868,
+    "events": [
+      {
+        "kind": "signal",
+        "event_time_ns": 99,
+        "recv_time_ns": 100,
+        "score": 100
+      }
+    ]
+  }
+}
