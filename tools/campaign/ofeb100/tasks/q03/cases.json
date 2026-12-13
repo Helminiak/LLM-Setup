@@ -1,0 +1,395 @@
+{
+  "provenance": "[OWNER] Deterministic synthetic cases and independently derived expectations.",
+  "api": "classify",
+  "cases": [
+    {
+      "name": "ask_exact_thresholds",
+      "kind": "positive",
+      "rule": "[OWNER] Count target executions once, cap refills at unmatched execution and use post-hit quotes.",
+      "input": "fixtures/ask_exact_thresholds.json",
+      "expected": {
+        "label": "ABSORPTION",
+        "reason": "thresholds_met",
+        "metrics": {
+          "aggressive_qty": 14,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 14,
+          "adverse_ticks": 1,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "bid_signed_one_tick_excursion",
+      "kind": "positive",
+      "rule": "[OWNER] Reverse the quote response for sell aggression and preserve exact ticks beyond binary64.",
+      "input": "fixtures/bid_signed_one_tick_excursion.json",
+      "expected": {
+        "label": "ABSORPTION",
+        "reason": "thresholds_met",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 8,
+          "replenished_qty": 6,
+          "adverse_ticks": 1,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "pre_hit_size_is_not_refill",
+      "kind": "negative",
+      "rule": "[OWNER] Displayed size added before the first hit can contribute to resting size but does not replenish the hit.",
+      "input": "fixtures/pre_hit_size_is_not_refill.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "low_replenished_qty",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 2,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unknown_at_level",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A positive trade of unresolved direction remains ambiguous even with otherwise sufficient evidence.",
+      "input": "fixtures/unknown_at_level.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unknown_aggressor",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "known_after_unknown_bust",
+      "kind": "positive",
+      "rule": "[OWNER] A zero replacement removes the unknown trade from the evidence.",
+      "input": "fixtures/known_after_unknown_bust.json",
+      "expected": {
+        "label": "ABSORPTION",
+        "reason": "thresholds_met",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 7,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "retransmission_after_decision",
+      "kind": "causality",
+      "rule": "[OWNER] A seal detects the sequence hole, and the late add cannot support the earlier decision.",
+      "input": "fixtures/retransmission_after_decision.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "retransmission_at_decision",
+      "kind": "positive",
+      "rule": "[OWNER] The exact-cutoff arrival fills the hole and makes the window evaluable.",
+      "input": "fixtures/retransmission_at_decision.json",
+      "expected": {
+        "label": "ABSORPTION",
+        "reason": "thresholds_met",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 6,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "correction_not_known_at_decision",
+      "kind": "causality",
+      "rule": "[OWNER] The seal makes the missing correction visible, but we do not use its future payload.",
+      "input": "fixtures/correction_not_known_at_decision.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "correction_revises_original",
+      "kind": "negative",
+      "rule": "[OWNER] The last in-window correction sets original execution size, which caps the linked refill.",
+      "input": "fixtures/correction_revises_original.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "low_aggressive_qty",
+        "metrics": {
+          "aggressive_qty": 5,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 5,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_seal",
+      "kind": "negative",
+      "rule": "[OWNER] The window may not be certified until the seal is received.",
+      "input": "fixtures/late_seal.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "unsealed_window",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "excursion_before_retreat",
+      "kind": "negative",
+      "rule": "[OWNER] A favorable final quote does not erase a prior post-hit adverse excursion.",
+      "input": "fixtures/excursion_before_retreat.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "adverse_excursion",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 6,
+          "adverse_ticks": 2,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "insufficient_retreat",
+      "kind": "negative",
+      "rule": "[OWNER] Restrained excursion alone is insufficient.",
+      "input": "fixtures/insufficient_retreat.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "insufficient_retreat",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 12,
+          "replenished_qty": 6,
+          "adverse_ticks": 0,
+          "retreat_ticks": 1
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "low_starting_depth",
+      "kind": "negative",
+      "rule": "[OWNER] A threshold on pre-hit displayed depth is separate from the execution and refill gates.",
+      "input": "fixtures/low_starting_depth.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "low_resting_qty",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 8,
+          "replenished_qty": 6,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "depth_underflow",
+      "kind": "ambiguous",
+      "rule": "[OWNER] Inconsistent displayed depth requires abstention.",
+      "input": "fixtures/depth_underflow.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "depth_underflow",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "no_post_hit_best",
+      "kind": "ambiguous",
+      "rule": "[OWNER] No quote after the hit leaves the response unobserved.",
+      "input": "fixtures/no_post_hit_best.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "no_post_hit_quote",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "no_target_execution",
+      "kind": "negative",
+      "rule": "[OWNER] Known opposite direction at the price and unknown direction away from it are not target executions.",
+      "input": "fixtures/no_target_execution.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "no_execution",
+        "metrics": {
+          "aggressive_qty": 0,
+          "resting_qty_at_first_hit": null,
+          "replenished_qty": 0,
+          "adverse_ticks": null,
+          "retreat_ticks": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "interior_anchor_cannot_repair_history",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A later snapshot cannot prove the evidence before its watermark.",
+      "input": "fixtures/interior_anchor_cannot_repair_history.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "missing_anchor",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "start_again_at_anchor",
+      "kind": "positive",
+      "rule": "[OWNER] A new window can begin at the recovered anchor.",
+      "input": "fixtures/start_again_at_anchor.json",
+      "expected": {
+        "label": "ABSORPTION",
+        "reason": "thresholds_met",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 10,
+          "replenished_qty": 6,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "window_crosses_session_boundary",
+      "kind": "boundary",
+      "rule": "[OWNER] An evidence window cannot combine records across the closure and UTC offset change.",
+      "input": "fixtures/window_crosses_session_boundary.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "session_boundary",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

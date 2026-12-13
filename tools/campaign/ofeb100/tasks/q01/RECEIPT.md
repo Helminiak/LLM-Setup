@@ -1,0 +1,49 @@
+# RECEIPT — q01
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: none
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `._RECEIPT.md` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._cases.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._fixtures` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._grader.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._mutants` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._reference.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._spec.md` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `._task.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `cases.json` 546df7fa86f946f11dc8e05a6137ce68bcb297fdb77c01602f73ef4aa05af7a7
+- `fixtures/._exclusive_session_close.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._integer_tick_and_quantity_precision.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._join_repriced_queue.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._late_initial_snapshot.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._late_missing_packet.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._packet_recovery_at_cutoff.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._priority_and_replay.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._recovery_snapshot.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._shifted_session_first_snapshot.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/._shifted_session_open.json` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `fixtures/exclusive_session_close.json` da14bfc12ffba67009bdc220aa48d849dfd90f1ae0ab399244e93fcc8a2d8f61
+- `fixtures/integer_tick_and_quantity_precision.json` 428a00ab3dddbf65f416ae1380cf283b06deb74f598292d2bda5070ed3bbbac0
+- `fixtures/join_repriced_queue.json` 4aab06ef5dbacb2bc393891e91334e19296bf9f853f5a4e4ed91c95b7eb4ffde
+- `fixtures/late_initial_snapshot.json` 6fbd577c53f29a5484ef9f49f73a5198e94c3f89c7c08d0b0d4437a6fc6d73bc
+- `fixtures/late_missing_packet.json` e6b62389bbd749358ddbd0a77d029187c4e4eea8339d2075b8d46800bfbff084
+- `fixtures/packet_recovery_at_cutoff.json` 92fd0c66e62396598b1c3646460f0951f56d987d15370a44935aeccc5cfaf5a9
+- `fixtures/priority_and_replay.json` 75af121da939df86f87e8a7f088fc0d45aeabff9f1e27a22b009bf4fef122dcb
+- `fixtures/recovery_snapshot.json` 253149ffd738dada354f2cce3f330bfc5f614c2fa818b9ab9e49777c3b9dfc56
+- `fixtures/shifted_session_first_snapshot.json` 74f93bba920df79662157ae163b7a8bd5a4181250a27c1f79a5d3e9f0ffb07d0
+- `fixtures/shifted_session_open.json` b66c6e154bd293219549bb34d8e576cd3e745dccd87a453058b9094c7135469c
+- `grader.py` d1ccad2f54f2d5639fbbf3ac021b40672331c8b2fd9d301ecc7b89deb605365c
+- `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
+- `mutants/m1.py` 6906d627eeebffce1e18dc371d44b982a9b64f824b2c06bfdddce6a4e140ac48
+- `mutants/m2.py` e4f605d18b7dcf2d2d520ce23f91dc1a0872ec6bb47788513c16c853a0e3029c
+- `mutants/m3.py` 3fa5393a06a7cd7362d0ec8070254f9bfaee5cad36b4c6f19fd33d1dab5d49f8
+- `reference.py` c3265c60d6423b9bdbcf9e0d335e1e3385aee4a53158527c3df075167c8165ea
+- `spec.md` ba8f4583ec8d001174b3c70936250766680ab3aa3a34efd2d097b26590a14aac
+- `task.json` a966f7a5def2fd0359b0571101eb4aef5f44a54b82ac875164031f0c33adf2e9

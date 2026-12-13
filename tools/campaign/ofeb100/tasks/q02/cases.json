@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "last_seq": 4, "duplicate_count": 1, "bids": [[100, 2]], "asks": [[101, 4]], "sessions": ["RTH-20261212"]}},
+    {"name": "gap_without_recovery", "kind": "negative", "fixture": "unrecovered_gap.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
+    {"name": "receive_time_horizon", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 1, "bids": [[100, 2]], "asks": [], "sessions": ["RTH-20261212"]}},
+    {"name": "duplicate_and_explicit_dst_session", "kind": "positive", "fixture": "dst_duplicate.json", "expected": {"status": "complete", "last_seq": 12, "duplicate_count": 1, "sessions": ["DST-20261101-A", "DST-20261101-B"], "bids": [[99, 2], [100, 1]], "asks": [[101, 1]]}}
+  ]
+}

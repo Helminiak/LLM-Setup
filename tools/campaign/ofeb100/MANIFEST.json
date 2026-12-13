@@ -1,0 +1,144 @@
+{
+ "program": "OFEB-100",
+ "stage": 1,
+ "updated_at": "2026-12-12T19:39:51-05:00",
+ "states": [
+  "DRAFT",
+  "AUTHORED",
+  "INDEPENDENTLY_SOLVED",
+  "VALIDATED",
+  "PROVISIONALLY_ACCEPTED",
+  "BLOCKED",
+  "REJECTED"
+ ],
+ "rules": {
+  "assignment_definition": "Q01..Q20 are the 20 Stage 1 assignments, one point each. The ten subject areas they cover are microstructure Q01-Q10, statistics Q11-Q12, decision integrity Q13-Q14, execution and capital protection Q15-Q16, validation Q17-Q18, system integration Q19-Q20.",
+  "authorship": {
+   "macbook_air_codex": "odd Q01,Q03,Q05,Q07,Q09,Q11,Q13,Q15,Q17,Q19",
+   "5090fe_codex": "even Q02,Q04,Q06,Q08,Q10,Q12,Q14,Q16,Q18,Q20"
+  },
+  "verification": "cross-dispatch: the non-authoring side independently solves the assignment from spec+fixtures only, without the reference or grader; then both are reconciled and the grader is validated against reference, alternative and mutants.",
+  "promotion": "VALIDATED requires validate_assignment.py to pass. PROVISIONALLY_ACCEPTED additionally requires an independent solution and reconciliation. Acceptance is provisional pending later Claude review.",
+  "risk_critical": [
+   "q13",
+   "q14",
+   "q15",
+   "q16",
+   "q19",
+   "q20"
+  ],
+  "risk_rule": "risk-critical assignments require 100 percent of mandatory assertions; aggregate score cannot compensate."
+ },
+ "tasks": {
+  "q01": {
+   "domain": "individual-order MBO reconstruction",
+   "author": "macbook_air_codex",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T19:39:51-05:00"
+  },
+  "q02": {
+   "domain": "sequence-gap detection, snapshot recovery, deterministic replay",
+   "author": "5090fe_codex",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T19:39:51-05:00"
+  },
+  "q03": {
+   "domain": "absorption detection",
+   "author": "macbook_air_codex",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T19:39:51-05:00"
+  },
+  "q04": {
+   "domain": "absorption vs exhaustion discrimination",
+   "author": "5090fe_codex",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T19:39:51-05:00"
+  },
+  "q05": {
+   "domain": "iceberg inference with uncertainty",
+   "author": "macbook_air_codex",
+   "state": "DRAFT"
+  },
+  "q06": {
+   "domain": "liquidity sweeps vs cancellations and ordinary execution",
+   "author": "5090fe_codex",
+   "state": "DRAFT"
+  },
+  "q07": {
+   "domain": "price/delta divergence under changing auction",
+   "author": "macbook_air_codex",
+   "state": "DRAFT"
+  },
+  "q08": {
+   "domain": "aggressor classification and bias",
+   "author": "5090fe_codex",
+   "state": "DRAFT"
+  },
+  "q09": {
+   "domain": "quantity-weighted volume profile, VPOC, HVN/LVN, value area",
+   "author": "macbook_air_codex",
+   "state": "DRAFT"
+  },
+  "q10": {
+   "domain": "auction-state recognition",
+   "author": "5090fe_codex",
+   "state": "DRAFT"
+  },
+  "q11": {
+   "domain": "causal 20-session minute-of-day baseline",
+   "author": "macbook_air_codex",
+   "state": "DRAFT"
+  },
+  "q12": {
+   "domain": "conditional rotational statistics and uncertainty",
+   "author": "5090fe_codex",
+   "state": "DRAFT"
+  },
+  "q13": {
+   "domain": "multi-factor entry qualification and valid no-entry",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "risk_critical": true
+  },
+  "q14": {
+   "domain": "dynamic trade-thesis invalidation",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "risk_critical": true
+  },
+  "q15": {
+   "domain": "adaptive stop and target under deterministic risk constraints",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "risk_critical": true
+  },
+  "q16": {
+   "domain": "campaigning, partial exits, aggregate exposure",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "risk_critical": true
+  },
+  "q17": {
+   "domain": "backtest forensics, leakage, selection bias",
+   "author": "macbook_air_codex",
+   "state": "DRAFT"
+  },
+  "q18": {
+   "domain": "event-driven execution simulation and net expectancy",
+   "author": "5090fe_codex",
+   "state": "DRAFT"
+  },
+  "q19": {
+   "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",
+   "author": "macbook_air_codex",
+   "state": "DRAFT",
+   "risk_critical": true
+  },
+  "q20": {
+   "domain": "Flow42/NinjaTrader closed-loop integration",
+   "author": "5090fe_codex",
+   "state": "DRAFT",
+   "risk_critical": true
+  }
+ }
+}

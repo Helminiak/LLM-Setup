@@ -1,0 +1,10 @@
+{
+  "decision_time_ns": 900,
+  "snapshots": [],
+  "events": [
+    {"seq": 10, "kind": "add", "order_id": "b1", "side": "B", "price_tick": 100, "qty": 1, "event_time_ns": 100, "recv_time_ns": 100, "decision_time_ns": 900, "session_id": "DST-20261101-A"},
+    {"seq": 11, "kind": "add", "order_id": "a1", "side": "A", "price_tick": 101, "qty": 1, "event_time_ns": 200, "recv_time_ns": 200, "decision_time_ns": 900, "session_id": "DST-20261101-A"},
+    {"seq": 11, "kind": "add", "order_id": "a1", "side": "A", "price_tick": 101, "qty": 1, "event_time_ns": 200, "recv_time_ns": 250, "decision_time_ns": 900, "session_id": "DST-20261101-A"},
+    {"seq": 12, "kind": "add", "order_id": "b2", "side": "B", "price_tick": 99, "qty": 2, "event_time_ns": 300, "recv_time_ns": 300, "decision_time_ns": 900, "session_id": "DST-20261101-B"}
+  ]
+}

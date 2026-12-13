@@ -1,0 +1,57 @@
+{
+  "sessions": [
+    {
+      "session": "fri",
+      "open_ns": 1741357800000000000,
+      "close_ns": 1741381200000000000
+    },
+    {
+      "session": "mon",
+      "open_ns": 1741613400000000000,
+      "close_ns": 1741636800000000000
+    }
+  ],
+  "decision_time_ns": 1741613400000000013,
+  "events": [
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000009,
+      "recv_time_ns": 1741613400000000009,
+      "seq": 9,
+      "order_id": "P",
+      "side": "bid",
+      "price_ticks": 99,
+      "qty": 6
+    },
+    {
+      "session": "mon",
+      "kind": "snapshot",
+      "event_time_ns": 1741613400000000007,
+      "recv_time_ns": 1741613400000000007,
+      "through_seq": 7,
+      "orders": [
+        {
+          "order_id": "L",
+          "side": "bid",
+          "price_ticks": 99,
+          "qty": 5
+        }
+      ]
+    },
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000008,
+      "recv_time_ns": 1741613400000000014,
+      "seq": 8,
+      "order_id": "M",
+      "side": "bid",
+      "price_ticks": 99,
+      "qty": 4
+    }
+  ],
+  "probes": [
+    "P"
+  ]
+}

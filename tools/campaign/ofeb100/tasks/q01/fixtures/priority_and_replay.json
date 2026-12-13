@@ -1,0 +1,191 @@
+{
+  "sessions": [
+    {
+      "session": "fri",
+      "open_ns": 1741357800000000000,
+      "close_ns": 1741381200000000000
+    },
+    {
+      "session": "mon",
+      "open_ns": 1741613400000000000,
+      "close_ns": 1741636800000000000
+    }
+  ],
+  "decision_time_ns": 1741613400000000022,
+  "events": [
+    {
+      "session": "mon",
+      "kind": "snapshot",
+      "event_time_ns": 1741613400000000001,
+      "recv_time_ns": 1741613400000000001,
+      "through_seq": 10,
+      "orders": [
+        {
+          "order_id": "A",
+          "side": "bid",
+          "price_ticks": 100,
+          "qty": 12
+        },
+        {
+          "order_id": "B",
+          "side": "bid",
+          "price_ticks": 100,
+          "qty": 7
+        },
+        {
+          "order_id": "C",
+          "side": "bid",
+          "price_ticks": 99,
+          "qty": 4
+        },
+        {
+          "order_id": "X",
+          "side": "ask",
+          "price_ticks": 102,
+          "qty": 8
+        },
+        {
+          "order_id": "Y",
+          "side": "ask",
+          "price_ticks": 101,
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "session": "mon",
+      "kind": "execute",
+      "event_time_ns": 1741613400000000010,
+      "recv_time_ns": 1741613400000000012,
+      "seq": 12,
+      "order_id": "A",
+      "qty": 2
+    },
+    {
+      "session": "mon",
+      "kind": "modify",
+      "event_time_ns": 1741613400000000011,
+      "recv_time_ns": 1741613400000000014,
+      "seq": 11,
+      "order_id": "A",
+      "price_ticks": 100,
+      "qty": 9
+    },
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000013,
+      "recv_time_ns": 1741613400000000013,
+      "seq": 13,
+      "order_id": "D",
+      "side": "bid",
+      "price_ticks": 100,
+      "qty": 3
+    },
+    {
+      "session": "mon",
+      "kind": "execute",
+      "event_time_ns": 1741613400000000010,
+      "recv_time_ns": 1741613400000000018,
+      "seq": 12,
+      "order_id": "A",
+      "qty": 2
+    },
+    {
+      "session": "mon",
+      "kind": "modify",
+      "event_time_ns": 1741613400000000014,
+      "recv_time_ns": 1741613400000000014,
+      "seq": 14,
+      "order_id": "B",
+      "price_ticks": 100,
+      "qty": 8
+    },
+    {
+      "session": "mon",
+      "kind": "modify",
+      "event_time_ns": 1741613400000000015,
+      "recv_time_ns": 1741613400000000015,
+      "seq": 15,
+      "order_id": "Y",
+      "price_ticks": 102,
+      "qty": 5
+    },
+    {
+      "session": "mon",
+      "kind": "cancel",
+      "event_time_ns": 1741613400000000016,
+      "recv_time_ns": 1741613400000000016,
+      "seq": 16,
+      "order_id": "C"
+    },
+    {
+      "session": "mon",
+      "kind": "execute",
+      "event_time_ns": 1741613400000000017,
+      "recv_time_ns": 1741613400000000017,
+      "seq": 17,
+      "order_id": "X",
+      "qty": 8
+    },
+    {
+      "session": "mon",
+      "kind": "trade_correction",
+      "event_time_ns": 1741613400000000018,
+      "recv_time_ns": 1741613400000000018,
+      "seq": 18
+    },
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000019,
+      "recv_time_ns": 1741613400000000019,
+      "seq": 19,
+      "order_id": "W",
+      "side": "ask",
+      "price_ticks": 104,
+      "qty": 4
+    },
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000020,
+      "recv_time_ns": 1741613400000000020,
+      "seq": 20,
+      "order_id": "R",
+      "side": "ask",
+      "price_ticks": 101,
+      "qty": 2
+    },
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000021,
+      "recv_time_ns": 1741613400000000021,
+      "seq": 21,
+      "order_id": "N",
+      "side": "bid",
+      "price_ticks": 97,
+      "qty": 6
+    },
+    {
+      "session": "mon",
+      "kind": "modify",
+      "event_time_ns": 1741613400000000022,
+      "recv_time_ns": 1741613400000000022,
+      "seq": 22,
+      "order_id": "A",
+      "price_ticks": 100,
+      "qty": 7
+    }
+  ],
+  "probes": [
+    "A",
+    "D",
+    "B",
+    "N",
+    "Y",
+    "C",
+    "X"
+  ]
+}
