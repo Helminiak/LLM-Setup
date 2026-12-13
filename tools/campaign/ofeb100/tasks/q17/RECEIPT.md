@@ -47,7 +47,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/training_revision_received_after_freeze.json` d0cd51af092336cec496a0d22884cef20df7e682bc0ec903cad6c041edc6e833
 - `fixtures/unobservable_exit_for_competing_strategy.json` c1b1a0238eb297b716d689573c8aa7e8ac4f4e994a9732c5ab1d67b66672c392
 - `fixtures/unreceived_audit_sequence.json` 9b5a63e72b6a75dd99f95803dcd26c4e3ccee7c31bee4536d86400d23f996d16
-- `grader.py` 6b3b8926f252d5782846a7dd1f28f305758e568f9578c09e54586fb51bb368b3
+- `grader.py` 8032ada8aaa0e997ad208f9f6ed568c18aa96a9bb20005aae488bc7442f3a7c7
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66

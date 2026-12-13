@@ -185,7 +185,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/unchanged_protects_existing_tighter_stop.json` 36149d2143ad0dd1ccc109ac77380a820a290eb4271afee6175df9b6f5cb03b1
 - `fixtures/valid_zero_entry_basis_with_stop_touch.json` 3bdc88dcbde8cbe38fac3cdefa33ba0dc053d35e9cb8daf36d3573489dcda698
 - `fixtures/wrong_exit_side_precedes_touch.json` 2f8b5005bee50f00ae33cd3df4bcc34a88b4d43472b66a257b9a0d0e17a10492
-- `grader.py` 6b3b8926f252d5782846a7dd1f28f305758e568f9578c09e54586fb51bb368b3
+- `grader.py` 8032ada8aaa0e997ad208f9f6ed568c18aa96a9bb20005aae488bc7442f3a7c7
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m10.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m11.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66

@@ -53,7 +53,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/session_close_before_decision.json` 335a4d5a1d0d63fd1c14f35762ec563659fae34fd029ddf42e5f755c94501c11
 - `fixtures/unknown_direction_robust.json` a235159b3487efe8b1782d51c6f0e002bcb7899e002ff1adea5f84c574203274
 - `fixtures/unknown_direction_straddles.json` 69804906c82f323fe0a7d264085795c413570316b94b9536f96f8ea7dec22aeb
-- `grader.py` 6b3b8926f252d5782846a7dd1f28f305758e568f9578c09e54586fb51bb368b3
+- `grader.py` 8032ada8aaa0e997ad208f9f6ed568c18aa96a9bb20005aae488bc7442f3a7c7
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
