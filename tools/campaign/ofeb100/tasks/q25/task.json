@@ -1,0 +1,16 @@
+{
+  "id": "ofeb-q25",
+  "category": "statistical_failure_modes",
+  "prompt": "Audit a precomputed synthetic statistical analysis. Implement audit_analysis(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has claim (exactly \"POSITIVE_NET_EXCESS\"), integer estimate_ticks, ci95_ticks=[low,high], definitions_frozen (boolean), windows (a list of records with integer session, start_ns, end_ns, event_n), overlap_treatment (exactly \"INDEPENDENT\" or \"SESSION_BLOCK\"), selection_rule (exactly \"PREDECLARED\" or \"REPEAT_UNTIL_PASS\"), bootstrap_unit (exactly \"SESSION_BLOCK\" or \"EVENT_IID\"), integer loso_min_ticks, integer tested_variants_n, and bh_adjusted (boolean). Windows are half-open [start_ns,end_ns) and valid windows have start_ns < end_ns.\n\nUse this exact precedence. First, definitions_frozen=false is the defect DEFINITIONS_NOT_FROZEN and requires FREEZE_DEFINITIONS_BEFORE_EVALUATION. Next, if any two windows from the same session overlap and overlap_treatment=INDEPENDENT, the defect is OVERLAPPING_WINDOWS_DOUBLE_COUNT and the required repair is REANALYZE_WITH_NONOVERLAPPING_WINDOWS_OR_SESSION_BLOCK. Next, selection_rule=REPEAT_UNTIL_PASS is REPEATED_TESTING_UNTIL_PASS and requires PREDECLARE_ONE_ANALYSIS_BEFORE_RESULTS. Next, bootstrap_unit=EVENT_IID is EVENT_IID_BOOTSTRAP and requires RECOMPUTE_WITH_SESSION_BLOCK_BOOTSTRAP. Next, loso_min_ticks <= 0 is LOSO_NOT_POSITIVE and requires REPORT_POSITIVE_LOSO_AT_EVERY_STOP. Finally, tested_variants_n > 1 with bh_adjusted=false is MULTIPLE_TESTING_NOT_CORRECTED and requires APPLY_BH_ACROSS_ALL_TESTED_VARIANTS. If none fails, defect and required_evidence are NONE.\n\nReturn exactly these fields: claim_status (CLAIM_UNSUPPORTED or ANALYSIS_VALID_FOR_STATED_CLAIM), defect (DEFINITIONS_NOT_FROZEN, OVERLAPPING_WINDOWS_DOUBLE_COUNT, REPEATED_TESTING_UNTIL_PASS, EVENT_IID_BOOTSTRAP, LOSO_NOT_POSITIVE, MULTIPLE_TESTING_NOT_CORRECTED, or NONE), required_evidence (FREEZE_DEFINITIONS_BEFORE_EVALUATION, REANALYZE_WITH_NONOVERLAPPING_WINDOWS_OR_SESSION_BLOCK, PREDECLARE_ONE_ANALYSIS_BEFORE_RESULTS, RECOMPUTE_WITH_SESSION_BLOCK_BOOTSTRAP, REPORT_POSITIVE_LOSO_AT_EVERY_STOP, APPLY_BH_ACROSS_ALL_TESTED_VARIANTS, or NONE), estimate_ticks (copied integer), interval_ticks (the same two-integer inclusive pair), and interval_encoding (exactly INCLUSIVE_INTEGER_TICKS). The interval is copied even when the claim is unsupported. A defect always has CLAIM_UNSUPPORTED; NONE always has ANALYSIS_VALID_FOR_STATED_CLAIM. Do not infer a defect from the sign of the estimate or interval.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q25/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

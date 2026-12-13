@@ -1,0 +1,16 @@
+{
+  "id": "ofeb-q26",
+  "category": "statistical_failure_modes",
+  "prompt": "Audit a precomputed synthetic holdout claim. Implement audit_holdout(payload) and return exactly one Python dictionary; the grader calls only this function and inspects only its returned value. Your entire answer must be one ```python fenced block containing the function and any helpers. Do not use floats, files, imports that access the network, environment or filesystem, subprocesses, or prose outside the block.\n\nThe payload has claim (exactly \"POSITIVE_HOLDOUT_EXCESS\"), integer estimate_ticks, ci95_ticks=[low,high], selection_timing (exactly \"BEFORE_HOLDOUT\" or \"AFTER_HOLDOUT\"), universe_definition (exactly \"ALL_ELIGIBLE_AT_ENTRY\" or \"SURVIVORS_AT_END\"), definitions_frozen_before_holdout (boolean), bootstrap_unit (exactly \"SESSION_BLOCK\" or \"EVENT_IID\"), integer loso_min_ticks, integer tested_variants_n, and bh_adjusted (boolean).\n\nUse this exact precedence. If selection_timing=AFTER_HOLDOUT, selection_step=HELDOUT_RESULT_SELECTION and required_evidence=FREEZE_SELECTION_BEFORE_HOLDOUT_AND_RETEST_ON_UNTOUCHED_HOLDOUT. Otherwise, if universe_definition=SURVIVORS_AT_END, selection_step=SURVIVOR_BIASED_UNIVERSE and required_evidence=INCLUDE_ALL_ENTRY_ELIGIBLE_ENTITIES_AND_TRACK_NON_SURVIVORS. Otherwise, if definitions_frozen_before_holdout=false, selection_step=DEFINITIONS_NOT_FROZEN and required_evidence=FREEZE_DEFINITIONS_BEFORE_HOLDOUT_ACCESS. Otherwise, if bootstrap_unit=EVENT_IID, selection_step=EVENT_IID_BOOTSTRAP and required_evidence=RECOMPUTE_WITH_SESSION_BLOCK_BOOTSTRAP. Otherwise, if loso_min_ticks <= 0, selection_step=LOSO_NOT_POSITIVE and required_evidence=REPORT_POSITIVE_LOSO_AT_EVERY_STOP. Finally, if tested_variants_n > 1 and bh_adjusted=false, selection_step=MULTIPLE_TESTING_NOT_CORRECTED and required_evidence=APPLY_BH_ACROSS_ALL_TESTED_VARIANTS. If no step fails, both are NONE. A failed step returns claim_status=CLAIM_UNSUPPORTED; a clean payload returns CLAIM_SUPPORTED_FOR_STATED_UNIVERSE.\n\nReturn exactly these fields: claim_status (CLAIM_UNSUPPORTED or CLAIM_SUPPORTED_FOR_STATED_UNIVERSE), selection_step (HELDOUT_RESULT_SELECTION, SURVIVOR_BIASED_UNIVERSE, DEFINITIONS_NOT_FROZEN, EVENT_IID_BOOTSTRAP, LOSO_NOT_POSITIVE, MULTIPLE_TESTING_NOT_CORRECTED, or NONE), required_evidence (FREEZE_SELECTION_BEFORE_HOLDOUT_AND_RETEST_ON_UNTOUCHED_HOLDOUT, INCLUDE_ALL_ENTRY_ELIGIBLE_ENTITIES_AND_TRACK_NON_SURVIVORS, FREEZE_DEFINITIONS_BEFORE_HOLDOUT_ACCESS, RECOMPUTE_WITH_SESSION_BLOCK_BOOTSTRAP, REPORT_POSITIVE_LOSO_AT_EVERY_STOP, APPLY_BH_ACROSS_ALL_TESTED_VARIANTS, or NONE), estimate_ticks (copied integer), interval_ticks (the same two-integer inclusive pair), and interval_encoding (exactly INCLUSIVE_INTEGER_TICKS). The interval is copied even for an unsupported claim. Do not infer a selection defect from the sign of the estimate or interval.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [],
+  "check": {
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q26/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

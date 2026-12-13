@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"name":"clean_predeclared_session_block","fixture":"fixtures/clean_predeclared_session_block.json","kind":"positive","expected":"no defect under the frozen F4-style screen"},
+    {"name":"overlapping_windows","fixture":"fixtures/overlapping_windows.json","kind":"positive","boundary":true,"expected":"same-session overlap treated as independent is named and repaired"},
+    {"name":"repeated_until_pass","fixture":"fixtures/repeated_until_pass.json","kind":"positive","expected":"repeating until a pass is found is named and repaired"},
+    {"name":"overlap_precedes_repeat","fixture":"fixtures/overlap_precedes_repeat.json","kind":"negative","expected":"overlap wins over a later repeated-testing defect"},
+    {"name":"event_iid_bootstrap","fixture":"fixtures/event_iid_bootstrap.json","kind":"negative","expected":"event-IID uncertainty is not accepted"},
+    {"name":"multiple_variants_unadjusted","fixture":"fixtures/multiple_variants_unadjusted.json","kind":"negative","expected":"unadjusted variant multiplicity is not accepted"}
+  ]
+}

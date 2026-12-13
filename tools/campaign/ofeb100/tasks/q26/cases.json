@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"name":"clean_entry_universe","fixture":"fixtures/clean_entry_universe.json","kind":"negative","expected":"clean selection and universe support the stated holdout claim"},
+    {"name":"selected_after_holdout","fixture":"fixtures/selected_after_holdout.json","kind":"positive","expected":"the holdout result was used for selection"},
+    {"name":"survivor_only_universe","fixture":"fixtures/survivor_only_universe.json","kind":"positive","boundary":true,"expected":"survivor-only inclusion changes the claimed universe"},
+    {"name":"holdout_precedes_survivor","fixture":"fixtures/holdout_precedes_survivor.json","kind":"positive","expected":"post-holdout selection takes precedence when both defects exist"},
+    {"name":"definitions_opened_early","fixture":"fixtures/definitions_opened_early.json","kind":"negative","expected":"holdout access before the freeze is named"},
+    {"name":"event_iid_and_unadjusted","fixture":"fixtures/event_iid_and_unadjusted.json","kind":"negative","expected":"session dependence failure is named before multiplicity"}
+  ]
+}
