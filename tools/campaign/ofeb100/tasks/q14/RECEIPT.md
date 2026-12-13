@@ -96,7 +96,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/unknown_long_aggressor_abstains.json` f427be715e3674d41cdb56c9bc8787dd5a88eee491e168e1287a74675481a682
 - `fixtures/unrecovered.json` 606e6184056d27d097c942d25bf335f69327a0a22ee9149043490a958fe7a90a
 - `fixtures/zero_quantity_trade_is_invalid.json` 0132cb28aa7d5e32224dd846240ac224a66d9e3c726fdc1e4ffdda3edb572e1b
-- `grader.py` 884eccaf0535de3476591326051a7c942f52dc45657e87b7b1150601030610c9
+- `grader.py` c372a829c4c9ca9a5d6b08121f3c018373da077ba9bbddb8d4b90251b2714140
 - `mutants/__pycache__/m1.cpython-314.pyc` a9a9943954c5d4393881838567f2e4861c4fb4ff06face870680983eac56136d
 - `mutants/__pycache__/m2.cpython-314.pyc` d7239bc5a353a35df7c2eb34847b2e9cda40d0cfab7792023d7c96171701fca0
 - `mutants/__pycache__/m3.cpython-314.pyc` 9d77f7d7e06c19f2c39585eb98798171500d59447f7254d61b1f47ca22602429

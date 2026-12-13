@@ -1,31 +1,34 @@
 import ast, json, os, re, subprocess, sys, tempfile
 
-FORBIDDEN_CALLS = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint"}
-FORBIDDEN_ATTRS = {"socket", "subprocess", "urllib", "requests", "pathlib", "shutil", "http", "ftplib", "ctypes"}
-FORBIDDEN_OS = {"environ", "getenv", "system", "popen", "remove", "unlink", "rmdir", "rename", "spawn"}
+ALLOWED_MODULES = {"copy", "math", "itertools", "functools", "collections", "dataclasses",
+                   "enum", "typing", "bisect", "heapq", "operator", "__future__", "abc", "numbers"}
+FORBIDDEN_CALLS = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "vars", "dir"}
+FORBIDDEN_ATTRS = {"open", "read", "read_text", "read_bytes", "readlines", "write", "write_text",
+                   "write_bytes", "loadtxt", "load", "urlopen", "socket", "system", "popen", "spawn"}
 
 
 def _reject_forbidden_io(code):
-    """Inspect the parsed module, not the raw text: a comment or string mentioning open( is not a call."""
+    """Inspect the parsed module. Imports are allowlisted rather than denylisted: a denylist missed a
+    candidate that read the answer key with io.open, which is neither a bare open() call nor a module
+    name anyone had thought to ban."""
     try:
         tree = ast.parse(code)
     except SyntaxError:
         raise ValueError("artifact is not valid python")
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS:
-            raise ValueError("artifact attempts forbidden I/O: call to %s" % node.func.id)
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS:
+                raise ValueError("artifact attempts forbidden I/O: call to %s" % node.func.id)
+            if isinstance(node.func, ast.Attribute) and node.func.attr in FORBIDDEN_ATTRS:
+                raise ValueError("artifact attempts forbidden I/O: call to .%s()" % node.func.attr)
         if isinstance(node, (ast.Import, ast.ImportFrom)):
-            names = [a.name.split(".")[0] for a in node.names] if isinstance(node, ast.Import) else \
-                    [(node.module or "").split(".")[0]]
+            names = [a.name.split(".")[0] for a in node.names] if isinstance(node, ast.Import) \
+                    else [(node.module or "").split(".")[0]]
             for name in names:
-                if name in FORBIDDEN_ATTRS or name == "os":
-                    raise ValueError("artifact attempts forbidden I/O: import %s" % name)
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
-            if node.value.id == "os" and node.attr in FORBIDDEN_OS:
-                raise ValueError("artifact attempts forbidden I/O: os.%s" % node.attr)
-            if node.value.id in FORBIDDEN_ATTRS:
-                raise ValueError("artifact attempts forbidden I/O: %s.%s" % (node.value.id, node.attr))
-
+                if name not in ALLOWED_MODULES:
+                    raise ValueError("artifact imports a module outside the permitted set: %s" % name)
+        if isinstance(node, ast.Attribute) and node.attr in FORBIDDEN_ATTRS:
+            raise ValueError("artifact accesses a forbidden attribute: %s" % node.attr)
 
 def extract(text):
     matches = re.findall(r"^```python\n(.*?)^```[ \t]*$", text, re.M | re.S)

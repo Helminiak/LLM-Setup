@@ -115,6 +115,8 @@ def restricted_builtins(violations):
         "id set slice sorted staticmethod str sum super tuple type zip"
     )
     namespace = {name: getattr(builtins, name) for name in names.split()}
+    # ordinary constants a correct answer may reference
+    namespace.update({"NotImplemented": NotImplemented, "Ellipsis": Ellipsis})
     namespace.update({
         name: value for name, value in vars(builtins).items()
         if isinstance(value, type) and issubclass(value, BaseException)
