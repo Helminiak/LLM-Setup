@@ -14,8 +14,9 @@ owner-defined because the baseline does not specify a tag layout. A snapshot is 
 ## Provenance-tagged rules
 
 - A receiver must not trust a book across a sequence discontinuity until it has recovery evidence `[EXCHANGE]`.
-- Duplicate replay of an identical sequence is ignored after the first copy; a conflicting duplicate is unsafe
-  `[OWNER]`.
+- Duplicate identity is determined by every event field except `recv_time_ns`: a retransmission with the same
+  `seq` and all other fields equal is ignored after the first copy even when it arrived later; a same-sequence
+  event differing in any other field is a conflicting duplicate and is unsafe `[OWNER]`.
 - The decision horizon uses `recv_time_ns`; `event_time_ns` is descriptive and may not make a late-arriving event
   visible `[OWNER]`.
 - Events are replayed in sequence order after the horizon filter, and a gap is recoverable only with a matching

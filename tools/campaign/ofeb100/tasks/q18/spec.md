@@ -16,6 +16,13 @@ cash accounting, and marked net expectancy. Narrative execution commentary is no
 - Activation latency, displayed quantity ahead, FIFO ordering, touch-not-fill behavior, and cancellation
   timing are `[OWNER]` assumptions. They are not claims about CME, Rithmic, or NinjaTrader behavior.
 - Commission, slippage, mark valuation, and floor expectancy are `[OWNER]` accounting definitions.
+- Cancellation arbitration is `[OWNER]`: a cancel removes only the named order's unfilled remainder and never
+  reverses already-filled contracts or their accounting. A fill is committed when its trade is processed, so
+  eligibility established before cancellation takes effect still counts. For a cancel and trade at the same
+  `event_time_ns`, ascending `seq` is the tie-break: the lower-sequence event is processed first, and due
+  cancellation is applied before the cancel event itself. Queue-ahead is consumed before working orders; a
+  cancel while that queue is draining leaves prior queue-wait counts unchanged, removes the remaining order,
+  and cannot promote or refill it.
 - Receive-time filtering and sequence recovery are `[OWNER]` evidence rules; opaque session IDs are
   `[OWNER]` labels, so repeated IDs can represent a DST-like boundary without a vendor calendar claim.
 
