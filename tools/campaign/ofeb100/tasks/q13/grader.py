@@ -26,6 +26,7 @@ import typing
 import __future__
 
 
+PROTOCOL_DUNDERS = {"__init__", "__str__", "__repr__", "__len__", "__eq__", "__ne__", "__hash__", "__iter__", "__next__", "__enter__", "__exit__", "__lt__", "__le__", "__gt__", "__ge__", "__add__", "__sub__", "__mul__", "__truediv__", "__floordiv__", "__mod__", "__bool__", "__call__", "__contains__", "__getitem__", "__setitem__", "__delitem__"}
 ROOT = Path(__file__).resolve().parent
 FENCE = re.compile(r"\s*```python[ \t]*\r?\n(.*?)\r?\n```[ \t]*\s*", re.DOTALL)
 EXPORTS = (
@@ -66,7 +67,8 @@ def checked_code(source, path):
                 or isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div)):
             raise ValueError("use integer arithmetic")
         if isinstance(node, ast.Attribute) and (
-                node.attr.startswith("__") or node.attr in ("format", "format_map")):
+                (node.attr.startswith("__") and node.attr not in PROTOCOL_DUNDERS)
+                or node.attr in ("format", "format_map")):
             raise ValueError("reflective interpreter access is disallowed")
         if isinstance(node, ast.Name) and node.id in {
             "__builtins__", "__loader__", "__spec__", "__file__", "__package__", "__cached__",
@@ -96,7 +98,7 @@ def restricted_builtins(violations):
 
     def checked_attribute(operation):
         def access(obj, name, *args):
-            if name.startswith("__") or name in ("format", "format_map"):
+            if (name.startswith("__") and name not in PROTOCOL_DUNDERS) or name in ("format", "format_map"):
                 reject("disallowed reflective access")
             return operation(obj, name, *args)
         return access
@@ -105,7 +107,7 @@ def restricted_builtins(violations):
         "__build_class__ abs all any ascii bin bool bytearray bytes callable chr classmethod "
         "dict divmod enumerate filter format frozenset hash hex int isinstance issubclass iter "
         "len list map max min next object oct ord pow print property range repr reversed round "
-        "set slice sorted staticmethod str sum super tuple type zip"
+        "id set slice sorted staticmethod str sum super tuple type zip"
     )
     namespace = {name: getattr(builtins, name) for name in names.split()}
     namespace.update({

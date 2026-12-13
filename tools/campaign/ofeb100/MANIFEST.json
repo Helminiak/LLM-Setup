@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T00:12:45-05:00",
+ "updated_at": "2026-12-13T00:21:19-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -166,7 +166,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "A7_REPLAY_CLEAN_PENDING_FRESH_CHALLENGE",
+   "state": "A7_REJECTED_ROUND3",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -193,7 +193,8 @@
    "a7": "33 of 47 challenge attempts survived the grader before guided correction",
    "guided": true,
    "guided_at": "2026-12-12T23:54:52-05:00",
-   "replay": "40 of 40 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception"
+   "replay": "40 of 40 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception",
+   "a7_round3": "volatility above 20 untested; clock-skewed events can be dropped; an answer right only on its first call passes; super().__init__ and id() were wrongly rejected"
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
@@ -228,7 +229,7 @@
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "A7_REPLAY_CLEAN_PENDING_FRESH_CHALLENGE",
+   "state": "A7_REJECTED_ROUND3",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -255,7 +256,8 @@
    "a7": "27 of 42 challenge attempts survived the grader before guided correction",
    "guided": true,
    "guided_at": "2026-12-12T23:54:52-05:00",
-   "replay": "42 of 42 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception"
+   "replay": "42 of 42 challenger implementations now rejected by an assertion, 0 still pass, 0 by exception",
+   "a7_round3": "short 40 with 2 contracts protected can be amended instead of blocked; null group filled from an older snapshot; purity across calls; super().__init__ and id() wrongly rejected"
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
@@ -636,5 +638,15 @@
   ],
   "scope": "Provenance section per spec plus reconciliation of the six contradictions found against the register; documentation and definitions only, no assertion weakened",
   "status": "complete, all six validate"
+ },
+ "isolation_probe": {
+  "at": "2026-12-13T00:21:19-05:00",
+  "claim": "a submitted answer can walk stack frames into the grader's globals (third-round review)",
+  "finding": "FALSE as stated for q14/q16: the candidate runs in a separate subprocess with only the payload, so no grader or expectation state is reachable in memory. Direct disk access to cases.json is blocked by the artefact scan, which now parses the module.",
+  "residual": "q14 and q16 have no runtime sandbox. A candidate that builds a module name dynamically could still attempt file access. Not demonstrated, not proven closed, recorded as an open risk."
+ },
+ "sandbox_defect_3": {
+  "finding": "the static attribute rule rejected every dunder, so super().__init__() failed, and id() was absent from the allowed builtins though the prompt says built-ins are usable",
+  "fix": "protocol dunders allowed, introspection dunders still blocked; id added"
  }
 }
