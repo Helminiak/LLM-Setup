@@ -290,7 +290,14 @@ def report(res, adir, tid, task, args):
                           "checks": [{"name": n, "pass": p, "detail": d} for n, p, d in res.lines]}, indent=1))
     else:
         for n, p, d in res.lines:
-            print("%-24s %s%s" % (n, "PASS" if p else "FAIL", ("  " + d) if (d and not p) else ""))
+            # a check may return a structured detail; concatenating it raised TypeError and turned a
+            # documented failure into a validator crash, and a crash is not a rejection result.
+            if d and not p:
+                detail = d if isinstance(d, str) else json.dumps(d, sort_keys=True, default=str)
+                detail = "  " + detail[:300]
+            else:
+                detail = ""
+            print("%-24s %s%s" % (n, "PASS" if p else "FAIL", detail))
     if res.ok and not args.json:
         write_receipt(adir, tid, task)
     return 0 if res.ok else 1
