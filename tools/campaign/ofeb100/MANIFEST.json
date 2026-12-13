@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T21:02:40-05:00",
+ "updated_at": "2026-12-12T21:05:10-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -42,11 +42,12 @@
   "q02": {
    "domain": "sequence-gap detection, snapshot recovery, deterministic replay",
    "author": "5090fe_codex",
-   "state": "VALIDATED",
+   "state": "REJECTED",
    "validated_at": "2026-12-12T20:15:53-05:00",
    "independent": "accepted; two undocumented branches, clarification requested",
-   "verified_at": "2026-12-12T19:57:10-05:00",
-   "note": "clarified: first-event bootstrap and equal-sequence snapshot identity"
+   "verified_at": "2026-12-12T21:05:10-05:00",
+   "note": "clarified: first-event bootstrap and equal-sequence snapshot identity",
+   "reason": "duplicate identity omits recv_time: the DST fixture has two seq-11 events differing only in recv_time_ns while the written rule makes that a conflicting duplicate, so the case demands the opposite of the stated rule"
   },
   "q03": {
    "domain": "absorption detection",

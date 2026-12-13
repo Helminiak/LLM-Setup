@@ -84,3 +84,14 @@ graded verdict.
 
 q18 is the fourth rejection on reporting-contract or arbitration ambiguity rather than on engine capability, and
 the only one that touches execution accounting, which is precisely where an unstated rule is most expensive.
+
+## Round 7 — q02 re-verification (after its clarification)
+
+**REJECTED**, on a fixture that contradicts its own rule. `fixtures/dst_duplicate.json` carries two seq-11
+`add` events for order `a1`, identical except `recv_time_ns` (200 and 250). The prompt states duplicate
+identity of the event, which makes that a conflicting duplicate requiring abstention — yet the case
+`duplicate_and_explicit_dst_session` expects `status: complete`. A candidate reading the rule literally
+abstains and fails a case that was meant to demonstrate successful DST replay.
+
+The clarification itself worked: the verifier confirms both the first-event bootstrap and equal-sequence
+snapshot identity are now determinate. The defect is a second, independent one in the duplicate rule.
