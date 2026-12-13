@@ -62,10 +62,12 @@ def rows_by_id(doc):
 def pick(rec, want_accepted=None):
     """Normalise one task record to the fields the scorecard reports."""
     return {
-        "accepted": bool(rec.get("accepted")),
+        # owner rule: a truncated response counts against operational acceptance even when the grader
+        # accepted what it could extract
+        "accepted": bool(rec.get("accepted")) and not bool(rec.get("truncated")),
         "wall_ms": rec.get("wall_ms") or 0,
         "completion_tokens": rec.get("completion_tokens") or 0,
-        "reasoning_tokens": rec.get("reasoning_tokens") or rec.get("reasoning_tokens_est") or 0,
+
         "truncated": bool(rec.get("truncated")),
     }
 
@@ -105,7 +107,6 @@ def main():
             acc = sum(1 for r in recs if r["accepted"])
             ms = sum(r["wall_ms"] for r in recs)
             toks = sum(r["completion_tokens"] for r in recs)
-            rtoks = sum(r["reasoning_tokens"] for r in recs)
             walls = sorted(r["wall_ms"] for r in recs)
             return {
                 "tasks": len(ids),
@@ -116,8 +117,6 @@ def main():
                 "summed_task_wall_s": round(ms / 1000.0, 1),
                 "completion_tokens": toks,
                 "tokens_per_accepted": round(toks / acc, 1) if acc else None,
-                "reasoning_tokens": rtoks,
-                "reasoning_per_accepted": round(rtoks / acc, 1) if acc else None,
                 "truncations": sum(1 for r in recs if r["truncated"]),
                 "median_wall_ms": int(statistics.median(walls)) if walls else None,
             }
@@ -127,9 +126,15 @@ def main():
                "general": agg(general), "risk_gate": agg(GATE)}
         row["risk_gate_pass"] = all(v[t]["accepted"] for t in GATE)
         row["risk_gate_failed_tasks"] = [t for t in GATE if not v[t]["accepted"]]
-        row["sources"] = {"retained": src["retained"], "of_block": srcs.get("of01"),
-                          "block2": srcs.get(protocol[0]), "general": srcs.get(general[0]),
-                          "gate_retest": srcs.get(GATE[0])}
+        def files_for(ids):
+            return sorted({srcs[t] for t in ids if t in srcs})
+        row["sources_by_block"] = {
+            "first_pass_retained": files_for([t for t in all_ids if srcs.get(t) == src["retained"]]),
+            "general_block": files_for([t for t in general if (srcs.get(t) or "").startswith("gb-")]),
+            "of_block": files_for([t for t in TRADING if (srcs.get(t) or "").startswith(("ob-", "ofb-"))]),
+            "block2": files_for([t for t in all_ids if (srcs.get(t) or "").startswith("b2-")]),
+            "gate_retest": files_for(GATE),
+        }
         row["distinct_tasks"] = len(v)
         out[name] = row
 
@@ -154,19 +159,33 @@ def main():
         "elapsed_definition": ("labelled summed_task_wall_s: the sum of the selected per-task wall times. It "
                                "is not end-to-end runtime and excludes model load, lane teardown and "
                                "discarded attempts."),
+        "budgets": ("66 vectors 4096; authored of-block 4096; three general tasks carried in block2 8192; "
+                    "general block 8192; gate-retest 8192 for all eight configurations"),
+        "no_reasoning_metrics": ("reasoning-token counts are recorded per run, not per task, so they are not "
+                                 "published here and cannot be re-derived from the reconciliation"),
         "token_definition": ("completion tokens only, summed over the selected records including tasks that "
                              "failed; prompt tokens are excluded. tokens_per_accepted divides by accepted "
                              "tasks, so it already carries the cost of the failures."),
         "vector_expectations": ("DERIVED, not independently established: the five vector classes and the "
                                 "offending-field labels were derived from the vector ids in the bridge "
                                 "evidence. They are not an independent authority on protocol conformance."),
+        "truncation_rule": ("a response truncated at the completion budget counts as non-acceptance even if "
+                            "the grader accepted the extracted answer; the reconciliation keeps both "
+                            "grader_accepted and the counted accepted value so the difference is visible"),
+        "eligibility_rule": ("A run is eligible when it exercised the frozen suite qual-expanded-v4 with the "
+                             "final grader revision and the configuration under test. The of01/of13 patch "
+                             "reruns (qf-patch-*) were suite-development checks that corrected grader defects "
+                             "before the suite was frozen; they are measurements of neither the frozen suite nor "
+                             "the final graders, so they are excluded by this rule. The final of-block runs "
+                             "(ob-*/ofb-*) are the measurements."),
         "limitations": [
             "one pass per task per configuration: an observed ordering, not a significance result; "
             "truncation documents behaviour at the tested budget and does not establish a lower bound at a "
             "higher one",
-            "cand-mtppatched-v3 truncates a large share of block2 even at 4096; its row is a floor",
-            "the 66 vectors are adversarial and separate configurations weakly (14/66 to 23/66 across the "
-            "field) but cannot resolve differences inside the leading group",
+            "cand-mtppatched-v3 truncated 26 of its 69 block2 tasks at 4096 and 27 records overall: the row reports measured behaviour at the tested budgets and is not a lower bound at a higher one",
+            "the 66 vectors separate configurations only weakly: scores run 14/66 (cand-mtppatched-v3) to 23/66 "
+            "(prod-basalt), while cand-fused-pihermes, cand-freehand and stock-iq4xs each score 18/66 and "
+            "worker-freehand-low 20/66, so this block does not order that group",
         ],
     }
     json.dump({"meta": meta, "configs": out}, open(OUT_JSON, "w"), indent=1)
