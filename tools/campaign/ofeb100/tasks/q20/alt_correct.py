@@ -5,7 +5,10 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                and e.get("decision_time_ns", 10**30) <= decision_time_ns]
     if not visible:
         return {"status": "abstain", "reason": "no_data"}
-    if any(e.get("event_time_ns", -10**30) < decision_time_ns - max_event_age_ns
+    # Only signal records are market observations.  Old fills and controls
+    # remain authoritative and are deliberately retained.
+    if any(e.get("kind") == "signal"
+           and e.get("event_time_ns", -10**30) < decision_time_ns - max_event_age_ns
            for e in visible):
         return {"status": "abstain", "reason": "stale_event"}
     unique, duplicates = {}, 0
@@ -20,7 +23,7 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
     snaps = {s["snapshot_seq"]: s for s in snapshots}
     st = {"p": 0, "lots": [], "stop": 0, "real": 0, "comm": 0, "slip": 0,
           "order": None, "target": 0, "left": 0, "seen": set(), "blocked": False,
-          "hb": -10**30, "emergency": -10**30, "fills": 0}
+          "hb": -10**30, "emergency": -10**30, "fills": 0, "mark": None}
     recovered = False
 
     def recover(s):
@@ -68,6 +71,8 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
         k = e["kind"]
         if k == "heartbeat":
             st["hb"] = e["event_time_ns"]
+            if "mark_tick" in e:
+                st["mark"] = e["mark_tick"]
         elif k == "control":
             if e["action"] == "emergency_stop":
                 st["blocked"], st["emergency"] = True, e["event_time_ns"]
@@ -79,10 +84,10 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                 return fail("stale_event")
         elif k == "signal":
             t = e["target_position_contracts"]
-            if abs(t) > max_position_contracts:
-                return fail("deterministic_limits")
             if st["blocked"] and t:
                 return fail("emergency_inhibition")
+            if abs(t) > max_position_contracts:
+                return fail("deterministic_limits")
             if st["p"] and t and (st["p"] > 0) != (t > 0):
                 return fail("unintended_reversal")
             if st["order"] is not None and st["left"]:
@@ -142,6 +147,12 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
     ps = "inhibited" if st["blocked"] else "active" if st["p"] else "flat"
     qty = sum(q for _, q in st["lots"])
     avg = sum(p * q for p, q in st["lots"]) // qty if qty else 0
+    if st["mark"] is None:
+        unrealized = 0
+    else:
+        d = 1 if st["p"] > 0 else -1 if st["p"] < 0 else 0
+        unrealized = sum((st["mark"] - p) * q * tick_value_cents * d
+                         for p, q in st["lots"])
     return {"status": "recovered" if recovered else "complete", "reason": "complete",
             "duplicate_count": duplicates, "last_seq": last, "session_count": len(sessions),
             "disposition": ps, "position_state": ps, "position_contracts": st["p"],
@@ -150,5 +161,6 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
             "average_entry_tick_floor": avg, "realized_cents": st["real"],
             "net_realized_cents": st["real"] - st["comm"] - st["slip"],
             "commission_cents": st["comm"], "slippage_cents": st["slip"],
+            "unrealized_gross_cents": unrealized,
             "remaining_position_risk_cents": risk(), "fill_count": st["fills"],
             "emergency_inhibited": st["blocked"]}

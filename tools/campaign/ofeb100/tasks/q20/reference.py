@@ -11,10 +11,6 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
     ]
     if not causal:
         return {"status": "abstain", "reason": "no_data"}
-    cutoff = decision_time_ns - max_event_age_ns
-    if any(e.get("event_time_ns", -10**30) < cutoff for e in causal):
-        return {"status": "abstain", "reason": "stale_event"}
-
     by_seq = {}
     duplicate_count = 0
     for event in causal:
@@ -26,6 +22,13 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
         else:
             by_seq[seq] = event
     ordered = sorted(by_seq.values(), key=lambda e: e["seq"])
+    # Signals are the only market observations in this synthetic contract.
+    # Execution reports and control events are authoritative and must never be
+    # age-dropped: a trailing fill or emergency stop is still applied.
+    cutoff = decision_time_ns - max_event_age_ns
+    if any(e.get("kind") == "signal"
+           and e.get("event_time_ns", -10**30) < cutoff for e in ordered):
+        return {"status": "abstain", "reason": "stale_event"}
     snapshot_by_seq = {s["snapshot_seq"]: s for s in snapshots}
     state = {
         "pos": 0,
@@ -45,6 +48,7 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
         "heartbeat": -10**30,
         "emergency_time": -10**30,
         "fills": 0,
+        "mark": None,
     }
     recovered = False
 
@@ -132,6 +136,8 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
 
         if kind == "heartbeat":
             state["heartbeat"] = event["event_time_ns"]
+            if "mark_tick" in event:
+                state["mark"] = event["mark_tick"]
         elif kind == "control":
             if event["action"] == "emergency_stop":
                 state["inhibited"] = True
@@ -144,10 +150,10 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
                 return short("stale_event")
         elif kind == "signal":
             target = event["target_position_contracts"]
-            if abs(target) > max_position_contracts:
-                return short("deterministic_limits")
             if state["inhibited"] and target != 0:
                 return short("emergency_inhibition")
+            if abs(target) > max_position_contracts:
+                return short("deterministic_limits")
             if state["pos"] and target and (state["pos"] > 0) != (target > 0):
                 return short("unintended_reversal")
             if state["auth"] is not None and state["remaining"] > 0:
@@ -221,6 +227,12 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
             return short("risk_budget_violation")
 
     position_state = "inhibited" if state["inhibited"] else "active" if state["pos"] else "flat"
+    if state["mark"] is None:
+        unrealized = 0
+    else:
+        d = direction()
+        unrealized = sum((state["mark"] - price) * qty * tick_value_cents * d
+                         for price, qty in state["lots"])
     return {
         "status": "recovered" if recovered else "complete",
         "reason": "complete",
@@ -239,6 +251,7 @@ def solve(events, snapshots, decision_time_ns, max_position_contracts, risk_budg
         "net_realized_cents": state["realized"] - state["comm"] - state["slip"],
         "commission_cents": state["comm"],
         "slippage_cents": state["slip"],
+        "unrealized_gross_cents": unrealized,
         "remaining_position_risk_cents": risk(),
         "fill_count": state["fills"],
         "emergency_inhibited": state["inhibited"],

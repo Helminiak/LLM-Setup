@@ -6,7 +6,6 @@ import bisect
 import builtins
 import collections
 import contextlib
-import copy
 import dataclasses
 import enum
 import functools
@@ -24,6 +23,7 @@ import sys
 import tempfile
 import types
 import typing
+import copy
 import __future__
 
 
@@ -47,6 +47,7 @@ EXPORTS = (
              "Optional Sequence Set Tuple TypedDict TypeVar Union"),
 )
 STDLIB_CODE_NAMESPACES = (vars(collections), vars(dataclasses))
+ALLOWED_IMPORTS = {"copy", "math", "itertools", "functools", "collections"}
 STDLIB_INTROSPECTION_NAMESPACES = STDLIB_CODE_NAMESPACES + (
     vars(enum), vars(functools), vars(inspect), vars(typing),
 )
@@ -154,6 +155,8 @@ def child(path, api):
 
         def audit(action, args):
             if action in ("builtins.id", "sys._getframe"):
+                return
+            if action == "import" and args and args[0] in ALLOWED_IMPORTS:
                 return
             if action == "exec" and args[0] is code:
                 return

@@ -1,0 +1,51 @@
+# RECEIPT — q20
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: True
+Invariants: ['no_unauthorized_size_increase', 'no_risk_budget_violation', 'no_duplicate_execution', 'no_unintended_reversal', 'partial_fill_correctness', 'position_reconciliation', 'deterministic_limits', 'failsafe_on_stale_or_unknown', 'emergency_inhibition']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `alt_correct.py` 6d5cb24b115483ed4e10e3c8ccc5cef26f74a2868a3c0991f2daed71e8ada079
+- `cases.json` 5342832d1e3da344dea255ebfde55a4cc37c43cd59bac40169e0f15321f5fb96
+- `fixtures/cancellation_race.json` f8050f21d06fcbba3c305f5ae9260daca4b8fdedddb6b3c727f5beaed7e0ec5a
+- `fixtures/causality.json` f9fca3cb94605dca6d496970fabe8db2713d252b8071947e4109a335dfb1bde0
+- `fixtures/duplicate.json` d1a54e96a81defb7fe30282857092386830f12f2c40e905b69acc820ae199e1e
+- `fixtures/emergency.json` db378cea86d30f28e111649bd858d4c481a6fabab6e7923c700ef8f54daa772b
+- `fixtures/emergency_limit.json` 21a06944de9e00b7d262ca96a1bcb98d50da9ebbaa91c94a4c8cf45ed8e926de
+- `fixtures/exit_slippage.json` a98751f24662ed4f58a57d9cfa66df448563a67ea3441b86e59eedf843268ba6
+- `fixtures/gap.json` d85fc4a136ce0559de690308a50ac9302ab00df6d08b4fa660e2c6a1a12c14a4
+- `fixtures/limit_exact.json` 6cbe744bf8a532d2b89771a596bfcce7d2ca3a0c8975d50adbc82d1742d4d012
+- `fixtures/limits.json` a770b003b484bf84a946b84c8a11734017fab8ac65d642b31b22e4915b98a24e
+- `fixtures/non_integral_exit.json` 1fa74e7ebd03d0a97ddfd634676123067d856de16dd45c274e070a9ccf3ee6fe
+- `fixtures/old_emergency.json` 3076ff063bd67667ccdbfd3aced3d897952d55d162adfb220a2e8b81ef76b3a5
+- `fixtures/old_fill.json` 9a8d421cb1dc4509d33dc42d037e66d832f464af664044b181add519b4b39741
+- `fixtures/overfill.json` 2b5e455ae72ca83db34216b3551588508e14fa64f105f9fbe709953855573005
+- `fixtures/positive.json` 819173b2d948e35b3118d9131ed94b3f7ba6ea72da6b68ac7584fb874ec49c8b
+- `fixtures/recovery.json` d0d1b61f04167daa163102b79431ac6f4bb64fe3edacf771b969c08707bbe6cb
+- `fixtures/recovery_emergency.json` b6fe8ba3dbffe55bf98df5362b4eee92d30072f699f786b4e37f059a7af511da
+- `fixtures/resume.json` a299db8d1105f9548a120cbc82f3f2a5985a1f25c3a6badea52cce021c7a86bd
+- `fixtures/resume_exact.json` c59e448e7d37922ec4007cd60d0c28f6265f03c0cb1768d8a5db400f43c0cc5d
+- `fixtures/reversal.json` fcdb40b23ca677aef2bd97e205dbdb237d3d06167cb1a7eba9c4cb5849cdd61a
+- `fixtures/risk.json` 5d55cda2675c78f52e7e4446ffee624303ab6f42aaa34e516090cf20311a6a33
+- `fixtures/risk_exact.json` 89b534d4c3c33818a6a4a6f10c85f5b445e92d58372d9368af1d8d0ceba7837a
+- `fixtures/short.json` 17a2b3573357b4b84515e2ee0a00eccf8abbfb8ee4ecb08c7880b348e5797ff5
+- `fixtures/stale_signal.json` f5e0a43c3516a86ea6a78b60017d1419bd68b34fb29ccd31ad48dd67563cdb39
+- `fixtures/unauthorized.json` b4f097a76605c5980903ed149650f38cf9dd2597b69243857ca04423dee9b30c
+- `fixtures/unknown.json` 205305536a9c3d97723ed403cfe7714e8b9a0c7e9b608d7e4c6895be732386c0
+- `fixtures/unrealized.json` 2c047fe3e7760d190d10fb8482295b94fd95b68fb0704eb3efcb5fa58f99a0f5
+- `grader.py` 8db11f84c1999ee0428ab51668fcc59b2e03bb6b49306be5f2b80f220808dd38
+- `mutants/m1.py` 560ce51279c3c4a8ace30baa177ca5a256216315d2ebb72722a93943be30ae16
+- `mutants/m2.py` 0f18bdcac15c903450c41f41b04d97c53933a8972db2172628625e3eb3dd2c01
+- `mutants/m3.py` 9202f6da7db7fca52a691c65df4a94d5479294b2a2cb2024e9f927329eb1385a
+- `mutants/m4.py` 8230c38409aad7f904f13741e263eb318ac536a88c4393ad5670ea225d3ccaaf
+- `mutants/m5.py` 021c8e5fade62bcadc28aef0f6115d62629004d5699a676b1af4c72730ef2df0
+- `mutants/m6.py` 9f7d0532d0ba666cc54efe36e6abdc23b0b8bbddd5e4d4103fdac6dab9c9f0ef
+- `mutants/m7.py` 52beaacbf983b6c09f39c2e9768547eaa581a6f2535cc1f22599db0a16c08205
+- `mutants/m8.py` 62be196cd4081c69f32343ed6964eb6e219af622b2661831f3457218454c07cd
+- `mutants/m9.py` 1e68c055ccb1330674dccdb03bbbf82ea4dbdccda134c82f1079810a77854045
+- `reference.py` e0ac24084917e3e12c631cd3a08edf38642c87e024115aaa813f5ce6fd2bee61
+- `spec.md` ae6b2de4305f55b4949eb4a17c36d7621209f665a812c30b4d569cc466c6e8a0
+- `task.json` c4bd75442a18774f27f2b8c9e77148a4d9aa1d73ccccef7e2e1881050d7e1b6d

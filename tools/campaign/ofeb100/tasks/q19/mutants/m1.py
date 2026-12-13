@@ -1,3 +1,4 @@
+# violates: no_duplicate_execution
 """Initialize execution deduplication on connect, losing identities already covered by the snapshot."""
 
 
@@ -47,8 +48,6 @@ def replay(snapshot, deltas):
             order["phase"] = "pending_cancel"
         elif kind == "cancel_ack" and phase == "pending_cancel":
             del orders[order_id]
-        elif kind == "cancel_reject" and phase == "pending_cancel":
-            order["phase"] = "working"
         elif kind == "reduce_ack" and phase == "working" and delta["leaves_qty"] < order["leaves_qty"]:
             order["leaves_qty"] = delta["leaves_qty"]
         elif kind == "fill" and phase in ("working", "pending_cancel") and delta["qty"] <= order["leaves_qty"]:
@@ -97,10 +96,6 @@ def reconstruct(data):
         return "unknown_state", None
     state = replay(snapshots[base][0], (deltas[seq][0] for seq in suffix))
     if state is None:
-        return "unknown_state", None
-    _, _, used = state
-    unmatched_sends = set(data["sent_intent_ids"]) - used
-    if unmatched_sends - {data["intent"]["id"]}:
         return "unknown_state", None
     if watermark is None or decision - watermark["event_time_ns"] > data["max_age_ns"]:
         return "stale_state", None
