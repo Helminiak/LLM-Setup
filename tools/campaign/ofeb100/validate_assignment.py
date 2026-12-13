@@ -174,6 +174,20 @@ def main():
     rc, tail = run_grader(adir, fence(ref))
     res.add("REFERENCE PASS", rc == 0, "rc=%d %s" % (rc, tail))
 
+    inv_mutants = {}
+    for m in mutants:
+        src = open(os.path.join(mdir, m)).read()
+        mm = re.search(r"#\s*violates:\s*([a-z_,\s]+)", src)
+        if mm:
+            for name in re.split(r"[,\s]+", mm.group(1).strip()):
+                if name:
+                    inv_mutants.setdefault(name, []).append(m)
+    declared = set(task.get("invariants") or [])
+    if declared:
+        uncovered = sorted(declared - set(inv_mutants))
+        res.add("INVARIANT MUTANTS", not uncovered,
+                "declared invariants with no mutant declaring '# violates:': %s" % uncovered if uncovered
+                else "%d/%d invariants have a dedicated mutant" % (len(declared), len(declared)))
     for m in mutants:
         mrc, mtail = run_grader(adir, fence(os.path.join(mdir, m)))
         res.add("MUTANT %s CAUGHT" % m.replace(".py", ""), mrc != 0, "rc=%d %s" % (mrc, mtail[-1:] if mtail else ""))

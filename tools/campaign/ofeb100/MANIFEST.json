@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-12T22:36:29-05:00",
+ "updated_at": "2026-12-12T22:41:16-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -154,7 +154,7 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "PROVISIONALLY_ACCEPTED",
+   "state": "REWORK",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -164,12 +164,15 @@
    ],
    "independent": "accepted by the author's grader (5090FE verifier)",
    "verified_at": "2026-12-12T21:06:58-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "claude_verdict": "REJECT",
+   "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
+   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
    "author": "5090fe_codex",
-   "state": "PROVISIONALLY_ACCEPTED",
+   "state": "REWORK",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -181,12 +184,15 @@
    "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required",
    "independent": "accepted by the author's grader",
    "verified_at": "2026-12-12T20:55:07-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "claude_verdict": "REJECT",
+   "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
+   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
   },
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "PROVISIONALLY_ACCEPTED",
+   "state": "REWORK",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:34:44-05:00",
    "invariants": [
@@ -196,12 +202,15 @@
    ],
    "independent": "accepted by the author's grader (5090FE verifier)",
    "verified_at": "2026-12-12T21:06:58-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "claude_verdict": "REJECT",
+   "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
+   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",
    "author": "5090fe_codex",
-   "state": "PROVISIONALLY_ACCEPTED",
+   "state": "REWORK",
    "risk_critical": true,
    "validated_at": "2026-12-12T20:48:04-05:00",
    "invariants": [
@@ -215,7 +224,10 @@
    "note": "validator strengthened after these were authored: risk cases must now name the invariant they test; retagging required",
    "independent": "accepted by the author's grader",
    "verified_at": "2026-12-12T20:55:07-05:00",
-   "accepted_at": "2026-12-12T21:38:37-05:00"
+   "accepted_at": "2026-12-12T21:38:37-05:00",
+   "claude_verdict": "REJECT",
+   "claude_reviewed_at": "2026-12-12T22:41:16-05:00",
+   "reason": "Claude found the grader does not enforce the declared invariants; see RECONCILIATION-20261212.md"
   },
   "q17": {
    "domain": "backtest forensics, leakage, selection bias",
@@ -437,10 +449,16 @@
   "blocked": 0,
   "rejected": 0,
   "risk_critical": 6,
-  "risk_critical_accepted": 6,
+  "risk_critical_accepted": 0,
   "model_runs": 0,
   "note": "acceptance is provisional pending the later Claude independent review required by the programme",
-  "independent_acceptance": "in progress: Claude review of q01-q20, risk-critical first"
+  "independent_acceptance": "Claude review in progress; four of six risk-critical REJECTED, acceptance withdrawn"
  },
- "stage1_baseline_commit": "7139f1f"
+ "stage1_baseline_commit": "7139f1f",
+ "methodology_correction": {
+  "date": "2026-12-12T22:41:16-05:00",
+  "finding": "graders name invariants but do not enforce them; q16 reference double-counts slippage",
+  "fix": "validate_assignment.py requires one mutant per declared invariant declaring '# violates: <invariant>' and caught; stage 2 brief requires the same plus benign-precondition check and disclosed import rules",
+  "stage2": "paused at 22:44 pending reconciliation"
+ }
 }
