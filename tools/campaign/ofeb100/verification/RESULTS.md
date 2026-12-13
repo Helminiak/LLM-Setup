@@ -60,3 +60,16 @@ q12 contains a genuine design flaw rather than a wording gap: the contract asks 
 complete observation from a contiguous prefix of an unfinished path while supplying neither an expected step
 count nor a terminal marker. No implementation can do that reliably, so the task cannot be accepted as written
 however the wording is improved — it needs a fixture field.
+
+## Round 5 — q05, q07, q09, q11 (all odd-authored, verified by the 5090FE instance)
+
+| Task | Verdict | Note |
+|---|---|---|
+| q05 | **ACCEPTED** | iceberg inference: certified orders and corrections replayed, same-ID and new-ID replenishment measured |
+| q07 | **ACCEPTED** | auction regimes, normalised delta intervals, exact integer divergence gates |
+| q09 | **ACCEPTED** | corrected price-volume bins, VPOC, HVN/LVN, contiguous value area |
+| q11 | **ACCEPTED** | causal minute observations and exact rational rolling baseline |
+
+Four of four accepted. The verifier documented residual ambiguity in each (session-close semantics,
+same-timestamp regime updates, sequence-gap interpretation, correction targets) without any of them changing a
+graded verdict.
