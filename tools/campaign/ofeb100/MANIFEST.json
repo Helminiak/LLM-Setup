@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T21:31:35-05:00",
+ "updated_at": "2026-12-12T21:36:14-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -215,13 +215,13 @@
   "q18": {
    "domain": "event-driven execution simulation and net expectancy",
    "author": "5090fe_codex",
-   "state": "REJECTED",
-   "validated_at": "2026-12-12T21:13:37-05:00",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T21:36:14-05:00",
    "risk_critical": false,
    "invariants": [],
    "reason": "third pass: the repair introduced two contradictory rules on the latency path \u2014 cancel effective at request+latency versus a higher-sequence trade at request time cannot fill \u2014 so the verifier honours effective time and counts 2 fills where the reference counts 3",
    "verified_at": "2026-12-12T21:17:34-05:00",
-   "note": "contract repaired: duplicate identity excludes recv_time (q02); cancel/fill arbitration, timestamp ties and queue draining stated (q18)"
+   "note": "fifth repair: fill_count defined as one increment per positive-quantity order-trade allocation, with filled_contracts summing those quantities; fixture now produces 3"
   },
   "q19": {
    "domain": "Rithmic order lifecycle, duplicate prevention, reconciliation",

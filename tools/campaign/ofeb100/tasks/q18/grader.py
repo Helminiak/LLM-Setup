@@ -32,6 +32,9 @@ def main():
         payload = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures", c["fixture"])))
         try:
             got = invoke(code, payload)
+            # fill_count is the number of positive order-trade allocations:
+            # a multi-order trade contributes once per matched order, while
+            # quantities sum into filled_contracts.
             for k, v in c["expected"].items():
                 if got.get(k) != v: raise AssertionError("%s expected %r got %r" % (k, v, got.get(k)))
             print("ASSERT %s PASS" % c["name"])

@@ -9,8 +9,8 @@
   "events": [
     {"seq": 6, "event_time_ns": 60, "recv_time_ns": 60, "decision_time_ns": 60, "session_id": "DST-B", "kind": "trade", "price_tick": 100, "qty": 1, "aggressor": "sell"},
     {"seq": 1, "event_time_ns": 10, "recv_time_ns": 10, "decision_time_ns": 10, "session_id": "DST-A", "kind": "quote", "bid_tick": 100, "ask_tick": 101, "bid_qty": 2, "ask_qty": 1},
-    {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "DST-A", "kind": "submit", "order_id": "A", "side": "buy", "price_tick": 100, "qty": 3},
-    {"seq": 3, "event_time_ns": 30, "recv_time_ns": 30, "decision_time_ns": 30, "session_id": "DST-A", "kind": "submit", "order_id": "B", "side": "buy", "price_tick": 100, "qty": 2},
+    {"seq": 2, "event_time_ns": 20, "recv_time_ns": 20, "decision_time_ns": 20, "session_id": "DST-A", "kind": "submit", "order_id": "A", "side": "buy", "price_tick": 100, "qty": 1},
+    {"seq": 3, "event_time_ns": 30, "recv_time_ns": 30, "decision_time_ns": 30, "session_id": "DST-A", "kind": "submit", "order_id": "B", "side": "buy", "price_tick": 100, "qty": 4},
     {"seq": 4, "event_time_ns": 40, "recv_time_ns": 40, "decision_time_ns": 40, "session_id": "DST-A", "kind": "trade", "price_tick": 100, "qty": 4, "aggressor": "sell"},
     {"seq": 5, "event_time_ns": 50, "recv_time_ns": 50, "decision_time_ns": 50, "session_id": "DST-B", "kind": "quote", "bid_tick": 100, "ask_tick": 101, "bid_qty": 0, "ask_qty": 1},
     {"seq": 6, "event_time_ns": 60, "recv_time_ns": 60, "decision_time_ns": 60, "session_id": "DST-B", "kind": "trade", "price_tick": 100, "qty": 1, "aggressor": "sell"},

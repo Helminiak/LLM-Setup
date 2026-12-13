@@ -19,7 +19,7 @@ def solve(events, snapshots, decision_time_ns, latency_ns, mark_tick, tick_value
     snap_by_seq = {s.get("snapshot_seq"): s for s in snapshots}
     recovered = False
     first = evs[0]["seq"]
-    state = {"bid": None, "ask": None, "bq": 0, "aq": 0, "active": [], "submitted": 0, "filled": 0, "buy": 0, "sell": 0, "cash": 0, "comm": 0, "slip": 0, "queue": 0, "cancelled": 0}
+    state = {"bid": None, "ask": None, "bq": 0, "aq": 0, "active": [], "submitted": 0, "filled": 0, "fill_count": 0, "buy": 0, "sell": 0, "cash": 0, "comm": 0, "slip": 0, "queue": 0, "cancelled": 0}
     if first != 1:
         s = snap_by_seq.get(first - 1)
         if not s:
@@ -108,6 +108,7 @@ def solve(events, snapshots, decision_time_ns, latency_ns, mark_tick, tick_value
                     o["remaining"] -= q
                     rem -= q
                     state["filled"] += q
+                    state["fill_count"] += 1
                     if side == "buy": state["buy"] += q
                     else: state["sell"] += q
                     state["cash"] += (-1 if side == "buy" else 1) * e["price_tick"] * q * tick_value_cents
@@ -122,4 +123,4 @@ def solve(events, snapshots, decision_time_ns, latency_ns, mark_tick, tick_value
     mark = pos * mark_tick * tick_value_cents
     gross = state["cash"] + mark
     net = gross - state["comm"] - state["slip"]
-    return {"status": "recovered" if recovered else "complete", "reason": "complete", "duplicate_count": dup, "last_seq": last, "session_count": len(sessions), "submitted_contracts": state["submitted"], "filled_contracts": state["filled"], "fill_count": state["filled"], "remaining_contracts": remaining, "cancelled_contracts": state["cancelled"], "buy_filled_contracts": state["buy"], "sell_filled_contracts": state["sell"], "position_contracts": pos, "queue_wait_contracts": state["queue"], "gross_cashflow_cents": state["cash"], "commission_cents": state["comm"], "slippage_cents": state["slip"], "gross_mark_value_cents": mark, "gross_pnl_cents": gross, "net_pnl_cents": net, "net_expectancy_cents_per_submitted_contract": net // state["submitted"] if state["submitted"] else 0}
+    return {"status": "recovered" if recovered else "complete", "reason": "complete", "duplicate_count": dup, "last_seq": last, "session_count": len(sessions), "submitted_contracts": state["submitted"], "filled_contracts": state["filled"], "fill_count": state["fill_count"], "remaining_contracts": remaining, "cancelled_contracts": state["cancelled"], "buy_filled_contracts": state["buy"], "sell_filled_contracts": state["sell"], "position_contracts": pos, "queue_wait_contracts": state["queue"], "gross_cashflow_cents": state["cash"], "commission_cents": state["comm"], "slippage_cents": state["slip"], "gross_mark_value_cents": mark, "gross_pnl_cents": gross, "net_pnl_cents": net, "net_expectancy_cents_per_submitted_contract": net // state["submitted"] if state["submitted"] else 0}
