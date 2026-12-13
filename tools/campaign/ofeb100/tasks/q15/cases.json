@@ -1,0 +1,674 @@
+{
+  "provenance": "[OWNER] Synthetic cases with hand-derived expectations.",
+  "api": "manage",
+  "cases": [
+    {
+      "name": "long_promotion_retains_open_risk",
+      "kind": "positive",
+      "rule": "[OWNER] At the inclusive six-tick trigger, move the stop to entry and contract the target. Two ticks of stress and 300 cents per contract still cost 5600 cents for two contracts.",
+      "input": "fixtures/long_promotion_retains_open_risk.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 5600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "break_even_shortcut_exceeds_budget",
+      "kind": "risk",
+      "rule": "[OWNER] A 5000-cent budget requires the stop one tick beyond entry. The entry stop costs 5600 cents under stress.",
+      "input": "fixtures/break_even_shortcut_exceeds_budget.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 101,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 3100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ]
+    },
+    {
+      "name": "short_uses_ask_and_mirrors_prices",
+      "kind": "positive",
+      "rule": "[OWNER] A short marks at ask, trails to offset +4 and shrinks its target to offset +12. Realized and unrealized costs apply to their own inventory.",
+      "input": "fixtures/short_uses_ask_and_mirrors_prices.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 3,
+        "stop_ticks": -14,
+        "target_ticks": -22,
+        "realized_gross_cents": -1250,
+        "realized_net_cents": -1550,
+        "unrealized_gross_cents": 30000,
+        "unrealized_net_cents": 29100,
+        "gross_pnl_cents": 28750,
+        "net_pnl_cents": 27550,
+        "remaining_risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "partial_fill_leaves_oversized_stop",
+      "kind": "risk",
+      "rule": "[OWNER] The account and target report two remaining contracts after a partial fill. A three-contract stop blocks all amendments.",
+      "input": "fixtures/partial_fill_leaves_oversized_stop.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ]
+    },
+    {
+      "name": "wrong_exit_side_precedes_touch",
+      "kind": "risk",
+      "rule": "[OWNER] A protective buy against a long position fails reconciliation before the target touch is considered.",
+      "input": "fixtures/wrong_exit_side_precedes_touch.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 52500,
+        "unrealized_net_cents": 51900,
+        "gross_pnl_cents": 55000,
+        "net_pnl_cents": 54100,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ]
+    },
+    {
+      "name": "target_touch_is_not_execution",
+      "kind": "negative",
+      "rule": "[OWNER] A target touch inhibits amendments without changing acknowledged quantity, realized money, or active stop risk.",
+      "input": "fixtures/target_touch_is_not_execution.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 52500,
+        "unrealized_net_cents": 51900,
+        "gross_pnl_cents": 55000,
+        "net_pnl_cents": 54100,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "stop_touch_precedes_unreachable_budget",
+      "kind": "boundary",
+      "rule": "[OWNER] At the exact active stop, touch takes precedence over an infeasible budget. The local mark is not a fill.",
+      "input": "fixtures/stop_touch_precedes_unreachable_budget.json",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -10000,
+        "unrealized_net_cents": -10600,
+        "gross_pnl_cents": -7500,
+        "net_pnl_cents": -8400,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "risk_budget_requires_invalid_stop",
+      "kind": "risk",
+      "rule": "[OWNER] The required offset is +2 at a mark of +1. The existing stop remains, with 20600 cents of scenario risk.",
+      "input": "fixtures/risk_budget_requires_invalid_stop.json",
+      "expected": {
+        "action": "block",
+        "reason": "risk_budget",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 2500,
+        "unrealized_net_cents": 1900,
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 4100,
+        "remaining_risk_cents": 20600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ]
+    },
+    {
+      "name": "sub_fee_budget_needs_signed_floor",
+      "kind": "boundary",
+      "rule": "[OWNER] A per-contract budget of 299 cents is one cent below costs. Floor division requires an offset of +3.",
+      "input": "fixtures/sub_fee_budget_needs_signed_floor.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 3,
+        "stop_ticks": 103,
+        "target_ticks": 111,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 18750,
+        "unrealized_net_cents": 17850,
+        "gross_pnl_cents": 21250,
+        "net_pnl_cents": 20050,
+        "remaining_risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fee_only_budget_at_exact_cap",
+      "kind": "boundary",
+      "rule": "[OWNER] Three 300-cent fee reservations fit exactly at offset +2.",
+      "input": "fixtures/fee_only_budget_at_exact_cap.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 3,
+        "stop_ticks": 102,
+        "target_ticks": 111,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 18750,
+        "unrealized_net_cents": 17850,
+        "gross_pnl_cents": 21250,
+        "net_pnl_cents": 20050,
+        "remaining_risk_cents": 900
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unchanged_protects_existing_tighter_stop",
+      "kind": "positive",
+      "rule": "[OWNER] The trailing rule would loosen the stop. Keep the active pair and report its 3100-cent risk.",
+      "input": "fixtures/unchanged_protects_existing_tighter_stop.json",
+      "expected": {
+        "action": "hold",
+        "reason": "unchanged",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 12500,
+        "unrealized_net_cents": 11900,
+        "gross_pnl_cents": 15000,
+        "net_pnl_cents": 14100,
+        "remaining_risk_cents": 3100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "only_target_needs_amendment",
+      "kind": "positive",
+      "rule": "[OWNER] Preserve the tighter active stop and propose the contracted target with the reconciled quantity.",
+      "input": "fixtures/only_target_needs_amendment.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 104,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "flat_with_acknowledged_empty_orders",
+      "kind": "positive",
+      "rule": "[OWNER] Confirmed flat has zero open P&L and remaining risk, with realized amounts preserved.",
+      "input": "fixtures/flat_with_acknowledged_empty_orders.json",
+      "expected": {
+        "action": "hold",
+        "reason": "flat",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "flat_with_live_exit_blocks",
+      "kind": "negative",
+      "rule": "[OWNER] A purported exit remains after the position is flat. Mismatch takes precedence over the flat hold.",
+      "input": "fixtures/flat_with_live_exit_blocks.json",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_reconciliation_cannot_repair_gap",
+      "kind": "risk",
+      "rule": "[OWNER] The protective update arrives before the position update. The missing position sequence cannot be used after the cutoff.",
+      "input": "fixtures/late_reconciliation_cannot_repair_gap.json",
+      "expected": {
+        "action": "block",
+        "reason": "sequence_gap",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "retransmission_at_cutoff_restores_pair",
+      "kind": "positive",
+      "rule": "[OWNER] A retransmission at the cutoff restores consecutive replay with an acknowledged two-contract pair.",
+      "input": "fixtures/retransmission_at_cutoff_restores_pair.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 102,
+        "target_ticks": 110,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_covering_snapshot_cannot_repair_gap",
+      "kind": "causality",
+      "rule": "[OWNER] A covering snapshot with a source time before the decision and a receive time one ns after it cannot heal the gap.",
+      "input": "fixtures/late_covering_snapshot_cannot_repair_gap.json",
+      "expected": {
+        "action": "block",
+        "reason": "sequence_gap",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "recovery_snapshot_restores_at_age_limit",
+      "kind": "positive",
+      "rule": "[OWNER] An eligible covering snapshot heals a missed sequence. An observation of age exactly 50 ns is usable.",
+      "input": "fixtures/recovery_snapshot_restores_at_age_limit.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 102,
+        "target_ticks": 114,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 20000,
+        "unrealized_net_cents": 19400,
+        "gross_pnl_cents": 22500,
+        "net_pnl_cents": 21600,
+        "remaining_risk_cents": 600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "snapshot_does_not_refresh_stale_quote",
+      "kind": "risk",
+      "rule": "[OWNER] A covering snapshot recovers sequence but retains an observation of age 51 ns.",
+      "input": "fixtures/snapshot_does_not_refresh_stale_quote.json",
+      "expected": {
+        "action": "block",
+        "reason": "stale_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "missing_protection_precedes_stale_quote",
+      "kind": "negative",
+      "rule": "[OWNER] A null replacement makes protection unknown and wins over an independently stale quote.",
+      "input": "fixtures/missing_protection_precedes_stale_quote.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_source_cannot_make_it_a_stop_touch",
+      "kind": "causality",
+      "rule": "[OWNER] A quote source time one ns in the future cannot trigger a stop-touch decision even if received at the cutoff.",
+      "input": "fixtures/future_source_cannot_make_it_a_stop_touch.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 102,
+        "target_ticks": 114,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 20000,
+        "unrealized_net_cents": 19400,
+        "gross_pnl_cents": 22500,
+        "net_pnl_cents": 21600,
+        "remaining_risk_cents": 600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "exclusive_close_inhibits_amendment",
+      "kind": "boundary",
+      "rule": "[OWNER] The exact close is outside the eligible interval and takes precedence over missing or stale state.",
+      "input": "fixtures/exclusive_close_inhibits_amendment.json",
+      "expected": {
+        "action": "block",
+        "reason": "session_closed",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "shifted_session_requires_current_snapshot",
+      "kind": "boundary",
+      "rule": "[OWNER] Friday opened at 14:30 UTC and Monday opens at 13:30 UTC. The old order state cannot authorize amendments in the new session.",
+      "input": "fixtures/shifted_session_requires_current_snapshot.json",
+      "expected": {
+        "action": "block",
+        "reason": "missing_snapshot",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "shifted_session_current_snapshot_enables_amendment",
+      "kind": "positive",
+      "rule": "[OWNER] The new session snapshot at the open authorizes a decision even though the previous session had a higher sequence.",
+      "input": "fixtures/shifted_session_current_snapshot_enables_amendment.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 102,
+        "target_ticks": 114,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 20000,
+        "unrealized_net_cents": 19400,
+        "gross_pnl_cents": 22500,
+        "net_pnl_cents": 21600,
+        "remaining_risk_cents": 600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "adjacent_large_ticks_in_short_mark",
+      "kind": "boundary",
+      "rule": "[OWNER] A one-tick gain and adjacent stop levels are distinct beyond binary64 integer precision.",
+      "input": "fixtures/adjacent_large_ticks_in_short_mark.json",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 9007199254740994,
+        "target_ticks": 9007199254740990,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 2500,
+        "unrealized_net_cents": 1900,
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 4100,
+        "remaining_risk_cents": 8100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

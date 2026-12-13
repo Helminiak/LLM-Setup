@@ -1,0 +1,85 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "open_ns": 1741357800000000000,
+      "close_ns": 1741381200000000000
+    },
+    {
+      "id": 2,
+      "open_ns": 1741613400000000000,
+      "close_ns": 1741636800000000000
+    }
+  ],
+  "decision_time_ns": 1741613400000000000,
+  "events": [
+    {
+      "session": 1,
+      "seq": 80,
+      "kind": "snapshot",
+      "event_time_ns": 1741357800000000010,
+      "recv_time_ns": 1741357800000000010,
+      "groups": {
+        "market": {
+          "observed_ns": 1741357800000000010,
+          "bid_ticks": 106,
+          "ask_ticks": 107,
+          "volatility_ticks": 3
+        },
+        "position": {
+          "observed_ns": 1741357800000000010,
+          "qty": 2,
+          "entry_ticks": 100,
+          "realized_gross_cents": 2500,
+          "realized_costs_cents": 300
+        },
+        "protection": {
+          "observed_ns": 1741357800000000010,
+          "exit_side": -1,
+          "stop_qty": 2,
+          "target_qty": 2,
+          "stop_ticks": 96,
+          "target_ticks": 121
+        }
+      }
+    },
+    {
+      "session": 2,
+      "seq": 0,
+      "kind": "snapshot",
+      "event_time_ns": 1741613400000000000,
+      "recv_time_ns": 1741613400000000000,
+      "groups": {
+        "market": {
+          "observed_ns": 1741613400000000000,
+          "bid_ticks": 108,
+          "ask_ticks": 109,
+          "volatility_ticks": 3
+        },
+        "position": {
+          "observed_ns": 1741613400000000000,
+          "qty": 2,
+          "entry_ticks": 100,
+          "realized_gross_cents": 2500,
+          "realized_costs_cents": 300
+        },
+        "protection": {
+          "observed_ns": 1741613400000000000,
+          "exit_side": -1,
+          "stop_qty": 2,
+          "target_qty": 2,
+          "stop_ticks": 96,
+          "target_ticks": 121
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_age_ns": 50,
+    "risk_budget_cents": 9000,
+    "commission_cents_per_contract_side": 100,
+    "fee_cents_per_contract_side": 50,
+    "stop_slip_ticks": 1,
+    "gap_ticks": 1
+  }
+}

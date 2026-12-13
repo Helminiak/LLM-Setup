@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 1,
- "updated_at": "2026-12-12T20:29:35-05:00",
+ "updated_at": "2026-12-12T20:34:44-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -74,10 +74,11 @@
   "q06": {
    "domain": "liquidity sweeps vs cancellations and ordinary execution",
    "author": "5090fe_codex",
-   "state": "REJECTED",
-   "validated_at": "2026-12-12T19:49:13-05:00",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T20:34:44-05:00",
    "reason": "status semantics undefined for the mixed sweep+cancel case: expected status 'complete' while the prompt defines 'status abstain' for abstention",
-   "verified_at": "2026-12-12T20:24:49-05:00"
+   "verified_at": "2026-12-12T20:24:49-05:00",
+   "note": "string vocabulary completed; revalidation passed"
   },
   "q07": {
    "domain": "price/delta divergence under changing auction",
@@ -88,10 +89,11 @@
   "q08": {
    "domain": "aggressor classification and bias",
    "author": "5090fe_codex",
-   "state": "REJECTED",
-   "validated_at": "2026-12-12T19:49:13-05:00",
+   "state": "VALIDATED",
+   "validated_at": "2026-12-12T20:34:44-05:00",
    "reason": "grader asserts success reason 'complete_classification' which the prompt never enumerates; status precedence complete vs recovered also undefined",
-   "verified_at": "2026-12-12T20:24:49-05:00"
+   "verified_at": "2026-12-12T20:24:49-05:00",
+   "note": "string vocabulary completed; revalidation passed"
   },
   "q09": {
    "domain": "quantity-weighted volume profile, VPOC, HVN/LVN, value area",
@@ -120,8 +122,14 @@
   "q13": {
    "domain": "multi-factor entry qualification and valid no-entry",
    "author": "macbook_air_codex",
-   "state": "DRAFT",
-   "risk_critical": true
+   "state": "VALIDATED",
+   "risk_critical": true,
+   "validated_at": "2026-12-12T20:34:44-05:00",
+   "invariants": [
+    "no_entry_invalid_state",
+    "failsafe_on_stale_or_unknown",
+    "no_risk_budget_violation"
+   ]
   },
   "q14": {
    "domain": "dynamic trade-thesis invalidation",
@@ -140,8 +148,14 @@
   "q15": {
    "domain": "adaptive stop and target under deterministic risk constraints",
    "author": "macbook_air_codex",
-   "state": "DRAFT",
-   "risk_critical": true
+   "state": "VALIDATED",
+   "risk_critical": true,
+   "validated_at": "2026-12-12T20:34:44-05:00",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation",
+    "no_risk_budget_violation"
+   ]
   },
   "q16": {
    "domain": "campaigning, partial exits, aggregate exposure",

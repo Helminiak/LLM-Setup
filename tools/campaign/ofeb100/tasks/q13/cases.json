@@ -1,0 +1,461 @@
+{
+  "provenance": "[OWNER] Synthetic cases with hand-derived expectations.",
+  "api": "qualify",
+  "cases": [
+    {
+      "name": "qualified_long_at_inclusive_limits",
+      "kind": "positive",
+      "rule": "[OWNER] Age 50, spread 3, trend 3 and the worst-case flow delta of 4 all qualify.",
+      "input": "fixtures/qualified_long_at_inclusive_limits.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 103,
+        "stop_ticks": 99,
+        "qty": 2,
+        "risk_cents": 18100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "qualified_short_with_stop_floor",
+      "kind": "positive",
+      "rule": "[OWNER] Short uses the bid, an inclusive upper flow bound of -4 and a three-tick minimum stop.",
+      "input": "fixtures/qualified_short_with_stop_floor.json",
+      "expected": {
+        "decision": "enter_short",
+        "reason": "qualified",
+        "entry_ticks": -9,
+        "stop_ticks": -6,
+        "qty": 2,
+        "risk_cents": 15600
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "costs_reduce_size_at_exact_boundary",
+      "kind": "risk",
+      "rule": "[OWNER] Available risk is 18100 cents. Two contracts at 9050 each fit exactly. Three exceed the cap.",
+      "input": "fixtures/costs_reduce_size_at_exact_boundary.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 102,
+        "stop_ticks": 98,
+        "qty": 2,
+        "risk_cents": 18100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ]
+    },
+    {
+      "name": "one_cent_below_minimum_contract",
+      "kind": "risk",
+      "rule": "[OWNER] 9049 unreserved cents cannot fund a single 9050-cent contract.",
+      "input": "fixtures/one_cent_below_minimum_contract.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "risk_budget",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ]
+    },
+    {
+      "name": "zero_entry_cap",
+      "kind": "negative",
+      "rule": "[OWNER] A zero policy cap precludes an entry even with funds and agreement.",
+      "input": "fixtures/zero_entry_cap.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "risk_budget",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "flow_vote_changes_with_unknowns",
+      "kind": "risk",
+      "rule": "[OWNER] The signed flow can be neutral or long. Observed-direction volume alone is insufficient.",
+      "input": "fixtures/flow_vote_changes_with_unknowns.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "ambiguous_flow",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "ambiguous_flow_precedes_neutral_trend",
+      "kind": "ambiguous",
+      "rule": "[OWNER] The interval [-4,4] has both directional extremes. Ambiguity precedes no confirmation.",
+      "input": "fixtures/ambiguous_flow_precedes_neutral_trend.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "ambiguous_flow",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "conflicting_directional_votes",
+      "kind": "negative",
+      "rule": "[OWNER] The trend and the whole flow interval support opposite sides, so there is a valid no-entry.",
+      "input": "fixtures/conflicting_directional_votes.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "conflicting_evidence",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "neutral_flow_is_valid_no_entry",
+      "kind": "negative",
+      "rule": "[OWNER] Every possible flow delta lies strictly between the two thresholds, so the flow is neutral.",
+      "input": "fixtures/neutral_flow_is_valid_no_entry.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "no_confirmation",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "working_entry_precedes_wide_spread",
+      "kind": "negative",
+      "rule": "[OWNER] A working entry order vetoes another proposal even while the position is flat and the quote is wide.",
+      "input": "fixtures/working_entry_precedes_wide_spread.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "not_flat",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "wide_spread_precedes_ambiguous_flow",
+      "kind": "negative",
+      "rule": "[OWNER] A four-tick spread vetoes entry before the ambiguous flow test.",
+      "input": "fixtures/wide_spread_precedes_ambiguous_flow.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "wide_spread",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "null_replacement_precedes_stale_group",
+      "kind": "negative",
+      "rule": "[OWNER] A full null replacement erases earlier flow evidence and takes precedence over a stale trend.",
+      "input": "fixtures/null_replacement_precedes_stale_group.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "missing_state",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "covering_snapshot_does_not_refresh_observation",
+      "kind": "risk",
+      "rule": "[OWNER] An eligible covering snapshot removes the sequence gap but carries a flow observation aged 51 ns.",
+      "input": "fixtures/covering_snapshot_does_not_refresh_observation.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "stale_state",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "unreceived_gap_delta",
+      "kind": "risk",
+      "rule": "[OWNER] Sequence 11 has an earlier source time but is received after the decision. Sequence 12 exposes the gap.",
+      "input": "fixtures/unreceived_gap_delta.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "sequence_gap",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      },
+      "invariants": [
+        "no_entry_invalid_state"
+      ]
+    },
+    {
+      "name": "repair_at_decision_replays_in_sequence_order",
+      "kind": "positive",
+      "rule": "[OWNER] The delayed sequence is eligible exactly at the cutoff. Sequence 12 replaces the earlier conflicting vote.",
+      "input": "fixtures/repair_at_decision_replays_in_sequence_order.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 102,
+        "stop_ticks": 98,
+        "qty": 2,
+        "risk_cents": 18100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "snapshot_after_decision_leaves_gap",
+      "kind": "causality",
+      "rule": "[OWNER] A covering snapshot received one ns too late cannot repair the gap.",
+      "input": "fixtures/snapshot_after_decision_leaves_gap.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "sequence_gap",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "greatest_snapshot_sequence_covers_missing_deltas",
+      "kind": "positive",
+      "rule": "[OWNER] The highest watermark wins over a lower snapshot received later. Covered deltas cannot overwrite it.",
+      "input": "fixtures/greatest_snapshot_sequence_covers_missing_deltas.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 102,
+        "stop_ticks": 98,
+        "qty": 2,
+        "risk_cents": 18100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_source_time_is_unusable",
+      "kind": "causality",
+      "rule": "[OWNER] A future source timestamp excludes a conflicting update even though its receive time is at the decision.",
+      "input": "fixtures/future_source_time_is_unusable.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 102,
+        "stop_ticks": 98,
+        "qty": 2,
+        "risk_cents": 18100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "exclusive_session_close",
+      "kind": "boundary",
+      "rule": "[OWNER] The session close itself rejects entry ahead of missing or stale evidence.",
+      "input": "fixtures/exclusive_session_close.json",
+      "expected": {
+        "decision": "no_entry",
+        "reason": "session_closed",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "shifted_session_open_needs_current_snapshot",
+      "kind": "boundary",
+      "rule": "[OWNER] Monday opens at 13:30 UTC after Friday's 14:30 UTC open. Neither Friday's watermark nor a Monday delta synchronizes Monday.",
+      "input": "fixtures/shifted_session_open_needs_current_snapshot.json",
+      "expected": {
+        "decision": "abstain",
+        "reason": "missing_snapshot",
+        "entry_ticks": null,
+        "stop_ticks": null,
+        "qty": 0,
+        "risk_cents": 0
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "shifted_session_open_qualifies_current_evidence",
+      "kind": "positive",
+      "rule": "[OWNER] The opening snapshot is eligible at the exact shifted open and its lower sequence is session-local.",
+      "input": "fixtures/shifted_session_open_qualifies_current_evidence.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 102,
+        "stop_ticks": 98,
+        "qty": 2,
+        "risk_cents": 18100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "integer_ticks_quantity_and_risk_above_binary64",
+      "kind": "boundary",
+      "rule": "[OWNER] Adjacent ticks and a large integer contract count and exact risk reservation survive without rounding.",
+      "input": "fixtures/integer_ticks_quantity_and_risk_above_binary64.json",
+      "expected": {
+        "decision": "enter_long",
+        "reason": "qualified",
+        "entry_ticks": 9007199254740993,
+        "stop_ticks": 9007199254740989,
+        "qty": 9007199254740993,
+        "risk_cents": 81515153255405986650
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    }
+  ]
+}

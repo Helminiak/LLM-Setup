@@ -23,6 +23,16 @@ of supplied evidence, not whether a sweep predicts price movement.
   tick and satisfying the supplied integer thresholds `[OWNER]`.
 - An explicit cancel is not execution evidence `[OWNER]`; when sweep and cancellation evidence coexist at
   the configured thresholds the classifier must abstain `[OWNER]`.
+- `status` reports replay/validation outcome and `label` reports classification outcome. `status` is `abstain`
+  only for `no_data`, `invalid_transition`, `conflicting_duplicate`, or `unrecovered_gap`; after a successful
+  replay it is `recovered` if snapshot recovery was used, otherwise `complete`, regardless of `label`. Thus
+  mixed sweep/cancellation evidence has `status=complete` or `recovered`, `label=abstain`, and
+  `reason=mixed_sweep_and_cancellation`.
+- The complete reason vocabulary is `no_data`, `invalid_transition`, `conflicting_duplicate`,
+  `unrecovered_gap`, `mixed_sweep_and_cancellation`, `consecutive_levels_consumed`, `explicit_cancellation`,
+  `single_level_execution`, and `insufficient_evidence`. For successful replay, reason precedence is mixed
+  evidence, sweep, cancellation, ordinary execution, then insufficient evidence; the corresponding labels are
+  `abstain`, `sweep`, `cancellation`, `ordinary_execution`, and `abstain`.
 - Whether sweeps, cancellations, or ordinary execution predict continuation is not established here and is
   only a `[HYPOTHESIS]` outside this reconstruction task.
 

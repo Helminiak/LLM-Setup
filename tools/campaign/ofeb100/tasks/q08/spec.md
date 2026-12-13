@@ -20,6 +20,13 @@ when direction is not observable. It does not claim that an aggressor label pred
 - The signed imbalance uses only known buy and sell quantities `[OWNER]`. The reported bias range adds or
   subtracts all unknown quantity, quantifying the sensitivity that would result from forcing unknown trades
   to a side `[OWNER]`; it is not a market statistic or a claim about true aggressor labels.
+- `status` reports replay/validation outcome and `label` reports classification outcome. `status` is `abstain`
+  only for `no_data`, `invalid_transition`, `conflicting_duplicate`, or `unrecovered_gap`; after a successful
+  replay it is `recovered` if snapshot recovery was used, otherwise `complete`, regardless of `label`.
+- The complete reason vocabulary is `no_data`, `invalid_transition`, `conflicting_duplicate`,
+  `unrecovered_gap`, `no_trades`, `unknown_aggressor_direction`, and `complete_classification`. For successful
+  replay, reason precedence is no trades, unknown direction, then complete classification; the corresponding
+  labels are `abstain`, `abstain`, and `classified`.
 - Supplied thresholds and integer ppm arithmetic are task parameters `[OWNER]`; no floating-point price or
   money arithmetic is needed.
 

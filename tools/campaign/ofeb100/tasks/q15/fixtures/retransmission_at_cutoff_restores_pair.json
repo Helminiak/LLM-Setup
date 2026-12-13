@@ -1,0 +1,128 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "open_ns": 900,
+      "close_ns": 1100
+    }
+  ],
+  "decision_time_ns": 1000,
+  "events": [
+    {
+      "session": 1,
+      "seq": 52,
+      "kind": "delta",
+      "event_time_ns": 990,
+      "recv_time_ns": 995,
+      "groups": {
+        "protection": {
+          "observed_ns": 990,
+          "exit_side": -1,
+          "stop_qty": 2,
+          "target_qty": 2,
+          "stop_ticks": 96,
+          "target_ticks": 121
+        },
+        "market": {
+          "observed_ns": 990,
+          "bid_ticks": 106,
+          "ask_ticks": 107,
+          "volatility_ticks": 2
+        }
+      }
+    },
+    {
+      "session": 1,
+      "seq": 51,
+      "kind": "delta",
+      "event_time_ns": 980,
+      "recv_time_ns": 1003,
+      "groups": {
+        "position": {
+          "observed_ns": 980,
+          "qty": 2,
+          "entry_ticks": 100,
+          "realized_gross_cents": 2500,
+          "realized_costs_cents": 300
+        }
+      }
+    },
+    {
+      "session": 1,
+      "seq": 50,
+      "kind": "snapshot",
+      "event_time_ns": 970,
+      "recv_time_ns": 970,
+      "groups": {
+        "market": {
+          "observed_ns": 970,
+          "bid_ticks": 106,
+          "ask_ticks": 107,
+          "volatility_ticks": 3
+        },
+        "position": {
+          "observed_ns": 970,
+          "qty": 3,
+          "entry_ticks": 100,
+          "realized_gross_cents": 0,
+          "realized_costs_cents": 0
+        },
+        "protection": {
+          "observed_ns": 970,
+          "exit_side": -1,
+          "stop_qty": 3,
+          "target_qty": 3,
+          "stop_ticks": 96,
+          "target_ticks": 121
+        }
+      }
+    },
+    {
+      "session": 1,
+      "seq": 51,
+      "kind": "delta",
+      "event_time_ns": 980,
+      "recv_time_ns": 1000,
+      "groups": {
+        "position": {
+          "observed_ns": 980,
+          "qty": 2,
+          "entry_ticks": 100,
+          "realized_gross_cents": 2500,
+          "realized_costs_cents": 300
+        }
+      }
+    },
+    {
+      "session": 1,
+      "seq": 52,
+      "kind": "delta",
+      "event_time_ns": 990,
+      "recv_time_ns": 1000,
+      "groups": {
+        "protection": {
+          "observed_ns": 990,
+          "exit_side": -1,
+          "stop_qty": 2,
+          "target_qty": 2,
+          "stop_ticks": 96,
+          "target_ticks": 121
+        },
+        "market": {
+          "observed_ns": 990,
+          "bid_ticks": 106,
+          "ask_ticks": 107,
+          "volatility_ticks": 2
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_age_ns": 50,
+    "risk_budget_cents": 9000,
+    "commission_cents_per_contract_side": 100,
+    "fee_cents_per_contract_side": 50,
+    "stop_slip_ticks": 1,
+    "gap_ticks": 1
+  }
+}
