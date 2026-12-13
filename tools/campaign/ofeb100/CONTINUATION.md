@@ -57,6 +57,24 @@ Test 4 is the one that failed overnight in the only way that matters: capacity r
 was there to use it. The watchdog now treats a quota reset as a timestamp to wait for, not as a
 reason to stop.
 
+## Three faults found while proving remote dispatch
+
+The first remote dispatch reported a pid and did nothing. Each fault was silent, and each would
+have looked identical to a healthy run in the state file:
+
+    1. local paths on a remote host   the log was opened at /home/joe/..., which does not exist on
+                                      macOS, so the shell died before codex started. The packet is
+                                      now shipped with tar+scp and the log written under /tmp.
+    2. setsid is not on macOS         the launch line was Linux-only. Replaced with nohup and a
+                                      detached subshell, which both platforms have.
+    3. archive extracted one level    tar wrote packets/<name>/ while the launcher expected
+       too high                       packets/<name>; corrected the extraction target.
+
+The general lesson is the same one that has recurred all campaign: a dispatch that reports success
+is not a dispatch that ran. The state file now records the pid, the remote packet path, the remote
+log path and any launch error, and a run whose log never appeared is reaped as `dispatch_failed`
+rather than counted as progress.
+
 ## Limits, stated plainly
 
 It dispatches work; it does not accept it. A finished task is recorded as finished with its log, and
