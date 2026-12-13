@@ -53,7 +53,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/stale_target_seal_cannot_mask_gap.json` 69d240b8c7800d06500664653810c82b2c0db9d87d22972088a10107148d5f53
 - `fixtures/twenty_scheduled_sessions.json` e5153d6f58d9f290f993d7a5ca8b886cf95494eb0f2d0457c538892c32ae987f
 - `fixtures/zero_dispersion_at_mean.json` 42662bc3e2f927e4d09cb1d5511d6d6ccf0f96f0919a42d9b622d4d17ea266a3
-- `grader.py` 7a511ec845dc24662cff00aad99046c57401c6c53770233c3661469e7e7d58a2
+- `grader.py` 6b3b8926f252d5782846a7dd1f28f305758e568f9578c09e54586fb51bb368b3
 - `mutants/._m1.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m2.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
 - `mutants/._m3.py` 297f7c0ce9ea623d6c7546f8baf46e45b27083ae418ed307e11a6bb4a03f6c66
