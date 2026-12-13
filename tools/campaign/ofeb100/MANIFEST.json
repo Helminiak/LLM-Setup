@@ -1,7 +1,7 @@
 {
  "program": "OFEB-100",
  "stage": 2,
- "updated_at": "2026-12-13T01:53:18-05:00",
+ "updated_at": "2026-12-13T01:53:23-05:00",
  "states": [
   "DRAFT",
   "AUTHORED",
@@ -715,6 +715,23 @@
    "production": "both lanes 200 on 19297/18999/19097/19098, units active, observation sampling at 2026-12-13T01:17:13-05:00",
    "in_scope": true,
    "next_action": "import q23/q24 and q25/q26 when complete, validate, dispatch next domain, then freeze a scoring subset for qualification"
+  },
+  {
+   "at": "2026-12-13T01:53:23-05:00",
+   "scope_revision": "github comment 7667150812",
+   "active": [
+    "q37/q38 authoring on 5090FE (handover from Mac)",
+    "independent challenge on q23/q24/q27/q28/q33/q34"
+   ],
+   "counts": {
+    "stage2_validated": 16,
+    "stage2_remaining": 4,
+    "stage1_provisional": 14,
+    "stage1_blocked": 2
+   },
+   "in_scope": true,
+   "deferred": "validator and sandbox refinement",
+   "next_action": "import q37/q38, author q39/q40, act on the challenge verdicts, then freeze and begin qualification"
   }
  ],
  "scope_revision": "7667150812",
