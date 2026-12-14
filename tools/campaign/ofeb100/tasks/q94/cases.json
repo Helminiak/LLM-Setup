@@ -3232,6 +3232,152 @@
     "net_realized_sign": 0
    },
    "boundary": true
+  },
+  {
+   "name": "boundary_sell_crosses_long_to_short",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency"
+   ],
+   "fixture": "fixtures/boundary_sell_crosses_long_to_short.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     501
+    ],
+    "duplicate_fill_ids": [],
+    "position": -3,
+    "realized_pnl_cents": 25000,
+    "fees_cents": 10,
+    "net_realized_cents": 24990,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_sell_from_flat_opens_short",
+   "kind": "positive",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency"
+   ],
+   "fixture": "fixtures/positive_sell_from_flat_opens_short.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     503,
+     504
+    ],
+    "duplicate_fill_ids": [],
+    "position": -2,
+    "realized_pnl_cents": 12500,
+    "fees_cents": 4,
+    "net_realized_cents": 12496,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "boundary_fill_id_tiebreak_equal_seq",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay_sorting",
+    "fifo_realized_pnl_exact"
+   ],
+   "fixture": "fixtures/boundary_fill_id_tiebreak_equal_seq.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     601,
+     602,
+     603
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 12500,
+    "fees_cents": 12,
+    "net_realized_cents": 12488,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_snapshot_lots_fifo_oldest_partial",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_snapshot_lots_fifo_oldest_partial.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     701
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 37500,
+    "fees_cents": 6,
+    "net_realized_cents": 37494,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "boundary_unknown_leg_non_string",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_unknown_leg_non_string.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_buy_crosses_short_to_long",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency"
+   ],
+   "fixture": "fixtures/boundary_buy_crosses_short_to_long.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     505
+    ],
+    "duplicate_fill_ids": [],
+    "position": 3,
+    "realized_pnl_cents": 25000,
+    "fees_cents": 10,
+    "net_realized_cents": 24990,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
   }
  ]
 }
