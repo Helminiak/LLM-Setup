@@ -855,6 +855,24 @@
    "throughput_fix": "the Codex acceptance lane was sandboxed read-only and could not write its verdict file, so every Codex audit ended outcome=unclear after printing a complete verdict. The reap path now recovers the verdict from the reviewer's log. That should roughly double acceptance throughput.",
    "next_action": "batch 7 (q85 q86 q87 q88) in flight; rework q33 and q02 in flight; remaining rework q04 q27 q28 q34 q21; then batches 8-9 (q89-q100)",
    "untouched": "production lanes and observation, guards, model files, gateway, GPU leases, HOLDs"
+  },
+  {
+   "at": "2026-12-14T11:23:59-0500",
+   "scope_revision": "7667150812",
+   "board": {
+    "blocked": 13,
+    "done": 24,
+    "review": 69,
+    "running": 2,
+    "todo": 10
+   },
+   "accepted_q": 19,
+   "task_dirs": 97,
+   "authored_total": "97 of 100 task directories exist and VALIDATE; q51 is blocked with a concrete API incompatibility, q97-q100 are in the final authoring batch",
+   "acceptance_rate": "about 19 audits/hour across the two lanes after the verdict-from-log repair; 70 cards in review",
+   "rework_done": "q01 q02 q05 q06 q12 q13 q14 q15 q17 q18 q19 q20 q21 q24 q27 q28 q33 q34 q41 q66 q68 q70 q72 in flight or delivered; q12 and q13 accepted after re-audit",
+   "next_action": "close the final authoring batch (q97-q100), keep rework flowing, then the remaining work is acceptance only, which the bridge performs unattended on its 5-minute tick",
+   "untouched": "production lanes and observation, guards, model files, gateway, GPU leases, HOLDs"
   }
  ],
  "scope_revision": "7667150812",
