@@ -1,0 +1,35 @@
+{
+  "audit_at_ns": 2000000,
+  "max_offset_ns": 1000,
+  "max_delay_ns": 1000,
+  "max_age_ns": 1000000,
+  "systems": [
+    [
+      "alpha",
+      [
+        [
+          1,
+          999599,
+          999799,
+          999799,
+          999999
+        ]
+      ]
+    ]
+  ],
+  "events": [
+    [
+      1,
+      "alpha",
+      1000000,
+      "submit"
+    ],
+    [
+      2,
+      "alpha",
+      500000,
+      "ack"
+    ]
+  ],
+  "links": []
+}

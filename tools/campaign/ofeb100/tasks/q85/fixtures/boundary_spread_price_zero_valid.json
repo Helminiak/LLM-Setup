@@ -1,0 +1,36 @@
+{
+ "order_id": 101,
+ "leg": "calendar_spread",
+ "side": "sell",
+ "quantity": 2,
+ "limit_tick": 0,
+ "as_of": 1000,
+ "fee_per_contract_cents": 10,
+ "review_qty_threshold": 2,
+ "events": [
+  [
+   10,
+   "new",
+   0,
+   0,
+   10,
+   20
+  ],
+  [
+   11,
+   "ack",
+   0,
+   0,
+   10,
+   20
+  ],
+  [
+   12,
+   "fill",
+   2,
+   0,
+   30,
+   30
+  ]
+ ]
+}

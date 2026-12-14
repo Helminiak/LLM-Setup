@@ -1,0 +1,44 @@
+{
+ "order_id": 101,
+ "leg": "outright",
+ "side": "buy",
+ "quantity": 4,
+ "limit_tick": 100,
+ "as_of": 1000,
+ "fee_per_contract_cents": 10,
+ "review_qty_threshold": 4,
+ "events": [
+  [
+   30,
+   "new",
+   0,
+   0,
+   10,
+   20
+  ],
+  [
+   31,
+   "ack",
+   0,
+   0,
+   10,
+   20
+  ],
+  [
+   32,
+   "fill",
+   2,
+   100,
+   30,
+   30
+  ],
+  [
+   33,
+   "fill",
+   2,
+   100,
+   40,
+   40
+  ]
+ ]
+}

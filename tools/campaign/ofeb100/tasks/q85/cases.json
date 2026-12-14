@@ -1,0 +1,2730 @@
+{
+ "cases": [
+  {
+   "name": "positive_full_outright_buy_lifecycle",
+   "kind": "positive",
+   "invariants": [
+    "position_reconciliation",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/positive_full_outright_buy_lifecycle.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      99
+     ],
+     [
+      13,
+      "fill",
+      3,
+      98
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 2,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -615000,
+    "fees_cents": 50,
+    "average_fill_num": 492,
+    "average_fill_den": 5,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "positive_spread_negative_zero_positive_sell",
+   "kind": "positive",
+   "invariants": [
+    "position_reconciliation",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/positive_spread_negative_zero_positive_sell.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      20,
+      "new",
+      0,
+      0
+     ],
+     [
+      21,
+      "ack",
+      0,
+      0
+     ],
+     [
+      22,
+      "fill",
+      2,
+      -3
+     ],
+     [
+      23,
+      "fill",
+      2,
+      0
+     ],
+     [
+      24,
+      "fill",
+      1,
+      4
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 0,
+    "limit_tick": -5,
+    "fill_count": 3,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -500,
+    "fees_cents": 50,
+    "average_fill_num": -2,
+    "average_fill_den": 5,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "positive_replace_then_partial_cancel",
+   "kind": "positive",
+   "invariants": [
+    "position_reconciliation",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/positive_replace_then_partial_cancel.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "canceled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      3,
+      100
+     ],
+     [
+      13,
+      "replace",
+      6,
+      105
+     ],
+     [
+      14,
+      "fill",
+      2,
+      104
+     ],
+     [
+      15,
+      "cancel",
+      0,
+      0
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 1,
+    "limit_tick": 105,
+    "fill_count": 2,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -635000,
+    "fees_cents": 50,
+    "average_fill_num": 508,
+    "average_fill_den": 5,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "positive_reject_after_ack",
+   "kind": "positive",
+   "invariants": [
+    "position_reconciliation",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/positive_reject_after_ack.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "rejected",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "reject",
+      0,
+      0
+     ]
+    ],
+    "filled_qty": 0,
+    "remaining_qty": 5,
+    "limit_tick": 100,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 1,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "positive_reject_without_ack",
+   "kind": "positive",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/positive_reject_without_ack.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "rejected",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "reject",
+      0,
+      0
+     ]
+    ],
+    "filled_qty": 0,
+    "remaining_qty": 5,
+    "limit_tick": 100,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 1,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "positive_duplicate_identical_fill_collapsed",
+   "kind": "positive",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/positive_duplicate_identical_fill_collapsed.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ],
+     [
+      13,
+      "fill",
+      3,
+      101
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 2,
+    "duplicate_count": 2,
+    "future_count": 0,
+    "net_cash_cents": -628750,
+    "fees_cents": 50,
+    "average_fill_num": 503,
+    "average_fill_den": 5,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "positive_uniform_fills_reduced_average",
+   "kind": "positive",
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/positive_uniform_fills_reduced_average.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      30,
+      "new",
+      0,
+      0
+     ],
+     [
+      31,
+      "ack",
+      0,
+      0
+     ],
+     [
+      32,
+      "fill",
+      2,
+      100
+     ],
+     [
+      33,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 4,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 2,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -500000,
+    "fees_cents": 40,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "positive_replace_then_fill_completes",
+   "kind": "positive",
+   "invariants": [
+    "position_reconciliation",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/positive_replace_then_fill_completes.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ],
+     [
+      13,
+      "replace",
+      4,
+      99
+     ],
+     [
+      14,
+      "fill",
+      2,
+      99
+     ]
+    ],
+    "filled_qty": 4,
+    "remaining_qty": 0,
+    "limit_tick": 99,
+    "fill_count": 2,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -497500,
+    "fees_cents": 40,
+    "average_fill_num": 199,
+    "average_fill_den": 2,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "causality_future_fill_ignored",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/causality_future_fill_ignored.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 3,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 1,
+    "net_cash_cents": -250000,
+    "fees_cents": 20,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "boundary_received_at_equal_as_of_visible",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_received_at_equal_as_of_visible.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      3,
+      90
+     ]
+    ],
+    "filled_qty": 3,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -337500,
+    "fees_cents": 30,
+    "average_fill_num": 90,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "causality_out_of_order_arrival_sorted_by_seq",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/causality_out_of_order_arrival_sorted_by_seq.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ],
+     [
+      13,
+      "fill",
+      3,
+      99
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 2,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -621250,
+    "fees_cents": 50,
+    "average_fill_num": 497,
+    "average_fill_den": 5,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "causality_future_fill_does_not_close_gap",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/causality_future_fill_does_not_close_gap.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "gap",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "causality_old_execution_still_applied",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/causality_old_execution_still_applied.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      95
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 3,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -237500,
+    "fees_cents": 20,
+    "average_fill_num": 95,
+    "average_fill_den": 1,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "boundary_future_received_one_over_as_of",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_future_received_one_over_as_of.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      50,
+      "new",
+      0,
+      0
+     ],
+     [
+      51,
+      "ack",
+      0,
+      0
+     ],
+     [
+      52,
+      "fill",
+      2,
+      120
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 4,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 1,
+    "net_cash_cents": 300000,
+    "fees_cents": 20,
+    "average_fill_num": 120,
+    "average_fill_den": 1,
+    "requires_review": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_review_filled_eq_threshold",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_review_filled_eq_threshold.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      5,
+      100
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 5,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -625000,
+    "fees_cents": 50,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_review_filled_one_below_threshold",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/boundary_review_filled_one_below_threshold.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      4,
+      100
+     ]
+    ],
+    "filled_qty": 4,
+    "remaining_qty": 6,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -500000,
+    "fees_cents": 40,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_review_filled_one_above_threshold",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/boundary_review_filled_one_above_threshold.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      6,
+      100
+     ]
+    ],
+    "filled_qty": 6,
+    "remaining_qty": 4,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -750000,
+    "fees_cents": 60,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_review_threshold_zero_zero_filled",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/boundary_review_threshold_zero_zero_filled.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "canceled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "cancel",
+      0,
+      0
+     ]
+    ],
+    "filled_qty": 0,
+    "remaining_qty": 5,
+    "limit_tick": 100,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_replace_qty_filled_plus_one",
+   "kind": "boundary",
+   "invariants": [
+    "no_unintended_reversal",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_replace_qty_filled_plus_one.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      4,
+      100
+     ],
+     [
+      13,
+      "replace",
+      5,
+      101
+     ]
+    ],
+    "filled_qty": 4,
+    "remaining_qty": 1,
+    "limit_tick": 101,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -500000,
+    "fees_cents": 40,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_replace_qty_equals_original",
+   "kind": "boundary",
+   "invariants": [
+    "no_unintended_reversal",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_replace_qty_equals_original.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      4,
+      100
+     ],
+     [
+      13,
+      "replace",
+      10,
+      99
+     ]
+    ],
+    "filled_qty": 4,
+    "remaining_qty": 6,
+    "limit_tick": 99,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -500000,
+    "fees_cents": 40,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_fill_exactly_remaining",
+   "kind": "boundary",
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_fill_exactly_remaining.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      5,
+      100
+     ]
+    ],
+    "filled_qty": 5,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -625000,
+    "fees_cents": 50,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_spread_price_zero_valid",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_spread_price_zero_valid.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      0
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 20,
+    "average_fill_num": 0,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_event_time_equals_received",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/boundary_event_time_equals_received.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      3,
+      100
+     ]
+    ],
+    "filled_qty": 3,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": -375000,
+    "fees_cents": 30,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_duplicate_one_repeat_exact",
+   "kind": "boundary",
+   "invariants": [
+    "no_duplicate_execution",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/boundary_duplicate_one_repeat_exact.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "filled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      4,
+      100
+     ]
+    ],
+    "filled_qty": 4,
+    "remaining_qty": 0,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 1,
+    "future_count": 0,
+    "net_cash_cents": -500000,
+    "fees_cents": 40,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_overfill_single_fill",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/negative_overfill_single_fill.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "overfill",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_overfill_cumulative",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/negative_overfill_cumulative.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "overfill",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_fill_before_ack",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_fill_before_ack.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_transition",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_fill_after_cancel",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/negative_fill_after_cancel.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "after_terminal",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_double_ack",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_double_ack.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_transition",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_cancel_before_ack",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_cancel_before_ack.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_transition",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_reject_after_terminal",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_reject_after_terminal.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "after_terminal",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_replace_after_filled",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_replace_after_filled.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "after_terminal",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_replace_before_ack",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_replace_before_ack.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_transition",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_replace_qty_below_filled",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_replace_qty_below_filled.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_replace",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "boundary_replace_qty_equals_filled_invalid",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/boundary_replace_qty_equals_filled_invalid.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_replace",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_replace_qty_above_original",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_replace_qty_above_original.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_replace",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_new_not_first_ack_first",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/negative_new_not_first_ack_first.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "missing_new",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_empty_events_missing_new",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_empty_events_missing_new.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "missing_new",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_sequence_gap",
+   "kind": "negative",
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/negative_sequence_gap.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "gap",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_duplicate_new_transition",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_duplicate_new_transition.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "invalid_transition",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_unknown_leg",
+   "kind": "negative",
+   "invariants": [
+    "no_entry_invalid_state",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/negative_unknown_leg.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_cancel_after_cancel",
+   "kind": "negative",
+   "invariants": [
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_cancel_after_cancel.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "after_terminal",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_fill_exceeds_after_replace",
+   "kind": "negative",
+   "invariants": [
+    "position_reconciliation",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_fill_exceeds_after_replace.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "overfill",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "negative_no_visible_events_future_only",
+   "kind": "negative",
+   "invariants": [
+    "deterministic_limits",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/negative_no_visible_events_future_only.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "missing_new",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "interaction_invalid_beats_unknown_leg",
+   "kind": "interaction",
+   "invariants": [
+    "no_entry_invalid_state",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/interaction_invalid_beats_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "interaction_conflicting_duplicate_beats_lifecycle",
+   "kind": "interaction",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/interaction_conflicting_duplicate_beats_lifecycle.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "interaction_missing_new_beats_gap",
+   "kind": "interaction",
+   "invariants": [
+    "deterministic_limits",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/interaction_missing_new_beats_gap.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "missing_new",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "interaction_gap_beats_after_terminal",
+   "kind": "interaction",
+   "invariants": [
+    "deterministic_limits",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/interaction_gap_beats_after_terminal.json",
+   "expected": {
+    "status": "inconsistent",
+    "reason": "gap",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "interaction_future_excluded_before_terminal",
+   "kind": "interaction",
+   "invariants": [
+    "deterministic_limits",
+    "no_unintended_reversal"
+   ],
+   "fixture": "fixtures/interaction_future_excluded_before_terminal.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "canceled",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "cancel",
+      0,
+      0
+     ]
+    ],
+    "filled_qty": 0,
+    "remaining_qty": 5,
+    "limit_tick": 100,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 1,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 1,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "interaction_duplicate_collapse_before_gap_check",
+   "kind": "interaction",
+   "invariants": [
+    "no_duplicate_execution",
+    "deterministic_limits"
+   ],
+   "fixture": "fixtures/interaction_duplicate_collapse_before_gap_check.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 3,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 1,
+    "future_count": 0,
+    "net_cash_cents": -250000,
+    "fees_cents": 20,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 1
+   }
+  },
+  {
+   "name": "invalid_order_id_zero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_order_id_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_order_id_bool",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_order_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_order_id_string",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_order_id_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_negative",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_as_of_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_leg_not_string",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_leg_not_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_side_other",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_side_other.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_quantity_zero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_quantity_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_quantity_bool",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_quantity_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "boundary_price_zero_outright_invalid",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/boundary_price_zero_outright_invalid.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_limit_tick_string",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_limit_tick_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_fee_negative",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_fee_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_review_threshold_negative",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_review_threshold_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_events_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_events_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_wrong_length",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_seq_zero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_seq_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_seq_string",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_seq_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_kind_unknown",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_kind_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_qty_string",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_qty_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_price_string",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_price_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_time_negative",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_time_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_received_negative",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_received_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_event_time_after_received",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_event_time_after_received.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_fill_qty_zero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_fill_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_replace_qty_zero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_replace_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_fill_price_zero_outright",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_fill_price_zero_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_replace_price_zero_outright",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_replace_price_zero_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_new_qty_nonzero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_new_qty_nonzero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_ack_price_nonzero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_ack_price_nonzero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_cancel_qty_nonzero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_cancel_qty_nonzero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_reject_price_nonzero",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/invalid_reject_price_nonzero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_duplicate_seq_conflict",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/invalid_duplicate_seq_conflict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  }
+ ]
+}
