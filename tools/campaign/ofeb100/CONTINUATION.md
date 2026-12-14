@@ -283,3 +283,15 @@ checking "which work landed in that commit" would find twenty directories.
 The fix is procedural, not historical: from here, task commits name their paths explicitly instead of
 sweeping the tasks tree. History is not rewritten, because a rewritten pushed branch is worse evidence
 than a documented discrepancy.
+
+## 14:40 ET — board reconciled: ten obsolete markers closed, four cards released
+
+Ten lane markers (DS-WAVE-3..8, DS-REWORK-1..4) were still sitting in `blocked`. They tracked the
+Codex authoring and rework lanes, both of which are off, they have no children, and nothing depends on
+them any more because admission is decided by receipt, artifact hashes and probe evidence rather than by
+a marker. Closed as *superseded, not accepted*, with that wording on each card.
+
+Four real tasks were also blocked with no block kind: q49 is corrected and admits on current evidence,
+so it was released to review; q24, q28 and q30 have genuine unclosed findings (1, 5 and 2) and went to
+the DeepSeek lane instead of being left invisible in the blocked column. Blocked was hiding work in
+both directions - cards that were ready, and cards that needed correction.
