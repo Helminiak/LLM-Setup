@@ -28,7 +28,7 @@ def assess_increase(case):
         return unrealized, gross, net, drawdown
 
     pnl = revalue()
-    for event in case["events"]:
+    for event in sorted(case["events"], key=lambda item: item["recv_time_ns"]):
         if event["recv_time_ns"] > case["decision_time_ns"]:
             break
         kind = event["kind"]

@@ -9,7 +9,7 @@ def replay(case):
     cutoff = case["decision_time_ns"]
     visible = [event for event in case["events"] if event["recv_time_ns"] <= cutoff]
     yield "equity", state, mark
-    for item in visible:
+    for item in sorted(visible, key=lambda event: event["recv_time_ns"]):
         kind = item["kind"]
         if kind in ("trip", "release"):
             yield kind, state, mark

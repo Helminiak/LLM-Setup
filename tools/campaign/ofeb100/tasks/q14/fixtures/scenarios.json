@@ -1598,79 +1598,6 @@
       }
     ]
   },
-  "weak outranks flip": {
-    "side": 1,
-    "size": 5,
-    "level": 100,
-    "decision_time_ns": 65000000000,
-    "events": [
-      {
-        "kind": "market",
-        "event_time_ns": 60000000000,
-        "recv_time_ns": 60000000000,
-        "price": 100,
-        "cue": "flip",
-        "direction": -1,
-        "delta": -20,
-        "pct": 60,
-        "trend": 1,
-        "id": 5,
-        "seq": 5
-      },
-      {
-        "kind": "market",
-        "event_time_ns": 3,
-        "recv_time_ns": 3,
-        "price": 101,
-        "cue": "reload",
-        "direction": -1,
-        "delta": 1,
-        "pct": 70,
-        "trend": 1,
-        "id": 4,
-        "seq": 4
-      },
-      {
-        "kind": "market",
-        "event_time_ns": 2,
-        "recv_time_ns": 2,
-        "price": 101,
-        "cue": "absorb",
-        "direction": 1,
-        "delta": 1,
-        "pct": 70,
-        "trend": 1,
-        "id": 3,
-        "seq": 3
-      },
-      {
-        "kind": "market",
-        "event_time_ns": 1,
-        "recv_time_ns": 1,
-        "price": 100,
-        "cue": "exhaust",
-        "direction": 1,
-        "delta": 1,
-        "pct": 70,
-        "trend": 1,
-        "id": 2,
-        "seq": 2
-      },
-      {
-        "kind": "market",
-        "event_time_ns": 0,
-        "recv_time_ns": 0,
-        "price": 102,
-        "cue": "none",
-        "direction": 1,
-        "delta": 1,
-        "pct": 70,
-        "trend": 1,
-        "id": 1,
-        "seq": 1
-      }
-    ]
-  },
   "premature reload": {
     "side": 1,
     "size": 5,
@@ -4168,6 +4095,386 @@
         "qty": 2,
         "price": 101,
         "id": 1
+      }
+    ]
+  },
+  "weak at maturity with flip cue": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 65000000000,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 60000000000,
+        "recv_time_ns": 60000000000,
+        "price": 100,
+        "cue": "flip",
+        "direction": -1,
+        "delta": -20,
+        "pct": 60,
+        "trend": 1,
+        "id": 5,
+        "seq": 5
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 3,
+        "recv_time_ns": 3,
+        "price": 101,
+        "cue": "reload",
+        "direction": -1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 4,
+        "seq": 4
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 2,
+        "recv_time_ns": 2,
+        "price": 101,
+        "cue": "absorb",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 3,
+        "seq": 3
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 1,
+        "recv_time_ns": 1,
+        "price": 100,
+        "cue": "exhaust",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 2,
+        "seq": 2
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      }
+    ]
+  },
+  "unknown over failed": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 10,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 1,
+        "recv_time_ns": 1,
+        "price": 101,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 2,
+        "seq": 2
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 2,
+        "recv_time_ns": 2,
+        "price": 99,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 3,
+        "seq": 3
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 3,
+        "recv_time_ns": 3,
+        "price": 100,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 4,
+        "seq": 5
+      }
+    ]
+  },
+  "unknown over stale": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 6000000000,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "disconnect",
+        "event_time_ns": 1,
+        "recv_time_ns": 1,
+        "id": 2
+      }
+    ]
+  },
+  "unknown over done": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 3,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "ack",
+        "event_time_ns": 1,
+        "recv_time_ns": 1,
+        "id": 2
+      },
+      {
+        "kind": "disconnect",
+        "event_time_ns": 2,
+        "recv_time_ns": 2,
+        "id": 3
+      }
+    ]
+  },
+  "stale over done": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 5000000001,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "ack",
+        "event_time_ns": 1,
+        "recv_time_ns": 1,
+        "id": 2
+      }
+    ]
+  },
+  "done over wait": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 2,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 100,
+        "cue": "exhaust",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "ack",
+        "event_time_ns": 1,
+        "recv_time_ns": 1,
+        "id": 2
+      }
+    ]
+  },
+  "absorb four-tick boundary -5": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 65000000000,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000000,
+        "recv_time_ns": 60000000000,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 2,
+        "seq": 2
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000001,
+        "recv_time_ns": 60000000001,
+        "price": 101,
+        "cue": "exhaust",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 3,
+        "seq": 3
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000002,
+        "recv_time_ns": 60000000002,
+        "price": 95,
+        "cue": "absorb",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 4,
+        "seq": 4
+      }
+    ]
+  },
+  "reload four-tick boundary +5": {
+    "side": 1,
+    "size": 5,
+    "level": 100,
+    "decision_time_ns": 65000000000,
+    "events": [
+      {
+        "kind": "market",
+        "event_time_ns": 0,
+        "recv_time_ns": 0,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 1,
+        "seq": 1
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000000,
+        "recv_time_ns": 60000000000,
+        "price": 102,
+        "cue": "none",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 2,
+        "seq": 2
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000001,
+        "recv_time_ns": 60000000001,
+        "price": 101,
+        "cue": "exhaust",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 3,
+        "seq": 3
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000002,
+        "recv_time_ns": 60000000002,
+        "price": 104,
+        "cue": "absorb",
+        "direction": 1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 4,
+        "seq": 4
+      },
+      {
+        "kind": "market",
+        "event_time_ns": 60000000003,
+        "recv_time_ns": 60000000003,
+        "price": 105,
+        "cue": "reload",
+        "direction": -1,
+        "delta": 1,
+        "pct": 70,
+        "trend": 1,
+        "id": 5,
+        "seq": 5
       }
     ]
   }
