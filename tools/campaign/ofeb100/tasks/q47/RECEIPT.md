@@ -34,7 +34,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/unknown_queue_and_no_improve_price.json` 801e1d31cbabf85c47ad6e4d19af9a34651d05e4f799e31c5c3fc2c9e834c2ca
 - `fixtures/withdraw_when_only_adverse_paths_fill.json` 25efdba5602e255c635389d1f76dee7e56ec79a091b4f6a01af7902b83780a3d
 - `fixtures/zero_net_boundary_prefers_withdraw.json` a143cb451669e24245de86d8cfe54b9f03509ca25c785f4952f7ced6ccc3124d
-- `grader.py` 889680d6de9a8b47df0834d02ad67c430c6e2f71f386bcb11db75681cee2ac82
+- `grader.py` 2b01b82172e94bd6fbbe396191d3f0b708cb26a81dd992c4076efa59936d5e7d
 - `mutants/m1_event_clock_only.py` 6413e0114f308d34e8638f5b2d7dc48d4d9cb1caf3b0a1a62d861ee693d7e030
 - `mutants/m2_cancellation_as_fill.py` 26dc3ff8a4476b7a9f8822766775a72f52221d60c99670798af03c7696629c32
 - `mutants/m3_unpaired_markout.py` f52b0a0f946f0153837f19a3a7278164c6328e558f8e5ab6098f4b30762733aa
