@@ -1,0 +1,36 @@
+{
+  "limits": {
+    "max_gross_cents": 13000
+  },
+  "marks": {
+    "calendar_spread": 10,
+    "outright": 4
+  },
+  "orders": [
+    {
+      "leg": "outright",
+      "qty": -1,
+      "seq": 3
+    },
+    {
+      "leg": "calendar_spread",
+      "qty": 2,
+      "seq": 1
+    },
+    {
+      "leg": "outright",
+      "qty": 1,
+      "seq": 2
+    },
+    {
+      "leg": "outright",
+      "qty": -2,
+      "seq": 4
+    }
+  ],
+  "positions": {
+    "calendar_spread": 1,
+    "outright": 3
+  },
+  "state": "known"
+}

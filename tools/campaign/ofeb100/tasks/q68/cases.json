@@ -1,0 +1,421 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_ok",
+      "kind": "positive",
+      "invariants": [
+        "exact_conservation",
+        "integer_cents_economics",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/positive_outright_ok.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 1,
+        "slippage_ticks": 3,
+        "residual_ticks": 0,
+        "commission_cents": 1250,
+        "slippage_cents": 3750,
+        "total_cents": 5000,
+        "attributed": [
+          [
+            1,
+            "slippage"
+          ],
+          [
+            2,
+            "slippage"
+          ],
+          [
+            3,
+            "commission"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "positive_spread_ok",
+      "kind": "positive",
+      "invariants": [
+        "exact_conservation",
+        "integer_cents_economics",
+        "settlement_boundary"
+      ],
+      "fixture": "fixtures/positive_spread_ok.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 4,
+        "slippage_ticks": 2,
+        "residual_ticks": 0,
+        "commission_cents": 1000,
+        "slippage_cents": 500,
+        "total_cents": 1500,
+        "attributed": [
+          [
+            10,
+            "slippage"
+          ],
+          [
+            12,
+            "commission"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "boundary_settlement_equal_ok",
+      "kind": "boundary",
+      "invariants": [
+        "settlement_boundary",
+        "exact_conservation"
+      ],
+      "fixture": "fixtures/boundary_settlement_equal_ok.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 2,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 2500,
+        "slippage_cents": 0,
+        "total_cents": 2500,
+        "attributed": [
+          [
+            1,
+            "commission"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "boundary_settlement_one_after_late",
+      "kind": "boundary",
+      "invariants": [
+        "settlement_boundary",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_settlement_one_after_late.json",
+      "expected": {
+        "status": "late_component",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_late_component",
+      "kind": "negative",
+      "invariants": [
+        "settlement_boundary",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_late_component.json",
+      "expected": {
+        "status": "late_component",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_overlap",
+      "kind": "negative",
+      "invariants": [
+        "double_count_rejection",
+        "exact_conservation",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_overlap.json",
+      "expected": {
+        "status": "overlap",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "interaction_overlap_over_unknown_bucket",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "double_count_rejection"
+      ],
+      "fixture": "fixtures/interaction_overlap_over_unknown_bucket.json",
+      "expected": {
+        "status": "overlap",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_unknown_bucket",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_bucket.json",
+      "expected": {
+        "status": "unknown_bucket",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_unclassified",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unclassified.json",
+      "expected": {
+        "status": "unclassified",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_imbalance",
+      "kind": "negative",
+      "invariants": [
+        "exact_conservation",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_imbalance.json",
+      "expected": {
+        "status": "imbalance",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_invalid_precedence",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_precedence.json",
+      "expected": {
+        "status": "invalid",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "boundary_cents_exact",
+      "kind": "boundary",
+      "invariants": [
+        "integer_cents_economics",
+        "exact_conservation"
+      ],
+      "fixture": "fixtures/boundary_cents_exact.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 5,
+        "slippage_ticks": 2,
+        "residual_ticks": 0,
+        "commission_cents": 6250,
+        "slippage_cents": 2500,
+        "total_cents": 8750,
+        "attributed": [
+          [
+            1,
+            "commission"
+          ],
+          [
+            2,
+            "slippage"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "boundary_zero_total",
+      "kind": "boundary",
+      "invariants": [
+        "exact_conservation",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_zero_total.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 3,
+        "slippage_ticks": -3,
+        "residual_ticks": 0,
+        "commission_cents": 3750,
+        "slippage_cents": -3750,
+        "total_cents": 0,
+        "attributed": [
+          [
+            1,
+            "commission"
+          ],
+          [
+            2,
+            "slippage"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "boundary_duplicate_same_bucket",
+      "kind": "boundary",
+      "invariants": [
+        "double_count_rejection",
+        "exact_conservation",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_duplicate_same_bucket.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 4,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 1000,
+        "slippage_cents": 0,
+        "total_cents": 1000,
+        "attributed": [
+          [
+            1,
+            "commission"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "causality_shuffled_components",
+      "kind": "causality",
+      "invariants": [
+        "deterministic_order",
+        "exact_conservation"
+      ],
+      "fixture": "fixtures/causality_shuffled_components.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 1,
+        "slippage_ticks": 3,
+        "residual_ticks": 0,
+        "commission_cents": 1250,
+        "slippage_cents": 3750,
+        "total_cents": 5000,
+        "attributed": [
+          [
+            1,
+            "slippage"
+          ],
+          [
+            2,
+            "slippage"
+          ],
+          [
+            3,
+            "commission"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "boundary_output_order_shuffled",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_order",
+        "exact_conservation"
+      ],
+      "fixture": "fixtures/boundary_output_order_shuffled.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 1,
+        "slippage_ticks": 3,
+        "residual_ticks": 0,
+        "commission_cents": 1250,
+        "slippage_cents": 3750,
+        "total_cents": 5000,
+        "attributed": [
+          [
+            2,
+            "slippage"
+          ],
+          [
+            4,
+            "slippage"
+          ],
+          [
+            5,
+            "commission"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ambiguous_empty_components",
+      "kind": "ambiguous",
+      "invariants": [
+        "exact_conservation"
+      ],
+      "fixture": "fixtures/ambiguous_empty_components.json",
+      "expected": {
+        "status": "ok",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    }
+  ]
+}

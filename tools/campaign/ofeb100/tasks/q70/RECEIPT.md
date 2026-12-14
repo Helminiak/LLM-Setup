@@ -1,0 +1,48 @@
+# RECEIPT — q70
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['revision_causality', 'lookahead_rejection', 'revision_precedence', 'integer_cents_economics', 'validation_precedence', 'deterministic_order']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` 860b027b9b137c7318c49053f5f41c4a1e1df841d3e3ffe1a01710f5d4110e1a
+- `cases.json` 298caee540627b67e65351f2cbc0de41654acc438f54c11c290fcc48743ec095
+- `fixtures/ambiguous_empty_inputs.json` 93b07d02a0c4647760b8d678f6ab757aa0527973629dc406d584b954dd2ce162
+- `fixtures/boundary_cents_exact_spread.json` 2829c2420760434488b32b1a0dc2e4bb016aa15f0e1d937414a4fdb82e4b877f
+- `fixtures/boundary_invalid_over_unknown_leg.json` 76d80272f259d593a1cb3847a0972e097606066d82739318c6234a7be970ca5d
+- `fixtures/boundary_latest_known_revision_precedence_ok.json` af91d227a2f87acf35e98d3f6c4f05bb1f76cbb0a3e4870d110dd5730cc537fc
+- `fixtures/boundary_output_order_shuffled.json` 84fb71b9b24a12737b4e8fba0687792fd08a59ada795df114cc8ab85533e0626
+- `fixtures/boundary_revision_at_decision_time_ok.json` 0554ec4679376f9b2ef9013f4edb339cf19b2ea7945fcecbbe38bacb39046ce8
+- `fixtures/boundary_revision_one_after_lookahead.json` 3d3e317b1ee5dc997408a52980fb31cad3f0ff6804286cf4128bf1fd6a3b05b7
+- `fixtures/boundary_revision_published_at_zero_known.json` ef121224a3b74cc4bb63761c704a6d537c1b567a3cb11d253cc70195b2c86544
+- `fixtures/boundary_stale_superseded_revision.json` 9a91d35a608fe12321b4e2a5f98856f1d9f7f138d3a430d2406b9e22f0d8efdd
+- `fixtures/causality_shuffled_inputs.json` 63251a4271166c3f3d9c55519d1a2ed5ab485f35b985ee1b3223543ed22e090d
+- `fixtures/interaction_unknown_leg_over_unknown_record.json` 9d7912c7624a52f823eca74a652a32cdf067ab0924ed42fbbc9d0f8495fd68b8
+- `fixtures/negative_lookahead_future_record.json` d0f0c82efab776307d5d46fd23cd3fdbb3d6e8961d488996d96d4fff78b69806
+- `fixtures/negative_lookahead_future_revision.json` 5e6f5a6b24e9824477a7aa63d12563088f639b823dd60df1445fc4a8637c76aa
+- `fixtures/negative_unknown_leg.json` 7a771293523edc648f975f3e42dd7f3ba7951ce8cefca486d51859ee5c07489c
+- `fixtures/negative_unknown_record.json` 124237f88c12aef7d3a51c24624ab3da735d4aca12b13917aea2d7133519c102
+- `fixtures/negative_unknown_record_decision.json` 0df60b64e593cc9859863acefeafe7b1fb06fa04efd59bd21d6a6ff2f0bbee31
+- `fixtures/negative_wrong_value.json` 7eb04e14b4e642ab31b138101092abed92d3870b881cb19195e1afbd15e9b372
+- `fixtures/positive_outright_known_revision_ok.json` 510ebb9b0aac5fa8c1ee3c897bd9a52c57737d77bde6c96a4e5f5bcfcf0a9b05
+- `fixtures/positive_spread_no_revision_ok.json` 725e7c657e0ece956bcb988dfa72cf638b76f65ead03cc3dd3c22418255f00ea
+- `grader.py` aa600a3859464a6a4405d4140a5e9f59c2d7ed93699ea24749e91098b30dce12
+- `mutants/m1.py` 16fb0e29540d1bf27230fc206fc48be685fdad0379f3f12160fa5c152ec87cf2
+- `mutants/m2.py` cb46bfcf48e5a11ce27b47332eeed3ee6970b50abebe2f45d579b64da5a59a79
+- `mutants/m3.py` ab6ec18fabbc457a79dc72f5e383cc4124f097fcedef0d561aaf73d8639f407b
+- `mutants/m4.py` ed18ff6b6e93e61e95bd7e737aa6bcfc7ece951bd14d8e378d7c730cb0003cd6
+- `mutants/m5.py` b8f95c4f37279b71fe0e87066225c15f2fb919ad352420510d293930a99171b5
+- `mutants/m6.py` 159d1f7ac760b28eba7aa481ce45e9b96e975d2ef9268e12facfd6bc497a954f
+- `mutants/m7.py` b19b7983dbccc488601d15fb68abb3f29bc1c2888e0e7f9d74a8ec1c52d62c00
+- `mutants/m8.py` 21b336cbc210e53fe2e0223774d508af2a45c24c1e56366f092ec5f27d0dc69d
+- `mutants/m9.py` c2a0858eb3aeb2e304b8573694c8054bce4b2fc0d76ef339329bbfa309f2399b
+- `reference.py` 718ca3aabf2c1428d3abfccd96fd2a341f7dc4805c00d865358d658ba1d8ba65
+- `spec.md` 1f3c78c6605603f4f5ff6850258c09a2fbb597a8b6f302f0f303af927dad69f8
+- `task.json` 6cace48b4dd6ec3311dc2a823c736988bcd8cb650d44eff118e55063b662b0cc

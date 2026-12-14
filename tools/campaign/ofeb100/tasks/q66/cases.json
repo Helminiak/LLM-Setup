@@ -1,0 +1,583 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_sent",
+      "kind": "positive",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/positive_outright_sent.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            2
+          ],
+          [
+            2,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 1,
+          "calendar_spread": 0
+        },
+        "gross_cents": 20000,
+        "limit_cents": 100000
+      }
+    },
+    {
+      "name": "positive_spread_sent",
+      "kind": "positive",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/positive_spread_sent.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "calendar_spread",
+            3
+          ],
+          [
+            2,
+            "calendar_spread",
+            -1
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 2
+        },
+        "gross_cents": 5000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "positive_reduce_over_limit",
+      "kind": "positive",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/positive_reduce_over_limit.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 1,
+          "calendar_spread": 0
+        },
+        "gross_cents": 20000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_exact_limit_allowed",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_exact_limit_allowed.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            2
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 2,
+          "calendar_spread": 0
+        },
+        "gross_cents": 10000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_limit_minus_one_refused",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/boundary_limit_minus_one_refused.json",
+      "expected": {
+        "status": "ok",
+        "sent": [],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 9999
+      }
+    },
+    {
+      "name": "boundary_spread_exact_limit",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/boundary_spread_exact_limit.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "calendar_spread",
+            3
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 3
+        },
+        "gross_cents": 7500,
+        "limit_cents": 7500
+      }
+    },
+    {
+      "name": "negative_limit_breach_refused",
+      "kind": "negative",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/negative_limit_breach_refused.json",
+      "expected": {
+        "status": "ok",
+        "sent": [],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "negative_second_order_breach",
+      "kind": "negative",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/negative_second_order_breach.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            1
+          ],
+          [
+            3,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [
+          [
+            2,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 30000
+      }
+    },
+    {
+      "name": "interaction_reduce_then_increase",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/interaction_reduce_then_increase.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            -1
+          ],
+          [
+            3,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [
+          [
+            2,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 15000
+      }
+    },
+    {
+      "name": "interaction_mixed_legs_exposure",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/interaction_mixed_legs_exposure.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "calendar_spread",
+            3
+          ],
+          [
+            3,
+            "calendar_spread",
+            -2
+          ]
+        ],
+        "refused": [
+          [
+            2,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 1,
+          "calendar_spread": 1
+        },
+        "gross_cents": 7500,
+        "limit_cents": 12500
+      }
+    },
+    {
+      "name": "causality_shuffled_orders",
+      "kind": "causality",
+      "invariants": [
+        "deterministic_limits",
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/causality_shuffled_orders.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            1
+          ],
+          [
+            3,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [
+          [
+            2,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 30000
+      }
+    },
+    {
+      "name": "boundary_permutation_deterministic",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_limits",
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/boundary_permutation_deterministic.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            2
+          ]
+        ],
+        "refused": [
+          [
+            2,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 2,
+          "calendar_spread": 0
+        },
+        "gross_cents": 10000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_seq",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_seq.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_bad_limit",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/negative_invalid_bad_limit.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_unknown_state_failsafe",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/negative_unknown_state_failsafe.json",
+      "expected": {
+        "status": "risk_unknown",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "boundary_unknown_state_no_orders",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_unknown_state_no_orders.json",
+      "expected": {
+        "status": "risk_unknown",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "ambiguous_zero_orders",
+      "kind": "ambiguous",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/ambiguous_zero_orders.json",
+      "expected": {
+        "status": "ok",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 1,
+          "calendar_spread": 2
+        },
+        "gross_cents": 10000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "risk_breach_never_sent",
+      "kind": "risk",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/risk_breach_never_sent.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            2,
+            "calendar_spread",
+            4
+          ]
+        ],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 4
+        },
+        "gross_cents": 10000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "risk_reduce_and_refuse_mixed",
+      "kind": "risk",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/risk_reduce_and_refuse_mixed.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            3,
+            "outright",
+            -1
+          ],
+          [
+            4,
+            "outright",
+            -2
+          ]
+        ],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ],
+          [
+            2,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 1
+        },
+        "gross_cents": 2500,
+        "limit_cents": 13000
+      }
+    },
+    {
+      "name": "risk_unknown_fails_closed",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/risk_unknown_fails_closed.json",
+      "expected": {
+        "status": "risk_unknown",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    }
+  ]
+}

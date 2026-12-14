@@ -1,0 +1,388 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_ledger_plus_new",
+      "kind": "positive",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "execution_once",
+        "integer_cents_economics",
+        "pnl_accounting",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/positive_outright_ledger_plus_new.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          2
+        ],
+        "duplicates": [],
+        "position": 1,
+        "realized_pnl_cents": 2500,
+        "fees_cents": 300,
+        "net_realized_cents": 2200
+      }
+    },
+    {
+      "name": "positive_spread_short_close",
+      "kind": "positive",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "execution_once",
+        "integer_cents_economics",
+        "pnl_accounting"
+      ],
+      "fixture": "fixtures/positive_spread_short_close.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          11
+        ],
+        "duplicates": [],
+        "position": -1,
+        "realized_pnl_cents": 5000,
+        "fees_cents": 125,
+        "net_realized_cents": 4875
+      }
+    },
+    {
+      "name": "positive_flip_long_to_short",
+      "kind": "positive",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "integer_cents_economics",
+        "pnl_accounting"
+      ],
+      "fixture": "fixtures/positive_flip_long_to_short.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          21
+        ],
+        "duplicates": [],
+        "position": -2,
+        "realized_pnl_cents": 6250,
+        "fees_cents": 40,
+        "net_realized_cents": 6210
+      }
+    },
+    {
+      "name": "positive_duplicate_replay_after_restart",
+      "kind": "positive",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "execution_once",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/positive_duplicate_replay_after_restart.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          31
+        ],
+        "duplicates": [
+          30
+        ],
+        "position": 3,
+        "realized_pnl_cents": 0,
+        "fees_cents": 150,
+        "net_realized_cents": -150
+      }
+    },
+    {
+      "name": "positive_empty_incoming_restart_rebuild",
+      "kind": "positive",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "pnl_accounting",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/positive_empty_incoming_restart_rebuild.json",
+      "expected": {
+        "status": "ok",
+        "applied": [],
+        "duplicates": [],
+        "position": -1,
+        "realized_pnl_cents": 12500,
+        "fees_cents": 60,
+        "net_realized_cents": 12440
+      }
+    },
+    {
+      "name": "boundary_fee_zero_and_duplicate_triple",
+      "kind": "boundary",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "execution_once",
+        "integer_cents_economics",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/boundary_fee_zero_and_duplicate_triple.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          51,
+          52
+        ],
+        "duplicates": [
+          50,
+          51
+        ],
+        "position": 1,
+        "realized_pnl_cents": 6250,
+        "fees_cents": 0,
+        "net_realized_cents": 6250
+      }
+    },
+    {
+      "name": "boundary_seq_tie_and_shuffled_ledger",
+      "kind": "boundary",
+      "invariants": [
+        "durable_ledger_authority",
+        "pnl_accounting",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/boundary_seq_tie_and_shuffled_ledger.json",
+      "expected": {
+        "status": "ok",
+        "applied": [],
+        "duplicates": [],
+        "position": 1,
+        "realized_pnl_cents": -12500,
+        "fees_cents": 25,
+        "net_realized_cents": -12525
+      }
+    },
+    {
+      "name": "boundary_long_single_tick_pnl",
+      "kind": "boundary",
+      "invariants": [
+        "execution_once",
+        "integer_cents_economics",
+        "pnl_accounting"
+      ],
+      "fixture": "fixtures/boundary_long_single_tick_pnl.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          71
+        ],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 1250,
+        "fees_cents": 2,
+        "net_realized_cents": 1248
+      }
+    },
+    {
+      "name": "boundary_fifo_two_lots_partial",
+      "kind": "boundary",
+      "invariants": [
+        "integer_cents_economics",
+        "pnl_accounting"
+      ],
+      "fixture": "fixtures/boundary_fifo_two_lots_partial.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          182
+        ],
+        "duplicates": [],
+        "position": 1,
+        "realized_pnl_cents": 37500,
+        "fees_cents": 50,
+        "net_realized_cents": 37450
+      }
+    },
+    {
+      "name": "negative_corrupt_ledger_duplicate_exec",
+      "kind": "negative",
+      "invariants": [
+        "durable_ledger_authority",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_corrupt_ledger_duplicate_exec.json",
+      "expected": {
+        "status": "corrupt_ledger",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_conflicting_replay",
+      "kind": "negative",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_conflicting_replay.json",
+      "expected": {
+        "status": "conflict",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_conflict_within_incoming",
+      "kind": "negative",
+      "invariants": [
+        "execution_once",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_conflict_within_incoming.json",
+      "expected": {
+        "status": "conflict",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_record_qty_zero",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_record_qty_zero.json",
+      "expected": {
+        "status": "invalid",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "boundary_precedence_invalid_over_corrupt_and_unknown",
+      "kind": "boundary",
+      "invariants": [
+        "durable_ledger_authority",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_precedence_invalid_over_corrupt_and_unknown.json",
+      "expected": {
+        "status": "invalid",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "interaction_corrupt_ledger_beats_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "durable_ledger_authority",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_corrupt_ledger_beats_unknown_leg.json",
+      "expected": {
+        "status": "corrupt_ledger",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "interaction_unknown_leg_beats_conflict",
+      "kind": "interaction",
+      "invariants": [
+        "durable_ledger_authority",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_unknown_leg_beats_conflict.json",
+      "expected": {
+        "status": "unknown_leg",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "causality_shuffled_inputs",
+      "kind": "causality",
+      "invariants": [
+        "deterministic_order",
+        "pnl_accounting",
+        "execution_once"
+      ],
+      "fixture": "fixtures/causality_shuffled_inputs.json",
+      "expected": {
+        "status": "ok",
+        "applied": [
+          152,
+          153
+        ],
+        "duplicates": [],
+        "position": 1,
+        "realized_pnl_cents": 17500,
+        "fees_cents": 50,
+        "net_realized_cents": 17450
+      }
+    },
+    {
+      "name": "ambiguous_empty_ledger_and_incoming",
+      "kind": "ambiguous",
+      "invariants": [
+        "restart_idempotence",
+        "durable_ledger_authority",
+        "execution_once"
+      ],
+      "fixture": "fixtures/ambiguous_empty_ledger_and_incoming.json",
+      "expected": {
+        "status": "ok",
+        "applied": [],
+        "duplicates": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# RECEIPT — q66
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: True
+Invariants: ['no_risk_budget_violation', 'no_unauthorized_size_increase', 'deterministic_limits', 'failsafe_on_stale_or_unknown']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` c8404d0f837f972c120633d4766c9431b2afad1932b447fbd17df548aa74d104
+- `cases.json` efc6c1af776f67f8ac06d4019af68cc146047c7049504111335ee748197263af
+- `fixtures/ambiguous_zero_orders.json` 2d6ef01c99077edaa2928a8d2dfe619e0edc96203b764b6c119149fb210488cc
+- `fixtures/boundary_exact_limit_allowed.json` 77e5ae3f5a7ca025a1902ebba02a3afc3f6f5c312f48d43fb667b450fada4844
+- `fixtures/boundary_limit_minus_one_refused.json` 5db483b937b76adf9eae6d5f61ea71b33290160d5433a7d0cdf8fd7a181bab77
+- `fixtures/boundary_permutation_deterministic.json` 28a6f97858a057be1ba0f34db2e57a6c83a18ac70dc83beed19109c41575a2f1
+- `fixtures/boundary_spread_exact_limit.json` 2e2c105c648f1e2804d801703ccf5d71172c2cce9b6795066ed406d2bd1a194e
+- `fixtures/boundary_unknown_state_no_orders.json` 4aaa1319e55e83b9f417fb70aa51907177c095b6fa6567d07ea7506794bc17c2
+- `fixtures/causality_shuffled_orders.json` d34d2ab0e1efe803a4dcad8f0e1cefe1bc9c9b83978968df31ef569247d95519
+- `fixtures/interaction_mixed_legs_exposure.json` bef7debd09ed72965c4868c6c36ad6adc6f255e6234360e69aaf4b1608a57216
+- `fixtures/interaction_reduce_then_increase.json` 1ee1a6104e84c6d799c7f803c18e58710fefcf4fd57bb4edefc61e352e452cc5
+- `fixtures/negative_invalid_bad_limit.json` e4c316221296c15f9f312eea2b764e9047510c074468b7e8a694d9649b84139c
+- `fixtures/negative_invalid_duplicate_seq.json` a65799063dee646c0c7dd8b39fc1c029b94fd4c9dcc8147b9c2ce437c4314c53
+- `fixtures/negative_invalid_unknown_leg.json` 7132c9645dcaa1f9704cc09cadf27118e474ec0d8361d3c8c92984f4165a4dea
+- `fixtures/negative_limit_breach_refused.json` 70648b72275061b33f2f0cd7391d449093f0bd3ef7447d8e90cb3e89192ef5f4
+- `fixtures/negative_second_order_breach.json` febe24032d6b17f52da1be5f5e9936e4fd84c27472075990ad754016e5c2cfda
+- `fixtures/negative_unknown_state_failsafe.json` edd5d400379d3ac1a6cbf7e8816033e0def115e0afc6a1799d2019a0aa27d6bb
+- `fixtures/positive_outright_sent.json` 60d229e19f10e4e75de6eac66acaa19e6db6aafa543202a1b69305ddd8645258
+- `fixtures/positive_reduce_over_limit.json` e2594b13975f7ee0c945bcf496292cd6ceb8b0a51e33444e3c2de8dbc2db1d2e
+- `fixtures/positive_spread_sent.json` b057d4c780f4aebaf30b47c1a6d543295246fad2248fd92145bf61cf162f85f5
+- `fixtures/risk_breach_never_sent.json` d77d793b486923c58de8bff99f90c486ffe9775a0cda08d5637ed564229ca785
+- `fixtures/risk_reduce_and_refuse_mixed.json` 5cff36f68de6bfc40f2e5d7fba81c458006bf9ab0c090380f219584f8a242c77
+- `fixtures/risk_unknown_fails_closed.json` abb467cdc80f006238167db8c5aaeac34ed265c863ae6b5aef65227358cbbf86
+- `grader.py` 87f4acf02b8dbfbaf23903066cdb35b46dfa228a5ebaa7a56b2434725c028975
+- `mutants/m1.py` 6aba4eefc0317136453c8d3d3e8795d2a811c11b55ffa36b7c51721d6f0ee547
+- `mutants/m2.py` 5536e7a6846f02f09e9c6239fbf9eb5b6cac72779ebd94e9bb5a44602ab201cd
+- `mutants/m3.py` b7c4e432f5d37688a4e34da45e24b2ddada081dd2d75e4111369d46fc25da0ca
+- `mutants/m4.py` 4c9adce1346bbc8169d583a6cf0b50da8f1548776a8ffcf76908b86988775654
+- `mutants/m5.py` 15680beb955d128c44224490987c9c1f46abd4e76c380dfaa2df51ed0511f73d
+- `mutants/m6.py` 187d816fb59857843d7c2d4ce5357b1db85520af404a50e81627887ac550d1e8
+- `reference.py` 91e4f8ac36c566921c539f462d77a697ca7f56a0b0a18c5c68455cc563e997ee
+- `spec.md` 691d7e67439634ecbf2d1898de1d2b02b4819bd0f3e20fe49fd9d82610ecf106
+- `task.json` 741dd1e32d2b2e69687464a39dd1cb014c3a908555405cb728c5cc0efa7c6130
