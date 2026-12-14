@@ -15,12 +15,13 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `CHECKPOINT.md` e47fb0172ef78b0c3719f4c41731b7f35190c39f3787c042662ffe80227efb1b
 - `__pycache__/reference.cpython-314.pyc` a2ae6a9c339482f88f7fcdd37e927dbab5c09d3c3359ed9646327593a23fa0ff
 - `alt_correct.py` e33d109acdb85240d00005495f6a93aa405b82a4c8dbcd7de1f3e60b389ca4a1
-- `cases.json` c9464361b65ef3392e6d8765889a6e5a6cab9bc4f39a6f5e2e1ddba6955f1b42
+- `cases.json` 0e8a2397dd48a3cf59bd1bcd100f212579f586fc9bf253a2fbf9bcf84cb836d6
 - `fixtures/amend_5_to_4.json` f1b43d5f0394c7f975490b2165f2d7861581dadac62d53de468c425b9f95d166
 - `fixtures/amend_5_to_5.json` a061bc04c2a4ec49a6a52f119a81e1b55292c6c47b3d467bb108595aafd32c8f
 - `fixtures/amend_5_to_6.json` d4a7575f415aa1b2282895e1bf4f2db3060e8a7984f31b80370bbdd51abcbaa4
 - `fixtures/at_watermark_increment.json` 2b553fa1e063400c5942e8f1418b3cc5005fa8c2b3429e84b850daa96221ce2e
 - `fixtures/exclusive_session_close.json` da14bfc12ffba67009bdc220aa48d849dfd90f1ae0ab399244e93fcc8a2d8f61
+- `fixtures/foreign_session_increment.json` 3565162b9461e57cb97df9475ac5dea32ca272ba93a6fe3b958a78b67c416ea8
 - `fixtures/gap_after_increase.json` 0b5d2e73db162765fb63dad5392c2e33a94f101e208e72764075ca0350db9991
 - `fixtures/integer_tick_and_quantity_precision.json` 428a00ab3dddbf65f416ae1380cf283b06deb74f598292d2bda5070ed3bbbac0
 - `fixtures/join_repriced_queue.json` 4aab06ef5dbacb2bc393891e91334e19296bf9f853f5a4e4ed91c95b7eb4ffde
@@ -41,6 +42,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m5_first_snapshot.py` 14827c12af341cacde82b103c7a33af9af8b8aa1afe9ce4c61cd8cb8be093b35
 - `mutants/m6_no_session_filter.py` ad8fde3e29626771512c7e9df2b168b8a932536fa186693e3fe0e5ec422dfbc3
 - `mutants/m7_gap_from_watermark.py` d5d9c82ec11bd2bd641afb675a1a4fb3084c0809dffcc916e896306a9da32093
+- `mutants/m8_increment_session_filter.py` 191048eef9750894d4191837ef5f53156e9d2af9698a581a68bb9c73497ce2db
 - `reference.py` c3265c60d6423b9bdbcf9e0d335e1e3385aee4a53158527c3df075167c8165ea
 - `spec.md` 8de55752ed8448e1fa17da183ae0e454206d4618b91d9c2e9f2ee491248f03ee
-- `task.json` 323716f7952fcd0ee79a5be32ddba147da1a5031468857128d7b7b8af0023f65
+- `task.json` 93a433450233fbe0dccb2b85694c00a9ba65200b74e539aac6a42e0c4b0a297c

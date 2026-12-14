@@ -700,6 +700,62 @@
    "invariants": [
     "snapshot_selection"
    ]
+  },
+  {
+   "name": "foreign_session_increment_ignored",
+   "kind": "negative",
+   "rule": "[AUDIT COUNTEREXAMPLE] Records from another session are ignored even when their sequence collides with or extends the active session; filtering only snapshots lets foreign orders enter the book.",
+   "expected": {
+    "status": "LIVE",
+    "next_seq": 7,
+    "bids": [
+     {
+      "price_ticks": 100,
+      "orders": [
+       {
+        "order_id": "A",
+        "qty": 5
+       },
+       {
+        "order_id": "B",
+        "qty": 4
+       }
+      ]
+     }
+    ],
+    "asks": [
+     {
+      "price_ticks": 105,
+      "orders": [
+       {
+        "order_id": "S",
+        "qty": 7
+       }
+      ]
+     }
+    ],
+    "ahead_qty": {
+     "A": 0,
+     "B": 5,
+     "F": null,
+     "G": null
+    }
+   },
+   "implementations": {
+    "reference": "pass",
+    "m1": "pass",
+    "m2": "pass",
+    "m3": "pass",
+    "alt_correct": "pass",
+    "m6_no_session_filter": "fail",
+    "m8_increment_session_filter": "fail"
+   },
+   "fixture": "fixtures/foreign_session_increment.json",
+   "invariants": [
+    "receive_cutoff",
+    "contiguous_replay",
+    "session_isolation"
+   ]
   }
  ]
 }
