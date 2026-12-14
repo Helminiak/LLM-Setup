@@ -1,0 +1,393 @@
+{
+ "cases": [
+  {
+   "name": "stop_buy_gap_through_trigger_fills_at_gap",
+   "kind": "positive",
+   "rule": "[OWNER] Buy stop 4500.25 of 2; the tape trades 4499.50 then gaps to 4503.50. The stop becomes a market order at the gap print and fills at 4503.50, 13 ticks through its trigger, not at the trigger price.",
+   "fixture": "fixtures/stop_buy_gap_through_trigger_fills_at_gap.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 2,
+    "trigger_price_cents": 450350,
+    "trigger_gap_ticks": 13,
+    "filled_qty": 2,
+    "notional_cents": 900700,
+    "avg_price_cents": 450350,
+    "slippage_cents": 650
+   }
+  },
+  {
+   "name": "stop_sell_gap_down_parts_across_two_prints",
+   "kind": "positive",
+   "rule": "[OWNER] Sell stop 4500.00 of 5 gaps to 4498.75 with 2 offered and 4498.00 with 2. Both prints fill at their own price for 4 of 5; the tape ends, so the outcome is a partial and the average is floored.",
+   "fixture": "fixtures/stop_sell_gap_down_parts_across_two_prints.json",
+   "invariants": [
+    "partial_fill_correctness",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "partial",
+    "reason": "partial_fill",
+    "trigger_seq": 2,
+    "trigger_price_cents": 449875,
+    "trigger_gap_ticks": 5,
+    "filled_qty": 4,
+    "notional_cents": 1799350,
+    "avg_price_cents": 449837,
+    "slippage_cents": 650
+   }
+  },
+  {
+   "name": "stop_limit_buy_gap_through_limit_never_fills",
+   "kind": "risk",
+   "rule": "[OWNER] Buy stop-limit triggered at 4500.25 with limit 4500.75. Every print after the trigger (4504.00, 4503.00, 4504.50) is above the limit, so the activated limit order never trades and the order ends unfilled rather than chasing the gap.",
+   "fixture": "fixtures/stop_limit_buy_gap_through_limit_never_fills.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "unfilled",
+    "reason": "limit_blocked",
+    "trigger_seq": 2,
+    "trigger_price_cents": 450400,
+    "trigger_gap_ticks": 15,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "stop_limit_buy_fills_on_retrace_inside_limit",
+   "kind": "positive",
+   "rule": "[OWNER] Same gap, limit 4501.00. The order rests after the 4504.00 gap print is rejected by its limit and fills 2 at 4501.00 when the tape returns exactly to the limit, which is the inclusive boundary of the limit rule.",
+   "fixture": "fixtures/stop_limit_buy_fills_on_retrace_inside_limit.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 1,
+    "trigger_price_cents": 450400,
+    "trigger_gap_ticks": 15,
+    "filled_qty": 2,
+    "notional_cents": 900200,
+    "avg_price_cents": 450100,
+    "slippage_cents": 150
+   }
+  },
+  {
+   "name": "stop_limit_buy_fills_inside_limit_better_than_limit",
+   "kind": "positive",
+   "rule": "[OWNER] Buy stop-limit trigger 4500.25, limit 4501.50. The 4502.00 gap print cannot trade; the order fills 2 at 4500.75, a print strictly inside the limit. The fill is priced at what printed, not at the limit the order would have accepted.",
+   "fixture": "fixtures/stop_limit_buy_fills_inside_limit_better_than_limit.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 1,
+    "trigger_price_cents": 450200,
+    "trigger_gap_ticks": 7,
+    "filled_qty": 2,
+    "notional_cents": 900150,
+    "avg_price_cents": 450075,
+    "slippage_cents": 100
+   }
+  },
+  {
+   "name": "stop_limit_sell_fills_inside_limit_better_than_limit",
+   "kind": "positive",
+   "rule": "[OWNER] Sell stop-limit trigger 4500.00, limit 4499.25. The 4498.75 gap print is below the limit and cannot trade; the order fills 2 at 4499.50, strictly inside the limit, so the sell side also prices the fill at the print.",
+   "fixture": "fixtures/stop_limit_sell_fills_inside_limit_better_than_limit.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 1,
+    "trigger_price_cents": 449875,
+    "trigger_gap_ticks": 5,
+    "filled_qty": 2,
+    "notional_cents": 899900,
+    "avg_price_cents": 449950,
+    "slippage_cents": 100
+   }
+  },
+  {
+   "name": "stop_limit_sell_gap_through_limit_blocked",
+   "kind": "negative",
+   "rule": "[OWNER] Sell stop-limit trigger 4500.00, limit 4499.00. The tape gaps to 4498.25 and then 4497.50, both below the limit, so the activated limit order never trades: the mirror of the buy case, with the limit on the sell side.",
+   "fixture": "fixtures/stop_limit_sell_gap_through_limit_blocked.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "unfilled",
+    "reason": "limit_blocked",
+    "trigger_seq": 1,
+    "trigger_price_cents": 449825,
+    "trigger_gap_ticks": 7,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "stop_limit_sell_limit_above_trigger_rejected",
+   "kind": "risk",
+   "rule": "[OWNER] Sell stop-limit with trigger 4500.00 and limit 4500.25 is not a working order: the limit sits above the trigger, so it would be marketable on activation in the wrong direction. Rejected before the tape is read, even though print 1 would have triggered it.",
+   "fixture": "fixtures/stop_limit_sell_limit_above_trigger_rejected.json",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_limit",
+    "trigger_seq": null,
+    "trigger_price_cents": null,
+    "trigger_gap_ticks": null,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "boundary_buy_stop_trigger_at_exact_price",
+   "kind": "boundary",
+   "rule": "[OWNER] Buy stop 4500.00. A print one tick below does not trigger; a print exactly at the trigger does. The trigger comparison is inclusive, so the fill is at 4500.00 with zero gap and zero slippage.",
+   "fixture": "fixtures/boundary_buy_stop_trigger_at_exact_price.json",
+   "invariants": [
+    "deterministic_limits",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 2,
+    "trigger_price_cents": 450000,
+    "trigger_gap_ticks": 0,
+    "filled_qty": 1,
+    "notional_cents": 450000,
+    "avg_price_cents": 450000,
+    "slippage_cents": 0
+   }
+  },
+  {
+   "name": "boundary_buy_stop_one_tick_short_untriggered",
+   "kind": "negative",
+   "rule": "[OWNER] Buy stop 4500.00 against prints of 4499.00, 4499.75 and 4499.50. One tick short never activates the order; nothing fills and no trigger is reported.",
+   "fixture": "fixtures/boundary_buy_stop_one_tick_short_untriggered.json",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "untriggered",
+    "reason": "not_triggered",
+    "trigger_seq": null,
+    "trigger_price_cents": null,
+    "trigger_gap_ticks": null,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "boundary_sell_stop_trigger_at_exact_price",
+   "kind": "boundary",
+   "rule": "[OWNER] Sell stop 4500.00. A print one tick above does not trigger; a print exactly at the trigger does, on the sell side, so both directions use an inclusive comparison rather than one inclusive and one exclusive test.",
+   "fixture": "fixtures/boundary_sell_stop_trigger_at_exact_price.json",
+   "invariants": [
+    "deterministic_limits",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 2,
+    "trigger_price_cents": 450000,
+    "trigger_gap_ticks": 0,
+    "filled_qty": 2,
+    "notional_cents": 900000,
+    "avg_price_cents": 450000,
+    "slippage_cents": 0
+   }
+  },
+  {
+   "name": "boundary_stop_limit_limit_equals_trigger_blocks_gap",
+   "kind": "boundary",
+   "rule": "[OWNER] Buy stop-limit with limit equal to trigger (4500.00) is a valid order, but it fills only at prints of 4500.00 or better. A gap to 4501.00 leaves it unfilled although it did trigger.",
+   "fixture": "fixtures/boundary_stop_limit_limit_equals_trigger_blocks_gap.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "unfilled",
+    "reason": "limit_blocked",
+    "trigger_seq": 1,
+    "trigger_price_cents": 450100,
+    "trigger_gap_ticks": 4,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "off_tick_print_before_trigger_abstains",
+   "kind": "negative",
+   "rule": "[OWNER] Print 2 prints 4499.12, which is 12 cents off the 25-cent grid, before any triggering print. The trigger state cannot be established from an unreconcilable price, so the answer is an abstention even though print 3 (4502.00) would have triggered the order.",
+   "fixture": "fixtures/off_tick_print_before_trigger_abstains.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "off_tick_print",
+    "trigger_seq": null,
+    "trigger_price_cents": null,
+    "trigger_gap_ticks": null,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   },
+   "boundary": true
+  },
+  {
+   "name": "off_tick_print_after_completion_is_ignored",
+   "kind": "interaction",
+   "rule": "[OWNER] The order completes on print 1. A later off-tick print is never read, so the completed fill stands: the abstention scope ends where the order does.",
+   "fixture": "fixtures/off_tick_print_after_completion_is_ignored.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "partial_fill_correctness"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 1,
+    "trigger_price_cents": 450100,
+    "trigger_gap_ticks": 4,
+    "filled_qty": 1,
+    "notional_cents": 450100,
+    "avg_price_cents": 450100,
+    "slippage_cents": 100
+   }
+  },
+  {
+   "name": "off_tick_print_after_partial_discards_accumulation",
+   "kind": "risk",
+   "rule": "[OWNER] One contract fills, then an off-tick print arrives before the order is complete. The outcome is not established, so the abstention is total: the partial accumulation is discarded and every fill field is zero or null.",
+   "fixture": "fixtures/off_tick_print_after_partial_discards_accumulation.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "partial_fill_correctness"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "off_tick_print",
+    "trigger_seq": null,
+    "trigger_price_cents": null,
+    "trigger_gap_ticks": null,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "empty_tape_abstains",
+   "kind": "negative",
+   "rule": "[OWNER] An order with no prints at all: neither a trigger nor the absence of one can be claimed, so the answer is an abstention, not an untriggered order.",
+   "fixture": "fixtures/empty_tape_abstains.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "empty_tape",
+    "trigger_seq": null,
+    "trigger_price_cents": null,
+    "trigger_gap_ticks": null,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "invalid_order_outranks_empty_tape",
+   "kind": "interaction",
+   "rule": "[OWNER] Buy stop-limit with limit 4500.00 below its trigger 4500.50, on an empty tape. Order validity is decided first, so the answer is a rejection rather than the tape abstention.",
+   "fixture": "fixtures/invalid_order_outranks_empty_tape.json",
+   "invariants": [
+    "no_entry_invalid_state",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_limit",
+    "trigger_seq": null,
+    "trigger_price_cents": null,
+    "trigger_gap_ticks": null,
+    "filled_qty": 0,
+    "notional_cents": 0,
+    "avg_price_cents": null,
+    "slippage_cents": null
+   }
+  },
+  {
+   "name": "stop_buy_sweep_recovers_below_trigger_negative_slippage",
+   "kind": "positive",
+   "rule": "[OWNER] Buy stop 4500.00 of 3 triggers on a 4501.50 print and then works through a retrace to 4498.75. The sweep ends better than the trigger, so slippage is negative: a signed quantity, not a penalty that is floored at zero.",
+   "fixture": "fixtures/stop_buy_sweep_recovers_below_trigger_negative_slippage.json",
+   "invariants": [
+    "deterministic_limits",
+    "partial_fill_correctness"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 1,
+    "trigger_price_cents": 450150,
+    "trigger_gap_ticks": 6,
+    "filled_qty": 3,
+    "notional_cents": 1349900,
+    "avg_price_cents": 449966,
+    "slippage_cents": -100
+   }
+  },
+  {
+   "name": "stop_buy_partial_at_tape_end",
+   "kind": "positive",
+   "rule": "[OWNER] Buy stop 4500.00 of 4 fills 1 at 4501.00 and 2 at 4502.25 before the tape ends. Three of four is a partial, and 1350550 / 3 floors to 450183.",
+   "fixture": "fixtures/stop_buy_partial_at_tape_end.json",
+   "invariants": [
+    "partial_fill_correctness"
+   ],
+   "expected": {
+    "action": "partial",
+    "reason": "partial_fill",
+    "trigger_seq": 1,
+    "trigger_price_cents": 450100,
+    "trigger_gap_ticks": 4,
+    "filled_qty": 3,
+    "notional_cents": 1350550,
+    "avg_price_cents": 450183,
+    "slippage_cents": 550
+   },
+   "boundary": true
+  }
+ ]
+}
