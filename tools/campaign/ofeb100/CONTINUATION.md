@@ -162,3 +162,26 @@ of its log. Do not "fix" that by loosening the sandbox.
 carries a fresh mechanical PASS (a reworked card passes through `ready` for a moment and was being
 claimed twice), and a dispatch to an unreachable host now comments `dispatch_failed`, reclaims the
 card and continues instead of killing the tick.
+
+## When one acceptance lane hits its provider wall (2026-12-14 11:37)
+
+The Claude lane printed `You've hit your 5-hour limit · resets 2:20pm` and two defects surfaced that
+only appear in that situation.
+
+1. **The failover did not fail over.** The review queue and the lane's availability were the same
+   expression, so marking Claude quota-blocked emptied the queue and the Codex reviewer loop below it
+   never ran. A provider wall stopped all acceptance instead of moving it to the other lane. The queue
+   is now computed independently and the lane is chosen after.
+2. **A silent run inherited the previous verdict.** The verdict path is per card, not per run, so a
+   review that produced nothing - exactly what a quota wall produces - loaded the verdict file left by
+   the previous audit and failed the card on evidence about a version of itself that no longer exists.
+   This wrongly rejected q21 minutes after it had been correctly corrected, and the authoring lane
+   then dispatched it for re-authoring. Verdicts are now only accepted if they were written during the
+   run (`verdict_is_fresh`), with a positive and a negative control.
+
+Both are the same class of fault as the rest of this campaign's infrastructure problems: a signal that
+describes one situation being read as a signal that describes another.
+
+**Quota state**: Claude is blocked until 14:20 local and the block expires by itself. Codex remains
+available and is now the only acceptance lane. Do not substitute a metered API or a paid fallback to
+create capacity; the queue can wait for the subscription to reset.
