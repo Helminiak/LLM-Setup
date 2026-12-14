@@ -1,0 +1,645 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_roundtrip",
+      "kind": "positive",
+      "invariants": [
+        "causal_window",
+        "warmup_floor",
+        "es_tick_economics",
+        "hysteresis_band",
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/positive_outright_roundtrip.json",
+      "expected": {
+        "status": "ok",
+        "regime": "high",
+        "entries": 2,
+        "max_range_cents": 8750,
+        "transitions": [
+          [
+            5,
+            "low_to_high"
+          ],
+          [
+            6,
+            "high_to_low"
+          ],
+          [
+            7,
+            "low_to_high"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "name": "positive_spread_cents",
+      "kind": "positive",
+      "invariants": [
+        "causal_window",
+        "warmup_floor",
+        "es_tick_economics",
+        "hysteresis_band",
+        "budget_accounting",
+        "time_order"
+      ],
+      "fixture": "fixtures/positive_spread_cents.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 1,
+        "max_range_cents": 500,
+        "transitions": [
+          [
+            4,
+            "low_to_high"
+          ],
+          [
+            6,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m6",
+        "m7"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8"
+      ]
+    },
+    {
+      "name": "negative_budget_exceeded",
+      "kind": "negative",
+      "invariants": [
+        "causal_window",
+        "warmup_floor",
+        "es_tick_economics",
+        "hysteresis_band",
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/negative_budget_exceeded.json",
+      "expected": {
+        "status": "budget_exceeded",
+        "regime": "low",
+        "entries": 2,
+        "max_range_cents": 2500,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ],
+          [
+            3,
+            "high_to_low"
+          ],
+          [
+            4,
+            "low_to_high"
+          ],
+          [
+            5,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_enter_equal",
+      "kind": "boundary",
+      "invariants": [
+        "hysteresis_band",
+        "es_tick_economics",
+        "budget_accounting",
+        "warmup_floor"
+      ],
+      "fixture": "fixtures/boundary_enter_equal.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 1,
+        "max_range_cents": 5000,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ],
+          [
+            3,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m4",
+        "m5",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_exit_equal",
+      "kind": "boundary",
+      "invariants": [
+        "hysteresis_band",
+        "es_tick_economics",
+        "causal_window"
+      ],
+      "fixture": "fixtures/boundary_exit_equal.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 1,
+        "max_range_cents": 5000,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ],
+          [
+            3,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "name": "boundary_gap_low_persists",
+      "kind": "boundary",
+      "invariants": [
+        "hysteresis_band",
+        "causal_window"
+      ],
+      "fixture": "fixtures/boundary_gap_low_persists.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 3750,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "boundary_budget_equal",
+      "kind": "boundary",
+      "invariants": [
+        "budget_accounting",
+        "hysteresis_band",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/boundary_budget_equal.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 2,
+        "max_range_cents": 2500,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ],
+          [
+            3,
+            "high_to_low"
+          ],
+          [
+            4,
+            "low_to_high"
+          ],
+          [
+            5,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m4",
+        "m5",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_warmup_exact",
+      "kind": "boundary",
+      "invariants": [
+        "warmup_floor",
+        "causal_window",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/boundary_warmup_exact.json",
+      "expected": {
+        "status": "ok",
+        "regime": "high",
+        "entries": 1,
+        "max_range_cents": 5000,
+        "transitions": [
+          [
+            3,
+            "low_to_high"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_warmup_spike",
+      "kind": "boundary",
+      "invariants": [
+        "warmup_floor",
+        "causal_window"
+      ],
+      "fixture": "fixtures/boundary_warmup_spike.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 1,
+        "max_range_cents": 12500,
+        "transitions": [
+          [
+            3,
+            "low_to_high"
+          ],
+          [
+            4,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "name": "causality_peek",
+      "kind": "causality",
+      "invariants": [
+        "causal_window",
+        "warmup_floor"
+      ],
+      "fixture": "fixtures/causality_peek.json",
+      "expected": {
+        "status": "ok",
+        "regime": "high",
+        "entries": 1,
+        "max_range_cents": 6250,
+        "transitions": [
+          [
+            4,
+            "low_to_high"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m8"
+      ],
+      "fails": [
+        "m7"
+      ]
+    },
+    {
+      "name": "negative_invalid_band",
+      "kind": "negative",
+      "invariants": [
+        "hysteresis_band"
+      ],
+      "fixture": "fixtures/negative_invalid_band.json",
+      "expected": {
+        "status": "invalid",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": []
+    },
+    {
+      "name": "interaction_invalid_precedence",
+      "kind": "interaction",
+      "invariants": [
+        "hysteresis_band",
+        "es_tick_economics",
+        "warmup_floor"
+      ],
+      "fixture": "fixtures/interaction_invalid_precedence.json",
+      "expected": {
+        "status": "invalid",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": []
+    },
+    {
+      "name": "ambiguous_empty_obs",
+      "kind": "ambiguous",
+      "invariants": [
+        "warmup_floor",
+        "causal_window"
+      ],
+      "fixture": "fixtures/ambiguous_empty_obs.json",
+      "expected": {
+        "status": "warmup",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "fails": []
+    },
+    {
+      "name": "boundary_zero_budget_flat",
+      "kind": "boundary",
+      "invariants": [
+        "budget_accounting",
+        "hysteresis_band"
+      ],
+      "fixture": "fixtures/boundary_zero_budget_flat.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_time_order_shuffled",
+      "kind": "boundary",
+      "invariants": [
+        "time_order",
+        "hysteresis_band",
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/boundary_time_order_shuffled.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 2,
+        "max_range_cents": 2500,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ],
+          [
+            3,
+            "high_to_low"
+          ],
+          [
+            4,
+            "low_to_high"
+          ],
+          [
+            5,
+            "high_to_low"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m4",
+        "m5",
+        "m7"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m6",
+        "m8"
+      ]
+    },
+    {
+      "name": "interaction_shuffled_exact_window",
+      "kind": "interaction",
+      "invariants": [
+        "time_order",
+        "causal_window",
+        "warmup_floor",
+        "es_tick_economics",
+        "hysteresis_band",
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/interaction_shuffled_exact_window.json",
+      "expected": {
+        "status": "ok",
+        "regime": "high",
+        "entries": 1,
+        "max_range_cents": 5000,
+        "transitions": [
+          [
+            3,
+            "low_to_high"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m7"
+      ],
+      "fails": [
+        "m3",
+        "m6",
+        "m8"
+      ]
+    }
+  ]
+}

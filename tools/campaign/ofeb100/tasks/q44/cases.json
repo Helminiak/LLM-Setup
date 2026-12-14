@@ -1,0 +1,444 @@
+{
+  "cases": [
+    {
+      "name": "absorbed_rev_impulse_cont",
+      "kind": "positive",
+      "invariants": [
+        "causal_response",
+        "matched_baseline",
+        "class_minimum",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/absorbed_rev_impulse_cont.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "short_direction_calendar_and_outright",
+      "kind": "positive",
+      "invariants": [
+        "causal_response",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/short_direction_calendar_and_outright.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 32,
+            "excess_cents": -127500,
+            "up_cents": 8750,
+            "down_cents": 81250,
+            "stat": -80,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 32,
+            "excess_cents": 307500,
+            "up_cents": 81250,
+            "down_cents": 8750,
+            "stat": 80,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "threshold_exact_plus30_minus30",
+      "kind": "boundary",
+      "invariants": [
+        "discriminating_statistic"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/threshold_exact_plus30_minus30.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -150000,
+            "up_cents": 43750,
+            "down_cents": 81250,
+            "stat": -30,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 150000,
+            "up_cents": 81250,
+            "down_cents": 43750,
+            "stat": 30,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "threshold_one_below_indistinct",
+      "kind": "boundary",
+      "invariants": [
+        "discriminating_statistic",
+        "signed_excess"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/threshold_one_below_indistinct.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -150000,
+            "up_cents": 43750,
+            "down_cents": 81250,
+            "stat": -30,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 12,
+            "excess_cents": 145000,
+            "up_cents": 62500,
+            "down_cents": 26250,
+            "stat": 29,
+            "verdict": "indistinct"
+          }
+        ]
+      }
+    },
+    {
+      "name": "truncation_toward_zero_negative",
+      "kind": "boundary",
+      "invariants": [
+        "discriminating_statistic",
+        "signed_excess"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/truncation_toward_zero_negative.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -115000,
+            "up_cents": 36250,
+            "down_cents": 65000,
+            "stat": -28,
+            "verdict": "indistinct"
+          },
+          {
+            "class": "impulse",
+            "n": 40,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 75000,
+            "down_cents": 25000,
+            "stat": 50,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "exact_samples_and_sessions_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/exact_samples_and_sessions_boundary.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 30,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 30,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "events_one_short_of_floor",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/events_one_short_of_floor.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "sessions_five_of_six",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/sessions_five_of_six.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "lookahead_before_missing_and_thin",
+      "kind": "causality",
+      "invariants": [
+        "causal_response"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/lookahead_before_missing_and_thin.json",
+      "expected": {
+        "status": "lookahead",
+        "classes": []
+      }
+    },
+    {
+      "name": "causality_exact_signal_time_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "causal_response",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/causality_exact_signal_time_boundary.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 30,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 30,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baseline_direction_key_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "matched_baseline"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/baseline_direction_key_boundary.json",
+      "expected": {
+        "status": "missing",
+        "classes": []
+      }
+    },
+    {
+      "name": "missing_before_thin_precedence",
+      "kind": "negative",
+      "invariants": [
+        "matched_baseline",
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/missing_before_thin_precedence.json",
+      "expected": {
+        "status": "missing",
+        "classes": []
+      }
+    },
+    {
+      "name": "both_classes_continue",
+      "kind": "negative",
+      "invariants": [
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/both_classes_continue.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "flat_zero_excess",
+      "kind": "negative",
+      "invariants": [
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/flat_zero_excess.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 0,
+            "up_cents": 0,
+            "down_cents": 0,
+            "stat": 0,
+            "verdict": "indistinct"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 0,
+            "up_cents": 0,
+            "down_cents": 0,
+            "stat": 0,
+            "verdict": "indistinct"
+          }
+        ]
+      }
+    },
+    {
+      "name": "calendar_only_direction_negative",
+      "kind": "positive",
+      "invariants": [
+        "causal_response",
+        "class_minimum",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/calendar_only_direction_negative.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 32,
+            "excess_cents": 2500,
+            "up_cents": 8750,
+            "down_cents": 16250,
+            "stat": -30,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 32,
+            "excess_cents": 47500,
+            "up_cents": 16250,
+            "down_cents": 8750,
+            "stat": 30,
+            "verdict": "cont"
+          }
+        ]
+      }
+    }
+  ]
+}

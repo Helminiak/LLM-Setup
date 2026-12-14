@@ -1,0 +1,402 @@
+{
+  "cases": [
+    {
+      "name": "outright_signal_buy",
+      "kind": "positive",
+      "invariants": [
+        "causal_selection",
+        "tick_economics",
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/outright_signal_buy.json",
+      "expected": {
+        "status": "signal",
+        "spread_ticks": 3,
+        "excess_ticks": 2,
+        "cost_cents": 11250,
+        "gross_cents": 30000,
+        "net_cents": 18750
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "calendar_cost_sell",
+      "kind": "positive",
+      "invariants": [
+        "tick_economics",
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/calendar_cost_sell.json",
+      "expected": {
+        "status": "cost",
+        "spread_ticks": 5,
+        "excess_ticks": 3,
+        "cost_cents": 5000,
+        "gross_cents": -20000,
+        "net_cents": -25000
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m3"
+      ]
+    },
+    {
+      "name": "outright_boundary_net_zero",
+      "kind": "boundary",
+      "invariants": [
+        "tick_economics",
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/outright_boundary_net_zero.json",
+      "expected": {
+        "status": "cost",
+        "spread_ticks": 4,
+        "excess_ticks": 3,
+        "cost_cents": 10000,
+        "gross_cents": 10000,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "fails": [
+        "m5"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "calendar_boundary_net_zero",
+      "kind": "boundary",
+      "invariants": [
+        "tick_economics",
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/calendar_boundary_net_zero.json",
+      "expected": {
+        "status": "cost",
+        "spread_ticks": 20,
+        "excess_ticks": 1,
+        "cost_cents": 5000,
+        "gross_cents": 5000,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4"
+      ],
+      "fails": [
+        "m3",
+        "m5"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "quote_at_decision_exact",
+      "kind": "boundary",
+      "invariants": [
+        "causal_selection",
+        "staleness_abstention",
+        "tick_economics",
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/quote_at_decision_exact.json",
+      "expected": {
+        "status": "signal",
+        "spread_ticks": 2,
+        "excess_ticks": 1,
+        "cost_cents": 2500,
+        "gross_cents": 5000,
+        "net_cents": 2500
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "age_equals_max",
+      "kind": "boundary",
+      "invariants": [
+        "causal_selection",
+        "staleness_abstention"
+      ],
+      "fixture": "fixtures/age_equals_max.json",
+      "expected": {
+        "status": "signal",
+        "spread_ticks": 2,
+        "excess_ticks": 1,
+        "cost_cents": 2500,
+        "gross_cents": 5000,
+        "net_cents": 2500
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [],
+      "boundary": true
+    },
+    {
+      "name": "age_one_over_max",
+      "kind": "boundary",
+      "invariants": [
+        "causal_selection",
+        "staleness_abstention"
+      ],
+      "fixture": "fixtures/age_one_over_max.json",
+      "expected": {
+        "status": "stale",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m2"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "future_quote_only",
+      "kind": "negative",
+      "invariants": [
+        "causal_selection"
+      ],
+      "fixture": "fixtures/future_quote_only.json",
+      "expected": {
+        "status": "unknown",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "future_wider_quote_ignored",
+      "kind": "causality",
+      "invariants": [
+        "causal_selection",
+        "widening_threshold"
+      ],
+      "fixture": "fixtures/future_wider_quote_ignored.json",
+      "expected": {
+        "status": "normal",
+        "spread_ticks": 1,
+        "excess_ticks": 0,
+        "cost_cents": 1250,
+        "gross_cents": 5000,
+        "net_cents": 3750
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m4"
+      ]
+    },
+    {
+      "name": "spread_equals_baseline",
+      "kind": "boundary",
+      "invariants": [
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/spread_equals_baseline.json",
+      "expected": {
+        "status": "normal",
+        "spread_ticks": 2,
+        "excess_ticks": 0,
+        "cost_cents": 5000,
+        "gross_cents": 20000,
+        "net_cents": 15000
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5"
+      ],
+      "fails": [
+        "m4"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "narrow_spread",
+      "kind": "boundary",
+      "invariants": [
+        "widening_threshold"
+      ],
+      "fixture": "fixtures/narrow_spread.json",
+      "expected": {
+        "status": "normal",
+        "spread_ticks": 1,
+        "excess_ticks": 0,
+        "cost_cents": 1250,
+        "gross_cents": 5000,
+        "net_cents": 3750
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5"
+      ],
+      "fails": [
+        "m4"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "spread_one_over_baseline",
+      "kind": "boundary",
+      "invariants": [
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/spread_one_over_baseline.json",
+      "expected": {
+        "status": "signal",
+        "spread_ticks": 3,
+        "excess_ticks": 1,
+        "cost_cents": 3750,
+        "gross_cents": 5000,
+        "net_cents": 1250
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [],
+      "boundary": true
+    },
+    {
+      "name": "invalid_instrument",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_instrument.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "empty_quotes",
+      "kind": "ambiguous",
+      "invariants": [
+        "causal_selection"
+      ],
+      "fixture": "fixtures/empty_quotes.json",
+      "expected": {
+        "status": "unknown",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    }
+  ]
+}

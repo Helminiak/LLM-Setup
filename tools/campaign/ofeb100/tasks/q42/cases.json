@@ -1,0 +1,590 @@
+{
+ "cases": [
+  {
+   "name": "positive_bid_withdrawal_es",
+   "kind": "positive",
+   "invariants": [
+    "market_age_window",
+    "timeline_order",
+    "depth_ratio_exact",
+    "quote_roll_exclusion",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/positive_bid_withdrawal_es.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   }
+  },
+  {
+   "name": "positive_ask_withdrawal_es",
+   "kind": "positive",
+   "invariants": [
+    "market_age_window",
+    "timeline_order",
+    "depth_ratio_exact",
+    "quote_roll_exclusion",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/positive_ask_withdrawal_es.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "ASK",
+    "bid": [
+     40,
+     160,
+     4
+    ],
+    "ask": [
+     9,
+     160,
+     4
+    ],
+    "move": 11875
+   }
+  },
+  {
+   "name": "positive_ask_withdrawal_spread",
+   "kind": "positive",
+   "invariants": [
+    "market_age_window",
+    "timeline_order",
+    "depth_ratio_exact",
+    "quote_roll_exclusion",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/positive_ask_withdrawal_spread.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "ASK",
+    "bid": [
+     40,
+     160,
+     4
+    ],
+    "ask": [
+     9,
+     160,
+     4
+    ],
+    "move": 10375
+   }
+  },
+  {
+   "name": "unordered_snapshots_sorted",
+   "kind": "positive",
+   "invariants": [
+    "timeline_order",
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/unordered_snapshots_sorted.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   }
+  },
+  {
+   "name": "negative_roll_bid",
+   "kind": "negative",
+   "invariants": [
+    "quote_roll_exclusion",
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/negative_roll_bid.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "ROLL",
+    "side": "NONE",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   }
+  },
+  {
+   "name": "negative_no_drop",
+   "kind": "negative",
+   "invariants": [
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/negative_no_drop.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_DROP",
+    "side": "NONE",
+    "bid": [
+     40,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": 11875
+   }
+  },
+  {
+   "name": "negative_wrong_way",
+   "kind": "negative",
+   "invariants": [
+    "move_economics_direction",
+    "depth_ratio_exact"
+   ],
+   "fixture": "fixtures/negative_wrong_way.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "WRONG_WAY",
+    "side": "NONE",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": 11875
+   }
+  },
+  {
+   "name": "negative_no_prints",
+   "kind": "negative",
+   "invariants": [
+    "move_economics_direction",
+    "depth_ratio_exact"
+   ],
+   "fixture": "fixtures/negative_no_prints.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_MOVE",
+    "side": "NONE",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": 0
+   }
+  },
+  {
+   "name": "negative_spread_tick_value_no_move",
+   "kind": "negative",
+   "invariants": [
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/negative_spread_tick_value_no_move.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_MOVE",
+    "side": "NONE",
+    "bid": [
+     40,
+     160,
+     4
+    ],
+    "ask": [
+     9,
+     160,
+     4
+    ],
+    "move": 5000
+   }
+  },
+  {
+   "name": "negative_dup_snapshot",
+   "kind": "negative",
+   "invariants": [
+    "timeline_order",
+    "market_age_window"
+   ],
+   "fixture": "fixtures/negative_dup_snapshot.json",
+   "expected": {
+    "state": "ABSTAIN",
+    "reason": "DUP",
+    "side": "NONE",
+    "bid": [],
+    "ask": [],
+    "move": 0
+   }
+  },
+  {
+   "name": "negative_dup_print",
+   "kind": "negative",
+   "invariants": [
+    "timeline_order"
+   ],
+   "fixture": "fixtures/negative_dup_print.json",
+   "expected": {
+    "state": "ABSTAIN",
+    "reason": "DUP",
+    "side": "NONE",
+    "bid": [],
+    "ask": [],
+    "move": 0
+   }
+  },
+  {
+   "name": "negative_stale_old_only",
+   "kind": "negative",
+   "invariants": [
+    "market_age_window"
+   ],
+   "fixture": "fixtures/negative_stale_old_only.json",
+   "expected": {
+    "state": "ABSTAIN",
+    "reason": "STALE",
+    "side": "NONE",
+    "bid": [],
+    "ask": [],
+    "move": 0
+   }
+  },
+  {
+   "name": "boundary_exact_depth_quarter_no_drop",
+   "kind": "boundary",
+   "invariants": [
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/boundary_exact_depth_quarter_no_drop.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_DROP",
+    "side": "NONE",
+    "bid": [
+     10,
+     160,
+     4
+    ],
+    "ask": [
+     20,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_depth_below_quarter_drop",
+   "kind": "boundary",
+   "invariants": [
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/boundary_exact_depth_below_quarter_drop.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     20,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_move_threshold_10000",
+   "kind": "boundary",
+   "invariants": [
+    "move_economics_direction",
+    "depth_ratio_exact"
+   ],
+   "fixture": "fixtures/boundary_exact_move_threshold_10000.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10000
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_move_short_of_threshold",
+   "kind": "boundary",
+   "invariants": [
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/boundary_exact_move_short_of_threshold.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_MOVE",
+    "side": "NONE",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -9375
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_age_floor_inclusive",
+   "kind": "boundary",
+   "invariants": [
+    "market_age_window",
+    "depth_ratio_exact"
+   ],
+   "fixture": "fixtures/boundary_exact_age_floor_inclusive.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_horizon_inclusive",
+   "kind": "boundary",
+   "invariants": [
+    "market_age_window",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/boundary_exact_horizon_inclusive.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_print_at_decision_excluded",
+   "kind": "boundary",
+   "invariants": [
+    "market_age_window"
+   ],
+   "fixture": "fixtures/boundary_exact_print_at_decision_excluded.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_MOVE",
+    "side": "NONE",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_one_tick_roll",
+   "kind": "boundary",
+   "invariants": [
+    "quote_roll_exclusion"
+   ],
+   "fixture": "fixtures/boundary_exact_one_tick_roll.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "ROLL",
+    "side": "NONE",
+    "bid": [
+     40,
+     160,
+     4
+    ],
+    "ask": [
+     9,
+     160,
+     4
+    ],
+    "move": 11250
+   },
+   "boundary": true
+  },
+  {
+   "name": "ambiguous_both_dropped",
+   "kind": "ambiguous",
+   "invariants": [
+    "depth_ratio_exact",
+    "quote_roll_exclusion"
+   ],
+   "fixture": "fixtures/ambiguous_both_dropped.json",
+   "expected": {
+    "state": "ABSTAIN",
+    "reason": "AMBIGUOUS",
+    "side": "NONE",
+    "bid": [],
+    "ask": [],
+    "move": 0
+   }
+  },
+  {
+   "name": "interaction_both_dropped_one_roll",
+   "kind": "interaction",
+   "invariants": [
+    "quote_roll_exclusion",
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/interaction_both_dropped_one_roll.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     9,
+     160,
+     4
+    ],
+    "move": -10000
+   }
+  },
+  {
+   "name": "causality_future_snapshot_ignored",
+   "kind": "causality",
+   "invariants": [
+    "market_age_window",
+    "timeline_order",
+    "depth_ratio_exact"
+   ],
+   "fixture": "fixtures/causality_future_snapshot_ignored.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   }
+  },
+  {
+   "name": "boundary_exact_current_at_decision_time_only",
+   "kind": "boundary",
+   "invariants": [
+    "timeline_order",
+    "market_age_window",
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/boundary_exact_current_at_decision_time_only.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "boundary": true
+  }
+ ]
+}

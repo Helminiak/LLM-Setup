@@ -1,0 +1,47 @@
+# RECEIPT — q44
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['causal_response', 'matched_baseline', 'class_minimum', 'signed_excess', 'discriminating_statistic']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` 0458ebe2b9e79fffb5c4bca7e0abc5dd20692fad929a8d61f9228b157dea9c6d
+- `cases.json` 6f5a3bd9b3b3c29860411f7c82964d0cbca53cc9412ca53dd8e6ea82f0751a0e
+- `fixtures/absorbed_rev_impulse_cont.json` 38fbef85d09f6afde13a731cd8798cfae27be5773edb2661c483abfb741d366a
+- `fixtures/baseline_direction_key_boundary.json` 9ee44109ed3cb4b08e36a420cdc2353593f651818a3faed00d9157dc650aada5
+- `fixtures/both_classes_continue.json` 4f49d549e7f88d9e2484f268400e3673f368335776288d12f1bca0ef54b8e860
+- `fixtures/calendar_only_direction_negative.json` afbe5ad7c3e1215e2bb703776a099e9b5b0ab6fba1837a58c1312e654ba3935c
+- `fixtures/causality_exact_signal_time_boundary.json` 40ab3ad88225ca7d4fd5f2ecbdaab82ab9bcb89034abcc8e081892ef0307b13d
+- `fixtures/events_one_short_of_floor.json` beaf272ad3341df5345688edbaa4b5c1d643dd26f4e5c4764365702ccfb01b8d
+- `fixtures/exact_samples_and_sessions_boundary.json` 40ab3ad88225ca7d4fd5f2ecbdaab82ab9bcb89034abcc8e081892ef0307b13d
+- `fixtures/flat_zero_excess.json` e16b996a1f16226e3cd5afaef0e9ba451d2932a04a4d1005fa83374b3c2c5444
+- `fixtures/lookahead_before_missing_and_thin.json` f9451265694c73ba06a56b9bb31569b7a1d0bb41f417cd95b67729bbc932a8b8
+- `fixtures/missing_before_thin_precedence.json` 59963d00727f0172fa8ddf5add7a4fb7eeb9a9260ecc95f9efe474d1feb7ee3f
+- `fixtures/sessions_five_of_six.json` f620850057837320c63171bad10be2a65fdea14b39aaa091bf253efba389aaaa
+- `fixtures/short_direction_calendar_and_outright.json` 6d4e0b8da24328adf190f7e337378566ba1b6ea95d307161ab4990038f05a436
+- `fixtures/threshold_exact_plus30_minus30.json` 7ed9b65ab05bf7df694344e80e387b95678cb003b0f48cafc6fa72b211dac203
+- `fixtures/threshold_one_below_indistinct.json` 19873f029b2a28e9c0db8474d1fa95ae92cf899715bfc0592797575d4617d746
+- `fixtures/truncation_toward_zero_negative.json` 80143068be9ad4e23cb9f944bf0f64a5122d278aeefd280fa6fbc8b899dd1377
+- `grader.py` 46e3975f310240017fd3697b3636131aac46cfc2b19a87f8636c180ff7469203
+- `mutants/m1.py` 569475398badb0bd33cc07b6eae46d1bf1c891aa7d47f1917b4fdfbcc2d33fa2
+- `mutants/m10.py` 0bd77b064725c3d7eac0f28cbd4ee384936928d3fc437a568c22fd766296715e
+- `mutants/m11.py` 968479bc4615c7ce2e823f747b08afca37b5f5386f1f28727fd6749d2a773e1f
+- `mutants/m12.py` 1871d15c0b275738fd2835c33534618af2ab2500c1d23a92361623cae380477b
+- `mutants/m2.py` 01f0708e7537f37c456f7d78a7c11ebc53b979412757e820555563926df78ae6
+- `mutants/m3.py` 4afba5cf15905ea7b2384dea329a4b1253ae56e2ca43411512dbada7bb82c585
+- `mutants/m4.py` 8bd012dc38b223668da2b5311a741552f0986edd1812d598ff72aa3162029558
+- `mutants/m5.py` b26415f9a81a84e3681a42876efc0f675cc79b2093eacdc86ccf33e18ead2af9
+- `mutants/m6.py` 33d57fbcec1d0c82106a31d90dd9f4e13ff89ba1b9d1c31425ba18aa19cd4022
+- `mutants/m7.py` 18086de943aab4b3dcfb68c86e81495af35977c15b438fdd3b8371b56579beb0
+- `mutants/m8.py` 29aea005aadc0a71620c0826225b862cd778c18a3200a15169b36a6c9087634b
+- `mutants/m9.py` dffb8d9ab875448d23ccd324bdb47865d72b86447a2d6cc15549e766e915a0f1
+- `reference.py` cfd9e68dc28b049b321efcccfda9516ffeaa4892d5adfd769379136236b7aaa2
+- `spec.md` e0d751a2a79d6e4100f572a2cb6b530c5b3d0c38c7220d4ee81003d12b6e3287
+- `task.json` 203a36a858678ab1f96502df050382e3a7665ce93f961c10226e248949c71d8d
