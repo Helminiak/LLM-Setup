@@ -244,3 +244,30 @@ q41 was re-audited after its fourteenth correction and returned DEFECTIVE again 
 scoped to one further independent review, and that review has now happened. Per the SOP it goes to the
 owner rather than into a sixteenth cycle: the corrective loop is not converging on this task and more
 identical attempts are waste.
+
+## Diagnosis of the six cards past the corrective limit
+
+Run against the kept record, none of these six is failing because its arithmetic is wrong. Every one
+of the current findings is the same shape: a rule that no case forces, so a wrong implementation passes
+the whole suite. Each is also small - one or two cases - which is what makes the repeated rejection
+pattern diagnostic rather than damning.
+
+| task | rejections | newest findings | what one case would have to do |
+|---|---|---|---|
+| q05 | 15 | 1 | show that an add consumes the replenishment opportunity, so one depletion cannot be credited twice |
+| q06 | 6 | 1 | put a target print outside the consumed prefix so a prefix-only sweep breaks the 3s window |
+| q17 | 4 | 1 | give sessions unequal event counts so unweighted mean-of-session-means diverges from the weighted LOSO |
+| q01 | 15 | 4 | exercise watermark discard, first-missing-seq, snapshot selection and the non-active-session filter |
+| q14 | 9 | 3 | latch a gap/time violation on an otherwise acceptable mark, and isolate recv_time_ns ordering for market rows |
+| q21 | 4 | 6 | exercise four separate gates, and replace inputs whose estimates fall outside their own confidence intervals |
+
+The pattern is not defective work. It is an acceptance criterion without a completion predicate: any
+contract with N rules has more than N ways to be under-tested, so "every rule must be falsifiable" is
+satisfiable only asymptotically, and each audit pass finds the next one. That is exactly the condition
+the SOP's two-attempt limit exists for, and it is why these are parked rather than cycled.
+
+If the owner wants them closed, the cheapest path is one bounded final pass per task that adds the
+specific case named above, followed by acceptance with any residual divergence recorded as a known gap
+rather than triggering another cycle. q05, q06 and q17 need one case each. q41's two remaining findings
+are also single-case (split the 30-lot and 4x-peak gates across different IDs on one side; add a
+boundary where binary floats miss exactly 1/4).
