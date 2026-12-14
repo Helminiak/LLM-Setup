@@ -117,3 +117,15 @@ The reviewer's sandbox is not the thing to loosen. The verdict is a fact about t
 reaches disk or stdout, so the reap path now parses the last well-formed `{"verdict": ...}` object
 out of the reviewer's own log when the file is absent, and only accepts the four verdict words. A
 log with no such object still yields nothing, so a failed review cannot be mistaken for a verdict.
+
+## Two dispatch faults found at 11:18 (2026-12-14)
+
+1. **Re-authoring work that exists.** A reworked card passes through `ready` for a moment when its
+   gate is released, and the authoring lane took two of them (q05, q06) and started Codex on tasks
+   that were already corrected and in review. The packet is a copy, so the repository was never at
+   risk, but the frontier turns were wasted. `ready_cards()` is now filtered by `mechanical_ok`, so
+   a card carrying a fresh PASS receipt is never dispatched for authoring again.
+2. **A host that cannot be reached killed the tick.** `ship()` raises on scp/ssh failure, and the
+   raise escaped `main()` — losing the run records for every card not yet reaped, which is the same
+   stranding failure as before. A dispatch failure now comments `outcome=dispatch_failed` with the
+   reason, reclaims the card, and the tick continues with the remaining hosts.
