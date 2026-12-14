@@ -129,3 +129,35 @@ log with no such object still yields nothing, so a failed review cannot be mista
    raise escaped `main()` — losing the run records for every card not yet reaped, which is the same
    stranding failure as before. A dispatch failure now comments `outcome=dispatch_failed` with the
    reason, reclaims the card, and the tick continues with the remaining hosts.
+
+## State at 11:35 ET, 2026-12-14 — what a successor needs
+
+**Authoring is done**: 99 of 100 task directories exist and `validate_assignment.py` passes on every
+one of them. q51 is the single gap and it is a real incompatibility, not neglect: its entry takes two
+positional arguments while `ofeb-grade/1` calls `fn(payload)`, and expressing it would change frozen
+content.
+
+**Accepted: 20** (q01 q05 q07 q08 q09 q10 q11 q12 q13 q16 q23 q43 q45 q47 q53 q57 q59 q61 q63 q75
+q77 — with q12 and q13 having gone through the full reject/rework/re-audit cycle). Everything else is
+in review or rework.
+
+**The one number that matters**: mechanical validation is *not* acceptance, and it never was. Every
+freshly authored batch has been rejected on first audit — 11 of 11 tasks across q83, q93-q100 — and
+the reason is never arithmetic. It is always a rule that no case can falsify. Four shapes, written up
+in `ACCEPTANCE-STANDARD.md`: a precedence pair where neither side is ever alone, missing sign/short/
+zero-crossing coverage, a per-branch check tested on one branch, and a citation that outruns its
+register row.
+
+**Requirement for every corrective dispatch**: the worker must write the violating implementation,
+run the grader against it, and paste `before: 0/N` and `after: k/M`. Correctives that returned a list
+without counts produced tasks that were rejected again; correctives that returned counts (q83, q93,
+q94, q97-q100) closed on the first pass.
+
+**Acceptance throughput**: two lanes on the 5-minute bridge tick, roughly 24 audits/hour combined.
+The Codex lane runs read-only and cannot write its verdict file; the reap path parses the verdict out
+of its log. Do not "fix" that by loosening the sandbox.
+
+**Known live faults in the bridge, both fixed this session**: it will no longer re-author a card that
+carries a fresh mechanical PASS (a reworked card passes through `ready` for a moment and was being
+claimed twice), and a dispatch to an unreachable host now comments `dispatch_failed`, reclaims the
+card and continues instead of killing the tick.
