@@ -58,8 +58,11 @@
   arithmetic consequences of the stated rules are graded.
 - [OWNER] The thirteen mutants shipped with this task are author-written, each breaking one rule or
   one precedence; they are not the independent mutation A3 requires, and that challenge remains
-  outstanding. Rules with no dedicated mutant, carried by cases, are listed at the end of the
-  mutant table.
+  outstanding. After the mutant table, the cases each mutant actually fails are listed, followed by
+  the cases that no mutant fails; a rule counts as mutant-covered only if a mutant fails one of its
+  cases, and every other rule is carried by the cases named there. One rule is carried by cases and
+  has no order-swapping mutant at all: rule 2 tests `stale` before `uninformative`, and
+  `stale_and_uninformative_is_tagged_stale` is the only case that distinguishes those two orders.
 
 ## Candidate contract
 
