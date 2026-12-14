@@ -151,3 +151,39 @@ worker runs = 1 initial + one correction per audit rejection, taken from the aud
 commit is not a run and this campaign never recorded runs directly. Distribution over 99 cards:
 26 accepted, 28 at run 2, 13 at run 3, 21 at run 4 (Codex-guided stage), 1 at run 5, 10 at or past the
 cap and therefore HOLD.
+
+### Autonomous corrective execution, demonstrated (17:23)
+
+The gap was that a rejected audit could not start its own rework: the bridge audited and the supervisor
+corrected. The bridge now runs two more lanes off the same five-minute wake, through the same `launch()`
+that ships a packet to a Codex host, on the same DeepSeek model the supervisor delegates to:
+
+- **first-line review** - a card with a receipt but no accepting first-line review at its current artifact
+  hash is reviewed by DeepSeek Flash 1214, which writes a correction package bound to a hash the
+  supervisor computes itself
+- **corrective** - a card with outstanding findings, under the run cap, not parked and not already in
+  flight gets one bounded worker turn whose prompt carries the findings verbatim and the probe-first
+  method
+
+Both are gated by `admit_corrective` / `admit_review`; neither can be started for a parked card, a card
+at the cap, a card whose artifacts already changed, or an unchanged rejected revision.
+
+Executed end to end, no owner message: **q46**, worker run 3 of 3, closed five findings with five
+mutants (negative budget, inverted band, unknown-leg and invalid-before-warmup precedence, short-tape
+warmup), 17 -> 22 cases, `PROBES.json` and `CITATIONS.json` written, `VALIDATED`, receipt **PASS with 13
+mutants and 5 probes**. Commit `bbb6b5e`.
+
+Implementation digests at this revision:
+
+| file | sha256 |
+|---|---|
+| `ofeb100_bridge.py` | `ab65ffc1b9ec99c8...` |
+| `ofeb_admission.py` | `b1832b9bc375621b...` |
+| `test_ofeb_admission.py` | `f2e6cb8a3b6d6435...` |
+| `ofeb-discriminate.py` | `a7f440b7ed94c79b...` |
+
+`ofeb-discriminate.py` verifies a probe claim by execution rather than by trust: it reconstructs the
+suite as it stood at the last rejection from git, runs the mutant against it and requires zero failures,
+then requires a case mismatch against the corrected suite. Applied to the representative five - q02,
+q03, q15, q28, q87 - every probe discriminated: the wrong implementation passed the pre-correction
+suite and failed the corrected one on a named case.
