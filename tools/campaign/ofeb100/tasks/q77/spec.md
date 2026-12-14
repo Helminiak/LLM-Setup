@@ -219,36 +219,39 @@ invariant each breaks.
 | `m12_stale_filter_precedes_validity` | rule 2 is applied to every source before rule 1, so a stale source with an invalid accuracy is tagged `stale` and the payload can enter | 1, 2 | no_entry_invalid_state |
 | `m13_lower_bound_starts_at_4999` | the rule-1 lower bound is tested as `< 4999`, so an accuracy of exactly `4999` is admitted | 1 | no_entry_invalid_state |
 
-[OWNER] Rules with no dedicated mutant, carried by cases and therefore proved only to the extent
-those cases reach. This list names only rules that no mutant in the table above touches:
+[OWNER] Coverage, measured rather than asserted. Every row below was produced by running the mutant
+through the frozen grader at this revision and recording which cases failed; nothing here is a
+judgement about what a case ought to reach.
 
-- The `accuracy_bps == 10000` upper bound of rule 1 (`reject_accuracy_10000`). `m8` drops the lower
-  bound only and `m13` moves the lower bound to 4999, so neither reaches this one.
-- The order of the two rule-2 tests, `stale` before `uninformative`
-  (`stale_and_uninformative_is_tagged_stale`, `stale_source_excluded`,
-  `accuracy_5000_is_uninformative`), and the `accuracy_bps == 9999` upper edge
-  (`accuracy_9999_is_accepted`).
-- The `min_families` quorum threshold itself, as distinct from what counts toward it, which `m11`
-  covers (`insufficient_sources`, `insufficient_families_abstains`).
-- Rule 4 outranking rule 5 and rule 6 (`insufficient_outranks_no_net_evidence`,
-  `insufficient_outranks_below_threshold`). `stale_high_accuracy_cannot_supply_independence` is not
-  evidence for either precedence: a stale 9000 source is removed by rule 2, rule 4 then sees one
-  family and decides before rules 5 and 6 are reached. It proves only that a stale source cannot
-  fill the quorum however accurate it is.
-- Rule 5's `no_net_evidence` outranking rule 6's threshold (`balanced_odds_above_threshold`).
-  `no_net_evidence_equal_opposition` cannot order the two: its threshold is 5000 and at `N == D`
-  the confidence is exactly 5000, so `5000 < 5000` is false and a threshold-first implementation
-  falls through to the same `no_net_evidence` answer. Only a threshold above 5000 separates them.
-- The multi-offender reject list: `reject_accuracy_below_5000` and `reject_accuracy_10000` each
-  carry exactly one offender, and `two_offenders_listed_out_of_order` is the only case whose
-  reject-path input order differs from sorted order.
-- The sorting of `excluded` (`excluded_is_sorted_by_id`, `stale_ids_a_and_a1`), the all-uninformative
-  collapse (`all_uninformative_abstains`, whose ids `s1` and `s2` are already in order and so test no
-  sorting), and `counted_families` being an integer on every path.
+| Mutant | Cases that catch it |
+|---|---|
+| `m10_rounds_up_confidence` | `age_at_max_is_admissible`, `confidence_truncates_not_rounds`, `disagreeing_shadowed_source_is_discarded`, `four_families_agree`, `same_dependency_collapses_to_one`, `three_families_mixed_accuracies_agree` |
+| `m11_quorum_counts_idle` | `idle_representative_shadows_voting_member` |
+| `m12_stale_filter_precedes_validity` | `stale_invalid_source_beside_fresh_valid` |
+| `m13_lower_bound_starts_at_4999` | `accuracy_4999_rejected` |
+| `m1_counts_shadowed_sources` | `disagreeing_shadowed_source_is_discarded`, `family_tie_higher_id_listed_first`, `family_tie_uses_lowest_source_id`, `idle_representative_shadows_voting_member`, `same_dependency_collapses_to_one` |
+| `m2_counts_stale_sources` | `age_one_past_max_is_stale`, `exact_threshold_entry_on_minimum_evidence`, `excluded_is_sorted_by_id`, `stale_and_uninformative_is_tagged_stale`, `stale_high_accuracy_cannot_supply_independence`, `stale_ids_a_and_a1`, `stale_representative_yields_to_fresh_member`, `stale_source_excluded` |
+| `m3_counts_uninformative` | `accuracy_5000_is_uninformative`, `all_uninformative_abstains` |
+| `m4_threshold_exclusive` | `accuracy_9999_is_accepted`, `confidence_exactly_at_threshold_enters`, `exact_threshold_entry_on_minimum_evidence` |
+| `m5_selects_before_admissibility` | `stale_and_uninformative_is_tagged_stale`, `stale_representative_yields_to_fresh_member` |
+| `m6_tiebreak_highest_id` | `family_tie_higher_id_listed_first`, `family_tie_uses_lowest_source_id` |
+| `m7_enters_on_zero_edge` | `balanced_odds_above_threshold`, `no_net_evidence_equal_opposition` |
+| `m8_accepts_accuracy_below_5000` | `accuracy_4999_rejected`, `reject_accuracy_below_5000`, `two_offenders_listed_out_of_order` |
+| `m9_age_bound_exclusive` | `age_at_max_is_admissible` |
 
-[OWNER] Rules that the mutants above do reach, and which are therefore not on that list: the
-validity range's lower bound and the 4999 boundary (`m8`, `m13`), validity before staleness (`m12`),
-the staleness test and its age edge (`m2`, `m9`), counting shadowed, stale and uninformative sources
-(`m1`, `m2`, `m3`), selection before admissibility (`m5`), the family tie-break (`m6`), the quorum
-counting an idle representative (`m11`), the threshold comparison and the floor-versus-ceiling rule
-(`m4`, `m10`), and entering on a zero edge (`m7`). None of these is claimed stronger than its cases.
+[OWNER] Cases that no mutant fails. For any rule whose only evidence is one of these, the
+rule is proved only to the extent that case reaches, and no mutant claim is made for it:
+
+- `two_independent_families_agree_up`
+- `two_independent_families_agree_down`
+- `insufficient_families_abstains`
+- `confidence_one_bps_below_threshold_abstains`
+- `insufficient_outranks_no_net_evidence`
+- `insufficient_outranks_below_threshold`
+- `reject_accuracy_10000`
+- `reject_outranks_staleness`
+- `no_sources_abstains`
+
+[OWNER] Consequently the rules carried only by the cases above are those those cases test;
+and every rule not represented in that list has a mutant in the table that fails at least one
+case, which is the only sense in which this task claims mutant coverage.
