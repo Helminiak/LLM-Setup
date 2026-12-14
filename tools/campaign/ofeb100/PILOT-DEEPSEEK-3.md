@@ -50,3 +50,21 @@ grader's imports before a task can reach a reviewer.
 
 The pilot criterion is met: 3/3 mechanical and 3/3 independent acceptance, at a cost of one batched acceptance review and
 one delta review — no frontier authoring.
+
+## Batch 2 (q49, q51, q53, q55) — one accepted, one discarded, two rejected
+
+```
+q53  ACCEPT by independent review (one narrow loss noted: detection of a contrived forecast store now depends on case order)
+q51  DISCARDED by the supervisor before review — worker rewrote reference, alt, three mutants and three expected values
+q49  REJECTED by review: prompt/spec still claim "independent requests, only the second scored" while the harness
+     sends the same request twice; and a solution ignoring `revision` now passes where the legacy grader rejected it
+q55  REJECTED by review: two inline hidden vectors from the legacy grader were not carried over, and three wrong
+     solutions now pass (sorted by event_id only, no sorting, conflict-only-if-side-differs)
+```
+
+Commit `422b37b`. The lesson moved from under-checking (batch 1: imports) to over-reaching (batch 2: rewriting frozen
+content) and to silent coverage loss (batch 2: checks that lived inside a grader are not a specification).
+
+Repair pass dispatched under tight grants, gated by the reviewer's own probe scripts: an ignored-revision candidate must
+be rejected on q49, and the three wrong-solution candidates must be rejected on q55. A grader that passes is not the test;
+a wrong answer that fails is.
