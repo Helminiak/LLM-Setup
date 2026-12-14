@@ -1,6 +1,12 @@
 [
  {
-  "defect": "Provenance: spec cites E02 on_mbo for gap/discontinuity replay discipline, but flow_engine.py on_mbo has no sequence or gap handling (the evidence register row repeats the claim)",
-  "quote": "| Q02 gap detection / replay | E02 `on_mbo` sequence handling, E10 reconnect behaviour, MDP 3.0 `[EXCHANGE]` | PARTIAL | reuse the replay discipline; gap: real tag-level recovery is not in our evidence \u2014 the synthetic contract stands and must say so |"
+  "defect": "Underspecified: sort direction of bids/asks is not stated (reference uses ascending for both)",
+  "quote": "sorted ascending by `price_tick` as `[price_tick, aggregate_qty]` pairs",
+  "source": "tools/campaign/ofeb100/tasks/q02/spec.md"
+ },
+ {
+  "defect": "Underspecified: a matching snapshot lacking orders or session_id is not ruled usable or unusable (reference recovers, treating missing orders as an empty book)",
+  "quote": "is usable and is treated as an empty book",
+  "source": "tools/campaign/ofeb100/tasks/q02/spec.md"
  }
 ]

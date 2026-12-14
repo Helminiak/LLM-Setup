@@ -1,44 +1,44 @@
 [
  {
-  "defect": "Precedence: [seq1 qty1, seq1 qty2, seq '2'] gives conflicting_duplicate, but moving seq '2' first gives invalid_transition; spec does not rank the two",
-  "mutant": "m15",
+  "defect": "Unexercised: ineligible events are dropped before duplicate checking; a conflict check run over all events before the horizon filter passes 40/40",
+  "mutant": "m21",
   "signal": "case_mismatch",
-  "before": "0/32",
-  "after": "1/40"
+  "before": "0/40",
+  "after": "1/46"
  },
  {
-  "defect": "Unexercised: no success case supplies a snapshot without a gap; a variant returning 'recovered' whenever snapshots are supplied passes all cases",
-  "mutant": "m16",
+  "defect": "Unexercised: event_time_ns is descriptive only; additionally excluding events with event_time_ns > horizon passes 40/40",
+  "mutant": "m22",
   "signal": "case_mismatch",
-  "before": "0/32",
-  "after": "1/40"
+  "before": "0/40",
+  "after": "1/46"
  },
  {
-  "defect": "Unexercised: duplicate identity over all non-recv_time fields; comparing only order_id and qty passes all cases",
-  "mutant": "m17",
+  "defect": "Unexercised: non-integer qty is invalid; dropping the event qty type check or the snapshot qty type check passes 40/40",
+  "mutant": "m23",
   "signal": "case_mismatch",
-  "before": "0/32",
-  "after": "1/40"
+  "before": "0/40",
+  "after": "1/46"
  },
  {
-  "defect": "Unexercised: snapshot usability is tested only for qty 0; dropping the duplicate order_id check, or the side and price_tick checks, passes all cases",
-  "mutant": "m18",
+  "defect": "Unexercised: non-integer qty is invalid; dropping the event qty type check or the snapshot qty type check passes 40/40",
+  "mutant": "m24",
   "signal": "case_mismatch",
-  "before": "0/32",
-  "after": "3/40"
+  "before": "0/40",
+  "after": "1/46"
  },
  {
-  "defect": "Unexercised: no case has two gaps; recovering only the first gap passes all cases",
-  "mutant": "m19",
+  "defect": "Unexercised: snapshot order_id must be a string; dropping that check passes 40/40",
+  "mutant": "m25",
   "signal": "case_mismatch",
-  "before": "0/32",
-  "after": "1/40"
+  "before": "0/40",
+  "after": "1/46"
  },
  {
-  "defect": "Unexercised: no case shows conflicting_duplicate taking precedence over a replay invalid_transition",
-  "mutant": "m20",
+  "defect": "Reference vs spec: two eligible events with seq '2' differing in qty return invalid_transition; spec says same-seq conflict is conflicting_duplicate and precedes non-integer seq",
+  "mutant": "m26",
   "signal": "case_mismatch",
-  "before": "0/32",
-  "after": "1/40"
+  "before": "0/40",
+  "after": "1/46"
  }
 ]

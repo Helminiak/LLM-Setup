@@ -504,24 +504,21 @@
       "name": "malformed_snapshot_unrecovered_gap"
     },
     {
-      "name": "conflicting_duplicate_precedes_non_integer_seq",
-      "kind": "negative",
-      "fixture": "fixtures/conflicting_duplicate_precedes_non_integer_seq.json",
       "expected": {
-        "status": "abstain",
-        "reason": "conflicting_duplicate"
-      }
+        "reason": "conflicting_duplicate",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/conflicting_duplicate_precedes_non_integer_seq.json",
+      "kind": "negative",
+      "name": "conflicting_duplicate_precedes_non_integer_seq"
     },
     {
-      "name": "snapshot_supplied_without_gap",
-      "kind": "positive",
-      "fixture": "fixtures/snapshot_supplied_without_gap.json",
       "expected": {
-        "status": "complete",
-        "last_seq": 2,
-        "duplicate_count": 0,
-        "sessions": [
-          "RTH"
+        "asks": [
+          [
+            101,
+            1
+          ]
         ],
         "bids": [
           [
@@ -529,63 +526,56 @@
             2
           ]
         ],
-        "asks": [
-          [
-            101,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "name": "conflicting_duplicate_non_order_qty_field",
-      "kind": "negative",
-      "fixture": "fixtures/conflicting_duplicate_non_order_qty_field.json",
-      "expected": {
-        "status": "abstain",
-        "reason": "conflicting_duplicate"
-      }
-    },
-    {
-      "name": "malformed_snapshot_duplicate_order_id",
-      "kind": "negative",
-      "fixture": "fixtures/malformed_snapshot_duplicate_order_id.json",
-      "expected": {
-        "status": "abstain",
-        "reason": "unrecovered_gap"
-      }
-    },
-    {
-      "name": "malformed_snapshot_side",
-      "kind": "negative",
-      "fixture": "fixtures/malformed_snapshot_side.json",
-      "expected": {
-        "status": "abstain",
-        "reason": "unrecovered_gap"
-      }
-    },
-    {
-      "name": "malformed_snapshot_price",
-      "kind": "negative",
-      "fixture": "fixtures/malformed_snapshot_price.json",
-      "expected": {
-        "status": "abstain",
-        "reason": "unrecovered_gap"
-      }
-    },
-    {
-      "name": "two_gaps_both_recovered",
-      "kind": "positive",
-      "fixture": "fixtures/two_gaps_both_recovered.json",
-      "expected": {
-        "status": "recovered",
-        "last_seq": 7,
         "duplicate_count": 0,
+        "last_seq": 2,
         "sessions": [
-          "RTH",
-          "S1",
-          "S2"
+          "RTH"
         ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/snapshot_supplied_without_gap.json",
+      "kind": "positive",
+      "name": "snapshot_supplied_without_gap"
+    },
+    {
+      "expected": {
+        "reason": "conflicting_duplicate",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/conflicting_duplicate_non_order_qty_field.json",
+      "kind": "negative",
+      "name": "conflicting_duplicate_non_order_qty_field"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/malformed_snapshot_duplicate_order_id.json",
+      "kind": "negative",
+      "name": "malformed_snapshot_duplicate_order_id"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/malformed_snapshot_side.json",
+      "kind": "negative",
+      "name": "malformed_snapshot_side"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/malformed_snapshot_price.json",
+      "kind": "negative",
+      "name": "malformed_snapshot_price"
+    },
+    {
+      "expected": {
+        "asks": [],
         "bids": [
           [
             99,
@@ -596,17 +586,97 @@
             1
           ]
         ],
-        "asks": []
-      }
+        "duplicate_count": 0,
+        "last_seq": 7,
+        "sessions": [
+          "RTH",
+          "S1",
+          "S2"
+        ],
+        "status": "recovered"
+      },
+      "fixture": "fixtures/two_gaps_both_recovered.json",
+      "kind": "positive",
+      "name": "two_gaps_both_recovered"
     },
     {
-      "name": "conflicting_duplicate_precedes_replay_invalid_transition",
-      "kind": "negative",
-      "fixture": "fixtures/conflicting_duplicate_precedes_replay_invalid_transition.json",
       "expected": {
-        "status": "abstain",
-        "reason": "conflicting_duplicate"
-      }
+        "reason": "conflicting_duplicate",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/conflicting_duplicate_precedes_replay_invalid_transition.json",
+      "kind": "negative",
+      "name": "conflicting_duplicate_precedes_replay_invalid_transition"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/ineligible_conflict_ignored.json",
+      "kind": "positive",
+      "name": "ineligible_conflict_ignored"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            1
+          ]
+        ],
+        "bids": [
+          [
+            100,
+            1
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "sessions": [
+          "RTH"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/event_time_beyond_horizon.json",
+      "kind": "positive",
+      "name": "event_time_beyond_horizon"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_qty_non_integer_event.json",
+      "kind": "negative",
+      "name": "invalid_qty_non_integer_event"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/malformed_snapshot_non_integer_qty.json",
+      "kind": "negative",
+      "name": "malformed_snapshot_non_integer_qty"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/malformed_snapshot_non_string_order_id.json",
+      "kind": "negative",
+      "name": "malformed_snapshot_non_string_order_id"
+    },
+    {
+      "expected": {
+        "reason": "conflicting_duplicate",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/conflicting_duplicate_non_integer_seq.json",
+      "kind": "negative",
+      "name": "conflicting_duplicate_non_integer_seq"
     }
   ]
 }

@@ -77,9 +77,11 @@ same `snapshot_seq` are identical by construction; treating any identical copy a
 
 If the next sequence is missing, recovery is valid only when a supplied snapshot has
 `snapshot_seq == next_event_seq - 1`. A supplied snapshot is usable only when every order has a unique string
-`order_id`, side `B` or `A`, integer `price_tick`, and positive integer `qty`. On recovery, replace the **entire**
+`order_id`, side `B` or `A`, integer `price_tick`, and positive integer `qty`. A matching snapshot that omits
+`orders` is usable and is treated as an empty book; a matching snapshot that omits `session_id` is usable and
+contributes no `session_id` to `sessions`. On recovery, replace the **entire**
 book with that snapshot's orders (do not merge with pre-gap orders), add the snapshot's `session_id` to
-`sessions`, set the expected sequence to `snapshot_seq + 1`, and continue. If no snapshot has the exact required
+`sessions` when present, set the expected sequence to `snapshot_seq + 1`, and continue. If no snapshot has the exact required
 `snapshot_seq`, or the matching snapshot is malformed/unusable, return exactly
 `{"status": "abstain", "reason": "unrecovered_gap"}`. Gap handling precedes applying that event's transition, so
 `unrecovered_gap` takes precedence over the event's own `invalid_transition`.
@@ -100,8 +102,8 @@ A successful replay returns exactly these keys:
 - `last_seq`: the last replayed sequence (an integer).
 - `duplicate_count`: number of ignored exact retransmissions (an integer).
 - `sessions`: sorted unique explicit `session_id` strings from applied events and any applied snapshot.
-- `bids` and `asks`: sorted `[price_tick, aggregate_qty]` pairs, summing quantities of all orders at each price
-  level on that side.
+- `bids` and `asks`: sorted ascending by `price_tick` as `[price_tick, aggregate_qty]` pairs, summing quantities
+  of all orders at each price level on that side.
 
 The only other accepted outputs are abstentions, which return exactly two keys `status` and `reason` (with
 `status` always `"abstain"`), except `no_data` which uses the full shape shown above. Accepted `reason` strings

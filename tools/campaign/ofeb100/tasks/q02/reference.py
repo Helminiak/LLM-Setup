@@ -11,23 +11,33 @@ def solve(events, snapshots, decision_time_ns):
     if not eligible:
         return {"status": "abstain", "reason": "no_data", "last_seq": None, "duplicate_count": 0, "sessions": [], "bids": [], "asks": []}
     by_seq = {}
+    seen = {}
     duplicate_count = 0
     has_non_integer_seq = False
     for e in eligible:
         seq = e.get("seq")
         comparable = {k: v for k, v in e.items() if k != "recv_time_ns"}
-        if not isinstance(seq, int):
-            # The duplicate/conflict pass runs over the whole eligible stream before the non-integer-seq check,
-            # so conflicting_duplicate takes precedence regardless of input order.
+        try:
+            hash(seq)
+        except TypeError:
+            # An unhashable seq can never form a same-seq group; treat it as non-integer and let the
+            # post-scan check below abstain with invalid_transition.
             has_non_integer_seq = True
             continue
-        if seq in by_seq:
-            prior = {k: v for k, v in by_seq[seq].items() if k != "recv_time_ns"}
+        if not isinstance(seq, int):
+            # The duplicate/conflict pass runs over the whole eligible stream (including non-integer seqs)
+            # before the non-integer-seq check, so conflicting_duplicate takes precedence regardless of order.
+            has_non_integer_seq = True
+        if seq in seen:
+            prior = {k: v for k, v in seen[seq].items() if k != "recv_time_ns"}
             if prior != comparable:
                 return {"status": "abstain", "reason": "conflicting_duplicate"}
-            duplicate_count += 1
+            if isinstance(seq, int):
+                duplicate_count += 1
         else:
-            by_seq[seq] = e
+            seen[seq] = e
+            if isinstance(seq, int):
+                by_seq[seq] = e
     if has_non_integer_seq:
         return {"status": "abstain", "reason": "invalid_transition"}
     ordered = [by_seq[s] for s in sorted(by_seq)]
