@@ -1,0 +1,94 @@
+{
+  "decision_time_ns": 40,
+  "horizon_ns": 10,
+  "max_age_ns": 4,
+  "fills": [
+    {
+      "session": 1,
+      "parent": 1,
+      "execution": 2,
+      "own": 1,
+      "qty": 2,
+      "price": 105,
+      "side": 1,
+      "event_time_ns": 13,
+      "recv_time_ns": 13
+    },
+    {
+      "session": 1,
+      "parent": 1,
+      "execution": 1,
+      "own": 1,
+      "qty": 1,
+      "price": 105,
+      "side": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 40
+    },
+    {
+      "session": 1,
+      "parent": 1,
+      "execution": 1,
+      "own": 1,
+      "qty": 1,
+      "price": 105,
+      "side": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 40
+    },
+    {
+      "session": 1,
+      "parent": 2,
+      "execution": 3,
+      "own": 0,
+      "qty": 1,
+      "price": 105,
+      "side": 1,
+      "event_time_ns": 14,
+      "recv_time_ns": 14
+    }
+  ],
+  "quotes": [
+    {
+      "session": 1,
+      "event_time_ns": 23,
+      "recv_time_ns": 23,
+      "bid": 102,
+      "ask": 104
+    },
+    {
+      "session": 1,
+      "event_time_ns": 20,
+      "recv_time_ns": 20,
+      "bid": 90,
+      "ask": 91
+    },
+    {
+      "session": 1,
+      "event_time_ns": 9,
+      "recv_time_ns": 9,
+      "bid": 100,
+      "ask": 101
+    }
+  ],
+  "controls": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      2
+    ]
+  ],
+  "audit": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "session": 1,
+      "seq": 1,
+      "trade": 7,
+      "ticks": -2,
+      "qty": 5,
+      "event_time_ns": 1,
+      "recv_time_ns": 9
+    },
+    {
+      "session": 1,
+      "seq": 2,
+      "trade": 7,
+      "ticks": 5,
+      "qty": 4,
+      "event_time_ns": 1,
+      "recv_time_ns": 9
+    }
+  ],
+  "decisions": [
+    {
+      "session": 1,
+      "decision_time_ns": 10,
+      "through": 1,
+      "claim": 5
+    },
+    {
+      "session": 1,
+      "decision_time_ns": 10,
+      "through": 0,
+      "claim": 5
+    }
+  ]
+}

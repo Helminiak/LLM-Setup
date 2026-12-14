@@ -1,0 +1,831 @@
+{
+  "cases": [
+    {
+      "name": "partial_buy",
+      "kind": "positive",
+      "invariants": [
+        "own_once",
+        "causal_marks",
+        "signed_excess",
+        "research_audit"
+      ],
+      "fixture": "fixtures/partial_buy.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            3,
+            "USED",
+            4
+          ]
+        ],
+        "impact": [
+          12,
+          3
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": []
+      },
+      "fail": [
+        "m1.py",
+        "m7.py",
+        "m9.py",
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m8.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "sessions_sell",
+      "kind": "positive",
+      "invariants": [
+        "own_once",
+        "causal_marks",
+        "isolated_window",
+        "signed_excess",
+        "research_audit"
+      ],
+      "fixture": "fixtures/sessions_sell.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            "USED",
+            2
+          ],
+          [
+            2,
+            1,
+            3,
+            "USED",
+            -3
+          ]
+        ],
+        "impact": [
+          -5,
+          5
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": [
+          "BH"
+        ]
+      },
+      "fail": [
+        "m4.py",
+        "m5.py",
+        "m7.py",
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m6.py",
+        "m8.py",
+        "m9.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "empty",
+      "kind": "negative",
+      "invariants": [
+        "own_once",
+        "research_audit"
+      ],
+      "fixture": "fixtures/empty.json",
+      "expected": {
+        "rows": [],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": [
+          "CAUSAL",
+          "FREEZE",
+          "LOSO",
+          "BLOCK",
+          "BH",
+          "FORWARD"
+        ]
+      },
+      "fail": [
+        "m5.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "late_marks",
+      "kind": "causality",
+      "invariants": [
+        "own_once",
+        "causal_marks",
+        "research_audit"
+      ],
+      "fixture": "fixtures/late_marks.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "USED",
+            3
+          ]
+        ],
+        "impact": [
+          3,
+          1
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": [
+          "FREEZE",
+          "BLOCK",
+          "BH"
+        ]
+      },
+      "fail": [
+        "m5.py",
+        "m6.py",
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "exact_age_and_cutoff",
+      "kind": "boundary",
+      "invariants": [
+        "own_once",
+        "causal_marks",
+        "signed_excess",
+        "research_audit"
+      ],
+      "fixture": "fixtures/exact_age_and_cutoff.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "USED",
+            0
+          ]
+        ],
+        "impact": [
+          0,
+          1
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": []
+      },
+      "fail": [
+        "m1.py",
+        "m6.py",
+        "m8.py",
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m7.py",
+        "m9.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "inside_age",
+      "kind": "boundary",
+      "invariants": [
+        "own_once",
+        "causal_marks",
+        "signed_excess"
+      ],
+      "fixture": "fixtures/inside_age.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "USED",
+            -3
+          ]
+        ],
+        "impact": [
+          -3,
+          1
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": []
+      },
+      "fail": [
+        "m4.py",
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "stale_pre",
+      "kind": "negative",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/stale_pre.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "PRE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "stale_post",
+      "kind": "boundary",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/stale_post.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "POST",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "last_fill_quote",
+      "kind": "negative",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/last_fill_quote.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "POST",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [
+        "m10.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "wrong_control",
+      "kind": "negative",
+      "invariants": [
+        "signed_excess",
+        "research_audit"
+      ],
+      "fixture": "fixtures/wrong_control.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "CONTROL",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": [
+          "LOSO",
+          "FORWARD"
+        ]
+      },
+      "fail": [],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "overlap_19",
+      "kind": "boundary",
+      "invariants": [
+        "causal_marks",
+        "isolated_window"
+      ],
+      "fixture": "fixtures/overlap_19.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "OVERLAP",
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            "OVERLAP",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "overlap_20",
+      "kind": "boundary",
+      "invariants": [
+        "causal_marks",
+        "isolated_window"
+      ],
+      "fixture": "fixtures/overlap_20.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "OVERLAP",
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            "OVERLAP",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [
+        "m3.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "one_apart",
+      "kind": "boundary",
+      "invariants": [
+        "causal_marks",
+        "isolated_window",
+        "signed_excess"
+      ],
+      "fixture": "fixtures/one_apart.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "USED",
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            "USED",
+            -3
+          ]
+        ],
+        "impact": [
+          -2,
+          2
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": []
+      },
+      "fail": [
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "pending_blocks",
+      "kind": "interaction",
+      "invariants": [
+        "own_once",
+        "causal_marks",
+        "isolated_window"
+      ],
+      "fixture": "fixtures/pending_blocks.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "OVERLAP",
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            "PENDING",
+            0
+          ],
+          [
+            1,
+            3,
+            1,
+            "SIDE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "mixed_side",
+      "kind": "ambiguous",
+      "invariants": [
+        "own_once",
+        "signed_excess",
+        "research_audit"
+      ],
+      "fixture": "fixtures/mixed_side.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            "SIDE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": [
+          "CAUSAL",
+          "BH"
+        ]
+      },
+      "fail": [
+        "m5.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "large_mid",
+      "kind": "positive",
+      "invariants": [
+        "causal_marks",
+        "signed_excess"
+      ],
+      "fixture": "fixtures/large_mid.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            7,
+            "USED",
+            1
+          ]
+        ],
+        "impact": [
+          7,
+          7
+        ],
+        "uncertainty": "DESCRIPTIVE_ONLY",
+        "missing": []
+      },
+      "fail": [
+        "m7.py",
+        "m11.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m8.py",
+        "m9.py",
+        "m10.py"
+      ]
+    },
+    {
+      "name": "external_only",
+      "kind": "negative",
+      "invariants": [
+        "own_once"
+      ],
+      "fixture": "fixtures/external_only.json",
+      "expected": {
+        "rows": [],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [
+        "m9.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "late_pre_only",
+      "kind": "causality",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/late_pre_only.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "PRE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [
+        "m2.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    },
+    {
+      "name": "late_post_only",
+      "kind": "causality",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/late_post_only.json",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "POST",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [
+        "m2.py"
+      ],
+      "pass": [
+        "reference.py",
+        "alt_correct.py",
+        "m1.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "m10.py",
+        "m11.py"
+      ]
+    }
+  ]
+}

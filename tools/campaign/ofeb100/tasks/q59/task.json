@@ -1,0 +1,24 @@
+{
+  "id": "ofeb-q59",
+  "category": "audit_and_reporting",
+  "prompt": "# Q59 \u2014 Can the decision log substantiate the reported VPOC?\n\n## Provenance\n\n[OWNER] Q59 register entry (audit and reporting, t_760f9bfb). E02\n`evidence/flow_engine.py` lines 184\u2013192 and 260\u2013265 establish the DR100\ndeveloping profile requirement. Reuse accumulation of contract volume by\nprice and the first maximum in ascending price order. E01\n`evidence/FLOW42-MATRIX.md` line 7 places that profile in the Auction Engine\ncomparison. The added audit reconstructs which trade versions entered each\nsnapshot and distinguishes contradictory claims from incomplete evidence.\nThe source does not establish the journal format or decision cursor below.\n\n## Boundaries\n\n- [OWNER] All instructions below define a synthetic, read-only audit. It\n  neither controls capital nor evaluates fills, performance or risk. Knowledge\n  here means inputs in the strategy's recorded consumed prefix. Actual internal\n  reasoning or use of those inputs cannot be inferred.\n- [VENDOR] E01 is context only. No commercial classifier, callback timing or wire behaviour is scored.\n- [EXCHANGE] No exchange sequence, recovery, clock or session rules are assumed.\n- [EMPIRICAL] No captured trades, markers, holdout observations or fitted thresholds are used.\n- [HYPOTHESIS] No prediction or trading edge is asserted or graded.\n\n## Candidate contract [OWNER]\n\nSubmit only one fenced ```python block defining reconstruct(record) in Python 3.\nUse integer arithmetic only, no imports, I/O or retained state. Each call is\nindependent, including two calls with fresh copies of each input in one process.\nReturn plain JSON-compatible dicts and lists with exact fields and order of\nlist elements as specified. Both calls are checked.\n\nThe input dict has two lists, events and decisions, each possibly empty and\nin arbitrary order. All fields are integers. Times are nonnegative nanoseconds\nfrom one common origin. Session IDs are explicit, independent of civil time.\nPrices are signed ticks relative to the session opening reference (zero).\nEach event dict contains exactly these fields:\n\n- session, seq, trade are positive IDs. seq is a session-local strategy journal\n  slot starting at 1. trade identifies a trade within that session.\n- event_time_ns is source time, possibly skewed. recv_time_ns is when this\n  copy became available to the strategy.\n- ticks and qty give the full replacement price and quantity in contracts.\n  Positive qty inserts or replaces trade. Zero qty removes it if present\n  (ticks ignored for removal). Reinstatement is allowed.\n\nEach decision dict has session, decision_time_ns, through and claim. through\nis the inclusive consumed sequence cursor (0 to 10000). claim is the\nreported signed volume point of control (VPOC) tick, never evidence for\nfilling gaps. Return {\"audits\": [...]} with one dict per decision in input order.\n\n1. **visible_prefix**. Consider only this session's slots 1 through through\n   inclusive with recv_time_ns <= decision_time_ns. Neither source time nor\n   file order establishes availability or replay order. A later copy may\n   recover a gap for a later decision only.\n2. **record_integrity**. Inspect every required slot in ascending order.\n   Copies with identical (event_time_ns, trade, ticks, qty) count once even\n   if receive times differ. At the first defective slot stop and return for\n   this decision {\"status\":\"missing\",\"slot\":s,\"active\":[],\"profile\":[],\"vpoc\":[]}\n   where s is the absent slot. Use \"conflict\" instead of \"missing\" for\n   multiple distinct versions at that slot. This takes precedence over any\n   claim comparison, even if a later slot overwrites the disputed trade.\n3. **version_lineage**. For a complete prefix apply each slot once in seq\n   order. active lists [trade, last_update_seq] for every surviving trade\n   sorted by trade ID, including trades away from the VPOC.\n4. **profile_verdict**. Sum surviving quantities by tick across trades.\n   profile lists [ticks, total_qty] in ascending tick order. vpoc is [tick]\n   for the greatest total, choosing the lower tick on ties. status is\n   \"supported\" if that tick equals claim and \"contradicted\" otherwise.\n   With no surviving trades status is \"empty\" and all three lists are [].\n   Complete results always have the same five keys status, slot, active,\n   profile, vpoc with slot 0. No other statuses are valid.\n",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "causality_probe": true,
+  "invariants": [
+    "visible_prefix",
+    "record_integrity",
+    "version_lineage",
+    "profile_verdict"
+  ],
+  "execution": "repeat",
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q59/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

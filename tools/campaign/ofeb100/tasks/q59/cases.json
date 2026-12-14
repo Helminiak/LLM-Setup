@@ -1,0 +1,706 @@
+{
+  "cases": [
+    {
+      "name": "duplicate_and_aggregate",
+      "kind": "positive",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "version_lineage",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/duplicate_and_aggregate.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "vpoc": [
+              0
+            ]
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "replace_in_sequence",
+      "kind": "positive",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "version_lineage",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/replace_in_sequence.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                2
+              ]
+            ],
+            "profile": [
+              [
+                4,
+                6
+              ]
+            ],
+            "vpoc": [
+              4
+            ]
+          },
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                4,
+                1
+              ]
+            ],
+            "vpoc": [
+              4
+            ]
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail"
+      }
+    },
+    {
+      "name": "late_repair_boundary",
+      "kind": "causality",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "version_lineage",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/late_repair_boundary.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                3
+              ]
+            ],
+            "profile": [
+              [
+                1,
+                5
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "vpoc": [
+              8
+            ]
+          },
+          {
+            "status": "missing",
+            "slot": 2,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          },
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "fail"
+      }
+    },
+    {
+      "name": "conflict_boundary",
+      "kind": "negative",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "version_lineage"
+      ],
+      "fixture": "fixtures/conflict_boundary.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "conflict",
+            "slot": 1,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          },
+          {
+            "status": "conflict",
+            "slot": 1,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "gap_before_conflict",
+      "kind": "ambiguous",
+      "invariants": [
+        "record_integrity",
+        "visible_prefix"
+      ],
+      "fixture": "fixtures/gap_before_conflict.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "missing",
+            "slot": 2,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "withdraw_and_reinstate_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "version_lineage",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/withdraw_and_reinstate_boundary.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "empty",
+            "slot": 0,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          },
+          {
+            "status": "contradicted",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                3
+              ]
+            ],
+            "profile": [
+              [
+                0,
+                1
+              ]
+            ],
+            "vpoc": [
+              0
+            ]
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "tie_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "profile_verdict",
+        "version_lineage",
+        "visible_prefix"
+      ],
+      "fixture": "fixtures/tie_boundary.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "contradicted",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ],
+              [
+                9,
+                2
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ],
+              [
+                9,
+                4
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            "vpoc": [
+              2
+            ]
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "fail",
+        "m6": "fail"
+      }
+    },
+    {
+      "name": "receipt_not_source",
+      "kind": "causality",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/receipt_not_source.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                1,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                5,
+                3
+              ]
+            ],
+            "vpoc": [
+              5
+            ]
+          },
+          {
+            "status": "missing",
+            "slot": 2,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "unconsumed_correction",
+      "kind": "negative",
+      "invariants": [
+        "visible_prefix",
+        "version_lineage",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/unconsumed_correction.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "contradicted",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "empty",
+            "slot": 0,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "empty_journal",
+      "kind": "boundary",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity"
+      ],
+      "fixture": "fixtures/empty_journal.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "empty",
+            "slot": 0,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          },
+          {
+            "status": "missing",
+            "slot": 1,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "no_decisions",
+      "kind": "positive",
+      "invariants": [],
+      "fixture": "fixtures/no_decisions.json",
+      "expected": {
+        "audits": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "single_contract_margin",
+      "kind": "interaction",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity",
+        "version_lineage",
+        "profile_verdict"
+      ],
+      "fixture": "fixtures/single_contract_margin.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                0,
+                9007199254740992
+              ],
+              [
+                3,
+                9007199254740993
+              ]
+            ],
+            "vpoc": [
+              3
+            ]
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    }
+  ]
+}

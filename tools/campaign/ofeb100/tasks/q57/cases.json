@@ -1,0 +1,1006 @@
+{
+  "cases": [
+    {
+      "name": "exact_floors_and_tied_means",
+      "kind": "positive",
+      "invariants": [
+        "freeze_and_causality",
+        "complete_ledger",
+        "matched_excess",
+        "deletion_minimum",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/exact_floors_and_tied_means.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            30,
+            31,
+            25,
+            25,
+            6,
+            6,
+            []
+          ],
+          [
+            12,
+            30,
+            31,
+            25,
+            25,
+            6,
+            6,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "unequal_blocks",
+      "kind": "positive",
+      "invariants": [
+        "freeze_and_causality",
+        "complete_ledger",
+        "matched_excess",
+        "deletion_minimum",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/unequal_blocks.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [
+          30,
+          31
+        ],
+        "tests": [
+          [
+            8,
+            51,
+            31,
+            43,
+            27,
+            6,
+            6,
+            []
+          ],
+          [
+            12,
+            51,
+            31,
+            43,
+            27,
+            6,
+            6,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "name": "omitted_loss_stop12",
+      "kind": "negative",
+      "invariants": [
+        "complete_ledger",
+        "matched_excess",
+        "deletion_minimum",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/omitted_loss_stop12.json",
+      "expected": {
+        "status": "refuted",
+        "omitted": [
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "tests": [
+          [
+            8,
+            35,
+            29,
+            30,
+            30,
+            7,
+            7,
+            []
+          ],
+          [
+            12,
+            -5,
+            31,
+            -10,
+            30,
+            6,
+            7,
+            [
+              "pool",
+              "loso"
+            ]
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m4",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m5"
+      ]
+    },
+    {
+      "name": "gross_winners_match_baseline",
+      "kind": "boundary",
+      "invariants": [
+        "matched_excess",
+        "deletion_minimum",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/gross_winners_match_baseline.json",
+      "expected": {
+        "status": "refuted",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            30,
+            31,
+            25,
+            25,
+            6,
+            6,
+            []
+          ],
+          [
+            12,
+            0,
+            31,
+            0,
+            25,
+            0,
+            6,
+            [
+              "pool",
+              "loso",
+              "breadth"
+            ]
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m6",
+        "m7",
+        "m8",
+        "m10"
+      ],
+      "fails": [
+        "m3",
+        "m5",
+        "m9"
+      ]
+    },
+    {
+      "name": "deletion_0",
+      "kind": "boundary",
+      "invariants": [
+        "deletion_minimum",
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/deletion_0.json",
+      "expected": {
+        "status": "refuted",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            49,
+            41,
+            -1,
+            25,
+            5,
+            6,
+            [
+              "loso"
+            ]
+          ],
+          [
+            12,
+            60,
+            31,
+            50,
+            25,
+            6,
+            6,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "deletion_1",
+      "kind": "boundary",
+      "invariants": [
+        "deletion_minimum",
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/deletion_1.json",
+      "expected": {
+        "status": "refuted",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            50,
+            41,
+            0,
+            25,
+            5,
+            6,
+            [
+              "loso"
+            ]
+          ],
+          [
+            12,
+            60,
+            31,
+            50,
+            25,
+            6,
+            6,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m10"
+      ],
+      "fails": [
+        "m3",
+        "m9"
+      ]
+    },
+    {
+      "name": "deletion_2",
+      "kind": "boundary",
+      "invariants": [
+        "deletion_minimum",
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/deletion_2.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            51,
+            41,
+            1,
+            25,
+            5,
+            6,
+            []
+          ],
+          [
+            12,
+            60,
+            31,
+            50,
+            25,
+            6,
+            6,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "breadth_6",
+      "kind": "boundary",
+      "invariants": [
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/breadth_6.json",
+      "expected": {
+        "status": "refuted",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            24,
+            31,
+            18,
+            27,
+            6,
+            10,
+            [
+              "breadth"
+            ]
+          ],
+          [
+            12,
+            24,
+            31,
+            18,
+            27,
+            6,
+            10,
+            [
+              "breadth"
+            ]
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "breadth_7",
+      "kind": "boundary",
+      "invariants": [
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/breadth_7.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            33,
+            29,
+            27,
+            27,
+            7,
+            10,
+            []
+          ],
+          [
+            12,
+            33,
+            29,
+            27,
+            27,
+            7,
+            10,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3",
+        "m8"
+      ]
+    },
+    {
+      "name": "breadth_8",
+      "kind": "boundary",
+      "invariants": [
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/breadth_8.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            42,
+            27,
+            36,
+            27,
+            8,
+            10,
+            []
+          ],
+          [
+            12,
+            42,
+            27,
+            36,
+            27,
+            8,
+            10,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "small_sessions",
+      "kind": "interaction",
+      "invariants": [
+        "complete_ledger",
+        "deletion_minimum",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/small_sessions.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            26,
+            31,
+            18,
+            22,
+            5,
+            5,
+            []
+          ],
+          [
+            12,
+            26,
+            31,
+            18,
+            22,
+            5,
+            5,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "empty_vote",
+      "kind": "negative",
+      "invariants": [
+        "stop_screen",
+        "complete_ledger"
+      ],
+      "fixture": "fixtures/empty_vote.json",
+      "expected": {
+        "status": "refuted",
+        "omitted": [],
+        "tests": [
+          [
+            8,
+            30,
+            13,
+            28,
+            28,
+            0,
+            0,
+            [
+              "breadth"
+            ]
+          ],
+          [
+            12,
+            30,
+            13,
+            28,
+            28,
+            0,
+            0,
+            [
+              "breadth"
+            ]
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": []
+    },
+    {
+      "name": "events_29",
+      "kind": "boundary",
+      "invariants": [
+        "complete_ledger"
+      ],
+      "fixture": "fixtures/events_29.json",
+      "expected": {
+        "status": "thin",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9"
+      ],
+      "fails": [
+        "m10"
+      ]
+    },
+    {
+      "name": "sessions_5",
+      "kind": "boundary",
+      "invariants": [
+        "complete_ledger"
+      ],
+      "fixture": "fixtures/sessions_5.json",
+      "expected": {
+        "status": "thin",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9"
+      ],
+      "fails": [
+        "m10"
+      ]
+    },
+    {
+      "name": "empty",
+      "kind": "ambiguous",
+      "invariants": [
+        "complete_ledger"
+      ],
+      "fixture": "fixtures/empty.json",
+      "expected": {
+        "status": "thin",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": []
+    },
+    {
+      "name": "missing_uncited",
+      "kind": "negative",
+      "invariants": [
+        "complete_ledger",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/missing_uncited.json",
+      "expected": {
+        "status": "missing",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m2"
+      ]
+    },
+    {
+      "name": "wrong_side_only",
+      "kind": "boundary",
+      "invariants": [
+        "matched_excess",
+        "complete_ledger"
+      ],
+      "fixture": "fixtures/wrong_side_only.json",
+      "expected": {
+        "status": "missing",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": []
+    },
+    {
+      "name": "missing_before_thin",
+      "kind": "interaction",
+      "invariants": [
+        "complete_ledger",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/missing_before_thin.json",
+      "expected": {
+        "status": "missing",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": []
+    },
+    {
+      "name": "freeze_equal",
+      "kind": "boundary",
+      "invariants": [
+        "freeze_and_causality"
+      ],
+      "fixture": "fixtures/freeze_equal.json",
+      "expected": {
+        "status": "unfrozen",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "freeze_late_before_method",
+      "kind": "interaction",
+      "invariants": [
+        "freeze_and_causality",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/freeze_late_before_method.json",
+      "expected": {
+        "status": "unfrozen",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": []
+    },
+    {
+      "name": "late_uncited",
+      "kind": "causality",
+      "invariants": [
+        "freeze_and_causality",
+        "complete_ledger"
+      ],
+      "fixture": "fixtures/late_uncited.json",
+      "expected": {
+        "status": "lookahead",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m2",
+        "m7"
+      ]
+    },
+    {
+      "name": "late_before_method",
+      "kind": "interaction",
+      "invariants": [
+        "freeze_and_causality",
+        "stop_screen"
+      ],
+      "fixture": "fixtures/late_before_method.json",
+      "expected": {
+        "status": "lookahead",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m7"
+      ]
+    },
+    {
+      "name": "no_bh",
+      "kind": "negative",
+      "invariants": [
+        "stop_screen"
+      ],
+      "fixture": "fixtures/no_bh.json",
+      "expected": {
+        "status": "method",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "event_bootstrap_before_missing",
+      "kind": "interaction",
+      "invariants": [
+        "stop_screen",
+        "matched_excess"
+      ],
+      "fixture": "fixtures/event_bootstrap_before_missing.json",
+      "expected": {
+        "status": "method",
+        "omitted": [],
+        "tests": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": []
+    }
+  ]
+}

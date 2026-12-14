@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "session": 1,
+      "episode": 1,
+      "symbol": "NQ",
+      "event_time_ns": 1800000000000000053,
+      "recv_time_ns": 1800000000000000102,
+      "error_ns": 3
+    },
+    {
+      "session": 1,
+      "episode": 1,
+      "symbol": "ES",
+      "event_time_ns": 1800000000000000050,
+      "recv_time_ns": 1800000000000000101,
+      "error_ns": 2
+    }
+  ],
+  "decision_time_ns": 1800000000000000100,
+  "audit": {
+    "causal": 0,
+    "protected": 1,
+    "frozen": 0,
+    "block": 0,
+    "bh": 0,
+    "loso": [
+      1,
+      0,
+      1,
+      1
+    ]
+  }
+}

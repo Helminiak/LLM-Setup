@@ -1,0 +1,54 @@
+{
+  "decision_time_ns": 40,
+  "horizon_ns": 10,
+  "max_age_ns": 4,
+  "fills": [
+    {
+      "session": 1,
+      "parent": 1,
+      "execution": 1,
+      "own": 1,
+      "qty": 7,
+      "price": 105,
+      "side": 1,
+      "event_time_ns": 10,
+      "recv_time_ns": 10
+    }
+  ],
+  "quotes": [
+    {
+      "session": 1,
+      "event_time_ns": 9,
+      "recv_time_ns": 9,
+      "bid": 18014398509481984,
+      "ask": 18014398509481985
+    },
+    {
+      "session": 1,
+      "event_time_ns": 20,
+      "recv_time_ns": 20,
+      "bid": 18014398509481984,
+      "ask": 18014398509481987
+    }
+  ],
+  "controls": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      2
+    ]
+  ],
+  "audit": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

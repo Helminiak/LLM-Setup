@@ -1,0 +1,26 @@
+{
+  "id": "ofeb-q63",
+  "category": "cross_instrument",
+  "prompt": "# Q63 \u00b7 Which move came first?\n\n## Provenance\n\n[OWNER] Local register entry for Q63 (cross-instrument, partial). E02\n(evidence/flow_engine.py, feed/on_second) supplies the point-in-time tape\ndiscipline. E03 (evidence/label_outcomes.py, thin/outcome) separates\nlater outcome labels from observations. E04 (evidence/aggregate.py,\nsplit gate and analyse) supplies the research checks audited below.\nE01 (evidence/FLOW42-MATRIX.md) is coverage context only. The paired\nepisodes, timing bounds, descriptive summary and audit encoding are new.\n\n## Boundaries\n\n[OWNER] This is synthetic replay and method review, with no capital\ncontrol or trade instructions. No marker data are used. The 55 discovery\nand 74 holdout markers stay separate and untouched.\n[EXCHANGE] No feed timing or clock guarantee is assumed.\n[VENDOR] No commercial detector output or wire protocol is scored.\n[EMPIRICAL] No measured ES/NQ lag or timing calibration is supplied.\n[HYPOTHESIS] Either instrument might lead. Temporal order alone establishes\nneither causation nor an edge. Episodes may overlap. Even unanimous\nobservations describe only this sample, with no independence, significance\nor out-of-sample claim.\n\n## Interface\n\n[OWNER] Submit only one ```python fenced block defining analyze(data).\nUse integer arithmetic only. Optional imports are collections, itertools,\nfunctools, math and typing. No I/O, environment access or processes.\nEach call is independent, including two calls with fresh copies of the\nsame input in one module. Return a plain dict with exactly three keys\npairs, summary, defects. Use plain JSON lists, strings and integers.\n\n[OWNER] data has decision_time_ns (inclusive integer cutoff), events\n(unordered list), and audit (metadata only). Each event is a dict with\ninteger session, episode, event_time_ns, recv_time_ns, error_ns and\nsymbol (\"ES\" or \"NQ\"). Each represents a preidentified move in a matched\nepisode on a common nanosecond clock. Session IDs are authoritative across\nclock changes. Times and errors are nonnegative. Repeated records for\nthe same (session, episode, symbol) are identical. No corrections or\nother event kinds occur.\n\n[OWNER] Keep only records with BOTH timestamps at or before the cutoff.\nCollapse duplicates. For each (session, episode) with any visible record,\nordered by numeric session then numeric episode ascending, append one\nrow to pairs. A missing side gives [session, episode, [], \"missing\"].\nNever match across keys or infer an unseen key.\n\n[OWNER] Each event time t has independent bounded error e, so the possible\ntime lies in [t-e,t+e] inclusive. For complete pairs compute d = NQ event\ntime minus ES event time and r = sum of errors. Emit\n[session, episode, [d-r,d+r], label] in ns. Label \"ES\" if the lower\nbound is strictly positive, \"NQ\" if the upper bound is strictly negative,\n\"simultaneous\" for [0,0], otherwise \"uncertain\" (including touching zero).\nReceipt time controls availability only.\n\n[OWNER] summary describes all visible keys. In order of precedence use\n\"empty\" for no rows, \"incomplete\" for any missing side, \"unresolved\"\nfor any uncertain interval, \"mixed\" for multiple distinct remaining\nlabels, otherwise the sole label (\"ES\", \"NQ\" or \"simultaneous\").\n\n[OWNER] Independently audit a proposed follow-up outcome study of BOTH\ndirections. audit contains integer flags (1 yes, 0 no) causal (definitions\nfixed before evaluation and only causal inputs), protected (validation\nor holdout accessed), frozen (definitions frozen before such access),\nblock (bootstrap resamples sessions then events within selected sessions),\nbh (Benjamini-Hochberg reported across both directions separately at\neach stop), and loso (list of four signed integers, minimum leave-one-\nsession-out mean excess in thousandths of a tick, ES then NQ at stop 8,\nthen ES then NQ at stop 12, exact on these fixtures).\n\n[OWNER] defects lists ALL applicable strings once in this order, even\nfor empty events. Include \"causal\" if causal=0, \"freeze\" if protected=1\nand frozen=0, \"loso\" if any minimum is <=0, \"block\" if block=0, \"bh\"\nif bh=0. Otherwise return [] for defects. Audit flags describe an\nindependent protocol report and never alter pairs or summary. This\nchecks selected E04 violations only. A clean list grants no F4 pass,\nselection or permission to read protected data.\n",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "causality_probe": true,
+  "execution": "repeat",
+  "invariants": [
+    "causal_visibility",
+    "episode_identity",
+    "signed_lag",
+    "timing_uncertainty",
+    "summary_precedence",
+    "study_audit"
+  ],
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q63/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}
