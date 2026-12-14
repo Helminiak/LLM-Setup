@@ -77,6 +77,50 @@
    "endpoint": "127.0.0.1:19097 (Basalt, GPU0)",
    "status": "NOT MEASURED \u2014 unloaded behind the guard; qualification pending an authorised load window",
    "score": null
+  },
+  {
+   "model": "deepseek-flash-1017",
+   "route": "delegation from the supervisor session (nous provider, no metered API)",
+   "basis": "agentic one-shot: one delegation per task, no grader feedback and no answer-key access, but each child could execute code and self-test locally (5-14 API calls per task). Not the same basis as the single-call local runs.",
+   "score": {
+    "passed": 7,
+    "total": 7
+   },
+   "api_calls": 57,
+   "wall_seconds": 130.6,
+   "integrity": "delegation transcripts contain no read of cases.json, reference.py, grader.py, fixtures/ or mutants/ - the only match is the prohibition text itself",
+   "caveat": "The first grading pass returned artifact failure for all seven because the run instruction said plain code while the harness requires one fenced block. The answers were re-fenced unchanged and then scored 7/7; both states are recorded. This is a scoring-container issue, not a model difference.",
+   "tasks": {
+    "q07": {
+     "verdict": "pass",
+     "assertions": 66
+    },
+    "q08": {
+     "verdict": "pass",
+     "assertions": 36
+    },
+    "q09": {
+     "verdict": "pass",
+     "assertions": 54
+    },
+    "q10": {
+     "verdict": "pass",
+     "assertions": 66
+    },
+    "q11": {
+     "verdict": "pass",
+     "assertions": 26
+    },
+    "q16": {
+     "verdict": "pass",
+     "assertions": 104
+    },
+    "q23": {
+     "verdict": "pass",
+     "assertions": 54
+    }
+   }
   }
- ]
+ ],
+ "at_updated": "2026-12-14T00:33:45-0500"
 }
