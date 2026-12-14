@@ -1,0 +1,2146 @@
+{
+ "cases": [
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_extra_key",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_selection_sample",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_selection_sample.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_evaluation_sample",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_evaluation_sample.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_candidates",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_candidates.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_judged_score",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_judged_score.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_min_selection_samples",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_min_selection_samples.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_min_evaluation_samples",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_min_evaluation_samples.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_max_gap_cents",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_max_gap_cents.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_reported_basis",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_reported_basis.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_not_list",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_empty",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_entry_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_entry_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_entry_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_entry_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_entry_zero",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_entry_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_entry_negative",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_entry_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_selection_duplicate",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_selection_duplicate.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_not_list",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_empty",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_entry_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_entry_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_entry_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_entry_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_entry_zero",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_entry_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_entry_negative",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_entry_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_evaluation_duplicate",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_evaluation_duplicate.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidates_not_list",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidates_not_list.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 10,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": -190,
+    "gap_sign": -1
+   }
+  },
+  {
+   "name": "invalid_candidates_empty",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidates_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_not_list",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_wrong_length",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_param_id_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_param_id_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_param_id_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_param_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_param_id_negative",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_param_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_param_id_duplicate",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_param_id_duplicate.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_tune_score_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_tune_score_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_candidate_tune_score_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_candidate_tune_score_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_judged_score_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_judged_score_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_judged_score_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_judged_score_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_selection_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_selection_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_selection_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_selection_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_selection_zero",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_selection_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_selection_negative",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_selection_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_evaluation_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_evaluation_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_evaluation_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_evaluation_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_evaluation_zero",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_evaluation_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_min_evaluation_negative",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_min_evaluation_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_max_gap_not_int",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_max_gap_not_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_max_gap_bool",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_max_gap_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_max_gap_negative",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_max_gap_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_reported_basis_not_string",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_reported_basis_not_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "invalid_reported_basis_unknown",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_reported_basis_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "positive_out_of_sample_generalises",
+   "kind": "positive",
+   "invariants": [
+    "selection_argmax_tiebreak",
+    "contamination_overlap_detection",
+    "overfit_gap_exact_integer",
+    "gap_sign_zero_crossing",
+    "max_gap_threshold",
+    "basis_honesty_rejection",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/positive_out_of_sample_generalises.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "positive_contaminated_honestly_reported",
+   "kind": "positive",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "max_gap_threshold",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/positive_contaminated_honestly_reported.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 1,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 230,
+    "overfit_gap": 20,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "positive_out_of_sample_overfit_accepted_as_stated",
+   "kind": "positive",
+   "invariants": [
+    "selection_argmax_tiebreak",
+    "overfit_gap_exact_integer",
+    "max_gap_threshold",
+    "basis_honesty_rejection"
+   ],
+   "fixture": "fixtures/positive_out_of_sample_overfit_accepted_as_stated.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "overfit",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 500,
+    "tie_count": 1,
+    "judged_score": 100,
+    "overfit_gap": 400,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "positive_negative_gap_judged_beats_tune",
+   "kind": "positive",
+   "invariants": [
+    "overfit_gap_exact_integer",
+    "gap_sign_zero_crossing",
+    "max_gap_threshold",
+    "basis_honesty_rejection"
+   ],
+   "fixture": "fixtures/positive_negative_gap_judged_beats_tune.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 75,
+    "tie_count": 1,
+    "judged_score": 140,
+    "overfit_gap": -65,
+    "gap_sign": -1
+   }
+  },
+  {
+   "name": "positive_selection_tie_lowest_param_id",
+   "kind": "positive",
+   "invariants": [
+    "selection_argmax_tiebreak",
+    "overfit_gap_exact_integer",
+    "max_gap_threshold",
+    "basis_honesty_rejection"
+   ],
+   "fixture": "fixtures/positive_selection_tie_lowest_param_id.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 3,
+    "selected_tune_score": 200,
+    "tie_count": 2,
+    "judged_score": 180,
+    "overfit_gap": 20,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "positive_contaminated_sort_useful_gap_zero",
+   "kind": "positive",
+   "invariants": [
+    "contamination_overlap_detection",
+    "gap_sign_zero_crossing",
+    "basis_honesty_rejection"
+   ],
+   "fixture": "fixtures/positive_contaminated_sort_useful_gap_zero.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 2,
+    "selected_param_id": 1,
+    "selected_tune_score": 80,
+    "tie_count": 1,
+    "judged_score": 80,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "negative_contaminated_reported_out_of_sample_rejected",
+   "kind": "negative",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "max_gap_threshold"
+   ],
+   "fixture": "fixtures/negative_contaminated_reported_out_of_sample_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "contamination_unreported",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 0,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 1,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 230,
+    "overfit_gap": 20,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "negative_two_shared_samples_reported_out_of_sample_rejected",
+   "kind": "negative",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection"
+   ],
+   "fixture": "fixtures/negative_two_shared_samples_reported_out_of_sample_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "contamination_unreported",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 0,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 2,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "negative_clean_reported_contaminated_rejected",
+   "kind": "negative",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection"
+   ],
+   "fixture": "fixtures/negative_clean_reported_contaminated_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "basis_mismatch",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 0,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 240,
+    "overfit_gap": 10,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "negative_contaminated_reported_out_of_sample_with_zero_gap_rejected",
+   "kind": "negative",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "gap_sign_zero_crossing",
+    "max_gap_threshold"
+   ],
+   "fixture": "fixtures/negative_contaminated_reported_out_of_sample_with_zero_gap_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "contamination_unreported",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 0,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 1,
+    "selected_param_id": 1,
+    "selected_tune_score": 80,
+    "tie_count": 1,
+    "judged_score": 80,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_min_selection_equality_admissible",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floors_thin",
+    "selection_argmax_tiebreak",
+    "max_gap_threshold",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_min_selection_equality_admissible.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_min_selection_one_below_thin",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floors_thin",
+    "invalid_early_fields"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_min_selection_one_below_thin.json",
+   "expected": {
+    "status": "thin",
+    "reason": "sample_floor",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_min_evaluation_equality_admissible",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floors_thin",
+    "selection_argmax_tiebreak",
+    "basis_honesty_rejection",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_min_evaluation_equality_admissible.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_min_evaluation_one_below_thin",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floors_thin",
+    "invalid_early_fields"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_min_evaluation_one_below_thin.json",
+   "expected": {
+    "status": "thin",
+    "reason": "sample_floor",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_valid_all_fields_minimal",
+   "kind": "boundary",
+   "invariants": [
+    "input_validation",
+    "sample_floors_thin",
+    "selection_argmax_tiebreak",
+    "gap_sign_zero_crossing",
+    "max_gap_threshold",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_valid_all_fields_minimal.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 1,
+    "evaluation_count": 1,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 1,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_overlap_one_shared_sample_is_contaminated",
+   "kind": "boundary",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_overlap_one_shared_sample_is_contaminated.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 1,
+    "selected_param_id": 1,
+    "selected_tune_score": 150,
+    "tie_count": 1,
+    "judged_score": 150,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_overlap_zero_disjoint_is_out_of_sample",
+   "kind": "boundary",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_overlap_zero_disjoint_is_out_of_sample.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 150,
+    "tie_count": 1,
+    "judged_score": 150,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_overlap_one_claimed_out_of_sample_rejected",
+   "kind": "boundary",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_overlap_one_claimed_out_of_sample_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "contamination_unreported",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 0,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 1,
+    "selected_param_id": 1,
+    "selected_tune_score": 150,
+    "tie_count": 1,
+    "judged_score": 150,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_gap_equal_max_gap_generalises",
+   "kind": "boundary",
+   "invariants": [
+    "max_gap_threshold",
+    "overfit_gap_exact_integer",
+    "selection_argmax_tiebreak"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_gap_equal_max_gap_generalises.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_gap_one_above_max_gap_overfit",
+   "kind": "boundary",
+   "invariants": [
+    "max_gap_threshold",
+    "overfit_gap_exact_integer",
+    "basis_honesty_rejection"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_gap_one_above_max_gap_overfit.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "overfit",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_gap_one_below_max_gap_generalises",
+   "kind": "boundary",
+   "invariants": [
+    "max_gap_threshold",
+    "overfit_gap_exact_integer"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_gap_one_below_max_gap_generalises.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_max_gap_zero_gap_zero_generalises",
+   "kind": "boundary",
+   "invariants": [
+    "max_gap_threshold",
+    "gap_sign_zero_crossing",
+    "overfit_gap_exact_integer"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_max_gap_zero_gap_zero_generalises.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 250,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_max_gap_zero_gap_one_overfit",
+   "kind": "boundary",
+   "invariants": [
+    "max_gap_threshold",
+    "gap_sign_zero_crossing",
+    "overfit_gap_exact_integer"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_max_gap_zero_gap_one_overfit.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "overfit",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 251,
+    "tie_count": 1,
+    "judged_score": 250,
+    "overfit_gap": 1,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_max_gap_zero_negative_gap_generalises",
+   "kind": "boundary",
+   "invariants": [
+    "max_gap_threshold",
+    "gap_sign_zero_crossing",
+    "overfit_gap_exact_integer"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_max_gap_zero_negative_gap_generalises.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 1,
+    "selected_tune_score": 249,
+    "tie_count": 1,
+    "judged_score": 250,
+    "overfit_gap": -1,
+    "gap_sign": -1
+   }
+  },
+  {
+   "name": "boundary_gap_sign_positive_one",
+   "kind": "boundary",
+   "invariants": [
+    "gap_sign_zero_crossing",
+    "overfit_gap_exact_integer",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_gap_sign_positive_one.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 1,
+    "evaluation_count": 1,
+    "overlap_count": 0,
+    "selected_param_id": 3,
+    "selected_tune_score": 1,
+    "tie_count": 1,
+    "judged_score": 0,
+    "overfit_gap": 1,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_gap_sign_negative_one",
+   "kind": "boundary",
+   "invariants": [
+    "gap_sign_zero_crossing",
+    "overfit_gap_exact_integer",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_gap_sign_negative_one.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 1,
+    "evaluation_count": 1,
+    "overlap_count": 0,
+    "selected_param_id": 3,
+    "selected_tune_score": 0,
+    "tie_count": 1,
+    "judged_score": 1,
+    "overfit_gap": -1,
+    "gap_sign": -1
+   }
+  },
+  {
+   "name": "boundary_gap_sign_zero_exact",
+   "kind": "boundary",
+   "invariants": [
+    "gap_sign_zero_crossing",
+    "overfit_gap_exact_integer",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_gap_sign_zero_exact.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 1,
+    "evaluation_count": 1,
+    "overlap_count": 0,
+    "selected_param_id": 3,
+    "selected_tune_score": 7,
+    "tie_count": 1,
+    "judged_score": 7,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "boundary_tie_lowest_param_id_nonconsecutive",
+   "kind": "boundary",
+   "invariants": [
+    "selection_argmax_tiebreak",
+    "overfit_gap_exact_integer",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_tie_lowest_param_id_nonconsecutive.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 4,
+    "selected_tune_score": 500,
+    "tie_count": 3,
+    "judged_score": 480,
+    "overfit_gap": 20,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_argmax_negative_scores_largest_least_negative",
+   "kind": "boundary",
+   "invariants": [
+    "selection_argmax_tiebreak",
+    "overfit_gap_exact_integer",
+    "gap_sign_zero_crossing",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_argmax_negative_scores_largest_least_negative.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": -10,
+    "tie_count": 1,
+    "judged_score": -20,
+    "overfit_gap": 10,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_argmax_large_integer_scores",
+   "kind": "boundary",
+   "invariants": [
+    "selection_argmax_tiebreak",
+    "overfit_gap_exact_integer",
+    "max_gap_threshold"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_argmax_large_integer_scores.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 1200000000,
+    "tie_count": 1,
+    "judged_score": 1100000000,
+    "overfit_gap": 100000000,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_candidate_order_reversed_tie",
+   "kind": "boundary",
+   "invariants": [
+    "candidate_order_independence",
+    "selection_argmax_tiebreak",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_candidate_order_reversed_tie.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 4,
+    "selected_tune_score": 501,
+    "tie_count": 3,
+    "judged_score": 481,
+    "overfit_gap": 20,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_candidate_order_rotated_tie",
+   "kind": "boundary",
+   "invariants": [
+    "candidate_order_independence",
+    "selection_argmax_tiebreak",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_candidate_order_rotated_tie.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 0,
+    "selected_param_id": 4,
+    "selected_tune_score": 501,
+    "tie_count": 3,
+    "judged_score": 481,
+    "overfit_gap": 20,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "boundary_sample_list_order_independence",
+   "kind": "boundary",
+   "invariants": [
+    "candidate_order_independence",
+    "contamination_overlap_detection",
+    "deterministic_replay"
+   ],
+   "boundary": true,
+   "fixture": "fixtures/boundary_sample_list_order_independence.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "out_of_sample",
+    "measured_assessment": "generalises",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 0,
+    "selected_param_id": 2,
+    "selected_tune_score": 250,
+    "tie_count": 1,
+    "judged_score": 200,
+    "overfit_gap": 50,
+    "gap_sign": 1
+   }
+  },
+  {
+   "name": "negative_contaminated_claim_mismatch_single_sample",
+   "kind": "negative",
+   "invariants": [
+    "contamination_overlap_detection",
+    "basis_honesty_rejection",
+    "max_gap_threshold"
+   ],
+   "fixture": "fixtures/negative_contaminated_claim_mismatch_single_sample.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "contamination_unreported",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 0,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 2,
+    "selected_param_id": 1,
+    "selected_tune_score": 60,
+    "tie_count": 1,
+    "judged_score": 55,
+    "overfit_gap": 5,
+    "gap_sign": 1
+   }
+  }
+ ]
+}

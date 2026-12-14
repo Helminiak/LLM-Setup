@@ -1,0 +1,1989 @@
+{
+ "cases": [
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_authority",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_authority.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_authoritative_position",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_authoritative_position.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_orders_in_flight",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_orders_in_flight.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_observations",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_observations.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_min_selected",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_min_selected.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_min_exercised",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_min_exercised.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_trigger_magnitude",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_trigger_magnitude.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_decision_cents",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_decision_cents.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_current_signal",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_missing_key_current_signal.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_extra_key",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_authority_nonstring",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_authority_nonstring.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_authority_unknown_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_authority_unknown_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_authoritative_position_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_authoritative_position_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_authoritative_position_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_authoritative_position_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_orders_in_flight_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_orders_in_flight_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_orders_in_flight_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_orders_in_flight_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_orders_in_flight_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_orders_in_flight_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_selected_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_selected_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_selected_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_selected_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_selected_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_selected_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_selected_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_selected_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_exercised_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_exercised_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_exercised_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_exercised_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_exercised_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_exercised_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_min_exercised_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_exercised_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_trigger_magnitude_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_trigger_magnitude_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_trigger_magnitude_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_trigger_magnitude_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_trigger_magnitude_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_trigger_magnitude_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_decision_cents_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_decision_cents_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_decision_cents_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_decision_cents_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_decision_cents_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_decision_cents_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_current_signal_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_current_signal_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_current_signal_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_current_signal_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_observations_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observations_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_observations_empty",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observations_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_row_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_row_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_row_wrong_length_short",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_row_wrong_length_short.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_row_wrong_length_long",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_row_wrong_length_long.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_duplicate",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_duplicate.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_signal_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_signal_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_signal_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_signal_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_outcome_cents_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_outcome_cents_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_outcome_cents_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_outcome_cents_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_selected_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_selected_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_selected_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_selected_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_selected_out_of_range",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_selected_out_of_range.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_selected_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_selected_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_outcome_conditioned_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_outcome_conditioned_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_outcome_conditioned_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_outcome_conditioned_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_outcome_conditioned_out_of_range",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_outcome_conditioned_out_of_range.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "invalid_outcome_conditioned_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_outcome_conditioned_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "positive_long_trade_above_threshold",
+   "kind": "positive",
+   "invariants": [
+    "abstention_distinct_from_no_trade",
+    "threshold_sign_and_equality",
+    "authoritative_state_gate",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/positive_long_trade_above_threshold.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 130,
+    "short_edge_cents": 40,
+    "edge_cents": 90,
+    "decision_cents": 50,
+    "recommended_position": 3
+   }
+  },
+  {
+   "name": "positive_short_trade_above_threshold",
+   "kind": "positive",
+   "invariants": [
+    "abstention_distinct_from_no_trade",
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/positive_short_trade_above_threshold.json",
+   "expected": {
+    "status": "trade_short",
+    "reason": "edge_above_threshold",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 20,
+    "short_edge_cents": 100,
+    "edge_cents": -80,
+    "decision_cents": 50,
+    "recommended_position": -3
+   }
+  },
+  {
+   "name": "positive_no_trade_signal_zero",
+   "kind": "positive",
+   "invariants": [
+    "abstention_distinct_from_no_trade",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/positive_no_trade_signal_zero.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "signal_zero",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 130,
+    "short_edge_cents": 40,
+    "edge_cents": 90,
+    "decision_cents": 50,
+    "recommended_position": 4
+   }
+  },
+  {
+   "name": "positive_no_trade_threshold_not_met_long",
+   "kind": "positive",
+   "invariants": [
+    "abstention_distinct_from_no_trade",
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/positive_no_trade_threshold_not_met_long.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_not_met",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 30,
+    "short_edge_cents": 20,
+    "edge_cents": 10,
+    "decision_cents": 50,
+    "recommended_position": 1
+   }
+  },
+  {
+   "name": "negative_authority_unknown_abstains",
+   "kind": "negative",
+   "invariants": [
+    "authoritative_state_gate",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_authority_unknown_abstains.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "authoritative_state_unknown",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_orders_in_flight_abstains",
+   "kind": "negative",
+   "invariants": [
+    "authoritative_state_gate",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_orders_in_flight_abstains.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "authoritative_state_unknown",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_selection_contaminated_abstains",
+   "kind": "negative",
+   "invariants": [
+    "selection_contamination",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_selection_contaminated_abstains.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "selection_contaminated",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_selected_floor_below_abstains",
+   "kind": "negative",
+   "invariants": [
+    "selection_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_selected_floor_below_abstains.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "insufficient_selection",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_rule_unexercised_trigger_too_high",
+   "kind": "negative",
+   "invariants": [
+    "rule_exercise_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_rule_unexercised_trigger_too_high.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "rule_unexercised",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_rule_unexercised_zero_signals",
+   "kind": "negative",
+   "invariants": [
+    "rule_exercise_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_rule_unexercised_zero_signals.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "rule_unexercised",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_rule_unexercised_below_min_exercised",
+   "kind": "negative",
+   "invariants": [
+    "rule_exercise_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/negative_rule_unexercised_below_min_exercised.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "rule_unexercised",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "negative_short_threshold_not_met",
+   "kind": "negative",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/negative_short_threshold_not_met.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_not_met",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 30,
+    "short_edge_cents": 90,
+    "edge_cents": -60,
+    "decision_cents": 100,
+    "recommended_position": -2
+   }
+  },
+  {
+   "name": "boundary_authority_known_zero_orders_allows_decision",
+   "kind": "boundary",
+   "invariants": [
+    "authoritative_state_gate",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_authority_known_zero_orders_allows_decision.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 130,
+    "short_edge_cents": 40,
+    "edge_cents": 90,
+    "decision_cents": 50,
+    "recommended_position": 4
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_authority_known_orders_one_abstains",
+   "kind": "boundary",
+   "invariants": [
+    "authoritative_state_gate",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_authority_known_orders_one_abstains.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "authoritative_state_unknown",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_selected_floor_equality_admissible",
+   "kind": "boundary",
+   "invariants": [
+    "selection_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_selected_floor_equality_admissible.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 2,
+    "long_edge_cents": 100,
+    "short_edge_cents": 40,
+    "edge_cents": 60,
+    "decision_cents": 50,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_selected_floor_one_below_abstain",
+   "kind": "boundary",
+   "invariants": [
+    "selection_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_selected_floor_one_below_abstain.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "insufficient_selection",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exercised_floor_equality_admissible",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_exercised_floor_equality_admissible.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 100,
+    "short_edge_cents": 0,
+    "edge_cents": 100,
+    "decision_cents": 50,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exercised_floor_one_below_abstain",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_exercised_floor_one_below_abstain.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "rule_unexercised",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_trigger_magnitude_equality_fires",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_trigger_magnitude_equality_fires.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 100,
+    "short_edge_cents": 0,
+    "edge_cents": 100,
+    "decision_cents": 50,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_trigger_magnitude_below_not_fired",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_trigger_magnitude_below_not_fired.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "rule_unexercised",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_trigger_magnitude_above_fires",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_trigger_magnitude_above_fires.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 100,
+    "short_edge_cents": 0,
+    "edge_cents": 100,
+    "decision_cents": 50,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_negative_signal_trigger_equality_fires",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_negative_signal_trigger_equality_fires.json",
+   "expected": {
+    "status": "trade_short",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 0,
+    "short_edge_cents": 100,
+    "edge_cents": -100,
+    "decision_cents": 50,
+    "recommended_position": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_long_below_by_one_no_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_decision_long_below_by_one_no_trade.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_not_met",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 49,
+    "short_edge_cents": 0,
+    "edge_cents": 49,
+    "decision_cents": 50,
+    "recommended_position": 5
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_long_equality_no_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_decision_long_equality_no_trade.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_equality",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 50,
+    "short_edge_cents": 0,
+    "edge_cents": 50,
+    "decision_cents": 50,
+    "recommended_position": 5
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_long_above_by_one_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_decision_long_above_by_one_trade.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 51,
+    "short_edge_cents": 0,
+    "edge_cents": 51,
+    "decision_cents": 50,
+    "recommended_position": 6
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_short_equality_no_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_decision_short_equality_no_trade.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_equality",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 0,
+    "short_edge_cents": 50,
+    "edge_cents": -50,
+    "decision_cents": 50,
+    "recommended_position": -5
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_short_not_met_by_one_no_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_decision_short_not_met_by_one_no_trade.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_not_met",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 0,
+    "short_edge_cents": 49,
+    "edge_cents": -49,
+    "decision_cents": 50,
+    "recommended_position": -5
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_short_above_by_one_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_decision_short_above_by_one_trade.json",
+   "expected": {
+    "status": "trade_short",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 0,
+    "short_edge_cents": 51,
+    "edge_cents": -51,
+    "decision_cents": 50,
+    "recommended_position": -6
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_zero_threshold_zero_edge_no_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_decision_zero_threshold_zero_edge_no_trade.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_equality",
+    "selected_count": 2,
+    "exercised_count": 2,
+    "long_edge_cents": 5,
+    "short_edge_cents": 5,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_decision_zero_threshold_positive_edge_trade",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_decision_zero_threshold_positive_edge_trade.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 2,
+    "long_edge_cents": 5,
+    "short_edge_cents": 0,
+    "edge_cents": 5,
+    "decision_cents": 0,
+    "recommended_position": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_edge_zero_sign_zero_crossing",
+   "kind": "boundary",
+   "invariants": [
+    "edge_accounting",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_edge_zero_sign_zero_crossing.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_equality",
+    "selected_count": 2,
+    "exercised_count": 2,
+    "long_edge_cents": 7,
+    "short_edge_cents": 7,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_edge_negative_cross_zero_short",
+   "kind": "boundary",
+   "invariants": [
+    "edge_accounting",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_edge_negative_cross_zero_short.json",
+   "expected": {
+    "status": "trade_short",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 2,
+    "long_edge_cents": 20,
+    "short_edge_cents": 35,
+    "edge_cents": -15,
+    "decision_cents": 10,
+    "recommended_position": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_unselected_contaminated_row_does_not_contaminate",
+   "kind": "boundary",
+   "invariants": [
+    "selection_contamination",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_unselected_contaminated_row_does_not_contaminate.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 2,
+    "long_edge_cents": 100,
+    "short_edge_cents": 40,
+    "edge_cents": 60,
+    "decision_cents": 50,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_selected_contamination_with_unselected_clean_abstains",
+   "kind": "boundary",
+   "invariants": [
+    "selection_contamination",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_selected_contamination_with_unselected_clean_abstains.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "selection_contaminated",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_output_independent_of_observation_order",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay",
+    "edge_accounting",
+    "abstention_distinct_from_no_trade"
+   ],
+   "fixture": "fixtures/boundary_output_independent_of_observation_order.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 130,
+    "short_edge_cents": 40,
+    "edge_cents": 90,
+    "decision_cents": 50,
+    "recommended_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_short_output_independent_of_observation_order",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay",
+    "edge_accounting",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_short_output_independent_of_observation_order.json",
+   "expected": {
+    "status": "trade_short",
+    "reason": "edge_above_threshold",
+    "selected_count": 3,
+    "exercised_count": 3,
+    "long_edge_cents": 20,
+    "short_edge_cents": 100,
+    "edge_cents": -80,
+    "decision_cents": 50,
+    "recommended_position": -3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_invalid_precedes_abstain",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_inputs",
+    "authoritative_state_gate"
+   ],
+   "fixture": "fixtures/boundary_invalid_precedes_abstain.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid_input",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_authority_unknown_precedes_contamination",
+   "kind": "boundary",
+   "invariants": [
+    "authoritative_state_gate",
+    "selection_contamination"
+   ],
+   "fixture": "fixtures/boundary_authority_unknown_precedes_contamination.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "authoritative_state_unknown",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_contamination_precedes_selection_floor",
+   "kind": "boundary",
+   "invariants": [
+    "selection_contamination",
+    "selection_floor"
+   ],
+   "fixture": "fixtures/boundary_contamination_precedes_selection_floor.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "selection_contaminated",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_selection_floor_precedes_exercise_floor",
+   "kind": "boundary",
+   "invariants": [
+    "selection_floor",
+    "rule_exercise_floor"
+   ],
+   "fixture": "fixtures/boundary_selection_floor_precedes_exercise_floor.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "insufficient_selection",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_large_integer_cents_exact",
+   "kind": "boundary",
+   "invariants": [
+    "edge_accounting",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_large_integer_cents_exact.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 9007199254740993,
+    "short_edge_cents": 0,
+    "edge_cents": 9007199254740993,
+    "decision_cents": 1,
+    "recommended_position": 5
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_position_negative_short_trade_decrements",
+   "kind": "boundary",
+   "invariants": [
+    "abstention_distinct_from_no_trade",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_position_negative_short_trade_decrements.json",
+   "expected": {
+    "status": "trade_short",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 0,
+    "short_edge_cents": 100,
+    "edge_cents": -100,
+    "decision_cents": 50,
+    "recommended_position": -3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_position_zero_long_trade",
+   "kind": "boundary",
+   "invariants": [
+    "abstention_distinct_from_no_trade",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/boundary_position_zero_long_trade.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 100,
+    "short_edge_cents": 0,
+    "edge_cents": 100,
+    "decision_cents": 50,
+    "recommended_position": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_trigger_zero_positive_signal_fires",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_trigger_zero_positive_signal_fires.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 1,
+    "exercised_count": 1,
+    "long_edge_cents": 70,
+    "short_edge_cents": 0,
+    "edge_cents": 70,
+    "decision_cents": 50,
+    "recommended_position": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_trigger_zero_zero_signal_not_exercised",
+   "kind": "boundary",
+   "invariants": [
+    "rule_exercise_floor",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_trigger_zero_zero_signal_not_exercised.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "rule_unexercised",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   },
+   "boundary": true
+  }
+ ]
+}

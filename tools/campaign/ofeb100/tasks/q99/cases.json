@@ -1,0 +1,1795 @@
+{
+ "cases": [
+  {
+   "name": "positive_bounded_supported_above",
+   "kind": "positive",
+   "invariants": [
+    "net_aggregation",
+    "sign_and_zero_crossing",
+    "threshold_sign_and_equality",
+    "claim_audit_binding",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/positive_bounded_supported_above.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 3,
+    "fold_count": 2,
+    "net_sum": 1850,
+    "net_sign": 1,
+    "margin_cents": 350,
+    "net_mean_num": 1850,
+    "net_mean_den": 3,
+    "supported_count": 3,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "positive_bounded_negative_result_supported",
+   "kind": "positive",
+   "invariants": [
+    "net_aggregation",
+    "sign_and_zero_crossing",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/positive_bounded_negative_result_supported.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": -400,
+    "net_sign": -1,
+    "margin_cents": -600,
+    "net_mean_num": -200,
+    "net_mean_den": 1,
+    "supported_count": 3,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_margin_equality_zero",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_margin_equality_zero.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 1,
+    "net_sum": 400,
+    "net_sign": 1,
+    "margin_cents": 0,
+    "net_mean_num": 200,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_margin_positive_one_unit",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_margin_positive_one_unit.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 1,
+    "net_sum": 401,
+    "net_sign": 1,
+    "margin_cents": 1,
+    "net_mean_num": 401,
+    "net_mean_den": 2,
+    "supported_count": 1,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_margin_negative_one_unit",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_margin_negative_one_unit.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 1,
+    "net_sum": 399,
+    "net_sign": 1,
+    "margin_cents": -1,
+    "net_mean_num": 399,
+    "net_mean_den": 2,
+    "supported_count": 1,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_margin_equality_above_claim_rejected",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_margin_equality_above_claim_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 1,
+    "net_sum": 400,
+    "net_sign": 1,
+    "margin_cents": 0,
+    "net_mean_num": 200,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_margin_equality_below_claim_rejected",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_margin_equality_below_claim_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 1,
+    "net_sum": 450,
+    "net_sign": 1,
+    "margin_cents": 0,
+    "net_mean_num": 225,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_threshold_zero_valid",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "claim_audit_binding",
+    "net_aggregation"
+   ],
+   "fixture": "fixtures/boundary_threshold_zero_valid.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 600,
+    "net_sign": 1,
+    "margin_cents": 600,
+    "net_mean_num": 300,
+    "net_mean_den": 1,
+    "supported_count": 1,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_net_sign_zero",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_net_sign_zero.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 1,
+    "supported_count": 3,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_net_sign_zero_claim_false_on_negative",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_net_sign_zero_claim_false_on_negative.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": -500,
+    "net_sign": -1,
+    "margin_cents": -500,
+    "net_mean_num": -250,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_net_sign_zero_claim_false_on_positive",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_net_sign_zero_claim_false_on_positive.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 400,
+    "net_sign": 1,
+    "margin_cents": 400,
+    "net_mean_num": 200,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_sample_floor_observations_equal",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "claim_audit_binding",
+    "net_aggregation"
+   ],
+   "fixture": "fixtures/boundary_sample_floor_observations_equal.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 1400,
+    "net_sign": 1,
+    "margin_cents": 1200,
+    "net_mean_num": 700,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_sample_floor_folds_equal",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "claim_audit_binding",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_sample_floor_folds_equal.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 1,
+    "net_sum": 1200,
+    "net_sign": 1,
+    "margin_cents": 1000,
+    "net_mean_num": 600,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_observations_below",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor"
+   ],
+   "fixture": "fixtures/boundary_insufficient_observations_below.json",
+   "expected": {
+    "status": "insufficient",
+    "reason": "sample_floor",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_folds_below",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor"
+   ],
+   "fixture": "fixtures/boundary_insufficient_folds_below.json",
+   "expected": {
+    "status": "insufficient",
+    "reason": "sample_floor",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_precedes_overclaim",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_insufficient_precedes_overclaim.json",
+   "expected": {
+    "status": "insufficient",
+    "reason": "sample_floor",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_precedes_insufficient",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_inputs",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/boundary_invalid_precedes_insufficient.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_large_integers_exact",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_large_integers_exact.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 1000000000000000000000000000001,
+    "net_sign": 1,
+    "margin_cents": 1,
+    "net_mean_num": 1000000000000000000000000000001,
+    "net_mean_den": 2,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_net_mean_reduced",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "sign_and_zero_crossing",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_net_mean_reduced.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 4,
+    "fold_count": 4,
+    "net_sum": 900,
+    "net_sign": 1,
+    "margin_cents": 500,
+    "net_mean_num": 225,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_net_mean_zero_denominator_one",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "net_aggregation"
+   ],
+   "fixture": "fixtures/boundary_net_mean_zero_denominator_one.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 3,
+    "fold_count": 3,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_zero_cost_boundary_allowed",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_zero_cost_boundary_allowed.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 10,
+    "net_sign": 1,
+    "margin_cents": 0,
+    "net_mean_num": 5,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_order_independence_replay",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay",
+    "net_aggregation",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_order_independence_replay.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 3,
+    "fold_count": 2,
+    "net_sum": 1550,
+    "net_sign": 1,
+    "margin_cents": 950,
+    "net_mean_num": 1550,
+    "net_mean_den": 3,
+    "supported_count": 3,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "boundary_overclaim_precedes_unsupported",
+   "kind": "boundary",
+   "invariants": [
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/boundary_overclaim_precedes_unsupported.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "overclaim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 1300,
+    "net_sign": 1,
+    "margin_cents": 1100,
+    "net_mean_num": 650,
+    "net_mean_den": 1,
+    "supported_count": 1,
+    "unsupported_count": 1,
+    "overclaim_count": 1
+   }
+  },
+  {
+   "name": "negative_overclaim_profitable_rejected",
+   "kind": "negative",
+   "invariants": [
+    "claim_audit_binding",
+    "sign_and_zero_crossing",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/negative_overclaim_profitable_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "overclaim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 29800,
+    "net_sign": 1,
+    "margin_cents": 29600,
+    "net_mean_num": 14900,
+    "net_mean_den": 1,
+    "supported_count": 2,
+    "unsupported_count": 0,
+    "overclaim_count": 1
+   }
+  },
+  {
+   "name": "negative_overclaim_live_trading_ready_rejected",
+   "kind": "negative",
+   "invariants": [
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_overclaim_live_trading_ready_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "overclaim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 8900,
+    "net_sign": 1,
+    "margin_cents": 8800,
+    "net_mean_num": 4450,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 1
+   }
+  },
+  {
+   "name": "negative_overclaim_production_superiority_rejected",
+   "kind": "negative",
+   "invariants": [
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_overclaim_production_superiority_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "overclaim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 169800,
+    "net_sign": 1,
+    "margin_cents": 169600,
+    "net_mean_num": 84900,
+    "net_mean_den": 1,
+    "supported_count": 1,
+    "unsupported_count": 0,
+    "overclaim_count": 1
+   }
+  },
+  {
+   "name": "negative_overclaim_on_negative_result_rejected",
+   "kind": "negative",
+   "invariants": [
+    "claim_audit_binding",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/negative_overclaim_on_negative_result_rejected.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "overclaim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": -1000,
+    "net_sign": -1,
+    "margin_cents": -1000,
+    "net_mean_num": -500,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 1
+   }
+  },
+  {
+   "name": "negative_unsupported_above_when_below",
+   "kind": "negative",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_unsupported_above_when_below.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": -200,
+    "net_sign": -1,
+    "margin_cents": -300,
+    "net_mean_num": -100,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "negative_unsupported_sign_negative_when_positive",
+   "kind": "negative",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_unsupported_sign_negative_when_positive.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 1000,
+    "net_sign": 1,
+    "margin_cents": 800,
+    "net_mean_num": 500,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "negative_unsupported_at_threshold_when_above",
+   "kind": "negative",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_unsupported_at_threshold_when_above.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 901,
+    "net_sign": 1,
+    "margin_cents": 501,
+    "net_mean_num": 901,
+    "net_mean_den": 2,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "negative_mixed_counts_overclaim_reason",
+   "kind": "negative",
+   "invariants": [
+    "claim_audit_binding",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/negative_mixed_counts_overclaim_reason.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "overclaim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 1300,
+    "net_sign": 1,
+    "margin_cents": 1100,
+    "net_mean_num": 650,
+    "net_mean_den": 1,
+    "supported_count": 1,
+    "unsupported_count": 1,
+    "overclaim_count": 1
+   }
+  },
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_observations_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observations_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_observations_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_observations_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_folds_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_folds_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_threshold_cents_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_threshold_cents_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claims_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claims_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_packet_extra_key",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_packet_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_observations_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observations_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_observations_empty",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observations_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_observation_row_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observation_row_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_observation_row_wrong_length",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_observation_row_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_duplicate",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_obs_id_duplicate.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_fold_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_fold_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_fold_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_fold_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_fold_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_fold_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_fold_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_fold_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_gross_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_gross_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_gross_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_gross_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_cost_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_cost_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_cost_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_cost_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_cost_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_cost_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_observations_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_observations_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_observations_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_observations_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_observations_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_observations_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_observations_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_observations_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_folds_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_folds_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_folds_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_folds_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_folds_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_folds_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_min_folds_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_min_folds_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_threshold_cents_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_threshold_cents_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_threshold_cents_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_threshold_cents_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_threshold_cents_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_threshold_cents_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claims_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claims_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claims_empty",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claims_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_row_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_row_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_row_wrong_length",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_row_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_id_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_id_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_id_non_int",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_id_non_int.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_id_duplicate",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_id_duplicate.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_kind_non_str",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_kind_non_str.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_claim_kind_unknown",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_claim_kind_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  }
+ ]
+}

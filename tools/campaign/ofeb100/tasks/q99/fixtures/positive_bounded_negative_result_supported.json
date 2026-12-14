@@ -1,0 +1,33 @@
+{
+  "observations": [
+    [
+      0,
+      1,
+      -200,
+      50
+    ],
+    [
+      1,
+      2,
+      -100,
+      50
+    ]
+  ],
+  "min_observations": 2,
+  "min_folds": 2,
+  "threshold_cents": 100,
+  "claims": [
+    [
+      0,
+      "net_sign_negative"
+    ],
+    [
+      1,
+      "net_below_threshold"
+    ],
+    [
+      2,
+      "sample_floor_met"
+    ]
+  ]
+}
