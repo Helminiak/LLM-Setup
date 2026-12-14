@@ -1,0 +1,1222 @@
+{
+ "cases": [
+  {
+   "name": "positive_conforming_four_clause_definition",
+   "kind": "positive",
+   "invariants": [
+    "sign_and_leg_economics",
+    "test_report_verification",
+    "exhaustive_domain_counts",
+    "deterministic_repeatable"
+   ],
+   "fixture": "fixtures/positive_conforming_four_clause_definition.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "positive_conforming_single_clause_nested",
+   "kind": "positive",
+   "invariants": [
+    "expression_evaluation",
+    "sign_and_leg_economics"
+   ],
+   "fixture": "fixtures/positive_conforming_single_clause_nested.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -4
+    ]
+   }
+  },
+  {
+   "name": "positive_conforming_neg_node",
+   "kind": "positive",
+   "invariants": [
+    "expression_evaluation",
+    "guard_and_clause_order",
+    "sign_and_leg_economics"
+   ],
+   "fixture": "fixtures/positive_conforming_neg_node.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -2
+    ]
+   }
+  },
+  {
+   "name": "boundary_domain_single_point_zero_all_tested",
+   "kind": "boundary",
+   "invariants": [
+    "exhaustive_domain_counts",
+    "sign_and_leg_economics",
+    "deterministic_repeatable"
+   ],
+   "fixture": "fixtures/boundary_domain_single_point_zero_all_tested.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_domain_bounds_at_limit",
+   "kind": "boundary",
+   "invariants": [
+    "exhaustive_domain_counts",
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/boundary_domain_bounds_at_limit.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -10000
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_guard_uses_all_six_operators",
+   "kind": "boundary",
+   "invariants": [
+    "guard_and_clause_order",
+    "expression_evaluation"
+   ],
+   "fixture": "fixtures/boundary_guard_uses_all_six_operators.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_defective_leg_rate_confusion",
+   "kind": "negative",
+   "invariants": [
+    "defect_classification",
+    "witness_minimal_lex",
+    "sign_and_leg_economics",
+    "test_report_verification"
+   ],
+   "fixture": "fixtures/negative_defective_leg_rate_confusion.json",
+   "expected": {
+    "status": "defective",
+    "defect": "leg_rate_confusion",
+    "witness": [
+     1,
+     0,
+     -8
+    ],
+    "witness_clause": 3,
+    "observed": -10000,
+    "expected": -2000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 32,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_sign_inversion_buy",
+   "kind": "negative",
+   "invariants": [
+    "defect_classification",
+    "sign_and_leg_economics"
+   ],
+   "fixture": "fixtures/negative_defective_sign_inversion_buy.json",
+   "expected": {
+    "status": "defective",
+    "defect": "sign_inversion",
+    "witness": [
+     0,
+     0,
+     -8
+    ],
+    "witness_clause": 1,
+    "observed": 10000,
+    "expected": -10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 16,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_sign_ignored_sell",
+   "kind": "negative",
+   "invariants": [
+    "defect_classification",
+    "sign_and_leg_economics"
+   ],
+   "fixture": "fixtures/negative_defective_sign_ignored_sell.json",
+   "expected": {
+    "status": "defective",
+    "defect": "sign_ignored",
+    "witness": [
+     0,
+     1,
+     -8
+    ],
+    "witness_clause": 2,
+    "observed": -10000,
+    "expected": 10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 16,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_other_value_constant_offset",
+   "kind": "negative",
+   "invariants": [
+    "defect_classification",
+    "expression_evaluation"
+   ],
+   "fixture": "fixtures/negative_defective_other_value_constant_offset.json",
+   "expected": {
+    "status": "defective",
+    "defect": "other_value",
+    "witness": [
+     1,
+     0,
+     -8
+    ],
+    "witness_clause": 3,
+    "observed": -1995,
+    "expected": -2000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 17,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_no_output_for_leg_side",
+   "kind": "negative",
+   "invariants": [
+    "no_output_handling",
+    "witness_minimal_lex"
+   ],
+   "fixture": "fixtures/negative_defective_no_output_for_leg_side.json",
+   "expected": {
+    "status": "defective",
+    "defect": "no_output",
+    "witness": [
+     1,
+     1,
+     -8
+    ],
+    "witness_clause": 0,
+    "observed": "no_output",
+    "expected": 2000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 17,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_first_matching_clause_wins",
+   "kind": "negative",
+   "invariants": [
+    "guard_and_clause_order",
+    "witness_minimal_lex",
+    "defect_classification"
+   ],
+   "fixture": "fixtures/negative_defective_first_matching_clause_wins.json",
+   "expected": {
+    "status": "defective",
+    "defect": "leg_rate_confusion",
+    "witness": [
+     0,
+     0,
+     -8
+    ],
+    "witness_clause": 9,
+    "observed": -2000,
+    "expected": -10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 24,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_zero_tick_constant",
+   "kind": "boundary",
+   "invariants": [
+    "defect_classification",
+    "sign_and_leg_economics",
+    "expression_evaluation"
+   ],
+   "fixture": "fixtures/negative_defective_zero_tick_constant.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_defect_only_at_upper_domain_bound",
+   "kind": "boundary",
+   "invariants": [
+    "guard_and_clause_order",
+    "witness_minimal_lex",
+    "exhaustive_domain_counts"
+   ],
+   "fixture": "fixtures/boundary_defect_only_at_upper_domain_bound.json",
+   "expected": {
+    "status": "defective",
+    "defect": "other_value",
+    "witness": [
+     0,
+     0,
+     8
+    ],
+    "witness_clause": 2,
+    "observed": 9600,
+    "expected": 10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 4,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_defect_only_at_lower_domain_bound",
+   "kind": "boundary",
+   "invariants": [
+    "guard_and_clause_order",
+    "witness_minimal_lex"
+   ],
+   "fixture": "fixtures/boundary_defect_only_at_lower_domain_bound.json",
+   "expected": {
+    "status": "defective",
+    "defect": "other_value",
+    "witness": [
+     0,
+     0,
+     -8
+    ],
+    "witness_clause": 2,
+    "observed": 0,
+    "expected": -10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 4,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_witness_minimal_across_zero",
+   "kind": "boundary",
+   "invariants": [
+    "witness_minimal_lex",
+    "sign_and_leg_economics"
+   ],
+   "fixture": "fixtures/boundary_witness_minimal_across_zero.json",
+   "expected": {
+    "status": "defective",
+    "defect": "sign_inversion",
+    "witness": [
+     0,
+     0,
+     -8
+    ],
+    "witness_clause": 1,
+    "observed": 10000,
+    "expected": -10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 8,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_witness_clause_is_first_match_not_min_id",
+   "kind": "boundary",
+   "invariants": [
+    "guard_and_clause_order",
+    "witness_minimal_lex",
+    "defect_classification"
+   ],
+   "fixture": "fixtures/boundary_witness_clause_is_first_match_not_min_id.json",
+   "expected": {
+    "status": "defective",
+    "defect": "other_value",
+    "witness": [
+     0,
+     0,
+     -8
+    ],
+    "witness_clause": 7,
+    "observed": -9600,
+    "expected": -10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 16,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_tests_bless_defect",
+   "kind": "negative",
+   "invariants": [
+    "test_report_verification",
+    "exhaustive_domain_counts"
+   ],
+   "fixture": "fixtures/negative_tests_bless_defect.json",
+   "expected": {
+    "status": "defective",
+    "defect": "leg_rate_confusion",
+    "witness": [
+     1,
+     0,
+     -8
+    ],
+    "witness_clause": 3,
+    "observed": -10000,
+    "expected": -2000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 2,
+    "violating_inputs": 32,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_report_inconsistent_claim",
+   "kind": "negative",
+   "invariants": [
+    "test_report_verification"
+   ],
+   "fixture": "fixtures/negative_report_inconsistent_claim.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     1,
+     1,
+     2
+    ],
+    "witness_clause": 4,
+    "observed": -500,
+    "expected": -500,
+    "inconsistent_tests": [
+     2
+    ],
+    "tests_blessing_defect": 1,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_report_inconsistent_no_output_claim",
+   "kind": "negative",
+   "invariants": [
+    "test_report_verification",
+    "no_output_handling"
+   ],
+   "fixture": "fixtures/negative_report_inconsistent_no_output_claim.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     0,
+     0,
+     1
+    ],
+    "witness_clause": 1,
+    "observed": 1250,
+    "expected": 1250,
+    "inconsistent_tests": [
+     3
+    ],
+    "tests_blessing_defect": 1,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_no_output_report_consistent",
+   "kind": "negative",
+   "invariants": [
+    "no_output_handling",
+    "test_report_verification"
+   ],
+   "fixture": "fixtures/negative_defective_no_output_report_consistent.json",
+   "expected": {
+    "status": "defective",
+    "defect": "no_output",
+    "witness": [
+     1,
+     1,
+     -8
+    ],
+    "witness_clause": 0,
+    "observed": "no_output",
+    "expected": 2000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 1,
+    "violating_inputs": 17,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "boundary_report_inconsistent_precedes_defect",
+   "kind": "boundary",
+   "invariants": [
+    "test_report_verification",
+    "exhaustive_domain_counts"
+   ],
+   "fixture": "fixtures/boundary_report_inconsistent_precedes_defect.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     1,
+     0,
+     3
+    ],
+    "witness_clause": 3,
+    "observed": 3750,
+    "expected": 750,
+    "inconsistent_tests": [
+     5
+    ],
+    "tests_blessing_defect": 1,
+    "violating_inputs": 32,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_no_output_at_upper_domain_bound",
+   "kind": "boundary",
+   "invariants": [
+    "no_output_handling",
+    "witness_minimal_lex"
+   ],
+   "fixture": "fixtures/boundary_no_output_at_upper_domain_bound.json",
+   "expected": {
+    "status": "defective",
+    "defect": "no_output",
+    "witness": [
+     0,
+     0,
+     8
+    ],
+    "witness_clause": 0,
+    "observed": "no_output",
+    "expected": 10000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 4,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_packet_extra_key",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_packet_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_domain_missing_key",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_domain_missing_key.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_clauses_empty",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_clauses_empty.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_clause_wrong_length",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_clause_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_clause_id_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_clause_id_nonpositive.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_duplicate_clause_id",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_duplicate_clause_id.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_guard_not_list",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_guard_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_condition_wrong_length",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_condition_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_guard_unknown_var",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_guard_unknown_var.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_guard_unknown_op",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_guard_unknown_op.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_guard_non_int_value",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_guard_non_int_value.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_expr_unknown_node",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_expr_unknown_node.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_expr_bad_arity",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_expr_bad_arity.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_expr_unknown_var",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_expr_unknown_var.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_expr_non_int_constant",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_expr_non_int_constant.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_domain_inverted",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_domain_inverted.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_domain_hi_above_limit",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_domain_hi_above_limit.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_domain_lo_below_limit",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_domain_lo_below_limit.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_tests_not_list",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_tests_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_test_wrong_length",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_test_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_test_id_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_test_id_nonpositive.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_duplicate_test_id",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_duplicate_test_id.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_test_leg_out_of_range",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_test_leg_out_of_range.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_test_side_out_of_range",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_test_side_out_of_range.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_test_ticks_outside_domain",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_test_ticks_outside_domain.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "invalid_test_reported_type",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_test_reported_type.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
+  },
+  {
+   "name": "boundary_invalid_over_report_and_defect",
+   "kind": "boundary",
+   "invariants": [
+    "malformed_packet_invalid",
+    "test_report_verification"
+   ],
+   "fixture": "fixtures/boundary_invalid_over_report_and_defect.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   },
+   "boundary": true
+  }
+ ]
+}

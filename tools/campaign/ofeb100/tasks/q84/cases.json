@@ -1,0 +1,1543 @@
+{
+  "cases": [
+    {
+      "name": "positive_long_partial_reduce_nonintegral_avg",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/positive_long_partial_reduce_nonintegral_avg.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 3,
+        "position_after": 2,
+        "average_entry_num": 201,
+        "average_entry_den": 2,
+        "realized_pnl_cents": 12500,
+        "unrealized_pnl_cents": 23750,
+        "fees_cents": 10,
+        "net_pnl_cents": 36240
+      }
+    },
+    {
+      "name": "positive_short_cover_full_to_flat",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "no_unintended_reversal",
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/positive_short_cover_full_to_flat.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": -2,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 25000,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 20,
+        "net_pnl_cents": 24980
+      },
+      "boundary": true
+    },
+    {
+      "name": "positive_spread_negative_prices_short_cover",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/positive_spread_negative_prices_short_cover.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": -1,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 1250,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 7,
+        "net_pnl_cents": 1243
+      }
+    },
+    {
+      "name": "boundary_position_limit_exact",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/boundary_position_limit_exact.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 0,
+        "position_after": 2,
+        "average_entry_num": 100,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 10,
+        "net_pnl_cents": -10
+      },
+      "boundary": true
+    },
+    {
+      "name": "positive_long_reduce_with_ordinary_order",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/positive_long_reduce_with_ordinary_order.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 3,
+        "position_after": 2,
+        "average_entry_num": 100,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 2500,
+        "unrealized_pnl_cents": 2500,
+        "fees_cents": 10,
+        "net_pnl_cents": 4990
+      }
+    },
+    {
+      "name": "causality_old_fill_applied_no_age_filter",
+      "kind": "causality",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/causality_old_fill_applied_no_age_filter.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 2,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 6250,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 30,
+        "net_pnl_cents": 6220
+      }
+    },
+    {
+      "name": "causality_shuffled_multiple_fills",
+      "kind": "causality",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/causality_shuffled_multiple_fills.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 1,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 11250,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 40,
+        "net_pnl_cents": 11210
+      }
+    },
+    {
+      "name": "causality_fifo_two_opens_partial_close",
+      "kind": "causality",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/causality_fifo_two_opens_partial_close.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 3,
+        "position_after": 2,
+        "average_entry_num": 104,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 8750,
+        "unrealized_pnl_cents": 7500,
+        "fees_cents": 40,
+        "net_pnl_cents": 16210
+      }
+    },
+    {
+      "name": "boundary_emergency_latest_release_clears",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits",
+        "no_unintended_reversal"
+      ],
+      "fixture": "fixtures/boundary_emergency_latest_release_clears.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 1,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 3750,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 10,
+        "net_pnl_cents": 3740
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_emergency_release_before_later_halt",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/boundary_emergency_release_before_later_halt.json",
+      "expected": {
+        "status": "inhibited",
+        "action": "refuse",
+        "reason": "inhibited",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "positive_cross_long_to_short",
+      "kind": "positive",
+      "invariants": [
+        "no_unintended_reversal",
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "fixture": "fixtures/positive_cross_long_to_short.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 1,
+        "position_after": -1,
+        "average_entry_num": 98,
+        "average_entry_den": 1,
+        "realized_pnl_cents": -2500,
+        "unrealized_pnl_cents": -1250,
+        "fees_cents": 20,
+        "net_pnl_cents": -3770
+      }
+    },
+    {
+      "name": "ambiguous_release_without_prior_inhibit",
+      "kind": "ambiguous",
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/ambiguous_release_without_prior_inhibit.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 1,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 3750,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 10,
+        "net_pnl_cents": 3740
+      }
+    },
+    {
+      "name": "boundary_mark_age_exact_admissible",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_mark_age_exact_admissible.json",
+      "expected": {
+        "status": "allowed",
+        "action": "allow",
+        "reason": "ok",
+        "position_before": 1,
+        "position_after": 2,
+        "average_entry_num": 205,
+        "average_entry_den": 2,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 6250,
+        "fees_cents": 10,
+        "net_pnl_cents": 6240
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_reduce_only_one_over",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_reduce_only_one_over.json",
+      "expected": {
+        "status": "refused",
+        "action": "refuse",
+        "reason": "reduce_only_exceeds_position",
+        "position_before": 2,
+        "position_after": 2,
+        "average_entry_num": 100,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 12500,
+        "fees_cents": 0,
+        "net_pnl_cents": 12500
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_zero_position_reduce_only_refused",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal",
+        "deterministic_limits",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/boundary_zero_position_reduce_only_refused.json",
+      "expected": {
+        "status": "refused",
+        "action": "refuse",
+        "reason": "reduce_only_no_position",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "negative_missing_snapshot_refuses_open",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "no_entry_invalid_state",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/negative_missing_snapshot_refuses_open.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "missing_snapshot",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_incomplete_snapshot_flag_zero",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation",
+        "no_entry_invalid_state"
+      ],
+      "fixture": "fixtures/negative_incomplete_snapshot_flag_zero.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "incomplete_snapshot",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_unresolved_report",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/negative_unresolved_report.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "unresolved_report",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_sequence_gap",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation",
+        "no_entry_invalid_state"
+      ],
+      "fixture": "fixtures/negative_sequence_gap.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "sequence_gap",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_mark_stale_one_over",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_mark_stale_one_over.json",
+      "expected": {
+        "status": "mark_stale",
+        "action": "refuse",
+        "reason": "mark_stale",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_inhibited_halt_active",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/negative_inhibited_halt_active.json",
+      "expected": {
+        "status": "inhibited",
+        "action": "refuse",
+        "reason": "inhibited",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_inhibit_persists_over_fresh_mark",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/negative_inhibit_persists_over_fresh_mark.json",
+      "expected": {
+        "status": "inhibited",
+        "action": "refuse",
+        "reason": "inhibited",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_reduce_only_same_side",
+      "kind": "risk",
+      "invariants": [
+        "no_unintended_reversal",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_reduce_only_same_side.json",
+      "expected": {
+        "status": "refused",
+        "action": "refuse",
+        "reason": "reduce_only_same_side",
+        "position_before": 2,
+        "position_after": 2,
+        "average_entry_num": 100,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 12500,
+        "fees_cents": 0,
+        "net_pnl_cents": 12500
+      }
+    },
+    {
+      "name": "negative_position_limit_exceeded_short",
+      "kind": "risk",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_position_limit_exceeded_short.json",
+      "expected": {
+        "status": "refused",
+        "action": "refuse",
+        "reason": "position_limit",
+        "position_before": -1,
+        "position_after": -1,
+        "average_entry_num": 100,
+        "average_entry_den": 1,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 2500,
+        "fees_cents": 0,
+        "net_pnl_cents": 2500
+      }
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "action": "refuse",
+        "reason": "unknown_leg",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "interaction_inhibited_beats_state_unknown",
+      "kind": "interaction",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/interaction_inhibited_beats_state_unknown.json",
+      "expected": {
+        "status": "inhibited",
+        "action": "refuse",
+        "reason": "inhibited",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "interaction_inhibited_beats_mark_stale",
+      "kind": "interaction",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/interaction_inhibited_beats_mark_stale.json",
+      "expected": {
+        "status": "inhibited",
+        "action": "refuse",
+        "reason": "inhibited",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "interaction_missing_snapshot_beats_mark_stale",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/interaction_missing_snapshot_beats_mark_stale.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "missing_snapshot",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "interaction_incomplete_beats_unresolved_and_gap",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/interaction_incomplete_beats_unresolved_and_gap.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "incomplete_snapshot",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "interaction_unresolved_beats_gap",
+      "kind": "interaction",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/interaction_unresolved_beats_gap.json",
+      "expected": {
+        "status": "state_unknown",
+        "action": "refuse",
+        "reason": "unresolved_report",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "interaction_unknown_leg_beats_inhibited",
+      "kind": "interaction",
+      "invariants": [
+        "no_entry_invalid_state",
+        "emergency_inhibition"
+      ],
+      "fixture": "fixtures/interaction_unknown_leg_beats_inhibited.json",
+      "expected": {
+        "status": "unknown_leg",
+        "action": "refuse",
+        "reason": "unknown_leg",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "boundary_invalid_precedence_over_all",
+      "kind": "interaction",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_invalid_precedence_over_all.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_as_of_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_as_of_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_max_mark_age_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_max_mark_age_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fee_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fee_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_max_position_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_max_position_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_wrong_shape",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_wrong_shape.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_bad_flag",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_bad_flag.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_lot_bad_side",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_lot_bad_side.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_lot_qty_zero",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_lot_qty_zero.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_mixed_sides",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_mixed_sides.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_outright_price_zero",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_outright_price_zero.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_not_list_null",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_not_list_null.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_wrong_length",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_wrong_length.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_bad_side",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_bad_side.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_qty_zero",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_qty_zero.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_price_zero_outright",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_price_zero_outright.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_observed_future",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_observed_future.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_observed_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_observed_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_seq_duplicate",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_seq_duplicate.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_seq_at_snapshot_seq",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_seq_at_snapshot_seq.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_fill_seq_zero",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_fill_seq_zero.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_unresolved_bad_item",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_unresolved_bad_item.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_unresolved_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_unresolved_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_emergency_bad_kind",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_emergency_bad_kind.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_emergency_bad_shape",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_emergency_bad_shape.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_emergency_duplicate_seq",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_emergency_duplicate_seq.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_emergency_seq_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_emergency_seq_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_request_bad_shape",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_request_bad_shape.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_request_bad_side",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_request_bad_side.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_request_qty_zero",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_request_qty_zero.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_request_reduce_only_two",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_request_reduce_only_two.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_request_price_zero_outright",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_request_price_zero_outright.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_mark_bad_shape",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_mark_bad_shape.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_mark_observed_future",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_mark_observed_future.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_mark_observed_negative",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_mark_observed_negative.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_mark_price_zero_outright",
+      "kind": "negative",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_mark_price_zero_outright.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "boundary_invalid_outright_price_zero",
+      "kind": "boundary",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_invalid_outright_price_zero.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    },
+    {
+      "name": "invalid_snapshot_mixed_sides_risk",
+      "kind": "risk",
+      "invariants": [
+        "no_entry_invalid_state",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/invalid_snapshot_mixed_sides_risk.json",
+      "expected": {
+        "status": "invalid",
+        "action": "refuse",
+        "reason": "invalid",
+        "position_before": 0,
+        "position_after": 0,
+        "average_entry_num": 0,
+        "average_entry_den": 0,
+        "realized_pnl_cents": 0,
+        "unrealized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_pnl_cents": 0
+      }
+    }
+  ]
+}
