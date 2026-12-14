@@ -209,3 +209,19 @@ One defect in the tool surfaced here and was fixed rather than worked around: q1
 part of its correction, and the first version of the checker only pruned extra fixtures, so it validated
 the correction against its own edited content. Fixtures are now restored from git at the baseline
 revision before the before-run, which is the only version of the check that proves anything.
+
+### Two lane defects found by running it (17:50)
+
+**A returned first-line review was re-dispatched as a review.** The lane asked "is the current revision
+accepted", which is false both when no review exists and when the reviewer sent the artifact back, so a
+card whose reviewer had already returned 18 corrections went straight back to the reviewer. That is the
+repeat-review-on-unchanged-artifact defect the campaign has already paid for twice. `first_line_state`
+now returns `missing`, `stale`, `returned` or `accepted`, and the lane dispatches only on the first two;
+`returned` is work for the worker.
+
+**A card the reviewer returned was not a corrective candidate.** The corrective lane scanned only `ready`,
+and a first-line-returned card sits in `review`, so the corrections were filed to nobody. Candidates now
+include review-column cards carrying either an audit finding or a returned review.
+
+Both were found by watching the lane work rather than by reading it, which is the only way this class of
+defect shows up.
