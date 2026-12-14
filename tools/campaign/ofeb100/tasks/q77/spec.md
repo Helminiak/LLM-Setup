@@ -60,11 +60,13 @@
   one precedence; they are not the independent mutation A3 requires, and that challenge remains
   outstanding. After the mutant table, the cases each mutant actually fails are listed, followed by
   the cases that no mutant fails; a rule counts as mutant-covered only if a mutant fails one of its
-  cases, and every other rule is carried by the cases named there. Two rules rest on cases that no
-  mutant fails, and are stated here without any claim of uniqueness: rule 2's test order (`stale`
-  before `uninformative`) is carried by `stale_and_uninformative_is_tagged_stale`, and rule 4's
+  cases, and every other rule is carried by the cases named there. Two rules are stated here with
+  the precise limits of their evidence and without any claim of uniqueness. Rule 2's test order
+  (`stale` before `uninformative`) is carried by `stale_and_uninformative_is_tagged_stale`: that case
+  is failed by `m2` and `m5`, but neither of those reverses the order - `m2` drops the staleness test
+  and `m5` changes when the representative is chosen - so no mutant tests the order itself. Rule 4's
   precedence over rules 5 and 6 is carried by `insufficient_outranks_no_net_evidence` and
-  `insufficient_outranks_below_threshold`, which no mutant in the table fails.
+  `insufficient_outranks_below_threshold`, and those two cases are failed by no mutant in the table.
 
 ## Candidate contract
 
@@ -257,6 +259,6 @@ rule is proved only to the extent that case reaches, and no mutant claim is made
 - `reject_outranks_staleness`
 - `no_sources_abstains`
 
-[OWNER] Consequently the rules carried only by the cases above are those those cases test;
+[OWNER] Consequently the rules carried only by the cases above are the ones those cases test;
 and every rule not represented in that list has a mutant in the table that fails at least one
 case, which is the only sense in which this task claims mutant coverage.

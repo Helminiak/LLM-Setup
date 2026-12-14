@@ -65,5 +65,5 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m8_accepts_accuracy_below_5000.py` 69fa9595d76f6705126a79438e886812a258ec8ec26622f30efd2a43aefe5473
 - `mutants/m9_age_bound_exclusive.py` a15650c8463efe998abdda2ea3408b4c045f0977c5a0474b390816bdd3e50913
 - `reference.py` 1ee0af812c6e427f0c7b22194beea527899a2680665666f3f26f6c3fd09bf6cb
-- `spec.md` ebd42a2431deeaa1fb59a1bfbf18f9f666821a08a5f16e4050054bcb2e6179db
+- `spec.md` 51a835e66e2a79ff35ce8ec4e2c9f70fb5ee0a587870dfdd7ccc7e3c615bd99f
 - `task.json` ad07cc770c5f55049a41639a0c8ea7ca2a253e9c838061b656abde21a8412301
