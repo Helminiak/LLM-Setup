@@ -122,3 +122,32 @@ The earlier count of "133 defective audits" in the status report is the count of
 returned DEFECTIVE across the day's comment history, including re-audits of the same card. It is
 measured, not estimated, but it is a count of verdicts rather than of distinct tasks: 52 distinct
 tasks were audited. Both numbers are in `ofeb-metrics.py`.
+
+## SOP §5 lifecycle enforcement (2026-12-14 17:30)
+
+Pinned source: `Helminiak/dr100-engineering-control` `docs/sop/engineering-operations.md` §5,
+sha256 `41d18d142451baad4a9ad8c5c7b2d830f6827f3c60fd313e503370d5452ba786` (verified checkout
+`/home/joe/Downloads/dr100-engineering-control`; the GitHub raw path the instruction named returns 404,
+so the SOP was read from the verified local checkout and its digest recorded here).
+
+What §5 requires and what now enforces it:
+
+| §5 rule | Enforcement |
+|---|---|
+| Three worker runs per card, five across linked continuations, never reset | `ofeb_admission.lifecycle` records every run; `worker_run_count` gates `admit_corrective`. Runs 4 and 5 need a supervisor-recorded escalation with `stage` of `codex_guided` or `claude_joint`; run 6 is refused as a HOLD |
+| A review is not a worker run | first-line and frontier reviews are recorded under `reviews`, never under `worker_runs` |
+| Cheap model diagnoses before frontier acceptance | `admit_review` refuses any card without an accepting `first_line` review bound to the current artifact hash |
+| Two evidence-based corrections, each with a changed hypothesis | the corrective prompt opens with the audit findings verbatim and the probe-first method; a run that changes no artifact is not re-admitted |
+| No repeat review of unchanged artifacts | existing `corrected_since_rejection` + `verdict_is_fresh` |
+| A launch that never woke up is not a worker run | `void_worker_run` marks it, with the evidence, instead of charging the card |
+
+Executed evidence, 36/36 deterministic tests (`test_ofeb_admission.py`), including the negatives that
+matter: no first-line review → refused; first-line bound to an older revision → refused; first-line
+returned corrections → refused; fourth run without a supervisor decision → refused; Codex-guided run on
+a recorded decision → admitted; sixth run → HOLD.
+
+Reconciliation of the existing backlog against real histories (`state/lifecycle-reconciled.json`):
+worker runs = 1 initial + one correction per audit rejection, taken from the audit record because a
+commit is not a run and this campaign never recorded runs directly. Distribution over 99 cards:
+26 accepted, 28 at run 2, 13 at run 3, 21 at run 4 (Codex-guided stage), 1 at run 5, 10 at or past the
+cap and therefore HOLD.
