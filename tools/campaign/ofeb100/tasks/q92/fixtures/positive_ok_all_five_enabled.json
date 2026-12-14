@@ -1,0 +1,24 @@
+{
+ "declared_dependencies": [
+  "prices_cents",
+  "volumes",
+  "reference_cents",
+  "fee_cents",
+  "adjustment_cents"
+ ],
+ "include_adjustment": 1,
+ "include_fee": 1,
+ "inputs": {
+  "adjustment_cents": 5,
+  "fee_cents": 10,
+  "prices_cents": [
+   100,
+   200
+  ],
+  "reference_cents": 150,
+  "volumes": [
+   3,
+   1
+  ]
+ }
+}

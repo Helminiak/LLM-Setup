@@ -1,0 +1,1213 @@
+{
+ "cases": [
+  {
+   "name": "positive_new_ids_same_payload_both_counted",
+   "kind": "positive",
+   "invariants": [
+    "new_observation_not_correction",
+    "correction_not_new_observation",
+    "integer_exact_arithmetic",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/positive_new_ids_same_payload_both_counted.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 20000,
+    "naive_flow_cents": 20000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   }
+  },
+  {
+   "name": "positive_correction_replaces_earlier",
+   "kind": "positive",
+   "invariants": [
+    "correction_not_new_observation",
+    "revision_authority",
+    "integer_exact_arithmetic",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_correction_replaces_earlier.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 7500,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": 2500,
+    "flow_sign": 1
+   }
+  },
+  {
+   "name": "positive_spread_negative_price_tick",
+   "kind": "positive",
+   "invariants": [
+    "integer_exact_arithmetic",
+    "new_observation_not_correction",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_spread_negative_price_tick.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 3500,
+    "naive_flow_cents": 3500,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   }
+  },
+  {
+   "name": "positive_duplicate_same_id_same_payload_idempotent",
+   "kind": "positive",
+   "invariants": [
+    "duplicate_idempotence",
+    "deterministic_replay",
+    "integer_exact_arithmetic"
+   ],
+   "fixture": "fixtures/positive_duplicate_same_id_same_payload_idempotent.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 5000,
+    "naive_flow_cents": 10000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   }
+  },
+  {
+   "name": "positive_new_record_same_payload_as_corrected_id",
+   "kind": "positive",
+   "invariants": [
+    "new_observation_not_correction",
+    "correction_not_new_observation",
+    "revision_authority",
+    "materiality_threshold"
+   ],
+   "fixture": "fixtures/positive_new_record_same_payload_as_corrected_id.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 15000,
+    "naive_flow_cents": 20000,
+    "total_correction_delta_cents": 2500,
+    "flow_sign": 1
+   }
+  },
+  {
+   "name": "boundary_two_ids_same_payload_both_new",
+   "kind": "boundary",
+   "invariants": [
+    "new_observation_not_correction",
+    "correction_not_new_observation",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_two_ids_same_payload_both_new.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 10000,
+    "naive_flow_cents": 10000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_duplicate_unchanged_payload_not_correction",
+   "kind": "boundary",
+   "invariants": [
+    "duplicate_idempotence",
+    "correction_not_new_observation",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_duplicate_unchanged_payload_not_correction.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 10000,
+    "naive_flow_cents": 20000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_revision_chain_max_rev_authoritative",
+   "kind": "boundary",
+   "invariants": [
+    "revision_authority",
+    "correction_not_new_observation",
+    "deterministic_replay",
+    "integer_exact_arithmetic"
+   ],
+   "fixture": "fixtures/boundary_revision_chain_max_rev_authoritative.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 10000,
+    "naive_flow_cents": 22500,
+    "total_correction_delta_cents": 5000,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_chain_delta_from_earliest",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "revision_authority",
+    "correction_not_new_observation",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_materiality_chain_delta_from_earliest.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": -10000,
+    "naive_flow_cents": -22500,
+    "total_correction_delta_cents": -5000,
+    "flow_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_record_order_independence_reverse",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay",
+    "revision_authority",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/boundary_record_order_independence_reverse.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 12500,
+    "naive_flow_cents": 30000,
+    "total_correction_delta_cents": 5000,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_single_record_no_revision_marker_valid",
+   "kind": "boundary",
+   "invariants": [
+    "new_observation_not_correction",
+    "invalid_rejection",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_single_record_no_revision_marker_valid.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 5000,
+    "naive_flow_cents": 5000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_observed_at_equals_as_of_valid",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_observed_at_equals_as_of_valid.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 5000,
+    "naive_flow_cents": 5000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_observed_at_zero_valid",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_observed_at_zero_valid.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": -2500,
+    "naive_flow_cents": -2500,
+    "total_correction_delta_cents": 0,
+    "flow_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_sign_flipped_by_correction",
+   "kind": "negative",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "correction_not_new_observation",
+    "revision_authority"
+   ],
+   "fixture": "fixtures/negative_sign_flipped_by_correction.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_flipped",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": -5000,
+    "naive_flow_cents": 5000,
+    "total_correction_delta_cents": -15000,
+    "flow_sign": -1
+   }
+  },
+  {
+   "name": "negative_zero_naive",
+   "kind": "negative",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/negative_zero_naive.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "zero_naive",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": -5000,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": -10000,
+    "flow_sign": -1
+   }
+  },
+  {
+   "name": "boundary_zero_authoritative_exact_crossing",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "correction_not_new_observation",
+    "revision_authority",
+    "materiality_threshold",
+    "integer_exact_arithmetic"
+   ],
+   "fixture": "fixtures/boundary_zero_authoritative_exact_crossing.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "zero_authoritative",
+    "observation_count": 2,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 7500,
+    "total_correction_delta_cents": -13750,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "ambiguous_changed_payload_no_revision_marker",
+   "kind": "ambiguous",
+   "invariants": [
+    "ambiguous_not_guessed",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/ambiguous_changed_payload_no_revision_marker.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_no_revision_marker",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "ambiguous_one_record_missing_marker_changed",
+   "kind": "ambiguous",
+   "invariants": [
+    "ambiguous_not_guessed"
+   ],
+   "fixture": "fixtures/ambiguous_one_record_missing_marker_changed.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_no_revision_marker",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "ambiguous_conflicting_same_revision",
+   "kind": "ambiguous",
+   "invariants": [
+    "ambiguous_not_guessed"
+   ],
+   "fixture": "fixtures/ambiguous_conflicting_same_revision.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_conflicting_revision",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "boundary_ambiguous_conflict_at_earlier_revision",
+   "kind": "ambiguous",
+   "invariants": [
+    "ambiguous_not_guessed",
+    "revision_authority"
+   ],
+   "fixture": "fixtures/boundary_ambiguous_conflict_at_earlier_revision.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_conflicting_revision",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_ambiguous_precedence_no_marker_over_conflict",
+   "kind": "ambiguous",
+   "invariants": [
+    "ambiguous_not_guessed"
+   ],
+   "fixture": "fixtures/boundary_ambiguous_precedence_no_marker_over_conflict.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_no_revision_marker",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_ambiguity_poisons_whole_packet",
+   "kind": "negative",
+   "invariants": [
+    "ambiguous_not_guessed",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/negative_ambiguity_poisons_whole_packet.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_no_revision_marker",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "boundary_materiality_below_threshold_not_material",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/boundary_materiality_below_threshold_not_material.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 7500,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": 2500,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_exact_equality_material",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/boundary_materiality_exact_equality_material.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 7500,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": 2500,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_above_threshold_material",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/boundary_materiality_above_threshold_material.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 7500,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": 2500,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_negative_delta_exact_equality",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_materiality_negative_delta_exact_equality.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 5000,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": -2500,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_negative_delta_below",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold"
+   ],
+   "fixture": "fixtures/boundary_materiality_negative_delta_below.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 5000,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": -2500,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_negative_delta_above",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold"
+   ],
+   "fixture": "fixtures/boundary_materiality_negative_delta_above.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 5000,
+    "naive_flow_cents": 12500,
+    "total_correction_delta_cents": -2500,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_materiality_zero_threshold_zero_delta_correction",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "integer_exact_arithmetic",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/boundary_materiality_zero_threshold_zero_delta_correction.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 10000,
+    "naive_flow_cents": 20000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_leg_unknown",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_leg_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_leg_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_leg_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_as_of_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_as_of_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_as_of_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_materiality_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_materiality_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_materiality_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_materiality_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_materiality_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_materiality_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_records_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_records_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_records_empty",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_records_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_records_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_records_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_record_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_record_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_record_length_five",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_record_length_five.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_id_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_id_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_id_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_id_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_id_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_rev_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_rev_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_rev_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_rev_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_side_unknown",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_side_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_qty_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_qty_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_qty_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_qty_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_qty_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_price_zero_outright",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_price_zero_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_price_negative_outright",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_price_negative_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_price_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_price_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_observed_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_observed_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_observed_future",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_observed_future.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_observed_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_observed_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_spread_price_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_price_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  }
+ ]
+}
