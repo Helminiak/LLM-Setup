@@ -1,0 +1,22 @@
+{
+  "id": "ofeb-q55",
+  "category": "data_quality",
+  "prompt": "Implement the pure Python function reconcile(records) in one and only one ```python fenced block. The input is a list of exchange records. Every record is a JSON-like mapping whose fields are integers: event_id, exchange_seq, revision, authoritative (0 or 1), side (1 for buy or -1 for sell), qty (a positive integer), price_ticks, event_time_ns, and recv_time_ns. Records may be delivered out of event-time order and exact retransmissions may appear. Records with the same event_id describe one logical execution. First discard exact duplicate records after counting each extra copy in duplicates_ignored. For each event_id choose the greatest revision. If several distinct records have that revision, authoritative=1 outranks authoritative=0; if more than one distinct record remains at the greatest revision and the same authority, the ledger is ambiguous and must abstain. A winning authoritative record increments corrections_applied, including when it arrives before its predecessor. Canonical fills are sorted by (event_time_ns, event_id), never by recv_time_ns or input order. Return exactly the semantic fields state, reason, fills, position_qty, signed_notional_ticks, corrections_applied, and duplicates_ignored. state must be ok or abstain. reason must be none for ok and conflict for abstain. Each fill has event_id, event_time_ns, side, qty, and price_ticks. For ok, position_qty is the sum of side*qty and signed_notional_ticks is the sum of side*qty*price_ticks. For abstain, fills is [], position_qty and signed_notional_ticks are 0, corrections_applied is 0, and duplicates_ignored still reports observed exact retransmissions. The function must use integer arithmetic, must not read files, environment or network, and must not mutate the meaning of a record based on receive order. The grader loads the returned module once and calls reconcile twice per case with the same records list; both results are scored and must agree, so every call computes its answer from its argument alone. Available standard-library imports are `bisect`, `collections`, `copy`, `functools`, `itertools`, `operator` and `typing`; any other import, and any file, environment, process or network access, is refused. The complete answer is one ```python block and no prose outside it.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown"
+  ],
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q55/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  },
+  "execution": "repeat"
+}

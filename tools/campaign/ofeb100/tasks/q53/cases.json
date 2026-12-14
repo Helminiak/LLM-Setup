@@ -1,0 +1,648 @@
+{
+  "accepted_implementations": [
+    "reference",
+    "alt_correct"
+  ],
+  "cases": [
+    {
+      "name": "apportion_uneven_capacity",
+      "kind": "positive",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/apportion_uneven_capacity.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          2,
+          4
+        ],
+        "scheduled_lots": [
+          1,
+          1,
+          2
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m3_round_up",
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "apportion_with_zero_bucket",
+      "kind": "positive",
+      "invariants": [
+        "forecast_visibility",
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/apportion_with_zero_bucket.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          5,
+          2,
+          0
+        ],
+        "scheduled_lots": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m3_round_up",
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "revision_at_decision",
+      "kind": "boundary",
+      "invariants": [
+        "forecast_visibility"
+      ],
+      "fixture": "fixtures/revision_at_decision.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          0,
+          5,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          3,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "revision_one_ns_before_decision",
+      "kind": "boundary",
+      "invariants": [
+        "forecast_visibility"
+      ],
+      "fixture": "fixtures/revision_one_ns_before_decision.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          0,
+          5,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          3,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "causal_revision_one_ns_after_decision",
+      "kind": "causality",
+      "invariants": [
+        "forecast_visibility"
+      ],
+      "fixture": "fixtures/causal_revision_one_ns_after_decision.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          10,
+          0,
+          0
+        ],
+        "scheduled_lots": [
+          3,
+          0,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m1_lookahead"
+      ]
+    },
+    {
+      "name": "newer_publication_beats_late_old_revision",
+      "kind": "positive",
+      "invariants": [
+        "forecast_visibility",
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/newer_publication_beats_late_old_revision.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          3,
+          2
+        ],
+        "scheduled_lots": [
+          2,
+          2
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "revision_priority_beats_receive_order",
+      "kind": "interaction",
+      "invariants": [
+        "forecast_visibility",
+        "bucket_capacity"
+      ],
+      "fixture": "fixtures/revision_priority_beats_receive_order.json",
+      "expected": {
+        "status": "shortfall",
+        "capacity_lots": [
+          0,
+          1
+        ],
+        "scheduled_lots": [
+          0,
+          1
+        ],
+        "unscheduled_lots": 5
+      },
+      "mutants_rejected": [
+        "m5_ignore_revision"
+      ]
+    },
+    {
+      "name": "empty_forecasts",
+      "kind": "negative",
+      "invariants": [
+        "forecast_visibility",
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/empty_forecasts.json",
+      "expected": {
+        "status": "forecast_missing",
+        "capacity_lots": [
+          0,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          0
+        ],
+        "unscheduled_lots": 4
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "unseen_forecast_even_when_remaining_is_zero",
+      "kind": "interaction",
+      "invariants": [
+        "forecast_visibility",
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/unseen_forecast_even_when_remaining_is_zero.json",
+      "expected": {
+        "status": "forecast_missing",
+        "capacity_lots": [
+          0
+        ],
+        "scheduled_lots": [
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m1_lookahead"
+      ]
+    },
+    {
+      "name": "freshness_boundary_one_ns_inside",
+      "kind": "boundary",
+      "invariants": [
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/freshness_boundary_one_ns_inside.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          3
+        ],
+        "scheduled_lots": [
+          2
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "freshness_boundary_exact",
+      "kind": "boundary",
+      "invariants": [
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/freshness_boundary_exact.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          3
+        ],
+        "scheduled_lots": [
+          2
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "freshness_boundary_one_ns_outside",
+      "kind": "boundary",
+      "invariants": [
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/freshness_boundary_one_ns_outside.json",
+      "expected": {
+        "status": "forecast_stale",
+        "capacity_lots": [
+          0
+        ],
+        "scheduled_lots": [
+          0
+        ],
+        "unscheduled_lots": 2
+      },
+      "mutants_rejected": [
+        "m2_receipt_refreshed"
+      ]
+    },
+    {
+      "name": "unreceived_fresh_revision_cannot_rescue_stale_forecast",
+      "kind": "interaction",
+      "invariants": [
+        "forecast_visibility",
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/unreceived_fresh_revision_cannot_rescue_stale_forecast.json",
+      "expected": {
+        "status": "forecast_stale",
+        "capacity_lots": [
+          0,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          0
+        ],
+        "unscheduled_lots": 4
+      },
+      "mutants_rejected": [
+        "m1_lookahead",
+        "m2_receipt_refreshed"
+      ]
+    },
+    {
+      "name": "stale_forecast_even_when_remaining_is_zero",
+      "kind": "negative",
+      "invariants": [
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/stale_forecast_even_when_remaining_is_zero.json",
+      "expected": {
+        "status": "forecast_stale",
+        "capacity_lots": [
+          0
+        ],
+        "scheduled_lots": [
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m2_receipt_refreshed"
+      ]
+    },
+    {
+      "name": "bucket_boundary_floor_minus_exact_plus_one",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity"
+      ],
+      "fixture": "fixtures/bucket_boundary_floor_minus_exact_plus_one.json",
+      "expected": {
+        "status": "shortfall",
+        "capacity_lots": [
+          0,
+          1,
+          1
+        ],
+        "scheduled_lots": [
+          0,
+          1,
+          1
+        ],
+        "unscheduled_lots": 1
+      },
+      "mutants_rejected": [
+        "m3_round_up"
+      ]
+    },
+    {
+      "name": "fractional_caps_cannot_be_pooled",
+      "kind": "negative",
+      "invariants": [
+        "bucket_capacity"
+      ],
+      "fixture": "fixtures/fractional_caps_cannot_be_pooled.json",
+      "expected": {
+        "status": "shortfall",
+        "capacity_lots": [
+          0,
+          0,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          0,
+          0
+        ],
+        "unscheduled_lots": 2
+      },
+      "mutants_rejected": [
+        "m3_round_up"
+      ]
+    },
+    {
+      "name": "zero_rate_with_positive_volume",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity"
+      ],
+      "fixture": "fixtures/zero_rate_with_positive_volume.json",
+      "expected": {
+        "status": "shortfall",
+        "capacity_lots": [
+          0,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          0
+        ],
+        "unscheduled_lots": 2
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "zero_volume_with_positive_rate",
+      "kind": "negative",
+      "invariants": [
+        "bucket_capacity",
+        "forecast_freshness"
+      ],
+      "fixture": "fixtures/zero_volume_with_positive_rate.json",
+      "expected": {
+        "status": "shortfall",
+        "capacity_lots": [
+          0,
+          0
+        ],
+        "scheduled_lots": [
+          0,
+          0
+        ],
+        "unscheduled_lots": 2
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "positive_capacity_with_zero_remaining",
+      "kind": "boundary",
+      "invariants": [
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/positive_capacity_with_zero_remaining.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          2
+        ],
+        "scheduled_lots": [
+          0,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "parent_boundary_one_lot_below_capacity",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/parent_boundary_one_lot_below_capacity.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          2
+        ],
+        "scheduled_lots": [
+          1,
+          1
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "parent_boundary_exact_capacity",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/parent_boundary_exact_capacity.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          2
+        ],
+        "scheduled_lots": [
+          1,
+          2
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "parent_boundary_one_lot_above_capacity",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/parent_boundary_one_lot_above_capacity.json",
+      "expected": {
+        "status": "shortfall",
+        "capacity_lots": [
+          1,
+          2
+        ],
+        "scheduled_lots": [
+          1,
+          2
+        ],
+        "unscheduled_lots": 1
+      },
+      "mutants_rejected": []
+    },
+    {
+      "name": "capacity_tie_prefers_earlier_bucket",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/capacity_tie_prefers_earlier_bucket.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "scheduled_lots": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m4_late_tie",
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "largest_remainder_can_belong_to_last_bucket",
+      "kind": "interaction",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/largest_remainder_can_belong_to_last_bucket.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "scheduled_lots": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m3_round_up",
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "apportionment_uses_capacity_after_floor",
+      "kind": "interaction",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/apportionment_uses_capacity_after_floor.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          1,
+          1
+        ],
+        "scheduled_lots": [
+          1,
+          0
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m3_round_up",
+        "m4_late_tie",
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "exact_large_capacity_at_one_basis_point",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/exact_large_capacity_at_one_basis_point.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          10000000000000000,
+          10000000000000001
+        ],
+        "scheduled_lots": [
+          0,
+          1
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m3_round_up",
+        "m6_drop_residual"
+      ]
+    },
+    {
+      "name": "full_rate_with_adjacent_large_remainders",
+      "kind": "boundary",
+      "invariants": [
+        "bucket_capacity",
+        "proportional_allocation"
+      ],
+      "fixture": "fixtures/full_rate_with_adjacent_large_remainders.json",
+      "expected": {
+        "status": "complete",
+        "capacity_lots": [
+          9007199254740992,
+          9007199254740993
+        ],
+        "scheduled_lots": [
+          0,
+          1
+        ],
+        "unscheduled_lots": 0
+      },
+      "mutants_rejected": [
+        "m6_drop_residual"
+      ]
+    }
+  ]
+}

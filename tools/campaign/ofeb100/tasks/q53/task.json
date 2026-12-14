@@ -1,0 +1,24 @@
+{
+  "id": "ofeb-q53",
+  "category": "execution_algorithms",
+  "prompt": "[OWNER] Answer with exactly one fenced `` ```python `` block containing a Python module defining `schedule(request)`. Use integer arithmetic and the supplied input. The grader imports your module in a subprocess, then calls `schedule` twice in that process with the same request and compares both returned plans with the same expected result. Both calls must return normally, the two results must be equal, and `schedule` must not carry state from one call into the next. Each call is an independent plan, including when request times or forecast versions agree. File, environment, network and process access are forbidden. Available standard-library imports are `__future__`, `bisect`, `collections`, `collections.abc`, `copy`, `functools`, `heapq`, `itertools`, `math`, `operator` and `typing`.\n\n[OWNER] Requests have exactly these keys. Every numeric value is a Python integer in the range from `0` through `2**128 - 1` inclusive, subject to the field limits below. All times are nanoseconds on a common clock.\n\n| Key | Input |\n|---|---|\n| `decision_time_ns` | Time at which the proposed plan is computed |\n| `max_forecast_age_ns` | Nonnegative age limit for a usable forecast |\n| `remaining_lots` | Nonnegative unsigned parent quantity still to be scheduled, in whole contracts |\n| `participation_bps` | Maximum planned participation in basis points, from 0 to 10,000 inclusive |\n| `bucket_starts_ns` | Strictly increasing list of 1\u2013256 prospective bucket start times, each at or after the decision. This list fixes the planning horizon and the output order. |\n| `forecasts` | List of up to 256 full snapshots in arbitrary order, all for these exact buckets |\n\n[OWNER] Each snapshot has exactly `event_time_ns` (forecast publication time), `recv_time_ns` (local receipt time), nonnegative `revision`, and `volume_lots` (a list of nonnegative whole-contract external-market forecast volumes in bucket order). `event_time_ns <= recv_time_ns` always holds. All copies with the same `(event_time_ns, revision)` carry the same volumes. Different versions may arrive out of publication order. Quantities and timestamps may exceed `2**53`. Only inputs satisfying this contract are graded.\n\n[OWNER] Apply these rules in order. They define the precedence of `status`.\n\n1. Consider only snapshots with `recv_time_ns <= decision_time_ns`. If none are visible, return `forecast_missing`. Otherwise use the visible snapshot with greatest `(event_time_ns, revision)` in lexicographic order. A receipt at the decision is eligible. Receipt order and input order do not determine version priority.\n2. If `decision_time_ns - event_time_ns > max_forecast_age_ns` for the selected snapshot, return `forecast_stale`. Exact maximum age is eligible. On `forecast_missing` or `forecast_stale`, return zero in every capacity and schedule bucket, and return the full `remaining_lots` as `unscheduled_lots`. Eligibility and freshness are evaluated even when `remaining_lots` is zero.\n3. For each bucket `i`, compute `capacity[i] = (volume_lots[i] * participation_bps) // 10000`. Round down separately per bucket. Sum the capacities to give `C`. Let `T = min(remaining_lots, C)` be the total scheduled quantity. When `C` is zero, the schedule is all zero.\n4. When `C` is positive, apportion `T` in proportion to capacity. Start each bucket at `(T * capacity[i]) // C`. Assign any remaining whole contracts one per bucket in order of decreasing `(T * capacity[i]) % C`, breaking equal remainders by earlier bucket start. Stop when the schedule sums to `T`.\n5. Return `complete` when `remaining_lots - T` is zero and `shortfall` when it is positive. An all-zero forecast or rate is usable and may produce `shortfall` with zero scheduled lots. A shortfall remains unscheduled at the end of the horizon.\n\n[OWNER] Return a dictionary with exactly four keys. `status` is exactly one of `forecast_missing`, `forecast_stale`, `complete`, or `shortfall`. `capacity_lots` and `scheduled_lots` are lists of whole-contract integers with one entry per input bucket in order. `unscheduled_lots` is an integer. The output has no interval or distribution fields.\n\n[OWNER] A usable forecast with `volume_lots = [19, 20, 41]`, `participation_bps = 1000` and `remaining_lots = 4` gives `capacity_lots = [1, 2, 4]`, `scheduled_lots = [1, 1, 2]`, `unscheduled_lots = 0` and `status = \"complete\"`.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "causality_probe": true,
+  "execution": "repeat",
+  "invariants": [
+    "forecast_visibility",
+    "forecast_freshness",
+    "bucket_capacity",
+    "proportional_allocation"
+  ],
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q53/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

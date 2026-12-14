@@ -1,0 +1,43 @@
+{
+  "decision_time_ns": 100,
+  "max_forecast_age_ns": 10,
+  "remaining_lots": 3,
+  "participation_bps": 1000,
+  "bucket_starts_ns": [
+    100,
+    110,
+    120
+  ],
+  "forecasts": [
+    {
+      "event_time_ns": 98,
+      "recv_time_ns": 100,
+      "revision": 2,
+      "volume_lots": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "event_time_ns": 98,
+      "recv_time_ns": 99,
+      "revision": 1,
+      "volume_lots": [
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "event_time_ns": 97,
+      "recv_time_ns": 100,
+      "revision": 12,
+      "volume_lots": [
+        0,
+        0,
+        100
+      ]
+    }
+  ]
+}

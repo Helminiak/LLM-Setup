@@ -1,0 +1,638 @@
+{
+  "cases": [
+    {
+      "name": "opening_cross",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "opening_cross",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "Opening accumulation includes duplicate-price lots and both limit equalities.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 2,
+        "matched_lots": 9,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "closing_cross",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "closing_cross",
+      "invariants": [
+        "deterministic_clearing",
+        "auction_isolation"
+      ],
+      "purpose": "Closing projection includes limits outside the permitted clearing ladder.",
+      "expected": {
+        "status": "ok",
+        "price_tick": -1,
+        "matched_lots": 7,
+        "imbalance_lots": -2
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "exact_receive_cutoff",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "exact_receive_cutoff",
+      "invariants": [
+        "as_of_visibility"
+      ],
+      "purpose": "Receive at decision plus or minus one ns. A higher revision at the same event time is late.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 8,
+        "imbalance_lots": 3
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "fail",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "late_only",
+      "kind": "causality",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "late_only",
+      "invariants": [
+        "as_of_visibility",
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "An event timestamp on the decision does not make a later receipt usable.",
+      "expected": {
+        "status": "missing",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "fail",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "revision_beats_arrival",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "revision_beats_arrival",
+      "invariants": [
+        "as_of_visibility"
+      ],
+      "purpose": "Order by event time then revision, with a late older event and a repeated current snapshot.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 6,
+        "imbalance_lots": -4
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "phase_isolation_boundary",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "phase_isolation_boundary",
+      "invariants": [
+        "auction_isolation",
+        "as_of_visibility"
+      ],
+      "purpose": "Same session and one ns newer, the opening book cannot supply a closing projection.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 6,
+        "imbalance_lots": -1
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "fail",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "session_isolation_boundary",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "session_isolation_boundary",
+      "invariants": [
+        "auction_isolation"
+      ],
+      "purpose": "Case-distinct sessions share phase and both clocks. Only the exact identifier qualifies.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 1
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "fail",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "other_auctions_only",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "other_auctions_only",
+      "invariants": [
+        "auction_isolation",
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "Neither session-only nor phase-only evidence can supply the book.",
+      "expected": {
+        "status": "missing",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "fail",
+        "m3_session_bleed": "fail",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "age_inside",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "age_inside",
+      "invariants": [
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "Age is one ns inside the limit despite late receipt.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "exact_max_age",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "exact_max_age",
+      "invariants": [
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "Age equal to the limit remains usable.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "age_outside",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "age_outside",
+      "invariants": [
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "Age is one ns outside the limit even with a current receipt.",
+      "expected": {
+        "status": "stale",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "current_book_incomplete",
+      "kind": "ambiguous",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "current_book_incomplete",
+      "invariants": [
+        "as_of_visibility",
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "A visible incomplete update supersedes a complete one. A late complete revision cannot recover it.",
+      "expected": {
+        "status": "incomplete",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "fail",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "fail",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "stale_incomplete_precedence",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "stale_incomplete_precedence",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "as_of_visibility"
+      ],
+      "purpose": "Select the visible version, then report age violation before incomplete quality.",
+      "expected": {
+        "status": "stale",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "fail",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "one_ns_before_call",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "one_ns_before_call",
+      "invariants": [
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "Project at the last ns before the call.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "exact_call_with_fresh_book",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "exact_call_with_fresh_book",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "as_of_visibility"
+      ],
+      "purpose": "A complete, visible observation at the call does not override the cutoff.",
+      "expected": {
+        "status": "auction_closed",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "one_ns_after_call_missing_book",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "one_ns_after_call_missing_book",
+      "invariants": [
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "The cutoff applies after the call and takes precedence over missing evidence.",
+      "expected": {
+        "status": "auction_closed",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "book_never_crosses",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "book_never_crosses",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "deterministic_clearing"
+      ],
+      "purpose": "A complete two-sided but uncrossed book has zero executable lots.",
+      "expected": {
+        "status": "no_match",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "match_excluded_by_range",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "match_excluded_by_range",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "deterministic_clearing"
+      ],
+      "purpose": "Crossing outside the inclusive range cannot produce a legal match.",
+      "expected": {
+        "status": "no_match",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "unquoted_reference_tick",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "unquoted_reference_tick",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "A plateau selects the reference tick even though neither side quotes it.",
+      "expected": {
+        "status": "ok",
+        "price_tick": -1,
+        "matched_lots": 5,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "imbalance_before_reference",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "imbalance_before_reference",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "Equal match size. A lower imbalance wins even when the other tick is closer to the reference.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 1,
+        "matched_lots": 4,
+        "imbalance_lots": 1
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "fail"
+      }
+    },
+    {
+      "name": "volume_before_imbalance",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "volume_before_imbalance",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "The larger match wins over smaller absolute imbalance and closer reference.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 1,
+        "matched_lots": 7,
+        "imbalance_lots": -13
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "half_tick_boundary",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "half_tick_boundary",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "Equal match, absolute imbalance and distance. Choose the lower price.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 3
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "half_tick_minus_one_unit",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "half_tick_minus_one_unit",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "Shifting the reference by one half-tick below the tie selects the lower price.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 3
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "half_tick_plus_one_unit",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "half_tick_plus_one_unit",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "Shifting the reference by one half-tick above the tie selects the upper price.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 1,
+        "matched_lots": 4,
+        "imbalance_lots": -3
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    },
+    {
+      "name": "exact_large_integer",
+      "kind": "boundary",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "exact_large_integer",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "One tick only. Match and imbalance remain exact beyond binary64 integer precision.",
+      "expected": {
+        "status": "ok",
+        "price_tick": -8,
+        "matched_lots": 9007199254740992,
+        "imbalance_lots": 1
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass"
+      }
+    }
+  ]
+}
