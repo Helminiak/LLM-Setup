@@ -11,8 +11,8 @@ reason is recorded on it.
 | file | sha256 |
 |---|---|
 | `~/.hermes/profiles/hermes-supervisor/scripts/ofeb100_bridge.py` | `c86afe4b0fb406ede78b3ba69a800ed72f6f60307aa0444f1b01e69ee5183578` |
-| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb_admission.py` | `5c8be1c7c745da9ca17c356b0817415bfffc2205180d7c912940c8b6f0185d71` |
-| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb-receipt.py` | `5425be161d1c9322c5b751aab8cbd167fbc09ef8decf5bdc18d4bfffb84ec24b` |
+| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb_admission.py` | `c877a3ca0cf68fba55e1b718f902fb283f73c9ca8d6b97373d3263b6318206b2` |
+| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb-receipt.py` | `55abbd2a2f11cb95fb3dc237f2922d883f8f1601221ee8131933da50e275d411` |
 | `~/.hermes/profiles/hermes-supervisor/scripts/test_ofeb_admission.py` | `5fb61e516acccc28a850bab5dedd5d39027ce2043dd5bcceddefd513886bffa8` |
 
 Harness digest at the time of writing: `028c9e9a90708a85`.
@@ -80,7 +80,9 @@ citation quote not in the register             PASS
 
 A finding that is a citation claim has no behaviour to falsify. It is closed by quoting the register
 line that decides it, and that quote is checked verbatim against `EVIDENCE-REGISTER.md` when the card
-is admitted - so a documentation closure is a claim about the source, not prose about itself.
+is admitted - so a documentation closure is a claim about the source, not prose about itself. A
+closure may name another `source` file (q36 cites the literal in its own `spec.md`), and the quote is
+checked against that file instead.
 
 The positive controls are deliberate: a gate that refused everything would pass every negative case
 and stop the campaign silently.
