@@ -128,6 +128,32 @@
       }
     },
     {
+      "name": "revision_breaks_event_time_tie",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "revision_breaks_event_time_tie",
+      "invariants": [
+        "as_of_visibility"
+      ],
+      "purpose": "Event time orders the visible versions and revision breaks a tie on it. Two complete versions share event_time 97 with revisions 2 and 4, the lower revision listed first, so dropping revision from the key keeps the revision-2 book. A revision-9 version at the earlier event_time 90 must not win.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 1,
+        "matched_lots": 3,
+        "imbalance_lots": 2
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m6_ignores_revision": "fail"
+      }
+    },
+    {
       "name": "phase_isolation_boundary",
       "kind": "boundary",
       "fixture": "fixtures/auction_requests.json",

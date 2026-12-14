@@ -833,5 +833,77 @@
         ]
       }
     ]
+  },
+  "revision_breaks_event_time_tie": {
+    "session_id": "DayA",
+    "phase": "open",
+    "decision_time_ns": 100,
+    "auction_time_ns": 110,
+    "max_age_ns": 20,
+    "min_tick": 0,
+    "max_tick": 2,
+    "reference_half_ticks": 2,
+    "snapshots": [
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 90,
+        "recv_time_ns": 90,
+        "revision": 9,
+        "quality": "complete",
+        "market_buy_lots": 8,
+        "market_sell_lots": 1,
+        "buys": [],
+        "sells": []
+      },
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 97,
+        "recv_time_ns": 97,
+        "revision": 2,
+        "quality": "complete",
+        "market_buy_lots": 0,
+        "market_sell_lots": 0,
+        "buys": [
+          [
+            2,
+            6
+          ]
+        ],
+        "sells": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 97,
+        "recv_time_ns": 98,
+        "revision": 4,
+        "quality": "complete",
+        "market_buy_lots": 0,
+        "market_sell_lots": 0,
+        "buys": [
+          [
+            1,
+            5
+          ]
+        ],
+        "sells": [
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    ]
   }
 }

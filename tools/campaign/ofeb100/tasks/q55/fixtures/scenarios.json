@@ -33,5 +33,14 @@
   "conflicting_observations_boundary": [
     {"event_id": 60, "exchange_seq": 600, "revision": 0, "authoritative": 0, "side": 1, "qty": 1, "price_ticks": 600, "event_time_ns": 7000, "recv_time_ns": 8000},
     {"event_id": 60, "exchange_seq": 601, "revision": 0, "authoritative": 0, "side": -1, "qty": 1, "price_ticks": 600, "event_time_ns": 7000, "recv_time_ns": 8100}
+  ],
+  "order_independence": [
+    {"event_id": 70, "exchange_seq": 702, "revision": 1, "authoritative": 1, "side": -1, "qty": 2, "price_ticks": 701, "event_time_ns": 9000, "recv_time_ns": 9010},
+    {"event_id": 71, "exchange_seq": 703, "revision": 0, "authoritative": 0, "side": 1, "qty": 1, "price_ticks": 700, "event_time_ns": 8000, "recv_time_ns": 9020},
+    {"event_id": 70, "exchange_seq": 701, "revision": 0, "authoritative": 0, "side": -1, "qty": 1, "price_ticks": 700, "event_time_ns": 9000, "recv_time_ns": 9000}
+  ],
+  "same_rank_conflict": [
+    {"event_id": 80, "exchange_seq": 801, "revision": 4, "authoritative": 1, "side": 1, "qty": 2, "price_ticks": 800, "event_time_ns": 10000, "recv_time_ns": 10001},
+    {"event_id": 80, "exchange_seq": 802, "revision": 4, "authoritative": 1, "side": 1, "qty": 3, "price_ticks": 800, "event_time_ns": 10000, "recv_time_ns": 10002}
   ]
 }
