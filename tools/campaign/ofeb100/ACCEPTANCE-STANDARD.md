@@ -97,3 +97,28 @@ converts a future out-of-sample test into an in-sample one.
 Where existing evidence is sufficient, reuse it. Where a material gap remains, the minimum additional evidence is one
 of: a controlled replay, existing instrumentation, a supported vendor interface, or read-only REA inspection. Vendor
 binaries, licensing, authentication and protected REA infrastructure are never modified.
+
+## The four recurring defect classes
+
+Four independent audits of newly authored tasks (q93, q94, q83 and the earlier q21/q34) returned the
+same verdict in different words: the arithmetic is right and the *rules* are unexercised. Nearly
+every finding falls into one of four classes. Authors must close all four by **running a probe**, not
+by asserting coverage.
+
+1. **A precedence pair where neither side is ever alone.** If rule A is checked before rule B, the
+   only case that can catch a swap has both conditions true at once. A suite where A and B never co-
+   occur leaves the order unfalsifiable no matter how many cases it has.
+2. **Sign, short side and zero crossing.** Long-only coverage, or never crossing zero, leaves the
+   post-close remainder, the short-lot opener and the signed branch free. "Cover sign" means a case
+   that flips long to short, a case that opens short from flat, and a case at exactly zero.
+3. **A type or range check applied on one branch only.** A `mark_tick` integer test enforced for
+   outright legs and skipped for calendar spreads is invisible until a spread carries a non-integer.
+   Every per-leg or per-side rule needs a case on each branch.
+4. **A citation that outruns its register row.** Citing E04 for "accounted for rather than silently
+   dropped" when the row describes a statistical screen, or E08 for replay when the row records
+   capture content, is a defect even when the code is right. Read the row you cite.
+
+**The probe is the deliverable.** For each rule: write the violating implementation to a temporary
+file, run the grader against it, record the mismatch count. Report `before: 0/N` and `after: k/M`.
+A falsification list without a pasted count is a claim, not evidence - and it is the exact claim
+three audits have now rejected.
