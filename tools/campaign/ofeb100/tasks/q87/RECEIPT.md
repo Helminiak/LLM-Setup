@@ -12,8 +12,9 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `PROBES.json` 3c0b746e8e3ebfebe4ea6e44593d37bac71e83c0860ac159d32801c586cbb5ba
 - `alt_correct.py` ad7acad34af2c1ce8b954c92c2f2381be7964c0854373d4a6c367f35dbdf8bb8
-- `cases.json` 99d7d775be07192ea0a80dfde964a24b7e916f3a722f6ecb2f9a2df237121b52
+- `cases.json` e159904dda1f5a59d7fe5c8533c6871743db152c65a435f8acfba97df2d290db
 - `fixtures/boundary_control_minus_one.json` 88f1f661db755a8b2ebe56aedde0c282affd6d1456cb47baeeded5a242d53cad
 - `fixtures/boundary_control_plus_one.json` 24dd36aa2bb7e80ef184580379d4494dac6277ac8028bb38dfb85b76320d087a
 - `fixtures/boundary_exact_floors_persists.json` 1b46c16c820bc9d31de2a7dcd534f735b78b52f24aaac05532e910168aad1bae
@@ -56,6 +57,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/negative_thin_events_29.json` 207df1e25316412dbe6233c0fe3b7df186773a9bfcfcf9b8aa1e9e0842cf7d03
 - `fixtures/negative_thin_sessions_5.json` 44da7d7fa74886c27a0501a8ebcfb27ed1e00d6cc0b1e1799f7ba7aa500809da
 - `fixtures/positive_above_floors_31_events_7_sessions.json` 929954e14d52934663b4c921a1e55936f7b0796a4a583a2676687261f898ad3b
+- `fixtures/positive_baseline_rows_permuted_order_independent.json` 7055f91d2d2470520df5232611ba420be56b9b23f9f4b4425123e75f4cc54e6e
 - `fixtures/positive_boundary_multi_bucket_exact.json` 795453ba203d6b682dbc3b05f30522cc8452e41263da7845d3a1e1ddf184f9be
 - `fixtures/positive_persists_under_control.json` 8244fb752cd91528167d4b2db439f83212566daf8fcfc8eb18dafc19194056a6
 - `fixtures/positive_raw_negative_controlled_positive.json` 410df47fd172f350c54eae4d72902cd65e922738a4e32998a25ed89311ce2f48
@@ -90,6 +92,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m15_zero_session_accepted.py` 9d0154a5c6bae4cc2ecc07970fca1dad3b671562ace1d4c94ea3356f10a9c662
 - `mutants/m16_thin_before_missing.py` 094ca355714c0d7e7f44f9a22f4c10bc1e97a9ceda039c67202fec9a4d83f510
 - `mutants/m17_empty_events_accepted.py` a39d627dab64d59bf634de3ad68dfa45edd1894b47e164b2e54747772891cbc5
+- `mutants/m18_requires_sorted_baselines.py` 5e1013842ae5791359c7c3c7174333332d8fd247f19caf2fc6d3948b066db286
 - `mutants/m1_raw_no_control.py` 5a9103f64d604c7553b2f8486666be3c9008f9f38dd178813195069dd72f79c8
 - `mutants/m2_ignore_bucket.py` a42b8576ac90ef8d7abee0a7d83bfc2d452aec964685e9ae14db10d97819db87
 - `mutants/m3_impute_missing_zero.py` d9c010137db468c3d5f9226b65c03dd397cdacef94916f4a0b0ea3893ffac424

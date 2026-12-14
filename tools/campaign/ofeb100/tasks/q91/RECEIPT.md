@@ -12,8 +12,9 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `PROBES.json` b0e44d8ccd4644b3702ad1068fc039e8020b8f22b8e6df249b85c58fa27b9915
 - `alt_correct.py` 0fa6c77c4db70a4194de24cd2d70784c0c4fda0b65505dde427df929afe48ad8
-- `cases.json` 88e2d6f728743a94d92455a9651370d55fc8bcbfbcb9ee4f76770b1de02c985d
+- `cases.json` 41fde6748a89ef432dd57639b5dcbb09914f0bb5c575e68d55a5386dcd71a923
 - `fixtures/ambiguous_changed_payload_no_revision_marker.json` 104f05e3f3c5b81bb0ecea3419bab12bf6ddaa3031d6e1dc0d0132528dd31e32
 - `fixtures/ambiguous_conflicting_same_revision.json` 496f5b31534e7fed00b24ddedc5549d583c934075f3979c45e2fc8f8695b267f
 - `fixtures/ambiguous_one_record_missing_marker_changed.json` 2aeb3cde0b9ca34e839caddd8c4d2d4501a0504e33e30503b031bf244a9ae819
@@ -35,6 +36,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_single_record_no_revision_marker_valid.json` 3a58a1ef87062a699095d3ec35a9fb3a2f85cdbdd01c47978624e86836e5eba1
 - `fixtures/boundary_two_ids_same_payload_both_new.json` 8872776e7baf7de2ddd4d74c6807eceb004e464bbd4980a04d40f9d1ed59deee
 - `fixtures/boundary_zero_authoritative_exact_crossing.json` f3d8f0350545dc3550a24ed6371f9e6fa767b77bf8f071801cdc298e7151c579
+- `fixtures/boundary_zero_both_flows_zero_precedence.json` 0d1615fd27e82768d60070dba8049f286e8d92cfc0bc1da2efc37fd88654e029
 - `fixtures/invalid_as_of_float.json` d00b2384fab0dfa410025eeb4203e08515593094daac5c873a8f29ba0b9ce6e2
 - `fixtures/invalid_as_of_missing.json` e17aaccda7a97e852d711ab51d64b5c764ded1b0edda7de2ecaae1b6f07bfd76
 - `fixtures/invalid_as_of_negative.json` 7644ad87b3e0a3b2ff31fc734690f90bd634a8fe0cc51eee882a6935c70164ef
@@ -98,6 +100,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m21_revision_uses_last_input_row.py` e6572cece46713857f0811f859299c48efa603b376a8f1ad093bb780e781cde1
 - `mutants/m22_revision_uses_first_input_row.py` bf211cd65418c75321215266dbf183f181c0be4fc177e89be49ecb18992a8082
 - `mutants/m23_global_state_second_call.py` 0f76131699eb52edc616f5e59465bfb701b0350deeba2fa728da0c7aa49a4e07
+- `mutants/m24_zero_naive_before_zero_authoritative.py` efbdd37d80ba353748b828e64a916b94e21f3b9deeb1b37ba595fced8885010e
 - `reference.py` 288c8848be804b615e5dfe858a3379b8c4d8ca88202c979f91e0540ad8059689
 - `spec.md` 0ca655a7e402291fb8a5ca56f0f96a92d337f9b3b461961007cf86de21a14b96
 - `task.json` aea7d28f3be8bcfd26cac9ed0012530d97696f2f0af08b781afc54a63dfed61c

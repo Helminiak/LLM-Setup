@@ -1,0 +1,9 @@
+[
+ {
+  "defect": "rule 8 precedence zero_authoritative over zero_naive untested (no case with both flows 0); swapped order passes",
+  "mutant": "m24_zero_naive_before_zero_authoritative",
+  "signal": "case_mismatch",
+  "before": "0/60",
+  "after": "1/61"
+ }
+]

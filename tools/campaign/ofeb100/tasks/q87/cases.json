@@ -962,6 +962,27 @@
         "control_mean_num": 0,
         "control_mean_den": 0
       }
+    },
+    {
+      "name": "positive_baseline_rows_permuted_order_independent",
+      "kind": "positive",
+      "invariants": [
+        "matched_control",
+        "aggregation",
+        "sign_verdict"
+      ],
+      "fixture": "fixtures/positive_baseline_rows_permuted_order_independent.json",
+      "expected": {
+        "status": "persists",
+        "event_count": 30,
+        "session_count": 6,
+        "raw_sum": 11250,
+        "control_sum": 600,
+        "raw_mean_num": 375,
+        "raw_mean_den": 1,
+        "control_mean_num": 20,
+        "control_mean_den": 1
+      }
     }
   ]
 }

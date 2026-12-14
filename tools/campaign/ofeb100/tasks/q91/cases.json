@@ -1208,6 +1208,27 @@
     "total_correction_delta_cents": 0,
     "flow_sign": 0
    }
+  },
+  {
+   "name": "boundary_zero_both_flows_zero_precedence",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "integer_exact_arithmetic",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_zero_both_flows_zero_precedence.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "zero_authoritative",
+    "observation_count": 2,
+    "correction_count": 2,
+    "material_correction_count": 2,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
   }
  ]
 }
