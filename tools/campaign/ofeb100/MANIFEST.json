@@ -774,6 +774,30 @@
    "active": "DeepSeek 1214 authoring wave 1: q42 q44 q46 q48 (4 workers, isolated task dirs)",
    "next_action": "import wave-1 results, validate each independently, close DS-WAVE-1 and hand the validated cards to review; keep the bridge auditing two review cards per tick; dispatch wave 2 (q50 q52 q54 q56) when wave 1 closes",
    "note": "no production inference, no model load, no gateway restart, no GPU action; both production lanes and the observation untouched"
+  },
+  {
+   "at": "2026-12-14T10:55:39-0500",
+   "scope_revision": "7667150812 (bridge re-reads it every 20 min; scope-reads.jsonl has the digest)",
+   "board": {
+    "blocked": 13,
+    "done": 21,
+    "review": 35,
+    "todo": 49
+   },
+   "accepted_q": 17,
+   "active": "authoring wave 3 (q58 q60 q62 q64) and corrective q18 q19, all on the DeepSeek 1214 lane",
+   "wave_results": {
+    "w1": "q42 q44 q46 q48 VALIDATED first pass, 194 s, 61 calls, commit 0bd4e0d",
+    "w2": "q50 q52 q54 q56 VALIDATED first pass, 243 s, 74 calls, commit 09272b9",
+    "rework": "q01 q05 q12 q17 VALIDATED after correction, commits cce5c8b 2e61e51 ae664a4"
+   },
+   "findings": [
+    "the 45 false-running cards were caused by the bridge heartbeating review launches: a heartbeat moves the card to running, so the reap's request-changes had no review status to act on. Review launches now comment, and sweep_orphans() reclaims running cards with no run record, no worker pid and a >10 min start (755c187).",
+    "E03's '--thin 120' applies its argument to nanosecond timestamps, so it is 120 ns, not 120 s. Q12 was claiming 120 s of reuse that E03 does not provide; the register now records the mismatch and Q12's status is PARTIAL. This affects any task that claims E03 thinning reuse.",
+    "one correction package I posted (q12) described a superseded pre-3591407 task. The worker refused to impose it and fixed the applicable verdict instead. Corrective prompts now require the worker to verify the defect exists in the CURRENT artefacts before editing."
+   ],
+   "next_action": "close wave 3 when its validator runs pass, dispatch wave 4 (q66 q68 q70 q72), continue rework (q20 q24 q41 q06 q13 q15 q02 q04 q27 q28 q33 q34 q21) and keep the two acceptance lanes fed",
+   "untouched": "both production lanes and the observation, guards, model files, gateway, GPU leases, all HOLDs; no model loaded or evicted"
   }
  ],
  "scope_revision": "7667150812",
