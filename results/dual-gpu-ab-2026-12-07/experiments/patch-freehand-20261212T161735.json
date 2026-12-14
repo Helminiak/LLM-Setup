@@ -1,0 +1,160 @@
+{
+ "spec": {
+  "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+  "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+  "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "alias": "exp-local",
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 512,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "spec_draft_n_max": 2,
+  "reasoning_effort": "high",
+  "memory_max": "16G",
+  "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-fixed-patch1.jsonl",
+  "repeats": 1,
+  "artifacts": {
+   "model": "9ac1d6d207656af4",
+   "ple": "7acac59cc1bc60d7",
+   "mmproj": "93d26db1c905ea7f"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0
+  },
+  "mode": "server",
+  "gpu": 1,
+  "port": 18999,
+  "adapter": {
+   "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+   "scale": 1.0
+  },
+  "id": "patch-freehand",
+  "lane": "gpu0",
+  "variable": "corrective re-run of the two tasks whose suite defect invalidated their first-pass result (of01 case arity, of13 completion budget)",
+  "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+  "pre_registered_expectation": "equal acceptance, 29% slower than fused on the old corpus.",
+  "rollback": {
+   "baseline": "BASE-GSQ-001",
+   "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+   "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+  }
+ },
+ "summary": {
+  "arm": "patch-freehand",
+  "requests": 2,
+  "decided_attempts": 2,
+  "first_pass_of_decided": 1.0,
+  "truncated_rate": 0.0,
+  "errors": 0,
+  "accepted": 2,
+  "attempted_acceptance": 2,
+  "first_pass_rate": 1.0,
+  "accepted_per_hour": 349.11,
+  "truncations": 0,
+  "median_wall_ms": 4371,
+  "completion_tokens": 1821,
+  "reasoning_tokens": 1193,
+  "reasoning_per_accepted": 596.5,
+  "tokens_per_accepted": 910.5,
+  "distinct_completions": 2,
+  "spec": {
+   "binary": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+   "model": "/home/joe/models/qwen4-ud-iq4-xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+   "ple": "/home/joe/models/gsq-iq3/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+   "mmproj": "/home/joe/models/gsq-iq3/mmproj-Qwen4-35B-A3B-BF16.gguf",
+   "alias": "exp-local",
+   "ctx": 262144,
+   "batch": 2048,
+   "ubatch": 512,
+   "cache_k": "f16",
+   "cache_v": "f16",
+   "spec_draft_n_max": 2,
+   "reasoning_effort": "high",
+   "memory_max": "16G",
+   "suite": "/home/joe/LLM-Setup/tools/campaign/suites/qual-fixed-patch1.jsonl",
+   "repeats": 1,
+   "artifacts": {
+    "model": "9ac1d6d207656af4",
+    "ple": "7acac59cc1bc60d7",
+    "mmproj": "93d26db1c905ea7f"
+   },
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+   },
+   "mode": "server",
+   "gpu": 1,
+   "port": 18999,
+   "adapter": {
+    "path": "/home/joe/models/loras/incoming/Qwen4-35B-A3B-FreeHand-LoRA-F16.gguf",
+    "scale": 1.0
+   },
+   "id": "patch-freehand",
+   "lane": "gpu0",
+   "variable": "corrective re-run of the two tasks whose suite defect invalidated their first-pass result (of01 case arity, of13 completion budget)",
+   "control": "same-session control on the same GPU (BASE-GSQ-001, xhigh)",
+   "pre_registered_expectation": "equal acceptance, 29% slower than fused on the old corpus.",
+   "rollback": {
+    "baseline": "BASE-GSQ-001",
+    "manifest_sha256": "7360c812b5ea278ba2da5af56508ae8e661f7cf68b745dfb43e8958c83aa863f",
+    "restore": "configs/baselines/BASE-GSQ-001/launch.sh 1 18999"
+   }
+  },
+  "repeats": 1,
+  "unit": "exp-patch-freehand-18999",
+  "finished_at": "2026-12-12T16:17:35-0500"
+ },
+ "rows": [
+  {
+   "id": "of01",
+   "wall_ms": 4371,
+   "ttft_ms": 291.281,
+   "decode_tps": 238.08239465283123,
+   "prefill_tps": 1016.2008507249013,
+   "completion_tokens": 972,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 477,
+   "reasoning_chars": 1908,
+   "finish_reason": "stop",
+   "text_sha256": "9cc9c2034322336c",
+   "chars": 1571,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "4/4 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/patch-freehand/of01/rep0",
+   "ok": true
+  },
+  {
+   "id": "of13",
+   "wall_ms": 4209,
+   "ttft_ms": 96.408,
+   "decode_tps": 207.38409662338094,
+   "prefill_tps": 1338.0632312671148,
+   "completion_tokens": 849,
+   "reasoning_tokens": null,
+   "reasoning_tokens_est": 716,
+   "reasoning_chars": 2864,
+   "finish_reason": "stop",
+   "text_sha256": "178de216b8ae2310",
+   "chars": 803,
+   "truncated": false,
+   "check_rc": 0,
+   "check_tail": [
+    "3/3 assertions passed"
+   ],
+   "accepted": true,
+   "workdir": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/campaign/runs/patch-freehand/of13/rep0",
+   "ok": true
+  }
+ ]
+}
