@@ -1,0 +1,37 @@
+[
+ {
+  "defect": "No fixture has two unresolved reports to permute.",
+  "mutant": "m45_unresolved_order_sensitive",
+  "signal": "case_mismatch",
+  "before": "0/78",
+  "after": "1/84"
+ },
+ {
+  "defect": "Selecting emergencies by observation time or comparing only the first and last passes all valid fixtures.",
+  "mutant": "m46_emergency_latest_observed",
+  "signal": "case_mismatch",
+  "before": "0/78",
+  "after": "1/84"
+ },
+ {
+  "defect": "Selecting emergencies by observation time or comparing only the first and last passes all valid fixtures.",
+  "mutant": "m47_emergency_first_last_only",
+  "signal": "case_mismatch",
+  "before": "0/78",
+  "after": "1/84"
+ },
+ {
+  "defect": "The snapshot example calls 500 lower than 2 across distinct clocks.",
+  "mutant": "m49_snapshot_lower_seq_clears_emergency",
+  "signal": "case_mismatch",
+  "before": "0/78",
+  "after": "1/84"
+ },
+ {
+  "defect": "Missing leg or snapshot raises KeyError instead of returning invalid.",
+  "mutant": "m48_missing_keys_not_invalid",
+  "signal": "case_mismatch",
+  "before": "0/78",
+  "after": "2/84"
+ }
+]

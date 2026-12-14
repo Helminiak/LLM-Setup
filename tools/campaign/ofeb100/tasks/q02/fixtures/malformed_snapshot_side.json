@@ -1,0 +1,43 @@
+{
+  "decision_time_ns": 500,
+  "snapshots": [
+    {
+      "snapshot_seq": 2,
+      "session_id": "SNAP",
+      "orders": [
+        {
+          "order_id": "x",
+          "side": "X",
+          "price_tick": 100,
+          "qty": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "add",
+      "order_id": "b1",
+      "side": "B",
+      "price_tick": 100,
+      "qty": 1,
+      "event_time_ns": 100,
+      "recv_time_ns": 100,
+      "decision_time_ns": 500,
+      "session_id": "RTH"
+    },
+    {
+      "seq": 3,
+      "kind": "add",
+      "order_id": "a1",
+      "side": "A",
+      "price_tick": 101,
+      "qty": 1,
+      "event_time_ns": 300,
+      "recv_time_ns": 300,
+      "decision_time_ns": 500,
+      "session_id": "RTH"
+    }
+  ]
+}

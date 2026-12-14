@@ -37,6 +37,7 @@
 
 ## Provenance
 
+- [OWNER] No evidence-register Q-row exists for Q29: the register's assignment table (`EVIDENCE-REGISTER.md` section 2) has rows for Q01–Q20 only; no row is invented for Q29 and reuse and gap are stated inline here.
 - [OWNER] E02, `evidence/flow_engine.py`, `Engine.feed` and `on_mbo`, establish the local market-state scope used here. The exercise uses that separation and defines an additional account-side recovery authority. It does not reuse market-book order IDs as account order IDs.
 - [VENDOR] E06 via E05, `evidence/THEORY_OF_OPERATION.md`, pipeline steps 4–6, documents a shared auction hub and consumer context. E01, `evidence/FLOW42-MATRIX.md`, “Auction Engine”, records partial auction coverage. Both are behavioural references for market context. Account recovery is separately specified by the owner.
 - [OWNER] E10 identifies bridge lifecycle and reconnect vectors in the register. The vectors are absent from the local packet. The generation fence, snapshot authority, and replay schema in this exercise are owner-defined.

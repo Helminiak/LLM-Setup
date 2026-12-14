@@ -1,0 +1,42 @@
+[
+ {
+  "defect": "No WORKING case or positive remainder after an old cancel.",
+  "mutant": "m4_old_cancel_cancels_chain",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16",
+  "why": "m4 treats any CANCEL_ACK as cancelling the active replacement; it passes all six original fixtures and fails old_cancel_keeps_working, which leaves WORKING with a positive 2-contract remainder"
+ },
+ {
+  "defect": "No active cancellation at a filled target tests FILLED over CANCELLED.",
+  "mutant": "m5_cancel_beats_filled",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16",
+  "why": "m5 checks cancellation before the filled target; it passes all six original fixtures and fails active_cancel_at_filled_target, which must return FILLED"
+ },
+ {
+  "defect": "task.json lists WORKING first in conflict with spec.md precedence.",
+  "mutant": "m6_task_json_precedence",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16",
+  "why": "task.json now lists FILLED, CANCELLED, WORKING; m6 reports CANCELLED when both filled and cancelled hold and fails active_cancel_at_filled_target, the precedence boundary"
+ },
+ {
+  "defect": "The short boundary has distinct execution IDs despite its duplicate tag.",
+  "mutant": "m7_duplicate_after_replace_counted",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16",
+  "why": "race_boundary_short now repeats exec_id s2 after REPLACE_ACK; m7 clears the seen set on REPLACE_ACK, passes the original duplicate fixture, and fails only race_boundary_no_working"
+ },
+ {
+  "defect": "realized_nonintegral_average closes an integer basis of 99 to flat.",
+  "mutant": "m8_truncate_avg_on_close",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16",
+  "why": "the fixture now retains a [201,2] entry basis with an open position after a partial close; m8 truncates the average to an integer on close and fails only realized_nonintegral_average"
+ }
+]

@@ -13,9 +13,12 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `CHECKPOINT.md` a8fc35e3f182833d6ece2fbaf8e5cf509418e384312ebf03a66a5f5fee24573f
+- `PROBES.json` f4ce59e5d06b9b438c3bd6b1ab7dd5e16dba767fe09f7fc16f011657dd806a02
+- `__pycache__/alt_correct.cpython-314.pyc` de90a4227c7e42780854f33c2fdbf40b694a1e6f7d034101f2e11d35ae04a183
 - `__pycache__/grader.cpython-314.pyc` 86c0cd966027e86a57f8a102c97f75e13bd8a791fcd4ee7e0e4eb9f4c11ac4b5
+- `__pycache__/reference.cpython-314.pyc` 0a9817f21deb63cb82714f419aa9b1eef6c28d239a99a27db073d191c265c3e8
 - `alt_correct.py` 789c3405045ff31b1e043dba7e8e0c81d8f8887be4348dd4a9c3ab7562f9ba88
-- `cases.json` faf70ba0570bcdf95075fc89e6b3a2c401c758bf4c8ec8211bd94140aa42ab72
+- `cases.json` 2437ab53fb1de9c58ada0f74ae4990339d2babcfd106f79cf4ae22e84e8b3c6b
 - `fixtures/both_clocks_at_horizon.json` 6878c2cf288ed042beafe3262f7420fcb235df090c9b0f481cf8a2fca41e244c
 - `fixtures/cancel_nonworking_order_rejected.json` c4b005b6db5ffd19071e139f8f4cf7088e25dd5026fbcf0bd7bcc447e87afb5f
 - `fixtures/cancellation_race.json` f8050f21d06fcbba3c305f5ae9260daca4b8fdedddb6b3c727f5beaed7e0ec5a
@@ -103,6 +106,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/snapshot_fill_ids_block_replay.json` 2a8b03d9e7342c222a96b37346f70df3e30a60c13760c526496380edc9854afb
 - `fixtures/stale_only_authorization_reports_fill_and_emergency.json` f8c2926af393f607ba70b100987962093a9ff9cd6219a4cb62d16506438c1a70
 - `fixtures/stale_signal.json` f5e0a43c3516a86ea6a78b60017d1419bd68b34fb29ccd31ad48dd67563cdb39
+- `fixtures/stale_signal_exposes_over_budget_fill_retention.json` 3c325e0ab9075d0ac116ccfc796676895adf0897a4f9543ed74e988c4e6bc419
 - `fixtures/stale_signal_keeps_authorized_fill_and_emergency.json` 3b9377fb98de166c267e9f7cfc6d0983b8be7fe22b92aeb1b4951044cda10be0
 - `fixtures/stale_signal_reports_emergency_and_inhibited_fill.json` 465864974c97a85765dda00fef029d669891416394336f5416f940b116e1a46a
 - `fixtures/stop_update_while_flat_rejected.json` 0b7361d81db99046a2f815d7c736b2229afee6683cc5095296a62c29f4024186
@@ -119,6 +123,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/zero_fill_quantity_rejected.json` ee329c2b921bd28e929eb1842c805327218de94bf15957134b914838d7bf80c0
 - `grader.py` f1deb470d5bad33ec9c9cbcdb29d0828de301160c569b9041d0651566e70841f
 - `mutants/m1.py` cb6056078ef6760a6d407b09414316cadaf47f772c33330f2b5b7d25014ebf6c
+- `mutants/m10.py` 9996dc96bc06f22835ef0e35d1cd659fa2f0575637b594a8cf9d142a945d1748
 - `mutants/m2.py` 0085c0abfc9278686faba7dee467eeee34c19d1f3b439f03c40772e16320cbed
 - `mutants/m3.py` a1912017ae4669b0a4d6b78c525cabd2aae9459503c56626f3c3fae95f71bc21
 - `mutants/m4.py` 1078b676897ef1063599733fc1291baeb90a19814467dd99f1b4092c6dd515ee

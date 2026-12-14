@@ -3090,6 +3090,176 @@
         "m11": "pass"
       },
       "fixture": "fixtures/null_market_precedes_protection_mismatch.json"
+    },
+    {
+      "name": "different_per_side_costs",
+      "kind": "risk",
+      "rule": "[OWNER] Per-side cost c is commission 200 plus fee 75; open marked net and remaining risk use c=275.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 13900,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16100,
+        "remaining_risk_cents": 6100
+      },
+      "implementations": {
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "alt_correct": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/different_per_side_costs.json"
+    },
+    {
+      "name": "stop_slip_three_ticks",
+      "kind": "risk",
+      "rule": "[OWNER] stop_slip_ticks is 3 with gap_ticks 1, so H is 4 ticks and the budget requires stop offset 1.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 101,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 8100
+      },
+      "implementations": {
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "pass",
+        "m15": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "alt_correct": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/stop_slip_three_ticks.json"
+    },
+    {
+      "name": "max_age_boundary_not_50",
+      "kind": "boundary",
+      "rule": "[OWNER] max_age_ns is 29 while the observation is 30 ns old, so the state is stale.",
+      "expected": {
+        "action": "block",
+        "reason": "stale_state",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "fail",
+        "m15": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "alt_correct": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/max_age_boundary_not_50.json",
+      "boundary": true
+    },
+    {
+      "name": "other_session_event_filtered",
+      "kind": "boundary",
+      "rule": "[OWNER] A later snapshot from another session id is ineligible and must not replace the selected session state.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 5600
+      },
+      "implementations": {
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "alt_correct": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/other_session_event_filtered.json",
+      "boundary": true
     }
   ]
 }

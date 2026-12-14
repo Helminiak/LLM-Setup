@@ -26,6 +26,16 @@ EXPECTED = {
         "expected_position_units": 0, "reported_position_units": 0,
         "fault_reason": "NO_PASS_RESULT_CONTRADICTS_RULE",
     },
+    "short_trace_missing_entry": {
+        "status": "FAULT_FOUND", "faulty_implementation_id": 601, "witness_step": 2,
+        "expected_position_units": 6, "reported_position_units": 0,
+        "fault_reason": "PASS_MARK_CONTRADICTS_STEP_RULE",
+    },
+    "extra_trace_entry": {
+        "status": "FAULT_FOUND", "faulty_implementation_id": 701, "witness_step": 3,
+        "expected_position_units": 0, "reported_position_units": 11,
+        "fault_reason": "PASS_MARK_CONTRADICTS_STEP_RULE",
+    },
 }
 
 

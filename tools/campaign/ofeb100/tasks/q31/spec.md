@@ -13,9 +13,12 @@ passive order ID or displayed depth, is not silently promoted to intent or a cou
   custom rather than established ground truth. It is cited as a behavioral reference only.
 - E05 records the recovered Flow42 pipeline and its epistemic status; it does not establish that absorption causes
   continuation.
-- E08 establishes the relevant local data boundary: 73% of TRADE records carry aggressor and passive order IDs,
-  while the capture does not provide an order-type flag. The fixtures abstract that boundary as owner-defined
-  measurement names and do not contain licensed market data.
+- [OWNER] No evidence-register Q-row exists for Q31: the register's assignment table (`EVIDENCE-REGISTER.md`
+  section 2) has rows for Q01–Q20 only; no row is invented for Q31 and reuse and gap are stated inline here.
+- E08 establishes 73% paired ID coverage: 73% of TRADE records carry aggressor and passive order IDs, and
+  `execution_start/end` groups aggressor orders; it does not establish an order-type flag. Q06 documents the absent
+  order-type flag (MBO carries no order-type flag, so true stop orders cannot be identified). The fixtures abstract
+  that boundary as owner-defined measurement names and do not contain licensed market data.
 - The payload inventory, first-missing precedence, abstention output, and distinguishing measurements are
   `[OWNER]` interface rules. The causal claim about absorption is `[HYPOTHESIS]`, not a graded market truth.
 

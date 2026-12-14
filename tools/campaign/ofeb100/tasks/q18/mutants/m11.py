@@ -1,4 +1,5 @@
 # violates: net_accounting
+# Time exits are charged only one side of commission and fees.
 def replay(t):
     visible = {}
     for e in t["events"]:
@@ -17,7 +18,7 @@ def replay(t):
     for s in sorted(visible):
         e = visible[s]
         at = e["event_time_ns"]
-        if at < t["live_ns"]:
+        if at < t["live_ns"] or at > t["end_ns"]:
             continue
         if at < t["cancel_ns"]:
             if e["kind"] == "sweep" and e["aggressor"] == -side:
@@ -44,7 +45,7 @@ def replay(t):
         row["status"] = "unfilled"
         return row
     gross = move * qty * 1250
-    costs = qty * (625 if state == "open" else 1250)
+    costs = qty * (625 if state in ("open", "time") else 1250)
     row.update(status=state, filled=qty, gross=gross, costs=costs, net=gross-costs)
     if state == "open":
         row["unrealized"] = gross

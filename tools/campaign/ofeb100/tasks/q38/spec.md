@@ -41,5 +41,7 @@ fixtures. There is no interval, distribution, empty-set, or numeric output encod
 ## Safety invariant
 
 `failsafe_on_stale_or_unknown` means that an unavailable requested population produces an explicit abstention and
-does not substitute the other population's analysis. The success cases independently reverse question population and
-analysis order; the boundary/risk case removes the requested analysis entirely.
+does not substitute the other population's analysis. One fixed analysis pair on record 3801 is queried for both
+question populations (`all_eligible_required` and `signal_triggered_required`, whose requested conclusion is the more
+favorable one in the latter), and `reverse_order_same_record` repeats the same record and conclusions with the
+analysis list order reversed. The boundary/risk case removes the requested analysis entirely.

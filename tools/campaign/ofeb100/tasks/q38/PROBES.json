@@ -1,0 +1,26 @@
+[
+ {
+  "defect": "reverse_order_same_record changes record ID and conclusions.",
+  "mutant": "m4",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/8",
+  "why": "m4 answers from a record_id lookup table and passed all four original cases; after reverse_order_same_record reuses record 3801 with the earlier record's conclusions, the same record queried for SIGNAL_TRIGGERED_EVENTS no longer matches the hardcoded table"
+ },
+ {
+  "defect": "No fixed analysis pair is queried for both populations.",
+  "mutant": "m5",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/8",
+  "why": "m5 assumes POSITIVE_ASSOCIATION always belongs to the other population; it passed the original cases because the requested conclusion was never the favorable one, and fails signal_triggered_required once the same analysis pair on record 3801 is queried for both populations"
+ },
+ {
+  "defect": "The requested conclusion is always the less favorable one on success.",
+  "mutant": "m6",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/8",
+  "why": "m6 selects the least favorable conclusion regardless of requested population and passed every original success case; signal_triggered_required now requests the more favorable conclusion of the fixed pair"
+ }
+]

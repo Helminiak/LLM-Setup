@@ -9,9 +9,13 @@ conclusion, while q22 audits whether the study's confidence claim is methodologi
 
 ## Provenance
 
-- E04 is reused directly: definitions are frozen before validation/holdout access; the F4 screen requires at least
-  30 independent pooled events and six sessions, positive leave-one-session-out performance, session-block
-  bootstrap uncertainty, and Benjamini–Hochberg correction across tested hypothesis/stop pairs.
+- E04 is reused for the frozen-definitions gate, the sample floors (at least 30 independent pooled events and six
+  sessions), positive leave-one-session-out performance, and session-block bootstrap uncertainty. E04's verified
+  implementation computes Benjamini–Hochberg separately per stop and reports it without gating F4 acceptance; the
+  `tested_hypotheses_n > 1 -> bh_adjusted` hypothesis-count gate in this task is an `[OWNER]` rule, not an E04 F4
+  gate.
+- This task has no register row: the evidence register's assignment table covers Q01–Q20 only. Its reuse and the
+  remaining owner-defined gaps are stated inline here.
 - E03 supplies the meaning of an independent labelled event and the fact that costs and the outcome horizon are
   fixed by the outcome labeller before evaluation. This task receives only counts and the already reported interval.
 - The payload schema, precedence, exact remediation vocabulary, and confidence claim are `[OWNER]` synthetic
@@ -30,8 +34,9 @@ is always a two-element inclusive integer-tick list, with no empty-set behavior 
 - `[EXCHANGE]` ES contract ticks and cents are not converted or asserted here.
 - `[OWNER]` all fields, thresholds, fixed precedence, output labels, and the synthetic claim are owner-defined
   interface rules. `SESSION_BLOCK` is the required analysis encoding for this task, not an assertion about a vendor.
-- `[ESTABLISHED]` the dependence, leave-one-session-out, multiple-testing and freeze requirements are methodology
-  requirements established by E03/E04 and BASELINE.md.
+- `[ESTABLISHED]` the dependence, leave-one-session-out, and freeze requirements are methodology requirements
+  established by E03/E04 and BASELINE.md; E04 reports Benjamini–Hochberg per stop without gating F4, and the
+  hypothesis-count gate is an `[OWNER]` rule.
 - `[EMPIRICAL]` no new measurement is made; no observed market sample is embedded in the fixtures.
 - `[HYPOTHESIS]` any claim that an order-flow pattern is profitable or causal is outside the scored interface.
   `[VENDOR]` Flow42, TTW, Rithmic, NinjaTrader and MDP behavior are out of scope.

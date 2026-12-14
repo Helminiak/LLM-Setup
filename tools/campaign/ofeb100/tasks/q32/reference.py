@@ -1,4 +1,10 @@
 def audit_construction(payload):
+    if payload.get("data_status", "FRESH") != "FRESH":
+        return {
+            "edge_status": "ARTEFACT_RISK",
+            "mechanism": "STALE_OR_UNKNOWN_DATA",
+            "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+        }
     if payload["outcome_selection"] == "TARGET_HITS_ONLY":
         return {
             "edge_status": "ARTEFACT_RISK",

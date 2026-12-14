@@ -21,6 +21,14 @@ EXPECTED = {
         "edge_status": "ARTEFACT_RISK", "mechanism": "OUTCOME_CONDITIONING",
         "distinguishing_test": "REBUILD_LABELS_WITHOUT_FUTURE_OUTCOME_SELECTION",
     },
+    "stale_data_fails_safe": {
+        "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
+        "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+    },
+    "unknown_data_fails_safe": {
+        "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
+        "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+    },
 }
 
 

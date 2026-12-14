@@ -54,6 +54,10 @@ def _valid(p):
         return False
     if not _is_int(p.get("review_qty_threshold")) or p["review_qty_threshold"] < 0:
         return False
+    if not _is_int(p.get("position_before")):
+        return False
+    if not _is_int(p.get("position_balance")):
+        return False
     events = p.get("events")
     if not isinstance(events, list):
         return False
@@ -164,6 +168,13 @@ def reconstruct(packet):
                 return _ok_fail("invalid_transition")
             state = "rejected"
         lifecycle.append([seq, kind, qty, px])
+
+    if packet["side"] == "sell":
+        position = packet["position_before"] - filled
+    else:
+        position = packet["position_before"] + filled
+    if position != packet["position_balance"]:
+        return _ok_fail("position_mismatch")
 
     net_cash = 0
     for q, px in fills:

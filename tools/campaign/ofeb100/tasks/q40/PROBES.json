@@ -1,0 +1,26 @@
+[
+ {
+  "defect": "A short passing trace raises IndexError after a matching prefix.",
+  "mutant": "m4",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/12",
+  "why": "m4 ignores any pass-marked trace shorter than the expected trace and returns NO_FAULT_WITNESS; it passed all original cases because lengths were equal, and fails short_trace_missing_entry, which matches step 1 then omits steps 2 and 3"
+ },
+ {
+  "defect": "An extra passing trace entry is ignored and can yield NO_FAULT_WITNESS.",
+  "mutant": "m5",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/12",
+  "why": "m5 handles short traces but checks only the expected steps and ignores entries beyond the fills; it passed all original cases and fails extra_trace_entry at step 3 with expected_position_units 0"
+ },
+ {
+  "defect": "No fixture tests unequal trace lengths.",
+  "mutant": "m6",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "4/12",
+  "why": "m6 treats any length inequality as NO_FAULT_WITNESS and passed all four equal-length fixtures; the two added unequal-length fixtures fail it in both the short and extra directions"
+ }
+]

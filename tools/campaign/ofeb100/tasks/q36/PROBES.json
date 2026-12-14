@@ -1,0 +1,30 @@
+[
+ {
+  "defect": "No unmatched record tests unresolved IDs or exclusion from epochs.",
+  "mutant": "m4",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "2/11"
+ },
+ {
+  "defect": "No epoch number repeats across sessions.",
+  "mutant": "m5",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "1/11"
+ },
+ {
+  "defect": "Control receipt order and tie-breaking are unchallenged.",
+  "mutant": "m6",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "1/11"
+ },
+ {
+  "defect": "Empty records and empty session maps are untested.",
+  "mutant": "m7",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "2/11"
+ }
+]

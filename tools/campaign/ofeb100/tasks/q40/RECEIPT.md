@@ -8,16 +8,26 @@ Budgets: max_tokens 8192, grader timeout 300 s
 
 ## File hashes (sha256)
 
-- `alt_correct.py` 4424f5449ba5a4e2885b961386b5cf546047defdf9e8933fb990a19e797bbead
-- `cases.json` 4129ada8e8ca6c0986570dbdb4175f4d3e1c2c73a99d12ca1c1ac0cd30dfb77a
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `PROBES.json` 1731b5361ea6cf31609376112382d3925d580e421832b7e6bd71aa9c5fd12a87
+- `alt_correct.py` 7aac4496f678a03c8f5f782df988f35dd4c0a5641d07d38037019001a8426445
+- `cases.json` 169aa6f0a1730a2cefa6aa8c69b6b6f4f70b2d9eb977c04285a22fb1fcbfb0bb
 - `fixtures/all_pass_marks_valid.json` 23854264c5e4e7a094ca143ce04d294833e123193fd483ed1359c031111b28a7
 - `fixtures/empty_event_sequence.json` 3e290e3b9005067c02ae61d10e8f33fb6590b72dd7fd28ed0785f24dd891f274
+- `fixtures/extra_trace_entry.json` f3486c5dc5e0e53a99e345ae48419295e6616465274c4d197af03263194eb506
 - `fixtures/initial_position_boundary_defect.json` fa777e5f754dbb8b46b0e75bd7513af0b16a3cc2d4cf06afcfb3bd97743f3812
 - `fixtures/mid_trace_defect_final_value_matches.json` 51a08be127df3fe52cc1064f1fbcb84780999407d8ba69c13fdf769f7f3d5cb2
-- `grader.py` a6019c4b38eba4e9807278fcea7aed4735450861e114bb57660a7fdbaffca5b9
+- `fixtures/short_trace_missing_entry.json` be1b1eb1a10a3a87a4933c2e2af6b3424f1d85c7fbf5b153047fff42d1ce0261
+- `grader.py` 6940c5f0a1b25b48234251c4b37d4760a24ae20dd309f3727ea4e34a5e69c1db
 - `mutants/m1.py` c0993f73dc43a026ee93dbc3d75a9e82966816a5f8b0dcb67d32198d36c4bcf9
-- `mutants/m2.py` fc937e7ad48af74dc87103cadab22ddcec87d63107ab3fc3cafad53bc547d3b2
+- `mutants/m2.py` 68093c75dd1e4d94d850809d87df54f26e7aa7386d8be26cc7f92d591c3853a0
 - `mutants/m3.py` 613673228cda6bd6df2702be7b856b9f376fac3d1b3354d9bc22bb0bc8d68fb8
-- `reference.py` 98cb97ee89bfca32dc3414188f04539a128fb8cd260017d4631ef6b93372e38a
-- `spec.md` dc5321a560aa4f5ade11f743be1c22528e303ecf8facfc44c8e2cda5e71612c6
-- `task.json` 75789ba27e0f084cf5b21cdfa704548bd77fc0c00d103edfe9f3849ef59ff77d
+- `mutants/m4.py` f3be41070f1b343dacd3e4e6f199af790dc08b2d49d6d130915c4a1bafdf1e15
+- `mutants/m5.py` feaefbe1196632f4affccdc11c38780f49b4f5ded07c7de612a1aa7a4f7ac204
+- `mutants/m6.py` 8be7c598578c6fc893bc14ddcff9f106798d91db190441f1b9483d994ec4ceba
+- `reference.py` 1098e14f81bf4866544f44ca41db9fa2cdfb199a24faf0e78fac943553ffe6a1
+- `spec.md` fdcd8c4d95553cc81f18befd827f48e97c6378ceb1c5b39f4428970cd39ffb9b
+- `task.json` fc7eaebd9a4617ff9728c33a116d223109c2c889c5ce7eb0321a977ebc4f2829

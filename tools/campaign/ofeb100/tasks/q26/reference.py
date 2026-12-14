@@ -12,6 +12,8 @@ def audit_holdout(payload):
          "LOSO_NOT_POSITIVE", "REPORT_POSITIVE_LOSO_AT_EVERY_STOP"),
         (payload["tested_variants_n"] > 1 and not payload["bh_adjusted"],
          "MULTIPLE_TESTING_NOT_CORRECTED", "APPLY_BH_ACROSS_ALL_TESTED_VARIANTS"),
+        (payload["estimate_ticks"] <= 0 or payload["ci95_ticks"][0] <= 0,
+         "NON_POSITIVE_HOLDOUT_EXCESS", "REPORT_POSITIVE_HOLDOUT_EXCESS_WITH_CI_EXCLUDING_ZERO"),
     ]
     step, evidence = "NONE", "NONE"
     for bad, name, repair in checks:

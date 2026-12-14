@@ -1,0 +1,23 @@
+[
+ {
+  "defect": "Equal-revision corrections can overwrite observations.",
+  "mutant": "m4",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "3/10"
+ },
+ {
+  "defect": "Higher revisions bypass kind and authority checks.",
+  "mutant": "m5",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "2/10"
+ },
+ {
+  "defect": "No fixture tests equal or stale revisions or multiple distinct corrections to one identity.",
+  "mutant": "m6",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "3/10"
+ }
+]

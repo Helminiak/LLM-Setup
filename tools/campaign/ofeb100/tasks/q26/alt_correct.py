@@ -11,6 +11,8 @@ def audit_holdout(payload):
         issue = ("LOSO_NOT_POSITIVE", "REPORT_POSITIVE_LOSO_AT_EVERY_STOP")
     elif payload["tested_variants_n"] > 1 and not payload["bh_adjusted"]:
         issue = ("MULTIPLE_TESTING_NOT_CORRECTED", "APPLY_BH_ACROSS_ALL_TESTED_VARIANTS")
+    elif payload["estimate_ticks"] <= 0 or payload["ci95_ticks"][0] <= 0:
+        issue = ("NON_POSITIVE_HOLDOUT_EXCESS", "REPORT_POSITIVE_HOLDOUT_EXCESS_WITH_CI_EXCLUDING_ZERO")
     else:
         issue = ("NONE", "NONE")
     step, evidence = issue

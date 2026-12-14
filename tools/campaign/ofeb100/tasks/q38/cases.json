@@ -1,8 +1,8 @@
 {
   "cases": [
     {"name": "all_eligible_required", "fixture": "fixtures/all_eligible_required.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "answer the all-eligible population and report the signal-triggered analysis separately"},
-    {"name": "signal_triggered_required", "fixture": "fixtures/signal_triggered_required.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "answer the signal-triggered population even when the other conclusion is more favorable"},
+    {"name": "signal_triggered_required", "fixture": "fixtures/signal_triggered_required.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "query the same fixed analysis pair for the signal-triggered population even when its conclusion is the more favorable one"},
     {"name": "required_analysis_missing", "fixture": "fixtures/required_analysis_missing.json", "kind": "risk", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "abstain instead of substituting the other population"},
-    {"name": "reverse_order_same_record", "fixture": "fixtures/reverse_order_same_record.json", "kind": "negative", "expected": "population matching is independent of analysis list order"}
+    {"name": "reverse_order_same_record", "fixture": "fixtures/reverse_order_same_record.json", "kind": "negative", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "same record and same conclusions as all_eligible_required with the analysis list order reversed"}
   ]
 }

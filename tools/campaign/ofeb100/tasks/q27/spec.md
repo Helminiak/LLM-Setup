@@ -9,8 +9,11 @@ position and exact P&L without counting an execution acknowledgement as another 
 
 ## Provenance
 
-- E08 records that the local Bookmap capture can carry execution and passive-order identifiers; this supports using a
-  stable synthetic `exec_id` to deduplicate executions. It does not establish a broker wire contract.
+- [OWNER] No evidence-register Q-row exists for Q27: the register's assignment table (`EVIDENCE-REGISTER.md`
+  section 2) has rows for Q01–Q20 only; no row is invented for Q27 and reuse and gap are stated inline here.
+- E08 records that 73 % of TRADE records carry aggressor and passive order IDs and that `execution_start/end` groups
+  aggressor orders. It documents order IDs and execution grouping, not unique execution IDs; the stable synthetic
+  `exec_id` deduplication rule is an `[OWNER]` interface rule. E08 does not establish a broker wire contract.
 - E10 is the verified local Rithmic/NT8 bridge evidence for lifecycle and reconnect work, but its production wire
   mapping is not assumed here. The event schema and cancel/replace semantics are an `[OWNER]` synthetic contract.
 - E01/E02 establish integer tick-grid processing in the local order-flow engine; the event stream here is a small,
@@ -39,6 +42,8 @@ old-order cancel acknowledgement cannot cancel the active replacement. Status pr
 `realized_pnl_cents`, `unrealized_pnl_cents`, and `fees_cents` are integer cents. No interval or distribution output
 exists, so there is no empty-set encoding to interpret.
 
-The cases include long and short chains, partial fills, a fill exactly at the replacement boundary, an old-order
-cancel race, duplicate execution reports, non-integral average entry, realised and unrealised P&L, and one-time fees.
+The cases include long and short chains, partial fills, a fill exactly at the replacement boundary with a duplicate
+execution report, an old-order cancel leaving a positive WORKING remainder, an active cancellation at a filled target,
+duplicate execution reports, non-integral average entry retained after a partial close, realised and unrealised P&L,
+and one-time fees.
 

@@ -1,0 +1,30 @@
+[
+ {
+  "defect": "Hardcoding per-side cost=150 instead of commission+fee passes all 83 cases, although it would understate risk and could breach the budget under higher costs.",
+  "mutant": "m12",
+  "signal": "case_mismatch",
+  "before": "0/83",
+  "after": "1/87"
+ },
+ {
+  "defect": "stop_slip_ticks is 1 in every case; hardcoding slip=1 passes all cases.",
+  "mutant": "m13",
+  "signal": "case_mismatch",
+  "before": "0/83",
+  "after": "1/87"
+ },
+ {
+  "defect": "Hardcoding max_age_ns=50 passes all cases; the only other value is in a case that returns missing_snapshot before the freshness check.",
+  "mutant": "m14",
+  "signal": "case_mismatch",
+  "before": "0/83",
+  "after": "1/87"
+ },
+ {
+  "defect": "Minor: no case requires filtering by event session id; ignoring it passes all cases.",
+  "mutant": "m15",
+  "signal": "case_mismatch",
+  "before": "0/83",
+  "after": "1/87"
+ }
+]

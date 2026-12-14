@@ -8,6 +8,8 @@ age filtering so that old execution reports and emergency controls remain author
 
 ## Provenance
 
+- No Q36 row exists in `EVIDENCE-REGISTER.md`; the register's Q-table covers Q01–Q20 only. Reuse and gap are stated
+  inline here.
 - E08 in `EVIDENCE-REGISTER.md` establishes that the recovered event corpus supports event-level identity and order
   attribution; this assignment extends that integrity concern to a synthetic session/calendar map.
 - E02 (`/home/joe/DR100/program/ttw/engine/flow_engine.py`) is reused for the point-in-time convention and its
@@ -20,19 +22,21 @@ age filtering so that old execution reports and emergency controls remain author
 
 The session interval is authoritative: `event_time_ns` is matched to one half-open interval. The record's declared
 trading/session dates cannot override that match. `resolved` is sorted by `record_id`; an unmatched record is listed
-in `unresolved_record_ids`. The interval encoding is `[start_ns,end_ns)`, so an end point belongs to the next session.
+in `unresolved_record_ids` and does not create or extend any epoch row. The interval encoding is `[start_ns,end_ns)`,
+so an end point belongs to the next session.
 
 Kind classification precedes age. Only `MARKET_OBSERVATION` can enter `stale_market_record_ids`; an observation is stale
-only for age strictly greater than `market_max_age_ns`, so equality remains applied. Every execution report and emergency
-control/release is included in `applied_record_ids` regardless of age. Emergency state is then evaluated from applied
-control records in `(recv_time_ns, record_id)` order; `EMERGENCY_CONTROL` sets `emergency_active=true` and
-`EMERGENCY_RELEASE` sets it false, with the last applied control winning. There are no intervals or distributions in
-the returned value.
+only for age strictly greater than `market_max_age_ns`, so equality remains applied. Every `EXECUTION_REPORT`,
+`EMERGENCY_CONTROL`, and `EMERGENCY_RELEASE` is included in `applied_record_ids` regardless of age. Emergency state is
+then evaluated from applied control records in `(recv_time_ns, record_id)` order — receipt time ascending and
+`record_id` breaking ties — `EMERGENCY_CONTROL` sets `emergency_active=true` and `EMERGENCY_RELEASE` sets it false,
+with the last applied control winning. There are no intervals or distributions in the returned value.
 
 Epoch grouping is keyed by both resolved `session_id` and record `sequence_epoch`. A sequence restart therefore makes a
-new row even if the session and dates are unchanged. Each row uses integer minimum/maximum sequence and count. The
-empty input has empty `resolved`, `unresolved_record_ids`, `applied_record_ids`, `stale_market_record_ids`, `epochs`,
-and `emergency_active=false`.
+new row even if the session and dates are unchanged, and the same sequence-epoch number used by two different
+sessions makes two separate rows. Each row uses integer minimum/maximum sequence and count. Empty records, an empty
+session map, or the empty input has empty `resolved`, `unresolved_record_ids`, `applied_record_ids`,
+`stale_market_record_ids`, `epochs`, and `emergency_active=false`.
 
 All input kinds are enumerated exactly above. The returned value has no free-form strings; every field is a list, an
 integer-valued nested list, or the boolean `emergency_active`. Integers are used for dates, sequence values, and time;

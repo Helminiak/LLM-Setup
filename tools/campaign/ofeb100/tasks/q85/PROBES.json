@@ -1,0 +1,23 @@
+[
+ {
+  "defect": "Overfill checks did not test unintended position reversal: the packet carried no starting position, so a fill exceeding the remainder could not take the position across zero and no case could distinguish that defect",
+  "mutant": "m61_overfill_accepts_position_reversal",
+  "signal": "case_mismatch",
+  "before": "0/164",
+  "after": "2/174"
+ },
+ {
+  "defect": "Order remainders did not verify authoritative position reconciliation: the packet carried no authoritative position balance, so remaining_qty was only checked against the order's own local counters",
+  "mutant": "m62_position_balance_ignored",
+  "signal": "case_mismatch",
+  "before": "0/164",
+  "after": "2/174"
+ },
+ {
+  "defect": "E04 describes a statistical screen and cannot establish the attributed event-accounting rule",
+  "mutant": null,
+  "signal": "assertion",
+  "before": "spec.md attributed 'a defined universe is accounted for rather than silently dropped' to E04 aggregate.py",
+  "after": "spec.md Provenance now states E04 is a predeclared statistical screen whose fields do not define duplicate collapse, cutoff visibility, sequence ordering or gap refusal; the event-accounting rule is [OWNER]-defined in this task (PROBES.md quotes the E04 register line)"
+ }
+]

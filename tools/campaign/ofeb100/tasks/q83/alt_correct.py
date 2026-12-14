@@ -33,6 +33,11 @@ def _positive_price(value, leg):
 def _valid(packet):
     if not isinstance(packet, dict):
         return False
+    for key in ("leg", "as_of", "max_mark_age", "fee_per_contract_cents",
+                "max_position", "snapshot", "events", "unresolved_reports",
+                "mark", "request"):
+        if key not in packet:
+            return False
     for key in ("as_of", "max_mark_age", "fee_per_contract_cents", "max_position"):
         value = packet.get(key)
         if not _plain_int(value) or value < 0:

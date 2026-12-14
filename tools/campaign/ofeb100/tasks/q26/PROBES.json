@@ -1,0 +1,23 @@
+[
+  {
+    "defect": "No case returns LOSO_NOT_POSITIVE",
+    "mutant": "m4_ignores_loso_zero",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "4/18"
+  },
+  {
+    "defect": "No case returns MULTIPLE_TESTING_NOT_CORRECTED",
+    "mutant": "m5_ignores_unadjusted_multiplicity",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "4/18"
+  },
+  {
+    "defect": "Selection checks alone cannot establish positive excess",
+    "mutant": "m6_omits_positive_excess_gate",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "2/18"
+  }
+]

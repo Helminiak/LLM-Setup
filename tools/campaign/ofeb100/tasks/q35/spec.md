@@ -8,6 +8,8 @@ and report an unobserved sequence number without inventing an interpolated recor
 
 ## Provenance
 
+- No Q35 row exists in `EVIDENCE-REGISTER.md`; the register's Q-table covers Q01–Q20 only. Reuse and gap are stated
+  inline here.
 - E08 in `EVIDENCE-REGISTER.md` records that the recovered exporter corpus contains passive/aggressor order IDs and
   supports event attribution at scale. It motivates treating identity and replay handling as explicit state rather
   than trusting arrival order; this assignment does not claim that the corpus supplies a correction wire contract.
@@ -19,11 +21,12 @@ and report an unobserved sequence number without inventing an interpolated recor
 ## Contract and precedence
 
 `event_id` deduplication is first: a replayed event is counted in `duplicate_count` and has no state effect. For a
-new event, a higher `revision` replaces the retained identity value. A lower revision cannot replace it. An
-authoritative `CORRECTION` is the only record type allowed to replace an earlier identity value under the correction
-rule; fixtures use valid records, so a non-authoritative correction is not a scored path. The final state is sorted
-by integer identity. `corrections_applied` is the number of final identities retained from an authoritative correction,
-not the number of correction packets seen.
+new event, the first record retained for an identity is the baseline. Only an authoritative `CORRECTION` may replace
+an earlier identity value, and only when its `revision` is strictly greater than the currently retained revision. An
+`OBSERVATION` never replaces an already retained identity (it is a first-seen value); a non-authoritative
+`CORRECTION` never replaces; a lower or equal revision never replaces. The final state is sorted by integer identity.
+`corrections_applied` is the number of final identities retained from an authoritative correction, not the number of
+correction packets seen.
 
 The sequence range starts at `start_sequence` and ends at the maximum supplied sequence. An empty record list has an
 empty range, `gap_sequences=[]`, and `gap_status=NO_GAP`. A missing sequence is reported exactly as an integer in

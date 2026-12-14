@@ -2469,6 +2469,59 @@
         "reason": "risk_budget_violation"
       },
       "fails": []
+    },
+    {
+      "name": "stale_signal_exposes_over_budget_fill_retention",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/stale_signal_exposes_over_budget_fill_retention.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "stale_event",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": 1,
+        "target_position_contracts": 1,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 0,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 100000,
+        "fill_count": 1,
+        "emergency_inhibited": false,
+        "event_errors": [
+          {
+            "seq": 2,
+            "kind": "signal",
+            "reason": "stale_event"
+          },
+          {
+            "seq": 3,
+            "kind": "execution",
+            "reason": "risk_budget_violation",
+            "order_id": "O1",
+            "fill_id": "F1",
+            "side": "buy",
+            "qty": 1,
+            "price_tick": 100,
+            "state": "filled"
+          }
+        ]
+      },
+      "fails": [
+        "m10"
+      ]
     }
   ],
   "implementations": {

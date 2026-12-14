@@ -37,6 +37,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m3",
         "m5",
         "m7",
@@ -85,8 +88,10 @@
         "alt_correct",
         "m1",
         "m10",
-        "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m2",
         "m3",
         "m5",
@@ -97,6 +102,7 @@
         "reference"
       ],
       "fail": [
+        "m11",
         "m4"
       ]
     },
@@ -154,8 +160,10 @@
         "alt_correct",
         "m1",
         "m10",
-        "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m3",
         "m6",
         "m7",
@@ -164,6 +172,7 @@
         "reference"
       ],
       "fail": [
+        "m11",
         "m2",
         "m4",
         "m5"
@@ -201,6 +210,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m2",
         "m3",
         "m4",
@@ -328,8 +340,10 @@
         "alt_correct",
         "m1",
         "m10",
-        "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m5",
         "m6",
         "m7",
@@ -338,6 +352,7 @@
         "reference"
       ],
       "fail": [
+        "m11",
         "m2",
         "m3",
         "m4"
@@ -386,8 +401,10 @@
         "alt_correct",
         "m1",
         "m10",
-        "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m5",
         "m6",
         "m7",
@@ -396,6 +413,7 @@
         "reference"
       ],
       "fail": [
+        "m11",
         "m2",
         "m3",
         "m4"
@@ -405,8 +423,7 @@
       "name": "net_boundary",
       "kind": "boundary",
       "invariants": [
-        "net_accounting",
-        "stop_first"
+        "net_accounting"
       ],
       "fixture": "fixtures/net_boundary.json",
       "expected": {
@@ -454,8 +471,10 @@
         "alt_correct",
         "m1",
         "m10",
-        "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m3",
         "m5",
         "m6",
@@ -465,6 +484,7 @@
         "reference"
       ],
       "fail": [
+        "m11",
         "m2",
         "m4"
       ]
@@ -525,6 +545,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m6",
         "m7",
         "m8",
@@ -585,6 +608,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m3",
         "m6",
         "m8",
@@ -652,6 +678,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m3",
         "m6",
         "m7",
@@ -699,6 +728,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m3",
         "m6",
         "m7",
@@ -748,6 +780,9 @@
         "m10",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m2",
         "m3",
         "m5",
@@ -795,8 +830,10 @@
         "alt_correct",
         "m1",
         "m10",
-        "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m2",
         "m3",
         "m5",
@@ -806,6 +843,7 @@
         "reference"
       ],
       "fail": [
+        "m11",
         "m4",
         "m9"
       ]
@@ -822,19 +860,22 @@
       "expected": {
         "rows": [
           {
-            "status": "open",
+            "status": "time",
             "filled": 2,
-            "realized": 0,
+            "realized": 7500,
             "unrealized": 0,
-            "gross": 0,
-            "costs": 1250,
-            "net": -1250,
-            "risk": 21250
+            "gross": 7500,
+            "costs": 2500,
+            "net": 5000,
+            "risk": 0
           }
         ],
-        "closed": 0,
-        "net_closed": 0,
-        "expectancy": [],
+        "closed": 1,
+        "net_closed": 5000,
+        "expectancy": [
+          5000,
+          1
+        ],
         "uncertainty": "unestimated"
       },
       "pass": [
@@ -842,8 +883,11 @@
         "m1",
         "m10",
         "m12",
+        "m14",
+        "m15",
         "m2",
         "m3",
+        "m5",
         "m6",
         "m7",
         "m8",
@@ -852,8 +896,8 @@
       ],
       "fail": [
         "m11",
-        "m4",
-        "m5"
+        "m13",
+        "m4"
       ]
     },
     {
@@ -888,6 +932,9 @@
         "m1",
         "m11",
         "m12",
+        "m13",
+        "m14",
+        "m15",
         "m2",
         "m3",
         "m4",
@@ -921,6 +968,67 @@
             "costs": 1250,
             "net": 3750,
             "risk": 36250
+          },
+          {
+            "status": "stop",
+            "filled": 2,
+            "realized": -30000,
+            "unrealized": 0,
+            "gross": -30000,
+            "costs": 2500,
+            "net": -32500,
+            "risk": 0
+          }
+        ],
+        "closed": 1,
+        "net_closed": -32500,
+        "expectancy": [
+          -32500,
+          1
+        ],
+        "uncertainty": "unestimated"
+      },
+      "pass": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m13",
+        "m14",
+        "m2",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fail": [
+        "m12",
+        "m15",
+        "m3",
+        "m4",
+        "m5"
+      ]
+    },
+    {
+      "name": "gap_after_exit",
+      "kind": "boundary",
+      "invariants": [
+        "causal_snapshot",
+        "net_accounting"
+      ],
+      "fixture": "fixtures/gap_after_exit.json",
+      "expected": {
+        "rows": [
+          {
+            "status": "unknown",
+            "filled": 0,
+            "realized": 0,
+            "unrealized": 0,
+            "gross": 0,
+            "costs": 0,
+            "net": 0,
+            "risk": 0
           }
         ],
         "closed": 0,
@@ -933,18 +1041,21 @@
         "m1",
         "m10",
         "m11",
+        "m12",
+        "m13",
+        "m15",
         "m2",
         "m3",
+        "m4",
         "m6",
-        "m7",
         "m8",
         "m9",
         "reference"
       ],
       "fail": [
-        "m12",
-        "m4",
-        "m5"
+        "m14",
+        "m5",
+        "m7"
       ]
     }
   ]

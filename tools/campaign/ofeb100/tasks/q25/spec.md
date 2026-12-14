@@ -9,8 +9,11 @@ valid. It does not recompute the estimate or claim that an order-flow pattern is
 
 ## Provenance
 
-- E03 is reused for the distinction between labelled events and repeated observations and for the fixed outcome
-  result represented by integer ticks.
+- E03 is reused only for the distinction between labelled events and repeated observations. E03's labeller uses
+  fractional float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and does not establish an integer-tick result
+  basis; the supplied integer ticks are an `[OWNER]` synthetic interface field.
+- This task has no register row: the evidence register's assignment table covers Q01–Q20 only. Its reuse and
+  remaining owner-defined gaps are stated inline here.
 - E04 is reused directly for frozen definitions, session-block uncertainty, positive leave-one-session-out
   performance at every stop, and Benjamini–Hochberg correction across tested hypothesis/stop pairs.
 - The window records, selection rule, and returned vocabulary are `[OWNER]` synthetic interface fields. They are not

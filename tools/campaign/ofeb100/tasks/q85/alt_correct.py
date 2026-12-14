@@ -42,6 +42,8 @@ def _shape_ok(p):
         return False
     if not _int(p.get("review_qty_threshold")) or p["review_qty_threshold"] < 0:
         return False
+    if not _int(p.get("position_before")) or not _int(p.get("position_balance")):
+        return False
     rows = p.get("events")
     if not isinstance(rows, list):
         return False
@@ -137,6 +139,10 @@ def reconstruct(packet):
                 return _rejected("inconsistent", "invalid_transition")
             stage = "rejected"
         trace.append([seq, kind, qty, px])
+
+    moved = done_qty if packet["side"] == "buy" else -done_qty
+    if packet["position_before"] + moved != packet["position_balance"]:
+        return _rejected("inconsistent", "position_mismatch")
 
     direction = 1 if packet["side"] == "sell" else -1
     cash = sum(direction * q * p * unit for q, p in executed)

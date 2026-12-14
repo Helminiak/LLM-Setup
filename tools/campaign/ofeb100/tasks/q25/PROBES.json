@@ -1,0 +1,30 @@
+[
+  {
+    "defect": "Frozen definitions never fail",
+    "mutant": "m4_ignores_definitions_frozen",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "2/20"
+  },
+  {
+    "defect": "Zero LOSO is masked by overlap",
+    "mutant": "m5_ignores_loso_zero",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "2/20"
+  },
+  {
+    "defect": "Session-block overlap exemption is untested",
+    "mutant": "m6_flags_session_block_overlap",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "2/20"
+  },
+  {
+    "defect": "Adjusted multiple variants are untested",
+    "mutant": "m7_flags_unadjusted_variant_count_only",
+    "signal": "case_mismatch",
+    "before": "0/12",
+    "after": "2/20"
+  }
+]

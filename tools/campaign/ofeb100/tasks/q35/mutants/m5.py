@@ -1,0 +1,27 @@
+# violates: position_reconciliation
+def reconcile_feed(payload):
+    # Defect: any strictly higher revision replaces regardless of kind or authority.
+    seen = set()
+    states = {}
+    duplicate_count = 0
+    for rec in payload["records"]:
+        event_id = rec["event_id"]
+        if event_id in seen:
+            duplicate_count += 1
+            continue
+        seen.add(event_id)
+        identity = rec["identity"]
+        current = states.get(identity)
+        if current is None or rec["revision"] > current["revision"]:
+            states[identity] = {
+                "revision": rec["revision"], "value": rec["value"],
+                "kind": rec["kind"], "authoritative": rec["authoritative"],
+            }
+    sequences = [rec["sequence"] for rec in payload["records"]]
+    gaps = [] if not sequences else [n for n in range(payload["start_sequence"], max(sequences) + 1) if n not in sequences]
+    final = [[identity, states[identity]["revision"], states[identity]["value"]] for identity in sorted(states)]
+    corrections = sum(1 for state in states.values() if state["kind"] == "CORRECTION" and state["authoritative"])
+    return {
+        "final": final, "duplicate_count": duplicate_count, "corrections_applied": corrections,
+        "gap_sequences": gaps, "gap_status": "NO_GAP" if not gaps else "UNRESOLVED_GAP",
+    }

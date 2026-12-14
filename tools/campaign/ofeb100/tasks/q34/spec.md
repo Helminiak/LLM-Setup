@@ -88,6 +88,8 @@ mark-to-trigger distance plus exit costs. The model leaves price gaps and additi
 
 ## Provenance
 
+- No Q34 row exists in `EVIDENCE-REGISTER.md`; the register's Q-table covers Q01–Q20 only. Reuse and gap are
+  stated inline here.
 - [OWNER] E03 is the register's capital-constraints baseline. `evidence/label_outcomes.py`,
   `COST` and `outcome`, supply the research net-cost convention of one outright tick per
   round trip. The fixture splits that cost equally across sides. It adds a live-style equity

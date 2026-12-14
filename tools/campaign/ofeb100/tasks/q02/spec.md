@@ -9,11 +9,12 @@ module reconstructs an order book from the owner-defined synthetic event contrac
 
 - [OWNER] Q02 is the assignment registered in `EVIDENCE-REGISTER.md` section 2 ("Q02 gap detection / replay"); the
   register has rows for Q01–Q20 only, and this task builds on that existing row rather than inventing a later one.
-- [OWNER] E02 (`evidence/flow_engine.py`, `on_mbo` and the book update helpers) is reused for the replay
-  discipline: order-book state is advanced from per-order events and a discontinuity must not be trusted as
-  contiguous state. E10 (`/home/joe/repos/rithmic-nt8-bridge`, order lifecycle and reconnect/reconciliation
-  behaviour, `evidence/p1-rc2/vectors.json`) is reused as the reconnect/reconciliation motivation for requiring
-  recovery evidence before continuing.
+- [OWNER] E02 (`evidence/flow_engine.py`, `on_mbo` and the book update helpers) is reused only for the
+  per-order book-update model (add/modify/cancel of individual orders); E02's `on_mbo` has no sequence or gap
+  handling, so the sequence-gap and discontinuity recovery discipline in this task is an `[OWNER]` synthetic
+  requirement, not an E02 capability. E10 (`/home/joe/repos/rithmic-nt8-bridge`, order lifecycle and
+  reconnect/reconciliation behaviour, `evidence/p1-rc2/vectors.json`) is reused as the
+  reconnect/reconciliation motivation for requiring recovery evidence before continuing.
 - [EXCHANGE] MDP 3.0 per-channel packet sequence numbers and the rule that a missed sequence requires recovery
   before trusting the book are recorded in `BASELINE.md` ("Market data — MDP 3.0 and MBO").
 - [VENDOR] The real tag-level recovery protocol is not in our evidence. This task therefore uses an
@@ -61,7 +62,9 @@ the later arrival is ignored. If the same `seq` differs in any field other than 
 `{"status": "abstain", "reason": "conflicting_duplicate"}`. The duplicate/conflict check runs over the whole
 eligible stream before sequence replay, so `conflicting_duplicate` takes precedence over `unrecovered_gap` and
 over an invalid transition encountered during replay. A non-integer `seq` returns
-`{"status": "abstain", "reason": "invalid_transition"}`. Unique eligible events are sorted by `seq`.
+`{"status": "abstain", "reason": "invalid_transition"}`, but this non-integer-`seq` check runs
+only after the whole-stream duplicate/conflict check, so `conflicting_duplicate` takes precedence
+over non-integer-`seq` `invalid_transition` regardless of input order. Unique eligible events are sorted by `seq`.
 
 ### Bootstrap, snapshots and gaps
 

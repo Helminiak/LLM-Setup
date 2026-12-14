@@ -1,0 +1,23 @@
+[
+ {
+  "defect": "At decision 45 both sequences are visible but the only range is at 45 instead of end_ns 40.",
+  "mutant": "m13",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/17"
+ },
+ {
+  "defect": "No case tests a sequence gap after an apparent exit.",
+  "mutant": "m14",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/17"
+ },
+ {
+  "defect": "net_boundary and risk_stop12 label stop_first without a tie.",
+  "mutant": "m15",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/17"
+ }
+]

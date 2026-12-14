@@ -1,5 +1,7 @@
 def audit_construction(payload):
     rules = (
+        (payload.get("data_status", "FRESH") != "FRESH",
+         "STALE_OR_UNKNOWN_DATA", "REBUILD_FROM_FRESH_COMPLETE_DATA"),
         (payload["outcome_selection"] == "TARGET_HITS_ONLY",
          "OUTCOME_CONDITIONING", "REBUILD_LABELS_WITHOUT_FUTURE_OUTCOME_SELECTION"),
         (payload["universe"] == "END_OF_SAMPLE_SURVIVORS",

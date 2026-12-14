@@ -23,9 +23,18 @@ def _zero(status, reason):
     }
 
 
+REQUIRED_INPUT_KEYS = (
+    "leg", "as_of", "max_mark_age", "fee_per_contract_cents", "max_position",
+    "snapshot", "events", "unresolved_reports", "mark", "request",
+)
+
+
 def _valid(packet):
     if not isinstance(packet, dict):
         return False
+    for key in REQUIRED_INPUT_KEYS:
+        if key not in packet:
+            return False
     if not _is_int(packet.get("as_of")) or packet["as_of"] < 0:
         return False
     if not _is_int(packet.get("max_mark_age")) or packet["max_mark_age"] < 0:

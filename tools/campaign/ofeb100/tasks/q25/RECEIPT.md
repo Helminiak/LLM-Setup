@@ -8,18 +8,32 @@ Budgets: max_tokens 8192, grader timeout 300 s
 
 ## File hashes (sha256)
 
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `CITATIONS.json` 9596d80f5c729a6f19db0869d4c180f51e3ece5a504c9aae56d9e9beb0057fa7
+- `PROBES.json` 3d8c97347588adf72280e26b5fe5ad74d26948555a936c8f91b6bef959247052
 - `alt_correct.py` cb16e478dc507db241ead4fd4f61ed726ce7507c3381e9673f9e418a70c01212
-- `cases.json` f485e9919f351efa01a74e8c583107201cef58651e59e8dd99678561aedba085
+- `cases.json` e13b4bca9e9e02ffb990ceed0b255bf6837b17b93a9013d092e9c19f999fc27d
 - `fixtures/clean_predeclared_session_block.json` ed6acfc024f3be8e29486ed53ebccd585d61089dd90693a5a6c39d4ddec20adb
+- `fixtures/definitions_not_frozen.json` 598d9d2fffb8d179417c13b5dd905359c8f8ba8ace26aca64d869e3e2b944fdd
 - `fixtures/event_iid_bootstrap.json` 6958aaa8da7b9337d3beba2e62096e59a0f4b4018f6e76708b66c77b226c2b5a
+- `fixtures/loso_zero.json` 1b31968a1050b2609b5513b9b457f5aa98e64fe2f24165b08ec63fd03a6526aa
+- `fixtures/multiple_variants_adjusted.json` e02dd9ec20028907a6329d3e742f616eaa939b8717d7cc92d2c20f56e0d3cff9
 - `fixtures/multiple_variants_unadjusted.json` 1d5ec2b2dc3f447234871dfc7be6ef2ce9597c8befac646808aad929e4c36dae
+- `fixtures/overlap_exempt_session_block.json` ec62490b7dc3e0827565f1a57c17b518cdd9aefd4e2b97f956a75ae40395c4b8
 - `fixtures/overlap_precedes_repeat.json` d4993e91a8053cc63e99583ba9bb683579d73f96d75dcadb34e4439e9fd9ca15
 - `fixtures/overlapping_windows.json` 844faa2a79cae2e589a0bcfe486b25908ff49cd54facb7b88f549587677a03bc
 - `fixtures/repeated_until_pass.json` a1a552f0523ee45cc982c30e7f790a9e227cedf3a5ddc181be5ed1e3c9f6c54a
-- `grader.py` 45ec15a40e217d0af72b41d132124e17e655120e4ae304b0a6d79dd586cb7582
+- `grader.py` f0fdd2de9d6efb47cf32d3ebb78f15f3368336990dfec773be860799d3d56ed6
 - `mutants/m1.py` 61aceb983747da4bb3aaf1a59c35d0b5869a5d9cc4f1a2b45b6a04eea24ef374
 - `mutants/m2.py` 08c533e98b391ecbe126eed6a2e471310093b7c487e64d897ae951aea5a477a8
 - `mutants/m3.py` 074278abf6c5a120b1e97cac6d233cff4a206ff2a6db73af2de4c856b7936d23
+- `mutants/m4_ignores_definitions_frozen.py` 453f048d46ad485b1dfc9143756ce677779cd881e2cba865f08e38d411a6168d
+- `mutants/m5_ignores_loso_zero.py` 986c18624f212d52da73dd1d0ce8eae8bdf3a0d55630ba6b1c4b5532f4e1dde8
+- `mutants/m6_flags_session_block_overlap.py` c3fe87e522ccb3de0f59c84731a8a7c47c88fc1877ce1fa20197aed12429ccc4
+- `mutants/m7_flags_unadjusted_variant_count_only.py` ff65b5a46fbe2a876a4faf6566a9257bdbc554759026f3d5ee399a63aa585c96
 - `reference.py` fef372c28130e64e85123c54bf02cec524b032297fde40957966a5785bae95cc
-- `spec.md` b2c2cd19009632faee2ba870a4cd7d2908dbb7c97c7c625206ab8b0744a0b9cb
-- `task.json` 962c352934be7a52a97aca16011f7027422f6a13b5e67367509d31b46c0f1223
+- `spec.md` 31c3791759400704f9869cb27f4c6edd311978361e4c098df30622f49abd00d6
+- `task.json` 188d62c8700b37333fb09eb82483e7607390af670f8f9622924ef5dd98f84874

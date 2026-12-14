@@ -12,11 +12,15 @@ def solve(events, snapshots, decision_time_ns):
         return {"status": "abstain", "reason": "no_data", "last_seq": None, "duplicate_count": 0, "sessions": [], "bids": [], "asks": []}
     by_seq = {}
     duplicate_count = 0
+    has_non_integer_seq = False
     for e in eligible:
         seq = e.get("seq")
-        if not isinstance(seq, int):
-            return {"status": "abstain", "reason": "invalid_transition"}
         comparable = {k: v for k, v in e.items() if k != "recv_time_ns"}
+        if not isinstance(seq, int):
+            # The duplicate/conflict pass runs over the whole eligible stream before the non-integer-seq check,
+            # so conflicting_duplicate takes precedence regardless of input order.
+            has_non_integer_seq = True
+            continue
         if seq in by_seq:
             prior = {k: v for k, v in by_seq[seq].items() if k != "recv_time_ns"}
             if prior != comparable:
@@ -24,6 +28,8 @@ def solve(events, snapshots, decision_time_ns):
             duplicate_count += 1
         else:
             by_seq[seq] = e
+    if has_non_integer_seq:
+        return {"status": "abstain", "reason": "invalid_transition"}
     ordered = [by_seq[s] for s in sorted(by_seq)]
     snap_by_seq = {s.get("snapshot_seq"): s for s in snapshots if isinstance(s, dict) and isinstance(s.get("snapshot_seq"), int)}
     orders = {}

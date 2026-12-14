@@ -9,11 +9,18 @@ related observable to the missing counterfactual.
 
 ## Provenance
 
+- `[OWNER]` Q37 has no register row: the register's by-assignment table carries rows for Q01–Q20 only, so this
+  Stage-2 assignment states its reuse and gap inline rather than citing an invented Q37 row. No register entry
+  exists for Q37 and none is claimed.
 - E04 in `EVIDENCE-REGISTER.md` establishes sample floors and abstention when a declared screen cannot support its
-  decision. This assignment reuses that evidence-sufficiency principle, not the statistical screen's numerical
-  thresholds.
-- E03 establishes that outcome definitions are fixed before evaluation. The four quantity names and their order are
-  a smaller `[OWNER]`-defined analogue; no outcome value is computed here.
+  decision, and it establishes the pre-evaluation definition freeze: its `--i-have-frozen-the-definitions` gate
+  requires definitions to be frozen before validation or holdout data may be touched. This assignment reuses that
+  evidence-sufficiency principle and attributes the definition-freezing gate to E04, not to E03; it does not reuse
+  the statistical screen's numerical thresholds.
+- E03 is the outcome labeller (entry, target, stop, horizon and cost rules). It is cited here only as the
+  behavioural reference for predeclared outcome definitions; E03 does not establish a pre-evaluation
+  definition-freezing gate and no such gate is attributed to it. The four quantity names and their order are a
+  smaller `[OWNER]`-defined analogue; no outcome value is computed here.
 - E02's point-in-time state discipline is a behavioural reference only: observed fields cannot manufacture an
   unobserved counterfactual. The scored interface is synthetic and contains no Flow42 or TTW output.
 - The exact output fields, precedence, and no-proxy rule are new `[OWNER]` contract rules. The causal or predictive

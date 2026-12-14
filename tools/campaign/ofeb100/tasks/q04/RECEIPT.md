@@ -12,6 +12,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `PROBES.json` fca57f314ea96ee2b6cbe4c7fadce52a4e65820a4709b3d27295aad85c65b4e0
 - `__pycache__/reference.cpython-314.pyc` ca661a7e67424fa2616ec9fed00b1ffb500022489a8d2fac9b074f27a3215fd0
 - `cases.json` 9e5e187b9e49849b6ccc0ec9ca296e9fe0700bdac097608e8b0ff63e80d1d56f
 - `fixtures/absorption.json` e474045241f9cb0a0ef97c8574e41bd2fbd762144d8d1b123cc3f148a715d907

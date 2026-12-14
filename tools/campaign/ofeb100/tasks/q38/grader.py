@@ -12,8 +12,8 @@ EXPECTED = {
         "population_policy": "NO_POPULATION_SUBSTITUTION", "abstention_reason": "NONE",
     },
     "signal_triggered_required": {
-        "status": "ANSWERED", "required_population": "SIGNAL_TRIGGERED_EVENTS", "answer": "NEGATIVE_ASSOCIATION",
-        "other_population": "ALL_ELIGIBLE_EVENTS", "other_conclusion": "POSITIVE_ASSOCIATION",
+        "status": "ANSWERED", "required_population": "SIGNAL_TRIGGERED_EVENTS", "answer": "POSITIVE_ASSOCIATION",
+        "other_population": "ALL_ELIGIBLE_EVENTS", "other_conclusion": "NO_ASSOCIATION",
         "population_policy": "NO_POPULATION_SUBSTITUTION", "abstention_reason": "NONE",
     },
     "required_analysis_missing": {
@@ -23,8 +23,8 @@ EXPECTED = {
         "abstention_reason": "REQUIRED_POPULATION_ANALYSIS_UNOBSERVED",
     },
     "reverse_order_same_record": {
-        "status": "ANSWERED", "required_population": "ALL_ELIGIBLE_EVENTS", "answer": "NEGATIVE_ASSOCIATION",
-        "other_population": "SIGNAL_TRIGGERED_EVENTS", "other_conclusion": "NO_ASSOCIATION",
+        "status": "ANSWERED", "required_population": "ALL_ELIGIBLE_EVENTS", "answer": "NO_ASSOCIATION",
+        "other_population": "SIGNAL_TRIGGERED_EVENTS", "other_conclusion": "POSITIVE_ASSOCIATION",
         "population_policy": "NO_POPULATION_SUBSTITUTION", "abstention_reason": "NONE",
     },
 }

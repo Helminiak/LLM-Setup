@@ -10,15 +10,8 @@ def reconcile_feed(payload):
         seen.add(event_id)
         identity = rec["identity"]
         current = states.get(identity)
-        if current is None or rec["revision"] > current["revision"]:
-            states[identity] = {
-                "revision": rec["revision"],
-                "value": rec["value"],
-                "kind": rec["kind"],
-                "authoritative": rec["authoritative"],
-            }
-        elif (rec["revision"] == current["revision"] and rec["kind"] == "CORRECTION"
-              and rec["authoritative"] and not current["authoritative"]):
+        if current is None or (rec["kind"] == "CORRECTION" and rec["authoritative"]
+                               and rec["revision"] > current["revision"]):
             states[identity] = {
                 "revision": rec["revision"],
                 "value": rec["value"],

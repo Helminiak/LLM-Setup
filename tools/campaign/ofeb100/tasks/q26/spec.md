@@ -11,8 +11,12 @@ evidence required for the claim to be credible.
 ## Provenance
 
 - E04 is reused for the frozen-definitions gate, positive leave-one-session-out performance, session-block
-  uncertainty, and multiple-testing correction. E03 supplies the distinction between a predeclared labelled outcome
-  and a result chosen after observing outcomes.
+  uncertainty, and multiple-testing correction. E03 is reused only as the outcome labeller (entry timing, target,
+  stops, horizon, round-trip cost); it does not establish discovery/holdout selection timing or the distinction
+  between a predeclared outcome and one chosen after observing outcomes. That selection-timing distinction is an
+  `[OWNER]` synthetic interface rule.
+- This task has no register row: the evidence register's assignment table covers Q01–Q20 only. Its reuse and
+  remaining owner-defined gaps are stated inline here.
 - E07's 55 discovery / 74 holdout separation is binding context: holdout observations cannot be consumed to choose a
   retained definition or universe.
 - The selection timing, universe labels, and output vocabulary are `[OWNER]` synthetic interface fields. They do not
@@ -34,18 +38,21 @@ distribution is accepted. The selection step is reported in this fixed order:
 4. otherwise `bootstrap_unit` not `SESSION_BLOCK` → `EVENT_IID_BOOTSTRAP`, requiring
    `RECOMPUTE_WITH_SESSION_BLOCK_BOOTSTRAP`;
 5. otherwise `loso_min_ticks <= 0` → `LOSO_NOT_POSITIVE`, requiring `REPORT_POSITIVE_LOSO_AT_EVERY_STOP`;
-6. otherwise more than one tested variant with `bh_adjusted` false → `MULTIPLE_TESTING_NOT_CORRECTED`, requiring
-   `APPLY_BH_ACROSS_ALL_TESTED_VARIANTS`.
+6. otherwise more than one tested variant with `bh_adjusted` false → `MULTIPLE_TESTING_NOT_CORRECTED`,
+   requiring `APPLY_BH_ACROSS_ALL_TESTED_VARIANTS`;
+7. otherwise `estimate_ticks <= 0` or `ci95_ticks[0] <= 0` → `NON_POSITIVE_HOLDOUT_EXCESS`, requiring
+   `REPORT_POSITIVE_HOLDOUT_EXCESS_WITH_CI_EXCLUDING_ZERO`.
 
-A failed step returns `CLAIM_UNSUPPORTED`; a clean payload returns `CLAIM_SUPPORTED_FOR_STATED_UNIVERSE` with
-`selection_step` and `required_evidence` equal to `NONE`. Every accepted string is enumerated in `task.json`, and the
+If all conditions pass, the status is `CLAIM_SUPPORTED_FOR_STATED_UNIVERSE` and both `selection_step` and
+`required_evidence` are `NONE`. Every accepted string is enumerated in `task.json`, and the
 precedence resolves the case where both holdout selection and survivor bias are present.
 
 ## Boundaries
 
 - `[EXCHANGE]` ES tick/cents facts are not used; integer ticks are only the supplied synthetic result basis.
 - `[ESTABLISHED]` discovery/holdout separation, frozen definitions, session-block bootstrap, LOSO stability, and
-  multiple-testing correction are methodology requirements from E03/E04 and the acceptance standard.
+  multiple-testing correction are methodology requirements from E04/E07 and the acceptance standard; E03 is the
+  outcome labeller only and does not establish selection timing.
 - `[OWNER]` all payload fields, selection labels, universe labels, integer interval encoding, precedence, and repairs
   are synthetic interface rules.
 - `[EMPIRICAL]` no new measurement is made; the fixtures contain no real or licensed data.

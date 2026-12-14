@@ -8,11 +8,9 @@ def reconcile_feed(payload):
             continue
         seen.add(rec["event_id"])
         old = states.get(rec["identity"])
-        newer = old is None or rec["revision"] > old[0]
-        same_authority = (old is not None and rec["revision"] == old[0]
-                          and rec["kind"] == "CORRECTION" and rec["authoritative"]
-                          and not old[3])
-        if newer or same_authority:
+        replace = (old is None or (rec["kind"] == "CORRECTION" and rec["authoritative"]
+                                   and rec["revision"] > old[0]))
+        if replace:
             states[rec["identity"]] = (rec["revision"], rec["value"], rec["kind"], rec["authoritative"])
     present = {rec["sequence"] for rec in payload["records"]}
     if present:

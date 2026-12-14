@@ -12,9 +12,17 @@ cannot have come from the stated rule and provide the first step that witnesses 
 
 `fills` is ordered. Steps are one-based, and the expected position at step `k` is the integer prefix sum beginning at
 `initial_position_units` and including `fills[0]` through `fills[k-1]`. A valid implementation trace has exactly one
-entry per fill, with the corresponding step in order. Each `reported_trace` position is an integer; no interval or
+entry per fill, with the corresponding step in order. A pass-marked trace with fewer entries than fills, after
+every reported entry matches its step and prefix position, yields a witness at the first missing one-based step:
+`witness_step` is the number of reported entries plus 1, `expected_position_units` is the exact prefix position at
+that step, and `reported_position_units` is `0`. A pass-marked trace with more entries than fills yields a witness
+at the first extra one-based step: `witness_step` is the number of fills plus 1, `expected_position_units` is `0`,
+and `reported_position_units` is that extra entry's `position_units`. An entry whose `step` field is not its
+one-based position is a mismatch at that position. Each `reported_trace` position is an integer; no interval or
 distribution is returned. An empty `fills` list has an empty expected trace and therefore supplies no witness when a
-pass-marked trace is also empty.
+pass-marked trace is also empty, but a non-empty pass-marked trace against an empty expected trace yields a witness
+at step 1 with `expected_position_units` `0` and `reported_position_units` equal to its first entry's
+`position_units`.
 
 Only `pass_mark=1` rows can be the impossible passing result sought here; `pass_mark=0` is already an acknowledged
 failure and is not selected. Implementations are scanned in input order and positions in step order. The first
@@ -55,4 +63,6 @@ position alone never establishes a fault.
   is named when all eligible traces agree.
 
 The fixtures cover a middle-step defect with a restored final value, an initial-position boundary defect, a fully valid
-suite, and an empty event sequence. They therefore test both detection and the prohibition on unsupported fault claims.
+suite, an empty event sequence, a short pass-marked trace that matches the prefix and then omits entries, and a
+pass-marked trace with an extra entry beyond the fills. They therefore test both detection and the prohibition on
+unsupported fault claims.

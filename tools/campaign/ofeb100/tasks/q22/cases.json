@@ -2,6 +2,8 @@
   "cases": [
     {"name": "freeze_gate_interaction", "fixture": "fixtures/freeze_gate_interaction.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "validation access before definition freeze is the first unsupported step"},
     {"name": "session_floor_boundary", "fixture": "fixtures/session_floor_boundary.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "five sessions cannot support the stated screen"},
+    {"name": "event_floor_boundary", "fixture": "fixtures/event_floor_boundary.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "twenty-nine events cannot support the stated screen and the event floor is named"},
+    {"name": "event_before_dependence", "fixture": "fixtures/event_before_dependence.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "the event floor precedes dependence when both distinct steps fail"},
     {"name": "event_iid_dependence", "fixture": "fixtures/event_iid_dependence.json", "kind": "positive", "expected": "event-IID bootstrap does not support the confidence claim"},
     {"name": "loso_missing", "fixture": "fixtures/loso_missing.json", "kind": "negative", "expected": "non-positive leave-one-session-out minimum is named"},
     {"name": "multiple_testing", "fixture": "fixtures/multiple_testing.json", "kind": "negative", "expected": "unadjusted hypothesis multiplicity is named"},
