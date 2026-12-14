@@ -17,6 +17,12 @@ and E04's freeze gate, two-stage resampling, LOSO and retention rules. E04's
 header describes joint correction but its code computes BH inside analyse(stop).
 Follow the executable per-stop families. Preserve its uncapped raw tail statistic
 even when zeros count twice. Exact ties round to even without binary conversion.
+E03's thin() compares its --thin argument directly with the supplied nanosecond
+timestamps, so its default 120 is a 120 ns gap, not 120 s; q12 does not claim
+E03's executable establishes 120 s thinning. The 120-second rule below is an
+explicit [OWNER] gap of 120000000000 ns. E03's outcome() updates MFE/MAE at the
+crossing step before returning on stop or target, which q12 reuses by including
+the crossing's full excursion and never extending observation past exit.
 
 [OWNER] E02 (evidence/flow_engine.py, _detect_touch) supplies the source-count
 and fade-direction concepts. E01 (evidence/FLOW42-MATRIX.md, Confluence) is

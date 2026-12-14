@@ -13,8 +13,7 @@ def screen(rows):
     if count < 30 or len(rows) < 6 or not signs:
         return False
     worst = min(Fraction(total - x, count - n) for n, x in rows)
-    return (rounded(Fraction(total, count), 1000) > 0
-            and rounded(worst, 100) >= 0
+    return (rounded(worst, 100) >= 0
             and rounded(Fraction(sum(signs), len(signs)), 100) >= 70)
 
 

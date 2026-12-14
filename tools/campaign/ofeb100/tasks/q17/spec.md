@@ -70,10 +70,9 @@ adjustment. This is reported only, never a gate.
 [OWNER] 4. Return retained as an ordered list of h. Require BOTH stops and
 the following at EACH stop. Round each stated statistic before comparison,
 nearest with ties to even, using exact ratios to avoid binary artifacts.
-Require at least 30 events and 6 represented sessions. Pooled mean (total
-excess / total events) rounded to thousandths of a tick must be positive.
-Omit each represented session in turn and recompute the event-weighted pooled
-mean over the rest. The minimum rounded to hundredths must be positive.
+Require at least 30 events and 6 represented sessions. Omit each represented
+session in turn and recompute the event-weighted pooled mean over the rest.
+The minimum rounded to hundredths must be positive.
 Fewer than two sessions fails without computing that minimum. Among sessions
 with at least 3 events require a nonempty set and fraction with strictly
 positive excess rounded to hundredths at least 70/100. Rank passing hypotheses

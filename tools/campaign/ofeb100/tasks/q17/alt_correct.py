@@ -9,10 +9,9 @@ def eligible(groups):
         return False
     if nearest(100 * sum(v > 0 for v in voters), len(voters)) < 70:
         return False
-    for skip in range(-1, len(groups)):
+    for skip in range(len(groups)):
         sample = [row for i, row in enumerate(groups) if i != skip]
-        scale = 1000 if skip == -1 else 100
-        if nearest(scale * sum(v for k, v in sample), sum(k for k, v in sample)) <= 0:
+        if nearest(100 * sum(v for k, v in sample), sum(k for k, v in sample)) <= 0:
             return False
     return True
 
