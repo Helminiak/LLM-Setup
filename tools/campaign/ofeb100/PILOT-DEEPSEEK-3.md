@@ -100,3 +100,26 @@ rather than adapting the reference, which is the correct behaviour.
 `preacceptance_imports.py` reports 7 mismatches across 51 tasks — q03, q05, q06, q13, q15, q29, q30 — all of the form
 "grader does not use run_cases". Those are legacy-grader tasks, so the imports gate is silent on them rather than passing
 them. The claim "imports contract clean" is true only for tasks that grade through the shared harness.
+
+## Authoring from scratch: q75 (stop versus stop-limit under a gap) — ACCEPTED at 4771611
+
+First task in the campaign written end to end by a delegated worker. Authoring itself was correct on the first attempt
+(VALIDATED PASS, 19 cases, 6 mutants, 5 own wrong solutions all rejected). It then took THREE independent review rounds,
+and not one of them was about the code:
+
+  round 1  the spec claimed the six mutants "show that the case set discriminates each declared rule". Seven rules had
+           no mutant. A true task with a false description of its own coverage.
+  round 2  the replacement text was transcribed from the reviewer's list without testing it, and two of the listed
+           rules turned out to be caught by no case either. Same defect, one level up, in my own correction.
+  round 3  two real cases added (sell limit exactly at the limit; accumulation across prints), coverage bullet now
+           provably true, RECEIPT regenerated against the current spec hash.
+  residual a sell-only first-print-limited solution still passed all 21 cases - the buy-side accumulation case did not
+           constrain the sell side. Closed by one appended case at 22.
+
+Lesson that generalises: a delegated author produces correct artifacts and unreliable claims about them, and a validator
+cannot see the difference. The frontier reviewer's value is auditing CLAIMS. Every claim of the form "the cases cover X"
+must be falsified by building the wrong solution and grading it against a reconstructed pre-change baseline: the gap is
+closed only if that solution passes the baseline and fails exactly one new case.
+
+Two further faults of mine that the same reviews caught: an uncommitted tool fix reviewed as if committed, and a summary
+line that counted a skipped task as checked ("checked 5" after comparing one).
