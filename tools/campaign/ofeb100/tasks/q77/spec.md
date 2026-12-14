@@ -60,9 +60,11 @@
   one precedence; they are not the independent mutation A3 requires, and that challenge remains
   outstanding. After the mutant table, the cases each mutant actually fails are listed, followed by
   the cases that no mutant fails; a rule counts as mutant-covered only if a mutant fails one of its
-  cases, and every other rule is carried by the cases named there. One rule is carried by cases and
-  has no order-swapping mutant at all: rule 2 tests `stale` before `uninformative`, and
-  `stale_and_uninformative_is_tagged_stale` is the only case that distinguishes those two orders.
+  cases, and every other rule is carried by the cases named there. Two rules rest on cases that no
+  mutant fails, and are stated here without any claim of uniqueness: rule 2's test order (`stale`
+  before `uninformative`) is carried by `stale_and_uninformative_is_tagged_stale`, and rule 4's
+  precedence over rules 5 and 6 is carried by `insufficient_outranks_no_net_evidence` and
+  `insufficient_outranks_below_threshold`, which no mutant in the table fails.
 
 ## Candidate contract
 
