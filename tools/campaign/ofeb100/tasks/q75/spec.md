@@ -57,15 +57,14 @@
   not estimates. No marker data, discovery or holdout, is consumed.
 - [HYPOTHESIS] Whether refusing to chase a gap with a stop-limit improves realised outcomes on ES
   is untested here. Only the outcomes implied by the stated rules are graded.
-- [OWNER] The six mutants shipped with this task are author-written and each one violates a single
-  rule; they are not the independent mutation that A3 requires, and that independent challenge
-  remains outstanding. Their coverage is partial and stated exactly: the trigger comparison, the
-  stop-limit limit test, wrong-side limit rejection, the off-tick rule, the print-size cap and the
-  exclusive buy trigger. Rules carried only by cases, with no dedicated mutant, are: the empty-tape
-  abstention, stopping at completion, the partial-versus-fill and unfilled-versus-untriggered
-  classification, rule 5 arithmetic, validity outranking the tape, every sell-side comparison, and
-  stop-limit accumulation across prints. The independent reviewer established that list; the earlier
-  wording of this section claimed every declared rule had a mutant, which was not true.
+- [OWNER] The six mutants shipped with this task are author-written and each violates a single rule;
+  they are not the independent mutation that A3 requires, and that independent challenge remains
+  outstanding. Their coverage is partial: filling at the printing price (m1), the stop-limit limit
+  filter (m2), wrong-side limit rejection (m3), the off-tick rule (m4), the print-size cap (m5) and
+  the inclusive trigger on both sides (m6). Rules with no dedicated mutant, carried by cases, are:
+  the empty-tape abstention, stopping at completion, the partial-versus-fill and
+  unfilled-versus-untriggered classification, rule 5 arithmetic, validity outranking the tape,
+  sell-side limit inclusivity and rejection, and stop-limit accumulation across prints.
 
 ## Candidate contract
 

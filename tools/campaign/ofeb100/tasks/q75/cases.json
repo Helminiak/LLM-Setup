@@ -388,6 +388,47 @@
     "slippage_cents": 550
    },
    "boundary": true
+  },
+  {
+   "name": "stop_limit_sell_fills_at_print_exactly_at_limit",
+   "kind": "boundary",
+   "rule": "[OWNER] Sell stop-limit trigger 4500.00, limit 4497.50. The 4497.00 gap print triggers the order 12 ticks through the trigger but prints below the limit and is skipped; the next print is exactly at the limit and is inside it, so the sell-side limit comparison is inclusive and the order fills 2 at 4497.50. Read the limit as exclusive and this order never fills.",
+   "fixture": "fixtures/stop_limit_sell_fills_at_print_exactly_at_limit.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 2,
+    "trigger_price_cents": 449700,
+    "trigger_gap_ticks": 12,
+    "filled_qty": 2,
+    "notional_cents": 899500,
+    "avg_price_cents": 449750,
+    "slippage_cents": 500
+   }
+  },
+  {
+   "name": "stop_limit_buy_accumulates_across_three_prints",
+   "kind": "positive",
+   "rule": "[OWNER] Buy stop-limit trigger 4500.00, limit 4501.00, 5 contracts. The trigger print offers 2, a print above the limit is skipped, and the order keeps working: 2 more at 4500.75 and the last contract at 4501.00. A stop-limit fills across as many prints as it needs, so taking only the first eligible print leaves it a partial of 2 rather than a fill of 5.",
+   "fixture": "fixtures/stop_limit_buy_accumulates_across_prints.json",
+   "invariants": [
+    "partial_fill_correctness",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 2,
+    "trigger_price_cents": 450025,
+    "trigger_gap_ticks": 1,
+    "filled_qty": 5,
+    "notional_cents": 2250300,
+    "avg_price_cents": 450060,
+    "slippage_cents": 300
+   }
   }
  ]
 }
