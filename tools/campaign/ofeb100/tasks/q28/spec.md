@@ -39,11 +39,18 @@ quantity and makes `safe_to_trade` false. A later execution may change position 
 make that order working.
 
 `order_states` is encoded as an ascending list of dictionaries. `avg_entry_ticks` is a reduced integer rational pair;
-flat is `[0,1]`. There are no interval or distribution fields, so no empty-set encoding applies. All accepted strings
-are enumerated in `task.json`: order states `WORKING`, `UNKNOWN`, `CANCELLED`, `FILLED`; emergency states `CLEAR`,
-`INHIBITED`; and actions/record kinds as listed there.
+flat is `[0,1]`. Same-side fills average the old rational average with the fill price without dropping the old
+denominator: from `[n,d]` with open size `p` and a same-side fill `q` at price `x`, the new average is
+`[n*|p| + x*|q|*d, (|p|+|q|)*d]` reduced. There are no interval or distribution fields, so no empty-set encoding
+applies. All accepted strings are enumerated in `task.json`: order states `WORKING`, `UNKNOWN`, `CANCELLED`, `FILLED`;
+emergency states `CLEAR`, `INHIBITED`; and actions/record kinds as listed there.
+
+All inputs are integral: prices, quantities, timestamps, and fee rates are integers, and every average is an exact
+rational pair. Realised and unrealised P&L cents are computed exactly as rational values and must be integral. The
+grader asserts that each exact cent value has denominator one; a non-integral result is rejected rather than rounded
+(no floor or truncation is applied), so fixtures are chosen to keep every exact cent result integral.
 
 Fixtures cover an UNKNOWN order, stale market plus stale execution, duplicate fill acknowledgement, a working-order
-boundary, long and short positions, a non-integral average, realised and unrealised P&L, one-time fees, and emergency
-inhibition followed by controlled recovery.
+boundary, long and short positions, a non-integral average, a fractional intermediate average followed by another
+same-side fill, realised and unrealised P&L, one-time fees, and emergency inhibition followed by controlled recovery.
 

@@ -9,6 +9,7 @@ def audit(payload):
         (payload["loso_min_ticks"] <= 0, "LOSO_NOT_POSITIVE"),
         (payload["tested_hypotheses_n"] > 1 and not payload["bh_adjusted"],
          "MULTIPLE_TESTING_NOT_CORRECTED"),
+        (payload["data_status"] != "FRESH", "STALE_OR_UNKNOWN_DATA"),
     ]
     failed_screen = [label for failed, label in screen if failed]
     limits = list(failed_screen)

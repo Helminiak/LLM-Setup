@@ -15,6 +15,11 @@ def expected(p):
     mark = int(p["initial_mark_ticks"])
     inhibited = False
 
+    def integral_cents(value):
+        if value.denominator != 1:
+            raise ValueError("non-integral cents: %s" % value)
+        return value.numerator
+
     def execute(q, px):
         nonlocal pos, avg, realized
         if pos == 0:
@@ -24,7 +29,7 @@ def expected(p):
             pos += q
         else:
             close = min(abs(pos), abs(q))
-            realized += int(((px - avg) if pos > 0 else (avg - px)) * close * 1250)
+            realized += integral_cents(((px - avg) if pos > 0 else (avg - px)) * close * 1250)
             pos += q if close == abs(pos) else (-close if pos > 0 else close)
             rem = abs(q) - close
             if rem:
@@ -57,7 +62,7 @@ def expected(p):
     states = [{"order_id": k, "state": v[0], "working_qty": v[1] if v[0] == "WORKING" else 0}
               for k, v in sorted(orders.items())]
     working = sum(x["working_qty"] for x in states)
-    unrealized = 0 if not pos else int(((mark - avg) if pos > 0 else (avg - mark)) * abs(pos) * 1250)
+    unrealized = 0 if not pos else integral_cents(((mark - avg) if pos > 0 else (avg - mark)) * abs(pos) * 1250)
     emergency = "INHIBITED" if inhibited else "CLEAR"
     return {"position": pos, "filled_qty": filled, "working_qty": working, "order_states": states,
             "avg_entry_ticks": [avg.numerator, avg.denominator], "realized_pnl_cents": realized,

@@ -1,9 +1,170 @@
 {
   "cases": [
-    {"name": "randomized_interval_excludes_zero", "fixture": "fixtures/randomized_interval_excludes_zero.json", "kind": "positive", "expected": "positive randomized result supports the stated estimand"},
-    {"name": "uncertainty_boundary_crosses_zero", "fixture": "fixtures/uncertainty_boundary_crosses_zero.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "positive point estimate coexists with a zero-containing interval"},
-    {"name": "observational_association_only", "fixture": "fixtures/observational_association_only.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "observational result remains association only"},
-    {"name": "screen_underpowered", "fixture": "fixtures/screen_underpowered.json", "kind": "negative", "expected": "failed screen is insufficient evidence"},
-    {"name": "multiple_testing_unadjusted", "fixture": "fixtures/multiple_testing_unadjusted.json", "kind": "negative", "expected": "unadjusted multiple testing fails the screen"}
+    {
+      "name": "randomized_interval_excludes_zero",
+      "fixture": "fixtures/randomized_interval_excludes_zero.json",
+      "kind": "positive",
+      "expected": "positive randomized result supports the stated estimand",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "uncertainty_boundary_crosses_zero",
+      "fixture": "fixtures/uncertainty_boundary_crosses_zero.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "positive point estimate coexists with a zero-containing interval"
+    },
+    {
+      "name": "observational_association_only",
+      "fixture": "fixtures/observational_association_only.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "observational result remains association only"
+    },
+    {
+      "name": "screen_underpowered",
+      "fixture": "fixtures/screen_underpowered.json",
+      "kind": "negative",
+      "expected": "failed screen is insufficient evidence",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "multiple_testing_unadjusted",
+      "fixture": "fixtures/multiple_testing_unadjusted.json",
+      "kind": "negative",
+      "expected": "unadjusted multiple testing fails the screen",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ]
+    },
+    {
+      "name": "sign_consistency_exact_70_percent",
+      "fixture": "fixtures/sign_consistency_exact_70_percent.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "exactly 70 percent session sign consistency passes the screen and supports a randomized result"
+    },
+    {
+      "name": "sign_consistency_below_70_percent",
+      "fixture": "fixtures/sign_consistency_below_70_percent.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "65 percent sign consistency below the 70 percent threshold fails the screen"
+    },
+    {
+      "name": "estimate_zero_randomized",
+      "fixture": "fixtures/estimate_zero_randomized.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "zero point estimate does not support the conclusion"
+    },
+    {
+      "name": "estimate_negative_randomized",
+      "fixture": "fixtures/estimate_negative_randomized.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "negative point estimate does not support the conclusion"
+    },
+    {
+      "name": "interval_high_endpoint_zero",
+      "fixture": "fixtures/interval_high_endpoint_zero.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "inclusive interval ending at zero crosses zero"
+    },
+    {
+      "name": "interval_straddles_zero",
+      "fixture": "fixtures/interval_straddles_zero.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "interval strictly straddling zero crosses zero"
+    },
+    {
+      "name": "multiple_testing_at_two_unadjusted",
+      "fixture": "fixtures/multiple_testing_at_two_unadjusted.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "two tested hypotheses without BH adjustment fail the screen"
+    },
+    {
+      "name": "multiple_testing_at_two_adjusted",
+      "fixture": "fixtures/multiple_testing_at_two_adjusted.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "two tested hypotheses with BH adjustment pass the screen"
+    },
+    {
+      "name": "stale_data_fails_safe",
+      "fixture": "fixtures/stale_data_fails_safe.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "stale data is insufficient evidence and never promoted to support"
+    },
+    {
+      "name": "unknown_data_fails_safe",
+      "fixture": "fixtures/unknown_data_fails_safe.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "unknown data is insufficient evidence and never promoted to support"
+    },
+    {
+      "name": "failed_screen_precedes_negative_observational",
+      "fixture": "fixtures/failed_screen_precedes_negative_observational.json",
+      "kind": "negative",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "failed screen takes precedence while still reporting crossing interval and observational design"
+    },
+    {
+      "name": "observational_crosses_zero_association",
+      "fixture": "fixtures/observational_crosses_zero_association.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "observational crossing result reports both limitations in order and stays association only"
+    }
   ]
 }

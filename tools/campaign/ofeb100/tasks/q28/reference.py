@@ -24,7 +24,8 @@ def reconcile_reconnect(payload):
             return
         if (pos > 0) == (q > 0):
             old_n, old_d = avg
-            avg = reduce_pair(old_n * abs(pos) + price * abs(q), abs(pos) + abs(q))
+            avg = reduce_pair(old_n * abs(pos) + price * abs(q) * old_d,
+                              (abs(pos) + abs(q)) * old_d)
             pos += q
             return
         close = min(abs(pos), abs(q))

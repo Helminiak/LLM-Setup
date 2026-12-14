@@ -1,0 +1,12 @@
+{
+  "initial_position": {"qty": 0, "avg_entry_ticks": [0, 1]},
+  "chain": {"root_order_id": "A", "side": "BUY", "initial_qty": 3, "initial_price_ticks": 102},
+  "mark_ticks": 102,
+  "fee_cents_per_contract": 75,
+  "events": [
+    {"kind":"SUBMIT","order_id":"A","event_time_ns":10,"recv_time_ns":10},
+    {"kind":"FILL","order_id":"A","exec_id":"f1","side":"BUY","qty":1,"price_ticks":100,"event_time_ns":20,"recv_time_ns":20},
+    {"kind":"FILL","order_id":"A","exec_id":"f2","side":"BUY","qty":1,"price_ticks":101,"event_time_ns":30,"recv_time_ns":30},
+    {"kind":"FILL","order_id":"A","exec_id":"f3","side":"BUY","qty":1,"price_ticks":102,"event_time_ns":40,"recv_time_ns":40}
+  ]
+}

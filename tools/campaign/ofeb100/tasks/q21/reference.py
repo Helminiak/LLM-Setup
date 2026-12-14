@@ -12,6 +12,8 @@ def audit(payload):
         limitations.append("LOSO_NOT_POSITIVE")
     if payload["tested_hypotheses_n"] > 1 and not payload["bh_adjusted"]:
         limitations.append("MULTIPLE_TESTING_NOT_CORRECTED")
+    if payload["data_status"] != "FRESH":
+        limitations.append("STALE_OR_UNKNOWN_DATA")
 
     low, high = payload["ci95_ticks"]
     crosses = low <= 0 <= high
@@ -23,7 +25,7 @@ def audit(payload):
     if len(limitations) >= 1 and any(x in limitations for x in (
             "DEFINITIONS_NOT_FROZEN", "TOO_FEW_EVENTS", "TOO_FEW_SESSIONS",
             "SIGN_CONSISTENCY_BELOW_70_PERCENT", "LOSO_NOT_POSITIVE",
-            "MULTIPLE_TESTING_NOT_CORRECTED")):
+            "MULTIPLE_TESTING_NOT_CORRECTED", "STALE_OR_UNKNOWN_DATA")):
         judgement = "INSUFFICIENT_EVIDENCE"
         identification = "UNIDENTIFIED"
     elif payload["estimate_ticks"] <= 0:
