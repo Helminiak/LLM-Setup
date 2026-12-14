@@ -3,7 +3,7 @@ def audit_analysis(payload):
     for item in payload["windows"]:
         grouped.setdefault(item["session"], []).append((item["start_ns"], item["end_ns"]))
     dependent = any(
-        any(start < prior_end for (start, _), (_, prior_end) in zip(
+        any(right[0] < left[1] for left, right in zip(
             sorted(ranges), sorted(ranges)[1:]))
         for ranges in grouped.values()
     )

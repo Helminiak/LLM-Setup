@@ -1,30 +1,23 @@
 [
  {
-  "defect": "No unmatched record tests unresolved IDs or exclusion from epochs.",
-  "mutant": "m4",
+  "defect": "Control ordering by recv_time_ns is unexercised: ordering by event_time_ns passes all cases",
+  "mutant": "m8",
   "signal": "case_mismatch",
-  "before": "0/6",
-  "after": "2/11"
+  "before": "0/11",
+  "after": "1/16"
  },
  {
-  "defect": "No epoch number repeats across sessions.",
-  "mutant": "m5",
+  "defect": "Age and session resolution by event_time_ns are unexercised: using recv_time_ns for either passes all cases",
+  "mutant": "m9",
   "signal": "case_mismatch",
-  "before": "0/6",
-  "after": "1/11"
+  "before": "0/11",
+  "after": "2/16"
  },
  {
-  "defect": "Control receipt order and tie-breaking are unchallenged.",
-  "mutant": "m6",
+  "defect": "Unmatched emergency control/release is never tested: ignoring unresolved controls in emergency_active passes all cases",
+  "mutant": "m10",
   "signal": "case_mismatch",
-  "before": "0/6",
-  "after": "1/11"
- },
- {
-  "defect": "Empty records and empty session maps are untested.",
-  "mutant": "m7",
-  "signal": "case_mismatch",
-  "before": "0/6",
-  "after": "2/11"
+  "before": "0/11",
+  "after": "2/16"
  }
 ]

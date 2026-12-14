@@ -22,5 +22,29 @@
   "before": "0/8",
   "after": "4/12",
   "why": "m6 treats any length inequality as NO_FAULT_WITNESS and passed all four equal-length fixtures; the two added unequal-length fixtures fail it in both the short and extra directions"
+ },
+ {
+  "defect": "step-field mismatch rule unexercised: every fixture has correct step numbers",
+  "mutant": "m7",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/18",
+  "why": "m7 checks only position_units and ignores entry.step; it passed all 6 existing fixtures (0/12) and fails step_field_mismatch twice where step 3 appears at one-based position 2 (2/18)"
+ },
+ {
+  "defect": "input-order precedence unexercised: no fixture has two faulty pass-marked implementations",
+  "mutant": "m8",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/18",
+  "why": "m8 scans pass-marked implementations in reverse input order; it passed all 6 existing fixtures because each had at most one faulty pass-marked implementation (0/12) and fails two_faulty_input_order twice by naming 902 instead of 901 (2/18)"
+ },
+ {
+  "defect": "empty fills with non-empty pass-marked trace (witness at step 1) unexercised",
+  "mutant": "m9",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/18",
+  "why": "m9 returns NO_FAULT_WITNESS whenever fills is empty; it passed the empty_event_sequence fixture with an empty trace (0/12) and fails empty_fills_nonempty_trace twice expecting a step-1 witness (2/18)"
  }
 ]

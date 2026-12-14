@@ -27,8 +27,10 @@ positive estimate is not evidence against any defect.
 
 ## Contract and precedence
 
-`data_status` other than `FRESH` is stale or unknown information and fails safe first: `STALE_OR_UNKNOWN_DATA` with
-`ARTEFACT_RISK` and `REBUILD_FROM_FRESH_COMPLETE_DATA`, never a clean result. With `FRESH` data,
+`data_status` is exactly `FRESH`, `STALE`, or `UNKNOWN`. An absent, unrecognized, or non-`FRESH` `data_status` is
+stale or unknown information and fails safe first: `STALE_OR_UNKNOWN_DATA` with `ARTEFACT_RISK` and
+`REBUILD_FROM_FRESH_COMPLETE_DATA`, never a clean result. An absent or unrecognized `outcome_selection` or `universe`
+value is likewise unknown information and returns that same fail-safe result. With `FRESH` data,
 `TARGET_HITS_ONLY` is outcome conditioning because the future target was used to choose observations. It wins when
 it occurs together with survivor selection. If it is absent, `END_OF_SAMPLE_SURVIVORS` is survivorship bias. Only
 `ALL_SIGNALS` combined with `AS_OF_SIGNAL_TIME` and `FRESH` is clean under this contract. A defect maps to

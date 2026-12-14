@@ -1,5 +1,12 @@
 def audit_construction(payload):
-    if payload.get("data_status", "FRESH") != "FRESH":
+    if payload.get("data_status") != "FRESH":
+        return {
+            "edge_status": "ARTEFACT_RISK",
+            "mechanism": "STALE_OR_UNKNOWN_DATA",
+            "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+        }
+    if payload.get("outcome_selection") not in ("ALL_SIGNALS", "TARGET_HITS_ONLY") or \
+       payload.get("universe") not in ("AS_OF_SIGNAL_TIME", "END_OF_SAMPLE_SURVIVORS"):
         return {
             "edge_status": "ARTEFACT_RISK",
             "mechanism": "STALE_OR_UNKNOWN_DATA",

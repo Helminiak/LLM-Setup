@@ -1342,6 +1342,173 @@
     ]
    },
    "boundary": true
+  },
+  {
+   "name": "negative_report_inconsistent_reports_required",
+   "kind": "negative",
+   "invariants": [
+    "test_report_verification"
+   ],
+   "fixture": "fixtures/negative_report_inconsistent_reports_required.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     0,
+     0,
+     1
+    ],
+    "witness_clause": 1,
+    "observed": 5,
+    "expected": 1250,
+    "inconsistent_tests": [
+     1
+    ],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 8,
+    "untested_min": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "negative_report_inconsistent_no_output_numeric_report",
+   "kind": "negative",
+   "invariants": [
+    "test_report_verification",
+    "no_output_handling"
+   ],
+   "fixture": "fixtures/negative_report_inconsistent_no_output_numeric_report.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     1,
+     0,
+     1
+    ],
+    "witness_clause": 0,
+    "observed": "no_output",
+    "expected": 250,
+    "inconsistent_tests": [
+     1
+    ],
+    "tests_blessing_defect": 1,
+    "violating_inputs": 5,
+    "untested_min": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "negative_defective_leg_rate_confusion_sell",
+   "kind": "negative",
+   "invariants": [
+    "defect_classification",
+    "sign_and_leg_economics"
+   ],
+   "fixture": "fixtures/negative_defective_leg_rate_confusion_sell.json",
+   "expected": {
+    "status": "defective",
+    "defect": "leg_rate_confusion",
+    "witness": [
+     0,
+     1,
+     1
+    ],
+    "witness_clause": 2,
+    "observed": -250,
+    "expected": -1250,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 1,
+    "untested_min": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "boundary_guard_greater_strict_at_zero",
+   "kind": "boundary",
+   "invariants": [
+    "guard_and_clause_order"
+   ],
+   "fixture": "fixtures/boundary_guard_greater_strict_at_zero.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     0
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_report_inconsistent_repeated_test_input",
+   "kind": "boundary",
+   "invariants": [
+    "test_report_verification"
+   ],
+   "fixture": "fixtures/boundary_report_inconsistent_repeated_test_input.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     0,
+     0,
+     1
+    ],
+    "witness_clause": 1,
+    "observed": 1250,
+    "expected": 1250,
+    "inconsistent_tests": [
+     1,
+     2
+    ],
+    "tests_blessing_defect": 2,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     0
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_domain_bound_boolean",
+   "kind": "negative",
+   "invariants": [
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/invalid_domain_bound_boolean.json",
+   "expected": {
+    "status": "invalid",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": []
+   }
   }
  ]
 }

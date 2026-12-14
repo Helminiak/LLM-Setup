@@ -29,7 +29,7 @@
 
 [OWNER] Apply these rules in order. Return exactly `{"status": string, "reason": string, "order_id": int, "final_state": string, "lifecycle": list, "filled_qty": int, "remaining_qty": int, "limit_tick": int, "fill_count": int, "duplicate_count": int, "future_count": int, "net_cash_cents": int, "fees_cents": int, "average_fill_num": int, "average_fill_den": int, "requires_review": int}`.
 
-1. **Invalid inputs.** All input validation precedes every other rule. If any condition below holds, return status `"invalid"`, reason `"invalid"`, and the zero-result dict of rule 10; never raise:
+1. **Invalid inputs.** All input validation precedes every other rule. If any condition below holds, return status `"invalid"`, reason `"invalid"`, and the zero-result dict of rule 10; never raise. Future records (`received_at > as_of`) receive only the six-element record-shape and non-negative-integer `received_at` checks: they are counted in `future_count` and are not otherwise validated, are excluded from duplicate conflict validation, and never affect any reconstruction field. Among visible records (`received_at <= as_of`), duplicate identity is `(seq, kind, qty, price_tick, event_time)`; `received_at` is the recorder's observation clock and is not part of duplicate identity, so a later redelivery of the same venue record is an identical repeat that collapses as a duplicate rather than conflicting.
    - `order_id` is not an integer strictly greater than `0`;
    - `as_of` is not an integer `>= 0`;
    - `leg` is not a string;
@@ -52,9 +52,11 @@
    - a `"fill"` or `"replace"` event has `price_tick <= 0` while `leg == "outright"`;
    - a `"new"`, `"ack"`, `"cancel"` or `"reject"` event has `qty != 0`;
    - a `"new"`, `"ack"`, `"cancel"` or `"reject"` event has `price_tick != 0`;
-   - the same `seq` appears with two records that are not byte-for-byte identical in all six fields. Identical repeats are valid input and are deduplicated later.
+   - the same `seq` appears among visible records with two records whose `kind`, `qty`, `price_tick` or `event_time` differ. Identical visible repeats (even with different `received_at`) are valid input and are deduplicated later.
 2. **Unknown leg.** If `leg` is a string but neither `"outright"` nor `"calendar_spread"`, return status `"unknown_leg"`, reason `"unknown_leg"`, zero-result dict.
-3. **Audit cutoff (causality).** A record is visible when `received_at <= as_of` (equality is visible). Records with `received_at > as_of` were not observed at the audit cutoff and must not influence any reconstruction field; they are counted in `future_count` as the number of input records with `received_at > as_of` (including repeats, before deduplication). Events are never excluded for age otherwise: an old visible execution report is applied.
+
+[OWNER] `limit_tick` (initial or replacement) is recorded in the lifecycle and accounting only; it is not enforced against fill or replace prices, so a fill may trade at any valid price for the leg even when it is above the initial limit on a buy or below it on a sell.
+3. **Audit cutoff (causality).** A record is visible when `received_at <= as_of` (equality is visible). Records with `received_at > as_of` were not observed at the audit cutoff and must not influence any reconstruction field, conflict validation or status; they are counted in `future_count` as the number of input records with `received_at > as_of` (including repeats, before deduplication). Events are never excluded for age otherwise: an old visible execution report is applied.
 4. **Duplicates.** Among visible records, collapse identical repeats of the same `seq`. `duplicate_count` is the number of visible records minus the number of distinct visible `seq` values. A duplicated `"fill"` is one execution, never two.
 5. **Venue ordering.** Order the surviving visible records by ascending `seq`, regardless of their order in the input list and regardless of `received_at`. The reconstructed lifecycle is in venue sequence order.
 6. **Lifecycle preamble.** With no visible records, or with the smallest visible `seq` not a `"new"` event, return status `"inconsistent"`, reason `"missing_new"`. Otherwise, if the sorted visible `seq` values are not consecutive integers (no gaps), return status `"inconsistent"`, reason `"gap"`. `missing_new` has precedence over `gap`; both have precedence over every transition rule below.

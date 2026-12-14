@@ -19,5 +19,61 @@
   "signal": "case_mismatch",
   "before": "0/18",
   "after": "2/22"
+ },
+ {
+  "defect": "No case has distinct records differing only in recv_time_ns, exchange_seq or price_ticks: dedup ignoring recv_time_ns or price_ticks, or keyed on (event_id, exchange_seq), passes",
+  "mutant": "m10_dedup_ignore_recv_time",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "2/34",
+  "why": "m10 drops recv_time_ns from the exact-duplicate signature; it passed all 11 existing cases (0/22) and fails distinct_recv_time_conflict twice by deduplicating a same-rank conflict (2/34)"
+ },
+ {
+  "defect": "No case has distinct records differing only in recv_time_ns, exchange_seq or price_ticks: dedup ignoring recv_time_ns or price_ticks, or keyed on (event_id, exchange_seq), passes",
+  "mutant": "m11_dedup_ignore_price",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "2/34",
+  "why": "m11 drops price_ticks from the exact-duplicate signature; it passed all 11 existing cases (0/22) and fails price_only_same_rank_conflict twice by deduplicating records that differ only in price (2/34)"
+ },
+ {
+  "defect": "No case has distinct records differing only in recv_time_ns, exchange_seq or price_ticks: dedup ignoring recv_time_ns or price_ticks, or keyed on (event_id, exchange_seq), passes",
+  "mutant": "m12_dedup_key_event_seq",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "6/34",
+  "why": "m12 keys exact duplicates on (event_id, exchange_seq); it passed all 11 existing cases (0/22) and fails distinct_recv_time_conflict, price_only_same_rank_conflict and event_seq_key_dedup_conflict twice each (6/34)"
+ },
+ {
+  "defect": "Price-only same-rank disagreement never reaches the required abstention",
+  "mutant": "m13_price_conflict_picks_first",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "2/34",
+  "why": "m13 accepts a same-rank conflict by picking the first candidate when candidates differ only in price_ticks; it passed all 11 existing cases (0/22) and fails price_only_same_rank_conflict twice expecting abstention (2/34)"
+ },
+ {
+  "defect": "No equal event_time_ns across events: the event_id tie-break in (event_time_ns, event_id) is unexercised",
+  "mutant": "m14_sort_event_time_only",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "2/34",
+  "why": "m14 orders equal event_time_ns events by descending event_id; it passed all 11 existing cases whose event times were distinct (0/22) and fails equal_event_time_event_id_tiebreak twice expecting ascending event_id order (2/34)"
+ },
+ {
+  "defect": "No case has a same-rank disagreement below the winning rank: an implementation that wrongly abstains on it passes",
+  "mutant": "m15_any_rank_conflict_abstains",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "2/34",
+  "why": "m15 abstains if any revision below the winning rank has a same-rank conflict; it passed all 11 existing cases (0/22) and fails lower_rank_conflict_ignored twice expecting the unique highest-revision winner (2/34)"
+ },
+ {
+  "defect": "No ledger has more than one authoritative winner: capping corrections_applied at 1 passes",
+  "mutant": "m16_cap_corrections_1",
+  "signal": "case_mismatch",
+  "before": "0/22",
+  "after": "2/34",
+  "why": "m16 caps corrections_applied at 1; it passed all 11 existing cases where at most one winner was authoritative (0/22) and fails two_authoritative_winners twice expecting corrections_applied=2 (2/34)"
  }
 ]

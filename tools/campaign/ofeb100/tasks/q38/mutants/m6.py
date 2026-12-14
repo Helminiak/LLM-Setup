@@ -11,7 +11,8 @@ def resolve_population(payload):
         }
     rank = {"POSITIVE_ASSOCIATION": 2, "NO_ASSOCIATION": 1, "NEGATIVE_ASSOCIATION": 0}
     selected = min(analyses, key=lambda item: rank[item["conclusion"]])
-    other = next(item for item in analyses if item is not selected)
+    other = next((item for item in analyses if item is not selected),
+                 {"population": "NONE", "conclusion": "NONE"})
     return {
         "status": "ANSWERED", "required_population": target, "answer": selected["conclusion"],
         "other_population": other["population"], "other_conclusion": other["conclusion"],

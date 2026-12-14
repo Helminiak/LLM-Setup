@@ -4,11 +4,11 @@
 
 ## Provenance
 
-[OWNER] Q42 register supplement to EVIDENCE-REGISTER.md (E02, E01, E09).
+[OWNER] No Q42 register row exists in EVIDENCE-REGISTER.md. Per the register's Q21-Q100 rule this task states explicitly: no register row; reuse and gap are stated inline below (E02, E01, E09).
 
-E02 `flow_engine.py` `_detect_vacuum` (liquidity_vacuum: near-touch depth percentile <= 0.10 against a trailing depth history with a minimum sample floor, plus a directional confirmation from tape) supplies the established shape reused here: per-side near-touch displayed size, a trailing depth baseline with a sample floor, and direction-conditioned confirmation. E02 `_book_add` / `_book_sub` supply per-side touch depth. E01 `FLOW42-MATRIX.md` and E09 TTW LiquidityTracker are behavioural context only.
+E02 `flow_engine.py` `_detect_vacuum` computes summed bid+ask depth over five levels against a trailing depth history with a minimum sample floor, and confirms direction from tape delta, not from the withdrawn side; it does not establish per-side touch depth. E02 `_book_add` / `_book_sub` supply per-side touch depth. E01 `FLOW42-MATRIX.md` and E09 TTW LiquidityTracker are behavioural context only.
 
-[OWNER] Reused: per-side touch depth, trailing depth baseline, minimum history floor, direction-conditioned confirmation. Added here: the explicit quote-roll false-positive exclusion (a size drop at a new price level is not a withdrawal), an exact cross-multiplied depth ratio, absolute-time selection with an age filter on market observations only, and ES economics as integer cents. E02's percentile gates are not reused; every threshold here is a fixed synthetic constant chosen before fixtures. No vendor equivalence or superiority is claimed.
+[OWNER] Reused: per-side touch depth from E02 `_book_add`/`_book_sub`, a trailing depth baseline with a minimum history floor, and direction-conditioned confirmation. Added here: the explicit quote-roll false-positive exclusion (a size drop at a new price level is not a withdrawal), an exact cross-multiplied depth ratio, absolute-time selection with an age filter on market observations only, and ES economics as integer cents. E02's percentile gates are not reused; every threshold here is a fixed synthetic constant chosen before fixtures. No vendor equivalence or superiority is claimed.
 
 ## Boundaries
 
@@ -35,7 +35,7 @@ E02 `flow_engine.py` `_detect_vacuum` (liquidity_vacuum: near-touch depth percen
 2. Sort the retained snapshots by t_ns. If two retained snapshots share a t_ns, or two retained prints share a t_ns, return an abstention with reason "DUP".
 3. Let `current` be the last retained snapshot in time order and `history` the earlier retained snapshots. If `len(history) < 4` return an abstention with reason "THIN".
 4. For each side, with `c` the side size in `current`, `baseline_sum` the sum of that side's sizes over `history`, and `n = len(history)`, the side **dropped** iff `4 * c * n < baseline_sum` (strictly below one quarter of the history mean, compared by exact integer arithmetic; never use floats). Report `[c, baseline_sum, n]` for each side.
-5. A dropped side is a **roll** iff that side's price in `current` differs from that side's price in the retained snapshot immediately preceding `current` (bid_px for BID, ask_px for ASK). A roll is the stated false positive: the depth did not leave the level, the quote left it. Remove every dropped side that is a roll before counting live sides.
+5. A dropped side is a **roll** iff that side's price in `current` differs from that side's price in the retained snapshot immediately preceding `current` (bid_px for BID, ask_px for ASK). A roll is the stated false positive classification: by this synthetic contract any price change on a dropped side is scored ROLL, without claiming that the snapshots distinguish a quote roll from a fully cancelled touch level; a complete withdrawal that moves the price is therefore scored ROLL and is a stated boundary of the contract. Remove every dropped side that is a roll before counting live sides.
    - No side dropped: state "NONE", reason "NO_DROP".
    - At least one side dropped and none is live: state "NONE", reason "ROLL".
    - Exactly one side is live: that side is the withdrawn side.

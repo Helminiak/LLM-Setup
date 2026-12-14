@@ -1,0 +1,37 @@
+[
+ {
+  "defect": "Lowest-terms reduction untested: every reducible mean reduces to denominator 1, so reducing only on exact division passes (10/4 stays 10/4, not 5/2).",
+  "mutant": "m31_lowest_terms_only_exact_division",
+  "signal": "case_mismatch",
+  "before": "0/79",
+  "after": "1/84"
+ },
+ {
+  "defect": "Order independence untested: no permuted pair or interleaved folds, so counting fold runs as fold_count passes (folds 1,2,1 gives 3, not 2).",
+  "mutant": "m32_fold_count_counts_runs",
+  "signal": "case_mismatch",
+  "before": "0/79",
+  "after": "1/84"
+ },
+ {
+  "defect": "No float input in any fixture (non-integer cases use strings only), so accepting floats passes and yields float net_sum.",
+  "mutant": "m33_accepts_float_numbers",
+  "signal": "case_mismatch",
+  "before": "0/79",
+  "after": "1/84"
+ },
+ {
+  "defect": "obs_id uniqueness tested only with adjacent duplicates, so an adjacent-only check passes.",
+  "mutant": "m34_obs_id_adjacent_only_uniqueness",
+  "signal": "case_mismatch",
+  "before": "0/79",
+  "after": "1/84"
+ },
+ {
+  "defect": "invalid-over-insufficient precedence tested only with empty observations; checking floors before claim validation passes.",
+  "mutant": "m35_floors_before_claim_validation",
+  "signal": "case_mismatch",
+  "before": "0/79",
+  "after": "1/84"
+ }
+]

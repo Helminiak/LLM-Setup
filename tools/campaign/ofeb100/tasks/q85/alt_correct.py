@@ -51,23 +51,29 @@ def _shape_ok(p):
     for r in rows:
         if not isinstance(r, list) or len(r) != 6:
             return False
-        seq, kind, qty, px, et, rt = r
+        rt = r[5]
+        if not _int(rt) or rt < 0:
+            return False
+        if rt > p["as_of"]:
+            continue
+        seq, kind, qty, px, et, _rt = r
         if not _int(seq) or seq < 1:
             return False
         if not isinstance(kind, str) or kind not in OK_KINDS:
             return False
-        if not _int(qty) or not _int(px) or not _int(et) or not _int(rt):
+        if not _int(qty) or not _int(px) or not _int(et):
             return False
-        if et < 0 or rt < 0 or et > rt:
+        if et < 0 or et > rt:
             return False
         if kind in EVENT_KINDS_WITH_PRICE:
             if qty < 1 or not _price_allowed(p["leg"], px):
                 return False
         elif qty != 0 or px != 0:
             return False
-        if seq in first_by_seq and first_by_seq[seq] != tuple(r):
+        venue = (seq, kind, qty, px, et)
+        if seq in first_by_seq and first_by_seq[seq] != venue:
             return False
-        first_by_seq.setdefault(seq, tuple(r))
+        first_by_seq.setdefault(seq, venue)
     return True
 
 

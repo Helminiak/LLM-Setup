@@ -1,6 +1,12 @@
 [
  {
-  "defect": "Unsupported Q67 register citation. State that no row exists and describe E02/E03 reuse and gaps inline",
-  "quote": "There is no Q21\u2013Q100 row."
+  "defect": "task.json prompt claims 'Local register entry Q67 (E02, E03, PARTIAL)'; EVIDENCE-REGISTER.md has rows for Q01-Q20 only",
+  "quote": "No evidence-register Q-row exists for Q67",
+  "source": "tasks/q67/spec.md"
+ },
+ {
+  "defect": "task.json prompt differs from spec.md and omits the disclaimer that E03 uses float ticks with no integer-cent accounting",
+  "quote": "exits in float ticks",
+  "source": "tasks/q67/spec.md"
  }
 ]

@@ -14,5 +14,33 @@
   "before": "0/164",
   "after": "2/174",
   "note": "Order remainders did not verify authoritative position reconciliation: the packet carried no authoritative position balance, so remaining_qty was only checked against the order's own local counters"
+ },
+ {
+  "defect": "no_duplicate_execution unexercised for conflicting qty/price/kind/event_time: both conflict cases differ only in received_at, and a reference mutant comparing only received_at passes 87/87",
+  "mutant": "m63_duplicate_conflict_compares_received_at_only",
+  "signal": "case_mismatch",
+  "before": "0/87",
+  "after": "5/95"
+ },
+ {
+  "defect": "validation of records with received_at > as_of (including a late conflicting repeat) voids the audit as invalid, contradicting rule 3 that future records must not influence any reconstruction field",
+  "mutant": "m64_validate_future_records",
+  "signal": "case_mismatch",
+  "before": "0/87",
+  "after": "2/95"
+ },
+ {
+  "defect": "duplicate identity includes recorder received_at, so a genuine redelivery of the same execution observed later is rejected as invalid instead of collapsed",
+  "mutant": "m65_duplicate_identity_includes_received_at",
+  "signal": "case_mismatch",
+  "before": "0/87",
+  "after": "1/95"
+ },
+ {
+  "defect": "future_count 'including repeats, before deduplication' is stated but unexercised: a mutant deduplicating future records passes 87/87",
+  "mutant": "m66_future_count_dedups_future_records",
+  "signal": "case_mismatch",
+  "before": "0/87",
+  "after": "1/95"
  }
 ]

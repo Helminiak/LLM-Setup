@@ -6,5 +6,20 @@
  {
   "defect": "Definition-freezing gate belongs to E04, not E03.",
   "quote": "plus a `--i-have-frozen-the-definitions` gate before validation or holdout data may be touched"
+ },
+ {
+  "defect": "spec.md attributes abstention to E04, but the register row and aggregate.py show only a pass/fail screen with sample floors and a freeze gate",
+  "quote": "E04's register row and `aggregate.py` define only that screen and freeze gate, not an abstention rule, so the ordered missing-quantity abstention here is an `[OWNER]` contract rule rather than an E04 measurement or rule.",
+  "source": "tools/campaign/ofeb100/tasks/q37/spec.md"
+ },
+ {
+  "defect": "spec.md tags that E04 analogy [EMPIRICAL] although no measurement supports it",
+  "quote": "`[OWNER]` E04's sample-floor and freeze-gate discipline is an engineering analogy only; the ordered abstention contract is owner-defined and no new sample measurement is made here.",
+  "source": "tools/campaign/ofeb100/tasks/q37/spec.md"
+ },
+ {
+  "defect": "spec.md says returned strings are enumerated 'below' but lists neither the two six-value output sets nor the four required quantity strings",
+  "quote": "`required_quantities` strings are exactly `BASELINE_RETURN_TICKS`, `DOWNSIDE_LOSS_TICKS`, `UPSIDE_GAIN_TICKS`, and `COUNTERFACTUAL_OUTCOME_TICKS`; the six partial-record values are `status=PARTIAL_SUFFICIENCY`, `decision=ABSTAIN`, `missing_quantity=<first missing required quantity>`, `abstention_reason=REQUIRED_DECISION_QUANTITY_UNOBSERVED`, `proxy_policy=NO_PROXY_SUBSTITUTION`, and `decision_basis=NO_DECISION_FROM_PARTIAL_RECORD`; the six sufficient-record values are `status=SUFFICIENT`, `decision=DECIDE`, `missing_quantity=NONE`, `abstention_reason=NONE`, `proxy_policy=NO_PROXY_SUBSTITUTION`, and `decision_basis=DECISION_READY_FROM_ALL_QUANTITIES`.",
+  "source": "tools/campaign/ofeb100/tasks/q37/spec.md"
  }
 ]

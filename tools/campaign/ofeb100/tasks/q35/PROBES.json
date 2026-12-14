@@ -1,23 +1,51 @@
 [
  {
-  "defect": "Equal-revision corrections can overwrite observations.",
-  "mutant": "m4",
+  "defect": "no_duplicate_execution is vacuous for state: every replay is an identical copy, so applying it (counter still incremented) passes 10/10",
+  "mutant": "m7",
   "signal": "case_mismatch",
-  "before": "0/5",
-  "after": "3/10"
+  "before": "0/10",
+  "after": "2/13"
  },
  {
-  "defect": "Higher revisions bypass kind and authority checks.",
-  "mutant": "m5",
+  "defect": "start_sequence is never exercised (always equals min sequence, or records empty): using min(sequence) passes 10/10",
+  "mutant": "m8",
   "signal": "case_mismatch",
-  "before": "0/5",
-  "after": "2/10"
+  "before": "0/10",
+  "after": "1/13"
  },
  {
-  "defect": "No fixture tests equal or stale revisions or multiple distinct corrections to one identity.",
-  "mutant": "m6",
+  "defect": "no leading-gap case",
+  "mutant": "m9",
   "signal": "case_mismatch",
-  "before": "0/5",
-  "after": "3/10"
+  "before": "0/10",
+  "after": "1/13"
+ },
+ {
+  "defect": "delivery-order precedence is never exercised: sorting records by sequence first passes 10/10",
+  "mutant": "m10",
+  "signal": "case_mismatch",
+  "before": "0/10",
+  "after": "1/13"
+ },
+ {
+  "defect": "no correction-before-observation case",
+  "mutant": "m11",
+  "signal": "case_mismatch",
+  "before": "0/10",
+  "after": "1/13"
+ },
+ {
+  "defect": "replay_cannot_change_position reuses the out_of_order_correction fixture and adds no independent test",
+  "mutant": "m12",
+  "signal": "case_mismatch",
+  "before": "0/10",
+  "after": "2/13"
+ },
+ {
+  "defect": "spec's claim of positive, negative, boundary and interaction coverage for both invariants is not borne out: the only negative case tagged solely no_duplicate_execution is empty input",
+  "mutant": "m13",
+  "signal": "case_mismatch",
+  "before": "0/10",
+  "after": "2/13"
  }
 ]

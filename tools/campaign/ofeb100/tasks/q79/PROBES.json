@@ -12,5 +12,54 @@
   "signal": "case_mismatch",
   "before": "0/50",
   "after": "2/58"
+ },
+ {
+  "defect": "unconfirmed_not_identified: status 'identified if tested_predictions >= 1 across all explanations' passes; no case has a sole survivor with no tested match alongside excluded explanations that had tested predictions",
+  "mutant": "m13_unconfirmed_total_tested",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
+ },
+ {
+  "defect": "exclusion_witness_named: taking the last mismatch in list order instead of the smallest feature_id passes; the only multi-mismatch case lists the smallest feature (4) last",
+  "mutant": "m14_witness_last_mismatch",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
+ },
+ {
+  "defect": "validation_precedence: returning 'unknown_leg' before validating observations and explanations passes; invalid-over-unknown_leg is tested only via contracts=0",
+  "mutant": "m15_unknown_leg_before_validation",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
+ },
+ {
+  "defect": "validation: rejecting duplicate observation feature_id only when the repeat is admissible (observed_at <= as_of) passes",
+  "mutant": "m16_duplicate_obs_only_admissible",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
+ },
+ {
+  "defect": "validation: checking '== 0' instead of '<= 0' for contracts, explanation_id or prediction feature_id passes; no negative values are tested",
+  "mutant": "m17_contracts_eq_zero",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
+ },
+ {
+  "defect": "validation: checking '== 0' instead of '<= 0' for contracts, explanation_id or prediction feature_id passes; no negative values are tested",
+  "mutant": "m18_explanation_id_eq_zero",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
+ },
+ {
+  "defect": "validation: checking '== 0' instead of '<= 0' for contracts, explanation_id or prediction feature_id passes; no negative values are tested",
+  "mutant": "m19_pred_feature_id_eq_zero",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/36"
  }
 ]

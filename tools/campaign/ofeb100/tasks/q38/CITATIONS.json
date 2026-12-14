@@ -1,0 +1,17 @@
+[
+ {
+  "defect": "spec.md says returned strings are enumerated in the fixtures, but the fixtures hold inputs only",
+  "quote": "All returned strings and both-path field sets are enumerated in `task.json`.",
+  "source": "tools/campaign/ofeb100/tasks/q38/spec.md"
+ },
+ {
+  "defect": "Provenance does not state that there is no Q38 register row, which EVIDENCE-REGISTER.md requires",
+  "quote": "EVIDENCE-REGISTER.md has no Q38 register row or register supplement. Per the register's Q21-Q100 rule this task states explicitly: no register row; reuse and gap stated inline (E04, E03, E01/E05).",
+  "source": "tools/campaign/ofeb100/tasks/q38/spec.md"
+ },
+ {
+  "defect": "E04 population-definition rule is tagged [EMPIRICAL] although it is a procedural rule and no empirical result supports the routing",
+  "quote": "- `[OWNER]` E04's requirement to fix populations before evaluating a screen is a procedural rule that motivates the distinction; this assignment makes no empirical estimate.",
+  "source": "tools/campaign/ofeb100/tasks/q38/spec.md"
+ }
+]

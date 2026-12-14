@@ -1,0 +1,11 @@
+{
+  "initial_position": {"qty": 0, "avg_entry_ticks": [0, 1]},
+  "chain": {"root_order_id": "L", "side": "BUY", "initial_qty": 5, "initial_price_ticks": 100},
+  "mark_ticks": 101,
+  "fee_cents_per_contract": 10,
+  "events": [
+    {"kind":"SUBMIT","order_id":"L","event_time_ns":5,"recv_time_ns":10},
+    {"kind":"REPLACE_REQUEST","old_order_id":"L","new_order_id":"M","target_total_qty":9,"price_ticks":101,"event_time_ns":30,"recv_time_ns":40},
+    {"kind":"REPLACE_REQUEST","old_order_id":"M","new_order_id":"N","target_total_qty":2,"price_ticks":101,"event_time_ns":20,"recv_time_ns":50}
+  ]
+}

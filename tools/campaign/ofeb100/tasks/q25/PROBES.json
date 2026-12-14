@@ -1,30 +1,79 @@
 [
-  {
-    "defect": "Frozen definitions never fail",
-    "mutant": "m4_ignores_definitions_frozen",
-    "signal": "case_mismatch",
-    "before": "0/12",
-    "after": "2/20"
-  },
-  {
-    "defect": "Zero LOSO is masked by overlap",
-    "mutant": "m5_ignores_loso_zero",
-    "signal": "case_mismatch",
-    "before": "0/12",
-    "after": "2/20"
-  },
-  {
-    "defect": "Session-block overlap exemption is untested",
-    "mutant": "m6_flags_session_block_overlap",
-    "signal": "case_mismatch",
-    "before": "0/12",
-    "after": "2/20"
-  },
-  {
-    "defect": "Adjusted multiple variants are untested",
-    "mutant": "m7_flags_unadjusted_variant_count_only",
-    "signal": "case_mismatch",
-    "before": "0/12",
-    "after": "2/20"
-  }
+ {
+  "defect": "Frozen definitions never fail",
+  "mutant": "m4_ignores_definitions_frozen",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/20"
+ },
+ {
+  "defect": "Zero LOSO is masked by overlap",
+  "mutant": "m5_ignores_loso_zero",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/20"
+ },
+ {
+  "defect": "Session-block overlap exemption is untested",
+  "mutant": "m6_flags_session_block_overlap",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/20"
+ },
+ {
+  "defect": "Adjusted multiple variants are untested",
+  "mutant": "m7_flags_unadjusted_variant_count_only",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/20"
+ },
+ {
+  "defect": "No INDEPENDENT case lacks a same-session overlap, so ignoring the windows entirely passes 10/10",
+  "mutant": "m8_flags_every_independent_as_overlap",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "4/42"
+ },
+ {
+  "defect": "Same-session scoping is unexercised: pooling all sessions passes 10/10",
+  "mutant": "m9_pools_all_sessions_for_overlap",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/42"
+ },
+ {
+  "defect": "Half-open boundary is unexercised under INDEPENDENT: treating touching windows as overlap passes 10/10",
+  "mutant": "m10_treats_touching_windows_as_overlap",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/42"
+ },
+ {
+  "defect": "Precedence among rules 3-6 is unexercised (all pairwise swaps and full reversal pass 10/10), as is rule 1 versus rule 2",
+  "mutant": "m11_swaps_rule1_and_rule2",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/42"
+ },
+ {
+  "defect": "Precedence among rules 3-6 is unexercised (all pairwise swaps and full reversal pass 10/10), as is rule 1 versus rule 2",
+  "mutant": "m12_reverses_rules3_to_6",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "12/42"
+ },
+ {
+  "defect": "Negative loso_min_ticks is untested: '== 0' in place of '<= 0' passes 10/10",
+  "mutant": "m14_loso_eq_zero_only",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/42"
+ },
+ {
+  "defect": "tested_variants_n = 2 is untested: '> 2' in place of '> 1' passes 10/10",
+  "mutant": "m15_variants_gt_two_only",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/42"
+ }
 ]

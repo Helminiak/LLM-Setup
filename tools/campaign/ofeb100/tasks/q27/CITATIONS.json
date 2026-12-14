@@ -5,6 +5,16 @@
  },
  {
   "defect": "Provenance omits the required disclosure that Q27 has no register row.",
-  "quote": "There is no Q21–Q100 row."
+  "quote": "There is no Q21\u2013Q100 row."
+ },
+ {
+  "defect": "A CANCEL_ACK for the old order before REPLACE_ACK is neither specified in status terms nor tested",
+  "quote": "The active order remains the old order until\n`REPLACE_ACK` activates the replacement; a `CANCEL_ACK` for the old order that arrives before that acknowledgement\nrecords cancellation of the old order but does not cancel the replacement once `REPLACE_ACK` activates it, and only\nif no replacement is ever acknowledged does the still-active old order remain `CANCELLED`.",
+  "source": "tools/campaign/ofeb100/tasks/q27/spec.md"
+ },
+ {
+  "defect": "Provenance says E01/E02 establish integer tick-grid processing; the register entries for E01/E02 do not support that (E02 uses float TICK=0.25)",
+  "quote": "E01 records a comparison matrix of Flow42 components and E02 records a point-in-time order-flow engine; neither\n  establishes integer tick-grid processing or cent-exact accounting for this task.",
+  "source": "tools/campaign/ofeb100/tasks/q27/spec.md"
  }
 ]

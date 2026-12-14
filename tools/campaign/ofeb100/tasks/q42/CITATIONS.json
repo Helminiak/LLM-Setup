@@ -1,0 +1,17 @@
+[
+ {
+  "defect": "Provenance overclaim: E02 _detect_vacuum uses summed bid+ask depth over 5 levels, not per-side touch depth, and its direction comes from tape delta, not from the withdrawn side",
+  "quote": "E02 `flow_engine.py` `_detect_vacuum` computes summed bid+ask depth over five levels against a trailing depth history with a minimum sample floor, and confirms direction from tape delta, not from the withdrawn side; it does not establish per-side touch depth.",
+  "source": "tools/campaign/ofeb100/tasks/q42/spec.md"
+ },
+ {
+  "defect": "Cites a 'Q42 register supplement' but EVIDENCE-REGISTER.md has no Q42 row or supplement; its rule requires saying there is no row",
+  "quote": "[OWNER] No Q42 register row exists in EVIDENCE-REGISTER.md. Per the register's Q21-Q100 rule this task states explicitly: no register row; reuse and gap are stated inline below (E02, E01, E09).",
+  "source": "tools/campaign/ofeb100/tasks/q42/spec.md"
+ },
+ {
+  "defect": "Roll rule asserts depth did not leave the level on any price change, but a fully cancelled touch level also moves the price, so a complete withdrawal is scored ROLL and the snapshot data cannot distinguish the two",
+  "quote": "A roll is the stated false positive classification: by this synthetic contract any price change on a dropped side is scored ROLL, without claiming that the snapshots distinguish a quote roll from a fully cancelled touch level; a complete withdrawal that moves the price is therefore scored ROLL and is a stated boundary of the contract.",
+  "source": "tools/campaign/ofeb100/tasks/q42/spec.md"
+ }
+]

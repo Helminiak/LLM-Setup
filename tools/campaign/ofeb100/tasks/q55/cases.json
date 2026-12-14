@@ -1,15 +1,441 @@
 {
-  "cases": [
-    {"name": "positive_out_of_order_duplicate", "kind": "positive", "boundary": true, "fixture": "out_of_order_duplicate", "invariants": ["no_duplicate_execution", "position_reconciliation"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 1, "event_time_ns": 1000, "side": 1, "qty": 2, "price_ticks": 100}, {"event_id": 2, "event_time_ns": 2000, "side": -1, "qty": 1, "price_ticks": 101}], "position_qty": 1, "signed_notional_ticks": 99, "corrections_applied": 0, "duplicates_ignored": 1}},
-    {"name": "positive_authoritative_correction", "kind": "positive", "fixture": "authoritative_correction", "invariants": ["position_reconciliation"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 10, "event_time_ns": 1000, "side": 1, "qty": 1, "price_ticks": 201}, {"event_id": 11, "event_time_ns": 2000, "side": -1, "qty": 1, "price_ticks": 202}], "position_qty": 0, "signed_notional_ticks": -1, "corrections_applied": 1, "duplicates_ignored": 1}},
-    {"name": "boundary_correction_before_observation", "kind": "positive", "boundary": true, "fixture": "correction_before_observation", "invariants": ["position_reconciliation", "failsafe_on_stale_or_unknown"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 20, "event_time_ns": 3000, "side": 1, "qty": 4, "price_ticks": 300}], "position_qty": 4, "signed_notional_ticks": 1200, "corrections_applied": 1, "duplicates_ignored": 0}},
-    {"name": "boundary_same_revision_authority_wins", "kind": "boundary", "fixture": "same_revision_authority_wins", "invariants": ["position_reconciliation", "failsafe_on_stale_or_unknown"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 30, "event_time_ns": 4000, "side": -1, "qty": 1, "price_ticks": 400}], "position_qty": -1, "signed_notional_ticks": -400, "corrections_applied": 1, "duplicates_ignored": 0}},
-    {"name": "negative_conflicting_authorities", "kind": "negative", "fixture": "conflicting_authorities", "invariants": ["failsafe_on_stale_or_unknown"], "expected": {"state": "abstain", "reason": "conflict", "fills": [], "position_qty": 0, "signed_notional_ticks": 0, "corrections_applied": 0, "duplicates_ignored": 1}},
-    {"name": "interaction_duplicate_correction", "kind": "positive", "fixture": "duplicate_correction_interaction", "invariants": ["no_duplicate_execution", "position_reconciliation"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 50, "event_time_ns": 5000, "side": 1, "qty": 3, "price_ticks": 500}, {"event_id": 51, "event_time_ns": 6000, "side": -1, "qty": 1, "price_ticks": 501}], "position_qty": 2, "signed_notional_ticks": 999, "corrections_applied": 1, "duplicates_ignored": 2}},
-    {"name": "boundary_conflicting_observations", "kind": "negative", "boundary": true, "fixture": "conflicting_observations_boundary", "invariants": ["failsafe_on_stale_or_unknown"], "expected": {"state": "abstain", "reason": "conflict", "fills": [], "position_qty": 0, "signed_notional_ticks": 0, "corrections_applied": 0, "duplicates_ignored": 0}},
-    {"name": "hidden_order_independence", "kind": "positive", "boundary": true, "fixture": "order_independence", "invariants": ["position_reconciliation"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 71, "event_time_ns": 8000, "side": 1, "qty": 1, "price_ticks": 700}, {"event_id": 70, "event_time_ns": 9000, "side": -1, "qty": 2, "price_ticks": 701}], "position_qty": -1, "signed_notional_ticks": -702, "corrections_applied": 1, "duplicates_ignored": 0}},
-    {"name": "hidden_same_rank_conflict", "kind": "negative", "fixture": "same_rank_conflict", "invariants": ["failsafe_on_stale_or_unknown"], "expected": {"state": "abstain", "reason": "conflict", "fills": [], "position_qty": 0, "signed_notional_ticks": 0, "corrections_applied": 0, "duplicates_ignored": 0}},
-    {"name": "boundary_revision_beats_older_authority", "kind": "boundary", "boundary": true, "fixture": "revision_beats_authority", "invariants": ["position_reconciliation", "failsafe_on_stale_or_unknown"], "expected": {"state": "ok", "reason": "none", "fills": [{"event_id": 90, "event_time_ns": 6000, "side": -1, "qty": 2, "price_ticks": 610}], "position_qty": -2, "signed_notional_ticks": -1220, "corrections_applied": 0, "duplicates_ignored": 0}},
-    {"name": "negative_conflict_abstains_whole_ledger", "kind": "negative", "boundary": true, "fixture": "conflict_abstains_whole_ledger", "invariants": ["failsafe_on_stale_or_unknown", "no_duplicate_execution"], "expected": {"state": "abstain", "reason": "conflict", "fills": [], "position_qty": 0, "signed_notional_ticks": 0, "corrections_applied": 0, "duplicates_ignored": 1}}
-  ]
+ "cases": [
+  {
+   "name": "positive_out_of_order_duplicate",
+   "kind": "positive",
+   "boundary": true,
+   "fixture": "out_of_order_duplicate",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 1,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 2,
+      "price_ticks": 100
+     },
+     {
+      "event_id": 2,
+      "event_time_ns": 2000,
+      "side": -1,
+      "qty": 1,
+      "price_ticks": 101
+     }
+    ],
+    "position_qty": 1,
+    "signed_notional_ticks": 99,
+    "corrections_applied": 0,
+    "duplicates_ignored": 1
+   }
+  },
+  {
+   "name": "positive_authoritative_correction",
+   "kind": "positive",
+   "fixture": "authoritative_correction",
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 10,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 201
+     },
+     {
+      "event_id": 11,
+      "event_time_ns": 2000,
+      "side": -1,
+      "qty": 1,
+      "price_ticks": 202
+     }
+    ],
+    "position_qty": 0,
+    "signed_notional_ticks": -1,
+    "corrections_applied": 1,
+    "duplicates_ignored": 1
+   }
+  },
+  {
+   "name": "boundary_correction_before_observation",
+   "kind": "positive",
+   "boundary": true,
+   "fixture": "correction_before_observation",
+   "invariants": [
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 20,
+      "event_time_ns": 3000,
+      "side": 1,
+      "qty": 4,
+      "price_ticks": 300
+     }
+    ],
+    "position_qty": 4,
+    "signed_notional_ticks": 1200,
+    "corrections_applied": 1,
+    "duplicates_ignored": 0
+   }
+  },
+  {
+   "name": "boundary_same_revision_authority_wins",
+   "kind": "boundary",
+   "fixture": "same_revision_authority_wins",
+   "invariants": [
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 30,
+      "event_time_ns": 4000,
+      "side": -1,
+      "qty": 1,
+      "price_ticks": 400
+     }
+    ],
+    "position_qty": -1,
+    "signed_notional_ticks": -400,
+    "corrections_applied": 1,
+    "duplicates_ignored": 0
+   }
+  },
+  {
+   "name": "negative_conflicting_authorities",
+   "kind": "negative",
+   "fixture": "conflicting_authorities",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 1
+   }
+  },
+  {
+   "name": "interaction_duplicate_correction",
+   "kind": "positive",
+   "fixture": "duplicate_correction_interaction",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 50,
+      "event_time_ns": 5000,
+      "side": 1,
+      "qty": 3,
+      "price_ticks": 500
+     },
+     {
+      "event_id": 51,
+      "event_time_ns": 6000,
+      "side": -1,
+      "qty": 1,
+      "price_ticks": 501
+     }
+    ],
+    "position_qty": 2,
+    "signed_notional_ticks": 999,
+    "corrections_applied": 1,
+    "duplicates_ignored": 2
+   }
+  },
+  {
+   "name": "boundary_conflicting_observations",
+   "kind": "negative",
+   "boundary": true,
+   "fixture": "conflicting_observations_boundary",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   }
+  },
+  {
+   "name": "hidden_order_independence",
+   "kind": "positive",
+   "boundary": true,
+   "fixture": "order_independence",
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 71,
+      "event_time_ns": 8000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 700
+     },
+     {
+      "event_id": 70,
+      "event_time_ns": 9000,
+      "side": -1,
+      "qty": 2,
+      "price_ticks": 701
+     }
+    ],
+    "position_qty": -1,
+    "signed_notional_ticks": -702,
+    "corrections_applied": 1,
+    "duplicates_ignored": 0
+   }
+  },
+  {
+   "name": "hidden_same_rank_conflict",
+   "kind": "negative",
+   "fixture": "same_rank_conflict",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   }
+  },
+  {
+   "name": "boundary_revision_beats_older_authority",
+   "kind": "boundary",
+   "boundary": true,
+   "fixture": "revision_beats_authority",
+   "invariants": [
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 90,
+      "event_time_ns": 6000,
+      "side": -1,
+      "qty": 2,
+      "price_ticks": 610
+     }
+    ],
+    "position_qty": -2,
+    "signed_notional_ticks": -1220,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   }
+  },
+  {
+   "name": "negative_conflict_abstains_whole_ledger",
+   "kind": "negative",
+   "boundary": true,
+   "fixture": "conflict_abstains_whole_ledger",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_duplicate_execution"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 1
+   }
+  },
+  {
+   "name": "distinct_recv_time_conflict",
+   "kind": "negative",
+   "fixture": "distinct_recv_time_conflict",
+   "invariants": [
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "boundary": true,
+   "note": "two records differing only in recv_time_ns are distinct and form a same-rank conflict"
+  },
+  {
+   "name": "price_only_same_rank_conflict",
+   "kind": "negative",
+   "fixture": "price_only_same_rank_conflict",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "boundary": true,
+   "note": "a price-only same-rank disagreement abstains as conflict rather than deduplicating or picking a price"
+  },
+  {
+   "name": "event_seq_key_dedup_conflict",
+   "kind": "negative",
+   "fixture": "event_seq_key_dedup_conflict",
+   "invariants": [
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "distinct records sharing event_id and exchange_seq are a conflict, not exact duplicates"
+  },
+  {
+   "name": "equal_event_time_event_id_tiebreak",
+   "kind": "boundary",
+   "fixture": "equal_event_time_event_id_tiebreak",
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 100,
+      "event_time_ns": 5000,
+      "side": -1,
+      "qty": 1,
+      "price_ticks": 701
+     },
+     {
+      "event_id": 101,
+      "event_time_ns": 5000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 700
+     }
+    ],
+    "position_qty": 0,
+    "signed_notional_ticks": -1,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "boundary": true,
+   "note": "canonical fills with equal event_time_ns are ordered by event_id"
+  },
+  {
+   "name": "lower_rank_conflict_ignored",
+   "kind": "boundary",
+   "fixture": "lower_rank_conflict_ignored",
+   "invariants": [
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 230,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 2,
+      "price_ticks": 710
+     }
+    ],
+    "position_qty": 2,
+    "signed_notional_ticks": 1420,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "boundary": true,
+   "note": "a same-rank disagreement below the winning revision does not poison the highest-revision winner"
+  },
+  {
+   "name": "two_authoritative_winners",
+   "kind": "positive",
+   "fixture": "two_authoritative_winners",
+   "invariants": [
+    "position_reconciliation",
+    "no_duplicate_execution"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 240,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 720
+     },
+     {
+      "event_id": 241,
+      "event_time_ns": 2000,
+      "side": -1,
+      "qty": 2,
+      "price_ticks": 721
+     }
+    ],
+    "position_qty": -1,
+    "signed_notional_ticks": -722,
+    "corrections_applied": 2,
+    "duplicates_ignored": 0
+   },
+   "note": "corrections_applied counts every authoritative winner rather than capping at one"
+  }
+ ]
 }

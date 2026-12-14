@@ -29,6 +29,22 @@ EXPECTED = {
         "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
         "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
     },
+    "stale_with_construction_defect": {
+        "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
+        "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+    },
+    "missing_data_status": {
+        "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
+        "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+    },
+    "invalid_outcome_selection": {
+        "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
+        "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+    },
+    "invalid_universe": {
+        "edge_status": "ARTEFACT_RISK", "mechanism": "STALE_OR_UNKNOWN_DATA",
+        "distinguishing_test": "REBUILD_FROM_FRESH_COMPLETE_DATA",
+    },
 }
 
 

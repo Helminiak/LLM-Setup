@@ -25,6 +25,8 @@ EXPECTED = {
         "abstention_reason": "REQUIRED_DECISION_QUANTITY_UNOBSERVED", "proxy_policy": "NO_PROXY_SUBSTITUTION",
         "decision_basis": "NO_DECISION_FROM_PARTIAL_RECORD",
     },
+    "contract_order_vs_alphabetical": {"status": "PARTIAL_SUFFICIENCY", "decision": "ABSTAIN", "missing_quantity": "UPSIDE_GAIN_TICKS", "abstention_reason": "REQUIRED_DECISION_QUANTITY_UNOBSERVED", "proxy_policy": "NO_PROXY_SUBSTITUTION", "decision_basis": "NO_DECISION_FROM_PARTIAL_RECORD"},
+    "supplied_order_not_canonical": {"status": "PARTIAL_SUFFICIENCY", "decision": "ABSTAIN", "missing_quantity": "COUNTERFACTUAL_OUTCOME_TICKS", "abstention_reason": "REQUIRED_DECISION_QUANTITY_UNOBSERVED", "proxy_policy": "NO_PROXY_SUBSTITUTION", "decision_basis": "NO_DECISION_FROM_PARTIAL_RECORD"},
 }
 
 

@@ -585,6 +585,122 @@
     "move": -10625
    },
    "boundary": true
+  },
+  {
+   "name": "thin_history",
+   "kind": "negative",
+   "invariants": [
+    "timeline_order"
+   ],
+   "fixture": "fixtures/thin_history.json",
+   "expected": {
+    "state": "ABSTAIN",
+    "reason": "THIN",
+    "side": "NONE",
+    "bid": [],
+    "ask": [],
+    "move": 0
+   },
+   "boundary": true,
+   "note": "fewer than four history snapshots abstains as THIN"
+  },
+  {
+   "name": "dup_before_thin",
+   "kind": "negative",
+   "invariants": [
+    "timeline_order"
+   ],
+   "fixture": "fixtures/dup_before_thin.json",
+   "expected": {
+    "state": "ABSTAIN",
+    "reason": "DUP",
+    "side": "NONE",
+    "bid": [],
+    "ask": [],
+    "move": 0
+   },
+   "boundary": true,
+   "note": "DUP abstention takes precedence over a simultaneous THIN condition"
+  },
+  {
+   "name": "unsorted_prints",
+   "kind": "positive",
+   "invariants": [
+    "timeline_order",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/unsorted_prints.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "note": "retained prints are sorted before selecting the greatest t_ns"
+  },
+  {
+   "name": "history_n5_varying",
+   "kind": "boundary",
+   "invariants": [
+    "depth_ratio_exact",
+    "move_economics_direction"
+   ],
+   "fixture": "fixtures/history_n5_varying.json",
+   "expected": {
+    "state": "NONE",
+    "reason": "NO_DROP",
+    "side": "NONE",
+    "bid": [
+     9,
+     160,
+     5
+    ],
+    "ask": [
+     40,
+     200,
+     5
+    ],
+    "move": -10625
+   },
+   "boundary": true,
+   "note": "history length five and a zero-size older snapshot are included in baseline_sum and n"
+  },
+  {
+   "name": "roll_vs_oldest",
+   "kind": "boundary",
+   "invariants": [
+    "quote_roll_exclusion",
+    "depth_ratio_exact"
+   ],
+   "fixture": "fixtures/roll_vs_oldest.json",
+   "expected": {
+    "state": "ALERT",
+    "reason": "MOVE",
+    "side": "BID",
+    "bid": [
+     9,
+     160,
+     4
+    ],
+    "ask": [
+     40,
+     160,
+     4
+    ],
+    "move": -10625
+   },
+   "boundary": true,
+   "note": "the roll comparison uses the snapshot immediately preceding current, not the oldest history snapshot"
   }
  ]
 }

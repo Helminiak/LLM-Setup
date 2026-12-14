@@ -63,6 +63,7 @@ position alone never establishes a fault.
   is named when all eligible traces agree.
 
 The fixtures cover a middle-step defect with a restored final value, an initial-position boundary defect, a fully valid
-suite, an empty event sequence, a short pass-marked trace that matches the prefix and then omits entries, and a
-pass-marked trace with an extra entry beyond the fills. They therefore test both detection and the prohibition on
-unsupported fault claims.
+suite, an empty event sequence, a short pass-marked trace that matches the prefix and then omits entries, a
+pass-marked trace with an extra entry beyond the fills, a trace whose step field disagrees with its one-based
+position, two faulty pass-marked implementations for input-order precedence, and an empty fills sequence with a
+non-empty pass-marked trace. They therefore test both detection and the prohibition on unsupported fault claims.

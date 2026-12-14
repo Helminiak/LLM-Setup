@@ -1862,6 +1862,129 @@
     "unsupported_count": 1,
     "overclaim_count": 0
    }
+  },
+  {
+   "name": "boundary_net_mean_reduced_non_unit_denominator",
+   "kind": "boundary",
+   "invariants": [
+    "net_aggregation",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_net_mean_reduced_non_unit_denominator.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 4,
+    "fold_count": 4,
+    "net_sum": 10,
+    "net_sign": 1,
+    "margin_cents": 10,
+    "net_mean_num": 5,
+    "net_mean_den": 2,
+    "supported_count": 1,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_interleaved_folds_distinct_count",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_interleaved_folds_distinct_count.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "audit_accepted": 1,
+    "observation_count": 3,
+    "fold_count": 2,
+    "net_sum": 15,
+    "net_sign": 1,
+    "margin_cents": 15,
+    "net_mean_num": 5,
+    "net_mean_den": 1,
+    "supported_count": 1,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_float_gross_cents",
+   "kind": "negative",
+   "invariants": [
+    "invalid_inputs",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_float_gross_cents.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "invalid_obs_id_duplicate_non_adjacent",
+   "kind": "negative",
+   "invariants": [
+    "invalid_inputs",
+    "invalid_early_fields"
+   ],
+   "fixture": "fixtures/invalid_obs_id_duplicate_non_adjacent.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "negative_thin_with_invalid_claim",
+   "kind": "negative",
+   "invariants": [
+    "invalid_inputs",
+    "invalid_early_fields",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/negative_thin_with_invalid_claim.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "audit_accepted": 0,
+    "observation_count": 0,
+    "fold_count": 0,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 0,
+    "supported_count": 0,
+    "unsupported_count": 0,
+    "overclaim_count": 0
+   }
   }
  ]
 }

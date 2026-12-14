@@ -15,6 +15,10 @@ EXPECTED = {
     "higher_revision_non_authoritative_rejected": {"final": [[1, 1, 100]], "duplicate_count": 0, "corrections_applied": 0, "gap_sequences": [], "gap_status": "NO_GAP"},
     "higher_revision_observation_rejected": {"final": [[1, 1, 100]], "duplicate_count": 0, "corrections_applied": 0, "gap_sequences": [], "gap_status": "NO_GAP"},
     "multiple_distinct_corrections": {"final": [[1, 3, 108]], "duplicate_count": 0, "corrections_applied": 1, "gap_sequences": [], "gap_status": "NO_GAP"},
+    "replay_modified_packet_blocked": {"final": [[1, 2, 140]], "duplicate_count": 1, "corrections_applied": 1, "gap_sequences": [], "gap_status": "NO_GAP"},
+    "modified_replay_observation_blocked": {"final": [[2, 2, 80]], "duplicate_count": 1, "corrections_applied": 1, "gap_sequences": [], "gap_status": "NO_GAP"},
+    "leading_gap_start_sequence": {"final": [[1, 1, 10], [2, 1, 20]], "duplicate_count": 0, "corrections_applied": 0, "gap_sequences": [100, 101], "gap_status": "UNRESOLVED_GAP"},
+    "correction_before_observation": {"final": [[5, 1, 10]], "duplicate_count": 0, "corrections_applied": 1, "gap_sequences": [], "gap_status": "NO_GAP"},
 }
 
 

@@ -2047,6 +2047,60 @@
    ],
    "kind": "negative",
    "name": "negative_claim_mismatch_reported_parity_measured_inferior"
+  },
+  {
+   "name": "boundary_interleaved_session_events_same_session_grouped",
+   "kind": "boundary",
+   "invariants": [
+    "event_order_independence",
+    "loso_computation",
+    "superiority_measurement"
+   ],
+   "fixture": "fixtures/boundary_interleaved_session_events_same_session_grouped.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_claim": "superior",
+    "report_accepted": 1,
+    "event_count": 3,
+    "session_count": 2,
+    "detector_sum": 3,
+    "reference_sum": 0,
+    "delta_sum": 3,
+    "delta_mean_num": 1,
+    "delta_mean_den": 1,
+    "delta_sign": 1,
+    "loso_min": 1,
+    "loso_max": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_single_session_20_vs_0_margin_zero_parity_remainder",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "loso_computation",
+    "claim_precedence_acceptance"
+   ],
+   "fixture": "fixtures/boundary_single_session_20_vs_0_margin_zero_parity_remainder.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_claim": "parity",
+    "report_accepted": 1,
+    "event_count": 1,
+    "session_count": 1,
+    "detector_sum": 20,
+    "reference_sum": 0,
+    "delta_sum": 20,
+    "delta_mean_num": 20,
+    "delta_mean_den": 1,
+    "delta_sign": 1,
+    "loso_min": 0,
+    "loso_max": 0
+   },
+   "boundary": true
   }
  ]
 }

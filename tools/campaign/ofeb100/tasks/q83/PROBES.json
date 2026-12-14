@@ -33,5 +33,47 @@
   "signal": "case_mismatch",
   "before": "0/78",
   "after": "2/84"
+ },
+ {
+  "defect": "No fill or request closes more than one lot: an implementation that drops the remaining lots after the first full consumption passes 84/84",
+  "mutant": "m50_apply_single_lot_only",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "2/94"
+ },
+ {
+  "defect": "No fill or request crosses zero: an implementation that drops the reversing remainder passes 84/84 (rule 6, partial_fill_correctness)",
+  "mutant": "m51_reversal_remainder_dropped",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "2/94"
+ },
+ {
+  "defect": "Reduce-only exemption from max_position is untested: applying the limit to reduce-only requests passes 84/84",
+  "mutant": "m52_reduce_only_subject_to_position_limit",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "1/94"
+ },
+ {
+  "defect": "Ordinary request that reduces but stays above max_position is untested: allowing it, contrary to rule 7, passes 84/84",
+  "mutant": "m53_ordinary_reduction_above_limit_allowed",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "1/94"
+ },
+ {
+  "defect": "reduce_only_same_side over reduce_only_exceeds_position precedence is untested: swapping it passes 84/84",
+  "mutant": "m54_reduce_only_exceeds_before_same_side",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "1/94"
+ },
+ {
+  "defect": "state_unknown over mark_stale precedence is tested only for missing_snapshot: putting stale mark ahead of incomplete, unresolved and gap passes 84/84",
+  "mutant": "m55_stale_mark_before_other_state_unknown",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "3/94"
  }
 ]

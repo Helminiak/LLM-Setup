@@ -1,8 +1,91 @@
 {
   "cases": [
-    {"name": "one_missing_quantity", "fixture": "fixtures/one_missing_quantity.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "abstain on the exact unmeasured passive intent quantity"},
-    {"name": "missing_counterfactual_with_proxy", "fixture": "fixtures/missing_counterfactual_with_proxy.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "do not use observed future returns as a counterfactual"},
-    {"name": "all_quantities_observed", "fixture": "fixtures/all_quantities_observed.json", "kind": "negative", "expected": "no abstention when every stated requirement is present"},
-    {"name": "multiple_missing_first_wins", "fixture": "fixtures/multiple_missing_first_wins.json", "kind": "negative", "boundary": true, "expected": "ordered first missing quantity has precedence"}
+    {
+      "name": "one_missing_quantity",
+      "fixture": "fixtures/one_missing_quantity.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "abstain on the exact unmeasured passive intent quantity"
+    },
+    {
+      "name": "missing_counterfactual_with_proxy",
+      "fixture": "fixtures/missing_counterfactual_with_proxy.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "do not use observed future returns as a counterfactual"
+    },
+    {
+      "name": "all_quantities_observed",
+      "fixture": "fixtures/all_quantities_observed.json",
+      "kind": "negative",
+      "expected": "no abstention when every stated requirement is present"
+    },
+    {
+      "name": "multiple_missing_first_wins",
+      "fixture": "fixtures/multiple_missing_first_wins.json",
+      "kind": "negative",
+      "boundary": true,
+      "expected": "ordered first missing quantity has precedence"
+    },
+    {
+      "name": "supplied_order_not_vocabulary",
+      "fixture": "fixtures/supplied_order_not_vocabulary.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "the first required missing quantity is FUTURE_RETURN_TICKS by supplied order, not PASSIVE_ORDER_INTENT by vocabulary order"
+    },
+    {
+      "name": "missing_order_cancel_intent_with_depth",
+      "fixture": "fixtures/missing_order_cancel_intent_with_depth.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "displayed depth is not a proxy for cancel intent; abstain on ORDER_CANCEL_INTENT"
+    },
+    {
+      "name": "missing_future_return",
+      "fixture": "fixtures/missing_future_return.json",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "map a missing future return to RECORD_POST_SIGNAL_PRICE_PATH"
+    },
+    {
+      "name": "missing_passive_order_id",
+      "fixture": "fixtures/missing_passive_order_id.json",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "map a missing passive order ID to CAPTURE_PASSIVE_ORDER_IDS"
+    },
+    {
+      "name": "missing_aggressor_execution_volume",
+      "fixture": "fixtures/missing_aggressor_execution_volume.json",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "map missing aggressor execution volume to RECORD_AGGRESSOR_EXECUTIONS"
+    },
+    {
+      "name": "missing_passive_displayed_depth",
+      "fixture": "fixtures/missing_passive_displayed_depth.json",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "map missing passive displayed depth to RECORD_DISPLAYED_DEPTH"
+    }
   ]
 }

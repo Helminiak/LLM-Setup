@@ -1,10 +1,15 @@
 [
-  {
-    "defect": "E04 reports BH across hypothesis-stop pairs without gating F4. The hypothesis-count gate is an owner rule",
-    "quote": "session-block bootstrap CI, Benjamini–Hochberg, plus a `--i-have-frozen-the-definitions` gate before validation or holdout data may be touched"
-  },
-  {
-    "defect": "Provenance omits the required disclosure that Q22 has no register row",
-    "quote": "There is no Q21–Q100 row."
-  }
+ {
+  "defect": "E04 reports BH across hypothesis-stop pairs without gating F4. The hypothesis-count gate is an owner rule",
+  "quote": "session-block bootstrap CI, Benjamini\u2013Hochberg, plus a `--i-have-frozen-the-definitions` gate before validation or holdout data may be touched"
+ },
+ {
+  "defect": "Provenance omits the required disclosure that Q22 has no register row",
+  "quote": "There is no Q21\u2013Q100 row."
+ },
+ {
+  "defect": "Spec tags leave-one-session-out and definition-freeze as [ESTABLISHED] via E03/E04/BASELINE.md: E03 is an outcome labeller and BASELINE's [ESTABLISHED] list names neither; they are DR100 E04 screen rules",
+  "quote": "the definition-freeze gate, positive leave-one-session-out stability, and session-block\n  dependence model are DR100 E04 F4 screen rules; E03 is an outcome labeller only and BASELINE.md's\n  `[ESTABLISHED]` list names neither.",
+  "source": "tools/campaign/ofeb100/tasks/q22/spec.md"
+ }
 ]

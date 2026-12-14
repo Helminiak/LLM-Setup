@@ -22,8 +22,10 @@ age filtering so that old execution reports and emergency controls remain author
 
 The session interval is authoritative: `event_time_ns` is matched to one half-open interval. The record's declared
 trading/session dates cannot override that match. `resolved` is sorted by `record_id`; an unmatched record is listed
-in `unresolved_record_ids` and does not create or extend any epoch row. The interval encoding is `[start_ns,end_ns)`,
-so an end point belongs to the next session.
+in `unresolved_record_ids` and does not create or extend any epoch row.
+`unresolved_record_ids`, `applied_record_ids`, and `stale_market_record_ids` are also sorted ascending by `record_id`.
+Records outside all intervals still enter `applied_record_ids` or `stale_market_record_ids` by kind and age, and unmatched emergency controls and releases still take part in the `(recv_time_ns, record_id)` control evaluation.
+The interval encoding is `[start_ns,end_ns)`, so an end point belongs to the next session.
 
 Kind classification precedes age. Only `MARKET_OBSERVATION` can enter `stale_market_record_ids`; an observation is stale
 only for age strictly greater than `market_max_age_ns`, so equality remains applied. Every `EXECUTION_REPORT`,

@@ -2876,6 +2876,299 @@
     "average_fill_den": 0,
     "requires_review": 0
    }
+  },
+  {
+   "name": "invalid_duplicate_seq_conflict_qty",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/invalid_duplicate_seq_conflict_qty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_duplicate_seq_conflict_price",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/invalid_duplicate_seq_conflict_price.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_duplicate_seq_conflict_kind",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/invalid_duplicate_seq_conflict_kind.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "invalid_duplicate_seq_conflict_event_time",
+   "kind": "invalid",
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/invalid_duplicate_seq_conflict_event_time.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "order_id": 0,
+    "final_state": "none",
+    "lifecycle": [],
+    "filled_qty": 0,
+    "remaining_qty": 0,
+    "limit_tick": 0,
+    "fill_count": 0,
+    "duplicate_count": 0,
+    "future_count": 0,
+    "net_cash_cents": 0,
+    "fees_cents": 0,
+    "average_fill_num": 0,
+    "average_fill_den": 0,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "causality_future_conflicting_repeat_ignored",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/causality_future_conflicting_repeat_ignored.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 8,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 1,
+    "net_cash_cents": -250000,
+    "fees_cents": 20,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "causality_future_malformed_record_ignored",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_limits",
+    "no_entry_invalid_state"
+   ],
+   "fixture": "fixtures/causality_future_malformed_record_ignored.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 8,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 1,
+    "net_cash_cents": -250000,
+    "fees_cents": 20,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "positive_duplicate_redelivery_later_received_collapsed",
+   "kind": "positive",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "fixture": "fixtures/positive_duplicate_redelivery_later_received_collapsed.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 8,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 1,
+    "future_count": 0,
+    "net_cash_cents": -250000,
+    "fees_cents": 20,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 0
+   }
+  },
+  {
+   "name": "boundary_future_duplicate_repeat_counted_twice",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_limits",
+    "no_duplicate_execution"
+   ],
+   "fixture": "fixtures/boundary_future_duplicate_repeat_counted_twice.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "order_id": 101,
+    "final_state": "working",
+    "lifecycle": [
+     [
+      10,
+      "new",
+      0,
+      0
+     ],
+     [
+      11,
+      "ack",
+      0,
+      0
+     ],
+     [
+      12,
+      "fill",
+      2,
+      100
+     ]
+    ],
+    "filled_qty": 2,
+    "remaining_qty": 8,
+    "limit_tick": 100,
+    "fill_count": 1,
+    "duplicate_count": 0,
+    "future_count": 2,
+    "net_cash_cents": -250000,
+    "fees_cents": 20,
+    "average_fill_num": 100,
+    "average_fill_den": 1,
+    "requires_review": 0
+   },
+   "boundary": true
   }
  ]
 }

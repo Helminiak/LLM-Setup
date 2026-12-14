@@ -1,527 +1,545 @@
 {
-  "cases": [
-    {
-      "name": "long_erased",
-      "scenario": "long_erased",
-      "kind": "positive",
-      "invariants": [
-        "causal_marks",
-        "closed_size",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 2,
-        "gross_cents": 0,
-        "cost_cents": 2500,
-        "net_cents": -2500,
-        "signal_cents": 5000,
-        "execution_cents": -7500,
-        "effect": "eroded"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "short_rescue",
-      "scenario": "short_rescue",
-      "kind": "positive",
-      "invariants": [
-        "causal_marks",
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 3,
-        "gross_cents": 10000,
-        "cost_cents": 3750,
-        "net_cents": 6250,
-        "signal_cents": -11250,
-        "execution_cents": 17500,
-        "effect": "rescued"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m2_requested",
-        "m3_replay",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "late_revision",
-      "scenario": "late_revision",
-      "kind": "causality",
-      "invariants": [
-        "causal_marks",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 3750,
-        "cost_cents": 1250,
-        "net_cents": 2500,
-        "signal_cents": 5000,
-        "execution_cents": -2500,
-        "effect": "hurt"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m1_lookahead",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "missing_both",
-      "scenario": "missing_both",
-      "kind": "negative",
-      "invariants": [
-        "causal_marks",
-        "closed_size",
-        "unique_fills"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 3750,
-        "cost_cents": 1250,
-        "net_cents": 2500,
-        "signal_cents": null,
-        "execution_cents": null,
-        "effect": "missing_entry"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m4_strict_cross",
-        "m5_stale",
-        "m6_gross_signal"
-      ],
-      "fails": [
-        "m3_replay"
-      ]
-    },
-    {
-      "name": "boundary_age_101",
-      "scenario": "boundary_age_101",
-      "kind": "negative",
-      "invariants": [
-        "causal_marks"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 2500,
-        "cost_cents": 1250,
-        "net_cents": 1250,
-        "signal_cents": null,
-        "execution_cents": null,
-        "effect": "missing_exit"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m6_gross_signal"
-      ],
-      "fails": [
-        "m5_stale"
-      ]
-    },
-    {
-      "name": "boundary_age_100",
-      "scenario": "boundary_age_100",
-      "kind": "boundary",
-      "invariants": [
-        "causal_marks",
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 2500,
-        "cost_cents": 1250,
-        "net_cents": 1250,
-        "signal_cents": 0,
-        "execution_cents": 1250,
-        "effect": "rescued"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m5_stale"
-      ],
-      "fails": [
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "boundary_age_99",
-      "scenario": "boundary_age_99",
-      "kind": "boundary",
-      "invariants": [
-        "causal_marks",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 0,
-        "cost_cents": 1250,
-        "net_cents": -1250,
-        "signal_cents": 0,
-        "execution_cents": -1250,
-        "effect": "eroded"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m5_stale"
-      ],
-      "fails": [
-        "m4_strict_cross",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "boundary_late_only",
-      "scenario": "boundary_late_only",
-      "kind": "causality",
-      "invariants": [
-        "causal_marks",
-        "unique_fills"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 1250,
-        "cost_cents": 1250,
-        "net_cents": 0,
-        "signal_cents": null,
-        "execution_cents": null,
-        "effect": "missing_entry"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m2_requested",
-        "m4_strict_cross",
-        "m5_stale",
-        "m6_gross_signal"
-      ],
-      "fails": [
-        "m1_lookahead",
-        "m3_replay"
-      ]
-    },
-    {
-      "name": "boundary_net_zero",
-      "scenario": "boundary_net_zero",
-      "kind": "boundary",
-      "invariants": [
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 2,
-        "gross_cents": 2500,
-        "cost_cents": 2500,
-        "net_cents": 0,
-        "signal_cents": 2500,
-        "execution_cents": -2500,
-        "effect": "eroded"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m5_stale"
-      ],
-      "fails": [
-        "m4_strict_cross",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "boundary_net_negative",
-      "scenario": "boundary_net_negative",
-      "kind": "negative",
-      "invariants": [
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 2,
-        "gross_cents": 1250,
-        "cost_cents": 2500,
-        "net_cents": -1250,
-        "signal_cents": 2500,
-        "execution_cents": -3750,
-        "effect": "eroded"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m2_requested",
-        "m3_replay",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "boundary_net_positive",
-      "scenario": "boundary_net_positive",
-      "kind": "boundary",
-      "invariants": [
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 2,
-        "gross_cents": 3750,
-        "cost_cents": 2500,
-        "net_cents": 1250,
-        "signal_cents": 2500,
-        "execution_cents": -1250,
-        "effect": "hurt"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m2_requested",
-        "m3_replay",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "offsetting_legs",
-      "scenario": "offsetting_legs",
-      "kind": "interaction",
-      "invariants": [
-        "causal_marks",
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 3,
-        "gross_cents": 15000,
-        "cost_cents": 3750,
-        "net_cents": 11250,
-        "signal_cents": 11250,
-        "execution_cents": 0,
-        "effect": "neutral"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m2_requested",
-        "m3_replay",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "loss_reduced",
-      "scenario": "loss_reduced",
-      "kind": "positive",
-      "invariants": [
-        "closed_size",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 2,
-        "gross_cents": -2500,
-        "cost_cents": 2500,
-        "net_cents": -5000,
-        "signal_cents": -10000,
-        "execution_cents": 5000,
-        "effect": "helped"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "zero_to_zero",
-      "scenario": "zero_to_zero",
-      "kind": "boundary",
-      "invariants": [
-        "causal_marks",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 1250,
-        "cost_cents": 1250,
-        "net_cents": 0,
-        "signal_cents": 0,
-        "execution_cents": 0,
-        "effect": "neutral"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "loss_to_flat",
-      "scenario": "loss_to_flat",
-      "kind": "interaction",
-      "invariants": [
-        "causal_marks",
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 1250,
-        "cost_cents": 1250,
-        "net_cents": 0,
-        "signal_cents": -2500,
-        "execution_cents": 2500,
-        "effect": "rescued"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m5_stale"
-      ],
-      "fails": [
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "exact_large_origin",
-      "scenario": "exact_large_origin",
-      "kind": "positive",
-      "invariants": [
-        "closed_size",
-        "unique_fills",
-        "net_sign"
-      ],
-      "expected": {
-        "qty": 3,
-        "gross_cents": 12500,
-        "cost_cents": 3750,
-        "net_cents": 8750,
-        "signal_cents": 3750,
-        "execution_cents": 5000,
-        "effect": "helped"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m5_stale"
-      ],
-      "fails": [
-        "m6_gross_signal"
-      ]
-    },
-    {
-      "name": "entry_age_990",
-      "scenario": "entry_age_990",
-      "kind": "causality",
-      "invariants": [
-        "causal_marks"
-      ],
-      "expected": {
-        "qty": 1,
-        "gross_cents": 1250,
-        "cost_cents": 1250,
-        "net_cents": 0,
-        "signal_cents": null,
-        "execution_cents": null,
-        "effect": "missing_entry"
-      },
-      "passes": [
-        "reference",
-        "alt_correct",
-        "m1_lookahead",
-        "m2_requested",
-        "m3_replay",
-        "m4_strict_cross",
-        "m5_stale",
-        "m6_gross_signal"
-      ],
-      "fails": [
-        "m7_receipt_age"
-      ]
-    }
-  ]
+ "cases": [
+  {
+   "name": "long_erased",
+   "scenario": "long_erased",
+   "kind": "positive",
+   "invariants": [
+    "causal_marks",
+    "closed_size",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 2,
+    "gross_cents": 0,
+    "cost_cents": 2500,
+    "net_cents": -2500,
+    "signal_cents": 5000,
+    "execution_cents": -7500,
+    "effect": "eroded"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "short_rescue",
+   "scenario": "short_rescue",
+   "kind": "positive",
+   "invariants": [
+    "causal_marks",
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 3,
+    "gross_cents": 10000,
+    "cost_cents": 3750,
+    "net_cents": 6250,
+    "signal_cents": -11250,
+    "execution_cents": 17500,
+    "effect": "rescued"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m2_requested",
+    "m3_replay",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "late_revision",
+   "scenario": "late_revision",
+   "kind": "causality",
+   "invariants": [
+    "causal_marks",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 3750,
+    "cost_cents": 1250,
+    "net_cents": 2500,
+    "signal_cents": 5000,
+    "execution_cents": -2500,
+    "effect": "hurt"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m1_lookahead",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "missing_both",
+   "scenario": "missing_both",
+   "kind": "negative",
+   "invariants": [
+    "causal_marks",
+    "closed_size",
+    "unique_fills"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 3750,
+    "cost_cents": 1250,
+    "net_cents": 2500,
+    "signal_cents": null,
+    "execution_cents": null,
+    "effect": "missing_entry"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m4_strict_cross",
+    "m5_stale",
+    "m6_gross_signal"
+   ],
+   "fails": [
+    "m3_replay"
+   ]
+  },
+  {
+   "name": "boundary_age_101",
+   "scenario": "boundary_age_101",
+   "kind": "negative",
+   "invariants": [
+    "causal_marks"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 2500,
+    "cost_cents": 1250,
+    "net_cents": 1250,
+    "signal_cents": null,
+    "execution_cents": null,
+    "effect": "missing_exit"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m6_gross_signal"
+   ],
+   "fails": [
+    "m5_stale"
+   ]
+  },
+  {
+   "name": "boundary_age_100",
+   "scenario": "boundary_age_100",
+   "kind": "boundary",
+   "invariants": [
+    "causal_marks",
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 2500,
+    "cost_cents": 1250,
+    "net_cents": 1250,
+    "signal_cents": 0,
+    "execution_cents": 1250,
+    "effect": "rescued"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m5_stale"
+   ],
+   "fails": [
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "boundary_age_99",
+   "scenario": "boundary_age_99",
+   "kind": "boundary",
+   "invariants": [
+    "causal_marks",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 0,
+    "cost_cents": 1250,
+    "net_cents": -1250,
+    "signal_cents": 0,
+    "execution_cents": -1250,
+    "effect": "eroded"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m5_stale"
+   ],
+   "fails": [
+    "m4_strict_cross",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "boundary_late_only",
+   "scenario": "boundary_late_only",
+   "kind": "causality",
+   "invariants": [
+    "causal_marks",
+    "unique_fills"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 1250,
+    "cost_cents": 1250,
+    "net_cents": 0,
+    "signal_cents": null,
+    "execution_cents": null,
+    "effect": "missing_entry"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m2_requested",
+    "m4_strict_cross",
+    "m5_stale",
+    "m6_gross_signal"
+   ],
+   "fails": [
+    "m1_lookahead",
+    "m3_replay"
+   ]
+  },
+  {
+   "name": "boundary_net_zero",
+   "scenario": "boundary_net_zero",
+   "kind": "boundary",
+   "invariants": [
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 2,
+    "gross_cents": 2500,
+    "cost_cents": 2500,
+    "net_cents": 0,
+    "signal_cents": 2500,
+    "execution_cents": -2500,
+    "effect": "eroded"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m5_stale"
+   ],
+   "fails": [
+    "m4_strict_cross",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "boundary_net_negative",
+   "scenario": "boundary_net_negative",
+   "kind": "negative",
+   "invariants": [
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 2,
+    "gross_cents": 1250,
+    "cost_cents": 2500,
+    "net_cents": -1250,
+    "signal_cents": 2500,
+    "execution_cents": -3750,
+    "effect": "eroded"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m2_requested",
+    "m3_replay",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "boundary_net_positive",
+   "scenario": "boundary_net_positive",
+   "kind": "boundary",
+   "invariants": [
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 2,
+    "gross_cents": 3750,
+    "cost_cents": 2500,
+    "net_cents": 1250,
+    "signal_cents": 2500,
+    "execution_cents": -1250,
+    "effect": "hurt"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m2_requested",
+    "m3_replay",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "offsetting_legs",
+   "scenario": "offsetting_legs",
+   "kind": "interaction",
+   "invariants": [
+    "causal_marks",
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 3,
+    "gross_cents": 15000,
+    "cost_cents": 3750,
+    "net_cents": 11250,
+    "signal_cents": 11250,
+    "execution_cents": 0,
+    "effect": "neutral"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m2_requested",
+    "m3_replay",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "loss_reduced",
+   "scenario": "loss_reduced",
+   "kind": "positive",
+   "invariants": [
+    "closed_size",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 2,
+    "gross_cents": -2500,
+    "cost_cents": 2500,
+    "net_cents": -5000,
+    "signal_cents": -10000,
+    "execution_cents": 5000,
+    "effect": "helped"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "zero_to_zero",
+   "scenario": "zero_to_zero",
+   "kind": "boundary",
+   "invariants": [
+    "causal_marks",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 1250,
+    "cost_cents": 1250,
+    "net_cents": 0,
+    "signal_cents": 0,
+    "execution_cents": 0,
+    "effect": "neutral"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "loss_to_flat",
+   "scenario": "loss_to_flat",
+   "kind": "interaction",
+   "invariants": [
+    "causal_marks",
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 1250,
+    "cost_cents": 1250,
+    "net_cents": 0,
+    "signal_cents": -2500,
+    "execution_cents": 2500,
+    "effect": "rescued"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m5_stale"
+   ],
+   "fails": [
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "exact_large_origin",
+   "scenario": "exact_large_origin",
+   "kind": "positive",
+   "invariants": [
+    "closed_size",
+    "unique_fills",
+    "net_sign"
+   ],
+   "expected": {
+    "qty": 3,
+    "gross_cents": 12500,
+    "cost_cents": 3750,
+    "net_cents": 8750,
+    "signal_cents": 3750,
+    "execution_cents": 5000,
+    "effect": "helped"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m5_stale"
+   ],
+   "fails": [
+    "m6_gross_signal"
+   ]
+  },
+  {
+   "name": "entry_age_990",
+   "scenario": "entry_age_990",
+   "kind": "causality",
+   "invariants": [
+    "causal_marks"
+   ],
+   "expected": {
+    "qty": 1,
+    "gross_cents": 1250,
+    "cost_cents": 1250,
+    "net_cents": 0,
+    "signal_cents": null,
+    "execution_cents": null,
+    "effect": "missing_entry"
+   },
+   "passes": [
+    "reference",
+    "alt_correct",
+    "m1_lookahead",
+    "m2_requested",
+    "m3_replay",
+    "m4_strict_cross",
+    "m5_stale",
+    "m6_gross_signal"
+   ],
+   "fails": [
+    "m7_receipt_age"
+   ]
+  },
+  {
+   "name": "exit_mark_received_after_decision",
+   "kind": "causality",
+   "invariants": [
+    "causal_marks"
+   ],
+   "scenario": "exit_mark_received_after_decision",
+   "boundary": true,
+   "expected": {
+    "qty": 2,
+    "gross_cents": 2500,
+    "cost_cents": 2500,
+    "net_cents": 0,
+    "signal_cents": 5000,
+    "execution_cents": -5000,
+    "effect": "eroded"
+   }
+  }
+ ]
 }

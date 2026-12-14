@@ -1,0 +1,37 @@
+[
+ {
+  "defect": "signal age measured at receipt instead of decision time passes 68/68 (would approve a stale signal)",
+  "mutant": "m20",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/73"
+ },
+ {
+  "defect": "reconcile applied before a loss-triggered latch, not cleared on the latch transition, authorizing release passes 68/68",
+  "mutant": "m21",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/73"
+ },
+ {
+  "defect": "reconcile that itself causes the latch counting as release authorization passes 68/68",
+  "mutant": "m22",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/73"
+ },
+ {
+  "defect": "reconcile not adopting checkpoint seq passes 68/68 (no fill follows any reconcile)",
+  "mutant": "m23",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/73"
+ },
+ {
+  "defect": "cancel_ack not advancing seq passes 68/68",
+  "mutant": "m24",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/73"
+ }
+]

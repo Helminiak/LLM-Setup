@@ -1,42 +1,51 @@
 [
  {
-  "defect": "No WORKING case or positive remainder after an old cancel.",
-  "mutant": "m4_old_cancel_cancels_chain",
+  "defect": "No case has filled_qty > target (e.g. replacement target below filled): 'FILLED only when filled == target' survives, so never-negative working_qty is untested",
+  "mutant": "m9_overfill_only_equal_target",
   "signal": "case_mismatch",
-  "before": "0/12",
-  "after": "2/16",
-  "why": "m4 treats any CANCEL_ACK as cancelling the active replacement; it passes all six original fixtures and fails old_cancel_keeps_working, which leaves WORKING with a positive 2-contract remainder"
+  "before": "0/16",
+  "after": "2/30"
  },
  {
-  "defect": "No active cancellation at a filled target tests FILLED over CANCELLED.",
-  "mutant": "m5_cancel_beats_filled",
+  "defect": "No case covers a short: flipping the sign of short-cover realized P&L survives",
+  "mutant": "m10_short_cover_sign_flipped",
   "signal": "case_mismatch",
-  "before": "0/12",
-  "after": "2/16",
-  "why": "m5 checks cancellation before the filled target; it passes all six original fixtures and fails active_cancel_at_filled_target, which must return FILLED"
+  "before": "0/16",
+  "after": "2/30"
  },
  {
-  "defect": "task.json lists WORKING first in conflict with spec.md precedence.",
-  "mutant": "m6_task_json_precedence",
+  "defect": "No case crosses through or closes to flat: keeping the old average on flip or on flat both survive",
+  "mutant": "m11_keep_avg_on_flip",
   "signal": "case_mismatch",
-  "before": "0/12",
-  "after": "2/16",
-  "why": "task.json now lists FILLED, CANCELLED, WORKING; m6 reports CANCELLED when both filled and cancelled hold and fails active_cancel_at_filled_target, the precedence boundary"
+  "before": "0/16",
+  "after": "2/30"
  },
  {
-  "defect": "The short boundary has distinct execution IDs despite its duplicate tag.",
-  "mutant": "m7_duplicate_after_replace_counted",
+  "defect": "No case crosses through or closes to flat: keeping the old average on flip or on flat both survive",
+  "mutant": "m12_keep_avg_on_flat",
   "signal": "case_mismatch",
-  "before": "0/12",
-  "after": "2/16",
-  "why": "race_boundary_short now repeats exec_id s2 after REPLACE_ACK; m7 clears the seen set on REPLACE_ACK, passes the original duplicate fixture, and fails only race_boundary_no_working"
+  "before": "0/16",
+  "after": "2/30"
  },
  {
-  "defect": "realized_nonintegral_average closes an integer basis of 99 to flat.",
-  "mutant": "m8_truncate_avg_on_close",
+  "defect": "No case has two distinct exec_ids with identical order/qty/price: content-based over-deduplication survives",
+  "mutant": "m13_content_dedupe",
   "signal": "case_mismatch",
-  "before": "0/12",
-  "after": "2/16",
-  "why": "the fixture now retains a [201,2] entry basis with an open position after a partial close; m8 truncates the average to an integer on close and fails only realized_nonintegral_average"
+  "before": "0/16",
+  "after": "2/30"
+ },
+ {
+  "defect": "Listed receive order vs event_time_ns order is never discriminating: sorting by event_time survives",
+  "mutant": "m14_sort_by_event_time",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/30"
+ },
+ {
+  "defect": "A CANCEL_ACK for the old order before REPLACE_ACK is neither specified in status terms nor tested",
+  "mutant": "m15_cancel_before_ack_poisons",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/30"
  }
 ]

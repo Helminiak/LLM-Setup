@@ -1,0 +1,51 @@
+[
+ {
+  "defect": "No visible post-snapshot fill with leaves=0: keeping a zero-leaves row passes all cases",
+  "mutant": "m4_zero_leaves_kept",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ },
+ {
+  "defect": "No verified-and-halted case: nulling the working set and cache lists on halt passes all cases",
+  "mutant": "m5_halt_clears_reconciliation",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ },
+ {
+  "defect": "FIFO order by seq is unexercised: accounting fills in delivery order passes all cases",
+  "mutant": "m6_fill_delivery_order",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ },
+ {
+  "defect": "avg_entry_ticks reduction to lowest terms is unexercised: no case has a reducible pair",
+  "mutant": "m7_avg_not_reduced",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ },
+ {
+  "defect": "cache_refresh is not isolated: comparing only side, or only leaves, passes all cases",
+  "mutant": "m8_refresh_side_only",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ },
+ {
+  "defect": "cache_refresh is not isolated: comparing only side, or only leaves, passes all cases",
+  "mutant": "m9_refresh_leaves_only",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ },
+ {
+  "defect": "no_duplicate_execution is only named on confirmed_flat_empty, verified_cancel_race and fifo_reversal; only duplicate_partial_fill_delivery has a repeated seq",
+  "mutant": "m10_dedupe_before_visibility",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/42"
+ }
+]

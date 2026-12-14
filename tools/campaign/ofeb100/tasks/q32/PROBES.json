@@ -1,9 +1,23 @@
 [
  {
-  "defect": "The named failsafe is redefined to cover known biases only.",
-  "mutant": "m4",
+  "defect": "No case pairs STALE/UNKNOWN with a construction defect; data_status-first precedence is unexercised",
+  "mutant": "m5_data_status_last",
   "signal": "case_mismatch",
-  "before": "0/4",
-  "after": "2/6"
+  "before": "0/12",
+  "after": "2/20"
+ },
+ {
+  "defect": "reference.py defaults missing data_status to FRESH (fail-open)",
+  "mutant": "m6_missing_data_status_fresh",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/20"
+ },
+ {
+  "defect": "reference.py returns NO_CONSTRUCTION_ARTEFACT for unrecognised outcome_selection or universe, though spec says only ALL_SIGNALS+AS_OF_SIGNAL_TIME+FRESH is clean",
+  "mutant": "m7_invalid_values_clean",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "4/20"
  }
 ]

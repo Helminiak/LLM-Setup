@@ -1,0 +1,53 @@
+{
+  "decision_time_ns": 20,
+  "max_position_contracts": 2,
+  "risk_budget_cents": 100000,
+  "tick_value_cents": 1250,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "max_event_age_ns": 100,
+  "snapshots": [
+    {
+      "snapshot_seq": 2,
+      "session_id": "S",
+      "position_contracts": 1,
+      "average_entry_tick_floor": 100,
+      "entry_lots": [
+        {
+          "price_tick": 100,
+          "qty": 1
+        }
+      ],
+      "stop_tick": 90,
+      "realized_cents": 0,
+      "commission_cents": 0,
+      "slippage_cents": 0,
+      "seen_fill_ids": [],
+      "authorized_order_id": null,
+      "authorized_target_position_contracts": 1,
+      "authorized_remaining": 0,
+      "inhibited": false,
+      "last_heartbeat_time_ns": -100,
+      "emergency_time_ns": -100000
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "event_time_ns": 1,
+      "recv_time_ns": 1,
+      "decision_time_ns": 1,
+      "session_id": "S",
+      "kind": "heartbeat",
+      "mark_tick": 110
+    },
+    {
+      "seq": 3,
+      "event_time_ns": 3,
+      "recv_time_ns": 3,
+      "decision_time_ns": 3,
+      "session_id": "S",
+      "kind": "heartbeat"
+    }
+  ]
+}

@@ -12,8 +12,10 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `CITATIONS.json` d229e2fcbdaa280325385e4fe736544f0d9980f7aa4ffb1ae52750db543b4e22
+- `PROBES.json` 6d1fe7d22018cc97831997671ac2e8e84f82f1410f420ef01c21e48562b801c5
 - `alt_correct.py` b6242af2e760fb6732bd9b9d7c00e58e52d041df78d03a3bc3c42e8eb9b73089
-- `cases.json` c29b5a8b24f9c17a71a2df91f7e9732ca179106fc0bb84476297524d3cfb11da
+- `cases.json` e32f3399cfd86808df6bda347d1be00752829a3d86dc865402de43f5f6c2d8cb
 - `fixtures/boundary_delta_above_margin_by_one_superior.json` 1667ec11c89560dcfa6464a862708d2164ba605dcae483615570f2af740fed36
 - `fixtures/boundary_delta_above_neg_margin_by_one_not_inferior.json` 0b81e00bf1c1dcf6ed50ee7d504c995f2ce53939002c2698c55239fc7b8f4ab1
 - `fixtures/boundary_delta_below_margin_by_one.json` 5502de414bb622ee468a73df388eec61c13c961609605c61ab3ac3fdd309535e
@@ -25,6 +27,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_delta_sign_zero_requested_parity.json` aceb74a837d90c839980ffa0ba9bfd43f1629b5a4cf97bc8df63dbb3fcf28fc1
 - `fixtures/boundary_event_order_reversed.json` 84374f2610904d20c06ca0563792854b1dae26978ecc208e850a3cf50453b684
 - `fixtures/boundary_event_order_rotated.json` c3b414556b95accbbaa9b855652d6f67d7d4829b1192b3d45ae2b98abd081054
+- `fixtures/boundary_interleaved_session_events_same_session_grouped.json` 3be029d5359240917cad2c815cc8035fd5514a4a075ab40c9181e3487f888f57
 - `fixtures/boundary_loso_max_negative_one_inferior.json` 77218dcecf720593c32b8b8e8404807d789b7dd746331e35f1f4b5e3ad960b7e
 - `fixtures/boundary_loso_max_positive_not_inferior.json` 5a96bd883ad446eeeafff448c3a9e1953fa8093ff27295a10b71682cb17e6a45
 - `fixtures/boundary_loso_max_zero_not_inferior.json` 6468d0f285100129b7bf16dcfa936d897c2b9faa96e530f13f708c5de994cff9
@@ -40,6 +43,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_min_sessions_one_below_thin.json` d3b7f4a6f7c3801aeae9f09bae4c8d9f9069c68a6ffee1c6394da129261105ff
 - `fixtures/boundary_reported_superior_on_equal_margin_rejected.json` e0c8a45771576e92f3a36e36d8216034d833fb86e2bab8afd8481507e2942bf0
 - `fixtures/boundary_reported_superior_on_zero_delta_rejected.json` aec53238e5909772da527d89d94d1724167f13e3516df662f3328cc048851f34
+- `fixtures/boundary_single_session_20_vs_0_margin_zero_parity_remainder.json` 8c3b0955d33982110ed13389499763db908223398c1068592e3d08267f49b57e
 - `fixtures/boundary_valid_all_fields_minimal.json` 8e10149b5bb9c63286fd60624ab0d737e18d9b33279d54491c0a669b6a0bd321
 - `fixtures/invalid_event_detector_net_bool.json` 5aae615c41ec41570b00c6e0f94da0530deb00704e56d0c04d404ecb39675820
 - `fixtures/invalid_event_detector_net_not_int.json` 7e121bee08fe37a038287eaee2113858a1bb0abc4fff2aabd0b05cc5343bb944
@@ -137,6 +141,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m41_accepts_reported_parity_always.py` 3701958b6d83d2b28755c455d9039f57c6fa87ada7832e8b5b1cbe10454a5235
 - `mutants/m42_global_state_second_call.py` 848ad9d54f47329966b67cd0ceb7408bd2c045b255d1cc4e0d076bc592f63bfb
 - `mutants/m43_event_order_affects_loso.py` e2cd45cc6db6228b78bb5a20877f3d7104b172460dba5c844d291d2b0476b1cf
+- `mutants/m44_consecutive_run_session_grouping.py` b330978fdd69a4a06d224d1a98ca39b418d585eb52be16774f8301408bf6bd8c
 - `reference.py` 19a9db250761463c7b470ffcf15c045548f5c711b64ef65c9c2f2c8d8262dd81
-- `spec.md` 1bf8bd88879e43cf01e87f448f10c76d3025552c1f8fbbc75e57255dc09e0c11
+- `spec.md` 761babc31682b4233b9f08adb201ee72d341933ce5c0d63f8af4c79d1e1d6ce7
 - `task.json` 6e70491e97225d1120973982bf43a189803099f3060469f00a4d51634dbca4b0

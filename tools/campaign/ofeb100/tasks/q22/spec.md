@@ -34,8 +34,9 @@ is always a two-element inclusive integer-tick list, with no empty-set behavior 
 - `[EXCHANGE]` ES contract ticks and cents are not converted or asserted here.
 - `[OWNER]` all fields, thresholds, fixed precedence, output labels, and the synthetic claim are owner-defined
   interface rules. `SESSION_BLOCK` is the required analysis encoding for this task, not an assertion about a vendor.
-- `[ESTABLISHED]` the dependence, leave-one-session-out, and freeze requirements are methodology requirements
-  established by E03/E04 and BASELINE.md; E04 reports Benjamini–Hochberg per stop without gating F4, and the
+- `[ESTABLISHED]` the definition-freeze gate, positive leave-one-session-out stability, and session-block
+  dependence model are DR100 E04 F4 screen rules; E03 is an outcome labeller only and BASELINE.md's
+  `[ESTABLISHED]` list names neither. E04 reports Benjamini–Hochberg per stop without gating F4, and the
   hypothesis-count gate is an `[OWNER]` rule.
 - `[EMPIRICAL]` no new measurement is made; no observed market sample is embedded in the fixtures.
 - `[HYPOTHESIS]` any claim that an order-flow pattern is profitable or causal is outside the scored interface.

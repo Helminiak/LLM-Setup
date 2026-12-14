@@ -75,6 +75,11 @@ EXPECTED = {
         "resolved": [], "unresolved_record_ids": [90, 91], "applied_record_ids": [91],
         "stale_market_record_ids": [90], "epochs": [], "emergency_active": False,
     },
+    "control_recv_time_precedence": {"resolved": [[65, 71, 20261221, 20261221], [66, 71, 20261221, 20261221]], "unresolved_record_ids": [], "applied_record_ids": [65, 66], "stale_market_record_ids": [], "epochs": [[71, 1, 1, 2, 2]], "emergency_active": True},
+    "age_uses_event_time_not_recv_time": {"resolved": [[73, 72, 20261222, 20261222]], "unresolved_record_ids": [], "applied_record_ids": [], "stale_market_record_ids": [73], "epochs": [[72, 1, 1, 1, 1]], "emergency_active": False},
+    "session_resolution_uses_event_time": {"resolved": [[77, 75, 20261223, 20261223]], "unresolved_record_ids": [], "applied_record_ids": [77], "stale_market_record_ids": [], "epochs": [[75, 1, 1, 1, 1]], "emergency_active": False},
+    "unresolved_emergency_control": {"resolved": [], "unresolved_record_ids": [79], "applied_record_ids": [79], "stale_market_record_ids": [], "epochs": [], "emergency_active": True},
+    "resolved_control_then_unresolved_release": {"resolved": [[80, 79, 20261226, 20261226]], "unresolved_record_ids": [81], "applied_record_ids": [80, 81], "stale_market_record_ids": [], "epochs": [[79, 1, 1, 1, 1]], "emergency_active": False},
 }
 
 

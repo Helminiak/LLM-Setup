@@ -2166,6 +2166,163 @@
     "overfit_gap": 0,
     "gap_sign": 0
    }
+  },
+  {
+   "name": "boundary_contaminated_gap_above_max_confounded",
+   "kind": "boundary",
+   "invariants": [
+    "contamination_overlap_detection",
+    "max_gap_threshold",
+    "overfit_gap_exact_integer"
+   ],
+   "fixture": "fixtures/boundary_contaminated_gap_above_max_confounded.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 1,
+    "selection_count": 2,
+    "evaluation_count": 2,
+    "overlap_count": 1,
+    "selected_param_id": 0,
+    "selected_tune_score": 10,
+    "tie_count": 1,
+    "judged_score": 0,
+    "overfit_gap": 10,
+    "gap_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_unsorted_samples_overlap_count",
+   "kind": "boundary",
+   "invariants": [
+    "contamination_overlap_detection",
+    "candidate_order_independence"
+   ],
+   "fixture": "fixtures/boundary_unsorted_samples_overlap_count.json",
+   "expected": {
+    "status": "accepted",
+    "reason": "ok",
+    "measured_basis": "contaminated",
+    "measured_assessment": "confounded",
+    "report_accepted": 1,
+    "selection_count": 3,
+    "evaluation_count": 3,
+    "overlap_count": 1,
+    "selected_param_id": 0,
+    "selected_tune_score": 10,
+    "tie_count": 1,
+    "judged_score": 5,
+    "overfit_gap": 5,
+    "gap_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_thin_with_invalid_candidates",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields",
+    "sample_floors_thin"
+   ],
+   "fixture": "fixtures/negative_thin_with_invalid_candidates.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "negative_thin_with_invalid_judged_score",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields",
+    "sample_floors_thin"
+   ],
+   "fixture": "fixtures/negative_thin_with_invalid_judged_score.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "negative_thin_with_invalid_max_gap",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields",
+    "sample_floors_thin"
+   ],
+   "fixture": "fixtures/negative_thin_with_invalid_max_gap.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
+  },
+  {
+   "name": "negative_thin_with_invalid_reported_basis",
+   "kind": "negative",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields",
+    "sample_floors_thin"
+   ],
+   "fixture": "fixtures/negative_thin_with_invalid_reported_basis.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "measured_basis": "inconclusive",
+    "measured_assessment": "inconclusive",
+    "report_accepted": 0,
+    "selection_count": 0,
+    "evaluation_count": 0,
+    "overlap_count": 0,
+    "selected_param_id": 0,
+    "selected_tune_score": 0,
+    "tie_count": 0,
+    "judged_score": 0,
+    "overfit_gap": 0,
+    "gap_sign": 0
+   }
   }
  ]
 }

@@ -64,7 +64,7 @@ realized plus unrealized, and net equals gross minus cumulative cost.
 
 [OWNER] Net is the equity used by this simplified control. On the starting checkpoint and after
 each applied mark, fill or reconcile, raise the peak to the greater of its old value and current net.
-Drawdown is peak minus net. Drawdown greater than or equal to `trip_cents) latches the control.
+Drawdown is peak minus net. Drawdown greater than or equal to `trip_cents` latches the control.
 Clear the reconcile flag on each transition into the latched state from a loss, or on every explicit
 `trip`. Subsequent over-threshold evaluations while latched leave the flag intact. A recovery in
 equity alone never releases the latch. Signal strength never changes the peak or latch.
@@ -109,7 +109,7 @@ mark-to-trigger distance plus exit costs. The model leaves price gaps and additi
   the interface.
 - [OWNER] The thresholds, latch, controlled release, age checks, costs and linked stop are
   synthetic assignment policy.
-- [EMPIRICAL] All scored data are synthetic. No historical signal strength or realized risk
+- [OWNER] All scored data are synthetic. No historical signal strength or realized risk
   distribution is graded.
 - [HYPOTHESIS] A high signal score is a scenario premise. Predictive edge and actual gap losses
   are outside the scored contract.

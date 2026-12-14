@@ -2,7 +2,8 @@
 def resolve_population(payload):
     target = payload["question_population"]
     selected = next((item for item in payload["analyses"] if item["population"] == target), None)
-    other = next((item for item in payload["analyses"] if item["population"] != target), None)
+    other = next((item for item in payload["analyses"] if item["population"] != target),
+                 {"population": "NONE", "conclusion": "NONE"})
     if selected is None:
         selected = other
         return {

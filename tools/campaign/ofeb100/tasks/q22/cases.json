@@ -1,12 +1,134 @@
 {
   "cases": [
-    {"name": "freeze_gate_interaction", "fixture": "fixtures/freeze_gate_interaction.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "validation access before definition freeze is the first unsupported step"},
-    {"name": "session_floor_boundary", "fixture": "fixtures/session_floor_boundary.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "five sessions cannot support the stated screen"},
-    {"name": "event_floor_boundary", "fixture": "fixtures/event_floor_boundary.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown"], "expected": "twenty-nine events cannot support the stated screen and the event floor is named"},
-    {"name": "event_before_dependence", "fixture": "fixtures/event_before_dependence.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown"], "expected": "the event floor precedes dependence when both distinct steps fail"},
-    {"name": "event_iid_dependence", "fixture": "fixtures/event_iid_dependence.json", "kind": "positive", "expected": "event-IID bootstrap does not support the confidence claim"},
-    {"name": "loso_missing", "fixture": "fixtures/loso_missing.json", "kind": "negative", "expected": "non-positive leave-one-session-out minimum is named"},
-    {"name": "multiple_testing", "fixture": "fixtures/multiple_testing.json", "kind": "negative", "expected": "unadjusted hypothesis multiplicity is named"},
-    {"name": "supported_screen", "fixture": "fixtures/supported_screen.json", "kind": "negative", "expected": "all stated screen requirements pass"}
+    {
+      "name": "freeze_gate_interaction",
+      "fixture": "fixtures/freeze_gate_interaction.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "validation access before definition freeze is the first unsupported step"
+    },
+    {
+      "name": "session_floor_boundary",
+      "fixture": "fixtures/session_floor_boundary.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "five sessions cannot support the stated screen"
+    },
+    {
+      "name": "event_floor_boundary",
+      "fixture": "fixtures/event_floor_boundary.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "twenty-nine events cannot support the stated screen and the event floor is named"
+    },
+    {
+      "name": "event_before_dependence",
+      "fixture": "fixtures/event_before_dependence.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": "the event floor precedes dependence when both distinct steps fail"
+    },
+    {
+      "name": "event_iid_dependence",
+      "fixture": "fixtures/event_iid_dependence.json",
+      "kind": "positive",
+      "expected": "event-IID bootstrap does not support the confidence claim"
+    },
+    {
+      "name": "loso_missing",
+      "fixture": "fixtures/loso_missing.json",
+      "kind": "negative",
+      "expected": "non-positive leave-one-session-out minimum is named"
+    },
+    {
+      "name": "multiple_testing",
+      "fixture": "fixtures/multiple_testing.json",
+      "kind": "negative",
+      "expected": "unadjusted hypothesis multiplicity is named"
+    },
+    {
+      "name": "supported_screen",
+      "fixture": "fixtures/supported_screen.json",
+      "kind": "negative",
+      "expected": "all stated screen requirements pass"
+    },
+    {
+      "name": "freeze_first_disjunct_only",
+      "fixture": "fixtures/freeze_first_disjunct_only.json",
+      "kind": "positive",
+      "expected": "the frozen-definitions disjunct alone fails the freeze gate",
+      "boundary": true
+    },
+    {
+      "name": "freeze_second_disjunct_only",
+      "fixture": "fixtures/freeze_second_disjunct_only.json",
+      "kind": "positive",
+      "expected": "validation touching the data before freeze alone fails the freeze gate",
+      "boundary": true
+    },
+    {
+      "name": "freeze_precedes_session_floor",
+      "fixture": "fixtures/freeze_precedes_session_floor.json",
+      "kind": "positive",
+      "expected": "the freeze gate precedes the session floor",
+      "boundary": true
+    },
+    {
+      "name": "session_precedes_event",
+      "fixture": "fixtures/session_precedes_event.json",
+      "kind": "positive",
+      "expected": "the session floor precedes the event floor when both fail"
+    },
+    {
+      "name": "dependence_precedes_loso",
+      "fixture": "fixtures/dependence_precedes_loso.json",
+      "kind": "positive",
+      "expected": "the dependence model precedes leave-one-session-out stability"
+    },
+    {
+      "name": "loso_precedes_multiple_testing",
+      "fixture": "fixtures/loso_precedes_multiple_testing.json",
+      "kind": "positive",
+      "expected": "leave-one-session-out stability precedes multiple testing"
+    },
+    {
+      "name": "accept_exact_floors_and_bps",
+      "fixture": "fixtures/accept_exact_floors_and_bps.json",
+      "kind": "negative",
+      "expected": "six sessions and thirty events are accepted and the claimed confidence is copied",
+      "boundary": true
+    },
+    {
+      "name": "loso_min_ticks_negative",
+      "fixture": "fixtures/loso_min_ticks_negative.json",
+      "kind": "positive",
+      "expected": "a negative leave-one-session-out minimum is non-positive",
+      "boundary": true
+    },
+    {
+      "name": "tested_hypotheses_two_unadjusted",
+      "fixture": "fixtures/tested_hypotheses_two_unadjusted.json",
+      "kind": "positive",
+      "expected": "two unadjusted tested hypotheses require correction",
+      "boundary": true
+    },
+    {
+      "name": "tested_hypotheses_two_adjusted_boundary",
+      "fixture": "fixtures/tested_hypotheses_two_adjusted_boundary.json",
+      "kind": "negative",
+      "expected": "two adjusted tested hypotheses are accepted",
+      "boundary": true
+    }
   ]
 }

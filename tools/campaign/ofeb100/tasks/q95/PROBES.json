@@ -1,0 +1,9 @@
+[
+ {
+  "defect": "event_order_independence unexercised: no case has non-contiguous events of one session; a consecutive-run grouping mutant passes 79/79, yet on events [[0,1,1,10,0],[1,2,1,1,0],[2,1,1,-8,0]], margin 0, it gives parity/session_count 3 where the reference gives superior/session_count 2",
+  "mutant": "m44_consecutive_run_session_grouping",
+  "signal": "case_mismatch",
+  "before": "0/79",
+  "after": "1/81"
+ }
+]

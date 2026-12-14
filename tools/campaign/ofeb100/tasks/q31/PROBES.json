@@ -1,0 +1,23 @@
+[
+ {
+  "defect": "Supplied-order precedence not discriminated: the only multi-missing case agrees with the prompt's vocabulary order, so a fixed-priority implementation passes 4/4",
+  "mutant": "m4_fixed_vocabulary_priority",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/20"
+ },
+ {
+  "defect": "ORDER_CANCEL_INTENT appears in no fixture; displayed-depth-to-cancel-intent substitution passes 4/4, leaving the no-proxy invariant only partly exercised",
+  "mutant": "m5_displayed_depth_for_cancel",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/20"
+ },
+ {
+  "defect": "5 of 7 distinguishing_measurement mappings are never checked (only PASSIVE_ORDER_INTENT and COUNTERFACTUAL_RETURN_WITHOUT_ABSORPTION)",
+  "mutant": "m6_wrong_unchecked_mappings",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "12/20"
+ }
+]

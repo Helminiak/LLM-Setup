@@ -1,9 +1,93 @@
 [
-  {
-    "defect": "No fixture fails the event floor or tests precedence between distinct failed steps",
-    "mutant": "m4_event_floor_as_session_floor",
-    "signal": "case_mismatch",
-    "before": "0/12",
-    "after": "4/16"
-  }
+ {
+  "defect": "No fixture fails the event floor or tests precedence between distinct failed steps",
+  "mutant": "m4_event_floor_as_session_floor",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "4/16"
+ },
+ {
+  "defect": "Freeze gate: both disjuncts are true in the only failing case, so ignoring either one, or changing OR to AND, passes all cases",
+  "mutant": "m5_freeze_ignores_definitions_flag",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "4/36"
+ },
+ {
+  "defect": "Freeze gate: both disjuncts are true in the only failing case, so ignoring either one, or changing OR to AND, passes all cases",
+  "mutant": "m6_freeze_ignores_validation_touch",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "Freeze gate: both disjuncts are true in the only failing case, so ignoring either one, or changing OR to AND, passes all cases",
+  "mutant": "m7_freeze_gate_uses_and",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "6/36"
+ },
+ {
+  "defect": "Freeze precedence unexercised: freeze_gate_interaction has every other check passing, so moving the freeze gate last passes despite being named an interaction case",
+  "mutant": "m8_freeze_gate_moved_last",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "Precedence sessions>events, dependence>LOSO and LOSO>multiple-testing never co-occur; swapping each pair passes",
+  "mutant": "m9_swaps_session_and_event_floor",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "Precedence sessions>events, dependence>LOSO and LOSO>multiple-testing never co-occur; swapping each pair passes",
+  "mutant": "m10_swaps_dependence_and_loso",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "Precedence sessions>events, dependence>LOSO and LOSO>multiple-testing never co-occur; swapping each pair passes",
+  "mutant": "m11_swaps_loso_and_multiple_testing",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "Accept-side boundaries untested: sessions floor raised to 8 and events_n<=30 rejection both pass (no passing case at 6 sessions or 30 events)",
+  "mutant": "m12_session_floor_raised_to_eight",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "Accept-side boundaries untested: sessions floor raised to 8 and events_n<=30 rejection both pass (no passing case at 6 sessions or 30 events)",
+  "mutant": "m13_events_floor_rejects_thirty",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "loso_min_ticks<0 never tested (==0 check passes)",
+  "mutant": "m14_loso_eq_zero_only",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "tested_hypotheses_n=2 never tested (>2 threshold passes)",
+  "mutant": "m15_tested_gt_two_only",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ },
+ {
+  "defect": "claim_confidence_bps is 9500 in every fixture, so hardcoding it passes",
+  "mutant": "m16_hardcodes_confidence_9500",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/36"
+ }
 ]

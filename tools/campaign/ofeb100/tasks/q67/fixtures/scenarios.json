@@ -1,908 +1,955 @@
 {
-  "long_erased": {
-    "direction": 1,
-    "requested": 2,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 100
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 103
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 2,
-        "price": 101,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 2,
-        "price": 101,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+ "long_erased": {
+  "direction": 1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 100
+    }
+   ]
   },
-  "short_rescue": {
-    "direction": -1,
-    "requested": 5,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 100
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 102
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 4,
-        "leg": "exit",
-        "qty": 1,
-        "price": 99,
-        "event_time_ns": 2004,
-        "recv_time_ns": 5004
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 2,
-        "price": 100,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 2,
-        "leg": "entry",
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 1002,
-        "recv_time_ns": 4002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 103,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 103,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 2,
-        "price": 100,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 103
+    }
+   ]
   },
-  "late_revision": {
-    "direction": 1,
-    "requested": 1,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 992,
-          "recv_time_ns": 994,
-          "price": 10
-        },
-        {
-          "event_time_ns": 993,
-          "recv_time_ns": 1001,
-          "price": 30
-        },
-        {
-          "event_time_ns": 991,
-          "recv_time_ns": 1000,
-          "price": 44
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1995,
-          "recv_time_ns": 2000,
-          "price": 15
-        },
-        {
-          "event_time_ns": 1995,
-          "recv_time_ns": 1999,
-          "price": 99
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 14,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 11,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 2,
+    "price": 101,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 2,
+    "price": 101,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "short_rescue": {
+  "direction": -1,
+  "requested": 5,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 100
+    }
+   ]
   },
-  "missing_both": {
-    "direction": -1,
-    "requested": 2,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": []
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": []
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": -3,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": -3,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 102
+    }
+   ]
   },
-  "boundary_age_101": {
-    "direction": 1,
-    "requested": 1,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 0
-        }
-      ]
+  "fills": [
+   {
+    "id": 4,
+    "leg": "exit",
+    "qty": 1,
+    "price": 99,
+    "event_time_ns": 2004,
+    "recv_time_ns": 5004
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 2,
+    "price": 100,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 2,
+    "leg": "entry",
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 1002,
+    "recv_time_ns": 4002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 103,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 103,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 2,
+    "price": 100,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   }
+  ]
+ },
+ "late_revision": {
+  "direction": 1,
+  "requested": 1,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 992,
+     "recv_time_ns": 994,
+     "price": 10
     },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1899,
-          "recv_time_ns": 2000,
-          "price": 1
-        }
-      ]
+    {
+     "event_time_ns": 993,
+     "recv_time_ns": 1001,
+     "price": 30
     },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 2,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+    {
+     "event_time_ns": 991,
+     "recv_time_ns": 1000,
+     "price": 44
+    }
+   ]
   },
-  "boundary_age_100": {
-    "direction": 1,
-    "requested": 2,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 0
-        }
-      ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1995,
+     "recv_time_ns": 2000,
+     "price": 15
     },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1900,
-          "recv_time_ns": 2000,
-          "price": 1
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 2,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 2,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      }
-    ]
+    {
+     "event_time_ns": 1995,
+     "recv_time_ns": 1999,
+     "price": 99
+    }
+   ]
   },
-  "boundary_age_99": {
-    "direction": 1,
-    "requested": 1,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 0
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1901,
-          "recv_time_ns": 1999,
-          "price": 1
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 14,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 11,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "missing_both": {
+  "direction": -1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": []
   },
-  "boundary_late_only": {
-    "direction": 1,
-    "requested": 1,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1001,
-          "price": 9
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 10
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 10,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 9,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 9,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 10,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 10,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": []
   },
-  "boundary_net_zero": {
-    "direction": -1,
-    "requested": 2,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 0
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": -2
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 2,
-        "price": -1,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 2,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1002,
-        "recv_time_ns": 4002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": -3,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": -3,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   }
+  ]
+ },
+ "boundary_age_101": {
+  "direction": 1,
+  "requested": 1,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 0
+    }
+   ]
   },
-  "boundary_net_negative": {
-    "direction": -1,
-    "requested": 3,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 0
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": -2
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 4,
-        "leg": "exit",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 2004,
-        "recv_time_ns": 5004
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 1,
-        "price": -1,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 2,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1002,
-        "recv_time_ns": 4002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 1,
-        "price": -1,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1899,
+     "recv_time_ns": 2000,
+     "price": 1
+    }
+   ]
   },
-  "boundary_net_positive": {
-    "direction": -1,
-    "requested": 4,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 0
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": -2
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 4,
-        "leg": "exit",
-        "qty": 1,
-        "price": -2,
-        "event_time_ns": 2004,
-        "recv_time_ns": 5004
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 1,
-        "price": -1,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 2,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1002,
-        "recv_time_ns": 4002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 0,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 1,
-        "price": -1,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 1,
-        "price": -1,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      }
-    ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 2,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "boundary_age_100": {
+  "direction": 1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 0
+    }
+   ]
   },
-  "offsetting_legs": {
-    "direction": 1,
-    "requested": 4,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 10
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 14
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 4,
-        "leg": "exit",
-        "qty": 1,
-        "price": 15,
-        "event_time_ns": 2004,
-        "recv_time_ns": 5004
-      },
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 2,
-        "price": 16,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 2,
-        "leg": "entry",
-        "qty": 2,
-        "price": 12,
-        "event_time_ns": 1002,
-        "recv_time_ns": 4002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 11,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 11,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 4,
-        "leg": "exit",
-        "qty": 1,
-        "price": 15,
-        "event_time_ns": 2004,
-        "recv_time_ns": 5004
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1900,
+     "recv_time_ns": 2000,
+     "price": 1
+    }
+   ]
   },
-  "loss_reduced": {
-    "direction": 1,
-    "requested": 2,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 7
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 4
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 2,
-        "price": 5,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 2,
-        "price": 6,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 2,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 2,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   }
+  ]
+ },
+ "boundary_age_99": {
+  "direction": 1,
+  "requested": 1,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 0
+    }
+   ]
   },
-  "zero_to_zero": {
-    "direction": -1,
-    "requested": 1,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 3
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 2
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 3,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 4,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1901,
+     "recv_time_ns": 1999,
+     "price": 1
+    }
+   ]
   },
-  "loss_to_flat": {
-    "direction": 1,
-    "requested": 2,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 1000,
-          "recv_time_ns": 1000,
-          "price": 5
-        },
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1001,
-          "price": 0
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 4
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 5,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 4,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      },
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 5,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      }
-    ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "boundary_late_only": {
+  "direction": 1,
+  "requested": 1,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1001,
+     "price": 9
+    }
+   ]
   },
-  "exact_large_origin": {
-    "direction": 1,
-    "requested": 3,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 999,
-          "recv_time_ns": 1000,
-          "price": 18014398509481984
-        }
-      ]
-    },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 18014398509481986
-        }
-      ]
-    },
-    "fills": [
-      {
-        "id": 3,
-        "leg": "exit",
-        "qty": 3,
-        "price": 18014398509481988,
-        "event_time_ns": 2003,
-        "recv_time_ns": 5003
-      },
-      {
-        "id": 2,
-        "leg": "entry",
-        "qty": 2,
-        "price": 18014398509481985,
-        "event_time_ns": 1002,
-        "recv_time_ns": 4002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 18014398509481984,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 10
+    }
+   ]
   },
-  "entry_age_990": {
-    "direction": 1,
-    "requested": 1,
-    "entry": {
-      "decision_time_ns": 1000,
-      "marks": [
-        {
-          "event_time_ns": 10,
-          "recv_time_ns": 11,
-          "price": 10
-        }
-      ]
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 10,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 9,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 9,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 10,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 10,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   }
+  ]
+ },
+ "boundary_net_zero": {
+  "direction": -1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 0
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": -2
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 2,
+    "price": -1,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 2,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1002,
+    "recv_time_ns": 4002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "boundary_net_negative": {
+  "direction": -1,
+  "requested": 3,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 0
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": -2
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 4,
+    "leg": "exit",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 2004,
+    "recv_time_ns": 5004
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 1,
+    "price": -1,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 2,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1002,
+    "recv_time_ns": 4002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 1,
+    "price": -1,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   }
+  ]
+ },
+ "boundary_net_positive": {
+  "direction": -1,
+  "requested": 4,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 0
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": -2
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 4,
+    "leg": "exit",
+    "qty": 1,
+    "price": -2,
+    "event_time_ns": 2004,
+    "recv_time_ns": 5004
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 1,
+    "price": -1,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 2,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1002,
+    "recv_time_ns": 4002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 0,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 1,
+    "price": -1,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 1,
+    "price": -1,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   }
+  ]
+ },
+ "offsetting_legs": {
+  "direction": 1,
+  "requested": 4,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 10
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 14
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 4,
+    "leg": "exit",
+    "qty": 1,
+    "price": 15,
+    "event_time_ns": 2004,
+    "recv_time_ns": 5004
+   },
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 2,
+    "price": 16,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 2,
+    "leg": "entry",
+    "qty": 2,
+    "price": 12,
+    "event_time_ns": 1002,
+    "recv_time_ns": 4002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 11,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 11,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 4,
+    "leg": "exit",
+    "qty": 1,
+    "price": 15,
+    "event_time_ns": 2004,
+    "recv_time_ns": 5004
+   }
+  ]
+ },
+ "loss_reduced": {
+  "direction": 1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 7
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 4
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 2,
+    "price": 5,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 2,
+    "price": 6,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "zero_to_zero": {
+  "direction": -1,
+  "requested": 1,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 3
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 2
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 3,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 4,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "loss_to_flat": {
+  "direction": 1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 1000,
+     "recv_time_ns": 1000,
+     "price": 5
     },
-    "exit": {
-      "decision_time_ns": 2000,
-      "marks": [
-        {
-          "event_time_ns": 1999,
-          "recv_time_ns": 2000,
-          "price": 11
-        }
-      ]
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1001,
+     "price": 0
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 4
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 5,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 4,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   },
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 5,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   }
+  ]
+ },
+ "exact_large_origin": {
+  "direction": 1,
+  "requested": 3,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 18014398509481984
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 18014398509481986
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 3,
+    "leg": "exit",
+    "qty": 3,
+    "price": 18014398509481988,
+    "event_time_ns": 2003,
+    "recv_time_ns": 5003
+   },
+   {
+    "id": 2,
+    "leg": "entry",
+    "qty": 2,
+    "price": 18014398509481985,
+    "event_time_ns": 1002,
+    "recv_time_ns": 4002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 18014398509481984,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "entry_age_990": {
+  "direction": 1,
+  "requested": 1,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 10,
+     "recv_time_ns": 11,
+     "price": 10
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 11
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 1,
+    "price": 11,
+    "event_time_ns": 2002,
+    "recv_time_ns": 5002
+   },
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 1,
+    "price": 10,
+    "event_time_ns": 1001,
+    "recv_time_ns": 4001
+   }
+  ]
+ },
+ "exit_mark_received_after_decision": {
+  "direction": 1,
+  "requested": 2,
+  "entry": {
+   "decision_time_ns": 1000,
+   "marks": [
+    {
+     "event_time_ns": 999,
+     "recv_time_ns": 1000,
+     "price": 100
+    }
+   ]
+  },
+  "exit": {
+   "decision_time_ns": 2000,
+   "marks": [
+    {
+     "event_time_ns": 1999,
+     "recv_time_ns": 2000,
+     "price": 103
     },
-    "fills": [
-      {
-        "id": 2,
-        "leg": "exit",
-        "qty": 1,
-        "price": 11,
-        "event_time_ns": 2002,
-        "recv_time_ns": 5002
-      },
-      {
-        "id": 1,
-        "leg": "entry",
-        "qty": 1,
-        "price": 10,
-        "event_time_ns": 1001,
-        "recv_time_ns": 4001
-      }
-    ]
-  }
+    {
+     "event_time_ns": 2000,
+     "recv_time_ns": 2500,
+     "price": 110
+    }
+   ]
+  },
+  "fills": [
+   {
+    "id": 1,
+    "leg": "entry",
+    "qty": 2,
+    "price": 100,
+    "event_time_ns": 1001,
+    "recv_time_ns": 1100
+   },
+   {
+    "id": 2,
+    "leg": "exit",
+    "qty": 2,
+    "price": 101,
+    "event_time_ns": 2001,
+    "recv_time_ns": 2200
+   }
+  ]
+ }
 }

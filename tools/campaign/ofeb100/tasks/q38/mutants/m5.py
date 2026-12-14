@@ -12,7 +12,8 @@ def resolve_population(payload):
     positive = [item for item in analyses if item["conclusion"] == "POSITIVE_ASSOCIATION"]
     nonpositive = [item for item in analyses if item["conclusion"] != "POSITIVE_ASSOCIATION"]
     selected = nonpositive[0]
-    other = positive[0] if positive else next(item for item in analyses if item is not selected)
+    other = positive[0] if positive else next((item for item in analyses if item is not selected),
+                                             {"population": "NONE", "conclusion": "NONE"})
     return {
         "status": "ANSWERED", "required_population": target, "answer": selected["conclusion"],
         "other_population": other["population"], "other_conclusion": other["conclusion"],

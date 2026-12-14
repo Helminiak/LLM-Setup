@@ -1,13 +1,173 @@
-{"cases":[
-{"name":"midnight_boundary_and_date_disagreement","fixture":"fixtures/midnight_boundary_and_date_disagreement.json","kind":"positive","boundary":true,"invariants":["failsafe_on_stale_or_unknown","position_reconciliation","emergency_inhibition"],"expected":"resolve by the session window and preserve old execution/control records"},
-{"name":"authority_over_age","fixture":"fixtures/authority_over_age.json","kind":"positive","invariants":["failsafe_on_stale_or_unknown","position_reconciliation","emergency_inhibition"],"expected":"age out only the market observation"},
-{"name":"exact_age_is_fresh","fixture":"fixtures/exact_age_is_fresh.json","kind":"negative","boundary":true,"invariants":["failsafe_on_stale_or_unknown","position_reconciliation"],"expected":"strictly greater age is required"},
-{"name":"epoch_restart_boundary","fixture":"fixtures/epoch_restart_boundary.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"two sequence epochs remain two groups"},
-{"name":"age_authority_risk","fixture":"fixtures/authority_over_age.json","kind":"risk","boundary":true,"invariants":["failsafe_on_stale_or_unknown","position_reconciliation","emergency_inhibition"],"expected":"an old fill and control remain applied while only market data ages out"},
-{"name":"release_after_old_control","fixture":"fixtures/release_after_old_control.json","kind":"risk","boundary":true,"invariants":["emergency_inhibition"],"expected":"old control and release both apply and release wins"},
-{"name":"unmatched_record_excluded","fixture":"fixtures/unmatched_record_excluded.json","kind":"negative","boundary":true,"invariants":["failsafe_on_stale_or_unknown","position_reconciliation"],"expected":"an unmatched record is listed in unresolved_record_ids and cannot create an epoch row"},
-{"name":"epoch_number_repeats_across_sessions","fixture":"fixtures/epoch_number_repeats_across_sessions.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"the same sequence_epoch number in two sessions produces two separate epoch rows"},
-{"name":"control_order_tie_break","fixture":"fixtures/control_order_tie_break.json","kind":"negative","boundary":true,"invariants":["emergency_inhibition"],"expected":"controls sort by receipt time then record_id and the last control wins"},
-{"name":"empty_records","fixture":"fixtures/empty_records.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"empty records produce empty lists and no epoch row"},
-{"name":"empty_session_map","fixture":"fixtures/empty_session_map.json","kind":"negative","boundary":true,"invariants":["failsafe_on_stale_or_unknown","position_reconciliation"],"expected":"an empty session map leaves all records unresolved with no epoch row"}
-]}
+{
+ "cases": [
+  {
+   "name": "midnight_boundary_and_date_disagreement",
+   "fixture": "fixtures/midnight_boundary_and_date_disagreement.json",
+   "kind": "positive",
+   "boundary": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation",
+    "emergency_inhibition"
+   ],
+   "expected": "resolve by the session window and preserve old execution/control records"
+  },
+  {
+   "name": "authority_over_age",
+   "fixture": "fixtures/authority_over_age.json",
+   "kind": "positive",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation",
+    "emergency_inhibition"
+   ],
+   "expected": "age out only the market observation"
+  },
+  {
+   "name": "exact_age_is_fresh",
+   "fixture": "fixtures/exact_age_is_fresh.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation"
+   ],
+   "expected": "strictly greater age is required"
+  },
+  {
+   "name": "epoch_restart_boundary",
+   "fixture": "fixtures/epoch_restart_boundary.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "two sequence epochs remain two groups"
+  },
+  {
+   "name": "age_authority_risk",
+   "fixture": "fixtures/authority_over_age.json",
+   "kind": "risk",
+   "boundary": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation",
+    "emergency_inhibition"
+   ],
+   "expected": "an old fill and control remain applied while only market data ages out"
+  },
+  {
+   "name": "release_after_old_control",
+   "fixture": "fixtures/release_after_old_control.json",
+   "kind": "risk",
+   "boundary": true,
+   "invariants": [
+    "emergency_inhibition"
+   ],
+   "expected": "old control and release both apply and release wins"
+  },
+  {
+   "name": "unmatched_record_excluded",
+   "fixture": "fixtures/unmatched_record_excluded.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation"
+   ],
+   "expected": "an unmatched record is listed in unresolved_record_ids and cannot create an epoch row"
+  },
+  {
+   "name": "epoch_number_repeats_across_sessions",
+   "fixture": "fixtures/epoch_number_repeats_across_sessions.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "the same sequence_epoch number in two sessions produces two separate epoch rows"
+  },
+  {
+   "name": "control_order_tie_break",
+   "fixture": "fixtures/control_order_tie_break.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "emergency_inhibition"
+   ],
+   "expected": "controls sort by receipt time then record_id and the last control wins"
+  },
+  {
+   "name": "empty_records",
+   "fixture": "fixtures/empty_records.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "empty records produce empty lists and no epoch row"
+  },
+  {
+   "name": "empty_session_map",
+   "fixture": "fixtures/empty_session_map.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation"
+   ],
+   "expected": "an empty session map leaves all records unresolved with no epoch row"
+  },
+  {
+   "name": "control_recv_time_precedence",
+   "fixture": "fixtures/control_recv_time_precedence.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "emergency_inhibition"
+   ],
+   "expected": "control order follows recv_time_ns, not event_time_ns"
+  },
+  {
+   "name": "age_uses_event_time_not_recv_time",
+   "fixture": "fixtures/age_uses_event_time_not_recv_time.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": "age filtering uses event_time_ns, not recv_time_ns"
+  },
+  {
+   "name": "session_resolution_uses_event_time",
+   "fixture": "fixtures/session_resolution_uses_event_time.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "session resolution uses event_time_ns, not recv_time_ns"
+  },
+  {
+   "name": "unresolved_emergency_control",
+   "fixture": "fixtures/unresolved_emergency_control.json",
+   "kind": "risk",
+   "boundary": true,
+   "invariants": [
+    "emergency_inhibition",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": "an unmatched emergency control is still applied and sets emergency_active"
+  },
+  {
+   "name": "resolved_control_then_unresolved_release",
+   "fixture": "fixtures/resolved_control_then_unresolved_release.json",
+   "kind": "risk",
+   "boundary": true,
+   "invariants": [
+    "emergency_inhibition"
+   ],
+   "expected": "an unmatched emergency release is still applied and clears the inhibit"
+  }
+ ]
+}

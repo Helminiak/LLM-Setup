@@ -1,6 +1,11 @@
 [
-  {
-    "defect": "E03 uses fractional ticks",
-    "quote": "`label_outcomes.py` uses float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`), no cents and no calendar-spread handling."
-  }
+ {
+  "defect": "E03 uses fractional ticks",
+  "quote": "Prices and costs are float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and the labeller contains no integer-cent accounting and no calendar-spread handling"
+ },
+ {
+  "defect": "spec.md Boundaries tags overlapping-window dependence as an [ESTABLISHED] E03/E04 requirement although its own Provenance says this assignment adds that audit",
+  "quote": "The overlapping-window dependence and\n  repeated-until-pass audits are `[OWNER]` analysis rules added by this assignment, as stated in Provenance.",
+  "source": "tools/campaign/ofeb100/tasks/q25/spec.md"
+ }
 ]

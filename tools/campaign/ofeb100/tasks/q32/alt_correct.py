@@ -1,6 +1,8 @@
 def audit_construction(payload):
     rules = (
-        (payload.get("data_status", "FRESH") != "FRESH",
+        (payload.get("data_status") != "FRESH"
+         or payload.get("outcome_selection") not in ("ALL_SIGNALS", "TARGET_HITS_ONLY")
+         or payload.get("universe") not in ("AS_OF_SIGNAL_TIME", "END_OF_SAMPLE_SURVIVORS"),
          "STALE_OR_UNKNOWN_DATA", "REBUILD_FROM_FRESH_COMPLETE_DATA"),
         (payload["outcome_selection"] == "TARGET_HITS_ONLY",
          "OUTCOME_CONDITIONING", "REBUILD_LABELS_WITHOUT_FUTURE_OUTCOME_SELECTION"),

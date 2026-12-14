@@ -1,1374 +1,1434 @@
 {
-  "officer_reopens": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      }
-    ]
-  },
-  "reconnect_then_retry": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 0,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      }
-    ]
-  },
-  "strategy_denied": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 0,
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      }
-    ]
-  },
-  "operator_denied": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 1,
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      }
-    ]
-  },
-  "heartbeat_absent": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      }
-    ]
-  },
-  "unready_over_stale": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "down",
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      }
-    ]
-  },
-  "fresh_cannot_reset": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "sync",
-        "position": 0,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      }
-    ]
-  },
-  "trailing_delayed_kill": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      }
-    ]
-  },
-  "no_latch_or_reuse": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "release",
-        "epoch": 0,
-        "role": 2,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      }
-    ]
-  },
-  "delayed_release": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "event_time_ns": 3,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      }
-    ]
-  },
-  "epoch_boundary_1": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      }
-    ]
-  },
-  "epoch_boundary_2": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 2,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      }
-    ]
-  },
-  "epoch_boundary_3": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 3,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      }
-    ]
-  },
-  "age_boundary_99": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "event_time_ns": 901,
-        "recv_time_ns": 950
-      }
-    ]
-  },
-  "age_boundary_100": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "event_time_ns": 900,
-        "recv_time_ns": 950
-      }
-    ]
-  },
-  "age_boundary_101": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "event_time_ns": 899,
-        "recv_time_ns": 950
-      }
-    ]
-  },
-  "late_older_quote": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "quote",
-        "event_time_ns": 5,
-        "recv_time_ns": 951
-      }
-    ]
-  },
-  "future_release": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 1001,
-        "event_time_ns": 900
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      }
-    ]
-  },
-  "cutoff_tie": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 1000
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 1000,
-        "event_time_ns": 1000
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 1001
-      }
-    ]
-  },
-  "tie_reversed": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 1000,
-        "event_time_ns": 1000
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 1000
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      }
-    ]
-  },
-  "future_quote": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "recv_time_ns": 1001,
-        "event_time_ns": 999
-      }
-    ]
-  },
-  "race_fractional_long": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 1,
-        "price": 100,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "cancel",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "fill",
-        "id": 2,
-        "qty": 1,
-        "price": 101,
-        "event_time_ns": 12,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      }
-    ]
-  },
-  "cancel_pending_flat": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "cancel",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "ack_no_deferred_release": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "cancel",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "ack",
-        "event_time_ns": 30,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      }
-    ]
-  },
-  "ack_then_retry": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "cancel",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "ack",
-        "event_time_ns": 30,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      }
-    ]
-  },
-  "open_after_ack": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 1,
-        "price": 100,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "cancel",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "fill",
-        "id": 2,
-        "qty": 1,
-        "price": 101,
-        "event_time_ns": 12,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "ack",
-        "event_time_ns": 30,
-        "recv_time_ns": 955
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 957,
-        "event_time_ns": 957
-      }
-    ]
-  },
-  "closed_replayed_recovery": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 1,
-        "price": 100,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "cancel",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "fill",
-        "id": 2,
-        "qty": 1,
-        "price": 101,
-        "event_time_ns": 12,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "ack",
-        "event_time_ns": 30,
-        "recv_time_ns": 955
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      },
-      {
-        "kind": "fill",
-        "id": 2,
-        "qty": 1,
-        "price": 101,
-        "event_time_ns": 12,
-        "recv_time_ns": 957
-      },
-      {
-        "kind": "sync",
-        "position": 2,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 958
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 959,
-        "event_time_ns": 959
-      },
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 960,
-        "event_time_ns": 960
-      },
-      {
-        "kind": "fill",
-        "id": 3,
-        "qty": -2,
-        "price": 103,
-        "event_time_ns": 13,
-        "recv_time_ns": 961
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 962,
-        "event_time_ns": 962
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 963,
-        "event_time_ns": 963
-      }
-    ]
-  },
-  "short_partial_close": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": -2,
-        "price": 108,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "fill",
-        "id": 2,
-        "qty": -2,
-        "price": 109,
-        "event_time_ns": 12,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "fill",
-        "id": 3,
-        "qty": 2,
-        "price": 110,
-        "event_time_ns": 13,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 955
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      },
-      {
-        "kind": "sync",
-        "position": -2,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 957
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 958,
-        "event_time_ns": 958
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 959,
-        "event_time_ns": 959
-      }
-    ]
-  },
-  "short_recovered": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": -2,
-        "price": 108,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "fill",
-        "id": 2,
-        "qty": -2,
-        "price": 109,
-        "event_time_ns": 12,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "fill",
-        "id": 3,
-        "qty": 2,
-        "price": 110,
-        "event_time_ns": 13,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 955
-      },
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      },
-      {
-        "kind": "fill",
-        "id": 4,
-        "qty": 2,
-        "price": 103,
-        "event_time_ns": 14,
-        "recv_time_ns": 957
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 958,
-        "event_time_ns": 958
-      },
-      {
-        "kind": "sync",
-        "position": 0,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 959
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 960,
-        "event_time_ns": 960
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 961,
-        "event_time_ns": 961
-      }
-    ]
-  },
-  "stale_fill_last": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": -1,
-        "price": 105,
-        "event_time_ns": 11,
-        "recv_time_ns": 953
-      }
-    ]
-  },
-  "position_boundary_1": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 1,
-        "working": 2,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "working_boundary_1": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 2,
-        "working": 1,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "position_boundary_2": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 2,
-        "working": 2,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "working_boundary_2": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 2,
-        "working": 2,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "position_boundary_3": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 3,
-        "working": 2,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "working_boundary_3": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 4,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 2,
-        "price": 102,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 2,
-        "working": 3,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "sync_mismatch_blocks_release": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 950
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 951,
-        "event_time_ns": 951
-      },
-      {
-        "kind": "sync",
-        "position": 0,
-        "working": 1,
-        "event_time_ns": 40,
-        "recv_time_ns": 952
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 953,
-        "event_time_ns": 953
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 954,
-        "event_time_ns": 954
-      }
-    ]
-  },
-  "sync_correction": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 3,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": 1,
-        "price": 100,
-        "event_time_ns": 11,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "sync",
-        "position": 0,
-        "working": 2,
-        "event_time_ns": 40,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "sync",
-        "position": 1,
-        "working": 2,
-        "event_time_ns": 40,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      }
-    ]
-  },
-  "mismatch_revokes": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "quote",
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "sync",
-        "position": 0,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "sync",
-        "position": -1,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 952
-      }
-    ]
-  },
-  "disconnected_fill": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": [
-      {
-        "kind": "order",
-        "qty": 2,
-        "recv_time_ns": 950,
-        "event_time_ns": 950
-      },
-      {
-        "kind": "kill",
-        "event_time_ns": 2,
-        "recv_time_ns": 951
-      },
-      {
-        "kind": "down",
-        "recv_time_ns": 952,
-        "event_time_ns": 952
-      },
-      {
-        "kind": "fill",
-        "id": 1,
-        "qty": -2,
-        "price": 107,
-        "event_time_ns": 11,
-        "recv_time_ns": 953
-      },
-      {
-        "kind": "sync",
-        "position": -2,
-        "working": 0,
-        "event_time_ns": 40,
-        "recv_time_ns": 954
-      },
-      {
-        "kind": "release",
-        "epoch": 1,
-        "role": 2,
-        "recv_time_ns": 955,
-        "event_time_ns": 955
-      },
-      {
-        "kind": "quote",
-        "recv_time_ns": 956,
-        "event_time_ns": 956
-      }
-    ]
-  },
-  "empty": {
-    "mark": 104,
-    "decision_time_ns": 1000,
-    "events": []
-  }
+ "officer_reopens": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   }
+  ]
+ },
+ "reconnect_then_retry": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 0,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   }
+  ]
+ },
+ "strategy_denied": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 0,
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   }
+  ]
+ },
+ "operator_denied": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 1,
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   }
+  ]
+ },
+ "heartbeat_absent": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   }
+  ]
+ },
+ "unready_over_stale": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "down",
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   }
+  ]
+ },
+ "fresh_cannot_reset": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "sync",
+    "position": 0,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   }
+  ]
+ },
+ "trailing_delayed_kill": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   }
+  ]
+ },
+ "no_latch_or_reuse": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "release",
+    "epoch": 0,
+    "role": 2,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   }
+  ]
+ },
+ "delayed_release": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "event_time_ns": 3,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   }
+  ]
+ },
+ "epoch_boundary_1": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   }
+  ]
+ },
+ "epoch_boundary_2": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 2,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   }
+  ]
+ },
+ "epoch_boundary_3": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 3,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   }
+  ]
+ },
+ "age_boundary_99": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "event_time_ns": 901,
+    "recv_time_ns": 950
+   }
+  ]
+ },
+ "age_boundary_100": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "event_time_ns": 900,
+    "recv_time_ns": 950
+   }
+  ]
+ },
+ "age_boundary_101": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "event_time_ns": 899,
+    "recv_time_ns": 950
+   }
+  ]
+ },
+ "late_older_quote": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "quote",
+    "event_time_ns": 5,
+    "recv_time_ns": 951
+   }
+  ]
+ },
+ "future_release": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 1001,
+    "event_time_ns": 900
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   }
+  ]
+ },
+ "cutoff_tie": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 1000
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 1000,
+    "event_time_ns": 1000
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 1001
+   }
+  ]
+ },
+ "tie_reversed": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 1000,
+    "event_time_ns": 1000
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 1000
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   }
+  ]
+ },
+ "future_quote": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "recv_time_ns": 1001,
+    "event_time_ns": 999
+   }
+  ]
+ },
+ "race_fractional_long": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 1,
+    "price": 100,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "cancel",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "fill",
+    "id": 2,
+    "qty": 1,
+    "price": 101,
+    "event_time_ns": 12,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   }
+  ]
+ },
+ "cancel_pending_flat": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "cancel",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "ack_no_deferred_release": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "cancel",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "ack",
+    "event_time_ns": 30,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   }
+  ]
+ },
+ "ack_then_retry": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "cancel",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "ack",
+    "event_time_ns": 30,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   }
+  ]
+ },
+ "open_after_ack": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 1,
+    "price": 100,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "cancel",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "fill",
+    "id": 2,
+    "qty": 1,
+    "price": 101,
+    "event_time_ns": 12,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "ack",
+    "event_time_ns": 30,
+    "recv_time_ns": 955
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 957,
+    "event_time_ns": 957
+   }
+  ]
+ },
+ "closed_replayed_recovery": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 1,
+    "price": 100,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "cancel",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "fill",
+    "id": 2,
+    "qty": 1,
+    "price": 101,
+    "event_time_ns": 12,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "ack",
+    "event_time_ns": 30,
+    "recv_time_ns": 955
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   },
+   {
+    "kind": "fill",
+    "id": 2,
+    "qty": 1,
+    "price": 101,
+    "event_time_ns": 12,
+    "recv_time_ns": 957
+   },
+   {
+    "kind": "sync",
+    "position": 2,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 958
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 959,
+    "event_time_ns": 959
+   },
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 960,
+    "event_time_ns": 960
+   },
+   {
+    "kind": "fill",
+    "id": 3,
+    "qty": -2,
+    "price": 103,
+    "event_time_ns": 13,
+    "recv_time_ns": 961
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 962,
+    "event_time_ns": 962
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 963,
+    "event_time_ns": 963
+   }
+  ]
+ },
+ "short_partial_close": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": -2,
+    "price": 108,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "fill",
+    "id": 2,
+    "qty": -2,
+    "price": 109,
+    "event_time_ns": 12,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "fill",
+    "id": 3,
+    "qty": 2,
+    "price": 110,
+    "event_time_ns": 13,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 955
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   },
+   {
+    "kind": "sync",
+    "position": -2,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 957
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 958,
+    "event_time_ns": 958
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 959,
+    "event_time_ns": 959
+   }
+  ]
+ },
+ "short_recovered": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": -2,
+    "price": 108,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "fill",
+    "id": 2,
+    "qty": -2,
+    "price": 109,
+    "event_time_ns": 12,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "fill",
+    "id": 3,
+    "qty": 2,
+    "price": 110,
+    "event_time_ns": 13,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 955
+   },
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   },
+   {
+    "kind": "fill",
+    "id": 4,
+    "qty": 2,
+    "price": 103,
+    "event_time_ns": 14,
+    "recv_time_ns": 957
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 958,
+    "event_time_ns": 958
+   },
+   {
+    "kind": "sync",
+    "position": 0,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 959
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 960,
+    "event_time_ns": 960
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 961,
+    "event_time_ns": 961
+   }
+  ]
+ },
+ "stale_fill_last": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": -1,
+    "price": 105,
+    "event_time_ns": 11,
+    "recv_time_ns": 953
+   }
+  ]
+ },
+ "position_boundary_1": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 1,
+    "working": 2,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "working_boundary_1": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 2,
+    "working": 1,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "position_boundary_2": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 2,
+    "working": 2,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "working_boundary_2": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 2,
+    "working": 2,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "position_boundary_3": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 3,
+    "working": 2,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "working_boundary_3": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 4,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 102,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 2,
+    "working": 3,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "sync_mismatch_blocks_release": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 950
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 951,
+    "event_time_ns": 951
+   },
+   {
+    "kind": "sync",
+    "position": 0,
+    "working": 1,
+    "event_time_ns": 40,
+    "recv_time_ns": 952
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 953,
+    "event_time_ns": 953
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 954,
+    "event_time_ns": 954
+   }
+  ]
+ },
+ "sync_correction": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 3,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 1,
+    "price": 100,
+    "event_time_ns": 11,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "sync",
+    "position": 0,
+    "working": 2,
+    "event_time_ns": 40,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "sync",
+    "position": 1,
+    "working": 2,
+    "event_time_ns": 40,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   }
+  ]
+ },
+ "mismatch_revokes": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "quote",
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "sync",
+    "position": 0,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "sync",
+    "position": -1,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 952
+   }
+  ]
+ },
+ "disconnected_fill": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": [
+   {
+    "kind": "order",
+    "qty": 2,
+    "recv_time_ns": 950,
+    "event_time_ns": 950
+   },
+   {
+    "kind": "kill",
+    "event_time_ns": 2,
+    "recv_time_ns": 951
+   },
+   {
+    "kind": "down",
+    "recv_time_ns": 952,
+    "event_time_ns": 952
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": -2,
+    "price": 107,
+    "event_time_ns": 11,
+    "recv_time_ns": 953
+   },
+   {
+    "kind": "sync",
+    "position": -2,
+    "working": 0,
+    "event_time_ns": 40,
+    "recv_time_ns": 954
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "recv_time_ns": 955,
+    "event_time_ns": 955
+   },
+   {
+    "kind": "quote",
+    "recv_time_ns": 956,
+    "event_time_ns": 956
+   }
+  ]
+ },
+ "empty": {
+  "mark": 104,
+  "decision_time_ns": 1000,
+  "events": []
+ },
+ "sync_opposite_sign_blocks_release": {
+  "decision_time_ns": 1000,
+  "mark": 104,
+  "events": [
+   {
+    "kind": "quote",
+    "event_time_ns": 900,
+    "recv_time_ns": 900
+   },
+   {
+    "kind": "order",
+    "qty": 2,
+    "event_time_ns": 901,
+    "recv_time_ns": 901
+   },
+   {
+    "kind": "fill",
+    "id": 1,
+    "qty": 2,
+    "price": 100,
+    "event_time_ns": 902,
+    "recv_time_ns": 902
+   },
+   {
+    "kind": "down",
+    "event_time_ns": 910,
+    "recv_time_ns": 910
+   },
+   {
+    "kind": "sync",
+    "position": -2,
+    "working": 0,
+    "event_time_ns": 920,
+    "recv_time_ns": 920
+   }
+  ]
+ },
+ "shuffled_receipt_order": {
+  "decision_time_ns": 500,
+  "mark": 100,
+  "events": [
+   {
+    "kind": "kill",
+    "event_time_ns": 190,
+    "recv_time_ns": 200
+   },
+   {
+    "kind": "release",
+    "epoch": 1,
+    "role": 2,
+    "event_time_ns": 100,
+    "recv_time_ns": 100
+   },
+   {
+    "kind": "quote",
+    "event_time_ns": 400,
+    "recv_time_ns": 400
+   }
+  ]
+ }
 }

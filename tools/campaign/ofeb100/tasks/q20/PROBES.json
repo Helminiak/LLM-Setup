@@ -5,5 +5,68 @@
   "signal": "case_mismatch",
   "before": "0/110",
   "after": "1/111"
+ },
+ {
+  "defect": "no_risk_budget_violation: per-lot max(0,...) clamp is untested across mixed lots; clamping the portfolio sum passes 111/111 (long 1@100 + 1@80, stop 90, tick 100: required 1000, netted 0)",
+  "mutant": "m11_clamps_portfolio_sum_risk",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
+ },
+ {
+  "defect": "precedence 'execution state before inhibition' is untested; swapping the checks passes all cases",
+  "mutant": "m12_inhibition_before_unknown_state",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
+ },
+ {
+  "defect": "'invalid signal changes nothing' is untested in stale-signal mode",
+  "mutant": "m13_invalid_signal_assigns_stop",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "4/240"
+ },
+ {
+  "defect": "not restoring the stop after a risk-rejected signal passes all cases",
+  "mutant": "m14_omits_stop_restore_after_risk_rejection",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
+ },
+ {
+  "defect": "stale-signal mode followed by a recovery failure is untested",
+  "mutant": "m15_stale_mode_masks_recovery_failure",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
+ },
+ {
+  "defect": "heartbeat clock replacement (vs max) and retention of the last mark across unmarked heartbeats or snapshot restore are untested",
+  "mutant": "m16_heartbeat_clock_takes_max",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
+ },
+ {
+  "defect": "heartbeat clock replacement (vs max) and retention of the last mark across unmarked heartbeats or snapshot restore are untested",
+  "mutant": "m17_unmarked_heartbeat_clears_mark",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "4/240"
+ },
+ {
+  "defect": "heartbeat clock replacement (vs max) and retention of the last mark across unmarked heartbeats or snapshot restore are untested",
+  "mutant": "m18_snapshot_restore_clears_mark",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
+ },
+ {
+  "defect": "non-integer fill quantity (bool/float) is untested; removing the type check passes all cases",
+  "mutant": "m19_accepts_non_integer_fill_quantity",
+  "signal": "case_mismatch",
+  "before": "0/222",
+  "after": "2/240"
  }
 ]

@@ -1,11 +1,16 @@
 [
  {
   "defect": "Provenance omits the required missing Q36 register row disclosure.",
-  "quote": "There is no Q21\u2013Q100 row."
+  "quote": "There is no Q21–Q100 row."
  },
  {
   "defect": "spec.md omits the EXECUTION_REPORT literal supplied in task.json",
   "quote": "EXECUTION_REPORT",
+  "source": "tools/campaign/ofeb100/tasks/q36/spec.md"
+ },
+ {
+  "defect": "Sort order of applied_record_ids, stale_market_record_ids and unresolved_record_ids is never stated; control_order_tie_break fails an otherwise correct solution that keeps input order in applied_record_ids",
+  "quote": "`unresolved_record_ids`, `applied_record_ids`, and `stale_market_record_ids` are also sorted ascending by `record_id`.",
   "source": "tools/campaign/ofeb100/tasks/q36/spec.md"
  }
 ]

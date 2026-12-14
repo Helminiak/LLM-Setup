@@ -2,5 +2,20 @@
  {
   "defect": "Missing required no-row disclosure in spec.md Provenance.",
   "quote": "There is no Q21–Q100 row."
+ },
+ {
+  "defect": "minor: synthetic-data statement tagged [EMPIRICAL] although BASELINE.md reserves it for measurements on our data",
+  "quote": "[OWNER] All scored data are synthetic. No historical signal strength or realized risk\n  distribution is graded.",
+  "source": "tools/campaign/ofeb100/tasks/q34/spec.md"
+ },
+ {
+  "defect": "minor: spec.md has a malformed code span `trip_cents)`",
+  "quote": "Drawdown greater than or equal to `trip_cents` latches the control.",
+  "source": "tools/campaign/ofeb100/tasks/q34/spec.md"
+ },
+ {
+  "defect": "CHANGES.md claim that every stated rule has a case catching a breaking implementation is false",
+  "quote": "The earlier blanket claim that every stated\nrule already had a case catching a breaking implementation was false; these five probes\nand cases replace that claim with executed evidence. See PROBES.json.",
+  "source": "tools/campaign/ofeb100/tasks/q34/CHANGES.md"
  }
 ]

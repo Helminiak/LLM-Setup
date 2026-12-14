@@ -26,5 +26,54 @@
   "signal": "case_mismatch",
   "before": "0/102",
   "after": "4/110"
+ },
+ {
+  "defect": "test_report_verification: no inconsistent test reports the required value, so counting every inconsistent test as blessing a defect passes 55/55",
+  "mutant": "m28_inconsistent_blessed_all",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
+ },
+ {
+  "defect": "no_output_handling: no test has a numeric report where no clause fires; treating such tests as consistent passes 55/55",
+  "mutant": "m29_no_output_numeric_report_consistent",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
+ },
+ {
+  "defect": "no_output_handling: report_inconsistent never has a no_output witness (witness_clause 0, observed no_output)",
+  "mutant": "m30_no_output_witness_observed_zero",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
+ },
+ {
+  "defect": "defect_classification: every leg_rate_confusion witness is buy side, so dropping the sell sign from the rule passes 55/55",
+  "mutant": "m31_leg_confusion_drop_sell_sign",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
+ },
+ {
+  "defect": "guard_and_clause_order: treating > as >= passes 55/55",
+  "mutant": "m32_guard_gt_as_ge",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
+ },
+ {
+  "defect": "test_report_verification: collapsing tests with a repeated input, which the spec allows, passes 55/55",
+  "mutant": "m33_collapse_repeated_test_inputs",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
+ },
+ {
+  "defect": "malformed_packet_invalid: non-integer domain bound is untested (removing the check passes 55/55)",
+  "mutant": "m34_domain_bound_int_check_removed",
+  "signal": "case_mismatch",
+  "before": "0/55",
+  "after": "1/61"
  }
 ]

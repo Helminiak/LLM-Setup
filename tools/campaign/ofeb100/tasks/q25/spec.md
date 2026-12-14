@@ -43,8 +43,9 @@ condition fails, the status is `ANALYSIS_VALID_FOR_STATED_CLAIM` and both `defec
 
 - `[EXCHANGE]` ES tick/cents facts are not converted here; the supplied integer ticks are an owner-defined result
   basis, not a market-data assertion.
-- `[ESTABLISHED]` serial dependence from overlapping windows, causal definitions fixed first, leave-one-session-out
-  stability, session-block bootstrap, and multiple-testing control are methodology requirements in E03/E04.
+- `[ESTABLISHED]` frozen definitions, leave-one-session-out stability, session-block bootstrap, and
+  multiple-testing control are methodology requirements in E03/E04. The overlapping-window dependence and
+  repeated-until-pass audits are `[OWNER]` analysis rules added by this assignment, as stated in Provenance.
 - `[OWNER]` all payload fields, half-open interval encoding, precedence, thresholds, and output strings are synthetic
   contract rules.
 - `[EMPIRICAL]` no new measurement is made and no licensed or real market data is embedded.

@@ -6,5 +6,10 @@
  {
   "defect": "The required [EMPIRICAL] boundary is missing.",
   "quote": "3. Every `spec.md` carries `## Provenance` (register IDs) and `## Boundaries` (`[EXCHANGE]` `[VENDOR]` `[OWNER]`"
+ },
+ {
+  "defect": "spec.md does not enumerate the data_status values STALE and UNKNOWN or define missing/invalid-value behaviour (task.json enumerates the values only)",
+  "quote": "An absent, unrecognized, or non-`FRESH` `data_status` is\nstale or unknown information and fails safe first: `STALE_OR_UNKNOWN_DATA` with `ARTEFACT_RISK` and\n`REBUILD_FROM_FRESH_COMPLETE_DATA`, never a clean result.",
+  "source": "tools/campaign/ofeb100/tasks/q32/spec.md"
  }
 ]

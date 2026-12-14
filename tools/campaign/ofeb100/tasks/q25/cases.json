@@ -1,14 +1,138 @@
 {
   "cases": [
-    {"name":"clean_predeclared_session_block","fixture":"fixtures/clean_predeclared_session_block.json","kind":"positive","expected":"no defect under the frozen F4-style screen"},
-    {"name":"overlapping_windows","fixture":"fixtures/overlapping_windows.json","kind":"positive","boundary":true,"expected":"same-session overlap treated as independent is named and repaired"},
-    {"name":"repeated_until_pass","fixture":"fixtures/repeated_until_pass.json","kind":"positive","expected":"repeating until a pass is found is named and repaired"},
-    {"name":"definitions_not_frozen","fixture":"fixtures/definitions_not_frozen.json","kind":"positive","boundary":true,"expected":"unfrozen definitions are the first defect"},
-    {"name":"loso_zero","fixture":"fixtures/loso_zero.json","kind":"positive","boundary":true,"expected":"zero leave-one-session-out minimum is named when no overlap masks it"},
-    {"name":"overlap_precedes_repeat","fixture":"fixtures/overlap_precedes_repeat.json","kind":"negative","expected":"overlap wins over a later repeated-testing defect"},
-    {"name":"overlap_exempt_session_block","fixture":"fixtures/overlap_exempt_session_block.json","kind":"negative","boundary":true,"expected":"overlapping windows under SESSION_BLOCK treatment are not double-counted"},
-    {"name":"event_iid_bootstrap","fixture":"fixtures/event_iid_bootstrap.json","kind":"negative","expected":"event-IID uncertainty is not accepted"},
-    {"name":"multiple_variants_unadjusted","fixture":"fixtures/multiple_variants_unadjusted.json","kind":"negative","expected":"unadjusted variant multiplicity is not accepted"},
-    {"name":"multiple_variants_adjusted","fixture":"fixtures/multiple_variants_adjusted.json","kind":"negative","expected":"adjusted multiple variants are accepted"}
+    {
+      "name": "clean_predeclared_session_block",
+      "fixture": "fixtures/clean_predeclared_session_block.json",
+      "kind": "positive",
+      "expected": "no defect under the frozen F4-style screen"
+    },
+    {
+      "name": "overlapping_windows",
+      "fixture": "fixtures/overlapping_windows.json",
+      "kind": "positive",
+      "boundary": true,
+      "expected": "same-session overlap treated as independent is named and repaired"
+    },
+    {
+      "name": "repeated_until_pass",
+      "fixture": "fixtures/repeated_until_pass.json",
+      "kind": "positive",
+      "expected": "repeating until a pass is found is named and repaired"
+    },
+    {
+      "name": "definitions_not_frozen",
+      "fixture": "fixtures/definitions_not_frozen.json",
+      "kind": "positive",
+      "boundary": true,
+      "expected": "unfrozen definitions are the first defect"
+    },
+    {
+      "name": "loso_zero",
+      "fixture": "fixtures/loso_zero.json",
+      "kind": "positive",
+      "boundary": true,
+      "expected": "zero leave-one-session-out minimum is named when no overlap masks it"
+    },
+    {
+      "name": "overlap_precedes_repeat",
+      "fixture": "fixtures/overlap_precedes_repeat.json",
+      "kind": "negative",
+      "expected": "overlap wins over a later repeated-testing defect"
+    },
+    {
+      "name": "overlap_exempt_session_block",
+      "fixture": "fixtures/overlap_exempt_session_block.json",
+      "kind": "negative",
+      "boundary": true,
+      "expected": "overlapping windows under SESSION_BLOCK treatment are not double-counted"
+    },
+    {
+      "name": "event_iid_bootstrap",
+      "fixture": "fixtures/event_iid_bootstrap.json",
+      "kind": "negative",
+      "expected": "event-IID uncertainty is not accepted"
+    },
+    {
+      "name": "multiple_variants_unadjusted",
+      "fixture": "fixtures/multiple_variants_unadjusted.json",
+      "kind": "negative",
+      "expected": "unadjusted variant multiplicity is not accepted"
+    },
+    {
+      "name": "multiple_variants_adjusted",
+      "fixture": "fixtures/multiple_variants_adjusted.json",
+      "kind": "negative",
+      "expected": "adjusted multiple variants are accepted"
+    },
+    {
+      "name": "clean_independent_touching_windows",
+      "fixture": "fixtures/clean_independent_touching_windows.json",
+      "kind": "positive",
+      "expected": "touching half-open windows under INDEPENDENT treatment do not overlap",
+      "boundary": true
+    },
+    {
+      "name": "clean_independent_cross_session_overlap",
+      "fixture": "fixtures/clean_independent_cross_session_overlap.json",
+      "kind": "positive",
+      "expected": "windows in different sessions do not overlap"
+    },
+    {
+      "name": "overlap_first_vs_frozen",
+      "fixture": "fixtures/overlap_first_vs_frozen.json",
+      "kind": "positive",
+      "expected": "unfrozen definitions precede an overlap defect",
+      "boundary": true
+    },
+    {
+      "name": "repeat_precedes_bootstrap",
+      "fixture": "fixtures/repeat_precedes_bootstrap.json",
+      "kind": "positive",
+      "expected": "repeated testing precedes an event-IID bootstrap defect"
+    },
+    {
+      "name": "repeat_precedes_loso",
+      "fixture": "fixtures/repeat_precedes_loso.json",
+      "kind": "positive",
+      "expected": "repeated testing precedes a non-positive LOSO defect"
+    },
+    {
+      "name": "repeat_precedes_multiple",
+      "fixture": "fixtures/repeat_precedes_multiple.json",
+      "kind": "positive",
+      "expected": "repeated testing precedes multiple-testing correction"
+    },
+    {
+      "name": "bootstrap_precedes_loso",
+      "fixture": "fixtures/bootstrap_precedes_loso.json",
+      "kind": "positive",
+      "expected": "event-IID bootstrap precedes a non-positive LOSO defect"
+    },
+    {
+      "name": "bootstrap_precedes_multiple",
+      "fixture": "fixtures/bootstrap_precedes_multiple.json",
+      "kind": "positive",
+      "expected": "event-IID bootstrap precedes multiple-testing correction"
+    },
+    {
+      "name": "loso_precedes_multiple",
+      "fixture": "fixtures/loso_precedes_multiple.json",
+      "kind": "positive",
+      "expected": "non-positive LOSO precedes multiple-testing correction"
+    },
+    {
+      "name": "loso_min_ticks_negative",
+      "fixture": "fixtures/loso_min_ticks_negative.json",
+      "kind": "positive",
+      "expected": "negative LOSO minimum is non-positive",
+      "boundary": true
+    },
+    {
+      "name": "multiple_variants_two_unadjusted",
+      "fixture": "fixtures/multiple_variants_two_unadjusted.json",
+      "kind": "positive",
+      "expected": "two unadjusted tested variants require correction",
+      "boundary": true
+    }
   ]
 }

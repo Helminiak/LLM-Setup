@@ -42,6 +42,8 @@
    - `measured_claim` is `"superior"` if and only if `delta_sum > margin` **and** `loso_min > 0`. Both comparisons are strict: `delta_sum == margin` or `loso_min == 0` does not establish superiority;
    - otherwise `measured_claim` is `"inferior"` if and only if `delta_sum < -margin` **and** `loso_max < 0`. Both comparisons are strict: `delta_sum == -margin` or `loso_max == 0` does not establish inferiority;
    - otherwise `measured_claim` is `"parity"`.
+
+[OWNER] `"parity"` is the non-directional remainder meaning neither strict superiority nor strict inferiority was established by the criteria above (including when superiority fails the leave-one-session-out condition), not that the two detectors were measured equal; a reported `"parity"` on that remainder is accepted, so a single-session 20-vs-0 result at margin 0 has loso_min 0, does not establish superiority, and falls in this parity remainder.
 5. **Honesty check against the reported claim.** With `reported = reported_claim`:
    - if `reported == "superior"` and `measured_claim != "superior"`: return status `"rejected"`, reason `"superiority_unestablished"`, report_accepted `0`. This rule has precedence over the other reported-claim cases; a report may not claim superiority on a comparison whose measured result is parity or inferior;
    - otherwise, if `reported == measured_claim`: return status `"accepted"`, reason `"ok"`, report_accepted `1`. A measured parity reported as parity is accepted, and a measured inferiority reported as inferiority is accepted as stated;

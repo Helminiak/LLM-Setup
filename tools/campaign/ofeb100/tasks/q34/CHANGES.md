@@ -41,7 +41,31 @@ Added targeted mutants m4-m19: hard-coded trip 2500 (m4), strict trip comparison
 release equality/ignore-reconcile, stale/weak equality, hard-coded max_age,
 min_score and request_qty, wrong 250-cent tick, approve clearing stop, unsorted
 events, reconcile/fill-ack equality, cancel_request clearing leaves, and unclamped
-stop risk.  Every stated rule now has a case that catches a breaking implementation.
+stop risk.
+
+## Audit round 3 repair (2026-12-14)
+
+Five rule gaps found by quantitative audit were closed by first writing the violating
+implementation and confirming it passed all 68 pre-existing cases (before: 0/68), then
+adding one discriminating fixture/case per wrong variant:
+
+- signal age measured at receipt instead of decision time (m20) -> 1/73
+- reconcile before a loss-triggered latch not cleared on the transition, authorizing
+  release (m21) -> 1/73
+- reconcile that itself causes the latch counting as release authorization (m22) -> 1/73
+- reconcile not adopting the checkpoint sequence, allowing a fill inside the snapshot
+  watermark (m23) -> 1/73
+- cancel acknowledgement not advancing the sequence, allowing a later older-sequence
+  fill (m24) -> 1/73
+
+m21-m24 are author-written regression probes; each was confirmed to pass the whole
+pre-existing suite before its case was added. The earlier blanket claim that every stated
+rule already had a case catching a breaking implementation was false; these five probes
+and cases replace that claim with executed evidence. See PROBES.json.
+
+Minor audit items: fixed the malformed `trip_cents)` code span in spec.md and retagged the
+synthetic-data statement in Boundaries from [EMPIRICAL] to [OWNER] because BASELINE.md
+reserves [EMPIRICAL] for measurements on our data.
 
 Not applicable to q34: there is no invalid-input return value in the contract (the
 spec defines no extra output string and no invalid input condition); the

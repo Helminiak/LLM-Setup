@@ -1,0 +1,16 @@
+[
+ {
+  "defect": "position_reconciliation: comparing abs(sync.position) with abs(ledger) passes 41/41; no case syncs an opposite-sign position",
+  "mutant": "m4_sync_abs_sign",
+  "signal": "case_mismatch",
+  "before": "0/41",
+  "after": "1/43"
+ },
+ {
+  "defect": "receipt ordering of shuffled input: filtering receipts <= decision time without sorting passes 41/41",
+  "mutant": "m5_receipt_unsorted",
+  "signal": "case_mismatch",
+  "before": "0/41",
+  "after": "1/43"
+ }
+]

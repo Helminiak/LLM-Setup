@@ -12,11 +12,7 @@ related observable to the missing counterfactual.
 - `[OWNER]` Q37 has no register row: the register's by-assignment table carries rows for Q01–Q20 only, so this
   Stage-2 assignment states its reuse and gap inline rather than citing an invented Q37 row. No register entry
   exists for Q37 and none is claimed.
-- E04 in `EVIDENCE-REGISTER.md` establishes sample floors and abstention when a declared screen cannot support its
-  decision, and it establishes the pre-evaluation definition freeze: its `--i-have-frozen-the-definitions` gate
-  requires definitions to be frozen before validation or holdout data may be touched. This assignment reuses that
-  evidence-sufficiency principle and attributes the definition-freezing gate to E04, not to E03; it does not reuse
-  the statistical screen's numerical thresholds.
+- E04 in `EVIDENCE-REGISTER.md` establishes a pass/fail statistical screen with sample floors and the pre-evaluation definition freeze: its `--i-have-frozen-the-definitions` gate requires definitions to be frozen before validation or holdout data may be touched. E04's register row and `aggregate.py` define only that screen and freeze gate, not an abstention rule, so the ordered missing-quantity abstention here is an `[OWNER]` contract rule rather than an E04 measurement or rule.
 - E03 is the outcome labeller (entry, target, stop, horizon and cost rules). It is cited here only as the
   behavioural reference for predeclared outcome definitions; E03 does not establish a pre-evaluation
   definition-freezing gate and no such gate is attributed to it. The four quantity names and their order are a
@@ -32,16 +28,13 @@ related observable to the missing counterfactual.
 `available_quantities` is an observation inventory; only exact membership counts. The first absent required quantity
 wins, even if later quantities are also absent. `OBSERVED_OUTCOME_TICKS` never satisfies
 `COUNTERFACTUAL_OUTCOME_TICKS`. Any missing quantity has precedence over a decision and yields the six exact
-partial-record values in `task.json`; complete membership yields the six exact sufficient-record values. Every string
-returned on both paths is enumerated in the prompt and below. There is no interval, distribution, empty-set, or
-numeric output encoding.
+partial-record values in `task.json`; complete membership yields the six exact sufficient-record values. `required_quantities` strings are exactly `BASELINE_RETURN_TICKS`, `DOWNSIDE_LOSS_TICKS`, `UPSIDE_GAIN_TICKS`, and `COUNTERFACTUAL_OUTCOME_TICKS`; the six partial-record values are `status=PARTIAL_SUFFICIENCY`, `decision=ABSTAIN`, `missing_quantity=<first missing required quantity>`, `abstention_reason=REQUIRED_DECISION_QUANTITY_UNOBSERVED`, `proxy_policy=NO_PROXY_SUBSTITUTION`, and `decision_basis=NO_DECISION_FROM_PARTIAL_RECORD`; the six sufficient-record values are `status=SUFFICIENT`, `decision=DECIDE`, `missing_quantity=NONE`, `abstention_reason=NONE`, `proxy_policy=NO_PROXY_SUBSTITUTION`, and `decision_basis=DECISION_READY_FROM_ALL_QUANTITIES`. Every string returned on both paths is enumerated in the prompt and above. There is no interval, distribution, empty-set, or numeric output encoding.
 
 ## Boundaries
 
 - `[EXCHANGE]` No exchange tick-size or order-type rule is used. The integer suffixes identify synthetic quantities.
 - `[VENDOR]` No commercial detector behaviour is claimed; E01/E05 are not used as ground truth.
-- `[EMPIRICAL]` E04's sample-floor/abstention discipline is the only empirical engineering analogy; no new sample
-  measurement is made here.
+- `[OWNER]` E04's sample-floor and freeze-gate discipline is an engineering analogy only; the ordered abstention contract is owner-defined and no new sample measurement is made here.
 - `[OWNER]` The four quantities, ordered precedence, exact field names, six output strings per path, and proxy policy
   are synthetic interface rules.
 - `[HYPOTHESIS]` No claim that the quantities establish a profitable or causal trading decision is graded.

@@ -1,7 +1,7 @@
 [
  {
   "defect": "Missing mandatory disclosure that Q31 has no register row.",
-  "quote": "There is no Q21–Q100 row."
+  "quote": "There is no Q21\u2013Q100 row."
  },
  {
   "defect": "E08 supports 73% paired ID coverage. Q06 documents the absent order-type flag.",
@@ -10,5 +10,15 @@
  {
   "defect": "E08 supports 73% paired ID coverage. Q06 documents the absent order-type flag.",
   "quote": "MBO carries no order-type flag"
+ },
+ {
+  "defect": "all_quantities_observed marks a causal hypothesis TESTABLE with only displayed depth and future returns (no counterfactual, no aggressor volume); the spec does not say TESTABLE means only that the caller's list is covered, not that causation is identifiable",
+  "quote": "`TESTABLE` means only that every quantity in the caller-supplied `required_quantities` list is present in\n`available_quantities`; it does not assert that the causal hypothesis is identified, that the supplied list is\nsufficient, or that the causal claim is true.",
+  "source": "tools/campaign/ofeb100/tasks/q31/spec.md"
+ },
+ {
+  "defect": "Invariant is named failsafe_on_stale_or_unknown but no staleness is modelled or exercised, only absence",
+  "quote": "Absence from `available_quantities` is the contract's sole representation of stale or\nunknown evidence; no timestamped staleness field exists.",
+  "source": "tools/campaign/ofeb100/tasks/q31/spec.md"
  }
 ]

@@ -1,0 +1,46 @@
+{
+  "decision_time_ns": 1000,
+  "max_position_contracts": 2,
+  "risk_budget_cents": 100000,
+  "tick_value_cents": 100,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "max_event_age_ns": 1000,
+  "snapshots": [],
+  "events": [
+    {
+      "seq": 1,
+      "event_time_ns": 100,
+      "recv_time_ns": 100,
+      "decision_time_ns": 100,
+      "session_id": "S",
+      "kind": "heartbeat"
+    },
+    {
+      "seq": 2,
+      "event_time_ns": 80,
+      "recv_time_ns": 80,
+      "decision_time_ns": 80,
+      "session_id": "S",
+      "kind": "control",
+      "action": "emergency_stop"
+    },
+    {
+      "seq": 3,
+      "event_time_ns": 50,
+      "recv_time_ns": 50,
+      "decision_time_ns": 50,
+      "session_id": "S",
+      "kind": "heartbeat"
+    },
+    {
+      "seq": 4,
+      "event_time_ns": 90,
+      "recv_time_ns": 90,
+      "decision_time_ns": 90,
+      "session_id": "S",
+      "kind": "control",
+      "action": "resume"
+    }
+  ]
+}

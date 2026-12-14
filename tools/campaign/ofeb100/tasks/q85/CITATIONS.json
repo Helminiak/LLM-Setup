@@ -3,6 +3,12 @@
   "defect": "E04 describes a statistical screen and does not establish the attributed event-accounting rule",
   "quote": "n \u2265 min-n pooled independent events, events in \u22656 sessions, positive pooled excess **and** positive leave-one-session-out minimum at every stop",
   "argument": "the row supports only a statistical screen - sample floors, session spread, pooled excess, LOSO minimum, bootstrap CI, BH and the freeze gate - and defines none of duplicate collapse, cutoff visibility, venue ordering or gap refusal",
-  "note": "spec.md attributed the event-accounting rule to E04 aggregate.py, which is a statistical screen and does not establish it"
+  "note": "spec.md attributed the event-accounting rule to E04 aggregate.py, which is a statistical screen and does not establish it",
+  "source": "tools/campaign/ofeb100/EVIDENCE-REGISTER.md"
+ },
+ {
+  "defect": "positive_duplicate_identical_fill_collapsed fills a buy at 101 ticks against a limit of 100 and expects ok; the spec never says limit price is not enforced on fills",
+  "quote": "[OWNER] `limit_tick` (initial or replacement) is recorded in the lifecycle and accounting only; it is not enforced against fill or replace prices, so a fill may trade at any valid price for the leg even when it is above the initial limit on a buy or below it on a sell.",
+  "source": "tools/campaign/ofeb100/tasks/q85/spec.md"
  }
 ]

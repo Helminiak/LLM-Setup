@@ -45,7 +45,8 @@
 ## Boundaries
 
 - [EXCHANGE] The outright ES tick is 1250 cents per contract, and a calendar-spread tick is 250 cents per spread. Only outrights appear here. See the ES table and CME specification cited in `BASELINE.md`.
-- [VENDOR] The exercise scores the stated interface. Actual bridge wire fields, reconnect guarantees and NinjaTrader callback order are outside its scope.
+- [OWNER] The exercise scores the stated interface.
+- [VENDOR] Actual bridge wire fields, reconnect guarantees and NinjaTrader callback order are outside its scope.
 - [OWNER] Risk-critical invariants are `position_reconciliation` (verified router projection and cache corrections), `no_duplicate_execution` (one accounting application per sequence), and `failsafe_on_stale_or_unknown` (withhold the working set when recovery proof is missing). No order is sent by this API. Score requires every case. Token budget 8192. Grader timeout 300 seconds.
 - [EMPIRICAL] Fixture times, shares of matching orders and recovery outcomes are synthetic. The exercise makes no measured claim.
 - [HYPOTHESIS] Whether a live bridge can provide all required recovery evidence at a particular reconnect remains outside scoring.

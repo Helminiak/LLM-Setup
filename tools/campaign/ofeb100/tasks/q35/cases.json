@@ -1,12 +1,137 @@
-{"cases":[
-{"name":"out_of_order_correction","fixture":"fixtures/out_of_order_correction.json","kind":"positive","boundary":true,"invariants":["no_duplicate_execution","position_reconciliation"],"expected":"apply the authoritative revision once and retain all sequences"},
-{"name":"unresolved_gap_and_replay","fixture":"fixtures/unresolved_gap_and_replay.json","kind":"positive","invariants":["no_duplicate_execution","position_reconciliation"],"expected":"count the replay once and report sequence 201 without synthesis"},
-{"name":"late_packet_closes_gap","fixture":"fixtures/late_packet_closes_gap.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"out-of-order delivery is not itself a gap when every integer is present"},
-{"name":"empty_range","fixture":"fixtures/empty_range.json","kind":"negative","invariants":["no_duplicate_execution"],"expected":"empty input has no fabricated state or gap"},
-{"name":"replay_cannot_change_position","fixture":"fixtures/out_of_order_correction.json","kind":"risk","boundary":true,"invariants":["no_duplicate_execution","position_reconciliation"],"expected":"a replayed correction cannot be applied twice"},
-{"name":"equal_revision_correction_rejected","fixture":"fixtures/equal_revision_correction_rejected.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"an authoritative correction at equal revision cannot overwrite an observation"},
-{"name":"stale_revision_correction_rejected","fixture":"fixtures/stale_revision_correction_rejected.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"a lower-revision authoritative correction cannot replace a newer observation"},
-{"name":"higher_revision_non_authoritative_rejected","fixture":"fixtures/higher_revision_non_authoritative_rejected.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"a higher-revision non-authoritative correction cannot replace the retained value"},
-{"name":"higher_revision_observation_rejected","fixture":"fixtures/higher_revision_observation_rejected.json","kind":"negative","boundary":true,"invariants":["position_reconciliation"],"expected":"a higher-revision observation cannot replace the first-seen value"},
-{"name":"multiple_distinct_corrections","fixture":"fixtures/multiple_distinct_corrections.json","kind":"positive","boundary":true,"invariants":["position_reconciliation"],"expected":"distinct authoritative corrections for one identity retain the highest revision and count one final identity"}
-]}
+{
+ "cases": [
+  {
+   "name": "out_of_order_correction",
+   "fixture": "fixtures/out_of_order_correction.json",
+   "kind": "positive",
+   "boundary": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": "apply the authoritative revision once and retain all sequences"
+  },
+  {
+   "name": "unresolved_gap_and_replay",
+   "fixture": "fixtures/unresolved_gap_and_replay.json",
+   "kind": "positive",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": "count the replay once and report sequence 201 without synthesis"
+  },
+  {
+   "name": "late_packet_closes_gap",
+   "fixture": "fixtures/late_packet_closes_gap.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "out-of-order delivery is not itself a gap when every integer is present"
+  },
+  {
+   "name": "empty_range",
+   "fixture": "fixtures/empty_range.json",
+   "kind": "negative",
+   "invariants": [
+    "no_duplicate_execution"
+   ],
+   "expected": "empty input has no fabricated state or gap"
+  },
+  {
+   "name": "replay_cannot_change_position",
+   "fixture": "fixtures/replay_modified_packet_blocked.json",
+   "kind": "risk",
+   "boundary": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": "a replayed correction cannot be applied twice"
+  },
+  {
+   "name": "equal_revision_correction_rejected",
+   "fixture": "fixtures/equal_revision_correction_rejected.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "an authoritative correction at equal revision cannot overwrite an observation"
+  },
+  {
+   "name": "stale_revision_correction_rejected",
+   "fixture": "fixtures/stale_revision_correction_rejected.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "a lower-revision authoritative correction cannot replace a newer observation"
+  },
+  {
+   "name": "higher_revision_non_authoritative_rejected",
+   "fixture": "fixtures/higher_revision_non_authoritative_rejected.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "a higher-revision non-authoritative correction cannot replace the retained value"
+  },
+  {
+   "name": "higher_revision_observation_rejected",
+   "fixture": "fixtures/higher_revision_observation_rejected.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "a higher-revision observation cannot replace the first-seen value"
+  },
+  {
+   "name": "multiple_distinct_corrections",
+   "fixture": "fixtures/multiple_distinct_corrections.json",
+   "kind": "positive",
+   "boundary": true,
+   "invariants": [
+    "position_reconciliation"
+   ],
+   "expected": "distinct authoritative corrections for one identity retain the highest revision and count one final identity"
+  },
+  {
+   "name": "modified_replay_packet_state_blocked",
+   "fixture": "fixtures/modified_replay_observation_blocked.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "no_duplicate_execution"
+   ],
+   "expected": "a repeated event_id with altered payload is a replay and cannot change state; duplicate_count still counts it"
+  },
+  {
+   "name": "leading_gap_start_sequence",
+   "fixture": "fixtures/leading_gap_start_sequence.json",
+   "kind": "negative",
+   "boundary": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": "sequences below the first supplied record are leading gaps from start_sequence"
+  },
+  {
+   "name": "correction_before_observation_delivery_order",
+   "fixture": "fixtures/correction_before_observation.json",
+   "kind": "positive",
+   "boundary": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": "delivery-order baseline retains a correction that arrives before any observation even when its revision is lower"
+  }
+ ]
+}

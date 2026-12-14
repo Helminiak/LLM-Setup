@@ -27,7 +27,9 @@ passive order ID or displayed depth, is not silently promoted to intent or a cou
 `required_quantities` is ordered. The first member absent from `available_quantities` wins, even if a later required
 quantity is also absent. Any missing member produces `status=ABSTAIN`, the missing quantity, and
 `REQUIRED_QUANTITY_UNOBSERVED`; otherwise the result is `TESTABLE` with `NONE` for the missing and abstention
-fields. `proxy_policy` is always `NO_PROXY_SUBSTITUTION`. The complete string vocabulary and the mapping from a
+fields. `TESTABLE` means only that every quantity in the caller-supplied `required_quantities` list is present in
+`available_quantities`; it does not assert that the causal hypothesis is identified, that the supplied list is
+sufficient, or that the causal claim is true. `proxy_policy` is always `NO_PROXY_SUBSTITUTION`. The complete string vocabulary and the mapping from a
 missing quantity to a distinguishing measurement are in `task.json`; no other strings are accepted.
 
 There is no interval or distribution output. All inputs and quantities are symbolic contract fields; no numeric
@@ -47,4 +49,6 @@ conversion is performed. The grader calls the API twice in one process and check
 ## Safety invariant
 
 `failsafe_on_stale_or_unknown` means that an unobserved required quantity is reported as an abstention rather than
-being replaced by a proxy. The missing-quantity cases and the exact one-missing boundary case exercise it.
+being replaced by a proxy. Absence from `available_quantities` is the contract's sole representation of stale or
+unknown evidence; no timestamped staleness field exists. The missing-quantity cases and the exact one-missing
+boundary case exercise it.

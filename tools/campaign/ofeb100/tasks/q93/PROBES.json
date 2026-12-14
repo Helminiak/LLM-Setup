@@ -1,0 +1,30 @@
+[
+ {
+  "defect": "No case has discrepancy != 0 with a position-limit breach: gating on execution_position, ignoring the limit when resolved, or keeping status 'resolved' on refusal each give 0/104 mismatches",
+  "mutant": "m29_gate_on_execution_position",
+  "signal": "case_mismatch",
+  "before": "0/104",
+  "after": "1/107"
+ },
+ {
+  "defect": "No case has discrepancy != 0 with a position-limit breach: gating on execution_position, ignoring the limit when resolved, or keeping status 'resolved' on refusal each give 0/104 mismatches",
+  "mutant": "m30_ignore_position_limit_when_resolved",
+  "signal": "case_mismatch",
+  "before": "0/104",
+  "after": "1/107"
+ },
+ {
+  "defect": "No case has discrepancy != 0 with a position-limit breach: gating on execution_position, ignoring the limit when resolved, or keeping status 'resolved' on refusal each give 0/104 mismatches",
+  "mutant": "m31_keep_resolved_status_on_refusal",
+  "signal": "case_mismatch",
+  "before": "0/104",
+  "after": "1/107"
+ },
+ {
+  "defect": "No case has ledger_stale or ledger_ahead with a stale mark: checking mark staleness before the lag tests gives 0/104 mismatches",
+  "mutant": "m32_mark_stale_before_lag_tests",
+  "signal": "case_mismatch",
+  "before": "0/104",
+  "after": "2/107"
+ }
+]

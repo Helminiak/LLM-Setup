@@ -1,0 +1,16 @@
+[
+ {
+  "defect": "No case separates contract order from alphabetical order: multiple_missing_first_wins has BASELINE first under both",
+  "mutant": "m4",
+  "signal": "case_mismatch",
+  "before": "0/4",
+  "after": "2/6"
+ },
+ {
+  "defect": "Every fixture uses the same required_quantities order, so ignoring the supplied order passes all cases",
+  "mutant": "m5",
+  "signal": "case_mismatch",
+  "before": "0/4",
+  "after": "2/6"
+ }
+]

@@ -2124,6 +2124,70 @@
     "exposure_cents": 0,
     "projected_position": 0
    }
+  },
+  {
+   "name": "boundary_resolved_discrepancy_position_limit_refusal",
+   "kind": "boundary",
+   "invariants": [
+    "authority_not_preference",
+    "position_limit_threshold"
+   ],
+   "fixture": "fixtures/boundary_resolved_discrepancy_position_limit_refusal.json",
+   "expected": {
+    "status": "refused",
+    "reason": "position_limit",
+    "action": "refuse",
+    "resolved_position": 5,
+    "ledger_position": 5,
+    "execution_position": -1,
+    "discrepancy": 6,
+    "tick_cents": 1250,
+    "exposure_cents": 687500,
+    "projected_position": 7
+   },
+   "boundary": true
+  },
+  {
+   "name": "interaction_ledger_ahead_beats_stale_mark",
+   "kind": "interaction",
+   "invariants": [
+    "market_staleness_scope",
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/interaction_ledger_ahead_beats_stale_mark.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_ahead",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "interaction_ledger_stale_beats_stale_mark",
+   "kind": "interaction",
+   "invariants": [
+    "market_staleness_scope",
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/interaction_ledger_stale_beats_stale_mark.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_stale",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
   }
  ]
 }

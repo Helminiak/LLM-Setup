@@ -1,0 +1,50 @@
+[
+ {
+  "defect": "No case returns THIN; deleting or loosening the history floor passes all 24 cases",
+  "mutant": "m11",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/58",
+  "why": "m11 loosens the history floor from len(snaps)<5 to len(snaps)<4; it passed all 24 existing cases (0/48) and fails thin_history twice expecting ABSTAIN THIN (2/58)"
+ },
+ {
+  "defect": "Abstention precedence is not exercised: checking THIN before DUP passes all cases",
+  "mutant": "m12",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/58",
+  "why": "m12 checks THIN before the duplicate-timestamp DUP check; it passed all 24 existing cases (0/48) and fails dup_before_thin twice expecting DUP precedence (2/58)"
+ },
+ {
+  "defect": "All prints are supplied time-sorted; removing the print sort passes all cases",
+  "mutant": "m13",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/58",
+  "why": "m13 removes prints.sort and uses the last supplied print; it passed all 24 existing cases (0/48) and fails unsorted_prints twice where the greatest t_ns print is supplied first (2/58)"
+ },
+ {
+  "defect": "All history snapshots are identical with n=4; comparing roll against the oldest snapshot, using only the last 4, or hardcoding n=4 passes all cases",
+  "mutant": "m14",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/58",
+  "why": "m14 uses only the last four history snapshots as hist; it passed all 24 existing cases where n=4 (0/48) and fails history_n5_varying twice whose older zero-size snapshot is part of the history sum (2/58)"
+ },
+ {
+  "defect": "All history snapshots are identical with n=4; comparing roll against the oldest snapshot, using only the last 4, or hardcoding n=4 passes all cases",
+  "mutant": "m15",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/58",
+  "why": "m15 hardcodes n=4 while summing all history; it passed all 24 existing cases where n=4 (0/48) and fails history_n5_varying twice where the correct n is 5 (2/58)"
+ },
+ {
+  "defect": "All history snapshots are identical with n=4; comparing roll against the oldest snapshot, using only the last 4, or hardcoding n=4 passes all cases",
+  "mutant": "m16",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/58",
+  "why": "m16 compares the current side price with the oldest history snapshot for roll; it passed all 24 existing cases where history prices were constant (0/48) and fails roll_vs_oldest twice where the immediately preceding price matches current but the oldest does not (2/58)"
+ }
+]

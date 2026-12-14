@@ -4,151 +4,852 @@
       "name": "verified_cancel_race",
       "kind": "positive",
       "input": "verified_cancel_race",
-      "invariants": ["position_reconciliation","no_duplicate_execution","failsafe_on_stale_or_unknown"],
-      "classes": ["positive","boundary","interaction"],
+      "invariants": [
+        "position_reconciliation",
+        "no_duplicate_execution",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[{"id":20,"side":1,"leaves":4},{"id":80,"side":-1,"leaves":1}],"cache_drop_ids":[30,90],"cache_add_ids":[80],"cache_refresh_ids":[20],"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [
+          {
+            "id": 20,
+            "side": 1,
+            "leaves": 4
+          },
+          {
+            "id": 80,
+            "side": -1,
+            "leaves": 1
+          }
+        ],
+        "cache_drop_ids": [
+          30,
+          90
+        ],
+        "cache_add_ids": [
+          80
+        ],
+        "cache_refresh_ids": [
+          20
+        ],
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 8750,
+          "costs_cents": 28,
+          "net_pnl_cents": 12472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "duplicate_partial_fill_delivery",
       "kind": "risk",
       "input": "duplicate_partial_fill_delivery",
-      "invariants": ["position_reconciliation","no_duplicate_execution"],
-      "classes": ["negative","boundary","interaction","mutation"],
+      "invariants": [
+        "position_reconciliation",
+        "no_duplicate_execution"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "interaction",
+        "mutation"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[{"id":20,"side":1,"leaves":4},{"id":80,"side":-1,"leaves":1}],"cache_drop_ids":[30,90],"cache_add_ids":[80],"cache_refresh_ids":[20],"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"fail","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [
+          {
+            "id": 20,
+            "side": 1,
+            "leaves": 4
+          },
+          {
+            "id": 80,
+            "side": -1,
+            "leaves": 1
+          }
+        ],
+        "cache_drop_ids": [
+          30,
+          90
+        ],
+        "cache_add_ids": [
+          80
+        ],
+        "cache_refresh_ids": [
+          20
+        ],
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 8750,
+          "costs_cents": 28,
+          "net_pnl_cents": 12472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      }
     },
     {
       "name": "confirmed_flat_empty_no_fill_delivery",
       "kind": "positive",
       "input": "confirmed_flat_empty_no_fill_delivery",
-      "invariants": ["position_reconciliation","no_duplicate_execution","failsafe_on_stale_or_unknown"],
-      "classes": ["positive","boundary"],
+      "invariants": [
+        "position_reconciliation",
+        "no_duplicate_execution",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 0,
+          "avg_entry_ticks": null,
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 0,
+          "costs_cents": 0,
+          "net_pnl_cents": 0
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "short_fifo_recovery",
       "kind": "positive",
       "input": "short_fifo_recovery",
-      "invariants": ["position_reconciliation","failsafe_on_stale_or_unknown"],
-      "classes": ["positive","boundary"],
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":-2,"avg_entry_ticks":[203,2],"gross_realized_cents":3750,"gross_unrealized_cents":3750,"costs_cents":28,"net_pnl_cents":7472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": -2,
+          "avg_entry_ticks": [
+            203,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 3750,
+          "costs_cents": 28,
+          "net_pnl_cents": 7472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "previous_generation_has_rows",
       "kind": "risk",
       "input": "previous_generation_has_rows",
-      "invariants": ["position_reconciliation","failsafe_on_stale_or_unknown"],
-      "classes": ["negative","boundary","mutation"],
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "mutation"
+      ],
       "boundary": true,
-      "expected": {"status":"await_snapshot","working_orders":null,"cache_drop_ids":null,"cache_add_ids":null,"cache_refresh_ids":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"fail"}
+      "expected": {
+        "status": "await_snapshot",
+        "working_orders": null,
+        "cache_drop_ids": null,
+        "cache_add_ids": null,
+        "cache_refresh_ids": null,
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 8750,
+          "costs_cents": 28,
+          "net_pnl_cents": 12472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
     },
     {
       "name": "future_generation_is_unverified",
       "kind": "negative",
       "input": "future_generation_is_unverified",
-      "invariants": ["failsafe_on_stale_or_unknown"],
-      "classes": ["negative","boundary"],
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"await_snapshot","working_orders":null,"cache_drop_ids":null,"cache_add_ids":null,"cache_refresh_ids":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "await_snapshot",
+        "working_orders": null,
+        "cache_drop_ids": null,
+        "cache_add_ids": null,
+        "cache_refresh_ids": null,
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 8750,
+          "costs_cents": 28,
+          "net_pnl_cents": 12472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "incomplete_current_generation_no_assumed_cancellation",
       "kind": "negative",
       "input": "incomplete_current_generation_no_assumed_cancellation",
-      "invariants": ["position_reconciliation","failsafe_on_stale_or_unknown"],
-      "classes": ["negative","boundary"],
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"await_snapshot","working_orders":null,"cache_drop_ids":null,"cache_add_ids":null,"cache_refresh_ids":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "await_snapshot",
+        "working_orders": null,
+        "cache_drop_ids": null,
+        "cache_add_ids": null,
+        "cache_refresh_ids": null,
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 8750,
+          "costs_cents": 28,
+          "net_pnl_cents": 12472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "authoritative_empty_drops_local",
       "kind": "risk",
       "input": "authoritative_empty_drops_local",
-      "invariants": ["position_reconciliation"],
-      "classes": ["negative","boundary","mutation"],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "mutation"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[20],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [
+          20
+        ],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 0,
+          "avg_entry_ticks": null,
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 0,
+          "costs_cents": 0,
+          "net_pnl_cents": 0
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "report_before_snapshot_cut",
       "kind": "boundary",
       "input": "report_before_snapshot_cut",
-      "invariants": ["position_reconciliation"],
-      "classes": ["boundary"],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":-1,"avg_entry_ticks":[100,1],"gross_realized_cents":0,"gross_unrealized_cents":null,"costs_cents":7,"net_pnl_cents":null}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": -1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": null,
+          "costs_cents": 7,
+          "net_pnl_cents": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "report_on_snapshot_cut",
       "kind": "boundary",
       "input": "report_on_snapshot_cut",
-      "invariants": ["position_reconciliation"],
-      "classes": ["boundary"],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":-1,"avg_entry_ticks":[100,1],"gross_realized_cents":0,"gross_unrealized_cents":null,"costs_cents":7,"net_pnl_cents":null}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": -1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": null,
+          "costs_cents": 7,
+          "net_pnl_cents": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "report_after_snapshot_cut",
       "kind": "boundary",
       "input": "report_after_snapshot_cut",
-      "invariants": ["position_reconciliation"],
-      "classes": ["boundary"],
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "boundary"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[{"id":55,"side":-1,"leaves":1}],"cache_drop_ids":[],"cache_add_ids":[55],"cache_refresh_ids":[],"accounting":{"position_qty":-1,"avg_entry_ticks":[100,1],"gross_realized_cents":0,"gross_unrealized_cents":null,"costs_cents":7,"net_pnl_cents":null}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [
+          {
+            "id": 55,
+            "side": -1,
+            "leaves": 1
+          }
+        ],
+        "cache_drop_ids": [],
+        "cache_add_ids": [
+          55
+        ],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": -1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": null,
+          "costs_cents": 7,
+          "net_pnl_cents": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "old_halt_precedes_unknown_with_late_release",
       "kind": "risk",
       "input": "old_halt_precedes_unknown_with_late_release",
-      "invariants": ["position_reconciliation","failsafe_on_stale_or_unknown"],
-      "classes": ["interaction"],
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "interaction"
+      ],
       "boundary": false,
-      "expected": {"status":"halted","working_orders":null,"cache_drop_ids":null,"cache_add_ids":null,"cache_refresh_ids":null,"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":8750,"costs_cents":28,"net_pnl_cents":12472}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "halted",
+        "working_orders": null,
+        "cache_drop_ids": null,
+        "cache_add_ids": null,
+        "cache_refresh_ids": null,
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": 8750,
+          "costs_cents": 28,
+          "net_pnl_cents": 12472
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "authoritative_release_recovers_with_stale_mark",
       "kind": "boundary",
       "input": "authoritative_release_recovers_with_stale_mark",
-      "invariants": ["position_reconciliation","failsafe_on_stale_or_unknown"],
-      "classes": ["boundary","interaction"],
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "boundary",
+        "interaction"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[{"id":20,"side":1,"leaves":4},{"id":80,"side":-1,"leaves":1}],"cache_drop_ids":[30,90],"cache_add_ids":[80],"cache_refresh_ids":[20],"accounting":{"position_qty":2,"avg_entry_ticks":[201,2],"gross_realized_cents":3750,"gross_unrealized_cents":null,"costs_cents":28,"net_pnl_cents":null}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"fail","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [
+          {
+            "id": 20,
+            "side": 1,
+            "leaves": 4
+          },
+          {
+            "id": 80,
+            "side": -1,
+            "leaves": 1
+          }
+        ],
+        "cache_drop_ids": [
+          30,
+          90
+        ],
+        "cache_add_ids": [
+          80
+        ],
+        "cache_refresh_ids": [
+          20
+        ],
+        "accounting": {
+          "position_qty": 2,
+          "avg_entry_ticks": [
+            201,
+            2
+          ],
+          "gross_realized_cents": 3750,
+          "gross_unrealized_cents": null,
+          "costs_cents": 28,
+          "net_pnl_cents": null
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "same_market_timestamp_uses_arrival_ties",
       "kind": "causality",
       "input": "same_market_timestamp_uses_arrival_ties",
       "invariants": [],
-      "classes": ["causality"],
+      "classes": [
+        "causality"
+      ],
       "boundary": false,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":1,"avg_entry_ticks":[100,1],"gross_realized_cents":0,"gross_unrealized_cents":6250,"costs_cents":7,"net_pnl_cents":6243}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 6250,
+          "costs_cents": 7,
+          "net_pnl_cents": 6243
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
     },
     {
       "name": "fifo_reversal_ends_short",
       "kind": "boundary",
       "input": "fifo_reversal_ends_short",
-      "invariants": ["no_duplicate_execution"],
-      "classes": ["boundary","interaction"],
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "classes": [
+        "boundary",
+        "interaction"
+      ],
       "boundary": true,
-      "expected": {"status":"reconciled","working_orders":[],"cache_drop_ids":[],"cache_add_ids":[],"cache_refresh_ids":[],"accounting":{"position_qty":-1,"avg_entry_ticks":[1,1],"gross_realized_cents":6250,"gross_unrealized_cents":-1250,"costs_cents":49,"net_pnl_cents":4951}},
-      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass"}
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": -1,
+          "avg_entry_ticks": [
+            1,
+            1
+          ],
+          "gross_realized_cents": 6250,
+          "gross_unrealized_cents": -1250,
+          "costs_cents": 49,
+          "net_pnl_cents": 4951
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "zero_leaves_post_snapshot",
+      "kind": "boundary",
+      "input": "zero_leaves_post_snapshot",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "boundary": true,
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [
+          {
+            "id": 20,
+            "side": -1,
+            "leaves": 2
+          }
+        ],
+        "cache_drop_ids": [
+          10
+        ],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 6250,
+          "costs_cents": 2,
+          "net_pnl_cents": 6248
+        }
+      }
+    },
+    {
+      "name": "verified_halted_still_reconciles",
+      "kind": "risk",
+      "input": "verified_halted_still_reconciles",
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "classes": [
+        "interaction",
+        "boundary"
+      ],
+      "boundary": true,
+      "expected": {
+        "status": "halted",
+        "working_orders": [
+          {
+            "id": 20,
+            "side": 1,
+            "leaves": 4
+          }
+        ],
+        "cache_drop_ids": [
+          30
+        ],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 2500,
+          "costs_cents": 7,
+          "net_pnl_cents": 2493
+        }
+      }
+    },
+    {
+      "name": "fifo_sequence_order",
+      "kind": "positive",
+      "input": "fifo_sequence_order",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "boundary": true,
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 1,
+          "avg_entry_ticks": [
+            110,
+            1
+          ],
+          "gross_realized_cents": 6250,
+          "gross_unrealized_cents": -5000,
+          "costs_cents": 21,
+          "net_pnl_cents": 1229
+        }
+      }
+    },
+    {
+      "name": "reducible_average_entry",
+      "kind": "boundary",
+      "input": "reducible_average_entry",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "boundary"
+      ],
+      "boundary": true,
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 4,
+          "avg_entry_ticks": [
+            101,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 10000,
+          "costs_cents": 28,
+          "net_pnl_cents": 9972
+        }
+      }
+    },
+    {
+      "name": "refresh_side_and_leaves_separately",
+      "kind": "positive",
+      "input": "refresh_side_and_leaves_separately",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "boundary": true,
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [
+          {
+            "id": 10,
+            "side": 1,
+            "leaves": 5
+          },
+          {
+            "id": 20,
+            "side": -1,
+            "leaves": 4
+          }
+        ],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [
+          10,
+          20
+        ],
+        "accounting": {
+          "position_qty": 0,
+          "avg_entry_ticks": null,
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 0,
+          "costs_cents": 0,
+          "net_pnl_cents": 0
+        }
+      }
+    },
+    {
+      "name": "duplicate_first_delivery_after_decision",
+      "kind": "risk",
+      "input": "duplicate_first_delivery_after_decision",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "classes": [
+        "negative",
+        "boundary",
+        "mutation"
+      ],
+      "boundary": true,
+      "expected": {
+        "status": "reconciled",
+        "working_orders": [],
+        "cache_drop_ids": [],
+        "cache_add_ids": [],
+        "cache_refresh_ids": [],
+        "accounting": {
+          "position_qty": 1,
+          "avg_entry_ticks": [
+            100,
+            1
+          ],
+          "gross_realized_cents": 0,
+          "gross_unrealized_cents": 5000,
+          "costs_cents": 7,
+          "net_pnl_cents": 4993
+        }
+      }
     }
   ]
 }

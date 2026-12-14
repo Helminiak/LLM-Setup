@@ -1,0 +1,23 @@
+[
+ {
+  "defect": "No contaminated case has overfit_gap > max_gap_cents, so 'confounded regardless of the gap' is unfalsifiable (0/84)",
+  "mutant": "m28_contaminated_high_gap_marks_overfit",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "1/90"
+ },
+ {
+  "defect": "No case with overlap > 0 has unsorted sample lists, so sample-order independence of overlap_count is unexercised (0/84)",
+  "mutant": "m29_overlap_two_pointer_requires_sorted",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "1/90"
+ },
+ {
+  "defect": "No case is both thin and invalid in candidates, judged_score, max_gap_cents or reported_basis, so invalid > thin precedence is only partly exercised (0/84)",
+  "mutant": "m30_thin_floor_checked_before_validation",
+  "signal": "case_mismatch",
+  "before": "0/84",
+  "after": "4/90"
+ }
+]
