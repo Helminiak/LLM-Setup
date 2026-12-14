@@ -1,0 +1,40 @@
+{
+  "leg": "calendar_spread",
+  "fee_per_contract_cents": 0,
+  "events": [
+    {
+      "seq": 1,
+      "event_id": 1,
+      "order_id": 1,
+      "type": "submit",
+      "side": "buy",
+      "qty": 1,
+      "price_tick": 100
+    },
+    {
+      "seq": 2,
+      "event_id": 2,
+      "order_id": 1,
+      "type": "fill",
+      "fill_id": 1,
+      "qty": 1
+    },
+    {
+      "seq": 3,
+      "event_id": 3,
+      "order_id": 2,
+      "type": "submit",
+      "side": "sell",
+      "qty": 1,
+      "price_tick": 101
+    },
+    {
+      "seq": 4,
+      "event_id": 4,
+      "order_id": 2,
+      "type": "fill",
+      "fill_id": 2,
+      "qty": 1
+    }
+  ]
+}

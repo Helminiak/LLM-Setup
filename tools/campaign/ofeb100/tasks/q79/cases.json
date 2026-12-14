@@ -1,0 +1,800 @@
+{
+  "cases": [
+    {
+      "name": "positive_identified_outright_flow",
+      "kind": "positive",
+      "invariants": [
+        "exclusion_witness_named",
+        "integer_cents_economics",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/positive_identified_outright_flow.json",
+      "expected": {
+        "status": "identified",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "excluded",
+            2,
+            80,
+            40
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 1,
+        "admissible_features": 2,
+        "tested_predictions": 4,
+        "move_cents": 7500,
+        "position_pnl_cents": 15000
+      }
+    },
+    {
+      "name": "positive_identified_spread_negative_move",
+      "kind": "positive",
+      "invariants": [
+        "integer_cents_economics",
+        "exclusion_witness_named"
+      ],
+      "fixture": "fixtures/positive_identified_spread_negative_move.json",
+      "expected": {
+        "status": "identified",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "excluded",
+            8,
+            5,
+            0
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 1,
+        "admissible_features": 2,
+        "tested_predictions": 4,
+        "move_cents": -750,
+        "position_pnl_cents": -2250
+      }
+    },
+    {
+      "name": "positive_two_explanations_one_excluded",
+      "kind": "positive",
+      "invariants": [
+        "indistinguishable_not_guess",
+        "exclusion_witness_named"
+      ],
+      "fixture": "fixtures/positive_two_explanations_one_excluded.json",
+      "expected": {
+        "status": "identified",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "excluded",
+            4,
+            11,
+            10
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 1,
+        "admissible_features": 1,
+        "tested_predictions": 2,
+        "move_cents": 2500,
+        "position_pnl_cents": 2500
+      }
+    },
+    {
+      "name": "boundary_two_survivors_indistinguishable",
+      "kind": "boundary",
+      "invariants": [
+        "indistinguishable_not_guess",
+        "evidence_only_prediction"
+      ],
+      "fixture": "fixtures/boundary_two_survivors_indistinguishable.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 2,
+        "tested_predictions": 2,
+        "move_cents": -1250,
+        "position_pnl_cents": -1250
+      }
+    },
+    {
+      "name": "boundary_observation_at_as_of_is_admissible",
+      "kind": "boundary",
+      "invariants": [
+        "causal_admissibility",
+        "exclusion_witness_named"
+      ],
+      "fixture": "fixtures/boundary_observation_at_as_of_is_admissible.json",
+      "expected": {
+        "status": "identified",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "excluded",
+            1,
+            101,
+            100
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 1,
+        "admissible_features": 1,
+        "tested_predictions": 2,
+        "move_cents": 5000,
+        "position_pnl_cents": 5000
+      }
+    },
+    {
+      "name": "boundary_observation_one_after_as_of_ignored",
+      "kind": "boundary",
+      "invariants": [
+        "causal_admissibility",
+        "indistinguishable_not_guess"
+      ],
+      "fixture": "fixtures/boundary_observation_one_after_as_of_ignored.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 5000,
+        "position_pnl_cents": 5000
+      }
+    },
+    {
+      "name": "causality_later_observation_does_not_exclude",
+      "kind": "causality",
+      "invariants": [
+        "causal_admissibility",
+        "indistinguishable_not_guess"
+      ],
+      "fixture": "fixtures/causality_later_observation_does_not_exclude.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 1,
+        "tested_predictions": 2,
+        "move_cents": 3750,
+        "position_pnl_cents": 15000
+      }
+    },
+    {
+      "name": "boundary_prediction_on_unobserved_feature_never_excludes",
+      "kind": "boundary",
+      "invariants": [
+        "evidence_only_prediction",
+        "indistinguishable_not_guess"
+      ],
+      "fixture": "fixtures/boundary_prediction_on_unobserved_feature_never_excludes.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 1,
+        "tested_predictions": 2,
+        "move_cents": 1250,
+        "position_pnl_cents": 1250
+      }
+    },
+    {
+      "name": "boundary_single_unfalsified_explanation_unconfirmed",
+      "kind": "boundary",
+      "invariants": [
+        "unconfirmed_not_identified",
+        "evidence_only_prediction"
+      ],
+      "fixture": "fixtures/boundary_single_unfalsified_explanation_unconfirmed.json",
+      "expected": {
+        "status": "unconfirmed",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 1,
+        "tested_predictions": 0,
+        "move_cents": -2500,
+        "position_pnl_cents": -2500
+      }
+    },
+    {
+      "name": "boundary_single_explanation_one_match_identified",
+      "kind": "boundary",
+      "invariants": [
+        "unconfirmed_not_identified"
+      ],
+      "fixture": "fixtures/boundary_single_explanation_one_match_identified.json",
+      "expected": {
+        "status": "identified",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 1,
+        "tested_predictions": 1,
+        "move_cents": 2500,
+        "position_pnl_cents": 2500
+      }
+    },
+    {
+      "name": "boundary_zero_observations_two_explanations",
+      "kind": "boundary",
+      "invariants": [
+        "evidence_only_prediction",
+        "indistinguishable_not_guess"
+      ],
+      "fixture": "fixtures/boundary_zero_observations_two_explanations.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "ambiguous_two_equal_explanations",
+      "kind": "ambiguous",
+      "invariants": [
+        "indistinguishable_not_guess",
+        "evidence_only_prediction"
+      ],
+      "fixture": "fixtures/ambiguous_two_equal_explanations.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 3,
+        "tested_predictions": 6,
+        "move_cents": 10000,
+        "position_pnl_cents": 10000
+      }
+    },
+    {
+      "name": "ambiguous_silent_explanation_survives",
+      "kind": "ambiguous",
+      "invariants": [
+        "evidence_only_prediction",
+        "indistinguishable_not_guess"
+      ],
+      "fixture": "fixtures/ambiguous_silent_explanation_survives.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 2,
+        "tested_predictions": 2,
+        "move_cents": 5000,
+        "position_pnl_cents": 5000
+      }
+    },
+    {
+      "name": "negative_all_excluded",
+      "kind": "negative",
+      "invariants": [
+        "exclusion_witness_named",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/negative_all_excluded.json",
+      "expected": {
+        "status": "all_excluded",
+        "assessments": [
+          [
+            1,
+            "excluded",
+            1,
+            11,
+            10
+          ],
+          [
+            2,
+            "excluded",
+            1,
+            12,
+            10
+          ]
+        ],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 2,
+        "admissible_features": 1,
+        "tested_predictions": 2,
+        "move_cents": 6250,
+        "position_pnl_cents": 12500
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_explanation_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_explanation_id.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_observation_feature",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_observation_feature.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_contracts_zero",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/negative_invalid_contracts_zero.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_prediction_feature_nonpositive",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_prediction_feature_nonpositive.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_as_of_negative",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_as_of_negative.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_no_explanations",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_no_explanations.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_prediction_feature",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_prediction_feature.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "boundary_invalid_over_unknown_leg",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_invalid_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "boundary_witness_smallest_feature_shuffled",
+      "kind": "boundary",
+      "invariants": [
+        "exclusion_witness_named",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/boundary_witness_smallest_feature_shuffled.json",
+      "expected": {
+        "status": "identified",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "excluded",
+            4,
+            8,
+            2
+          ]
+        ],
+        "survivors": [
+          1
+        ],
+        "pairs": [],
+        "excluded_count": 1,
+        "admissible_features": 3,
+        "tested_predictions": 6,
+        "move_cents": -5000,
+        "position_pnl_cents": -10000
+      }
+    },
+    {
+      "name": "boundary_shuffled_input_order_same_result",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_order",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_shuffled_input_order_same_result.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ]
+        ],
+        "survivors": [
+          1,
+          2
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "excluded_count": 0,
+        "admissible_features": 2,
+        "tested_predictions": 4,
+        "move_cents": -6250,
+        "position_pnl_cents": -6250
+      }
+    }
+  ]
+}

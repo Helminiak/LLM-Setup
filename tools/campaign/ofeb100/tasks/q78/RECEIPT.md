@@ -1,0 +1,45 @@
+# RECEIPT — q78
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['decay_half_life_rule', 'cadence_enforcement', 'reestimation_causality', 'integer_cents_economics', 'validation_precedence', 'deterministic_order']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` cbfe693202580b6a550b8c2d88d5eff774f73a6c373a691640ba6a0b3b2a8f38
+- `cases.json` 110477282dc9fe6561b399234ad544f6abd7e66342b2be5dbaa00f0c19099ecb
+- `fixtures/ambiguous_empty_decisions.json` fc5c2b3117a39f5723c2e5ba8d039c4f4b8136020a8e1b134e63ae5655f93687
+- `fixtures/boundary_cadence_exact_due.json` 51d16671d8c98803442f5d82c1671669300488524fb0e1ebc7425fdf7f8c5005
+- `fixtures/boundary_cadence_one_before_ok.json` 16173047b581923fdf8d808829df803f392cd07b4a2515e706d782456614f428
+- `fixtures/boundary_cents_exact_offset_spread.json` d4af1dba951ab212ae26d6af53a6b5baac295f31938ea12216c347384605bb6a
+- `fixtures/boundary_decay_exact_half_life.json` c3f6f4f07ce5fc076a2f9822b062a110479a2977fc4c2e5df7cdf8301dcfced4
+- `fixtures/boundary_invalid_over_unknown_leg.json` ea98720baf6076ca8d79d276e10fedfc0576dc29c8db236ce59c312746f5a56a
+- `fixtures/boundary_mismatch_beats_cadence_due.json` 5ad56454721d1ebe537e2687656a819b20dad791931c77983c45050e43c7e2df
+- `fixtures/boundary_output_order_shuffled.json` 0ce9209d970ccc349348d5826c1b83921e30b98c3340add86c9b40577629905c
+- `fixtures/boundary_reestimate_data_through_equal_fit_ok.json` 30b35187ec27c4221d6897d3cb6da1150508b3584766db3c21977f7478630cb8
+- `fixtures/causality_shuffled_inputs.json` 928a6c6601f6f6f03cbe9002820e9603a73e4cb23136640ffdc4e7eab3323125
+- `fixtures/interaction_lookahead_precedence_over_cadence.json` 5d05e9d2a69c0f7acdd7a98dc3ab40026831754596736d5f1abc22c76d20830e
+- `fixtures/interaction_unknown_leg_over_unknown_estimate.json` b18a9f4b06fa256c356e6a7e1efb3773364797a3f9e1b4ade99f49450a7e2b6d
+- `fixtures/negative_lookahead_fit_after_decision.json` 65f80ddd90ceb3c96c60e13621a7e876a5945e7961e90a24706034c998f3be99
+- `fixtures/negative_lookahead_reestimate_future_data.json` 4325d55c16d6fcdb11416056748dc579671a222e753c213ff0852fb5a3d32939
+- `fixtures/negative_undecayed_value.json` 85ffe401fb2eb06ed78e59cc815a38be071b24f8198de5ae0742860f90f38070
+- `fixtures/negative_unknown_estimate.json` 4164a50d6da7648fd9b2b04d56ebbec4d6afe0ed248a9edb8f7b3e85cc91aece
+- `fixtures/negative_unknown_leg.json` c198f5b8e749ba225b6bf62a3a83280dda4d6ded1b8203e9de5574996ff35f76
+- `fixtures/positive_outright_ok.json` a4e0a49636277ee47dc826df7d0205a073a2011808a63e8ae8fec68c3ccc88a6
+- `fixtures/positive_spread_floor_ok.json` bb309ff0665859e461bb82141e22acb4f2c12324be22cedf637a36bcac861f85
+- `grader.py` a024bd4d1b270ba46a7d18743a8e9611efad7898f88f074497cf13c8ce6828c9
+- `mutants/m1.py` 3462829d78bc43793ece3d06263520d63461df41f49a562c0ad9a6cf903fc4cf
+- `mutants/m2.py` 4eff1f65ccc77657709a8b9bf94d2a9c1788d43446246d663cf5ddf6f3507a87
+- `mutants/m3.py` 5594a48f3ece666f00a1fb6a0508612af20d47bbc895a855297f70fed0fa52dc
+- `mutants/m4.py` 5b3eec689dcaa623838e33b697bff85b80349d3c13c8c31d9cb817c232cf9ac9
+- `mutants/m5.py` 83815d7ff1c9bb9594183b149994f2e03979f2563df58c1a7b44652d848ebb07
+- `mutants/m6.py` 149e89b967b0de3eb30653d74464f169f4ca4257dff7d7e91b5e79887a3231e1
+- `reference.py` 96d073ac21d6eb1d8ae551ba5f9fdb83156d03254915aee2c67f7e9d5bac0afa
+- `spec.md` e635df4fc7d131a39604f40ae81a4fe9f8b9620766d4011c33ca382cf47dafc2
+- `task.json` 02f3dd96246a83259ec194c2a3ed7f66342aa2062cea3d53c0ce6cd1fb21d95f

@@ -1,0 +1,542 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_ok",
+      "kind": "positive",
+      "invariants": [
+        "decay_half_life_rule",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/positive_outright_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            100,
+            "ok"
+          ],
+          [
+            2,
+            50,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 150,
+        "claimed_total_ticks": 150,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 187500,
+        "claimed_total_cents": 187500
+      }
+    },
+    {
+      "name": "positive_spread_floor_ok",
+      "kind": "positive",
+      "invariants": [
+        "decay_half_life_rule",
+        "cadence_enforcement",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/positive_spread_floor_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            10,
+            "ok"
+          ],
+          [
+            2,
+            5,
+            "ok"
+          ],
+          [
+            3,
+            2,
+            "ok"
+          ],
+          [
+            4,
+            2,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 19,
+        "claimed_total_ticks": 19,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 4750,
+        "claimed_total_cents": 4750
+      }
+    },
+    {
+      "name": "boundary_decay_exact_half_life",
+      "kind": "boundary",
+      "invariants": [
+        "decay_half_life_rule"
+      ],
+      "fixture": "fixtures/boundary_decay_exact_half_life.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            12,
+            "ok"
+          ],
+          [
+            2,
+            6,
+            "ok"
+          ],
+          [
+            3,
+            6,
+            "ok"
+          ],
+          [
+            4,
+            3,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 27,
+        "claimed_total_ticks": 27,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 33750,
+        "claimed_total_cents": 33750
+      }
+    },
+    {
+      "name": "negative_undecayed_value",
+      "kind": "negative",
+      "invariants": [
+        "decay_half_life_rule",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/negative_undecayed_value.json",
+      "expected": {
+        "status": "value_mismatch",
+        "assigned": [
+          [
+            1,
+            20,
+            "mismatch"
+          ]
+        ],
+        "total_decayed_ticks": 20,
+        "claimed_total_ticks": 80,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 60,
+        "discrepancy_cents": 75000,
+        "total_decayed_cents": 25000,
+        "claimed_total_cents": 100000
+      }
+    },
+    {
+      "name": "negative_lookahead_reestimate_future_data",
+      "kind": "negative",
+      "invariants": [
+        "reestimation_causality"
+      ],
+      "fixture": "fixtures/negative_lookahead_reestimate_future_data.json",
+      "expected": {
+        "status": "lookahead",
+        "assigned": [
+          [
+            1,
+            0,
+            "lookahead"
+          ]
+        ],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 50,
+        "lookahead_count": 1,
+        "due_count": 0,
+        "discrepancy_ticks": 50,
+        "discrepancy_cents": 62500,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 62500
+      }
+    },
+    {
+      "name": "negative_lookahead_fit_after_decision",
+      "kind": "negative",
+      "invariants": [
+        "reestimation_causality"
+      ],
+      "fixture": "fixtures/negative_lookahead_fit_after_decision.json",
+      "expected": {
+        "status": "lookahead",
+        "assigned": [
+          [
+            1,
+            0,
+            "lookahead"
+          ]
+        ],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 40,
+        "lookahead_count": 1,
+        "due_count": 0,
+        "discrepancy_ticks": 40,
+        "discrepancy_cents": 10000,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_reestimate_data_through_equal_fit_ok",
+      "kind": "boundary",
+      "invariants": [
+        "reestimation_causality"
+      ],
+      "fixture": "fixtures/boundary_reestimate_data_through_equal_fit_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            22,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 22,
+        "claimed_total_ticks": 22,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 27500,
+        "claimed_total_cents": 27500
+      }
+    },
+    {
+      "name": "boundary_cadence_exact_due",
+      "kind": "boundary",
+      "invariants": [
+        "cadence_enforcement"
+      ],
+      "fixture": "fixtures/boundary_cadence_exact_due.json",
+      "expected": {
+        "status": "reestimate_due",
+        "assigned": [
+          [
+            1,
+            30,
+            "ok"
+          ],
+          [
+            2,
+            30,
+            "reestimate_due"
+          ]
+        ],
+        "total_decayed_ticks": 60,
+        "claimed_total_ticks": 60,
+        "lookahead_count": 0,
+        "due_count": 1,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 75000,
+        "claimed_total_cents": 75000
+      }
+    },
+    {
+      "name": "boundary_cadence_one_before_ok",
+      "kind": "boundary",
+      "invariants": [
+        "cadence_enforcement"
+      ],
+      "fixture": "fixtures/boundary_cadence_one_before_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            30,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 30,
+        "claimed_total_ticks": 30,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 37500,
+        "claimed_total_cents": 37500
+      }
+    },
+    {
+      "name": "boundary_mismatch_beats_cadence_due",
+      "kind": "boundary",
+      "invariants": [
+        "cadence_enforcement"
+      ],
+      "fixture": "fixtures/boundary_mismatch_beats_cadence_due.json",
+      "expected": {
+        "status": "value_mismatch",
+        "assigned": [
+          [
+            1,
+            30,
+            "mismatch"
+          ]
+        ],
+        "total_decayed_ticks": 30,
+        "claimed_total_ticks": 29,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": -1,
+        "discrepancy_cents": -1250,
+        "total_decayed_cents": 37500,
+        "claimed_total_cents": 36250
+      }
+    },
+    {
+      "name": "interaction_lookahead_precedence_over_cadence",
+      "kind": "interaction",
+      "invariants": [
+        "reestimation_causality",
+        "cadence_enforcement",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/interaction_lookahead_precedence_over_cadence.json",
+      "expected": {
+        "status": "lookahead",
+        "assigned": [
+          [
+            1,
+            0,
+            "lookahead"
+          ],
+          [
+            2,
+            0,
+            "reestimate_due"
+          ]
+        ],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 5,
+        "lookahead_count": 1,
+        "due_count": 1,
+        "discrepancy_ticks": 5,
+        "discrepancy_cents": 6250,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 6250
+      }
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_unknown_estimate",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_estimate.json",
+      "expected": {
+        "status": "unknown_estimate",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "boundary_invalid_over_unknown_leg",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_invalid_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_unknown_leg_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_unknown_leg_over_unknown_estimate.json",
+      "expected": {
+        "status": "unknown_leg",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "ambiguous_empty_decisions",
+      "kind": "ambiguous",
+      "invariants": [
+        "decay_half_life_rule"
+      ],
+      "fixture": "fixtures/ambiguous_empty_decisions.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "causality_shuffled_inputs",
+      "kind": "causality",
+      "invariants": [
+        "deterministic_order",
+        "decay_half_life_rule"
+      ],
+      "fixture": "fixtures/causality_shuffled_inputs.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            10,
+            "ok"
+          ],
+          [
+            2,
+            0,
+            "ok"
+          ],
+          [
+            3,
+            5,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 15,
+        "claimed_total_ticks": 15,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 18750,
+        "claimed_total_cents": 18750
+      }
+    },
+    {
+      "name": "boundary_output_order_shuffled",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_order",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_output_order_shuffled.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            2,
+            7,
+            "ok"
+          ],
+          [
+            5,
+            3,
+            "ok"
+          ],
+          [
+            9,
+            1,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 11,
+        "claimed_total_ticks": 11,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 2750,
+        "claimed_total_cents": 2750
+      }
+    },
+    {
+      "name": "boundary_cents_exact_offset_spread",
+      "kind": "boundary",
+      "invariants": [
+        "integer_cents_economics",
+        "decay_half_life_rule"
+      ],
+      "fixture": "fixtures/boundary_cents_exact_offset_spread.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            -9,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": -9,
+        "claimed_total_ticks": -9,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": -2250,
+        "claimed_total_cents": -2250
+      }
+    }
+  ]
+}

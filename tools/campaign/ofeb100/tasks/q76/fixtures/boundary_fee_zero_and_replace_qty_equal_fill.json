@@ -1,0 +1,47 @@
+{
+  "leg": "outright",
+  "fee_per_contract_cents": 0,
+  "events": [
+    {
+      "seq": 1,
+      "event_id": 1,
+      "order_id": 1,
+      "type": "submit",
+      "side": "buy",
+      "qty": 2,
+      "price_tick": 4000
+    },
+    {
+      "seq": 2,
+      "event_id": 2,
+      "order_id": 1,
+      "type": "fill",
+      "fill_id": 1,
+      "qty": 1
+    },
+    {
+      "seq": 3,
+      "event_id": 3,
+      "order_id": 1,
+      "type": "replace_request",
+      "replace_id": 1,
+      "qty": 1,
+      "price_tick": 4002
+    },
+    {
+      "seq": 4,
+      "event_id": 4,
+      "order_id": 1,
+      "type": "replace_ack",
+      "replace_id": 1
+    },
+    {
+      "seq": 5,
+      "event_id": 5,
+      "order_id": 1,
+      "type": "fill",
+      "fill_id": 2,
+      "qty": 1
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_partial_fills",
+      "kind": "positive",
+      "invariants": [
+        "race_attribution",
+        "fifo_pnl_accounting",
+        "fee_on_filled_qty"
+      ],
+      "fixture": "fixtures/positive_outright_partial_fills.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 3,
+        "realized_pnl_cents": 0,
+        "fees_cents": 450,
+        "net_realized_cents": -450
+      }
+    },
+    {
+      "name": "positive_replace_ack_attribution_long_close",
+      "kind": "positive",
+      "invariants": [
+        "race_attribution",
+        "fifo_pnl_accounting",
+        "fee_on_filled_qty",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/positive_replace_ack_attribution_long_close.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "position": -1,
+        "realized_pnl_cents": 35000,
+        "fees_cents": 360,
+        "net_realized_cents": 34640
+      }
+    },
+    {
+      "name": "positive_fill_before_request_keeps_old_price",
+      "kind": "positive",
+      "invariants": [
+        "race_attribution",
+        "fifo_pnl_accounting"
+      ],
+      "fixture": "fixtures/positive_fill_before_request_keeps_old_price.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 3,
+        "realized_pnl_cents": 0,
+        "fees_cents": 75,
+        "net_realized_cents": -75
+      }
+    },
+    {
+      "name": "positive_spread_short_then_flip",
+      "kind": "positive",
+      "invariants": [
+        "fifo_pnl_accounting",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/positive_spread_short_then_flip.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 1,
+        "realized_pnl_cents": 2000,
+        "fees_cents": 50,
+        "net_realized_cents": 1950
+      }
+    },
+    {
+      "name": "positive_cancel_after_partial_fill",
+      "kind": "positive",
+      "invariants": [
+        "cancel_stops_fills",
+        "fee_on_filled_qty",
+        "fifo_pnl_accounting"
+      ],
+      "fixture": "fixtures/positive_cancel_after_partial_fill.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 0,
+        "realized_pnl_cents": 10000,
+        "fees_cents": 200,
+        "net_realized_cents": 9800
+      }
+    },
+    {
+      "name": "positive_fifo_partial_close_two_lots",
+      "kind": "positive",
+      "invariants": [
+        "fifo_pnl_accounting",
+        "fee_on_filled_qty",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/positive_fifo_partial_close_two_lots.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2,
+          3
+        ],
+        "position": 1,
+        "realized_pnl_cents": 12500,
+        "fees_cents": 30,
+        "net_realized_cents": 12470
+      }
+    },
+    {
+      "name": "boundary_full_fill_equals_remaining_exactly",
+      "kind": "boundary",
+      "invariants": [
+        "no_overfill",
+        "fifo_pnl_accounting",
+        "fee_on_filled_qty"
+      ],
+      "fixture": "fixtures/boundary_full_fill_equals_remaining_exactly.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1
+        ],
+        "position": 2,
+        "realized_pnl_cents": 0,
+        "fees_cents": 250,
+        "net_realized_cents": -250
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_fee_zero_and_replace_qty_equal_fill",
+      "kind": "boundary",
+      "invariants": [
+        "fee_on_filled_qty",
+        "race_attribution",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_fee_zero_and_replace_qty_equal_fill.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 2,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_adjacent_keys_outside_race_window",
+      "kind": "boundary",
+      "invariants": [
+        "race_attribution",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/boundary_adjacent_keys_outside_race_window.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 3,
+        "realized_pnl_cents": 0,
+        "fees_cents": 15,
+        "net_realized_cents": -15
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_seq_tie_fill_between_request_and_ack",
+      "kind": "boundary",
+      "invariants": [
+        "ambiguous_middle_rejected",
+        "deterministic_order",
+        "race_attribution"
+      ],
+      "fixture": "fixtures/boundary_seq_tie_fill_between_request_and_ack.json",
+      "expected": {
+        "status": "ambiguous_race",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_fill_immediately_after_cancel_ack",
+      "kind": "boundary",
+      "invariants": [
+        "cancel_stops_fills"
+      ],
+      "fixture": "fixtures/boundary_fill_immediately_after_cancel_ack.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_single_tick_spread_realized_pnl",
+      "kind": "boundary",
+      "invariants": [
+        "fifo_pnl_accounting",
+        "integer_cents_economics",
+        "fee_on_filled_qty"
+      ],
+      "fixture": "fixtures/boundary_single_tick_spread_realized_pnl.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2
+        ],
+        "position": 0,
+        "realized_pnl_cents": 250,
+        "fees_cents": 0,
+        "net_realized_cents": 250
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_precedence_invalid_over_earlier_race",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_precedence_invalid_over_earlier_race.json",
+      "expected": {
+        "status": "invalid",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "boundary_precedence_invalid_over_unknown_leg",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_precedence_invalid_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      },
+      "boundary": true
+    },
+    {
+      "name": "interaction_unknown_leg_over_earlier_race",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "ambiguous_middle_rejected"
+      ],
+      "fixture": "fixtures/interaction_unknown_leg_over_earlier_race.json",
+      "expected": {
+        "status": "unknown_leg",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "interaction_overfill_before_later_race",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "no_overfill"
+      ],
+      "fixture": "fixtures/interaction_overfill_before_later_race.json",
+      "expected": {
+        "status": "overfill",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "interaction_race_before_later_overfill",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "ambiguous_middle_rejected",
+        "no_overfill"
+      ],
+      "fixture": "fixtures/interaction_race_before_later_overfill.json",
+      "expected": {
+        "status": "ambiguous_race",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_ambiguous_fill_between_request_and_ack",
+      "kind": "negative",
+      "invariants": [
+        "ambiguous_middle_rejected",
+        "race_attribution"
+      ],
+      "fixture": "fixtures/negative_ambiguous_fill_between_request_and_ack.json",
+      "expected": {
+        "status": "ambiguous_race",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_ambiguous_cancel_ack_between_request_and_ack",
+      "kind": "negative",
+      "invariants": [
+        "ambiguous_middle_rejected"
+      ],
+      "fixture": "fixtures/negative_ambiguous_cancel_ack_between_request_and_ack.json",
+      "expected": {
+        "status": "ambiguous_race",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_fill_after_cancel_ack",
+      "kind": "negative",
+      "invariants": [
+        "cancel_stops_fills"
+      ],
+      "fixture": "fixtures/negative_fill_after_cancel_ack.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_overfill_by_one_contract",
+      "kind": "negative",
+      "invariants": [
+        "no_overfill"
+      ],
+      "fixture": "fixtures/negative_overfill_by_one_contract.json",
+      "expected": {
+        "status": "overfill",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_overfill_after_replace_new_qty",
+      "kind": "negative",
+      "invariants": [
+        "no_overfill"
+      ],
+      "fixture": "fixtures/negative_overfill_after_replace_new_qty.json",
+      "expected": {
+        "status": "overfill",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_protocol_ack_without_request",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_protocol_ack_without_request.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_protocol_overlapping_replace_requests",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence",
+        "race_attribution"
+      ],
+      "fixture": "fixtures/negative_protocol_overlapping_replace_requests.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_protocol_fill_unknown_order",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_protocol_fill_unknown_order.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_protocol_duplicate_submit",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_protocol_duplicate_submit.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_protocol_cancel_after_full_fill",
+      "kind": "negative",
+      "invariants": [
+        "cancel_stops_fills",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_protocol_cancel_after_full_fill.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_protocol_replace_after_cancel",
+      "kind": "negative",
+      "invariants": [
+        "cancel_stops_fills",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_protocol_replace_after_cancel.json",
+      "expected": {
+        "status": "protocol",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_extra_key_on_fill",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_extra_key_on_fill.json",
+      "expected": {
+        "status": "invalid",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_fill_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_fill_id.json",
+      "expected": {
+        "status": "invalid",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_event_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_event_id.json",
+      "expected": {
+        "status": "invalid",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_negative_fee",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_negative_fee.json",
+      "expected": {
+        "status": "invalid",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    },
+    {
+      "name": "causality_shuffled_events",
+      "kind": "causality",
+      "invariants": [
+        "deterministic_order",
+        "race_attribution",
+        "fifo_pnl_accounting",
+        "fee_on_filled_qty"
+      ],
+      "fixture": "fixtures/causality_shuffled_events.json",
+      "expected": {
+        "status": "ok",
+        "fills": [
+          1,
+          2,
+          3
+        ],
+        "position": 0,
+        "realized_pnl_cents": 25000,
+        "fees_cents": 240,
+        "net_realized_cents": 24760
+      }
+    },
+    {
+      "name": "ambiguous_unfilled_order_remains_open",
+      "kind": "ambiguous",
+      "invariants": [
+        "fee_on_filled_qty",
+        "fifo_pnl_accounting"
+      ],
+      "fixture": "fixtures/ambiguous_unfilled_order_remains_open.json",
+      "expected": {
+        "status": "ok",
+        "fills": [],
+        "position": 0,
+        "realized_pnl_cents": 0,
+        "fees_cents": 0,
+        "net_realized_cents": 0
+      }
+    }
+  ]
+}

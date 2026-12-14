@@ -1,0 +1,506 @@
+{
+ "cases": [
+  {
+   "name": "positive_outright_upward_max_chosen",
+   "kind": "positive",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection",
+    "integer_ratio_exact",
+    "tick_economics"
+   ],
+   "fixture": "fixtures/positive_outright_upward_max_chosen.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     3
+    ],
+    "chosen_id": 3,
+    "chosen_rule": "max",
+    "estimate_ticks": 10,
+    "estimate_cents": 12500,
+    "direction": "upward",
+    "observation_count": 3,
+    "observation_sum_ticks": 12,
+    "signed_bias_num": 18,
+    "signed_bias_den": 3
+   }
+  },
+  {
+   "name": "positive_spread_downward_min_chosen",
+   "kind": "positive",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection",
+    "integer_ratio_exact",
+    "tick_economics",
+    "deterministic_order"
+   ],
+   "fixture": "fixtures/positive_spread_downward_min_chosen.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     2,
+     5,
+     6
+    ],
+    "chosen_id": 2,
+    "chosen_rule": "min",
+    "estimate_ticks": 5,
+    "estimate_cents": 1250,
+    "direction": "downward",
+    "observation_count": 4,
+    "observation_sum_ticks": 38,
+    "signed_bias_num": -18,
+    "signed_bias_den": 4
+   }
+  },
+  {
+   "name": "boundary_exact_mean_none_chosen_lowest",
+   "kind": "boundary",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection",
+    "integer_ratio_exact",
+    "deterministic_order"
+   ],
+   "fixture": "fixtures/boundary_exact_mean_none_chosen_lowest.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1,
+     2,
+     3
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "midrange_floor",
+    "estimate_ticks": 4,
+    "estimate_cents": 5000,
+    "direction": "none",
+    "observation_count": 3,
+    "observation_sum_ticks": 12,
+    "signed_bias_num": 0,
+    "signed_bias_den": 3
+   }
+  },
+  {
+   "name": "boundary_min_n_exact_ok",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "estimator_selection",
+    "bias_direction_match"
+   ],
+   "fixture": "fixtures/boundary_min_n_exact_ok.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     2
+    ],
+    "chosen_id": 2,
+    "chosen_rule": "max",
+    "estimate_ticks": 9,
+    "estimate_cents": 11250,
+    "direction": "upward",
+    "observation_count": 3,
+    "observation_sum_ticks": 12,
+    "signed_bias_num": 15,
+    "signed_bias_den": 3
+   }
+  },
+  {
+   "name": "boundary_min_n_one_below_insufficient",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_min_n_one_below_insufficient.json",
+   "expected": {
+    "status": "insufficient_sample",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_single_observation_none_ok",
+   "kind": "boundary",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection",
+    "sample_floor",
+    "tick_economics"
+   ],
+   "fixture": "fixtures/boundary_single_observation_none_ok.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1,
+     2,
+     3
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "median_low",
+    "estimate_ticks": 9,
+    "estimate_cents": 2250,
+    "direction": "none",
+    "observation_count": 1,
+    "observation_sum_ticks": 9,
+    "signed_bias_num": 0,
+    "signed_bias_den": 1
+   }
+  },
+  {
+   "name": "boundary_single_observation_upward_impossible",
+   "kind": "boundary",
+   "invariants": [
+    "bias_direction_match",
+    "sample_floor",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/boundary_single_observation_upward_impossible.json",
+   "expected": {
+    "status": "no_admissible_estimator",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_unknown_estimator_over_no_admissible",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/boundary_unknown_estimator_over_no_admissible.json",
+   "expected": {
+    "status": "unknown_estimator",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_sample_over_unknown_estimator",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_insufficient_sample_over_unknown_estimator.json",
+   "expected": {
+    "status": "insufficient_sample",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_invalid_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_exact_spread_cents_no_float",
+   "kind": "boundary",
+   "invariants": [
+    "tick_economics",
+    "integer_ratio_exact"
+   ],
+   "fixture": "fixtures/boundary_exact_spread_cents_no_float.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "mean_floor",
+    "estimate_ticks": 3,
+    "estimate_cents": 750,
+    "direction": "none",
+    "observation_count": 2,
+    "observation_sum_ticks": 6,
+    "signed_bias_num": 0,
+    "signed_bias_den": 2
+   }
+  },
+  {
+   "name": "boundary_empty_estimator_list",
+   "kind": "ambiguous",
+   "invariants": [
+    "estimator_selection",
+    "bias_direction_match"
+   ],
+   "fixture": "fixtures/boundary_empty_estimator_list.json",
+   "expected": {
+    "status": "no_admissible_estimator",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_contradicting_bias_only_no_admissible",
+   "kind": "negative",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/negative_contradicting_bias_only_no_admissible.json",
+   "expected": {
+    "status": "no_admissible_estimator",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_contradicting_bias_excluded_other_chosen",
+   "kind": "negative",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/negative_contradicting_bias_excluded_other_chosen.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     2
+    ],
+    "chosen_id": 2,
+    "chosen_rule": "max",
+    "estimate_ticks": 10,
+    "estimate_cents": 12500,
+    "direction": "upward",
+    "observation_count": 2,
+    "observation_sum_ticks": 14,
+    "signed_bias_num": 6,
+    "signed_bias_den": 2
+   }
+  },
+  {
+   "name": "negative_unknown_estimator_rule",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/negative_unknown_estimator_rule.json",
+   "expected": {
+    "status": "unknown_estimator",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_estimator_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_estimator_id.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_unknown_bias_direction",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "bias_direction_match"
+   ],
+   "fixture": "fixtures/negative_unknown_bias_direction.json",
+   "expected": {
+    "status": "unknown_bias",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_unknown_leg",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "tick_economics"
+   ],
+   "fixture": "fixtures/negative_unknown_leg.json",
+   "expected": {
+    "status": "unknown_leg",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_invalid_min_n_zero",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/negative_invalid_min_n_zero.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "causality_shuffled_inputs",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_order",
+    "estimator_selection",
+    "integer_ratio_exact"
+   ],
+   "fixture": "fixtures/causality_shuffled_inputs.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1,
+     2
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "mean_floor",
+    "estimate_ticks": 9,
+    "estimate_cents": 11250,
+    "direction": "downward",
+    "observation_count": 4,
+    "observation_sum_ticks": 38,
+    "signed_bias_num": -2,
+    "signed_bias_den": 4
+   },
+   "boundary": true
+  },
+  {
+   "name": "interaction_lowest_contradicting_skipped_for_admissible",
+   "kind": "interaction",
+   "invariants": [
+    "bias_direction_match",
+    "estimator_selection",
+    "deterministic_order"
+   ],
+   "fixture": "fixtures/interaction_lowest_contradicting_skipped_for_admissible.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     2,
+     3
+    ],
+    "chosen_id": 2,
+    "chosen_rule": "median_high",
+    "estimate_ticks": 4,
+    "estimate_cents": 5000,
+    "direction": "downward",
+    "observation_count": 3,
+    "observation_sum_ticks": 15,
+    "signed_bias_num": -3,
+    "signed_bias_den": 3
+   }
+  }
+ ]
+}

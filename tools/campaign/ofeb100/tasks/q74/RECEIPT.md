@@ -1,0 +1,48 @@
+# RECEIPT — q74
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['bias_direction_match', 'estimator_selection', 'integer_ratio_exact', 'sample_floor', 'tick_economics', 'validation_precedence', 'deterministic_order']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` 0471e8679cef6302668a655c318f5d096e926bbc574f3001265e65ce1929a8b5
+- `cases.json` c2d08679279379320c53faeab1e6d4942471e3a01da5a349fdb3736961e96795
+- `fixtures/boundary_empty_estimator_list.json` 40de4d444f5b64927db22813d4922c309d9321f83acaa6a9501a1bb7d7a9a111
+- `fixtures/boundary_exact_mean_none_chosen_lowest.json` 2d7aaf561681f718fa67d04f5a98d38af0137101bb01859e2d7b0f226372826d
+- `fixtures/boundary_exact_spread_cents_no_float.json` d41edc3802e466f2a1aa987dbdb079b676706a308ae91f6c815e3806d01e535c
+- `fixtures/boundary_insufficient_sample_over_unknown_estimator.json` ef0e7dc9c2efa1f728ab8be635f8d1bc5ebccf72781b8b82aa18420bfaeedf01
+- `fixtures/boundary_invalid_over_unknown_leg.json` d41e64e917999ad56c531c011d64ff26b9d79a7d5e9d885f408bb24d2f54a991
+- `fixtures/boundary_min_n_exact_ok.json` bd7bf4eeb637eb3a1c0ea763f6de852d6cc8ad0d981b10e2a808844bdc967760
+- `fixtures/boundary_min_n_one_below_insufficient.json` 53bcdf8f2c7679d65c2583f04222993fe0f12b7fb85dbf438cf13152ccbb2530
+- `fixtures/boundary_single_observation_none_ok.json` 3688dbd610e67ff82e459ad86b95536e1401f5b2bde424e996d22fc3a3d5d7b3
+- `fixtures/boundary_single_observation_upward_impossible.json` fe50838bebd9c409c4f07095f01948aa5eb63f30820e611db131f4a417c8da59
+- `fixtures/boundary_unknown_estimator_over_no_admissible.json` a8d74acf805e9e902219968ec9a32bc6ae8cab0b368b539d34ac4ce37cbf7be3
+- `fixtures/causality_shuffled_inputs.json` 468870662fa238b58874c30d8c3a57cb074c1e1c3db36a68f1f84cb8e50db982
+- `fixtures/interaction_lowest_contradicting_skipped_for_admissible.json` adbc2d4c9370c24af4d8942d65a20d2c9bccb0f20c9345c31de955678c69a452
+- `fixtures/negative_contradicting_bias_excluded_other_chosen.json` ce7e0618a44c06d5ec5e9662415ef3a7899546dacb64654a19295ea670646356
+- `fixtures/negative_contradicting_bias_only_no_admissible.json` bdad71f7f5eacd1828902b028ae3d1e2bddffe05e8c528cf548effaaf81cc6ea
+- `fixtures/negative_invalid_duplicate_estimator_id.json` 1d2d92b8e0c09a0d04f5bce8037c932fd105f22a1ef15b81017267ca71ad2974
+- `fixtures/negative_invalid_min_n_zero.json` b996c4bb04403adf647b5fac729371447b05769ca6a99175aeffbbbdaa4487d1
+- `fixtures/negative_unknown_bias_direction.json` 06501f2c6676514a84360b0f3b1c947a9a278869fbc31d242a6bb35bdcff42bd
+- `fixtures/negative_unknown_estimator_rule.json` a6f0a4f49b361facee8a2f17ceaed7e83a6b75dafc39c6e78801596c0a6f1439
+- `fixtures/negative_unknown_leg.json` d5cd708099bf93d38cd292b202fcf487920ae4ee2aac74573b99a3977023eadf
+- `fixtures/positive_outright_upward_max_chosen.json` f8c8e1e9ee2b55d313c906317ef70e5eb9b45de6d77b80ce574b22a86c26fd8b
+- `fixtures/positive_spread_downward_min_chosen.json` 7a992506b8b2a6409cac4f5a3947285611528893db12a8ae71addd02a991f3df
+- `grader.py` bf8bce0a4c9f86e8d2ab341705609e99c8deb0c1ba19f97628ed4c016346caef
+- `mutants/m1.py` de90149f3672ae003f88bf35235cf00d835de7857f7b3eb7adc2fcbc4894be56
+- `mutants/m2.py` ab5c915f5c178ec18d3e329b0ef05afc0444b66b59224088d94506569ae1eedf
+- `mutants/m3.py` e9dedea90fa7b18c6ed4a0bb232cf6329f9ca1e2ebf4d7c1d7f225d8a96a00ba
+- `mutants/m4.py` a47bb76a97acaef81748d3911d2307dab278da7c6c462f71b542ea12aefaa98d
+- `mutants/m5.py` ddf31dd7b151c24d13058d25d6acb264eb2acb6cd1019c51a8eadce3051372b5
+- `mutants/m6.py` 47e76789a3295364252e8de7b4fadd08dfaa024aaaad925572100da94221afd7
+- `mutants/m7.py` 98b8f9fc76d98979155ded0f33eef8e96effec7d3aab2dfd4f589724ff297144
+- `reference.py` 8dc28e051552c0e435c88aa67e0f5190a59c53f1e526e946b85fe7d05daccf75
+- `spec.md` 8e09ebff982442a28a31cf26130b30c5365ccbbec3f0bcbbbeeb4b784f7b3ea0
+- `task.json` 3621fb363e3e7b39eaba26f97b287bab80501b19cb2c8bb88ffdd01f524e3b98
