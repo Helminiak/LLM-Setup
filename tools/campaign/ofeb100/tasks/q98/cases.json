@@ -2190,6 +2190,98 @@
    ],
    "kind": "negative",
    "name": "negative_reported_general_on_zero_sum_volatile_rejected"
+  },
+  {
+   "expected": {
+    "calm_count": 4,
+    "calm_loso_min": 70,
+    "calm_session_count": 3,
+    "calm_sign": 1,
+    "calm_sum_cents": 140,
+    "calm_supported": 1,
+    "measured_scope": "general",
+    "observation_count": 6,
+    "reason": "ok",
+    "report_accepted": 1,
+    "status": "accepted",
+    "total_sign": 1,
+    "total_sum_cents": 590,
+    "volatile_count": 2,
+    "volatile_loso_min": 200,
+    "volatile_session_count": 2,
+    "volatile_sign": 1,
+    "volatile_sum_cents": 450,
+    "volatile_supported": 1
+   },
+   "fixture": "fixtures/boundary_loso_three_sessions_multi_obs.json",
+   "invariants": [
+    "per_regime_aggregates",
+    "loso_min_computation",
+    "threshold_support",
+    "scope_acceptance_precedence"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_three_sessions_multi_obs"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "sample_floor",
+    "report_accepted": 0,
+    "status": "thin",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/negative_thin_volatile_below_event_floor.json",
+   "invariants": [
+    "sample_floors_thin",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "negative_thin_volatile_below_event_floor"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "sample_floor",
+    "report_accepted": 0,
+    "status": "thin",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/negative_thin_volatile_below_session_floor.json",
+   "invariants": [
+    "sample_floors_thin",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "negative_thin_volatile_below_session_floor"
   }
  ]
 }

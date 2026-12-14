@@ -1790,6 +1790,78 @@
     "unsupported_count": 0,
     "overclaim_count": 0
    }
+  },
+  {
+   "name": "negative_unsupported_sign_positive_at_zero",
+   "kind": "negative",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_unsupported_sign_positive_at_zero.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "negative_unsupported_sign_negative_at_zero",
+   "kind": "negative",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_unsupported_sign_negative_at_zero.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 0,
+    "net_sign": 0,
+    "margin_cents": 0,
+    "net_mean_num": 0,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
+  },
+  {
+   "name": "negative_unsupported_at_threshold_below",
+   "kind": "negative",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "claim_audit_binding"
+   ],
+   "fixture": "fixtures/negative_unsupported_at_threshold_below.json",
+   "expected": {
+    "status": "rejected",
+    "reason": "unsupported_claim",
+    "audit_accepted": 0,
+    "observation_count": 2,
+    "fold_count": 2,
+    "net_sum": 100,
+    "net_sign": 1,
+    "margin_cents": -100,
+    "net_mean_num": 50,
+    "net_mean_den": 1,
+    "supported_count": 0,
+    "unsupported_count": 1,
+    "overclaim_count": 0
+   }
   }
  ]
 }

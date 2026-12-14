@@ -1984,6 +1984,105 @@
     "recommended_position": 0
    },
    "boundary": true
+  },
+  {
+   "name": "positive_selected_below_trigger_excluded",
+   "kind": "positive",
+   "invariants": [
+    "rule_exercise_floor",
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/positive_selected_below_trigger_excluded.json",
+   "expected": {
+    "status": "no_trade",
+    "reason": "threshold_not_met",
+    "selected_count": 2,
+    "exercised_count": 1,
+    "long_edge_cents": 60,
+    "short_edge_cents": 0,
+    "edge_cents": 60,
+    "decision_cents": 70,
+    "recommended_position": 3
+   }
+  },
+  {
+   "name": "positive_negative_outcome_in_edge",
+   "kind": "positive",
+   "invariants": [
+    "edge_accounting"
+   ],
+   "fixture": "fixtures/positive_negative_outcome_in_edge.json",
+   "expected": {
+    "status": "trade_long",
+    "reason": "edge_above_threshold",
+    "selected_count": 4,
+    "exercised_count": 4,
+    "long_edge_cents": 70,
+    "short_edge_cents": -20,
+    "edge_cents": 90,
+    "decision_cents": 75,
+    "recommended_position": 2
+   }
+  },
+  {
+   "name": "boundary_orders_in_flight_precedes_contamination",
+   "kind": "boundary",
+   "invariants": [
+    "authoritative_state_gate",
+    "selection_contamination"
+   ],
+   "fixture": "fixtures/boundary_orders_in_flight_precedes_contamination.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "authoritative_state_unknown",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "boundary_orders_in_flight_precedes_selection_floor",
+   "kind": "boundary",
+   "invariants": [
+    "authoritative_state_gate",
+    "selection_floor"
+   ],
+   "fixture": "fixtures/boundary_orders_in_flight_precedes_selection_floor.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "authoritative_state_unknown",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
+  },
+  {
+   "name": "boundary_contamination_precedes_exercise_floor",
+   "kind": "boundary",
+   "invariants": [
+    "selection_contamination",
+    "rule_exercise_floor"
+   ],
+   "fixture": "fixtures/boundary_contamination_precedes_exercise_floor.json",
+   "expected": {
+    "status": "abstain",
+    "reason": "selection_contaminated",
+    "selected_count": 0,
+    "exercised_count": 0,
+    "long_edge_cents": 0,
+    "short_edge_cents": 0,
+    "edge_cents": 0,
+    "decision_cents": 0,
+    "recommended_position": 0
+   }
   }
  ]
 }
