@@ -191,5 +191,27 @@
     "prior_session": 41,
     "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
     "profiles": []
+  },
+  "display_later_event_beats_earlier_receipt": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "developing", "revision": 99, "session": 44, "event_time_ns": 199999999999997, "recv_time_ns": 200000000000000, "value_area_ticks": [-5, 4]},
+      {"kind": "developing", "revision": 1, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 199999999999999, "value_area_ticks": [6, 12]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
+  },
+  "display_key_beats_list_order": {
+    "decision_time_ns": 200000000000000,
+    "current_session": 44,
+    "prior_session": 41,
+    "trade": {"price_ticks": 8, "event_time_ns": 200000000000000, "recv_time_ns": 200000000000000, "session": 44},
+    "profiles": [
+      {"kind": "developing", "revision": 4, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 199999999999999, "value_area_ticks": [7, 11]},
+      {"kind": "developing", "revision": 3, "session": 44, "event_time_ns": 199999999999998, "recv_time_ns": 199999999999999, "value_area_ticks": [15, 20]},
+      {"kind": "completed", "revision": 1, "session": 41, "event_time_ns": 113600000000000, "recv_time_ns": 113600000000000, "value_area_ticks": [0, 10]}
+    ]
   }
 }

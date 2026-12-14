@@ -1,0 +1,50 @@
+{
+  "decision_time_ns": 30,
+  "max_position_contracts": 3,
+  "risk_budget_cents": 100000,
+  "tick_value_cents": 100,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "max_event_age_ns": 100,
+  "snapshots": [
+    {
+      "snapshot_seq": 1,
+      "session_id": "R",
+      "position_contracts": 2,
+      "average_entry_tick_floor": 100,
+      "entry_lots": [
+        {
+          "price_tick": 100,
+          "qty": 2
+        }
+      ],
+      "stop_tick": 95,
+      "realized_cents": 0,
+      "commission_cents": 0,
+      "slippage_cents": 0,
+      "seen_fill_ids": [],
+      "authorized_order_id": "O1",
+      "authorized_target_position_contracts": -1,
+      "authorized_remaining": 3,
+      "inhibited": false,
+      "last_heartbeat_time_ns": -100,
+      "emergency_time_ns": -100000000000000000000
+    }
+  ],
+  "events": [
+    {
+      "seq": 2,
+      "event_time_ns": 2,
+      "recv_time_ns": 2,
+      "decision_time_ns": 2,
+      "session_id": "S",
+      "kind": "execution",
+      "order_id": "O1",
+      "fill_id": "F9",
+      "side": "sell",
+      "price_tick": 100,
+      "qty": 3,
+      "state": "filled"
+    }
+  ]
+}

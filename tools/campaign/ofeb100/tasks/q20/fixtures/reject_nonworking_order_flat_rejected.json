@@ -1,0 +1,26 @@
+{
+  "decision_time_ns": 30,
+  "max_position_contracts": 2,
+  "risk_budget_cents": 100000,
+  "tick_value_cents": 100,
+  "commission_cents_per_contract_side": 0,
+  "slippage_ticks": 0,
+  "max_event_age_ns": 100,
+  "snapshots": [],
+  "events": [
+    {
+      "seq": 1,
+      "event_time_ns": 1,
+      "recv_time_ns": 1,
+      "decision_time_ns": 1,
+      "session_id": "S",
+      "kind": "execution",
+      "order_id": "O1",
+      "fill_id": "F1",
+      "side": "buy",
+      "price_tick": 100,
+      "qty": 1,
+      "state": "rejected"
+    }
+  ]
+}

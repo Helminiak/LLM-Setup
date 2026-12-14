@@ -72,14 +72,17 @@ guessed constant.
 
 ## Risk invariants
 
-The cases exercise: unauthorized size cannot increase, risk budget cannot be exceeded, execution replay
-cannot duplicate, a position cannot reverse without flattening, partial fills reconcile exactly, position
-and target limits are deterministic, stale or unknown evidence fails safe, and emergency inhibition cannot
-be bypassed. Emergency inhibition takes precedence over signal-limit and reversal checks. Each emergency
-stop reapplies inhibition and retains the maximum emergency timestamp for the heartbeat check.
-Check both sides of the position limit on signals, fills and snapshot recovery. Check the risk budget
-after recovery, fills and stop updates, and before accepting a signal's proposed stop. Active-position
-risk is the sum of lot stop risk plus projected commission and slippage for the remaining position.
+The cases exercise: unauthorized size cannot increase, the risk budget is enforced on an active position,
+execution replay cannot duplicate, a position cannot reverse without flattening, partial fills reconcile
+exactly, position and target limits are deterministic, stale or unknown evidence fails safe, and emergency
+inhibition cannot be bypassed. Emergency inhibition takes precedence over signal-limit and reversal checks.
+Each emergency stop reapplies inhibition and retains the maximum emergency timestamp for the heartbeat
+check. Check both sides of the position limit on signals, fills and snapshot recovery. Check the risk
+budget after recovery, fills and stop updates, and on a signal's proposed stop when a position is already
+open. A signal while flat is not risk-tested because no position exists: it authorizes any in-limit size
+and stop, and a breach is reported only after a fill books the position (the fill is retained in ledger
+state before the risk check). Active-position risk is the sum of lot stop risk plus projected commission
+and slippage for the remaining position.
 
 ## Coverage
 
@@ -93,12 +96,12 @@ Coverage map (positive / negative / boundary / interaction):
 
 | invariant | cases |
 |---|---|
-| no_unauthorized_size_increase | authorized_size_positive / working_order_cannot_be_replaced / second_fill_exceeds_remaining / old_cancel_prevents_late_fill |
-| no_risk_budget_violation | risk_budget_positive / short_stop_risk_exceeds_budget / risk_budget_exact_boundary / risk_checks_continue_after_resume |
+| no_unauthorized_size_increase | authorized_size_positive / working_order_cannot_be_replaced / second_fill_exceeds_remaining / old_cancel_prevents_late_fill / cancel_nonworking_order_rejected / reject_nonworking_order_flat_rejected / stop_update_while_flat_rejected |
+| no_risk_budget_violation | risk_budget_positive / short_stop_risk_exceeds_budget / risk_budget_exact_boundary / risk_checks_continue_after_resume / flat_signal_breach_detected_only_after_fill |
 | no_duplicate_execution | partial_execution_reconciliation / nonconsecutive_fill_replay_rejected / duplicate_fill_exact_boundary / snapshot_fill_ids_block_replay |
-| no_unintended_reversal | exit_and_slippage_are_charged_once / short_must_flatten_before_long / flatten_exact_boundary / emergency_precedes_in_range_reversal |
+| no_unintended_reversal | exit_and_slippage_are_charged_once / short_must_flatten_before_long / flatten_exact_boundary / emergency_precedes_in_range_reversal / fill_crosses_zero_rejected / reversal_emergency_interaction |
 | partial_fill_correctness | short_partial_exit_preserves_fifo_and_costs / partial_fill_negative / partial_fill_exact_boundary / cancellation_race_blocks_late_fill |
-| position_reconciliation | partial_execution_reconciliation / position_reconciliation_gap_negative / older_snapshot_cannot_bridge_gap / midstream_snapshot_replaces_position_and_money |
+| position_reconciliation | partial_execution_reconciliation / position_reconciliation_gap_negative / older_snapshot_cannot_bridge_gap / midstream_snapshot_replaces_position_and_money / recovery_invalid_lot_price / recovery_invalid_lot_qty |
 | deterministic_limits | position_limit_positive / short_target_beyond_limit / short_fill_hits_exact_position_limit_boundary / recovered_fill_cannot_cross_position_limit |
 | failsafe_on_stale_or_unknown | old_fill_is_applied / unknown_state_for_nonworking_order_abstains / later_stale_signal_cannot_authorize / stale_signal_keeps_authorized_fill_and_emergency |
 | emergency_inhibition | heartbeat_controls_recovery / emergency_inhibits_fill / resume_exact_emergency_boundary / old_second_emergency_after_recovery_and_resume |

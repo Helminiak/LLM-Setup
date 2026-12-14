@@ -495,7 +495,7 @@
       "invariants": [
         "no_duplicate_execution"
       ],
-      "fixture": "fixtures/duplicate.json",
+      "fixture": "fixtures/duplicate_fill_partial_remaining.json",
       "expected": {
         "status": "abstain",
         "reason": "duplicate_fill"
@@ -687,12 +687,33 @@
         "position_reconciliation",
         "emergency_inhibition"
       ],
-      "fixture": "fixtures/recovery_emergency.json",
+      "fixture": "fixtures/short_reconnect_emergency_resume.json",
       "expected": {
-        "status": "abstain",
-        "reason": "emergency_inhibition"
+        "status": "recovered",
+        "reason": "complete",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "session_count": 1,
+        "disposition": "active",
+        "position_state": "active",
+        "position_contracts": -2,
+        "target_position_contracts": -2,
+        "authorized_order_id": null,
+        "authorized_remaining": 0,
+        "stop_tick": 105,
+        "average_entry_tick_floor": 100,
+        "realized_cents": 0,
+        "net_realized_cents": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "unrealized_gross_cents": 0,
+        "remaining_position_risk_cents": 1000,
+        "fill_count": 0,
+        "emergency_inhibited": false
       },
-      "fails": []
+      "fails": [
+        "m2"
+      ]
     },
     {
       "name": "authorized_size_positive",
@@ -810,7 +831,7 @@
         "no_unintended_reversal",
         "emergency_inhibition"
       ],
-      "fixture": "fixtures/emergency_limit.json",
+      "fixture": "fixtures/emergency_precedes_reversal_interaction.json",
       "expected": {
         "status": "abstain",
         "reason": "emergency_inhibition"
@@ -2354,6 +2375,98 @@
       "expected": {
         "status": "abstain",
         "reason": "unrecovered_gap"
+      },
+      "fails": []
+    },
+    {
+      "name": "fill_crosses_zero_rejected",
+      "kind": "boundary",
+      "invariants": [
+        "no_unintended_reversal",
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/fill_crosses_zero_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unintended_reversal"
+      },
+      "fails": []
+    },
+    {
+      "name": "cancel_nonworking_order_rejected",
+      "kind": "negative",
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/cancel_nonworking_order_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "reject_nonworking_order_flat_rejected",
+      "kind": "negative",
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/reject_nonworking_order_flat_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "stop_update_while_flat_rejected",
+      "kind": "negative",
+      "invariants": [
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/stop_update_while_flat_rejected.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unauthorized_size_increase"
+      },
+      "fails": []
+    },
+    {
+      "name": "recovery_invalid_lot_price",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovery_invalid_lot_price.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unrecovered_gap"
+      },
+      "fails": []
+    },
+    {
+      "name": "recovery_invalid_lot_qty",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "fixture": "fixtures/recovery_invalid_lot_qty.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unrecovered_gap"
+      },
+      "fails": []
+    },
+    {
+      "name": "flat_signal_breach_detected_only_after_fill",
+      "kind": "interaction",
+      "invariants": [
+        "no_risk_budget_violation"
+      ],
+      "fixture": "fixtures/flat_signal_breach_reported_after_fill.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "risk_budget_violation"
       },
       "fails": []
     }
