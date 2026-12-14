@@ -6,11 +6,16 @@ def _empty(status):
             "realized_pnl_cents": 0, "fees_cents": 0, "net_realized_cents": 0}
 
 
-def _records_ok(rows):
+def _records_ok(rows, require_positive_price):
     for row in rows:
-        if len(row) != 5:
+        if not isinstance(row, list) or len(row) != 5:
             return False
-        if row[0] <= 0 or row[1] < 0 or row[2] not in ("buy", "sell") or row[3] <= 0 or row[4] <= 0:
+        eid, seq, side, qty, px = row
+        if any(not isinstance(v, int) or isinstance(v, bool) for v in (eid, seq, qty, px)):
+            return False
+        if eid <= 0 or seq < 0 or side not in ("buy", "sell") or qty <= 0:
+            return False
+        if require_positive_price and px <= 0:
             return False
     return True
 
@@ -19,7 +24,8 @@ def _core(packet):
     fee = packet["fee_per_contract_cents"]
     ledger = packet["ledger"]
     incoming = packet["incoming"]
-    if fee < 0 or not _records_ok(ledger) or not _records_ok(incoming):
+    if (fee < 0 or not _records_ok(ledger, packet["leg"] == "outright")
+            or not _records_ok(incoming, packet["leg"] == "outright")):
         return _empty("invalid")
 
     ledger_by_id = {}

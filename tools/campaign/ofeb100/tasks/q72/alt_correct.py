@@ -13,12 +13,16 @@ def _zero(status):
     }
 
 
-def _valid(records):
+def _valid(records, require_positive_price):
     for rec in records:
-        if len(rec) != 5:
+        if not isinstance(rec, list) or len(rec) != 5:
             return False
         eid, seq, side, qty, px = rec
-        if eid <= 0 or seq < 0 or qty <= 0 or px <= 0 or side not in ("buy", "sell"):
+        if any(type(v) is not int for v in (eid, seq, qty, px)):
+            return False
+        if eid <= 0 or seq < 0 or qty <= 0 or side not in ("buy", "sell"):
+            return False
+        if require_positive_price and px <= 0:
             return False
     return True
 
@@ -31,7 +35,9 @@ def process(packet):
     fee = packet["fee_per_contract_cents"]
     ledger = packet["ledger"]
     incoming = packet["incoming"]
-    if fee < 0 or not _valid(ledger) or not _valid(incoming):
+    require_positive_price = packet["leg"] == "outright"
+    if (fee < 0 or not _valid(ledger, require_positive_price)
+            or not _valid(incoming, require_positive_price)):
         return _zero("invalid")
 
     canonical = {}

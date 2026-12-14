@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `alt_correct.py` cc42e6a55e9a17cde94a8f36d9ddf2b8e4c894a020542cdcc7d029072a0268d1
-- `cases.json` 5cf4342aceddf8cec114482ed7998a4ac2b070e6a9a3441a1a5b8be4e94d3b9c
+- `cases.json` 7e42b321fa6f4cefd9d5ad23c664436e7b2a48857e10a77eb54cd738e6996dbe
 - `fixtures/ambiguous_empty_components.json` bf7c7d044a07997a4fd68a87baea267029c7d6fcd953beef95a581382dc807cc
 - `fixtures/boundary_cents_exact.json` 6da042123dd60d2bfbd6e0c10d64cf2cbbbcdc7c242e82d9b821602bec9f52c7
 - `fixtures/boundary_duplicate_same_bucket.json` 258967373ebbd8a83f4ab343049773353c041a0f8fcc5d8240ea482cc69c597e
@@ -22,9 +22,16 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_settlement_one_after_late.json` 72f921d86fc296e9ad2df890fe1ee64d0674a027b6b6d18057cafd3d107f0741
 - `fixtures/boundary_zero_total.json` 07651e256a0f3e76562ea3df2a2d961ca3a98053b925c19f8152b8887f800e23
 - `fixtures/causality_shuffled_components.json` 8624b905165c8ebc59e68ccc6e24c32edfac747460d98c9e9898acd8e57a3793
+- `fixtures/interaction_late_component_over_imbalance.json` 87584c1859e300c7937615331cc7a5758128b9a1bd301fb8d6c9f658315959d5
 - `fixtures/interaction_overlap_over_unknown_bucket.json` 8c91e4fae5a9ed7edcd8fe8488419a1e2d19f26015ab4564592528e21d81abe2
+- `fixtures/interaction_unclassified_over_late_component.json` 9bcf4f58c738344ffd60c894d1bb34affd05fe13f0e2e2c2e7a05ac35b14faf1
+- `fixtures/interaction_unknown_bucket_over_unclassified.json` 2400d2d0f93f938cf2f5cc3a2a9c2584ee2d20edb7af9e2af48a1e72ac5e9d41
+- `fixtures/interaction_unknown_leg_over_overlap.json` 7cb70f98a12fdeb9c60faf9d5d04af2fe1fd0fa4553ef30bc711b7e000c619fe
 - `fixtures/negative_imbalance.json` ee84085683d6f7787d9c18c667d11af81fb8fc19757de89ab10d8efc109e8e73
+- `fixtures/negative_invalid_closed_t.json` b0c54240b8575a2e1bc4dfd375a116f78abb5246d3b6b7715f1678e5ba907c3c
+- `fixtures/negative_invalid_comp_id.json` 00af0c5a68fe3b044773ef43c1bc95c91aa6e21f28196c553660d3fa0d3828fa
 - `fixtures/negative_invalid_precedence.json` aad42a15cc3be4965a05a24b325bb1822a3b5b04a3224bfa3dee256e5caefe5c
+- `fixtures/negative_invalid_t.json` f9663df16368754a3b0c0a3f36fa38040e021c79e8993e00e890f57b9cb86d2c
 - `fixtures/negative_late_component.json` f02a8e5bbe72ad133e5e5d3cf9eb55846abf481a022d0a7e7497056d880be080
 - `fixtures/negative_overlap.json` 340ba59cf094f820afbca0f8b6aa74ae04e6cbaae998a0482ac0d26cc1bb4eb7
 - `fixtures/negative_unclassified.json` bbd926a04faee617b51288f59ac1ae8269944cb2676802de1f6836200dabc0da
@@ -41,5 +48,5 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m6.py` 65057b0facf50c29e0708829e62b94a8614c46998a9319e28d0bdf9f69bbe451
 - `mutants/m7.py` 520b80fc6cf32a23c9525c85773a8a1ce2af13021cf29d90b8530ca92fac70a6
 - `reference.py` 94b276a809c28d4b8adfe6e10cb11b1e809e9a2384169678dfdf7920ce4d1322
-- `spec.md` 085f4321efd12cceb7329df8b59623ba309f15eb1fdb1c1c83d63e6623d29d3e
-- `task.json` f889e829230f33e97917f378a1d766e537c52511a9b8c4bd133d1bdcf5d857e1
+- `spec.md` b1d7b70c433d454abfccb0db277e0943afbef88a93d1e7957515f9fb740d760c
+- `task.json` 6d3d5e4fd80c43a456caa3ff9de060abecc0ae94beb23210f06f109ac7f226a6

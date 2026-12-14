@@ -416,6 +416,135 @@
         "total_cents": 0,
         "attributed": []
       }
+    },
+    {
+      "name": "interaction_unknown_leg_over_overlap",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "double_count_rejection"
+      ],
+      "fixture": "fixtures/interaction_unknown_leg_over_overlap.json",
+      "expected": {
+        "status": "unknown_leg",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "interaction_unknown_bucket_over_unclassified",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_unknown_bucket_over_unclassified.json",
+      "expected": {
+        "status": "unknown_bucket",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "interaction_unclassified_over_late_component",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "settlement_boundary"
+      ],
+      "fixture": "fixtures/interaction_unclassified_over_late_component.json",
+      "expected": {
+        "status": "unclassified",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "interaction_late_component_over_imbalance",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "settlement_boundary"
+      ],
+      "fixture": "fixtures/interaction_late_component_over_imbalance.json",
+      "expected": {
+        "status": "late_component",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_invalid_closed_t",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_closed_t.json",
+      "expected": {
+        "status": "invalid",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_invalid_t",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_t.json",
+      "expected": {
+        "status": "invalid",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
+    },
+    {
+      "name": "negative_invalid_comp_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_comp_id.json",
+      "expected": {
+        "status": "invalid",
+        "commission_ticks": 0,
+        "slippage_ticks": 0,
+        "residual_ticks": 0,
+        "commission_cents": 0,
+        "slippage_cents": 0,
+        "total_cents": 0,
+        "attributed": []
+      }
     }
   ]
 }
