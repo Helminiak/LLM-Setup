@@ -6,7 +6,7 @@
       "name": "ask_exact_thresholds",
       "kind": "positive",
       "rule": "[OWNER] Count target executions once, cap refills at unmatched execution and use post-hit quotes.",
-      "input": "fixtures/ask_exact_thresholds.json",
+      "fixture": "fixtures/ask_exact_thresholds.json",
       "expected": {
         "label": "ABSORPTION",
         "reason": "thresholds_met",
@@ -29,7 +29,7 @@
       "name": "bid_signed_one_tick_excursion",
       "kind": "positive",
       "rule": "[OWNER] Reverse the quote response for sell aggression and preserve exact ticks beyond binary64.",
-      "input": "fixtures/bid_signed_one_tick_excursion.json",
+      "fixture": "fixtures/bid_signed_one_tick_excursion.json",
       "expected": {
         "label": "ABSORPTION",
         "reason": "thresholds_met",
@@ -52,7 +52,7 @@
       "name": "pre_hit_size_is_not_refill",
       "kind": "negative",
       "rule": "[OWNER] Displayed size added before the first hit can contribute to resting size but does not replenish the hit.",
-      "input": "fixtures/pre_hit_size_is_not_refill.json",
+      "fixture": "fixtures/pre_hit_size_is_not_refill.json",
       "expected": {
         "label": "NO_ABSORPTION",
         "reason": "low_replenished_qty",
@@ -75,7 +75,7 @@
       "name": "unknown_at_level",
       "kind": "ambiguous",
       "rule": "[OWNER] A positive trade of unresolved direction remains ambiguous even with otherwise sufficient evidence.",
-      "input": "fixtures/unknown_at_level.json",
+      "fixture": "fixtures/unknown_at_level.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "unknown_aggressor",
@@ -92,7 +92,7 @@
       "name": "known_after_unknown_bust",
       "kind": "positive",
       "rule": "[OWNER] A zero replacement removes the unknown trade from the evidence.",
-      "input": "fixtures/known_after_unknown_bust.json",
+      "fixture": "fixtures/known_after_unknown_bust.json",
       "expected": {
         "label": "ABSORPTION",
         "reason": "thresholds_met",
@@ -115,7 +115,7 @@
       "name": "retransmission_after_decision",
       "kind": "causality",
       "rule": "[OWNER] A seal detects the sequence hole, and the late add cannot support the earlier decision.",
-      "input": "fixtures/retransmission_after_decision.json",
+      "fixture": "fixtures/retransmission_after_decision.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "sequence_gap",
@@ -132,7 +132,7 @@
       "name": "retransmission_at_decision",
       "kind": "positive",
       "rule": "[OWNER] The exact-cutoff arrival fills the hole and makes the window evaluable.",
-      "input": "fixtures/retransmission_at_decision.json",
+      "fixture": "fixtures/retransmission_at_decision.json",
       "expected": {
         "label": "ABSORPTION",
         "reason": "thresholds_met",
@@ -155,7 +155,7 @@
       "name": "correction_not_known_at_decision",
       "kind": "causality",
       "rule": "[OWNER] The seal makes the missing correction visible, but we do not use its future payload.",
-      "input": "fixtures/correction_not_known_at_decision.json",
+      "fixture": "fixtures/correction_not_known_at_decision.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "sequence_gap",
@@ -172,7 +172,7 @@
       "name": "correction_revises_original",
       "kind": "negative",
       "rule": "[OWNER] The last in-window correction sets original execution size, which caps the linked refill.",
-      "input": "fixtures/correction_revises_original.json",
+      "fixture": "fixtures/correction_revises_original.json",
       "expected": {
         "label": "NO_ABSORPTION",
         "reason": "low_aggressive_qty",
@@ -195,7 +195,7 @@
       "name": "late_seal",
       "kind": "negative",
       "rule": "[OWNER] The window may not be certified until the seal is received.",
-      "input": "fixtures/late_seal.json",
+      "fixture": "fixtures/late_seal.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "unsealed_window",
@@ -212,7 +212,7 @@
       "name": "excursion_before_retreat",
       "kind": "negative",
       "rule": "[OWNER] A favorable final quote does not erase a prior post-hit adverse excursion.",
-      "input": "fixtures/excursion_before_retreat.json",
+      "fixture": "fixtures/excursion_before_retreat.json",
       "expected": {
         "label": "NO_ABSORPTION",
         "reason": "adverse_excursion",
@@ -235,7 +235,7 @@
       "name": "insufficient_retreat",
       "kind": "negative",
       "rule": "[OWNER] Restrained excursion alone is insufficient.",
-      "input": "fixtures/insufficient_retreat.json",
+      "fixture": "fixtures/insufficient_retreat.json",
       "expected": {
         "label": "NO_ABSORPTION",
         "reason": "insufficient_retreat",
@@ -258,7 +258,7 @@
       "name": "low_starting_depth",
       "kind": "negative",
       "rule": "[OWNER] A threshold on pre-hit displayed depth is separate from the execution and refill gates.",
-      "input": "fixtures/low_starting_depth.json",
+      "fixture": "fixtures/low_starting_depth.json",
       "expected": {
         "label": "NO_ABSORPTION",
         "reason": "low_resting_qty",
@@ -281,7 +281,7 @@
       "name": "depth_underflow",
       "kind": "ambiguous",
       "rule": "[OWNER] Inconsistent displayed depth requires abstention.",
-      "input": "fixtures/depth_underflow.json",
+      "fixture": "fixtures/depth_underflow.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "depth_underflow",
@@ -298,7 +298,7 @@
       "name": "no_post_hit_best",
       "kind": "ambiguous",
       "rule": "[OWNER] No quote after the hit leaves the response unobserved.",
-      "input": "fixtures/no_post_hit_best.json",
+      "fixture": "fixtures/no_post_hit_best.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "no_post_hit_quote",
@@ -315,7 +315,7 @@
       "name": "no_target_execution",
       "kind": "negative",
       "rule": "[OWNER] Known opposite direction at the price and unknown direction away from it are not target executions.",
-      "input": "fixtures/no_target_execution.json",
+      "fixture": "fixtures/no_target_execution.json",
       "expected": {
         "label": "NO_ABSORPTION",
         "reason": "no_execution",
@@ -338,7 +338,7 @@
       "name": "interior_anchor_cannot_repair_history",
       "kind": "ambiguous",
       "rule": "[OWNER] A later snapshot cannot prove the evidence before its watermark.",
-      "input": "fixtures/interior_anchor_cannot_repair_history.json",
+      "fixture": "fixtures/interior_anchor_cannot_repair_history.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "missing_anchor",
@@ -355,7 +355,7 @@
       "name": "start_again_at_anchor",
       "kind": "positive",
       "rule": "[OWNER] A new window can begin at the recovered anchor.",
-      "input": "fixtures/start_again_at_anchor.json",
+      "fixture": "fixtures/start_again_at_anchor.json",
       "expected": {
         "label": "ABSORPTION",
         "reason": "thresholds_met",
@@ -378,7 +378,7 @@
       "name": "window_crosses_session_boundary",
       "kind": "boundary",
       "rule": "[OWNER] An evidence window cannot combine records across the closure and UTC offset change.",
-      "input": "fixtures/window_crosses_session_boundary.json",
+      "fixture": "fixtures/window_crosses_session_boundary.json",
       "expected": {
         "label": "ABSTAIN",
         "reason": "session_boundary",

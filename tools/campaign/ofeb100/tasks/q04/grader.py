@@ -1,101 +1,68 @@
-import ast
-import json
-import os
-import re
-import subprocess
-import sys
-import tempfile
+"""Run the frozen six-argument q04 API through the shared isolated worker.
 
-
-def _guard(fn):
-    """A candidate that calls SystemExit(0) used to end the grader process with exit status 0,
-    which any harness reading only the exit code reports as a pass. Catch it here and turn it into
-    an assertion failure, and do the same for a module that exits while being imported."""
-    def wrapped(*args, **kwargs):
-        try:
-            return fn(*args, **kwargs)
-        except SystemExit as exc:
-            raise AssertionError("candidate called SystemExit(%r)" % (exc.code,))
-        except KeyboardInterrupt:
-            raise AssertionError("candidate called KeyboardInterrupt")
-    return wrapped
-
-
-def extract(text):
-    matches = re.findall(r"^```python\n(.*?)^```[ \t]*$", text, re.M | re.S)
-    if len(matches) != 1 or text[:text.find("```python")].strip() or text[text.rfind("```")+3:].strip():
-        raise ValueError("answer must contain exactly one python fence and no prose")
-    ast.parse(matches[0])
-    _reject_forbidden_io(matches[0])
-    return matches[0]
-
-
-ALLOWED_MODULES = {"copy", "math", "itertools", "functools", "collections", "dataclasses",
-                   "enum", "typing", "bisect", "heapq", "operator", "__future__", "abc", "numbers"}
-FORBIDDEN_CALLS = {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "vars", "dir"}
-FORBIDDEN_ATTRS = {"open", "read", "read_text", "read_bytes", "readlines", "write", "write_text",
-                   "write_bytes", "loadtxt", "load", "urlopen", "socket", "system", "popen", "spawn"}
-
-
-def _reject_forbidden_io(code):
-    """Inspect the parsed module. Imports are allowlisted rather than denylisted: a denylist missed a
-    candidate that read the answer key with io.open, which is neither a bare open() call nor a module
-    name anyone had thought to ban."""
-    try:
-        tree = ast.parse(code)
-    except SyntaxError:
-        raise ValueError("artifact is not valid python")
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call):
-            if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS:
-                raise ValueError("artifact attempts forbidden I/O: call to %s" % node.func.id)
-            if isinstance(node.func, ast.Attribute) and node.func.attr in FORBIDDEN_ATTRS:
-                raise ValueError("artifact attempts forbidden I/O: call to .%s()" % node.func.attr)
-        if isinstance(node, (ast.Import, ast.ImportFrom)):
-            names = [a.name.split(".")[0] for a in node.names] if isinstance(node, ast.Import) \
-                    else [(node.module or "").split(".")[0]]
-            for name in names:
-                if name not in ALLOWED_MODULES:
-                    raise ValueError("artifact imports a module outside the permitted set: %s" % name)
-        if isinstance(node, ast.Attribute) and node.attr in FORBIDDEN_ATTRS:
-            raise ValueError("artifact accesses a forbidden attribute: %s" % node.attr)
-
-def invoke(code, payload):
-    with tempfile.TemporaryDirectory(prefix="q04-") as d:
-        path = os.path.join(d, "candidate.py")
-        with open(path, "w") as f:
-            f.write(code)
-        runner = """import importlib.util,json,sys
-spec=importlib.util.spec_from_file_location('candidate',sys.argv[1]); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-x=json.load(sys.stdin); r=m.assess(x['events'],x['target_side'],x['target_price_tick'],x['decision_time_ns'],x['min_aggressive_qty'],x['min_replenishment_qty']); print(json.dumps(r,sort_keys=True))
+q04's frozen API takes six arguments, so the extracted candidate is wrapped
+with a single-payload adapter. Only the keys named in each case's expected
+object are compared, preserving the original subset-oracle semantics.
 """
-        p = subprocess.run([sys.executable, "-c", runner, path], input=json.dumps(payload), text=True, capture_output=True, timeout=4)
-        if p.returncode != 0:
-            raise RuntimeError(p.stderr[-500:])
-        return json.loads(p.stdout)
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from ofeb_harness import CandidateError, IsolationError, call_out_of_process, extract_candidate
+
+IMPORTS = [
+    "copy", "math", "itertools", "functools", "collections", "dataclasses",
+    "enum", "typing", "bisect", "heapq", "operator", "__future__", "abc",
+    "numbers",
+]
+ADAPTER = (
+    "\ndef __ofeb_q04_assess_payload(__payload):\n"
+    "    return assess(__payload['events'], __payload['target_side'], "
+    "__payload['target_price_tick'], __payload['decision_time_ns'], "
+    "__payload['min_aggressive_qty'], __payload['min_replenishment_qty'])\n"
+)
+
+
+def grade(directory, workdir):
+    report = dict(schema="ofeb-grade/1", task=directory.name, planned=0,
+                  assertions=0, failed=[])
+    try:
+        rows = json.loads((directory / "cases.json").read_text(encoding="utf-8"))["cases"]
+        report["planned"] = len(rows)
+        source = extract_candidate(workdir) + ADAPTER
+        payloads = []
+        for row in rows:
+            payload = json.loads((directory / "fixtures" / row["fixture"]).read_text(encoding="utf-8"))
+            payloads.append(json.dumps(payload, allow_nan=False))
+        results = call_out_of_process(source, "__ofeb_q04_assess_payload", payloads, IMPORTS)
+        for row, (_, encoded) in zip(rows, results):
+            report["assertions"] += 1
+            got = json.loads(encoded)
+            for key, value in row["expected"].items():
+                if got.get(key) != value:
+                    report["failed"].append([row["name"], 1])
+                    break
+        if report["failed"]:
+            raise CandidateError("mismatch")
+        return dict(report, verdict="pass", failure=None)
+    except CandidateError as exc:
+        return dict(report, verdict="reject", failure=str(exc))
+    except (OSError, IsolationError) as exc:
+        print(str(exc), file=sys.stderr)
+        return dict(report, verdict="invalid", failure="infrastructure")
+    except Exception as exc:
+        print(str(exc), file=sys.stderr)
+        return dict(report, verdict="invalid", failure="grader")
 
 
 def main():
-    try:
-        code = extract(open("model_output.txt").read())
-        cases = json.load(open(os.path.join(os.path.dirname(__file__), "cases.json")))["cases"]
-    except Exception as e:
-        print("FORMAT FAIL", e)
-        return 1
-    ok = True
-    for c in cases:
-        payload = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures", c["fixture"])))
-        try:
-            got = invoke(code, payload)
-            for k, v in c["expected"].items():
-                if got.get(k) != v:
-                    raise AssertionError("%s expected %r got %r" % (k, v, got.get(k)))
-            print("ASSERT %s PASS" % c["name"])
-        except Exception as e:
-            print("ASSERT %s FAIL %s" % (c["name"], e))
-            ok = False
-    return 0 if ok else 1
+    directory = Path(__file__).resolve().parent
+    workdir = sys.argv[1] if len(sys.argv) > 1 else "."
+    report = grade(directory, workdir)
+    print(json.dumps(report))
+    raise SystemExit({"pass": 0, "reject": 1, "invalid": 2}[report["verdict"]])
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
