@@ -2,14 +2,21 @@
 
 ## Provenance
 
-[OWNER] Q65 register entry (CUSTOM, Stage 4 risk controls). Reuse E02
-(evidence/flow_engine.py, feed and point-in-time design) for causal processing,
-here by receipt time. Reuse E03 (evidence/label_outcomes.py, COST) for the
-one-tick round trip. E01 (evidence/FLOW42-MATRIX.md, Auction Engine) is
-background on signal coverage only. E10 in the register motivates reconnect
-testing only. None supplies release credentials or policy. This exercise adds
-a synthetic incident counter, release checks and reconciliation gate under
-ACCEPTANCE-STANDARD A3–A5.
+[OWNER] No evidence-register Q-row exists for Q65: the register's assignment
+table (EVIDENCE-REGISTER.md section 2) has rows for Q01–Q20 only, and no row is
+invented for Q65; reuse and gap are stated inline here. Reuse E02
+(`flow_engine.py`, feed and point-in-time design) for causal processing, here
+by receipt time; no engine field or capture format is asserted. Reuse E03
+(`label_outcomes.py`, COST) for the one-tick round-trip cost discipline only;
+E03 works in float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and has no
+integer-cent accounting, so integer-cent arithmetic and the 1250-cent tick
+value are `[OWNER]`/`[EXCHANGE]` campaign rules, not an E03 capability. E01
+(`FLOW42-MATRIX.md`, Auction Engine) is background on signal coverage only;
+E05 (`THEORY_OF_OPERATION.md`) is background context only; E10 in the register
+motivates reconnect testing only. None of these artifacts supplies release
+credentials, authority policy or kill-switch semantics — that is the gap. This
+exercise adds a synthetic incident counter, release checks and reconciliation
+gate under ACCEPTANCE-STANDARD A3–A5.
 
 ## Boundaries
 

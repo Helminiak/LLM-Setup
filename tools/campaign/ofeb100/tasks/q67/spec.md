@@ -2,13 +2,20 @@
 
 ## Provenance
 
-[OWNER] Local register entry Q67 (E02, E03, PARTIAL). Reuse the separation of
-point-in-time signals from later outcomes in evidence/flow_engine.py (emit)
-and the direction-signed move and one-tick round-trip allowance from
-evidence/label_outcomes.py (outcome, COST). E03 models entries and exits.
-Here actual fills replace simulation, so omit its entry slip and barrier rules.
-The new requirement is a same-size counterfactual at two frozen decision
-marks, with explicit abstention when a mark cannot be reconstructed.
+[OWNER] No evidence-register Q-row exists for Q67: the register's assignment
+table (EVIDENCE-REGISTER.md section 2) has rows for Q01–Q20 only, and no row is
+invented for Q67; reuse and gap are stated inline here. Reuse the separation of
+point-in-time signals from later outcomes in E02 (`flow_engine.py`, emit) and
+the direction-signed move and one-tick round-trip allowance in E03
+(`label_outcomes.py`, outcome, COST) as discipline only. E03 models entries and
+exits in float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and has no
+integer-cent accounting or calendar-spread handling; here actual fills replace
+simulation, so omit its entry slip and barrier rules, and integer-cent
+arithmetic plus the 1250-cent tick value are `[OWNER]`/`[EXCHANGE]` campaign
+rules, never an E03 capability. The gap is that no existing artifact attributes
+realised PnL between signal and execution; the new requirement is a same-size
+counterfactual at two frozen decision marks, with explicit abstention when a
+mark cannot be reconstructed.
 
 ## Boundaries
 

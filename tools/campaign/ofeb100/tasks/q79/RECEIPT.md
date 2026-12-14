@@ -12,8 +12,11 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `CITATIONS.json` a42aa04efe4f3b90057709b7efc90098dc4b33c10571c3695e0427b42ce84a63
+- `PROBES.json` a07775bc9cccb830768afd0c2bae36047a089545fd01abcbddb00bf107e4600e
+- `PROBES.md` 8d4cd5144de52d19f52d0f6f003748339176715ab3e587c783d25b2d6e6cce7d
 - `alt_correct.py` 722c5042f523f40c38c37180cb152fbcf6305d929d239005ce4d85823ff04ce8
-- `cases.json` a14d1f5a70952926e8d875e1f6c84cc5780d3a245f5e9edc37ecb15e5b21a3df
+- `cases.json` 082b702464051236b1116ed137a727ed42c3a04aef146cdebf6bab757e24c27f
 - `fixtures/ambiguous_silent_explanation_survives.json` c106c4674f6264ca5d40dbe3f0eaf762c6104bdbdfa712f21a608333db826202
 - `fixtures/ambiguous_two_equal_explanations.json` 96a799569b5e4f220fba19c217f7841bddcab5439674329dda5350feb2e53bc2
 - `fixtures/boundary_invalid_over_unknown_leg.json` 04cfcac295e25f824016aa04f74db256a902444a8153befc33cdd3fb15f38257
@@ -23,6 +26,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_shuffled_input_order_same_result.json` 7159c546d4141526cadca46fb7001d62f4c3375d8abfda5903d03cb12c9efa5f
 - `fixtures/boundary_single_explanation_one_match_identified.json` a785717f5961f25aab7ac5bd8601fbc61b05a2208bc2af210ee9fbd5782387d0
 - `fixtures/boundary_single_unfalsified_explanation_unconfirmed.json` 8bc071c283bba010d3c133fc761ea3ef66de02f410461fd89fdb02f36a57a8d6
+- `fixtures/boundary_three_survivors_three_pairs.json` c7097e788f020787de489bf600dd0def5b605e514364af1acbf144d38249ed01
 - `fixtures/boundary_two_survivors_indistinguishable.json` b94898535cf87ba519a8cf8df93eb04613239505674114b776c95a24031d8d52
 - `fixtures/boundary_witness_smallest_feature_shuffled.json` 479fe2392d8be0b9ca09e3f91ce785e612e0a621e1fc0d94c65c52ce0f5db245
 - `fixtures/boundary_zero_observations_two_explanations.json` 60d91c953a65d78c18172322a815ce687b8d02168ddd996a2d44d71b70c97340
@@ -33,7 +37,10 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/negative_invalid_duplicate_explanation_id.json` 5c2b0813a98f71ec77d33bf8edc9b5b0ff30d8893b045dd0c894b8142cd231c9
 - `fixtures/negative_invalid_duplicate_observation_feature.json` 5450e877a6803286d384ffac72324cfd36ca74901faa819b0f005447a05cdbcf
 - `fixtures/negative_invalid_duplicate_prediction_feature.json` 66786a3e8ca6cc3418aab2398040e04bc562a6da70ff7ba90fb3ea98c53ede12
+- `fixtures/negative_invalid_explanation_id_nonpositive.json` 1b619255d51afb611ea17a7527bc369963ded906cdef484ec59568e0af941125
 - `fixtures/negative_invalid_no_explanations.json` 7c0ec1a3da7a7deaf8bc31ed027de654ef1008e9b991ba090aee46d2718a0a45
+- `fixtures/negative_invalid_observation_feature_nonpositive.json` 261d880844201476b8e995be5c2c92a02382002165d57c1d1faa3c9318a0896f
+- `fixtures/negative_invalid_observation_time_negative.json` 2648a855308855f59617b11443b1746a7421e1920ef01b992fd5ec47c08b1962
 - `fixtures/negative_invalid_prediction_feature_nonpositive.json` f6ab704927fb5221cc172b408d7dddfba3b1609c356538bb85321973ad0f6702
 - `fixtures/negative_unknown_leg.json` 34536f995630f1f31b51d2d717a566a58de89bf15464899c89a811a2e158129d
 - `fixtures/positive_identified_outright_flow.json` 1255a6226b1baee9fdba6019569fcf74cc374fc4b23bc5a89d2e3ebd83840432
@@ -41,6 +48,9 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/positive_two_explanations_one_excluded.json` 58203758cf311feb5e17213f74ea5433b33bd460ee191cbac2634a9bca676cf1
 - `grader.py` 3ebcbfaa9030c423c65f6a4687e27deeac18ca2dfd55a0b6f0de7e686b0ef26f
 - `mutants/m1.py` 272591c82032c436f4025ea71c23eabdeac52ac4d8c2c390d56aa31f393a0af9
+- `mutants/m10.py` 048baa1bc34c5f1178e099448fc79fed9c5af11b58c37bc354b84484fbf13b6b
+- `mutants/m11.py` e5a496cdff04a3fd80acbf2d56140904cb8774ef0191e0c92ce2199e90f1ac53
+- `mutants/m12.py` 36fc355302aa45426427104be85e250143deec2ed9052baf18f86f699cd29040
 - `mutants/m2.py` d976570478f322ad40b1515040e8abf58a987780406cf793427cf820a973cd3f
 - `mutants/m3.py` 52539154d900f5de9c2f37894f3e7dce0f7cbb9f5544e1aa7b736e9312a91cda
 - `mutants/m4.py` c4671a6d252d71e8f2da33d4bb6fdb663b5f60eac2427be8269c0e7b1d153789
@@ -48,6 +58,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m6.py` 9c893a2a84cf20817c8b7eda7117fb9ddeb1c49fcc9d9049dea4469e19136609
 - `mutants/m7.py` 33973950aa56d36a0a745bb898de35b733da4a2454de57d5c4e7f079bc4ef10a
 - `mutants/m8.py` 5a1d2c16877051ce20af0ae0e2a8f279e2cd30220d7b339921215e4f3306c93c
+- `mutants/m9.py` ea1b902c48fde242ade64b229601d472180a217ad262bba6010d2d6b694477fa
 - `reference.py` 5c016a8dd24a00821b6d6733f21d060a4a04f602ac260fea0d2ec5468f5357e9
-- `spec.md` b5d74a9c35939f54d2b77316b455b3aa02da90c03df967b5c73db4439cfbba71
+- `spec.md` 70296380ed0e5e96d13fafe22fa0f026e0c0ebc05a1616ddd22a98c6f183968e
 - `task.json` 9b5517b963269273d0412ce8d27507f4a2450ca6240275ec33977a13dedd8fd0

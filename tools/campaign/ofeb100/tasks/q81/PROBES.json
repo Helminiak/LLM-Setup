@@ -1,0 +1,30 @@
+[
+ {
+  "defect": "The zero-tick constant fixture returns invalid before testing 5 versus 0 cents",
+  "mutant": "m22_zero_tick_classified_sign_ignored",
+  "signal": "case_mismatch",
+  "before": "0/102",
+  "after": "2/110"
+ },
+ {
+  "defect": "No report has multiple inconsistent tests to check sorting and witness selection",
+  "mutant": "m23_inconsistent_tests_input_order",
+  "signal": "case_mismatch",
+  "before": "0/102",
+  "after": "2/110"
+ },
+ {
+  "defect": "No valid case skips a tested prefix to find a later untested input",
+  "mutant": "m25_untested_only_first_input",
+  "signal": "case_mismatch",
+  "before": "0/102",
+  "after": "2/110"
+ },
+ {
+  "defect": "The inclusive +10000 endpoint is untested",
+  "mutant": "m26_upper_limit_exclusive",
+  "signal": "case_mismatch",
+  "before": "0/102",
+  "after": "4/110"
+ }
+]

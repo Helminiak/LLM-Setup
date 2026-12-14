@@ -2,15 +2,22 @@
 
 ## Provenance
 
-[OWNER] Q73 register entry for t_692fc179, statistical estimation. E03
-(`evidence/label_outcomes.py`, outcome, thin and main) supplies the upstream
-contract for next-second entry, conservative stop-first labels, thinning and
-direction-matched session baselines. E04 (`evidence/aggregate.py`, analyse and
-split gate) supplies the two-level bootstrap, stop-wise diagnostics and screen.
-The executable computes BH within each stop despite its broader header wording.
-Follow the executable. E01 (`FLOW42-MATRIX.md`) and E02 (`flow_engine.py`,
-Rolling) provide context for point-in-time signals only. No detector output
-serves as an oracle. This assignment adds synthetic as-of batches, exact
+[OWNER] No evidence-register Q-row exists for Q73: the register's assignment
+table (EVIDENCE-REGISTER.md section 2) has rows for Q01–Q20 only, and no row is
+invented for Q73; reuse and gap are stated inline here. E03
+(`label_outcomes.py`, outcome, thin and main) supplies the upstream contract
+for next-second entry, conservative stop-first labels, thinning and
+direction-matched session baselines; its recorded nanosecond thinning unit
+mismatch is noted, and because it works in float ticks (`TICK = 0.25`,
+`SLIP = 0.5`, `COST = 1.0`) with no integer-cent accounting, the exact
+integer/fixed-point handling here is `[OWNER]`, never an E03 capability. E04
+(`aggregate.py`, analyse and split gate) supplies the two-level bootstrap,
+stop-wise diagnostics and screen. The executable computes BH within each stop
+despite its broader header wording. Follow the executable. E01
+(`FLOW42-MATRIX.md`) and E02 (`flow_engine.py`, Rolling) provide context for
+point-in-time signals only. No detector output serves as an oracle. The gap is
+that no existing artifact specifies session-clustered confidence intervals
+over synthetic as-of batches; this assignment adds those batches, exact
 fixed-point rounding and paired clustering tests.
 
 ## Boundaries

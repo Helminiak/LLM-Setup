@@ -45,10 +45,10 @@ the highest visible sequence in this suffix is missing, abstain with GAP.
 A RESET starts an empty epoch at any sequence. No trailing sequence is promised.
 
 [OWNER] The only other kinds are TRADE and BUST. A BUST has integer `target` naming
-an earlier TRADE sequence in this epoch. Remove that observation entirely after
-checking continuity. A BUST whose `target` is not a surviving TRADE in this epoch
-is ignored; repeated BUSTs of the same target have no further effect. Remaining
-observations are self-contained. Each TRADE has
+an earlier TRADE sequence. A BUST whose `target` is a surviving TRADE in this
+epoch removes that observation entirely after checking continuity; any other
+BUST, including a repeated BUST of an already removed target, is ignored.
+Remaining observations are self-contained. Each TRADE has
 `side` (passive BID or ASK), `id` (positive integer passive ID or 0 for unknown),
 and positive integers `before` (displayed lots of that order immediately before
 execution), `qty` (lots executed, at most before), and nonnegative integer `after`

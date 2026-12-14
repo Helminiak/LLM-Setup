@@ -12,6 +12,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `CITATIONS.json` dfa20ddf93f18cd20ef572bd90b214808d120f6338ab9a64fc0e5b2e7bed95a7
 - `alt_correct.py` fda82d6a3903b47311f3db9ee7a71bf10fd4be62e6585a724637f5dbdeb5c578
 - `cases.json` 98d61c15e18d07c36fa410ab6fc86ac4136abdc5cfa70a5ef9eef4c29d5406c3
 - `fixtures/both_screens_agree.json` 5a3a51cefc3fd2ee68b82b5898f1f4a658ff01330d11df316598906a974cc641
@@ -45,5 +46,5 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m9_floorless_survivors.py` 34f4c56a297236ffc48ef01f4b545b8cfd60fb68bce9331398fd820c6ceadbfc
 - `probes/probe_survivor_pool_floor.py` 32ded1673f11dd2f945089c6f775eb5face70d4c2bad776a7d55b0d8a32205e8
 - `reference.py` 7c0137e4ddaa4b70d03cb0487c4493a626d399954f3aa5b8c09786a5189084cf
-- `spec.md` 522c8d8b48aeabc856edbf2db08ae6d772de7e8afc9512ead282e595dcd5f716
+- `spec.md` d92ea65a3e6f2850261d0320c84aa569fb9ffc6c111c3814a1953df340dc5f92
 - `task.json` afa1bf32baad167b7206c8e8c1222867410a006f8a12e809c62073f19e01a259

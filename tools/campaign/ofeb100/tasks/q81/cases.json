@@ -340,16 +340,24 @@
    ],
    "fixture": "fixtures/negative_defective_zero_tick_constant.json",
    "expected": {
-    "status": "invalid",
-    "defect": "none",
-    "witness": [],
-    "witness_clause": 0,
-    "observed": 0,
+    "status": "defective",
+    "defect": "other_value",
+    "witness": [
+     0,
+     0,
+     0
+    ],
+    "witness_clause": 1,
+    "observed": 5,
     "expected": 0,
     "inconsistent_tests": [],
     "tests_blessing_defect": 0,
-    "violating_inputs": 0,
-    "untested_min": []
+    "violating_inputs": 4,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
    },
    "boundary": true
   },
@@ -1215,6 +1223,123 @@
     "tests_blessing_defect": 0,
     "violating_inputs": 0,
     "untested_min": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_report_inconsistent_multiple_sorted",
+   "kind": "boundary",
+   "invariants": [
+    "test_report_verification",
+    "exhaustive_domain_counts"
+   ],
+   "fixture": "fixtures/boundary_report_inconsistent_multiple_sorted.json",
+   "expected": {
+    "status": "report_inconsistent",
+    "defect": "none",
+    "witness": [
+     1,
+     1,
+     4
+    ],
+    "witness_clause": 4,
+    "observed": -1000,
+    "expected": -1000,
+    "inconsistent_tests": [
+     2,
+     7,
+     9
+    ],
+    "tests_blessing_defect": 3,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     -8
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_untested_skips_tested_prefix",
+   "kind": "boundary",
+   "invariants": [
+    "witness_minimal_lex",
+    "exhaustive_domain_counts"
+   ],
+   "fixture": "fixtures/boundary_untested_skips_tested_prefix.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     1,
+     0
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_domain_bounds_at_upper_limit",
+   "kind": "boundary",
+   "invariants": [
+    "exhaustive_domain_counts",
+    "malformed_packet_invalid"
+   ],
+   "fixture": "fixtures/boundary_domain_bounds_at_upper_limit.json",
+   "expected": {
+    "status": "conforming",
+    "defect": "none",
+    "witness": [],
+    "witness_clause": 0,
+    "observed": 0,
+    "expected": 0,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 0,
+    "untested_min": [
+     0,
+     0,
+     10000
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_defect_at_upper_limit_inclusive",
+   "kind": "boundary",
+   "invariants": [
+    "exhaustive_domain_counts",
+    "witness_minimal_lex",
+    "defect_classification"
+   ],
+   "fixture": "fixtures/boundary_defect_at_upper_limit_inclusive.json",
+   "expected": {
+    "status": "defective",
+    "defect": "other_value",
+    "witness": [
+     0,
+     0,
+     10000
+    ],
+    "witness_clause": 2,
+    "observed": 12000000,
+    "expected": 12500000,
+    "inconsistent_tests": [],
+    "tests_blessing_defect": 0,
+    "violating_inputs": 4,
+    "untested_min": [
+     0,
+     0,
+     9998
+    ]
    },
    "boundary": true
   }

@@ -3895,6 +3895,118 @@
         "recv_time_ns": 202
       },
       {
+        "kind": "RESET",
+        "seq": 3,
+        "event_time_ns": 103,
+        "recv_time_ns": 203
+      },
+      {
+        "kind": "TRADE",
+        "side": "BID",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 10,
+        "seq": 4,
+        "event_time_ns": 104,
+        "recv_time_ns": 204
+      },
+      {
+        "kind": "TRADE",
+        "side": "BID",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 10,
+        "seq": 5,
+        "event_time_ns": 105,
+        "recv_time_ns": 205
+      },
+      {
+        "kind": "TRADE",
+        "side": "BID",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 10,
+        "seq": 6,
+        "event_time_ns": 106,
+        "recv_time_ns": 206
+      },
+      {
+        "kind": "TRADE",
+        "side": "BID",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 0,
+        "seq": 7,
+        "event_time_ns": 107,
+        "recv_time_ns": 207
+      },
+      {
+        "kind": "TRADE",
+        "side": "ASK",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 10,
+        "seq": 8,
+        "event_time_ns": 108,
+        "recv_time_ns": 208
+      },
+      {
+        "kind": "TRADE",
+        "side": "ASK",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 10,
+        "seq": 9,
+        "event_time_ns": 109,
+        "recv_time_ns": 209
+      },
+      {
+        "kind": "TRADE",
+        "side": "ASK",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 0,
+        "seq": 10,
+        "event_time_ns": 110,
+        "recv_time_ns": 210
+      },
+      {
+        "kind": "BUST",
+        "target": 2,
+        "seq": 11,
+        "event_time_ns": 111,
+        "recv_time_ns": 211
+      }
+    ]
+  },
+  "revoked_peak_qualification": {
+    "decision_time_ns": 300,
+    "events": [
+      {
+        "kind": "RESET",
+        "seq": 1,
+        "event_time_ns": 101,
+        "recv_time_ns": 201
+      },
+      {
+        "kind": "TRADE",
+        "side": "BID",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 10,
+        "seq": 2,
+        "event_time_ns": 102,
+        "recv_time_ns": 202
+      },
+      {
         "kind": "TRADE",
         "side": "BID",
         "id": 1,
@@ -3922,18 +4034,18 @@
         "id": 1,
         "before": 10,
         "qty": 10,
-        "after": 0,
+        "after": 10,
         "seq": 5,
         "event_time_ns": 105,
         "recv_time_ns": 205
       },
       {
         "kind": "TRADE",
-        "side": "ASK",
+        "side": "BID",
         "id": 1,
-        "before": 10,
+        "before": 40,
         "qty": 10,
-        "after": 10,
+        "after": 40,
         "seq": 6,
         "event_time_ns": 106,
         "recv_time_ns": 206
@@ -3955,7 +4067,7 @@
         "id": 1,
         "before": 10,
         "qty": 10,
-        "after": 0,
+        "after": 10,
         "seq": 8,
         "event_time_ns": 108,
         "recv_time_ns": 208
@@ -3966,14 +4078,18 @@
         "id": 1,
         "before": 10,
         "qty": 10,
-        "after": 0,
+        "after": 10,
         "seq": 9,
         "event_time_ns": 109,
         "recv_time_ns": 209
       },
       {
-        "kind": "BUST",
-        "target": 99,
+        "kind": "TRADE",
+        "side": "ASK",
+        "id": 1,
+        "before": 10,
+        "qty": 10,
+        "after": 0,
         "seq": 10,
         "event_time_ns": 110,
         "recv_time_ns": 210

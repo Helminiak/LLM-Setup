@@ -795,6 +795,129 @@
         "move_cents": -6250,
         "position_pnl_cents": -6250
       }
+    },
+    {
+      "name": "boundary_three_survivors_three_pairs",
+      "kind": "boundary",
+      "invariants": [
+        "indistinguishable_not_guess",
+        "deterministic_order"
+      ],
+      "fixture": "fixtures/boundary_three_survivors_three_pairs.json",
+      "expected": {
+        "status": "indistinguishable",
+        "assessments": [
+          [
+            1,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            "consistent",
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            "excluded",
+            1,
+            99,
+            10
+          ]
+        ],
+        "survivors": [
+          1,
+          2,
+          3
+        ],
+        "pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "excluded_count": 1,
+        "admissible_features": 3,
+        "tested_predictions": 4,
+        "move_cents": 3750,
+        "position_pnl_cents": 7500
+      }
+    },
+    {
+      "name": "negative_invalid_explanation_id_nonpositive",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_explanation_id_nonpositive.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_observation_feature_nonpositive",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_observation_feature_nonpositive.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_observation_time_negative",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_observation_time_negative.json",
+      "expected": {
+        "status": "invalid",
+        "assessments": [],
+        "survivors": [],
+        "pairs": [],
+        "excluded_count": 0,
+        "admissible_features": 0,
+        "tested_predictions": 0,
+        "move_cents": 0,
+        "position_pnl_cents": 0
+      }
     }
   ]
 }

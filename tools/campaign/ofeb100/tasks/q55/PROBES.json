@@ -1,0 +1,23 @@
+[
+ {
+  "defect": "Event 20 correction arrives at 4000 ns after observation at 3900 ns",
+  "mutant": "m7_recv_time_overwrites_correction",
+  "signal": "case_mismatch",
+  "before": "0/18",
+  "after": "2/22"
+ },
+ {
+  "defect": "No newer ordinary revision competes with older authority",
+  "mutant": "m8_authority_before_revision",
+  "signal": "case_mismatch",
+  "before": "0/18",
+  "after": "2/22"
+ },
+ {
+  "defect": "All conflicts are single-event, leaving whole-ledger abstention untested",
+  "mutant": "m9_partial_ledger_on_conflict",
+  "signal": "case_mismatch",
+  "before": "0/18",
+  "after": "2/22"
+ }
+]

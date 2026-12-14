@@ -9,13 +9,15 @@ format.
 
 ## Provenance
 
-- This assignment reuses E08 from `EVIDENCE-REGISTER.md` directly: the local capture establishes that trade records
-  can carry execution/order identifiers and that event grouping is a real data-integrity concern `[EMPIRICAL]`.
+- E08 from `EVIDENCE-REGISTER.md` records MBO capture content only: 73 % of TRADE records carry aggressor and
+  passive order IDs, and `execution_start/end` group aggressor orders. It establishes order IDs and grouping
+  markers only; it does not establish out-of-order delivery, duplicate retransmission, revision or authoritative
+  correction, so none of those semantics is attributed to E08 `[EMPIRICAL]`.
 - It uses E10 as a behavioural reference only: the Rithmic bridge evidence covers lifecycle, reconnect and
   reconciliation concerns, but this assignment does not assert that its integer fixture fields are Rithmic wire tags
   `[VENDOR]`.
-- The canonical event-time ordering and revision/authority precedence are added owner requirements, not copied
-  commercial behaviour `[OWNER]`.
+- The exact-duplicate rule, same-`event_id` grouping, canonical event-time ordering and revision/authority precedence
+  are added owner requirements, not copied commercial behaviour `[OWNER]`.
 - No Flow42 detector output is used as mathematical ground truth; the q55 problem is record integrity rather than
   market inference `[OWNER]`.
 

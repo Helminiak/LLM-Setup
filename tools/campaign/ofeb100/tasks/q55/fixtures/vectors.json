@@ -11,8 +11,8 @@
     {"event_id": 10, "exchange_seq": 111, "revision": 1, "authoritative": 1, "side": 1, "qty": 1, "price_ticks": 201, "event_time_ns": 1000, "recv_time_ns": 3000}
   ],
   "correction_before_observation": [
-    {"event_id": 20, "exchange_seq": 220, "revision": 1, "authoritative": 1, "side": 1, "qty": 4, "price_ticks": 300, "event_time_ns": 3000, "recv_time_ns": 4000},
-    {"event_id": 20, "exchange_seq": 219, "revision": 0, "authoritative": 0, "side": 1, "qty": 2, "price_ticks": 300, "event_time_ns": 3000, "recv_time_ns": 3900}
+    {"event_id": 20, "exchange_seq": 220, "revision": 1, "authoritative": 1, "side": 1, "qty": 4, "price_ticks": 300, "event_time_ns": 3000, "recv_time_ns": 3900},
+    {"event_id": 20, "exchange_seq": 219, "revision": 0, "authoritative": 0, "side": 1, "qty": 2, "price_ticks": 300, "event_time_ns": 3000, "recv_time_ns": 4000}
   ],
   "same_revision_authority_wins": [
     {"event_id": 30, "exchange_seq": 300, "revision": 2, "authoritative": 0, "side": 1, "qty": 2, "price_ticks": 400, "event_time_ns": 4000, "recv_time_ns": 5000},
@@ -42,5 +42,15 @@
   "same_rank_conflict": [
     {"event_id": 80, "exchange_seq": 801, "revision": 4, "authoritative": 1, "side": 1, "qty": 2, "price_ticks": 800, "event_time_ns": 10000, "recv_time_ns": 10001},
     {"event_id": 80, "exchange_seq": 802, "revision": 4, "authoritative": 1, "side": 1, "qty": 3, "price_ticks": 800, "event_time_ns": 10000, "recv_time_ns": 10002}
+  ],
+  "revision_beats_authority": [
+    {"event_id": 90, "exchange_seq": 900, "revision": 1, "authoritative": 1, "side": 1, "qty": 5, "price_ticks": 600, "event_time_ns": 6000, "recv_time_ns": 6100},
+    {"event_id": 90, "exchange_seq": 901, "revision": 2, "authoritative": 0, "side": -1, "qty": 2, "price_ticks": 610, "event_time_ns": 6000, "recv_time_ns": 6200}
+  ],
+  "conflict_abstains_whole_ledger": [
+    {"event_id": 95, "exchange_seq": 950, "revision": 1, "authoritative": 1, "side": 1, "qty": 2, "price_ticks": 700, "event_time_ns": 1000, "recv_time_ns": 1100},
+    {"event_id": 96, "exchange_seq": 960, "revision": 0, "authoritative": 0, "side": 1, "qty": 1, "price_ticks": 701, "event_time_ns": 2000, "recv_time_ns": 2100},
+    {"event_id": 96, "exchange_seq": 961, "revision": 0, "authoritative": 0, "side": -1, "qty": 1, "price_ticks": 701, "event_time_ns": 2000, "recv_time_ns": 2200},
+    {"event_id": 95, "exchange_seq": 950, "revision": 1, "authoritative": 1, "side": 1, "qty": 2, "price_ticks": 700, "event_time_ns": 1000, "recv_time_ns": 1100}
   ]
 }

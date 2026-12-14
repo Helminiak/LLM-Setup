@@ -2,7 +2,7 @@
 
 ## Provenance
 
-[OWNER] Q69 local register entry (partial). E02 (flow_engine.py, prior and on_hi) supplies the point-in-time design precedent. E03 (label_outcomes.py, thin and the direction-matched session baseline) is a downstream reference only. Reuse E04 (aggregate.py, split guard) directly as a requirement to freeze before validation access. This adds a synthetic universe audit upstream of labelling. None of these artifacts specifies historical instrument membership.
+[OWNER] No evidence-register Q-row exists for Q69: the register's assignment table (EVIDENCE-REGISTER.md section 2) has rows for Q01–Q20 only, and no row is invented for Q69; reuse and gap are stated inline here. E02 (`flow_engine.py`, prior and on_hi) supplies the point-in-time design precedent; no engine field or capture is asserted. E03 (`label_outcomes.py`, thin and the direction-matched session baseline) is a downstream reference only and is not cited for integer-cent arithmetic or calendar-spread handling, which it does not implement (float ticks `TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`). Reuse E04 (`aggregate.py`, predeclared F4 screen and split guard) directly as the requirement to freeze before validation access. None of these artifacts specifies historical instrument membership or survivor selection — that is the gap this synthetic universe audit adds upstream of labelling.
 
 [OWNER] E04 still requires the leave-one-session-out minimum at every stop, session-block bootstrap intervals and Benjamini–Hochberg reporting. This audit neither performs nor replaces that screen. E01 (FLOW42-MATRIX.md) provides context only. No commercial behaviour is scored.
 
