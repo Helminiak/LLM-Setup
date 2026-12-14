@@ -838,6 +838,23 @@
    ],
    "next_action": "close batch 6, keep the rework queue (q41 q06 q13 q15 q02 q04 q27 q28 q33 q34 q21) flowing two at a time, dispatch batch 7 (q85 q86 q87 q88), and let the acceptance lanes drain the 44-card review backlog",
    "untouched": "both production lanes and the observation, guards, model files, gateway, GPU leases, all HOLDs"
+  },
+  {
+   "at": "2026-12-14T11:10:17-0500",
+   "scope_revision": "7667150812",
+   "board": {
+    "blocked": 13,
+    "done": 22,
+    "review": 57,
+    "running": 1,
+    "todo": 25
+   },
+   "accepted_q": 18,
+   "authored_validated": "q42 q44 q46 q48 q50 q52 q54 q56 q58 q60 q62 q64 q66 q68 q70 q72 q74 q76 q78 q79 q80 q81 q82 q84 (24 new tasks authored and mechanically validated, all in review)",
+   "corrected": "q01 q05 q06 q13 q15 q17 q18 q19 q20 q24 q41 q66 q68 q70 q72 (defects closed, back in review); q12 accepted through the full cycle",
+   "throughput_fix": "the Codex acceptance lane was sandboxed read-only and could not write its verdict file, so every Codex audit ended outcome=unclear after printing a complete verdict. The reap path now recovers the verdict from the reviewer's log. That should roughly double acceptance throughput.",
+   "next_action": "batch 7 (q85 q86 q87 q88) in flight; rework q33 and q02 in flight; remaining rework q04 q27 q28 q34 q21; then batches 8-9 (q89-q100)",
+   "untouched": "production lanes and observation, guards, model files, gateway, GPU leases, HOLDs"
   }
  ],
  "scope_revision": "7667150812",
