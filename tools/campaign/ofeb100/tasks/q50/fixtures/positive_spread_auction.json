@@ -1,0 +1,37 @@
+{
+ "instrument": "calendar_spread",
+ "reference_ticks": 1000,
+ "band_cents": 600,
+ "events": [
+  [
+   1,
+   7,
+   "open"
+  ],
+  [
+   2,
+   8,
+   "halt",
+   "news"
+  ],
+  [
+   3,
+   9,
+   "obs",
+   1003
+  ],
+  [
+   4,
+   10,
+   "reopen",
+   1002,
+   7
+  ],
+  [
+   5,
+   11,
+   "obs",
+   1001
+  ]
+ ]
+}

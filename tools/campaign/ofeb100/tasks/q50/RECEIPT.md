@@ -1,0 +1,55 @@
+# RECEIPT — q50
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['es_tick_economics', 'halt_persistence', 'unknown_state_abstention', 'sequence_gap_recovery', 'reopen_acceptance_band', 'causal_time_order']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` e1813e5a89804fc26fbf5802abcca2ef19e9288d41f1f5f45e9a440953648c19
+- `cases.json` 5bc5775f0a2f0cefd4474cc1585cf580f6f988c17c593e85ac9991679847c5f5
+- `fixtures/ambiguous_notice_then_open.json` e8a1034729f4814b777a3636387d6b9ca2a84e9cdfffac8869cb8c7daad87fb0
+- `fixtures/ambiguous_obs_only.json` 0e53cce0cd1b8cddbf9c6f8456d0685dc37ea452223e33edbbe0c8c579491f9a
+- `fixtures/ambiguous_sync_invalid_status.json` dfb029cb680a3b16fbca1546198271d2f7d7cf80f7cab575fc74d53ca58a196d
+- `fixtures/ambiguous_unknown_after_reopen_recorded.json` 9f16b355d614a59a2d0bc293ae32e5f9dab1848559496d7ccacd5468f7fca561
+- `fixtures/boundary_auction_price_zero.json` 14cf8f019e0278e1288cbce730bc972cdb85dfe97ce88a05d6aeb3973599ca54
+- `fixtures/boundary_auction_volume_zero.json` 1e52729f0c2f6915a22687fd3ec2916fe19123eb3ef582bb089a2c6fb34c1f20
+- `fixtures/boundary_band_equal_spread.json` 751241c10f9ef1f2c9dad426a4e9a05f54555689b1f67f8ba6ba152f47497298
+- `fixtures/boundary_band_one_cent_over.json` bad84adf3302598342f390c0f4a30a13b64236ee4f4a61e348dfd3e69d2d9f1a
+- `fixtures/boundary_empty_events.json` 3ae4f4ff6ec2130e1f3e968b11d90ce62aa44804453275610c4efccf96f6c718
+- `fixtures/boundary_halt_survives_fresher_obs.json` 6092857bf80dade9e7cd4379927882fe5fb16297c6b6a3493cb9e3e3639d63d2
+- `fixtures/boundary_invalid_precedence.json` dace8e66a6e723f70b2dc6dce64a737d66d0d7191631c961744209be77080220
+- `fixtures/boundary_max_move_spread.json` 559957b43bda90cf4050acccd659129d8c0f35fa5271aa85cc4a747bf3c17f87
+- `fixtures/boundary_obs_in_halt_no_effect.json` cc900401125fd2802e84931e048ed5181cc4eb63f0b4d78e81103a543919e4f7
+- `fixtures/boundary_seq_exact_contiguous.json` 7a0c29e24b187cf32d7ff2c4a99916ebec633722bd0473b569c627cce3ffafbf
+- `fixtures/causality_shuffled_times.json` fcfc25f55f80b8e8261ac2892901f33e0606d388f21a4f96c14319b54f740f4e
+- `fixtures/interaction_gap_then_halt_applies.json` 8278b33eb2f106e170cdaf289106506a5704fa8a1b68b333120489eca05d552b
+- `fixtures/interaction_gap_then_halt_then_sync.json` 2153cd1e4b93cfa68890d238e6d48cab67b0eb45fef745c3e1efd4ee1be9bfa5
+- `fixtures/interaction_unknown_then_halt_then_open.json` fd74ca700dd4ad9e6d70c527a96c5c4ad628c728c8dfc959ece1a821756c282f
+- `fixtures/negative_auction_out_of_band.json` 6d7ae22fa46bf7e65ad3df7cd15489388b683562d504500a462e25144c5ab3c1
+- `fixtures/negative_gap_blocks_reopen.json` b613dfe5f9598043cf7ac61f4270bbdc72f62f921e56aa30149a22fdaa463d45
+- `fixtures/negative_halt_not_released_by_open.json` ba1cfe4e07c5266393deb209e7d70d3057ce1b55b26e3f57e0052a98b874cbc2
+- `fixtures/negative_invalid_band.json` c3ac46d18d1f999f9c67a369bbc1ae5988e8ac5763b4920eddfd35d13e8d0029
+- `fixtures/negative_unknown_instrument.json` 8784c2aa0782960fabd4a4b2fbe3e41ce7ab9370882592fd6a7d787bd23a8309
+- `fixtures/negative_unknown_notice.json` 65f3f249e5771d0401a644e50c29359496830b84df46e6a93f0d7eafff0a5a61
+- `fixtures/positive_outright_halt_reopen.json` 631c5b4bd8eadaf4cdf77b49263ef61b5390770d8c9c5f87c7d0082985211787
+- `fixtures/positive_spread_auction.json` 1f3e16aee162f0e6700a47265ea8f890ad7f5aef469408ffd0437ac493d5a3b8
+- `grader.py` ba3479b09a7cf646d6910403a7433321adfbf5f119006220815301f8d22d39c7
+- `mutants/m1.py` 4e21abc0bd4757364fcad56bad0bc171bb862c7b99da96093518f27190b277d1
+- `mutants/m2.py` c9a27c511a2bf263040469a8917fb053200be69a06199479393b0992d1973984
+- `mutants/m3.py` 1a262b73eb8da37083379b0e31a5e6af2198b65482113d7ca89c769bac953969
+- `mutants/m4.py` 88348416e71a84d404e3531d2e58f8ba4ce2f51db44f611ca511793a46c4caa7
+- `mutants/m5.py` e0806ee48bd2c86933ce493f1f8275cf06a5620111a7052ff3c6ce8e4ead3152
+- `mutants/m6.py` 91283491829f575dd917537da46e977a4b2ba72251b79eb29dae42491a6647fc
+- `mutants/m7.py` 723057229710c072ecbbd35e537673027a3d99deb54fd04ade6d9f765168e99f
+- `mutants/m8.py` 852a00f52034e4000ff082bc0d703fe3fdcf4d38f8fde909251ad8e3c2f15495
+- `mutants/m9.py` 22dd730481d603fe25d42402b1e1233190b6365640df50f6b31ceabc480254f5
+- `reference.py` 4b89386bb18c9d71bd39301167e01fe7f5d629cd814b946f8b1d2277f5ee7144
+- `spec.md` f304f8023247068577cb8ffad84699c9d2bcceb2a4d02813c774c2c3dd73c83d
+- `task.json` 919e877b8b68b8329d9a28410c7a9fbaa7027a96622215d973a5c17a9471e118

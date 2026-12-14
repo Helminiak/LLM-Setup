@@ -1,0 +1,31 @@
+{
+ "instrument": "outright",
+ "reference_ticks": 5000,
+ "band_cents": 20000,
+ "events": [
+  [
+   1,
+   10,
+   "open"
+  ],
+  [
+   2,
+   11,
+   "halt",
+   "system"
+  ],
+  [
+   3,
+   13,
+   "reopen",
+   5001,
+   40
+  ],
+  [
+   4,
+   14,
+   "obs",
+   5002
+  ]
+ ]
+}

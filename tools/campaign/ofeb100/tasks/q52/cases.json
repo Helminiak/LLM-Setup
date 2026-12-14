@@ -1,0 +1,912 @@
+{
+  "cases": [
+    {
+      "name": "positive_long_partial_fills",
+      "kind": "positive",
+      "invariants": [
+        "es_tick_economics",
+        "execution_accounting",
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/positive_long_partial_fills.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 1,
+        "position": 3,
+        "avg_entry_half_ticks": [
+          30020,
+          3
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 32500,
+        "fees_cents": 375,
+        "equity_cents": 1032125,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m9",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6",
+        "m8",
+        "m10"
+      ]
+    },
+    {
+      "name": "positive_short_spread_leg",
+      "kind": "positive",
+      "invariants": [
+        "es_tick_economics",
+        "execution_accounting",
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/positive_short_spread_leg.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": -1,
+        "position": -2,
+        "avg_entry_half_ticks": [
+          798,
+          1
+        ],
+        "realised_cents": 1250,
+        "unrealised_cents": 0,
+        "fees_cents": 250,
+        "equity_cents": 501000,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m1",
+        "m6",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "positive_authorized_release",
+      "kind": "positive",
+      "invariants": [
+        "halt_persists",
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/positive_authorized_release.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 2,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 1000000,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": []
+    },
+    {
+      "name": "positive_breach_partial_reduce",
+      "kind": "positive",
+      "invariants": [
+        "reduce_only_on_breach",
+        "drawdown_binding",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/positive_breach_partial_reduce.json",
+      "expected": {
+        "status": "drawdown_breach",
+        "approved_qty": -1,
+        "position": 3,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": -750000,
+        "fees_cents": 0,
+        "equity_cents": 250000,
+        "drawdown_cents": 750000,
+        "blocked_by": "drawdown"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_drawdown_equal_limit",
+      "kind": "boundary",
+      "invariants": [
+        "drawdown_binding",
+        "es_tick_economics",
+        "execution_accounting"
+      ],
+      "fixture": "fixtures/boundary_drawdown_equal_limit.json",
+      "expected": {
+        "status": "drawdown_breach",
+        "approved_qty": 0,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": -100000,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 900000,
+        "drawdown_cents": 100000,
+        "blocked_by": "drawdown"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m4",
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_drawdown_inside_limit",
+      "kind": "boundary",
+      "invariants": [
+        "drawdown_binding",
+        "es_tick_economics",
+        "execution_accounting"
+      ],
+      "fixture": "fixtures/boundary_drawdown_inside_limit.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 5,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": -98750,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 901250,
+        "drawdown_cents": 98750,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_flatten_exact",
+      "kind": "boundary",
+      "invariants": [
+        "reduce_only_on_breach",
+        "drawdown_binding",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/boundary_flatten_exact.json",
+      "expected": {
+        "status": "drawdown_breach",
+        "approved_qty": -2,
+        "position": 2,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": -1250000,
+        "fees_cents": 0,
+        "equity_cents": -250000,
+        "drawdown_cents": 1250000,
+        "blocked_by": "drawdown"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m2",
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_flip_blocked",
+      "kind": "boundary",
+      "invariants": [
+        "reduce_only_on_breach",
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/boundary_flip_blocked.json",
+      "expected": {
+        "status": "drawdown_breach",
+        "approved_qty": 2,
+        "position": -2,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": -250000,
+        "fees_cents": 0,
+        "equity_cents": 750000,
+        "drawdown_cents": 250000,
+        "blocked_by": "drawdown"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12"
+      ],
+      "fails": [
+        "m2",
+        "m4",
+        "m6",
+        "m13"
+      ]
+    },
+    {
+      "name": "negative_signal_override_rejected",
+      "kind": "negative",
+      "invariants": [
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/negative_signal_override_rejected.json",
+      "expected": {
+        "status": "drawdown_breach",
+        "approved_qty": 0,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": -125000,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 875000,
+        "drawdown_cents": 125000,
+        "blocked_by": "drawdown"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    {
+      "name": "negative_halt_blocks",
+      "kind": "negative",
+      "invariants": [
+        "halt_persists",
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/negative_halt_blocks.json",
+      "expected": {
+        "status": "halted",
+        "approved_qty": 0,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 1000000,
+        "drawdown_cents": 0,
+        "blocked_by": "halt"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_unauthorized_release",
+      "kind": "boundary",
+      "invariants": [
+        "halt_persists"
+      ],
+      "fixture": "fixtures/boundary_unauthorized_release.json",
+      "expected": {
+        "status": "halted",
+        "approved_qty": 0,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 1000000,
+        "drawdown_cents": 0,
+        "blocked_by": "halt"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m5",
+        "m6"
+      ]
+    },
+    {
+      "name": "causality_old_halt_and_stale_mark",
+      "kind": "causality",
+      "invariants": [
+        "staleness_scope",
+        "halt_persists",
+        "execution_accounting"
+      ],
+      "fixture": "fixtures/causality_old_halt_and_stale_mark.json",
+      "expected": {
+        "status": "halted",
+        "approved_qty": 0,
+        "position": 1,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 62500,
+        "fees_cents": 0,
+        "equity_cents": 1062500,
+        "drawdown_cents": 0,
+        "blocked_by": "halt"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_max_mark_age_equal",
+      "kind": "boundary",
+      "invariants": [
+        "staleness_scope",
+        "execution_accounting",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/boundary_max_mark_age_equal.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 1,
+        "position": 1,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 12500,
+        "fees_cents": 0,
+        "equity_cents": 1012500,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "negative_no_admissible_mark",
+      "kind": "negative",
+      "invariants": [
+        "staleness_scope",
+        "execution_accounting"
+      ],
+      "fixture": "fixtures/negative_no_admissible_mark.json",
+      "expected": {
+        "status": "no_mark",
+        "approved_qty": 0,
+        "position": 1,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 1000000,
+        "drawdown_cents": 0,
+        "blocked_by": "no_mark"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "name": "causality_no_mark_with_old_halt",
+      "kind": "causality",
+      "invariants": [
+        "staleness_scope",
+        "halt_persists",
+        "execution_accounting"
+      ],
+      "fixture": "fixtures/causality_no_mark_with_old_halt.json",
+      "expected": {
+        "status": "halted",
+        "approved_qty": 0,
+        "position": 1,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 1000000,
+        "drawdown_cents": 0,
+        "blocked_by": "halt"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "name": "ambiguous_two_admissible_marks",
+      "kind": "ambiguous",
+      "invariants": [
+        "staleness_scope",
+        "execution_accounting",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/ambiguous_two_admissible_marks.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 1,
+        "position": 1,
+        "avg_entry_half_ticks": [
+          10000,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": -125000,
+        "fees_cents": 0,
+        "equity_cents": 875000,
+        "drawdown_cents": 125000,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6"
+      ]
+    },
+    {
+      "name": "boundary_cancel_race_partial_fills",
+      "kind": "boundary",
+      "invariants": [
+        "cancellation_and_reconcile",
+        "execution_accounting",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/boundary_cancel_race_partial_fills.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 1,
+        "position": 3,
+        "avg_entry_half_ticks": [
+          30004,
+          3
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 5000,
+        "fees_cents": 150,
+        "equity_cents": 1004850,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m9",
+        "m12",
+        "m13"
+      ],
+      "fails": [
+        "m6",
+        "m8",
+        "m10",
+        "m11"
+      ]
+    },
+    {
+      "name": "positive_reconnect_reconcile",
+      "kind": "positive",
+      "invariants": [
+        "cancellation_and_reconcile",
+        "execution_accounting",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/positive_reconnect_reconcile.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": 1,
+        "position": 1,
+        "avg_entry_half_ticks": [
+          10002,
+          1
+        ],
+        "realised_cents": 4500,
+        "unrealised_cents": 6250,
+        "fees_cents": 350,
+        "equity_cents": 1010400,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m9",
+        "m10",
+        "m11",
+        "m13"
+      ],
+      "fails": [
+        "m6",
+        "m8",
+        "m12"
+      ]
+    },
+    {
+      "name": "boundary_reconcile_flat",
+      "kind": "boundary",
+      "invariants": [
+        "cancellation_and_reconcile",
+        "execution_accounting"
+      ],
+      "fixture": "fixtures/boundary_reconcile_flat.json",
+      "expected": {
+        "status": "approved",
+        "approved_qty": -1,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": 1234,
+        "unrealised_cents": 0,
+        "fees_cents": 50,
+        "equity_cents": 1001184,
+        "drawdown_cents": 0,
+        "blocked_by": "none"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m13"
+      ],
+      "fails": [
+        "m6",
+        "m12"
+      ]
+    },
+    {
+      "name": "negative_invalid_limit",
+      "kind": "negative",
+      "invariants": [
+        "drawdown_binding"
+      ],
+      "fixture": "fixtures/negative_invalid_limit.json",
+      "expected": {
+        "status": "invalid",
+        "approved_qty": 0,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 0,
+        "drawdown_cents": 0,
+        "blocked_by": "invalid"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": []
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "approved_qty": 0,
+        "position": 0,
+        "avg_entry_half_ticks": [
+          0,
+          1
+        ],
+        "realised_cents": 0,
+        "unrealised_cents": 0,
+        "fees_cents": 0,
+        "equity_cents": 0,
+        "drawdown_cents": 0,
+        "blocked_by": "unknown_leg"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "fails": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "leg": "outright",
+  "side": -1,
+  "qty": 2,
+  "decision_t": 5,
+  "arrival_t": 10,
+  "close_t": 20,
+  "decision_px": 1000,
+  "arrival_px": 1001,
+  "close_px": 999,
+  "fills": [
+    [
+      10,
+      1001,
+      1
+    ],
+    [
+      20,
+      999,
+      1
+    ]
+  ],
+  "phases": [
+    [
+      10,
+      15,
+      "impact"
+    ],
+    [
+      15,
+      30,
+      "timing"
+    ]
+  ]
+}

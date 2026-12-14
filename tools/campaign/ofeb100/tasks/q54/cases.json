@@ -1,0 +1,504 @@
+{
+  "cases": [
+    {
+      "name": "positive_outright_buy",
+      "kind": "positive",
+      "invariants": [
+        "es_tick_economics",
+        "side_sign",
+        "exact_sum",
+        "disjoint_classification"
+      ],
+      "fixture": "fixtures/positive_outright_buy.json",
+      "expected": {
+        "status": "ok",
+        "arrival": 25000,
+        "impact": 7500,
+        "timing": 0,
+        "shortfall": 32500
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m4"
+      ]
+    },
+    {
+      "name": "positive_spread_sell",
+      "kind": "positive",
+      "invariants": [
+        "es_tick_economics",
+        "side_sign",
+        "exact_sum"
+      ],
+      "fixture": "fixtures/positive_spread_sell.json",
+      "expected": {
+        "status": "ok",
+        "arrival": -1250,
+        "impact": -500,
+        "timing": 750,
+        "shortfall": -1000
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "name": "positive_partial_unfilled",
+      "kind": "positive",
+      "invariants": [
+        "exact_sum",
+        "side_sign"
+      ],
+      "fixture": "fixtures/positive_partial_unfilled.json",
+      "expected": {
+        "status": "ok",
+        "arrival": -20000,
+        "impact": 7500,
+        "timing": 28750,
+        "shortfall": 16250
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m4"
+      ]
+    },
+    {
+      "name": "boundary_outright_one_tick",
+      "kind": "boundary",
+      "invariants": [
+        "es_tick_economics",
+        "exact_sum"
+      ],
+      "fixture": "fixtures/boundary_outright_one_tick.json",
+      "expected": {
+        "status": "ok",
+        "arrival": 1250,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 1250
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "boundary_spread_one_tick",
+      "kind": "boundary",
+      "invariants": [
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/boundary_spread_one_tick.json",
+      "expected": {
+        "status": "ok",
+        "arrival": 0,
+        "impact": 0,
+        "timing": -250,
+        "shortfall": -250
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "name": "boundary_zero_slippage",
+      "kind": "boundary",
+      "invariants": [
+        "side_sign",
+        "exact_sum"
+      ],
+      "fixture": "fixtures/boundary_zero_slippage.json",
+      "expected": {
+        "status": "ok",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "boundary_adjacent_phases",
+      "kind": "boundary",
+      "invariants": [
+        "disjoint_classification",
+        "exact_sum"
+      ],
+      "fixture": "fixtures/boundary_adjacent_phases.json",
+      "expected": {
+        "status": "ok",
+        "arrival": 7500,
+        "impact": 2500,
+        "timing": 0,
+        "shortfall": 10000
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "boundary_fill_window_edges",
+      "kind": "boundary",
+      "invariants": [
+        "precedence_order"
+      ],
+      "fixture": "fixtures/boundary_fill_window_edges.json",
+      "expected": {
+        "status": "ok",
+        "arrival": -2500,
+        "impact": 0,
+        "timing": 2500,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "name": "boundary_full_fill",
+      "kind": "boundary",
+      "invariants": [
+        "exact_sum"
+      ],
+      "fixture": "fixtures/boundary_full_fill.json",
+      "expected": {
+        "status": "ok",
+        "arrival": 12500,
+        "impact": 2500,
+        "timing": 7500,
+        "shortfall": 22500
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "negative_overlap_phases",
+      "kind": "negative",
+      "invariants": [
+        "disjoint_classification"
+      ],
+      "fixture": "fixtures/negative_overlap_phases.json",
+      "expected": {
+        "status": "overlap",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5"
+      ],
+      "fails": [
+        "m3"
+      ]
+    },
+    {
+      "name": "negative_unclassified_fill",
+      "kind": "negative",
+      "invariants": [
+        "disjoint_classification",
+        "precedence_order"
+      ],
+      "fixture": "fixtures/negative_unclassified_fill.json",
+      "expected": {
+        "status": "unclassified",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "negative_overfill",
+      "kind": "negative",
+      "invariants": [
+        "precedence_order"
+      ],
+      "fixture": "fixtures/negative_overfill.json",
+      "expected": {
+        "status": "overfill",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "negative_unknown_leg",
+      "kind": "negative",
+      "invariants": [
+        "precedence_order"
+      ],
+      "fixture": "fixtures/negative_unknown_leg.json",
+      "expected": {
+        "status": "unknown_leg",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "interaction_invalid_before_leg",
+      "kind": "interaction",
+      "invariants": [
+        "precedence_order"
+      ],
+      "fixture": "fixtures/interaction_invalid_before_leg.json",
+      "expected": {
+        "status": "invalid",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "fails": [
+        "m5"
+      ]
+    },
+    {
+      "name": "interaction_leg_before_overlap",
+      "kind": "interaction",
+      "invariants": [
+        "precedence_order",
+        "disjoint_classification"
+      ],
+      "fixture": "fixtures/interaction_leg_before_overlap.json",
+      "expected": {
+        "status": "unknown_leg",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "interaction_causality_before_overlap",
+      "kind": "interaction",
+      "invariants": [
+        "precedence_order",
+        "disjoint_classification"
+      ],
+      "fixture": "fixtures/interaction_causality_before_overlap.json",
+      "expected": {
+        "status": "causality",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "interaction_unclassified_before_overfill",
+      "kind": "interaction",
+      "invariants": [
+        "precedence_order",
+        "disjoint_classification"
+      ],
+      "fixture": "fixtures/interaction_unclassified_before_overfill.json",
+      "expected": {
+        "status": "unclassified",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    },
+    {
+      "name": "ambiguous_no_fills",
+      "kind": "ambiguous",
+      "invariants": [
+        "exact_sum",
+        "side_sign"
+      ],
+      "fixture": "fixtures/ambiguous_no_fills.json",
+      "expected": {
+        "status": "ok",
+        "arrival": -7500,
+        "impact": 0,
+        "timing": -11250,
+        "shortfall": -18750
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m3",
+        "m5"
+      ],
+      "fails": [
+        "m1",
+        "m2",
+        "m4"
+      ]
+    },
+    {
+      "name": "causality_fill_before_arrival",
+      "kind": "causality",
+      "invariants": [
+        "precedence_order"
+      ],
+      "fixture": "fixtures/causality_fill_before_arrival.json",
+      "expected": {
+        "status": "causality",
+        "arrival": 0,
+        "impact": 0,
+        "timing": 0,
+        "shortfall": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "fails": []
+    }
+  ]
+}
