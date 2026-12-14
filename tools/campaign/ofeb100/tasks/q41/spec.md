@@ -2,7 +2,8 @@
 
 ## Provenance
 
-[OWNER] Q41 register entry supplement to EVIDENCE-REGISTER.md (E01, E02, E08, E09).
+[OWNER] No register row; reuse and gap stated inline. EVIDENCE-REGISTER.md has
+rows only for Q01–Q20, so Q41 cites no Qnn register row and reuses E01, E02, E08 and E09.
 E01 evidence/FLOW42-MATRIX.md line 20 records the local iceberg proxy.
 E02 evidence/flow_engine.py lines 35 and 213–232 supply passive-ID accumulation,
 peak display sampled at trades and both inclusive size gates. Reuse those ingredients
@@ -45,7 +46,9 @@ A RESET starts an empty epoch at any sequence. No trailing sequence is promised.
 
 [OWNER] The only other kinds are TRADE and BUST. A BUST has integer `target` naming
 an earlier TRADE sequence in this epoch. Remove that observation entirely after
-checking continuity. Remaining observations are self-contained. Each TRADE has
+checking continuity. A BUST whose `target` is not a surviving TRADE in this epoch
+is ignored; repeated BUSTs of the same target have no further effect. Remaining
+observations are self-contained. Each TRADE has
 `side` (passive BID or ASK), `id` (positive integer passive ID or 0 for unknown),
 and positive integers `before` (displayed lots of that order immediately before
 execution), `qty` (lots executed, at most before), and nonnegative integer `after`

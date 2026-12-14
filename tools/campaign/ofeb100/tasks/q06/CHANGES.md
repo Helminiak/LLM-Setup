@@ -44,3 +44,17 @@ domain. These do not block the synthetic owner-defined classifier.
 Independent A7 challenge remains a separate acceptance step; author-written
 mutants and mechanical validation do not establish independent acceptance or
 qualified hostile-code OS isolation.
+
+## Audit repair (2026-12-14)
+
+Closed the unexercised rules named by the newest independent audit verdict
+without touching the reference, alternatives, mutants, prompt/spec or any
+existing expected value. Eleven additive cases (58 -> 69): snapshot replaces
+rather than merges the book; gap recovery resets cancel_qty, retains
+duplicate_count and historical sessions; a gap requires an exact
+snapshot_seq == next_seq - 1; cancellation requires target_trade_qty == 0;
+opposite-side cancels and opposite-side unknown trades are excluded from
+target evidence; a null aggressor ID on a target-side trade with a known
+opposite-direction aggressor is uncertain; and displacement is the signed
+first-to-last target-trade move, not max-min, absolute value or measured
+from start_price_tick.

@@ -16,7 +16,7 @@ def assess(data):
             last = None
             continue
         elif e["kind"] == "BUST":
-            trades.pop(e["target"])
+            trades.pop(e["target"], None)
         else:
             trades[seq] = e
         last = seq

@@ -2413,6 +2413,455 @@
         "m7": "fail",
         "m8": "pass"
       }
+    },
+    {
+      "name": "snapshot_replaces_book_not_merges",
+      "kind": "negative",
+      "fixture": "fixtures/snapshot_replaces_book_not_merges.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "sessions": [
+          "post-A",
+          "pre-A",
+          "snap-S"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 5,
+        "cancel_qty": 0,
+        "levels_consumed": 1,
+        "sweep_levels": [],
+        "remaining_qty_at_start": 0
+      },
+      "invariants": [
+        "replay_integrity"
+      ],
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "boundary": false,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "recovery_resets_cancel_qty",
+      "kind": "boundary",
+      "fixture": "fixtures/recovery_resets_cancel_qty.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 5,
+        "sessions": [
+          "post-A",
+          "pre-A",
+          "snap-S"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 1,
+        "cancel_qty": 0,
+        "levels_consumed": 0,
+        "sweep_levels": [],
+        "remaining_qty_at_start": 4
+      },
+      "invariants": [
+        "replay_integrity",
+        "evidence_sufficiency"
+      ],
+      "classes": [
+        "boundary",
+        "interaction"
+      ],
+      "boundary": true,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "recovery_retains_duplicates_and_historical_sessions",
+      "kind": "boundary",
+      "fixture": "fixtures/recovery_retains_duplicates_and_historical_sessions.json",
+      "expected": {
+        "status": "recovered",
+        "reason": "single_level_execution",
+        "duplicate_count": 1,
+        "last_seq": 4,
+        "sessions": [
+          "post-A",
+          "pre-A",
+          "snap-S"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 1,
+        "cancel_qty": 0,
+        "levels_consumed": 1,
+        "sweep_levels": [],
+        "remaining_qty_at_start": 0
+      },
+      "invariants": [
+        "replay_integrity"
+      ],
+      "classes": [
+        "boundary",
+        "interaction"
+      ],
+      "boundary": true,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "gap_requires_exact_previous_snapshot_seq",
+      "kind": "negative",
+      "fixture": "fixtures/gap_requires_exact_previous_snapshot_seq.json",
+      "expected": {
+        "status": "abstain",
+        "reason": "unrecovered_gap"
+      },
+      "invariants": [
+        "replay_integrity"
+      ],
+      "classes": [
+        "negative"
+      ],
+      "boundary": false,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "threshold_cancel_with_execution_is_insufficient_evidence",
+      "kind": "ambiguous",
+      "fixture": "fixtures/threshold_cancel_with_execution_is_insufficient_evidence.json",
+      "expected": {
+        "status": "complete",
+        "reason": "insufficient_evidence",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "abstain",
+        "target_trade_qty": 3,
+        "cancel_qty": 6,
+        "levels_consumed": 0,
+        "sweep_levels": [],
+        "remaining_qty_at_start": 7
+      },
+      "invariants": [
+        "evidence_sufficiency"
+      ],
+      "classes": [
+        "ambiguous",
+        "boundary"
+      ],
+      "boundary": true,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "opposite_side_cancel_not_target_cancel",
+      "kind": "negative",
+      "fixture": "fixtures/opposite_side_cancel_not_target_cancel.json",
+      "expected": {
+        "status": "complete",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 3,
+        "cancel_qty": 0,
+        "levels_consumed": 0,
+        "sweep_levels": [],
+        "remaining_qty_at_start": 7
+      },
+      "invariants": [
+        "execution_attribution"
+      ],
+      "classes": [
+        "negative"
+      ],
+      "boundary": false,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "opposite_side_unknown_trade_does_not_taint_uncertainty",
+      "kind": "negative",
+      "fixture": "fixtures/opposite_side_unknown_trade_does_not_taint_uncertainty.json",
+      "expected": {
+        "status": "complete",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 3,
+        "cancel_qty": 0,
+        "levels_consumed": 1,
+        "sweep_levels": [
+          100
+        ],
+        "remaining_qty_at_start": 0
+      },
+      "invariants": [
+        "evidence_sufficiency",
+        "execution_attribution"
+      ],
+      "classes": [
+        "negative"
+      ],
+      "boundary": false,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "null_id_opposite_direction_target_trade_is_uncertain",
+      "kind": "ambiguous",
+      "fixture": "fixtures/null_id_opposite_direction_target_trade_is_uncertain.json",
+      "expected": {
+        "status": "complete",
+        "reason": "insufficient_aggressor_evidence",
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "abstain",
+        "target_trade_qty": 3,
+        "cancel_qty": 0,
+        "levels_consumed": 0,
+        "sweep_levels": [],
+        "remaining_qty_at_start": 7
+      },
+      "invariants": [
+        "evidence_sufficiency",
+        "execution_attribution"
+      ],
+      "classes": [
+        "ambiguous"
+      ],
+      "boundary": false,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "displacement_signed_not_max_min",
+      "kind": "negative",
+      "fixture": "fixtures/displacement_signed_not_max_min.json",
+      "expected": {
+        "status": "complete",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 7,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 120,
+        "cancel_qty": 0,
+        "levels_consumed": 3,
+        "sweep_levels": [
+          100,
+          101
+        ],
+        "remaining_qty_at_start": 0
+      },
+      "invariants": [
+        "bounded_sweep"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "boundary": true,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "displacement_signed_not_absolute",
+      "kind": "negative",
+      "fixture": "fixtures/displacement_signed_not_absolute.json",
+      "expected": {
+        "status": "complete",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 8,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 120,
+        "cancel_qty": 0,
+        "levels_consumed": 4,
+        "sweep_levels": [
+          100,
+          101,
+          102,
+          103
+        ],
+        "remaining_qty_at_start": 0
+      },
+      "invariants": [
+        "bounded_sweep"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "boundary": true,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "displacement_measured_from_first_trade",
+      "kind": "negative",
+      "fixture": "fixtures/displacement_measured_from_first_trade.json",
+      "expected": {
+        "status": "complete",
+        "reason": "single_level_execution",
+        "duplicate_count": 0,
+        "last_seq": 10,
+        "sessions": [
+          "session-A"
+        ],
+        "label": "ordinary_execution",
+        "target_trade_qty": 120,
+        "cancel_qty": 0,
+        "levels_consumed": 5,
+        "sweep_levels": [
+          100,
+          101,
+          102,
+          103
+        ],
+        "remaining_qty_at_start": 0
+      },
+      "invariants": [
+        "bounded_sweep"
+      ],
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "boundary": true,
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
     }
   ]
 }
