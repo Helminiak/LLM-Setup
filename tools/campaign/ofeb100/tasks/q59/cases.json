@@ -290,6 +290,153 @@
       }
     },
     {
+      "name": "conflict_qty_only",
+      "kind": "negative",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity"
+      ],
+      "fixture": "fixtures/conflict_qty_only.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                2
+              ]
+            ],
+            "profile": [
+              [
+                4,
+                3
+              ]
+            ],
+            "vpoc": [
+              4
+            ]
+          },
+          {
+            "status": "conflict",
+            "slot": 1,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail"
+      }
+    },
+    {
+      "name": "conflict_ticks_only",
+      "kind": "negative",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity"
+      ],
+      "fixture": "fixtures/conflict_ticks_only.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "conflict",
+            "slot": 1,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
+      "name": "conflict_trade_only",
+      "kind": "negative",
+      "invariants": [
+        "visible_prefix",
+        "record_integrity"
+      ],
+      "fixture": "fixtures/conflict_trade_only.json",
+      "expected": {
+        "audits": [
+          {
+            "status": "supported",
+            "slot": 0,
+            "active": [
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": [
+              [
+                -2,
+                5
+              ]
+            ],
+            "vpoc": [
+              -2
+            ]
+          },
+          {
+            "status": "conflict",
+            "slot": 1,
+            "active": [],
+            "profile": [],
+            "vpoc": []
+          }
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass"
+      }
+    },
+    {
       "name": "gap_before_conflict",
       "kind": "ambiguous",
       "invariants": [

@@ -13,8 +13,11 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `alt_correct.py` f11280826197078f10fd574aaf941c56bcdb2076bfa1a8be2f6f6a1ec6503cb2
-- `cases.json` f79ce3441bbdcd6b4211f18f9025b723f0de57880d5df63a89af137f60aad004
+- `cases.json` 3b5ed3ca528a7cc55118a4508062992494eedbd14a98c89507bb20680c4c91b9
 - `fixtures/conflict_boundary.json` b35b81be2b5ab41738133935fce4b99a4c19b935461c0d8c54d3b46258714225
+- `fixtures/conflict_qty_only.json` 3ef7da2068c32ee8eb1f836fc9b2d507451b48f18ee9262639642894e343b925
+- `fixtures/conflict_ticks_only.json` 1a5b749d804c7c2e245cbb9b7081b9f036fc24066908be3b609e31921b3defad
+- `fixtures/conflict_trade_only.json` 44d5ec0db99695887c52c8beaa9a928da2b22566689b9a9b1ff62268f6c0a689
 - `fixtures/duplicate_and_aggregate.json` f0b86be3d7a8befafaeeb3af8dfed31894c6b402ddac62e299e7919054e57bb3
 - `fixtures/empty_journal.json` eeefe349e83d9caef904f4cb0fc16c729c28e36813b3e8a134dbda2fdda2557c
 - `fixtures/gap_before_conflict.json` 303fcb79e21ed0c5381a5c4a3616fd5f35eb290069b4800c439ec12c5bcd7a0b

@@ -765,6 +765,99 @@
         "m9": "pass",
         "m10": "fail"
       }
+    },
+    {
+      "name": "order_session_before_episode",
+      "kind": "boundary",
+      "invariants": [
+        "episode_identity"
+      ],
+      "fixture": "fixtures/order_session_before_episode.json",
+      "expected": {
+        "pairs": [
+          [
+            1,
+            2,
+            [
+              7,
+              17
+            ],
+            "ES"
+          ],
+          [
+            2,
+            1,
+            [
+              -17,
+              -7
+            ],
+            "NQ"
+          ]
+        ],
+        "summary": "mixed",
+        "defects": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "fail",
+        "m10": "fail"
+      }
+    },
+    {
+      "name": "simultaneous_with_es",
+      "kind": "interaction",
+      "invariants": [
+        "summary_precedence",
+        "timing_uncertainty"
+      ],
+      "fixture": "fixtures/simultaneous_with_es.json",
+      "expected": {
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              0,
+              0
+            ],
+            "simultaneous"
+          ],
+          [
+            1,
+            2,
+            [
+              8,
+              8
+            ],
+            "ES"
+          ]
+        ],
+        "summary": "mixed",
+        "defects": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail"
+      }
     }
   ]
 }

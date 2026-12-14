@@ -1,0 +1,50 @@
+{
+  "events": [
+    {
+      "session": 2,
+      "episode": 1,
+      "symbol": "NQ",
+      "event_time_ns": 1800000000000000038,
+      "recv_time_ns": 1800000000000000090,
+      "error_ns": 3
+    },
+    {
+      "session": 1,
+      "episode": 2,
+      "symbol": "ES",
+      "event_time_ns": 1800000000000000050,
+      "recv_time_ns": 1800000000000000099,
+      "error_ns": 2
+    },
+    {
+      "session": 1,
+      "episode": 2,
+      "symbol": "NQ",
+      "event_time_ns": 1800000000000000062,
+      "recv_time_ns": 1800000000000000090,
+      "error_ns": 3
+    },
+    {
+      "session": 2,
+      "episode": 1,
+      "symbol": "ES",
+      "event_time_ns": 1800000000000000050,
+      "recv_time_ns": 1800000000000000099,
+      "error_ns": 2
+    }
+  ],
+  "decision_time_ns": 1800000000000000100,
+  "audit": {
+    "causal": 1,
+    "protected": 0,
+    "frozen": 0,
+    "block": 1,
+    "bh": 1,
+    "loso": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

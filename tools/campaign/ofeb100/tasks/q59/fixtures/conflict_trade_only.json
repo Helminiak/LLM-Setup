@@ -1,0 +1,45 @@
+{
+  "events": [
+    {
+      "session": 1,
+      "seq": 1,
+      "trade": 7,
+      "ticks": -2,
+      "qty": 5,
+      "event_time_ns": 100,
+      "recv_time_ns": 10
+    },
+    {
+      "session": 1,
+      "seq": 2,
+      "trade": 7,
+      "ticks": 3,
+      "qty": 4,
+      "event_time_ns": 110,
+      "recv_time_ns": 11
+    },
+    {
+      "session": 1,
+      "seq": 1,
+      "trade": 9,
+      "ticks": -2,
+      "qty": 5,
+      "event_time_ns": 100,
+      "recv_time_ns": 12
+    }
+  ],
+  "decisions": [
+    {
+      "session": 1,
+      "decision_time_ns": 10,
+      "through": 1,
+      "claim": -2
+    },
+    {
+      "session": 1,
+      "decision_time_ns": 20,
+      "through": 2,
+      "claim": -2
+    }
+  ]
+}

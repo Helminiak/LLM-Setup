@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `alt_correct.py` 3a1f0a1e4cb9f27dc4e9595d34dffadfad83d2686d49688cc7f4d3d83f6a27c5
-- `cases.json` 509e944a8f5f62fa8449749025685eb88aa323d1f563fff2efdb8e28ed3149c0
+- `cases.json` 7b3134952d219687377ef9653fc8ded98925e318b6f77ce8d04ea1b552252d94
 - `fixtures/breadth_6.json` 02bf3e6731a402951a6a0dcc89e26e2a5425e105b0964202e6c0634ce6d1f64d
 - `fixtures/breadth_7.json` aca05e7532a3bf512c2a10af56d2d0275d80b205925563c1a24500e23290060d
 - `fixtures/breadth_8.json` d9b807fb1bd26f9a61b191aebba34db4221435cefae5d0adc46c4b11db396ea6
@@ -36,6 +36,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/omitted_loss_stop12.json` 49d4b4a2244b86589a0e03dd5c2b15e75ef4a414dda87b3ffc217545dca33621
 - `fixtures/sessions_5.json` 4e9c0e0dfca959d30d4050f132365314bd36b91f55d07ca6f7c0adfcf14e4366
 - `fixtures/small_sessions.json` 7669ccfffc6c7c2c90ffed0647369d6026896739a9969c26e89783826afedfb9
+- `fixtures/uncited_roster_order.json` 15755e74debcbfe79b1d701ea82f19f4af2470202919ce8b9f0aecc5a3fe181d
 - `fixtures/unequal_blocks.json` 8b3198a0e45bc0a56600e18639a8f2968b98cbb50c166f62a2a881b356e417f7
 - `fixtures/wrong_side_only.json` 9ba20ebcfa3b220a5ca9ff02e4a4936b0f3596f499aac5c7f00609bead84d6c0
 - `grader.py` 1f82d7b204587333a99d96604d720684b887c513d375d8b53b3ebbbf98ac0390

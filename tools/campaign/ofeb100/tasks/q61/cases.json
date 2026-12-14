@@ -826,6 +826,257 @@
         "m10.py",
         "m11.py"
       ]
+    },
+    {
+      "name": "post_between_fills",
+      "kind": "negative",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/post_between_fills.json",
+      "why": "multi-fill group whose only in-window quote sits after the FIRST fill but before the LAST",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            "POST",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "alt_correct.py",
+        "m1.py",
+        "m10.py",
+        "m11.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "reference.py"
+      ]
+    },
+    {
+      "name": "pre_before_control",
+      "kind": "negative",
+      "invariants": [
+        "causal_marks",
+        "signed_excess"
+      ],
+      "fixture": "fixtures/pre_before_control.json",
+      "why": "group with a post mark, no admissible pre mark and no control: PRE pre-empts CONTROL",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "PRE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "alt_correct.py",
+        "m1.py",
+        "m10.py",
+        "m11.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "reference.py"
+      ]
+    },
+    {
+      "name": "pre_before_post",
+      "kind": "negative",
+      "invariants": [
+        "causal_marks"
+      ],
+      "fixture": "fixtures/pre_before_post.json",
+      "why": "group with no quotes at all: PRE pre-empts POST",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "PRE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "alt_correct.py",
+        "m1.py",
+        "m10.py",
+        "m11.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "reference.py"
+      ]
+    },
+    {
+      "name": "overlap_side_partner",
+      "kind": "boundary",
+      "invariants": [
+        "isolated_window",
+        "causal_marks"
+      ],
+      "fixture": "fixtures/overlap_side_partner.json",
+      "why": "clean group whose only intersecting partner is itself a SIDE rejection",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            "OVERLAP",
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            "SIDE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "alt_correct.py",
+        "m1.py",
+        "m10.py",
+        "m11.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "reference.py"
+      ]
+    },
+    {
+      "name": "overlap_nested",
+      "kind": "boundary",
+      "invariants": [
+        "isolated_window"
+      ],
+      "fixture": "fixtures/overlap_nested.json",
+      "why": "narrow window strictly nested inside a wide one: neither of the wide group's endpoints lies inside the narrow one",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            "OVERLAP",
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            "OVERLAP",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "alt_correct.py",
+        "m1.py",
+        "m10.py",
+        "m11.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "reference.py"
+      ]
+    },
+    {
+      "name": "mixed_unknown_side",
+      "kind": "ambiguous",
+      "invariants": [
+        "signed_excess",
+        "causal_marks"
+      ],
+      "fixture": "fixtures/mixed_unknown_side.json",
+      "why": "group mixing side 0 and side +1: the agreeing known fill does not rescue it",
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            "SIDE",
+            0
+          ]
+        ],
+        "impact": [],
+        "uncertainty": "NO_SAMPLE",
+        "missing": []
+      },
+      "fail": [],
+      "pass": [
+        "alt_correct.py",
+        "m1.py",
+        "m10.py",
+        "m11.py",
+        "m2.py",
+        "m3.py",
+        "m4.py",
+        "m5.py",
+        "m6.py",
+        "m7.py",
+        "m8.py",
+        "m9.py",
+        "reference.py"
+      ]
     }
   ]
 }

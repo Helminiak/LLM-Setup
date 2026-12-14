@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `alt_correct.py` f6383c905002c60df7192821311ab82b4acc6ceee6655e14a352fb8c0f03d0a4
-- `cases.json` 91a9f01258e00fbafe0d46d8a5fa9e64f29f965e77a2d92fede5ca61faa48129
+- `cases.json` 9c3b09fcd96f418e8923acf056b352082018d540121d78d4eb10d5126496d3cb
 - `fixtures/all_defects.json` 0ebfd639592d4e36ade44a5d99dbb1b2115f69ef60107a26b75eeb0d255bff7c
 - `fixtures/boundary_clock_equal.json` c40f9a0134b52db8df1a5528aa1130cb9bf3f4bfad1ea20abf7f5725a7f80a1c
 - `fixtures/boundary_future_clock.json` 5c69ae3ee7d49ac5148dced536131efd742fd5ba33a3f5377143b03c8fa33631
@@ -30,6 +30,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/inside_overlap.json` 7fdc3f9738e33b15863eaa95f632a787533420dad27897459248710a87247256
 - `fixtures/missing_over_uncertain.json` 1d67eef46545aa26c326ac4cf9ecd0b16a8a58ff7fab6cff01655817f28fb5b7
 - `fixtures/nq_both_stops.json` 56daf0f41f171ded940096234b2426d795691f343000effbddce60679f874cd7
+- `fixtures/order_session_before_episode.json` 0e804bff07bed138875cc7c6e956e9fa63296cc1476da4195fc39a846f6d9188
+- `fixtures/simultaneous_with_es.json` 79413559c1c7eb95cd8dd1e302cec0b1a40fb864bd3d7a9d68b73d0bbac0f369
 - `fixtures/two_agree.json` 358578f233ffa5ed5fb8cbb9af5addee89793bff66987d5adcf881165c5f9c87
 - `fixtures/uncertain_over_mixed.json` e6e30cac1d73cb45ccf4e9a34f9d9153ccdad46399844a1c7e92ae15bf15ec5d
 - `grader.py` 9351d56589a6c87edd218bafa31b14f4ee55a3b399fd31f15eb444d2ce22ab03

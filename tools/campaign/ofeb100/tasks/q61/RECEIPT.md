@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `alt_correct.py` 967761504a7792d4f6e85aa3cb84875a80dddd39cddcb1c31f26c779e0ed264a
-- `cases.json` 7edc0b31a9c56b0e61c6f9b7450ec41cd79aeb32effe80d45390b9a282d3920a
+- `cases.json` e810bd9c382045c9f9ab05206ffb2b7c421df75071d8057ff8fdc777f5ab2f33
 - `fixtures/empty.json` 132100f175620c10ef4e886758b40bc0bb4999e6447c43bf1731b32b90059219
 - `fixtures/exact_age_and_cutoff.json` f64ae59c7c052d689d401957cf99e50b3856d6a740a7707fbb8760bc42c2f315
 - `fixtures/external_only.json` a533973dd6dbe06621608e70a1c16e73105529ca49712165bd8bc3a275c5b8dd
@@ -24,11 +24,17 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/late_post_only.json` bbacf3c5cd61560d4d2ce3431f5c609b8fcdb5c5ca47d17ebc67bf4994f4e078
 - `fixtures/late_pre_only.json` b154ab6a0e4210d8f40410bea30ae1b04440063e134dcf9398ca17473b33eb36
 - `fixtures/mixed_side.json` a0809169c4f660eb2cf908bfc275df0af6f398585e6aba642fd890fd598182cc
+- `fixtures/mixed_unknown_side.json` fa00b28dd1b8fa60d9511ba94cace83326066e94276aa2a478d7e88cbd7aea13
 - `fixtures/one_apart.json` a176169bb59c655667a7a2a50715df957bd999e4d09fcfd6c8f512068428486a
 - `fixtures/overlap_19.json` 66642efa1346116fb20f9aae4324d1cf308eea9af7ce3211df7d2c1b632f7d68
 - `fixtures/overlap_20.json` cc6157e576babe0c0708192c153945a6b4396f5d2e802d0a9b12a21b7ec44295
+- `fixtures/overlap_nested.json` 12ab2584a9bb56b014851946ec5394e18273e9a1fea36c7f21e04ea182140d3f
+- `fixtures/overlap_side_partner.json` f3ef42efdda0078e15c1133a309bcde174f6d453ade0261792fa036a8c964383
 - `fixtures/partial_buy.json` f4e218e625c31b26a9bd12422fa5627555e47f97c17c76060c718b805f23d488
 - `fixtures/pending_blocks.json` 4de2c5816cecd6f233744de0a8d9900ed8e8af344d2391bd105fe45aaa54658d
+- `fixtures/post_between_fills.json` d778f781f2233af54f0ef3dd2bd4345100c222375885c1ee48bb328001cd2b45
+- `fixtures/pre_before_control.json` dd94f6cc58a191a2feb8ce2accecccf760645973efe68ec1505527754d5b693c
+- `fixtures/pre_before_post.json` 447a67a788540e1f8b53546eb549481f1444fb586081d8760eccfc6fdc5e6e89
 - `fixtures/sessions_sell.json` db161d6ad0a2e53cabcc8379d44f647dcc6057aecd4d7f80047a8308f8bc5638
 - `fixtures/stale_post.json` 9d88d0702a8188ccec1066edac3f7dab0e5a717474a16de5b8989d62fef2f731
 - `fixtures/stale_pre.json` 921da83f3185cf4e7eefcd66c6426b7fba8fc7665f64ee80c012a327a213d858

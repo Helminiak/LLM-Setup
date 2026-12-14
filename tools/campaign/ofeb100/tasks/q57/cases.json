@@ -1001,6 +1001,62 @@
         "m10"
       ],
       "fails": []
+    },
+    {
+      "name": "uncited_roster_order",
+      "kind": "positive",
+      "invariants": [
+        "complete_ledger",
+        "deletion_minimum"
+      ],
+      "fixture": "fixtures/uncited_roster_order.json",
+      "expected": {
+        "status": "survives",
+        "omitted": [
+          5,
+          22,
+          30,
+          31
+        ],
+        "tests": [
+          [
+            8,
+            51,
+            31,
+            43,
+            27,
+            6,
+            6,
+            []
+          ],
+          [
+            12,
+            51,
+            31,
+            43,
+            27,
+            6,
+            6,
+            []
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "fails": [
+        "m2",
+        "m3",
+        "m4"
+      ]
     }
   ]
 }
