@@ -220,38 +220,35 @@ invariant each breaks.
 | `m13_lower_bound_starts_at_4999` | the rule-1 lower bound is tested as `< 4999`, so an accuracy of exactly `4999` is admitted | 1 | no_entry_invalid_state |
 
 [OWNER] Rules with no dedicated mutant, carried by cases and therefore proved only to the extent
-those cases reach:
+those cases reach. This list names only rules that no mutant in the table above touches:
 
-- The reject branch's `excluded` contents. `reject_accuracy_below_5000` and `reject_accuracy_10000`
-  each carry exactly one offender, so they say nothing about a multi-offender list or about the
-  4999 boundary itself. `accuracy_4999_rejected` is the only case at that boundary, and
-  `two_offenders_listed_out_of_order` is the only case whose reject-path input order differs from
-  sorted order. `reject_outranks_staleness` proves only that a reject wins over a *different*
-  source's stale exclusion: its stale source (7000) is valid and its invalid source (10000) is
-  fresh, so it never puts validity and staleness on one source.
-  `stale_invalid_source_beside_fresh_valid` is what puts both on one source and so decides which
-  test reads it first.
-- The order of the two rule-2 tests (`stale_and_uninformative_is_tagged_stale`,
-  `stale_source_excluded`, `accuracy_5000_is_uninformative`) and the `accuracy_bps == 9999` upper
-  edge (`accuracy_9999_is_accepted`).
-- `insufficient_sources` outranking both rule 5 and rule 6 (`insufficient_outranks_no_net_evidence`,
+- The `accuracy_bps == 10000` upper bound of rule 1 (`reject_accuracy_10000`). `m8` drops the lower
+  bound only and `m13` moves the lower bound to 4999, so neither reaches this one.
+- The order of the two rule-2 tests, `stale` before `uninformative`
+  (`stale_and_uninformative_is_tagged_stale`, `stale_source_excluded`,
+  `accuracy_5000_is_uninformative`), and the `accuracy_bps == 9999` upper edge
+  (`accuracy_9999_is_accepted`).
+- The `min_families` quorum threshold itself, as distinct from what counts toward it, which `m11`
+  covers (`insufficient_sources`, `insufficient_families_abstains`).
+- Rule 4 outranking rule 5 and rule 6 (`insufficient_outranks_no_net_evidence`,
   `insufficient_outranks_below_threshold`). `stale_high_accuracy_cannot_supply_independence` is not
   evidence for either precedence: a stale 9000 source is removed by rule 2, rule 4 then sees one
   family and decides before rules 5 and 6 are reached. It proves only that a stale source cannot
   fill the quorum however accurate it is.
-- That `no_net_evidence` outranks the threshold (`balanced_odds_above_threshold`).
+- Rule 5's `no_net_evidence` outranking rule 6's threshold (`balanced_odds_above_threshold`).
   `no_net_evidence_equal_opposition` cannot order the two: its threshold is 5000 and at `N == D`
   the confidence is exactly 5000, so `5000 < 5000` is false and a threshold-first implementation
   falls through to the same `no_net_evidence` answer. Only a threshold above 5000 separates them.
-- The shadowed member's discarded opposing vote (`disagreeing_shadowed_source_is_discarded`,
-  `family_tie_higher_id_listed_first`). `family_tie_uses_lowest_source_id` lists its winner first,
-  so "first wins" passes it; the higher-id-first case is what tests the tie-break.
-- The sorting of `excluded` (`excluded_is_sorted_by_id`, `stale_ids_a_and_a1`), and
-  `counted_families` being an integer on every path.
+- The multi-offender reject list: `reject_accuracy_below_5000` and `reject_accuracy_10000` each
+  carry exactly one offender, and `two_offenders_listed_out_of_order` is the only case whose
+  reject-path input order differs from sorted order.
+- The sorting of `excluded` (`excluded_is_sorted_by_id`, `stale_ids_a_and_a1`), the all-uninformative
+  collapse (`all_uninformative_abstains`, whose ids `s1` and `s2` are already in order and so test no
+  sorting), and `counted_families` being an integer on every path.
 
-[OWNER] `all_uninformative_abstains` is carried as evidence for the all-uninformative collapse
-only: `counted_families` stays 0 and both sources are tagged. Its ids `s1` and `s2` are already in
-order, so it tests no sorting. `age_at_max_is_admissible`, `age_one_past_max_is_stale`,
-`exact_threshold_entry_on_minimum_evidence`, `idle_representative_shadows_voting_member` and
-`insufficient_outranks_no_net_evidence` read the m9 age edge and the m11 quorum rule; they document
-those mutants rather than substituting for one. None of these is claimed stronger than its cases.
+[OWNER] Rules that the mutants above do reach, and which are therefore not on that list: the
+validity range's lower bound and the 4999 boundary (`m8`, `m13`), validity before staleness (`m12`),
+the staleness test and its age edge (`m2`, `m9`), counting shadowed, stale and uninformative sources
+(`m1`, `m2`, `m3`), selection before admissibility (`m5`), the family tie-break (`m6`), the quorum
+counting an idle representative (`m11`), the threshold comparison and the floor-versus-ceiling rule
+(`m4`, `m10`), and entering on a zero edge (`m7`). None of these is claimed stronger than its cases.
