@@ -1,9 +1,249 @@
 {
   "cases": [
-    {"name": "clear_absorption", "kind": "positive", "fixture": "absorption.json", "expected": {"label": "absorption", "reason": "replenishment_after_aggressive_trades", "aggressive_qty": 12, "replenished_qty": 8, "continuation_qty": 0, "unknown_qty": 0, "final_displayed_qty": 6}},
-    {"name": "clear_exhaustion", "kind": "positive", "fixture": "exhaustion.json", "expected": {"label": "exhaustion", "reason": "level_consumed_with_continuation", "aggressive_qty": 8, "replenished_qty": 0, "continuation_qty": 2, "unknown_qty": 0, "final_displayed_qty": 0}},
-    {"name": "conflicting_evidence", "kind": "ambiguous", "fixture": "conflict.json", "expected": {"label": "abstain", "reason": "conflicting_absorption_and_exhaustion_evidence", "aggressive_qty": 10, "replenished_qty": 5, "continuation_qty": 1, "unknown_qty": 0, "final_displayed_qty": 5}},
-    {"name": "unknown_aggressor", "kind": "negative", "fixture": "unknown.json", "expected": {"label": "abstain", "reason": "unknown_aggressor_direction", "unknown_qty": 6}},
-    {"name": "receive_time_horizon", "kind": "causality", "fixture": "causality.json", "expected": {"label": "abstain", "reason": "insufficient_evidence", "aggressive_qty": 8, "replenished_qty": 0, "continuation_qty": 0, "unknown_qty": 0, "final_displayed_qty": 0}}
+    {
+      "name": "clear_absorption",
+      "kind": "positive",
+      "fixture": "absorption.json",
+      "expected": {
+        "label": "absorption",
+        "reason": "replenishment_after_aggressive_trades",
+        "aggressive_qty": 12,
+        "replenished_qty": 8,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 6
+      }
+    },
+    {
+      "name": "clear_exhaustion",
+      "kind": "positive",
+      "fixture": "exhaustion.json",
+      "expected": {
+        "label": "exhaustion",
+        "reason": "level_consumed_with_continuation",
+        "aggressive_qty": 8,
+        "replenished_qty": 0,
+        "continuation_qty": 2,
+        "unknown_qty": 0,
+        "final_displayed_qty": 0
+      }
+    },
+    {
+      "name": "conflicting_evidence",
+      "kind": "ambiguous",
+      "fixture": "conflict.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "conflicting_absorption_and_exhaustion_evidence",
+        "aggressive_qty": 10,
+        "replenished_qty": 5,
+        "continuation_qty": 1,
+        "unknown_qty": 0,
+        "final_displayed_qty": 5
+      }
+    },
+    {
+      "name": "unknown_aggressor",
+      "kind": "negative",
+      "fixture": "unknown.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "unknown_aggressor_direction",
+        "aggressive_qty": 0,
+        "replenished_qty": 0,
+        "continuation_qty": 0,
+        "unknown_qty": 6,
+        "final_displayed_qty": 0
+      }
+    },
+    {
+      "name": "receive_time_horizon",
+      "kind": "causality",
+      "fixture": "causality.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "insufficient_evidence",
+        "aggressive_qty": 8,
+        "replenished_qty": 0,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 0
+      }
+    },
+    {
+      "name": "side_b_absorption",
+      "kind": "positive",
+      "fixture": "side_b_absorption.json",
+      "expected": {
+        "label": "absorption",
+        "reason": "replenishment_after_aggressive_trades",
+        "aggressive_qty": 8,
+        "replenished_qty": 4,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 8
+      }
+    },
+    {
+      "name": "side_b_exhaustion",
+      "kind": "positive",
+      "fixture": "side_b_exhaustion.json",
+      "expected": {
+        "label": "exhaustion",
+        "reason": "level_consumed_with_continuation",
+        "aggressive_qty": 6,
+        "replenished_qty": 0,
+        "continuation_qty": 2,
+        "unknown_qty": 0,
+        "final_displayed_qty": 0
+      }
+    },
+    {
+      "name": "opposite_aggressor_replenishment",
+      "kind": "positive",
+      "fixture": "opposite_aggressor_replenishment.json",
+      "expected": {
+        "label": "absorption",
+        "reason": "replenishment_after_aggressive_trades",
+        "aggressive_qty": 5,
+        "replenished_qty": 8,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 7
+      }
+    },
+    {
+      "name": "out_of_order_sorted",
+      "kind": "positive",
+      "fixture": "out_of_order_sorted.json",
+      "expected": {
+        "label": "absorption",
+        "reason": "replenishment_after_aggressive_trades",
+        "aggressive_qty": 7,
+        "replenished_qty": 2,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 5
+      }
+    },
+    {
+      "name": "later_book_override",
+      "kind": "ambiguous",
+      "fixture": "later_book_override.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "insufficient_evidence",
+        "aggressive_qty": 6,
+        "replenished_qty": 0,
+        "continuation_qty": 1,
+        "unknown_qty": 0,
+        "final_displayed_qty": 4
+      }
+    },
+    {
+      "name": "event_decision_time_filter",
+      "kind": "causality",
+      "fixture": "event_decision_time_filter.json",
+      "expected": {
+        "label": "absorption",
+        "reason": "replenishment_after_aggressive_trades",
+        "aggressive_qty": 6,
+        "replenished_qty": 4,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 8
+      }
+    },
+    {
+      "name": "insufficient_aggressive_volume",
+      "kind": "negative",
+      "fixture": "insufficient_aggressive_volume.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "insufficient_aggressive_volume",
+        "aggressive_qty": 4,
+        "replenished_qty": 0,
+        "continuation_qty": 0,
+        "unknown_qty": 0,
+        "final_displayed_qty": 6
+      }
+    },
+    {
+      "name": "conflict_with_unknown_precedence",
+      "kind": "ambiguous",
+      "fixture": "conflict_with_unknown_precedence.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "conflicting_absorption_and_exhaustion_evidence",
+        "aggressive_qty": 6,
+        "replenished_qty": 4,
+        "continuation_qty": 2,
+        "unknown_qty": 1,
+        "final_displayed_qty": 7
+      }
+    },
+    {
+      "name": "unknown_precedes_low_volume",
+      "kind": "negative",
+      "fixture": "unknown_precedes_low_volume.json",
+      "expected": {
+        "label": "abstain",
+        "reason": "unknown_aggressor_direction",
+        "aggressive_qty": 0,
+        "replenished_qty": 0,
+        "continuation_qty": 0,
+        "unknown_qty": 2,
+        "final_displayed_qty": 8
+      }
+    },
+    {
+      "name": "reject_target_side_C",
+      "kind": "rejection",
+      "fixture": "reject_target_side_C.json",
+      "reject": true,
+      "expected": {}
+    },
+    {
+      "name": "reject_event_side_C",
+      "kind": "rejection",
+      "fixture": "reject_event_side_C.json",
+      "reject": true,
+      "expected": {}
+    },
+    {
+      "name": "reject_float_qty",
+      "kind": "rejection",
+      "fixture": "reject_float_qty.json",
+      "reject": true,
+      "expected": {}
+    },
+    {
+      "name": "reject_negative_qty",
+      "kind": "rejection",
+      "fixture": "reject_negative_qty.json",
+      "reject": true,
+      "expected": {}
+    },
+    {
+      "name": "reject_negative_threshold",
+      "kind": "rejection",
+      "fixture": "reject_negative_threshold.json",
+      "reject": true,
+      "expected": {}
+    },
+    {
+      "name": "reject_bad_aggressor",
+      "kind": "rejection",
+      "fixture": "reject_bad_aggressor.json",
+      "reject": true,
+      "expected": {}
+    },
+    {
+      "name": "reject_missing_field",
+      "kind": "rejection",
+      "fixture": "reject_missing_field.json",
+      "reject": true,
+      "expected": {}
+    }
   ]
 }

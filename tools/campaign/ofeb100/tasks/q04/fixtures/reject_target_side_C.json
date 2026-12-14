@@ -1,0 +1,30 @@
+{
+  "target_side": "C",
+  "target_price_tick": 100,
+  "decision_time_ns": 1000,
+  "min_aggressive_qty": 5,
+  "min_replenishment_qty": 2,
+  "events": [
+    {
+      "kind": "book",
+      "side": "A",
+      "price_tick": 100,
+      "event_time_ns": 100,
+      "recv_time_ns": 100,
+      "decision_time_ns": 1000,
+      "displayed_qty": 10
+    },
+    {
+      "kind": "trade",
+      "side": "A",
+      "price_tick": 100,
+      "event_time_ns": 200,
+      "recv_time_ns": 200,
+      "decision_time_ns": 1000,
+      "qty": 4,
+      "aggressor": "buy",
+      "displayed_before": 10,
+      "displayed_after": 6
+    }
+  ]
+}

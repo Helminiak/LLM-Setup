@@ -2,7 +2,10 @@
 
 q04's frozen API takes six arguments, so the extracted candidate is wrapped
 with a single-payload adapter. Only the keys named in each case's expected
-object are compared, preserving the original subset-oracle semantics.
+object are compared, preserving the original subset-oracle semantics. A case
+with "reject": true asserts that assess raises ValueError on a malformed
+payload; the adapter converts ValueError into a sentinel so the per-payload
+protocol continues and non-ValueError exceptions still abort as execution.
 """
 import json
 import sys
@@ -18,9 +21,12 @@ IMPORTS = [
 ]
 ADAPTER = (
     "\ndef __ofeb_q04_assess_payload(__payload):\n"
-    "    return assess(__payload['events'], __payload['target_side'], "
+    "    try:\n"
+    "        return assess(__payload['events'], __payload['target_side'], "
     "__payload['target_price_tick'], __payload['decision_time_ns'], "
     "__payload['min_aggressive_qty'], __payload['min_replenishment_qty'])\n"
+    "    except ValueError:\n"
+    "        return {'__ofeb_error__': 'ValueError'}\n"
 )
 
 
@@ -39,6 +45,13 @@ def grade(directory, workdir):
         for row, (_, encoded) in zip(rows, results):
             report["assertions"] += 1
             got = json.loads(encoded)
+            if row.get("reject"):
+                if got != {"__ofeb_error__": "ValueError"}:
+                    report["failed"].append([row["name"], 1])
+                continue
+            if "__ofeb_error__" in got:
+                report["failed"].append([row["name"], 1])
+                continue
             for key, value in row["expected"].items():
                 if got.get(key) != value:
                     report["failed"].append([row["name"], 1])
