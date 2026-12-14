@@ -578,6 +578,292 @@
         "gross_cents": 0,
         "limit_cents": 0
       }
+    },
+    {
+      "name": "boundary_short_leg_gross_exposure",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_short_leg_gross_exposure.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            2,
+            "outright",
+            1
+          ]
+        ],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": -1,
+          "calendar_spread": 24
+        },
+        "gross_cents": 80000,
+        "limit_cents": 30000
+      }
+    },
+    {
+      "name": "boundary_equal_magnitude_reversal_refused",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/boundary_equal_magnitude_reversal_refused.json",
+      "expected": {
+        "status": "ok",
+        "sent": [],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 2,
+          "calendar_spread": 0
+        },
+        "gross_cents": 40000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_flip_through_zero_refused",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "no_unauthorized_size_increase"
+      ],
+      "fixture": "fixtures/boundary_flip_through_zero_refused.json",
+      "expected": {
+        "status": "ok",
+        "sent": [],
+        "refused": [
+          [
+            1,
+            "exposure_limit"
+          ]
+        ],
+        "final_positions": {
+          "outright": 1,
+          "calendar_spread": 0
+        },
+        "gross_cents": 20000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_flip_through_zero_reducing",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_flip_through_zero_reducing.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            -5
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": -2,
+          "calendar_spread": 0
+        },
+        "gross_cents": 40000,
+        "limit_cents": 20000
+      }
+    },
+    {
+      "name": "negative_invalid_qty_zero",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_qty_zero.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_seq_zero",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_seq_zero.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_seq_negative",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_seq_negative.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_state_unrecognised",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_state_unrecognised.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_missing_mark",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_missing_mark.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_nonpositive_mark",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_nonpositive_mark.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_missing_position",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_missing_position.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_missing_limit",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "fixture": "fixtures/negative_invalid_missing_limit.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "negative_precedence_invalid_before_unknown",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_precedence_invalid_before_unknown.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
     }
   ]
 }

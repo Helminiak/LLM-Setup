@@ -24,15 +24,15 @@ def _structure_bad(records, revisions, decisions):
     seen_revs = set()
     publications = set()
     for rev_id, rid, _, published_at in revisions:
-        if rev_id <= 0 or published_at < 0 or rev_id in seen_revs:
+        if rev_id <= 0 or rid <= 0 or published_at < 0 or rev_id in seen_revs:
             return True
         if (rid, published_at) in publications:
             return True
         seen_revs.add(rev_id)
         publications.add((rid, published_at))
     seen_dec = set()
-    for decision_id, t, _, _ in decisions:
-        if decision_id <= 0 or t < 0 or decision_id in seen_dec:
+    for decision_id, t, rid, _ in decisions:
+        if decision_id <= 0 or rid <= 0 or t < 0 or decision_id in seen_dec:
             return True
         seen_dec.add(decision_id)
     return False

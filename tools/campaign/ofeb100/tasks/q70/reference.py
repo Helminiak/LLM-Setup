@@ -18,7 +18,7 @@ def reconstruct(packet):
     rev_ids = set()
     seen_pub = set()
     for rev_id, rid, revised_ticks, published_at in revisions:
-        if rev_id <= 0 or published_at < 0 or rev_id in rev_ids:
+        if rev_id <= 0 or rid <= 0 or published_at < 0 or rev_id in rev_ids:
             return early("invalid")
         if (rid, published_at) in seen_pub:
             return early("invalid")
@@ -27,7 +27,7 @@ def reconstruct(packet):
 
     dec_ids = set()
     for decision_id, t, rid, claimed_ticks in decisions:
-        if decision_id <= 0 or t < 0 or decision_id in dec_ids:
+        if decision_id <= 0 or rid <= 0 or t < 0 or decision_id in dec_ids:
             return early("invalid")
         dec_ids.add(decision_id)
 

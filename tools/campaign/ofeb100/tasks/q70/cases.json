@@ -482,6 +482,394 @@
         "pit_total_cents": 8750,
         "claimed_total_cents": 8750
       }
+    },
+    {
+      "name": "boundary_revision_order_independent_ok",
+      "kind": "boundary",
+      "invariants": [
+        "revision_precedence",
+        "revision_causality"
+      ],
+      "fixture": "fixtures/boundary_revision_order_independent_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            3,
+            8,
+            "ok"
+          ]
+        ],
+        "pit_total_ticks": 8,
+        "claimed_total_ticks": 8,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 10000,
+        "claimed_total_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_lookahead_over_superseded_stale",
+      "kind": "boundary",
+      "invariants": [
+        "revision_precedence",
+        "lookahead_rejection"
+      ],
+      "fixture": "fixtures/boundary_lookahead_over_superseded_stale.json",
+      "expected": {
+        "status": "lookahead",
+        "assigned": [
+          [
+            1,
+            8,
+            "lookahead"
+          ]
+        ],
+        "pit_total_ticks": 8,
+        "claimed_total_ticks": 6,
+        "lookahead_count": 1,
+        "discrepancy_ticks": -2,
+        "discrepancy_cents": -2500,
+        "pit_total_cents": 10000,
+        "claimed_total_cents": 7500
+      }
+    },
+    {
+      "name": "boundary_lookahead_over_value_mismatch_status",
+      "kind": "boundary",
+      "invariants": [
+        "lookahead_rejection",
+        "revision_precedence"
+      ],
+      "fixture": "fixtures/boundary_lookahead_over_value_mismatch_status.json",
+      "expected": {
+        "status": "lookahead",
+        "assigned": [
+          [
+            1,
+            7,
+            "lookahead"
+          ],
+          [
+            2,
+            12,
+            "wrong"
+          ]
+        ],
+        "pit_total_ticks": 19,
+        "claimed_total_ticks": 20,
+        "lookahead_count": 1,
+        "discrepancy_ticks": 1,
+        "discrepancy_cents": 1250,
+        "pit_total_cents": 23750,
+        "claimed_total_cents": 25000
+      }
+    },
+    {
+      "name": "boundary_claim_equals_pit_and_future_revision_ok",
+      "kind": "boundary",
+      "invariants": [
+        "lookahead_rejection",
+        "revision_causality"
+      ],
+      "fixture": "fixtures/boundary_claim_equals_pit_and_future_revision_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            7,
+            "ok"
+          ]
+        ],
+        "pit_total_ticks": 7,
+        "claimed_total_ticks": 7,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 8750,
+        "claimed_total_cents": 8750
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_record_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_record_id.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_rev_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_rev_id.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_decision_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_decision_id.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_shared_published_at",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_shared_published_at.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_nonpositive_record_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_nonpositive_record_id.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_nonpositive_rev_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_nonpositive_rev_id.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_nonpositive_decision_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_nonpositive_decision_id.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_negative_event_time",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_negative_event_time.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_negative_decision_time",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_negative_decision_time.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_negative_published_at",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_negative_published_at.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_nonpositive_record_id_revision",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_nonpositive_record_id_revision.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_invalid_nonpositive_record_id_decision",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_nonpositive_record_id_decision.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "pit_total_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "boundary_event_time_equals_decision_time_ok",
+      "kind": "boundary",
+      "invariants": [
+        "revision_causality",
+        "lookahead_rejection"
+      ],
+      "fixture": "fixtures/boundary_event_time_equals_decision_time_ok.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            12,
+            "ok"
+          ]
+        ],
+        "pit_total_ticks": 12,
+        "claimed_total_ticks": 12,
+        "lookahead_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "pit_total_cents": 15000,
+        "claimed_total_cents": 15000
+      }
+    },
+    {
+      "name": "boundary_superseded_original_claim_wrong",
+      "kind": "boundary",
+      "invariants": [
+        "revision_precedence"
+      ],
+      "fixture": "fixtures/boundary_superseded_original_claim_wrong.json",
+      "expected": {
+        "status": "value_mismatch",
+        "assigned": [
+          [
+            1,
+            8,
+            "wrong"
+          ]
+        ],
+        "pit_total_ticks": 8,
+        "claimed_total_ticks": 5,
+        "lookahead_count": 0,
+        "discrepancy_ticks": -3,
+        "discrepancy_cents": -3750,
+        "pit_total_cents": 10000,
+        "claimed_total_cents": 6250
+      }
     }
   ]
 }
