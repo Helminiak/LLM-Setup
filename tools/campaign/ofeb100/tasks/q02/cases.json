@@ -1,8 +1,507 @@
 {
   "cases": [
-    {"name": "snapshot_recovery", "kind": "positive", "fixture": "recovery.json", "expected": {"status": "recovered", "last_seq": 4, "duplicate_count": 1, "bids": [[100, 2]], "asks": [[101, 4]], "sessions": ["RTH-20261212"]}},
-    {"name": "gap_without_recovery", "kind": "negative", "fixture": "unrecovered_gap.json", "expected": {"status": "abstain", "reason": "unrecovered_gap"}},
-    {"name": "receive_time_horizon", "kind": "causality", "fixture": "causality.json", "expected": {"status": "complete", "last_seq": 1, "bids": [[100, 2]], "asks": [], "sessions": ["RTH-20261212"]}},
-    {"name": "duplicate_and_explicit_dst_session", "kind": "positive", "fixture": "dst_duplicate.json", "expected": {"status": "complete", "last_seq": 12, "duplicate_count": 1, "sessions": ["DST-20261101-A", "DST-20261101-B"], "bids": [[99, 2], [100, 1]], "asks": [[101, 1]]}}
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            4
+          ]
+        ],
+        "bids": [
+          [
+            100,
+            2
+          ]
+        ],
+        "duplicate_count": 1,
+        "last_seq": 4,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "recovered"
+      },
+      "fixture": "fixtures/recovery.json",
+      "kind": "positive",
+      "name": "snapshot_recovery"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/unrecovered_gap.json",
+      "kind": "negative",
+      "name": "gap_without_recovery"
+    },
+    {
+      "expected": {
+        "asks": [],
+        "bids": [
+          [
+            100,
+            2
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/causality.json",
+      "kind": "causality",
+      "name": "receive_time_horizon"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            1
+          ]
+        ],
+        "bids": [
+          [
+            99,
+            2
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        "duplicate_count": 1,
+        "last_seq": 12,
+        "sessions": [
+          "DST-20261101-A",
+          "DST-20261101-B"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/dst_duplicate.json",
+      "kind": "positive",
+      "name": "duplicate_and_explicit_dst_session"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            102,
+            1
+          ]
+        ],
+        "bids": [
+          [
+            99,
+            1
+          ],
+          [
+            100,
+            2
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "RTH-Q02",
+          "SNAP-Q02"
+        ],
+        "status": "recovered"
+      },
+      "fixture": "fixtures/snapshot_replaces_book.json",
+      "kind": "positive",
+      "name": "snapshot_replaces_book"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/snapshot_seq_below.json",
+      "kind": "negative",
+      "name": "snapshot_seq_below"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/snapshot_seq_above.json",
+      "kind": "negative",
+      "name": "snapshot_seq_above"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            1
+          ]
+        ],
+        "bids": [
+          [
+            100,
+            2
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "RTH-Q02",
+          "S3"
+        ],
+        "status": "recovered"
+      },
+      "fixture": "fixtures/snapshot_selects_exact_seq.json",
+      "kind": "positive",
+      "name": "snapshot_selects_exact_seq"
+    },
+    {
+      "boundary": true,
+      "expected": {
+        "asks": [
+          [
+            101,
+            2
+          ]
+        ],
+        "bids": [
+          [
+            100,
+            1
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/recv_equals_horizon.json",
+      "kind": "boundary",
+      "name": "recv_time_equals_horizon"
+    },
+    {
+      "boundary": true,
+      "expected": {
+        "asks": [],
+        "bids": [
+          [
+            100,
+            1
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 1,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/event_decision_time_scope.json",
+      "kind": "boundary",
+      "name": "event_decision_time_scope"
+    },
+    {
+      "expected": {
+        "reason": "conflicting_duplicate",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/conflicting_duplicate.json",
+      "kind": "negative",
+      "name": "conflicting_duplicate"
+    },
+    {
+      "expected": {
+        "reason": "conflicting_duplicate",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/conflicting_duplicate_precedes_gap.json",
+      "kind": "negative",
+      "name": "conflicting_duplicate_precedes_gap"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/gap_precedes_invalid_transition.json",
+      "kind": "negative",
+      "name": "gap_precedes_invalid_transition"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            3
+          ]
+        ],
+        "bids": [],
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/cancel_removes_order.json",
+      "kind": "positive",
+      "name": "cancel_removes_order"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            4
+          ]
+        ],
+        "bids": [
+          [
+            100,
+            5
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 3,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/same_price_aggregation.json",
+      "kind": "positive",
+      "name": "same_price_aggregation"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            -1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "bids": [
+          [
+            -5,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/negative_price_tick.json",
+      "kind": "positive",
+      "name": "negative_price_tick"
+    },
+    {
+      "expected": {
+        "asks": [],
+        "bids": [
+          [
+            100,
+            2
+          ]
+        ],
+        "duplicate_count": 2,
+        "last_seq": 1,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/retransmission_counts_once.json",
+      "kind": "positive",
+      "name": "retransmission_counts_once"
+    },
+    {
+      "expected": {
+        "asks": [],
+        "bids": [],
+        "duplicate_count": 0,
+        "last_seq": null,
+        "reason": "no_data",
+        "sessions": [],
+        "status": "abstain"
+      },
+      "fixture": "fixtures/empty_stream_no_data.json",
+      "kind": "negative",
+      "name": "empty_stream_no_data"
+    },
+    {
+      "expected": {
+        "asks": [],
+        "bids": [],
+        "duplicate_count": 0,
+        "last_seq": null,
+        "reason": "no_data",
+        "sessions": [],
+        "status": "abstain"
+      },
+      "fixture": "fixtures/all_events_late_no_data.json",
+      "kind": "negative",
+      "name": "all_events_late_no_data"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            1
+          ]
+        ],
+        "bids": [
+          [
+            100,
+            2
+          ]
+        ],
+        "duplicate_count": 0,
+        "last_seq": 4,
+        "sessions": [
+          "R",
+          "S"
+        ],
+        "status": "recovered"
+      },
+      "fixture": "fixtures/duplicate_snapshot_copies.json",
+      "kind": "positive",
+      "name": "duplicate_snapshot_copies"
+    },
+    {
+      "expected": {
+        "asks": [
+          [
+            101,
+            3
+          ]
+        ],
+        "bids": [],
+        "duplicate_count": 0,
+        "last_seq": 2,
+        "sessions": [
+          "RTH-20261212"
+        ],
+        "status": "complete"
+      },
+      "fixture": "fixtures/modify_replaces_side.json",
+      "kind": "positive",
+      "name": "modify_replaces_side"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_add_duplicate_order.json",
+      "kind": "negative",
+      "name": "invalid_add_duplicate_order"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_modify_missing_order.json",
+      "kind": "negative",
+      "name": "invalid_modify_missing_order"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_cancel_missing_order.json",
+      "kind": "negative",
+      "name": "invalid_cancel_missing_order"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_qty_zero.json",
+      "kind": "negative",
+      "name": "invalid_qty_zero"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_qty_negative.json",
+      "kind": "negative",
+      "name": "invalid_qty_negative"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_side.json",
+      "kind": "negative",
+      "name": "invalid_side"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_price.json",
+      "kind": "negative",
+      "name": "invalid_price"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_kind.json",
+      "kind": "negative",
+      "name": "invalid_kind"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_order_id.json",
+      "kind": "negative",
+      "name": "invalid_order_id"
+    },
+    {
+      "expected": {
+        "reason": "invalid_transition",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/invalid_seq.json",
+      "kind": "negative",
+      "name": "invalid_seq"
+    },
+    {
+      "expected": {
+        "reason": "unrecovered_gap",
+        "status": "abstain"
+      },
+      "fixture": "fixtures/malformed_snapshot_unrecovered_gap.json",
+      "kind": "negative",
+      "name": "malformed_snapshot_unrecovered_gap"
+    }
   ]
 }

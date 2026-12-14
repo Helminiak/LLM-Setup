@@ -1,0 +1,61 @@
+{
+  "decision_time_ns": 500,
+  "snapshots": [
+    {
+      "snapshot_seq": 3,
+      "session_id": "SNAP-Q02",
+      "orders": [
+        {
+          "order_id": "b1",
+          "side": "B",
+          "price_tick": 100,
+          "qty": 2
+        },
+        {
+          "order_id": "c1",
+          "side": "A",
+          "price_tick": 102,
+          "qty": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "add",
+      "order_id": "b1",
+      "side": "B",
+      "price_tick": 100,
+      "qty": 5,
+      "event_time_ns": 100,
+      "recv_time_ns": 100,
+      "decision_time_ns": 500,
+      "session_id": "RTH-Q02"
+    },
+    {
+      "seq": 2,
+      "kind": "add",
+      "order_id": "a1",
+      "side": "A",
+      "price_tick": 101,
+      "qty": 1,
+      "event_time_ns": 200,
+      "recv_time_ns": 200,
+      "decision_time_ns": 500,
+      "session_id": "RTH-Q02"
+    },
+    {
+      "seq": 4,
+      "kind": "add",
+      "order_id": "d1",
+      "side": "B",
+      "price_tick": 99,
+      "qty": 1,
+      "event_time_ns": 400,
+      "recv_time_ns": 400,
+      "decision_time_ns": 500,
+      "session_id": "RTH-Q02"
+    }
+  ]
+}

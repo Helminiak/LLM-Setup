@@ -2,33 +2,12 @@
   "api": "assess_portfolio",
   "cases": [
     {
-      "name": "portfolio_one_inside",
-      "fixture": "portfolio_one_inside",
-      "kind": "positive",
-      "invariants": [
-        "deterministic_limits"
-      ],
       "classes": [
         "positive",
         "boundary"
       ],
       "expected": {
-        "decision": "approve",
         "approved_qty": 1,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             301,
@@ -38,6 +17,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -46,36 +33,6 @@
         "projected_portfolio_contracts": 5,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "portfolio_exact_boundary",
-      "fixture": "portfolio_exact_boundary",
-      "kind": "risk",
-      "invariants": [
-        "deterministic_limits"
-      ],
-      "classes": [
-        "positive",
-        "boundary"
-      ],
-      "expected": {
-        "decision": "approve",
-        "approved_qty": 2,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -85,7 +42,59 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "portfolio_one_inside",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "positive",
+      "name": "portfolio_one_inside"
+    },
+    {
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 2,
         "average_entry_ticks": [
           [
             301,
@@ -95,6 +104,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -103,37 +120,6 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "portfolio_one_outside_each_leg_legal",
-      "fixture": "portfolio_one_outside_each_leg_legal",
-      "kind": "negative",
-      "invariants": [
-        "deterministic_limits"
-      ],
-      "classes": [
-        "negative",
-        "boundary",
-        "targeted_mutation"
-      ],
-      "expected": {
-        "decision": "portfolio_limit",
-        "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -143,7 +129,60 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "portfolio_exact_boundary",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "portfolio_exact_boundary"
+    },
+    {
+      "classes": [
+        "negative",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 0,
         "average_entry_ticks": [
           [
             301,
@@ -153,6 +192,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -161,39 +208,183 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
+      "fixture": "portfolio_one_outside_each_leg_legal",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
       },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "negative",
       "mutant_targets": [
         "deterministic_limits"
-      ]
+      ],
+      "name": "portfolio_one_outside_each_leg_legal"
     },
     {
-      "name": "leg_exact_boundary",
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          2
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
       "fixture": "leg_exact_boundary",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
       "kind": "positive",
-      "invariants": [
-        "deterministic_limits"
-      ],
+      "name": "leg_exact_boundary"
+    },
+    {
       "classes": [
         "positive",
         "boundary"
       ],
       "expected": {
-        "decision": "approve",
         "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            291,
+            3
+          ],
+          [
+            398,
+            2
+          ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 22500,
+        "net_pnl_cents": 20000,
         "positions": [
           3,
-          1
+          2
         ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 22500,
         "working_qty": [
           [
             0,
@@ -203,121 +394,59 @@
             0,
             0
           ]
-        ],
-        "average_entry_ticks": [
-          [
-            301,
-            3
-          ],
-          [
-            200,
-            1
-          ]
-        ],
-        "projected_leg_contracts": [
-          3,
-          2
-        ],
-        "projected_portfolio_contracts": 5,
-        "realized_gross_cents": 0,
-        "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
+        ]
       },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "leg_one_inside",
       "fixture": "leg_one_inside",
-      "kind": "risk",
-      "invariants": [
-        "deterministic_limits"
-      ],
-      "classes": [
-        "positive",
-        "boundary"
-      ],
-      "expected": {
-        "decision": "approve",
-        "approved_qty": 1,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
-        "average_entry_ticks": [
-          [
-            301,
-            3
-          ],
-          [
-            200,
-            1
-          ]
-        ],
-        "projected_leg_contracts": [
-          3,
-          2
-        ],
-        "projected_portfolio_contracts": 5,
-        "realized_gross_cents": 0,
-        "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "leg_one_outside_both_limits_fail",
-      "fixture": "leg_one_outside_both_limits_fail",
-      "kind": "risk",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
       "invariants": [
         "deterministic_limits"
       ],
+      "kind": "risk",
+      "name": "leg_one_inside"
+    },
+    {
       "classes": [
         "negative",
         "boundary"
       ],
       "expected": {
-        "decision": "leg_limit",
         "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             301,
@@ -327,6 +456,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "leg_limit",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -335,36 +472,6 @@
         "projected_portfolio_contracts": 8,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "offset_positions_do_not_create_credit",
-      "fixture": "offset_positions_do_not_create_credit",
-      "kind": "risk",
-      "invariants": [
-        "deterministic_limits"
-      ],
-      "classes": [
-        "negative",
-        "targeted_mutation"
-      ],
-      "expected": {
-        "decision": "portfolio_limit",
-        "approved_qty": 0,
-        "positions": [
-          3,
-          -2
-        ],
         "working_qty": [
           [
             0,
@@ -374,7 +481,59 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "leg_one_outside_both_limits_fail",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "fail",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "leg_one_outside_both_limits_fail"
+    },
+    {
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 0,
         "average_entry_ticks": [
           [
             301,
@@ -385,6 +544,14 @@
             2
           ]
         ],
+        "cost_cents": 3125,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 3750,
+        "net_pnl_cents": 625,
+        "positions": [
+          3,
+          -2
+        ],
         "projected_leg_contracts": [
           3,
           4
@@ -392,48 +559,70 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 3750,
-        "gross_pnl_cents": 3750,
-        "cost_cents": 3125,
-        "net_pnl_cents": 625
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "pass"
-      },
-      "mutant_targets": [
-        "deterministic_limits"
-      ]
-    },
-    {
-      "name": "opposite_pending_orders_reserve_independent_subsets",
-      "fixture": "opposite_pending_orders_reserve_independent_subsets",
-      "kind": "risk",
-      "invariants": [
-        "deterministic_limits"
-      ],
-      "classes": [
-        "negative"
-      ],
-      "expected": {
-        "decision": "leg_limit",
-        "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
-            3
+            0
           ],
           [
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "offset_positions_do_not_create_credit",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "mutant_targets": [
+        "deterministic_limits"
+      ],
+      "name": "offset_positions_do_not_create_credit"
+    },
+    {
+      "classes": [
+        "negative"
+      ],
+      "expected": {
+        "approved_qty": 0,
         "average_entry_ticks": [
           [
             301,
@@ -443,6 +632,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "leg_limit",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           5,
@@ -451,48 +648,69 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
+        "working_qty": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
+      "fixture": "opposite_pending_orders_reserve_independent_subsets",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "snapshot_older",
-      "fixture": "snapshot_older",
-      "kind": "risk",
+        "m20": "fail",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
       "invariants": [
-        "position_reconciliation",
         "deterministic_limits"
       ],
+      "kind": "risk",
+      "name": "opposite_pending_orders_reserve_independent_subsets"
+    },
+    {
       "classes": [
         "negative",
         "boundary",
         "interaction"
       ],
       "expected": {
-        "decision": "approve",
         "approved_qty": 1,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             301,
@@ -503,6 +721,14 @@
             1
           ]
         ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
+        ],
         "projected_leg_contracts": [
           4,
           1
@@ -510,39 +736,6 @@
         "projected_portfolio_contracts": 5,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "snapshot_exact_boundary",
-      "fixture": "snapshot_exact_boundary",
-      "kind": "risk",
-      "invariants": [
-        "position_reconciliation",
-        "deterministic_limits"
-      ],
-      "classes": [
-        "positive",
-        "boundary",
-        "interaction",
-        "targeted_mutation"
-      ],
-      "expected": {
-        "decision": "portfolio_limit",
-        "approved_qty": 0,
-        "positions": [
-          2,
-          -3
-        ],
         "working_qty": [
           [
             0,
@@ -550,9 +743,64 @@
           ],
           [
             0,
-            1
+            0
           ]
-        ],
+        ]
+      },
+      "fixture": "snapshot_older",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "fail",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "snapshot_older"
+    },
+    {
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 0,
         "average_entry_ticks": [
           [
             200,
@@ -563,6 +811,14 @@
             3
           ]
         ],
+        "cost_cents": 4375,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 625,
+        "positions": [
+          2,
+          -3
+        ],
         "projected_leg_contracts": [
           3,
           4
@@ -570,30 +826,67 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 5000,
         "unrealized_gross_cents": 0,
-        "gross_pnl_cents": 5000,
-        "cost_cents": 4375,
-        "net_pnl_cents": 625
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
       },
+      "fixture": "snapshot_exact_boundary",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
         "m2": "fail",
-        "m3": "pass"
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "fail",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
       },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
       "mutant_targets": [
         "deterministic_limits",
         "position_reconciliation"
-      ]
+      ],
+      "name": "snapshot_exact_boundary"
     },
     {
-      "name": "snapshot_newer",
-      "fixture": "snapshot_newer",
-      "kind": "risk",
-      "invariants": [
-        "position_reconciliation",
-        "deterministic_limits"
-      ],
       "classes": [
         "positive",
         "boundary",
@@ -601,22 +894,7 @@
         "targeted_mutation"
       ],
       "expected": {
-        "decision": "portfolio_limit",
         "approved_qty": 0,
-        "positions": [
-          2,
-          -3
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            1
-          ]
-        ],
         "average_entry_ticks": [
           [
             200,
@@ -627,6 +905,14 @@
             3
           ]
         ],
+        "cost_cents": 4375,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 625,
+        "positions": [
+          2,
+          -3
+        ],
         "projected_leg_contracts": [
           3,
           4
@@ -634,49 +920,72 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 5000,
         "unrealized_gross_cents": 0,
-        "gross_pnl_cents": 5000,
-        "cost_cents": 4375,
-        "net_pnl_cents": 625
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
       },
+      "fixture": "snapshot_newer",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
         "m2": "pass",
-        "m3": "pass"
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "fail",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
       },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
       "mutant_targets": [
         "deterministic_limits"
-      ]
+      ],
+      "name": "snapshot_newer"
     },
     {
-      "name": "snapshot_watermark_followed_by_old_and_new_fills",
-      "fixture": "snapshot_watermark_followed_by_old_and_new_fills",
-      "kind": "risk",
-      "invariants": [
-        "position_reconciliation"
-      ],
       "classes": [
         "positive",
         "negative"
       ],
       "expected": {
-        "decision": "portfolio_limit",
         "approved_qty": 0,
-        "positions": [
-          2,
-          -4
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             200,
@@ -687,6 +996,14 @@
             4
           ]
         ],
+        "cost_cents": 5000,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 3750,
+        "net_pnl_cents": -1250,
+        "positions": [
+          2,
+          -4
+        ],
         "projected_leg_contracts": [
           3,
           4
@@ -694,48 +1011,69 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 5000,
         "unrealized_gross_cents": -1250,
-        "gross_pnl_cents": 3750,
-        "cost_cents": 5000,
-        "net_pnl_cents": -1250
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
+      "fixture": "snapshot_watermark_followed_by_old_and_new_fills",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "fail",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "risk",
+      "name": "snapshot_watermark_followed_by_old_and_new_fills"
     },
     {
-      "name": "race_fill_after_cancel_request_before_ack",
-      "fixture": "race_fill_after_cancel_request_before_ack",
-      "kind": "risk",
-      "invariants": [
-        "position_reconciliation",
-        "deterministic_limits"
-      ],
       "classes": [
         "positive",
         "interaction",
         "targeted_mutation"
       ],
       "expected": {
-        "decision": "portfolio_limit",
         "approved_qty": 0,
-        "positions": [
-          -2,
-          2
-        ],
-        "working_qty": [
-          [
-            1,
-            1
-          ],
-          [
-            1,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             210,
@@ -746,6 +1084,14 @@
             2
           ]
         ],
+        "cost_cents": 3750,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 13750,
+        "positions": [
+          -2,
+          2
+        ],
         "projected_leg_contracts": [
           4,
           3
@@ -753,48 +1099,71 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 7500,
         "unrealized_gross_cents": 10000,
-        "gross_pnl_cents": 17500,
-        "cost_cents": 3750,
-        "net_pnl_cents": 13750
+        "working_qty": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
       },
+      "fixture": "race_fill_after_cancel_request_before_ack",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "fail",
+        "m10": "pass",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "fail",
+        "m15": "fail",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
         "m2": "pass",
-        "m3": "pass"
+        "m20": "fail",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "fail",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "fail",
+        "reference": "pass"
       },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
       "mutant_targets": [
         "deterministic_limits"
-      ]
+      ],
+      "name": "race_fill_after_cancel_request_before_ack"
     },
     {
-      "name": "race_ack_removes_only_remaining_leaves",
-      "fixture": "race_ack_removes_only_remaining_leaves",
-      "kind": "risk",
-      "invariants": [
-        "position_reconciliation"
-      ],
       "classes": [
         "positive"
       ],
       "expected": {
-        "decision": "portfolio_limit",
         "approved_qty": 0,
-        "positions": [
-          -2,
-          2
-        ],
-        "working_qty": [
-          [
-            0,
-            1
-          ],
-          [
-            1,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             210,
@@ -805,6 +1174,14 @@
             2
           ]
         ],
+        "cost_cents": 3750,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 13750,
+        "positions": [
+          -2,
+          2
+        ],
         "projected_leg_contracts": [
           4,
           3
@@ -812,45 +1189,67 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 7500,
         "unrealized_gross_cents": 10000,
-        "gross_pnl_cents": 17500,
-        "cost_cents": 3750,
-        "net_pnl_cents": 13750
+        "working_qty": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
       },
+      "fixture": "race_ack_removes_only_remaining_leaves",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "fail",
+        "m10": "fail",
+        "m11": "fail",
+        "m12": "pass",
+        "m13": "fail",
+        "m14": "fail",
+        "m15": "fail",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
         "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "fill_closes_and_reverses_fifo",
-      "fixture": "fill_closes_and_reverses_fifo",
-      "kind": "risk",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
       "invariants": [
         "position_reconciliation"
       ],
+      "kind": "risk",
+      "name": "race_ack_removes_only_remaining_leaves"
+    },
+    {
       "classes": [
         "positive"
       ],
       "expected": {
-        "decision": "approve",
         "approved_qty": 1,
-        "positions": [
-          -1,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             103,
@@ -861,6 +1260,14 @@
             1
           ]
         ],
+        "cost_cents": 5000,
+        "decision": "approve",
+        "gross_pnl_cents": 12500,
+        "net_pnl_cents": 7500,
+        "positions": [
+          -1,
+          1
+        ],
         "projected_leg_contracts": [
           1,
           2
@@ -868,35 +1275,6 @@
         "projected_portfolio_contracts": 3,
         "realized_gross_cents": 10000,
         "unrealized_gross_cents": 2500,
-        "gross_pnl_cents": 12500,
-        "cost_cents": 5000,
-        "net_pnl_cents": 7500
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "fill_flattens_leg",
-      "fixture": "fill_flattens_leg",
-      "kind": "risk",
-      "invariants": [
-        "position_reconciliation"
-      ],
-      "classes": [
-        "positive"
-      ],
-      "expected": {
-        "decision": "approve",
-        "approved_qty": 1,
-        "positions": [
-          0,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -906,13 +1284,72 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "fill_closes_and_reverses_fifo",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m16": "fail",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "risk",
+      "name": "fill_closes_and_reverses_fifo"
+    },
+    {
+      "classes": [
+        "positive"
+      ],
+      "expected": {
+        "approved_qty": 1,
         "average_entry_ticks": [
           null,
           [
             200,
             1
           ]
+        ],
+        "cost_cents": 4375,
+        "decision": "approve",
+        "gross_pnl_cents": 11250,
+        "net_pnl_cents": 6875,
+        "positions": [
+          0,
+          1
         ],
         "projected_leg_contracts": [
           0,
@@ -921,46 +1358,155 @@
         "projected_portfolio_contracts": 2,
         "realized_gross_cents": 10000,
         "unrealized_gross_cents": 1250,
-        "gross_pnl_cents": 11250,
-        "cost_cents": 4375,
-        "net_pnl_cents": 6875
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
+      "fixture": "fill_flattens_leg",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "pass",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "fail",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "risk",
+      "name": "fill_flattens_leg"
     },
     {
-      "name": "halt_received_one_before",
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 0,
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 2500,
+        "decision": "halted",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
       "fixture": "halt_received_one_before",
-      "kind": "risk",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "fail",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
       "invariants": [
         "emergency_inhibition"
       ],
+      "kind": "risk",
+      "name": "halt_received_one_before"
+    },
+    {
       "classes": [
         "negative",
         "boundary"
       ],
       "expected": {
-        "decision": "halted",
         "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             301,
@@ -971,6 +1517,14 @@
             1
           ]
         ],
+        "cost_cents": 2500,
+        "decision": "halted",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
+        ],
         "projected_leg_contracts": [
           3,
           3
@@ -978,103 +1532,68 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "halt_received_exact_boundary",
       "fixture": "halt_received_exact_boundary",
-      "kind": "risk",
-      "invariants": [
-        "emergency_inhibition"
-      ],
-      "classes": [
-        "negative",
-        "boundary"
-      ],
-      "expected": {
-        "decision": "halted",
-        "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
-        "average_entry_ticks": [
-          [
-            301,
-            3
-          ],
-          [
-            200,
-            1
-          ]
-        ],
-        "projected_leg_contracts": [
-          3,
-          3
-        ],
-        "projected_portfolio_contracts": 6,
-        "realized_gross_cents": 0,
-        "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "halt_received_one_after",
-      "fixture": "halt_received_one_after",
-      "kind": "causality",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "fail",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
       "invariants": [
         "emergency_inhibition"
       ],
+      "kind": "risk",
+      "name": "halt_received_exact_boundary"
+    },
+    {
       "classes": [
         "positive",
         "boundary"
       ],
       "expected": {
-        "decision": "approve",
         "approved_qty": 2,
-        "positions": [
-          3,
-          1
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            0
-          ]
-        ],
         "average_entry_ticks": [
           [
             301,
@@ -1085,6 +1604,14 @@
             1
           ]
         ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
+        ],
         "projected_leg_contracts": [
           3,
           3
@@ -1092,49 +1619,69 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
+      "fixture": "halt_received_one_after",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "pass",
-        "m3": "pass"
-      }
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "kind": "causality",
+      "name": "halt_received_one_after"
     },
     {
-      "name": "halt_precedes_both_limits_even_after_reconcile",
-      "fixture": "halt_precedes_both_limits_even_after_reconcile",
-      "kind": "risk",
-      "invariants": [
-        "emergency_inhibition",
-        "deterministic_limits",
-        "position_reconciliation"
-      ],
       "classes": [
         "negative",
         "interaction",
         "targeted_mutation"
       ],
       "expected": {
-        "decision": "halted",
         "approved_qty": 0,
-        "positions": [
-          2,
-          -3
-        ],
-        "working_qty": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            1
-          ]
-        ],
         "average_entry_ticks": [
           [
             200,
@@ -1145,6 +1692,14 @@
             3
           ]
         ],
+        "cost_cents": 4375,
+        "decision": "halted",
+        "gross_pnl_cents": 5000,
+        "net_pnl_cents": 625,
+        "positions": [
+          2,
+          -3
+        ],
         "projected_leg_contracts": [
           6,
           4
@@ -1152,40 +1707,6 @@
         "projected_portfolio_contracts": 10,
         "realized_gross_cents": 5000,
         "unrealized_gross_cents": 0,
-        "gross_pnl_cents": 5000,
-        "cost_cents": 4375,
-        "net_pnl_cents": 625
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "fail",
-        "m3": "fail"
-      },
-      "mutant_targets": [
-        "position_reconciliation",
-        "emergency_inhibition"
-      ]
-    },
-    {
-      "name": "authoritative_release_reenables_boundary_order",
-      "fixture": "authoritative_release_reenables_boundary_order",
-      "kind": "positive",
-      "invariants": [
-        "emergency_inhibition"
-      ],
-      "classes": [
-        "positive",
-        "interaction"
-      ],
-      "expected": {
-        "decision": "approve",
-        "approved_qty": 2,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -1193,9 +1714,67 @@
           ],
           [
             0,
-            0
+            1
           ]
-        ],
+        ]
+      },
+      "fixture": "halt_precedes_both_limits_even_after_reconcile",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "fail",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "fail",
+        "m3": "fail",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "fail",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits",
+        "position_reconciliation"
+      ],
+      "kind": "risk",
+      "mutant_targets": [
+        "position_reconciliation",
+        "emergency_inhibition"
+      ],
+      "name": "halt_precedes_both_limits_even_after_reconcile"
+    },
+    {
+      "classes": [
+        "positive",
+        "interaction"
+      ],
+      "expected": {
+        "approved_qty": 2,
         "average_entry_ticks": [
           [
             301,
@@ -1205,6 +1784,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -1213,38 +1800,6 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "release_does_not_waive_portfolio_limit",
-      "fixture": "release_does_not_waive_portfolio_limit",
-      "kind": "risk",
-      "invariants": [
-        "emergency_inhibition",
-        "deterministic_limits"
-      ],
-      "classes": [
-        "positive",
-        "interaction",
-        "targeted_mutation"
-      ],
-      "expected": {
-        "decision": "portfolio_limit",
-        "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -1254,7 +1809,60 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "authoritative_release_reenables_boundary_order",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "fail",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "kind": "positive",
+      "name": "authoritative_release_reenables_boundary_order"
+    },
+    {
+      "classes": [
+        "positive",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 0,
         "average_entry_ticks": [
           [
             301,
@@ -1264,6 +1872,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -1272,39 +1888,6 @@
         "projected_portfolio_contracts": 7,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "fail",
-        "m2": "pass",
-        "m3": "pass"
-      },
-      "mutant_targets": [
-        "deterministic_limits"
-      ]
-    },
-    {
-      "name": "release_after_cutoff_cannot_reenable_order",
-      "fixture": "release_after_cutoff_cannot_reenable_order",
-      "kind": "causality",
-      "invariants": [
-        "emergency_inhibition"
-      ],
-      "classes": [
-        "negative",
-        "interaction"
-      ],
-      "expected": {
-        "decision": "halted",
-        "approved_qty": 0,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -1314,7 +1897,63 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "release_does_not_waive_portfolio_limit",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "fail",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "mutant_targets": [
+        "deterministic_limits"
+      ],
+      "name": "release_does_not_waive_portfolio_limit"
+    },
+    {
+      "classes": [
+        "negative",
+        "interaction"
+      ],
+      "expected": {
+        "approved_qty": 0,
         "average_entry_ticks": [
           [
             301,
@@ -1324,6 +1963,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "halted",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -1332,36 +1979,6 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "integer_cents_above_float_precision",
-      "fixture": "integer_cents_above_float_precision",
-      "kind": "risk",
-      "invariants": [
-        "deterministic_limits"
-      ],
-      "classes": [
-        "positive",
-        "boundary"
-      ],
-      "expected": {
-        "decision": "approve",
-        "approved_qty": 2,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -1371,7 +1988,59 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "release_after_cutoff_cannot_reenable_order",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "fail",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "kind": "causality",
+      "name": "release_after_cutoff_cannot_reenable_order"
+    },
+    {
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 2,
         "average_entry_ticks": [
           [
             301,
@@ -1381,6 +2050,14 @@
             200,
             1
           ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 9007199254748493,
+        "net_pnl_cents": 9007199254745993,
+        "positions": [
+          3,
+          1
         ],
         "projected_leg_contracts": [
           3,
@@ -1389,39 +2066,6 @@
         "projected_portfolio_contracts": 6,
         "realized_gross_cents": 9007199254740993,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 9007199254748493,
-        "cost_cents": 2500,
-        "net_pnl_cents": 9007199254745993
-      },
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass"
-      }
-    },
-    {
-      "name": "same_sequence_reconciliation_frees_capacity",
-      "fixture": "same_sequence_reconciliation_frees_capacity",
-      "kind": "positive",
-      "invariants": [
-        "position_reconciliation",
-        "deterministic_limits"
-      ],
-      "classes": [
-        "positive",
-        "boundary",
-        "interaction",
-        "targeted_mutation"
-      ],
-      "expected": {
-        "decision": "approve",
-        "approved_qty": 1,
-        "positions": [
-          3,
-          1
-        ],
         "working_qty": [
           [
             0,
@@ -1431,7 +2075,61 @@
             0,
             0
           ]
-        ],
+        ]
+      },
+      "fixture": "integer_cents_above_float_precision",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "integer_cents_above_float_precision"
+    },
+    {
+      "classes": [
+        "positive",
+        "boundary",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 1,
         "average_entry_ticks": [
           [
             301,
@@ -1442,6 +2140,14 @@
             1
           ]
         ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 5000,
+        "positions": [
+          3,
+          1
+        ],
         "projected_leg_contracts": [
           4,
           1
@@ -1449,20 +2155,1563 @@
         "projected_portfolio_contracts": 5,
         "realized_gross_cents": 0,
         "unrealized_gross_cents": 7500,
-        "gross_pnl_cents": 7500,
-        "cost_cents": 2500,
-        "net_pnl_cents": 5000
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
       },
+      "fixture": "same_sequence_reconciliation_frees_capacity",
       "implementations": {
-        "reference": "pass",
         "alt_correct": "pass",
         "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
         "m2": "fail",
-        "m3": "pass"
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "fail",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
       },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "positive",
       "mutant_targets": [
         "position_reconciliation"
-      ]
+      ],
+      "name": "same_sequence_reconciliation_frees_capacity"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 0,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            1000,
+            5
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "leg_limit",
+        "gross_pnl_cents": 0,
+        "net_pnl_cents": 0,
+        "positions": [
+          1,
+          -5
+        ],
+        "projected_leg_contracts": [
+          2,
+          5
+        ],
+        "projected_portfolio_contracts": 7,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 0,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "nonproposed_leg_sets_leg_limit",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "negative",
+      "name": "nonproposed_leg_sets_leg_limit"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "negative",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 0,
+        "average_entry_ticks": [
+          [
+            300,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": 8750,
+        "net_pnl_cents": 8750,
+        "positions": [
+          3,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          2
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 8750,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "nonproposed_leg_sets_portfolio_limit",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "negative",
+      "name": "nonproposed_leg_sets_portfolio_limit"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "positive",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            804,
+            4
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2500,
+        "positions": [
+          1,
+          4
+        ],
+        "projected_leg_contracts": [
+          2,
+          4
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 2500,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "nonproposed_leg_exact_boundary",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "positive",
+      "name": "nonproposed_leg_exact_boundary"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "positive"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            600,
+            3
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": -1250,
+        "net_pnl_cents": -1250,
+        "positions": [
+          1,
+          -3
+        ],
+        "projected_leg_contracts": [
+          2,
+          3
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": -1250,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "nonproposed_leg_inside",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "fail",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "positive",
+      "name": "nonproposed_leg_inside"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "positive",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": -3,
+        "average_entry_ticks": [
+          [
+            200,
+            2
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 6250,
+        "net_pnl_cents": 6250,
+        "positions": [
+          2,
+          1
+        ],
+        "projected_leg_contracts": [
+          2,
+          2
+        ],
+        "projected_portfolio_contracts": 4,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 6250,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "approve_returns_signed_negative_qty",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "fail",
+        "m21": "fail",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "positive",
+      "name": "approve_returns_signed_negative_qty"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "risk",
+        "interaction"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 3750,
+        "net_pnl_cents": 3750,
+        "positions": [
+          1,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          1
+        ],
+        "projected_portfolio_contracts": 4,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 3750,
+        "working_qty": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "working_sell_leaves_cross_zero_dominate",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "fail",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "pass",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "working_sell_leaves_cross_zero_dominate"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "negative",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 0,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "portfolio_limit",
+        "gross_pnl_cents": -3750,
+        "net_pnl_cents": -3750,
+        "positions": [
+          -1,
+          -1
+        ],
+        "projected_leg_contracts": [
+          4,
+          1
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": -3750,
+        "working_qty": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "negative_position_working_buy_crosses_zero",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "fail",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "fail",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "pass",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "fail",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "negative",
+      "name": "negative_position_working_buy_crosses_zero"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "positive",
+        "interaction",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            130,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 2500,
+        "decision": "approve",
+        "gross_pnl_cents": 57500,
+        "net_pnl_cents": 55000,
+        "positions": [
+          1,
+          1
+        ],
+        "projected_leg_contracts": [
+          1,
+          2
+        ],
+        "projected_portfolio_contracts": 3,
+        "realized_gross_cents": 62500,
+        "unrealized_gross_cents": -5000,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "fill_short_fifo_crosses_zero_to_long",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "fail",
+        "m15": "fail",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "risk",
+      "name": "fill_short_fifo_crosses_zero_to_long"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "risk",
+        "boundary",
+        "interaction"
+      ],
+      "expected": {
+        "approved_qty": -1,
+        "average_entry_ticks": [
+          [
+            201,
+            2
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 625,
+        "decision": "approve",
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 1875,
+        "positions": [
+          2,
+          1
+        ],
+        "projected_leg_contracts": [
+          2,
+          3
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 2500,
+        "working_qty": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "fixture": "fill_partial_then_cancel_ack_removes_remaining_leaves",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "fail",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "fail",
+        "m21": "fail",
+        "m22": "pass",
+        "m23": "pass",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "fail",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "fill_partial_then_cancel_ack_removes_remaining_leaves"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "positive",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2500,
+        "positions": [
+          1,
+          1
+        ],
+        "projected_leg_contracts": [
+          4,
+          2
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 2500,
+        "working_qty": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "cancel_request_alone_keeps_working_leaves",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "positive",
+      "name": "cancel_request_alone_keeps_working_leaves"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "positive",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2500,
+        "positions": [
+          1,
+          1
+        ],
+        "projected_leg_contracts": [
+          1,
+          3
+        ],
+        "projected_portfolio_contracts": 4,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 2500,
+        "working_qty": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "fixture": "cancel_ack_missing_id_is_noop",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "fail",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "fail",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "positive",
+      "name": "cancel_ack_missing_id_is_noop"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "causality",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            110,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 625,
+        "decision": "approve",
+        "gross_pnl_cents": -12500,
+        "net_pnl_cents": -13125,
+        "positions": [
+          1,
+          1
+        ],
+        "projected_leg_contracts": [
+          2,
+          1
+        ],
+        "projected_portfolio_contracts": 3,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": -12500,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "event_time_after_cutoff_still_applied_by_recv_time",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "causality",
+      "name": "event_time_after_cutoff_still_applied_by_recv_time"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "causality",
+        "negative"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            100,
+            1
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 0,
+        "net_pnl_cents": 0,
+        "positions": [
+          1,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          1
+        ],
+        "projected_portfolio_contracts": 4,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 0,
+        "working_qty": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "fill_after_cutoff_ignored_despite_event_time_before",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "kind": "causality",
+      "name": "fill_after_cutoff_ignored_despite_event_time_before"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "causality",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 2,
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "approve",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 7500,
+        "positions": [
+          3,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "equal_recv_time_tie_uses_list_order_halt_then_release",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "fail",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "fail",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "kind": "causality",
+      "name": "equal_recv_time_tie_uses_list_order_halt_then_release"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "risk",
+        "boundary"
+      ],
+      "expected": {
+        "approved_qty": 0,
+        "average_entry_ticks": [
+          [
+            301,
+            3
+          ],
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 0,
+        "decision": "halted",
+        "gross_pnl_cents": 7500,
+        "net_pnl_cents": 7500,
+        "positions": [
+          3,
+          1
+        ],
+        "projected_leg_contracts": [
+          3,
+          3
+        ],
+        "projected_portfolio_contracts": 6,
+        "realized_gross_cents": 0,
+        "unrealized_gross_cents": 7500,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "equal_recv_time_tie_uses_list_order_release_then_halt",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "fail",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "kind": "risk",
+      "name": "equal_recv_time_tie_uses_list_order_release_then_halt"
+    },
+    {
+      "boundary": false,
+      "classes": [
+        "risk",
+        "targeted_mutation",
+        "interaction"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          [
+            200,
+            2
+          ],
+          [
+            201,
+            1
+          ]
+        ],
+        "cost_cents": 1875,
+        "decision": "approve",
+        "gross_pnl_cents": 10000,
+        "net_pnl_cents": 8125,
+        "positions": [
+          2,
+          -1
+        ],
+        "projected_leg_contracts": [
+          3,
+          2
+        ],
+        "projected_portfolio_contracts": 5,
+        "realized_gross_cents": 5000,
+        "unrealized_gross_cents": 5000,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "fixture": "reconcile_replaces_orders_not_merges",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "fail",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "pass",
+        "m16": "pass",
+        "m17": "fail",
+        "m18": "fail",
+        "m19": "fail",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "fail",
+        "m3": "pass",
+        "m30": "pass",
+        "m31": "pass",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "position_reconciliation",
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "reconcile_replaces_orders_not_merges"
+    },
+    {
+      "boundary": true,
+      "classes": [
+        "risk",
+        "boundary",
+        "targeted_mutation"
+      ],
+      "expected": {
+        "approved_qty": 1,
+        "average_entry_ticks": [
+          null,
+          [
+            200,
+            1
+          ]
+        ],
+        "cost_cents": 625,
+        "decision": "approve",
+        "gross_pnl_cents": 1250,
+        "net_pnl_cents": 625,
+        "positions": [
+          0,
+          1
+        ],
+        "projected_leg_contracts": [
+          0,
+          2
+        ],
+        "projected_portfolio_contracts": 2,
+        "realized_gross_cents": 1250,
+        "unrealized_gross_cents": 0,
+        "working_qty": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fixture": "large_integer_tick_difference_exact",
+      "implementations": {
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m10": "pass",
+        "m11": "pass",
+        "m12": "pass",
+        "m13": "pass",
+        "m14": "pass",
+        "m15": "fail",
+        "m16": "pass",
+        "m17": "pass",
+        "m18": "fail",
+        "m19": "pass",
+        "m2": "pass",
+        "m20": "pass",
+        "m21": "pass",
+        "m22": "pass",
+        "m23": "fail",
+        "m24": "pass",
+        "m25": "pass",
+        "m26": "pass",
+        "m27": "pass",
+        "m28": "fail",
+        "m29": "pass",
+        "m3": "pass",
+        "m30": "fail",
+        "m31": "fail",
+        "m32": "pass",
+        "m33": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "reference": "pass"
+      },
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "kind": "risk",
+      "name": "large_integer_tick_difference_exact"
     }
   ]
 }
