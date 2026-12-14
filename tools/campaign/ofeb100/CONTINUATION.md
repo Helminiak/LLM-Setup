@@ -105,3 +105,15 @@ Two changes, both small:
 It is deliberately conservative: a card being claimed right now has a run record or a fresh
 `started_at`, so the sweep cannot take work away from a live worker.
 
+
+## A review that cannot publish its verdict (2026-12-14)
+
+The second acceptance lane runs the Codex CLI read-only so it cannot modify a task. That also meant
+it could not write its verdict file, and every Codex audit ended as `outcome=unclear` after printing
+a complete, correct audit — `NOT PUBLISHED — local write approval failed`. Half the acceptance
+capacity was being spent and discarded.
+
+The reviewer's sandbox is not the thing to loosen. The verdict is a fact about the audit whether it
+reaches disk or stdout, so the reap path now parses the last well-formed `{"verdict": ...}` object
+out of the reviewer's own log when the file is absent, and only accepts the four verdict words. A
+log with no such object still yields nothing, so a failed review cannot be mistaken for a verdict.
