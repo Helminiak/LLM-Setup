@@ -68,3 +68,35 @@ content) and to silent coverage loss (batch 2: checks that lived inside a grader
 Repair pass dispatched under tight grants, gated by the reviewer's own probe scripts: an ignored-revision candidate must
 be rejected on q49, and the three wrong-solution candidates must be rejected on q55. A grader that passes is not the test;
 a wrong answer that fails is.
+
+## Batch 3 (q57, q59, q61, q63) — rejected, repaired, then ACCEPTED 4/4
+
+First review: 0/4, but every defect was a case gap — "no wrong expected value, reference error or prompt defect".
+Eleven passing wrong solutions across the four tasks, including six distinct rule violations on q61.
+
+Repair: each worker received the reviewer's exact gap list and had to build the named wrong solution and show it rejected.
+Additions only; references, alts, mutants and pre-existing expectations untouched.
+
+```
+q57  24 -> 25 cases    q59  12 -> 15    q61  19 -> 25    q63  18 -> 20
+delta review at 8657073: ACCEPT q57, q59, q61, q63 — set ACCEPT
+```
+
+## Held: q83
+
+The migration expanded 36 cases to 2194 (2160 permutation rows, 2.3 MB scenarios, 4388 assertions) and trimmed the
+prompt's allowed imports to fit the harness. Exhaustive testing plus a task-contract change, both excluded by the
+directive. Not adopted. Its warmup-vector observation is worth keeping: carry the warmup as ONE graded case and a few
+discriminating orderings, not the full sweep.
+
+## Deferred: q51
+
+Entry signature `assess_portfolio(snapshot, request)` is two positional arguments; `ofeb_child.py` calls `fn(payload)`.
+Not expressible in ofeb-grade/1 without redesigning the task API or changing the harness. Worker stopped and reported
+rather than adapting the reference, which is the correct behaviour.
+
+## Gate coverage caveat
+
+`preacceptance_imports.py` reports 7 mismatches across 51 tasks — q03, q05, q06, q13, q15, q29, q30 — all of the form
+"grader does not use run_cases". Those are legacy-grader tasks, so the imports gate is silent on them rather than passing
+them. The claim "imports contract clean" is true only for tasks that grade through the shared harness.
