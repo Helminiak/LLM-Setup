@@ -26,6 +26,16 @@ EXPECTED = {
         "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
         "evidence": "NO_WITNESS_NO_FAULT",
     },
+    "empty_observed_runs": {
+        "status": "NO_DIVERGENCE", "divergence_kind": "NO_DIVERGENCE",
+        "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
+        "evidence": "NO_WITNESS_NO_FAULT",
+    },
+    "overlapping_rules_first_match": {
+        "status": "NO_DIVERGENCE", "divergence_kind": "NO_DIVERGENCE",
+        "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
+        "evidence": "NO_WITNESS_NO_FAULT",
+    },
 }
 
 

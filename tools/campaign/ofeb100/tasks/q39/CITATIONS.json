@@ -1,0 +1,17 @@
+[
+ {
+  "defect": "Mismatch cases exercise self-test override but no stale or unknown state.",
+  "quote": "This synthetic contract defines no stale or unknown input state: all payload fields are typed and the action vocabulary is closed, so the stale-or-unknown term maps to a mismatched observed action that a passing self-test marker cannot suppress.",
+  "source": "tools/campaign/ofeb100/tasks/q39/spec.md"
+ },
+ {
+  "defect": "E03 uses float ticks and does not establish integer-tick conventions.",
+  "quote": "Prices and costs are float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and the labeller contains no integer-cent accounting and no calendar-spread handling",
+  "source": "tools/campaign/ofeb100/EVIDENCE-REGISTER.md"
+ },
+ {
+  "defect": "Missing required disclosure that Q39 has no register row.",
+  "quote": "The evidence register defines rows for Q01–Q20 only; Q39 has no register row. Reuse and gap are stated inline here.",
+  "source": "tools/campaign/ofeb100/tasks/q39/spec.md"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "defect": "All events are mon, leaving event session filtering untested.",
+  "mutant": "m4_session_filter_ignored",
+  "signal": "case_mismatch",
+  "before": "0/19",
+  "after": "1/23"
+ },
+ {
+  "defect": "Peak retreat equals final retreat in every scored case.",
+  "mutant": "m5_peak_retreat",
+  "signal": "case_mismatch",
+  "before": "0/19",
+  "after": "1/23"
+ },
+ {
+  "defect": "No inverted watermark or out-of-window required sequence.",
+  "mutant": "m6_inverted_watermark",
+  "signal": "case_mismatch",
+  "before": "0/19",
+  "after": "1/23"
+ },
+ {
+  "defect": "No inverted watermark or out-of-window required sequence.",
+  "mutant": "m7_out_of_window_seq",
+  "signal": "case_mismatch",
+  "before": "0/19",
+  "after": "1/23"
+ }
+]

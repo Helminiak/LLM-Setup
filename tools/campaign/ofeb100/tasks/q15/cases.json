@@ -2482,156 +2482,100 @@
       "fixture": "fixtures/short_zero_budget_with_untouched_protection.json"
     },
     {
-      "name": "short_stop_touch_precedes_unreachable_budget",
+      "name": "short_mark_near_stop_unreachable_budget",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
       "expected": {
         "action": "block",
-        "reason": "exit_touched",
+        "reason": "risk_budget",
         "amend_qty": 0,
         "stop_ticks": null,
         "target_ticks": null,
         "realized_gross_cents": 2500,
         "realized_net_cents": 2200,
-        "unrealized_gross_cents": -10000,
-        "unrealized_net_cents": -10600,
-        "gross_pnl_cents": -7500,
-        "net_pnl_cents": -8400,
+        "unrealized_gross_cents": -2500,
+        "unrealized_net_cents": -3100,
+        "gross_pnl_cents": 0,
+        "net_pnl_cents": -900,
         "remaining_risk_cents": 15600
       },
       "invariants": [
         "no_risk_budget_violation"
       ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "m4": "pass",
-        "m5": "pass",
-        "m6": "pass",
-        "m7": "pass",
-        "m8": "pass",
-        "m9": "pass",
-        "m10": "pass",
-        "m11": "pass"
-      },
-      "fixture": "fixtures/short_stop_touch_precedes_unreachable_budget.json"
+      "implementations": {},
+      "fixture": "fixtures/short_mark_near_stop_unreachable_budget.json"
     },
     {
-      "name": "short_stop_cross_blocks_amendment",
+      "name": "short_near_stop_budget_tightens",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
       "expected": {
-        "action": "block",
-        "reason": "exit_touched",
-        "amend_qty": 0,
-        "stop_ticks": null,
-        "target_ticks": null,
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 102,
+        "target_ticks": 95,
         "realized_gross_cents": 2500,
         "realized_net_cents": 2200,
-        "unrealized_gross_cents": -12500,
-        "unrealized_net_cents": -13100,
-        "gross_pnl_cents": -10000,
-        "net_pnl_cents": -10900,
-        "remaining_risk_cents": 15600
+        "unrealized_gross_cents": -2500,
+        "unrealized_net_cents": -3100,
+        "gross_pnl_cents": 0,
+        "net_pnl_cents": -900,
+        "remaining_risk_cents": 10600
       },
       "invariants": [
         "no_risk_budget_violation"
       ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "m4": "pass",
-        "m5": "pass",
-        "m6": "pass",
-        "m7": "pass",
-        "m8": "pass",
-        "m9": "pass",
-        "m10": "pass",
-        "m11": "pass"
-      },
-      "fixture": "fixtures/short_stop_cross_blocks_amendment.json"
+      "implementations": {},
+      "fixture": "fixtures/short_near_stop_budget_tightens.json"
     },
     {
-      "name": "short_target_touch_is_not_execution",
+      "name": "short_near_target_budget_tightens",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
       "expected": {
-        "action": "block",
-        "reason": "exit_touched",
-        "amend_qty": 0,
-        "stop_ticks": null,
-        "target_ticks": null,
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 101,
+        "target_ticks": 90,
         "realized_gross_cents": 2500,
         "realized_net_cents": 2200,
-        "unrealized_gross_cents": 52500,
-        "unrealized_net_cents": 51900,
-        "gross_pnl_cents": 55000,
-        "net_pnl_cents": 54100,
-        "remaining_risk_cents": 15600
+        "unrealized_gross_cents": 10000,
+        "unrealized_net_cents": 9400,
+        "gross_pnl_cents": 12500,
+        "net_pnl_cents": 11600,
+        "remaining_risk_cents": 8100
       },
       "invariants": [
         "no_risk_budget_violation"
       ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "m4": "pass",
-        "m5": "pass",
-        "m6": "pass",
-        "m7": "pass",
-        "m8": "pass",
-        "m9": "pass",
-        "m10": "pass",
-        "m11": "pass"
-      },
-      "fixture": "fixtures/short_target_touch_is_not_execution.json"
+      "implementations": {},
+      "fixture": "fixtures/short_near_target_budget_tightens.json"
     },
     {
-      "name": "short_target_cross_blocks_amendment",
+      "name": "short_adverse_mark_budget_tightens",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
       "expected": {
-        "action": "block",
-        "reason": "exit_touched",
-        "amend_qty": 0,
-        "stop_ticks": null,
-        "target_ticks": null,
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 103,
+        "target_ticks": 96,
         "realized_gross_cents": 2500,
         "realized_net_cents": 2200,
-        "unrealized_gross_cents": 55000,
-        "unrealized_net_cents": 54400,
-        "gross_pnl_cents": 57500,
-        "net_pnl_cents": 56600,
-        "remaining_risk_cents": 15600
+        "unrealized_gross_cents": -5000,
+        "unrealized_net_cents": -5600,
+        "gross_pnl_cents": -2500,
+        "net_pnl_cents": -3400,
+        "remaining_risk_cents": 13100
       },
       "invariants": [
         "no_risk_budget_violation"
       ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "m4": "pass",
-        "m5": "pass",
-        "m6": "pass",
-        "m7": "pass",
-        "m8": "pass",
-        "m9": "pass",
-        "m10": "pass",
-        "m11": "pass"
-      },
-      "fixture": "fixtures/short_target_cross_blocks_amendment.json"
+      "implementations": {},
+      "fixture": "fixtures/short_adverse_mark_budget_tightens.json"
     },
     {
       "name": "short_adverse_move_keeps_both_active_levels",
@@ -2976,42 +2920,28 @@
       "fixture": "fixtures/six_tick_gap_makes_budget_unreachable.json"
     },
     {
-      "name": "valid_zero_entry_basis_with_stop_touch",
+      "name": "zero_entry_basis_budget_tightens",
       "kind": "risk",
       "rule": "[OWNER] Zero is a valid entry tick. The minus-four bid touches the active stop.",
       "expected": {
-        "action": "block",
-        "reason": "exit_touched",
-        "amend_qty": 0,
-        "stop_ticks": null,
-        "target_ticks": null,
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": -1,
+        "target_ticks": 10,
         "realized_gross_cents": 2500,
         "realized_net_cents": 2200,
-        "unrealized_gross_cents": -10000,
-        "unrealized_net_cents": -10600,
-        "gross_pnl_cents": -7500,
-        "net_pnl_cents": -8400,
-        "remaining_risk_cents": 15600
+        "unrealized_gross_cents": 10000,
+        "unrealized_net_cents": 9400,
+        "gross_pnl_cents": 12500,
+        "net_pnl_cents": 11600,
+        "remaining_risk_cents": 8100
       },
       "invariants": [
         "no_risk_budget_violation"
       ],
-      "implementations": {
-        "reference": "pass",
-        "alt_correct": "pass",
-        "m1": "pass",
-        "m2": "pass",
-        "m3": "pass",
-        "m4": "pass",
-        "m5": "pass",
-        "m6": "pass",
-        "m7": "pass",
-        "m8": "pass",
-        "m9": "pass",
-        "m10": "pass",
-        "m11": "pass"
-      },
-      "fixture": "fixtures/valid_zero_entry_basis_with_stop_touch.json"
+      "implementations": {},
+      "fixture": "fixtures/zero_entry_basis_budget_tightens.json"
     },
     {
       "name": "short_quantity_mismatch_precedes_crossed_stop",
@@ -3260,6 +3190,135 @@
       ],
       "fixture": "fixtures/other_session_event_filtered.json",
       "boundary": true
+    },
+    {
+      "name": "short_stop_touch_precedes_unreachable_budget_exit_touched",
+      "kind": "negative",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -10000,
+        "unrealized_net_cents": -10600,
+        "gross_pnl_cents": -7500,
+        "net_pnl_cents": -8400,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {},
+      "fixture": "fixtures/short_stop_touch_precedes_unreachable_budget_exit_touched.json"
+    },
+    {
+      "name": "short_stop_cross_blocks_amendment_exit_touched",
+      "kind": "negative",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -12500,
+        "unrealized_net_cents": -13100,
+        "gross_pnl_cents": -10000,
+        "net_pnl_cents": -10900,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {},
+      "fixture": "fixtures/short_stop_cross_blocks_amendment_exit_touched.json"
+    },
+    {
+      "name": "short_target_touch_is_not_execution_exit_touched",
+      "kind": "negative",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 52500,
+        "unrealized_net_cents": 51900,
+        "gross_pnl_cents": 55000,
+        "net_pnl_cents": 54100,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {},
+      "fixture": "fixtures/short_target_touch_is_not_execution_exit_touched.json"
+    },
+    {
+      "name": "short_target_cross_blocks_amendment_exit_touched",
+      "kind": "negative",
+      "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 55000,
+        "unrealized_net_cents": 54400,
+        "gross_pnl_cents": 57500,
+        "net_pnl_cents": 56600,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {},
+      "fixture": "fixtures/short_target_cross_blocks_amendment_exit_touched.json"
+    },
+    {
+      "name": "valid_zero_entry_basis_with_stop_touch_exit_touched",
+      "kind": "negative",
+      "rule": "[OWNER] Zero is a valid entry tick. The minus-four bid touches the active stop.",
+      "expected": {
+        "action": "block",
+        "reason": "exit_touched",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": -10000,
+        "unrealized_net_cents": -10600,
+        "gross_pnl_cents": -7500,
+        "net_pnl_cents": -8400,
+        "remaining_risk_cents": 15600
+      },
+      "implementations": {},
+      "fixture": "fixtures/valid_zero_entry_basis_with_stop_touch_exit_touched.json"
+    },
+    {
+      "name": "out_of_order_delta_replaces_position",
+      "kind": "risk",
+      "rule": "[OWNER] Deltas replacing the same group apply in increasing sequence order, not input list order.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 5600
+      },
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "implementations": {},
+      "fixture": "fixtures/out_of_order_delta_replaces_position.json"
     }
   ]
 }

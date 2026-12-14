@@ -27,8 +27,10 @@ from laundering an observed contract violation and prevents a declared fault wit
 
 - E04 in `EVIDENCE-REGISTER.md` establishes predeclared screen definitions and the rule that a conclusion must be
   supported by the declared evidence rather than by a convenient subset. q39 reuses that audit discipline only.
-- E03 establishes deterministic integer tick labels and fixed outcome definitions in the existing labeller; q39 uses
-  the integer-tick convention but does not reuse its trading thresholds or outcome labels.
+- E03 in `EVIDENCE-REGISTER.md` uses float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and has no
+  integer-cent accounting; q39 cites E03 only as context for fixed deterministic outcome definitions and declares
+  the integer-tick input convention as an `[OWNER]` synthetic rule, not an E03 capability.
+- The evidence register defines rows for Q01–Q20 only; Q39 has no register row. Reuse and gap are stated inline here.
 - The closed rule intervals, first-match precedence, self-test irrelevance, witness requirement, and output vocabulary
   are new `[OWNER]` synthetic contract rules. No existing strategy implementation is claimed to have this exact API.
 
@@ -47,6 +49,7 @@ from laundering an observed contract violation and prevents a declared fault wit
 
 - `failsafe_on_stale_or_unknown`: a concrete observed mismatch is reported with its exact witness and expected versus
   observed action, even when the implementation's own tests pass.
+- This synthetic contract defines no stale or unknown input state: all payload fields are typed and the action vocabulary is closed, so the stale-or-unknown term maps to a mismatched observed action that a passing self-test marker cannot suppress.
 - `deterministic_limits`: no fault is declared without a recorded witness input; no-witness and empty-record paths
   return the enumerated no-divergence result.
 

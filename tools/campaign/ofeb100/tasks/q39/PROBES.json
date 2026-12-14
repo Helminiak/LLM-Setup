@@ -1,0 +1,16 @@
+[
+ {
+  "defect": "No empty observed_runs fixture for deterministic_limits.",
+  "mutant": "m4_empty_record_diverges",
+  "signal": "case_mismatch",
+  "before": "0/4",
+  "after": "1/6"
+ },
+ {
+  "defect": "No conflicting overlapping rules test first-match precedence.",
+  "mutant": "m5_last_rule_wins",
+  "signal": "case_mismatch",
+  "before": "0/4",
+  "after": "1/6"
+ }
+]

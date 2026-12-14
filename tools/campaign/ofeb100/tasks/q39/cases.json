@@ -1,8 +1,67 @@
 {
   "cases": [
-    {"name": "inclusive_boundary_divergence", "fixture": "fixtures/inclusive_boundary_divergence.json", "kind": "positive", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown", "deterministic_limits"], "expected": "detect the inclusive threshold mismatch at input 8 despite passing self-tests"},
-    {"name": "interior_divergence", "fixture": "fixtures/interior_divergence.json", "kind": "positive", "invariants": ["failsafe_on_stale_or_unknown", "deterministic_limits"], "expected": "detect the interior action mismatch"},
-    {"name": "first_witness_wins", "fixture": "fixtures/first_witness_wins.json", "kind": "negative", "invariants": ["failsafe_on_stale_or_unknown", "deterministic_limits"], "expected": "return the first mismatching input, not a later mismatch"},
-    {"name": "no_witness_no_fault", "fixture": "fixtures/no_witness_no_fault.json", "kind": "risk", "boundary": true, "invariants": ["failsafe_on_stale_or_unknown", "deterministic_limits"], "expected": "return no divergence when all observed runs agree"}
+    {
+      "name": "inclusive_boundary_divergence",
+      "fixture": "fixtures/inclusive_boundary_divergence.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "detect the inclusive threshold mismatch at input 8 despite passing self-tests"
+    },
+    {
+      "name": "interior_divergence",
+      "fixture": "fixtures/interior_divergence.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "detect the interior action mismatch"
+    },
+    {
+      "name": "first_witness_wins",
+      "fixture": "fixtures/first_witness_wins.json",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "return the first mismatching input, not a later mismatch"
+    },
+    {
+      "name": "no_witness_no_fault",
+      "fixture": "fixtures/no_witness_no_fault.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "return no divergence when all observed runs agree"
+    },
+    {
+      "name": "empty_observed_runs",
+      "fixture": "fixtures/empty_observed_runs.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "expected": "return the no-divergence sentinel when observed_runs is empty"
+    },
+    {
+      "name": "overlapping_rules_first_match",
+      "fixture": "fixtures/overlapping_rules_first_match.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "first matching rule wins when rule intervals overlap"
+    }
   ]
 }

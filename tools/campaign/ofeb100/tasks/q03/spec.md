@@ -123,3 +123,19 @@ grader budget. Each mandatory case compares the complete result, including exact
 types. Cases cover both sides, exact gate boundaries, ambiguous direction, late evidence, sequence
 breaks and recovery, corrections, missing response, session boundaries and precise tick arithmetic.
 Case expectations are fixed independently of the reference.
+
+## Provenance
+
+- E01 Flow.42 / DR100 / Bookmap / TTW comparison matrix: AbsorptionMap is PARTIAL; used as a behavioural reference for absorption ingredients only, not mathematical ground truth.
+- E02 `flow_engine.py`: the causal order-flow engine and its absorption detection provide the event model and the absorption ingredients reused here: aggressive execution, resting depth, replenishment and price response.
+- E06 Flow42 REA series: AbsorptionMap signals and published absorption plots are cited as behavioural reference only; the staged warning -> candidate -> confirmed scoring is Flow42 behaviour that is not verified here and is declared outside the graded interface.
+- E07 Flow.42 telemetry corpus: 131 absorption markers (55 discovery / 74 held-out) establish that absorption markers exist for out-of-sample testing; no holdout marker may inform fixtures or thresholds.
+- Register deviation recorded: the q03 register binding requires percentiled volume gates; this synthetic benchmark uses absolute case-supplied integer thresholds instead, so no threshold is represented as a Flow42 percentile gate or as E01/E06 behaviour.
+- The staged warning -> candidate -> confirmed scoring is Flow42 behaviour we have not verified and is outside the graded interface.
+
+## Boundaries
+
+- `[OWNER]` The causal evidence window, sequence certification, replay accounting, exact integer thresholds, abstention vocabulary and gate precedence are defined by this specification.
+- `[VENDOR]` Flow42/Bookmap/TTW absorption displays are behavioural references only; no vendor implementation, staged scoring or hidden order ownership is graded.
+- `[EMPIRICAL]` E07 establishes marker counts and the discovery/holdout split only; no threshold is calibrated from holdout data.
+- `[HYPOTHESIS]` Whether absorption predicts continuation or reversal, or is economically useful, is unvalidated and outside grading.

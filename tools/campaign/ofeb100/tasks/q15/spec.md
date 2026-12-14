@@ -70,3 +70,17 @@ Each declared invariant has a tagged mutant rejected by a risk fixture.
 - [OWNER] `failsafe_on_stale_or_unknown` with `m4`. `stale_protection_with_fresh_market` detects an amendment that exempts protection from freshness checks.
 - [OWNER] `position_reconciliation` with `m5`. `partial_fill_leaves_oversized_target` detects an amendment that checks the stop quantity alone.
 - [OWNER] `no_risk_budget_violation` with `m6`. `budget_one_cent_below_two_contracts_at_entry` and `sub_fee_budget_needs_signed_floor` detect a stop that exceeds the budget after rounding per-contract funds up.
+
+## Provenance
+
+- Q15 has a register row in `EVIDENCE-REGISTER.md`: it is VERIFIED on E03 for the cost model (stops 8/12 and 1.0 tick round-trip cost) and DR100 three-contract execution work. This task reuses the cost model shape and treats ES contract economics as `[EXCHANGE]`; integer-cent accounting, the 1250-cent tick value and the risk-budget formulas are `[OWNER]`.
+- E03 `label_outcomes.py` uses float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and has no integer-cent accounting. It is cited for the existing cost-model concepts only; integer-cent arithmetic is an `[OWNER]`/`[EXCHANGE]` requirement, never an E03 capability.
+- DR100 three-contract execution work is the established context for partial exits and remaining-contract accounting; the protective-pair protocol itself is new `[OWNER]` synthetic contract.
+
+## Boundaries
+
+- `[EXCHANGE]` One outright ES tick is 1250 cents per contract and four ticks are one point, per CME E-mini S&P 500 contract specifications.
+- `[OWNER]` The synthetic input protocol, session half-open bounds, freshness limit, reconciliation rules, integer-cent P&L, gap buffer, budget inequality, precedence table and output vocabulary are defined by this specification.
+- `[VENDOR]` No vendor order-routing, atomicity or acknowledgement behaviour is modelled; venue atomicity, actual fills and emergency order submission are outside this API.
+- `[EMPIRICAL]` The gap buffer is an owner-defined stress scenario, not a measured worst-case execution distribution.
+- `[HYPOTHESIS]` No profitability, market impact or worst-case slippage claim is made.

@@ -390,6 +390,90 @@
         "m2": "pass",
         "m3": "pass"
       }
+    },
+    {
+      "name": "session_filtered_other_session_trade",
+      "kind": "boundary",
+      "rule": "[OWNER] Only records for the selected session are eligible; another session's record at the same sequence is ignored.",
+      "fixture": "fixtures/session_filtered_other_session_trade.json",
+      "expected": {
+        "label": "ABSORPTION",
+        "reason": "thresholds_met",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 10,
+          "replenished_qty": 6,
+          "adverse_ticks": 0,
+          "retreat_ticks": 2
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail"
+      }
+    },
+    {
+      "name": "peak_retreat_differs_from_final",
+      "kind": "negative",
+      "rule": "[OWNER] Retreat is the negated displacement of the last post-hit quote, not the most favorable post-hit quote.",
+      "fixture": "fixtures/peak_retreat_differs_from_final.json",
+      "expected": {
+        "label": "NO_ABSORPTION",
+        "reason": "insufficient_retreat",
+        "metrics": {
+          "aggressive_qty": 8,
+          "resting_qty_at_first_hit": 10,
+          "replenished_qty": 6,
+          "adverse_ticks": 0,
+          "retreat_ticks": 1
+        }
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m5": "fail"
+      }
+    },
+    {
+      "name": "inverted_watermark",
+      "kind": "ambiguous",
+      "rule": "[OWNER] A seal watermark preceding the anchor watermark is a sequence gap, not an empty range.",
+      "fixture": "fixtures/inverted_watermark.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m6": "fail"
+      }
+    },
+    {
+      "name": "required_seq_outside_window",
+      "kind": "ambiguous",
+      "rule": "[OWNER] Every required sequence must have its record source time inside the window.",
+      "fixture": "fixtures/required_seq_outside_window.json",
+      "expected": {
+        "label": "ABSTAIN",
+        "reason": "sequence_gap",
+        "metrics": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m7": "fail"
+      }
     }
   ]
 }

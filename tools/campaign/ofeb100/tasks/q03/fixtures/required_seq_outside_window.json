@@ -1,0 +1,70 @@
+{
+  "sessions": [
+    {
+      "session": "fri",
+      "open_ns": 1741357800000000000,
+      "close_ns": 1741381200000000000
+    },
+    {
+      "session": "mon",
+      "open_ns": 1741613400000000000,
+      "close_ns": 1741613423400000000
+    }
+  ],
+  "window_start_ns": 1741613400000000016,
+  "window_end_ns": 1741613400000000040,
+  "decision_time_ns": 1741613400000000045,
+  "side": "ask",
+  "level_ticks": 100,
+  "thresholds": {
+    "min_aggressive_qty": 8,
+    "min_resting_qty": 8,
+    "min_replenished_qty": 6,
+    "max_adverse_ticks": 1,
+    "min_retreat_ticks": 2
+  },
+  "events": [
+    {
+      "session": "mon",
+      "kind": "anchor",
+      "event_time_ns": 1741613400000000016,
+      "recv_time_ns": 1741613400000000016,
+      "through_seq": 15,
+      "displayed_qty": 10
+    },
+    {
+      "session": "mon",
+      "kind": "trade",
+      "event_time_ns": 1741613400000000015,
+      "recv_time_ns": 1741613400000000016,
+      "seq": 16,
+      "trade_id": "T16",
+      "price_ticks": 100,
+      "qty": 8,
+      "aggressor": "buy"
+    },
+    {
+      "session": "mon",
+      "kind": "add",
+      "event_time_ns": 1741613400000000018,
+      "recv_time_ns": 1741613400000000018,
+      "seq": 17,
+      "qty": 6
+    },
+    {
+      "session": "mon",
+      "kind": "quote",
+      "event_time_ns": 1741613400000000020,
+      "recv_time_ns": 1741613400000000020,
+      "seq": 18,
+      "price_ticks": 98
+    },
+    {
+      "session": "mon",
+      "kind": "seal",
+      "event_time_ns": 1741613400000000040,
+      "recv_time_ns": 1741613400000000040,
+      "through_seq": 18
+    }
+  ]
+}
