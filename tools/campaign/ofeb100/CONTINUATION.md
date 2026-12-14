@@ -295,3 +295,25 @@ Four real tasks were also blocked with no block kind: q49 is corrected and admit
 so it was released to review; q24, q28 and q30 have genuine unclosed findings (1, 5 and 2) and went to
 the DeepSeek lane instead of being left invisible in the blocked column. Blocked was hiding work in
 both directions - cards that were ready, and cards that needed correction.
+
+## 14:47 ET — state of the work, honestly
+
+Accepted q-tasks: 23. Every card that is not accepted now falls into one of four buckets, and the
+buckets are disjoint:
+
+1. **admissible and queued** - 65 cards with fresh receipts, waiting only on a review lane.
+2. **in corrective work now** - q03, q15, q39 (each rejected after its last correction).
+3. **parked past the corrective limit** - q01 (15), q05 (15), q14 (9), q06 (6), q17 (4), q21 (4),
+   q41 (15). Each has a recorded escalation basis scoped to one further review; that review has
+   happened for q41 and it failed again. These need an owner decision, not another cycle.
+4. **structurally blocked** - q51, which cannot be expressed in `ofeb-grade/1` because its entry takes
+   two positional arguments, and MAINT-1.
+
+The claim "no corrective work outstanding" was true for about eight minutes and then the queue moved,
+which is the normal behaviour of an ongoing audit, not a regression. What is now fixed is that the
+queue cannot silently grow: an admission needs a receipt bound to current artifact hashes, and a card
+rejected since that receipt cannot be re-reviewed until the work actually changes.
+
+Lane capacity is the binding constraint. Codex is out until 18:06 on its usage limit; Claude runs one
+audit per five-minute tick. That is roughly twelve audits an hour against 65 admissible cards, so the
+remainder is a matter of hours of subscription time, and no paid fallback will be used to shorten it.
