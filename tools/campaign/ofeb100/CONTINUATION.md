@@ -185,3 +185,27 @@ describes one situation being read as a signal that describes another.
 **Quota state**: Claude is blocked until 14:20 local and the block expires by itself. Codex remains
 available and is now the only acceptance lane. Do not substitute a metered API or a paid fallback to
 create capacity; the queue can wait for the subscription to reset.
+
+## Owner directive 14:15 ET — acceptance efficiency, not authoring throughput
+
+Scope: authoring is complete at 99/100 and is no longer the constraint. The constraint is the
+independent audit pass rate, measured at 10% over the 4h window (50 audits, 5 SOUND, 15 accepted,
+3.3 audits per acceptance).
+
+Changed at the owner's instruction:
+- **The bridge's authoring lane is off.** `cards` is empty unless `OFEB_AUTHORING` is set. Routine
+  corrective engineering is dispatched by the supervisor to DeepSeek Flash 1214; Codex and Claude do
+  independent acceptance and substantive escalation only. Driving both sides of a card from the same
+  frontier pool is what produced q83's third rejection at frontier expense.
+- **No card is re-audited unchanged.** `corrected_since_rejection()` compares the mechanical receipt
+  against the newest DEFECTIVE verdict and only releases a card once the work has actually changed.
+  Previously a rejection put the card back in front of a reviewer with nothing repaired between the
+  two passes - a paid retry of a known result.
+- **Measurement**: `~/.hermes/profiles/hermes-supervisor/scripts/ofeb-metrics.py` reports rolling
+  acceptance rate, repeated-rejection rate, audits per acceptance and accepts per hour from the board
+  and the audit comments. Baseline at 14:13: 10.0% acceptance (5/50), 6.8% of audited tasks rejected
+  more than once, 4.90 accepted/hour, 3.3 audits per acceptance.
+
+Local GPUs: both lanes answer health (GPU0 :19297 behind :19097, GPU1 :18999 behind :19098) and are
+used per ROUTING-CAPABILITY.json where a capability was measured. The current correction class is
+executed-probe falsification, which no local lane has demonstrated, so it goes to the DeepSeek workers.
