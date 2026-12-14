@@ -75,8 +75,79 @@
   {
    "model": "qwen4-35b-a3b",
    "endpoint": "127.0.0.1:19097 (Basalt, GPU0)",
-   "status": "NOT MEASURED \u2014 unloaded behind the guard; qualification pending an authorised load window",
-   "score": null
+   "status": "MEASURED 2026-12-14 via its production service",
+   "score": {
+    "passed": 3,
+    "total": 7
+   },
+   "route": "127.0.0.1:19297 (basalt-gpu0.service, unchanged config; model warmed by first request)",
+   "temperature": 0,
+   "attempts": "one answer per task, no feedback, no retry, declared max_tokens",
+   "tasks": {
+    "q07": {
+     "verdict": "pass",
+     "failure": null,
+     "assertions": 66,
+     "planned": 66,
+     "failed": 0,
+     "completion_tokens": 8132,
+     "seconds": 14.4
+    },
+    "q08": {
+     "verdict": "pass",
+     "failure": null,
+     "assertions": 36,
+     "planned": 36,
+     "failed": 0,
+     "completion_tokens": 2855,
+     "seconds": 4.6
+    },
+    "q09": {
+     "verdict": "reject",
+     "failure": "mismatch",
+     "assertions": 54,
+     "planned": 54,
+     "failed": 2,
+     "completion_tokens": 7259,
+     "seconds": 11.8
+    },
+    "q10": {
+     "verdict": "reject",
+     "failure": "mismatch",
+     "assertions": 66,
+     "planned": 66,
+     "failed": 2,
+     "completion_tokens": 2627,
+     "seconds": 4.1
+    },
+    "q11": {
+     "verdict": "pass",
+     "failure": null,
+     "assertions": 26,
+     "planned": 26,
+     "failed": 0,
+     "completion_tokens": 5084,
+     "seconds": 8.5
+    },
+    "q16": {
+     "verdict": "reject",
+     "failure": "mismatch",
+     "assertions": 104,
+     "planned": 104,
+     "failed": 50,
+     "completion_tokens": 7733,
+     "seconds": 13.6
+    },
+    "q23": {
+     "verdict": "reject",
+     "failure": "mismatch",
+     "assertions": 54,
+     "planned": 54,
+     "failed": 2,
+     "completion_tokens": 4093,
+     "seconds": 6.4
+    }
+   }
   },
   {
    "model": "deepseek-flash-1017",
@@ -122,5 +193,6 @@
    }
   }
  ],
- "at_updated": "2026-12-14T00:33:45-0500"
+ "at_updated": "2026-12-14T01:42:45-0500",
+ "comparability": "Every model was scored on the identical frozen seven with temperature 0 and the task's declared max_tokens. The gsq first attempt originally ran under a 3,000-token supervisor cap, which truncated q07; q07 was retested uncapped (6,093 tokens) and still failed with failure=execution, so the comparison is not an artefact of that cap. Basalt ran uncapped throughout (q07 used 8,132 tokens)."
 }
