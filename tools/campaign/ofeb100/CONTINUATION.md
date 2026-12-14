@@ -84,3 +84,24 @@ green validator signed off code that opened a short against a breached risk limi
 
 It runs one batch per host at a time. It does not rebalance a batch between hosts, alter
 `model_reasoning_effort`, or touch the production lanes, the guards or the 48-hour observation.
+
+## False-running cards — the mechanism, and the sweep (2026-12-14)
+
+Forty-five cards were found in `running` with no process, no run record and no delivered
+artefact. The cause is structural, not a one-off: the bridge posted a `heartbeat` when it
+launched a *review* audit, and a heartbeat moves the card to `running`. When the audit
+finished, the reap path tried `request-changes` against a card that was no longer in `review`,
+and the card stayed `running` forever — invisible to every query that asks for `ready` or
+`review`, and unreapable because the run records had been lost.
+
+Two changes, both small:
+
+1. A review launch now leaves a **comment**, not a heartbeat, so the card stays in `review`
+   where its own lifecycle can act on it.
+2. `sweep_orphans()` runs at the start of every tick and reclaims a card that says `running`
+   with no run record, no worker pid, and a start older than ten minutes. A claim is only
+   evidence while a process is alive.
+
+It is deliberately conservative: a card being claimed right now has a run record or a fresh
+`started_at`, so the sweep cannot take work away from a live worker.
+
