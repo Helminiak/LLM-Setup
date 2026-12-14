@@ -2062,6 +2062,68 @@
     "projected_position": 0
    },
    "boundary": true
+  },
+  {
+   "name": "interaction_ledger_unconfirmed_mark_stale",
+   "kind": "interaction",
+   "invariants": [
+    "ledger_continuity_threshold",
+    "market_staleness_scope"
+   ],
+   "fixture": "fixtures/interaction_ledger_unconfirmed_mark_stale.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_unconfirmed",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "interaction_unconfirmed_precedes_ledger_ahead",
+   "kind": "interaction",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/interaction_unconfirmed_precedes_ledger_ahead.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_unconfirmed",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_tick_nonint_calendar_spread",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection",
+    "exact_integer_cents_ticks"
+   ],
+   "fixture": "fixtures/invalid_mark_tick_nonint_calendar_spread.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
   }
  ]
 }
