@@ -1,0 +1,813 @@
+{
+  "cases": [
+    {
+      "name": "positive_adequate_band",
+      "kind": "positive",
+      "invariants": [
+        "exact_rational_band",
+        "loso_band_construction",
+        "uncertainty_not_understated"
+      ],
+      "fixture": "fixtures/positive_adequate_band.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3"
+      ]
+    },
+    {
+      "name": "positive_negative_cents_wide",
+      "kind": "positive",
+      "invariants": [
+        "exact_rational_band",
+        "loso_band_construction",
+        "outward_rounding"
+      ],
+      "fixture": "fixtures/positive_negative_cents_wide.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 193,
+        "required_lo_cents": -55,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m13",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_exact_cover",
+      "kind": "boundary",
+      "invariants": [
+        "exact_rational_band",
+        "loso_band_construction",
+        "outward_rounding",
+        "uncertainty_not_understated"
+      ],
+      "fixture": "fixtures/boundary_exact_cover.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_one_cent_wider",
+      "kind": "boundary",
+      "invariants": [
+        "outward_rounding",
+        "uncertainty_not_understated"
+      ],
+      "fixture": "fixtures/boundary_one_cent_wider.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_one_cent_narrow_lower",
+      "kind": "boundary",
+      "invariants": [
+        "uncertainty_not_understated",
+        "exact_rational_band"
+      ],
+      "fixture": "fixtures/boundary_one_cent_narrow_lower.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "understated"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "name": "boundary_one_cent_narrow_upper",
+      "kind": "boundary",
+      "invariants": [
+        "uncertainty_not_understated",
+        "outward_rounding"
+      ],
+      "fixture": "fixtures/boundary_one_cent_narrow_upper.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "understated"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3",
+        "m4",
+        "m5"
+      ]
+    },
+    {
+      "name": "boundary_rounding_mixed_sign",
+      "kind": "boundary",
+      "invariants": [
+        "exact_rational_band",
+        "outward_rounding"
+      ],
+      "fixture": "fixtures/boundary_rounding_mixed_sign.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 3,
+        "required_lo_cents": -3,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m11",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m12",
+        "m13",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_rounding_positive_fraction",
+      "kind": "boundary",
+      "invariants": [
+        "exact_rational_band",
+        "outward_rounding"
+      ],
+      "fixture": "fixtures/boundary_rounding_positive_fraction.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 8,
+        "required_lo_cents": 6,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m11",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m12",
+        "m13",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_single_session",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_single_session.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "insufficient_sample"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": []
+    },
+    {
+      "name": "boundary_absent_point_band",
+      "kind": "boundary",
+      "invariants": [
+        "absence_rejected",
+        "exact_rational_band"
+      ],
+      "fixture": "fixtures/boundary_absent_point_band.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 20,
+        "required_lo_cents": 20,
+        "status": "absent"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "boundary_sessions_unordered",
+      "kind": "boundary",
+      "invariants": [
+        "input_order_invariance",
+        "loso_band_construction"
+      ],
+      "fixture": "fixtures/boundary_sessions_unordered.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m13",
+        "m3"
+      ]
+    },
+    {
+      "name": "boundary_unordered_negative_cents",
+      "kind": "boundary",
+      "invariants": [
+        "input_order_invariance",
+        "loso_band_construction",
+        "outward_rounding"
+      ],
+      "fixture": "fixtures/boundary_unordered_negative_cents.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 193,
+        "required_lo_cents": -55,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m13",
+        "m3"
+      ]
+    },
+    {
+      "name": "negative_absent_interval",
+      "kind": "negative",
+      "invariants": [
+        "absence_rejected"
+      ],
+      "fixture": "fixtures/negative_absent_interval.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "absent"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "negative_interval_missing_key",
+      "kind": "negative",
+      "invariants": [
+        "absence_rejected"
+      ],
+      "fixture": "fixtures/negative_interval_missing_key.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "absent"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3",
+        "m6",
+        "m7",
+        "m8"
+      ]
+    },
+    {
+      "name": "negative_invalid_sample_mismatch",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_sample_mismatch.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "invalid_sample"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m10"
+      ]
+    },
+    {
+      "name": "negative_overlapping_sessions",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_overlapping_sessions.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "overlapping_sessions"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "reference"
+      ],
+      "fails": [
+        "m9"
+      ]
+    },
+    {
+      "name": "negative_empty_sessions",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_empty_sessions.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "invalid_sample"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": []
+    },
+    {
+      "name": "negative_duplicate_session_id",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_duplicate_session_id.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "invalid_sample"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": []
+    },
+    {
+      "name": "negative_invalid_interval_reversed",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence",
+        "uncertainty_not_understated"
+      ],
+      "fixture": "fixtures/negative_invalid_interval_reversed.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "invalid_interval"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3"
+      ]
+    },
+    {
+      "name": "negative_invalid_interval_shape",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_invalid_interval_shape.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "invalid_interval"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3"
+      ]
+    },
+    {
+      "name": "ambiguous_point_band_exact",
+      "kind": "ambiguous",
+      "invariants": [
+        "exact_rational_band",
+        "loso_band_construction"
+      ],
+      "fixture": "fixtures/ambiguous_point_band_exact.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 20,
+        "required_lo_cents": 20,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1"
+      ]
+    },
+    {
+      "name": "ambiguous_interval_excludes_point_estimate",
+      "kind": "ambiguous",
+      "invariants": [
+        "uncertainty_not_understated",
+        "exact_rational_band"
+      ],
+      "fixture": "fixtures/ambiguous_interval_excludes_point_estimate.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "adequate"
+      },
+      "passes": [
+        "alt_correct",
+        "m10",
+        "m13",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m1",
+        "m11",
+        "m12",
+        "m3"
+      ]
+    },
+    {
+      "name": "interaction_overlap_over_mismatch_absent",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_overlap_over_mismatch_absent.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "overlapping_sessions"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "reference"
+      ],
+      "fails": [
+        "m9"
+      ]
+    },
+    {
+      "name": "interaction_insufficient_over_absent",
+      "kind": "interaction",
+      "invariants": [
+        "absence_rejected",
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_insufficient_over_absent.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "insufficient_sample"
+      },
+      "passes": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "reference"
+      ],
+      "fails": [
+        "m8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+# RECEIPT — q62
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['exact_conservation', 'overlap_rejection', 'label_time_boundary', 'integer_cents_economics', 'validation_precedence', 'deterministic_order']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` 35cc7f22ba5d6f88af56faf0f43f52573c18ce335da535078cc44a60497b117d
+- `cases.json` d7d3434e2172be7a92211c9c8517411587237105f0d649968f183d74abb34040
+- `fixtures/ambiguous_empty_segments.json` 76951cc562bf0083b27387df1eb48616a955d3ffff51af433b7f84ffb0e19200
+- `fixtures/boundary_cents_exact.json` 435af9402b96a6d2b753d7d002c3d02d5f8cec346eb8f49c3c7271832b4ba5f1
+- `fixtures/boundary_duplicate_same_label_not_overlap.json` 84ae01ff045f18827806b94af86ea95c763cf3dc34d6ce8648d3d799d6358d16
+- `fixtures/boundary_horizon_equal_transient_conflict.json` bb1102e61723b3cc27d3c53202ed6620397e8e2c1512de1db659130f0b189fa8
+- `fixtures/boundary_horizon_one_before_transient_ok.json` b2830fbc6a0090b971d6279257a41b604465f458b291b0f487040e517cc2610a
+- `fixtures/boundary_output_order_shuffled.json` d71fe2aadaf7f2a970853bc2e0c96b9e63dc6e0bb65fe2f848ef663ee3dfca7d
+- `fixtures/boundary_zero_displacement.json` d0a0d937888cf49f2bed41e10d1690322026dec514ac5e0f46738e208d22d965
+- `fixtures/causality_shuffled_inputs.json` 2147b05a40fc2e33e36808c9a5cd86cafd42b0926f517023b375e263c30be953
+- `fixtures/interaction_overlap_over_unknown_class.json` 06990d3a9ddf88a0ec63ed168a550a04816390265e7ad7c1a72beddac3258f55
+- `fixtures/negative_imbalance.json` 00491d23a49c07e22377c1af937bce76b0292d1dbb0d7c65efc1cac5b4e61eb4
+- `fixtures/negative_invalid_precedence.json` c0dbf0aa4071c61c4cf62169e81c1103a4b86921d270c0b55bc477b9f4c02b30
+- `fixtures/negative_label_time_conflict.json` 1495ae4e8f0709e9010ad621a7367615ea001fdc8cbba5bf16fabc68a61ddb9f
+- `fixtures/negative_overlap.json` 84125e2f2f751409e7640acefdc0317fd8973fc354bdbe44dfa3ade1f781fa6f
+- `fixtures/negative_unclassified.json` ae9ea82342181965e7baf6d90413a9b55e5aec7fecc4c622ca08e988fbfd81a5
+- `fixtures/negative_unknown_class.json` 92ab8d52908d5d45966a7de73ab7016695dd0729f83a6573e8d70c7c4b5756e7
+- `fixtures/negative_unknown_leg.json` 4feebea50c7fce06267786ced46917f565350f186946c94864f0bff5a5c5adaa
+- `fixtures/positive_outright_ok.json` 185521ac800fd34682741ac90927b7568d9999ccc7e77feeba993ea75c67a002
+- `fixtures/positive_spread_ok.json` 95779ecc04a92e2d10b77a77767ae2293b6a759af430ee02a78d63d0a30f52a3
+- `grader.py` 4c79495f524edd7111cf1943c5a2371f5b6218ef3eaf2205f32677267c1f7270
+- `mutants/m1.py` 490ef581eae1a9e96eae0465bd40ab16423184342e4f5ef25ba8df0d98f3507f
+- `mutants/m10.py` 5df5dc45e4fcaa856250faa269b29e09fc44206052a6e52d9de384998c2a0d77
+- `mutants/m11.py` 1274e40759636525c0b1e7e73eadd0ea003670a0cc31075f899642c1dde53836
+- `mutants/m12.py` d39fa242f8af4f63b8bc0e3c2c05a2826b28cb0ddf65daf5c478d5c823447458
+- `mutants/m13.py` adbd361c666f522f6d1d9f73f8202dc9a2fc6619db972a6982cb29e2c0ac2896
+- `mutants/m2.py` cb825780e6982c30f34cf6e190aa0a1fba9466511ed97effeb2212222d9112b4
+- `mutants/m3.py` f1dfe2ab98ce883420fc271093c611b6337c3441fb835a4e2614051cc2afc58c
+- `mutants/m4.py` 579a74180adc4d92a9d42ee6f8cee374ba786b71d0b8c28de004d4f73017a762
+- `mutants/m5.py` ec6cd80698d48b8cc6c80210c514c35097caf8780e685125f3f8c0c1e7c2b5a6
+- `mutants/m6.py` b776cfc5ce05e6d34967ba638e32afa006a1084ed78f905a1edf8d28d95e52bb
+- `mutants/m7.py` b5cabf2fa62d41c34bf58d9f28b364f224ad201f897bd13789200d8389a63840
+- `mutants/m8.py` b96d845a823b015d3e3b5e69c52365138232f53e865872917b9732283aea3dff
+- `mutants/m9.py` 60e8e36431e876c7c371abfe59250836cc141ecd890347c82bbe1ef99230fd38
+- `reference.py` 6023389e52af3b35b8709f54a560a676ea07f2c87c90b6e45b7145f1b7596778
+- `spec.md` b471cb9e3dcaaf009488aa16d99f39e4040c69c5c352cc6326dc6b6f3e9acb72
+- `task.json` 3cccd6536f82554fcf15d134e5f14921a70e644a4cf34d755df5d0854411e660

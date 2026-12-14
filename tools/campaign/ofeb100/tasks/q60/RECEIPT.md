@@ -1,0 +1,57 @@
+# RECEIPT — q60
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['exact_rational_band', 'loso_band_construction', 'outward_rounding', 'uncertainty_not_understated', 'absence_rejected', 'validation_precedence', 'input_order_invariance']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` a8a1be6925658581cfecb9b69087481ee8699488574ea63c9ae85ab270398930
+- `cases.json` bd56918b4b4bf1e65b828697f1e9fa322777ea38a937117a1b6b8c4d9a1b3637
+- `fixtures/ambiguous_interval_excludes_point_estimate.json` 73c355a305cd363472ce32ee960a72e4a17e94875e8adba724252716e622f030
+- `fixtures/ambiguous_point_band_exact.json` ec98f44431d44767a85fbe8bce1706df585767d7b036e21ff43edb449d39dcfa
+- `fixtures/boundary_absent_point_band.json` 1fe2a7ecc639a33166b20c46bbc99b998998a5c6578982cc5922466d711d4820
+- `fixtures/boundary_exact_cover.json` c111b3c477582ea222bd823f78a8e11410539162bf503afe8ec1deff06b65d52
+- `fixtures/boundary_one_cent_narrow_lower.json` 69c120657fdb7b8b41bf0456c3c2ab1d72ab4a928dd21e094e99564721e62930
+- `fixtures/boundary_one_cent_narrow_upper.json` 72cae95658b41c5d1666626d10641edd9f7f94d90585eeef9d1c2a83524b8853
+- `fixtures/boundary_one_cent_wider.json` 559b79607944ae8d7041864c63db322b93d155ac1e01dd7a6d0271c6fe3931f8
+- `fixtures/boundary_rounding_mixed_sign.json` 67cb1266b79b5a81fe2e52e88482b32e94287231ad2853dd5dcaca305c9ca741
+- `fixtures/boundary_rounding_positive_fraction.json` 4550f7dc0a287f0884ce992107555fcbc473ca4045240fb605edd7e402f3bcea
+- `fixtures/boundary_sessions_unordered.json` f0fc245bbf4702137b1cb3d45c6381c0f8654e6941884b56833780028db23dc1
+- `fixtures/boundary_single_session.json` 5ac25b44b673798b93c3b17c3f9e00e3a878ea2fb0c61b1505575bd65b1746d6
+- `fixtures/boundary_unordered_negative_cents.json` d5276515af0f9d70a0ba5a38d46a8c3cc993948571abf5d5e755bf781e3b34fd
+- `fixtures/interaction_insufficient_over_absent.json` e25203fcd1e88f535d60ea19fdbf460b6ca7f46973b964352a12d1b9b567b4a7
+- `fixtures/interaction_overlap_over_mismatch_absent.json` c3acb2e6c4765a3fb65db05e261067ae99c4f3a8c007c809ece66e284710e903
+- `fixtures/negative_absent_interval.json` 8fca1338266884f5cd057e175dd003bd7842af6f03243ae9f8b1fdd2ceebaa1c
+- `fixtures/negative_duplicate_session_id.json` f3347e860667faef91a9c70e6eeb319cf6a544848f0067fcd9ccd4d94bcfec82
+- `fixtures/negative_empty_sessions.json` e72e33b3f6c80a294792298c71dc4abe863186892edcf6983bd73662070b7113
+- `fixtures/negative_interval_missing_key.json` 94de3541595354eb6816a74c7b71ddc4af402ff3e052d9341678c53b4a2f39ee
+- `fixtures/negative_invalid_interval_reversed.json` 028cae7c6fa86e2270e27e2123faf3de53085a607c16dfad380d2ee39066a341
+- `fixtures/negative_invalid_interval_shape.json` 38f4ff6de1070356945d0bbf1003ef605a0eb109dfa5d5943a2de554af4b40a3
+- `fixtures/negative_invalid_sample_mismatch.json` 545a3742824d1c80fbe84d160c4bff97ee90dd1aa78ca611ab1a9b3107eddde2
+- `fixtures/negative_overlapping_sessions.json` 7920ee1b8dd5e2bfcbf72681225d9e3d4c32099771eadcb3a7a3c4f11b742912
+- `fixtures/positive_adequate_band.json` 66759154435b01a6c740711f89055b3c6cf9cb51776db46499176c2009397d68
+- `fixtures/positive_negative_cents_wide.json` c84f4b2cd15e65c98b8c1168d228a247d5b93bda1a512d3b8af2cae78fc585d6
+- `grader.py` 1f82d7b204587333a99d96604d720684b887c513d375d8b53b3ebbbf98ac0390
+- `mutants/m1.py` bf9d0bc11c566efd66520524e47d9978ca9ac3095bc776aab7e21c8798ffcd90
+- `mutants/m10.py` 72c4182919ced7686e2167d10f80585fe0b9056f05e3bca0ee9917f75238cc0f
+- `mutants/m11.py` f0c81490e0fbdfc4a8f211dd699be1d0a6dcd8df574cd34320b33aab816a809c
+- `mutants/m12.py` 46e0af705a78a8665cbb0a41976cda9162b54ddb09daaacb2bd48e1e34652be3
+- `mutants/m13.py` cd8c55de52a302bf0a2984c969ac8bccdb574277c2b12d16ad7cd7c2b8f716d2
+- `mutants/m2.py` 1ea8c95b9882a6e6b0add0203a2a23fce3caec1202130008b8b0bb22c15e42b4
+- `mutants/m3.py` eab426b9315b0dc99a4fb7bfbca8af2c8f17c0211a24810701d53f406f3625cf
+- `mutants/m4.py` 848403deab6e1cca4cd46254a6e76e2cb0d64a3d1c63e963b49166442dc7c0b4
+- `mutants/m5.py` 6da30d7abab5090882a15545d5921b6543e359dbc2fda14ca2c672202d3921e1
+- `mutants/m6.py` 4c9658aac663ad4fe35622cd2c63abd47fe25503fa41511720afd00f302d17de
+- `mutants/m7.py` 7f10a25df5ab6d438241525d05fbeb55fca28f0122256371fd63ca5b1e2d6f18
+- `mutants/m8.py` 4f93fe67ef707adc28cc05e41c6cfdc88033fa531205185abd7edd8fb72fe82c
+- `mutants/m9.py` d8c8c7ec70ce0ade069846e10b06749c92a7d25e04cabcb4c7bbd719b88b91a6
+- `reference.py` b048cd88165ad128f7cc733b54edaf8890af07f23acfc9b8c7c1fbd6a7f99510
+- `spec.md` 145ea6bcbf9b4b25c7c16c78cf0c1cf391f65f77b9547219202fd582c62418cf
+- `task.json` ad351f9bab7299c2c0213a1b8ad22444e0a7df6ed849e8d8273a4a34b38229d9

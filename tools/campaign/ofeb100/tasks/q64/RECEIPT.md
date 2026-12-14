@@ -1,0 +1,45 @@
+# RECEIPT — q64
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['integer_cents_economics', 'outright_spread_tick_regime', 'exact_threshold_boundary', 'stale_or_mismatched_not_opportunity', 'validation_precedence', 'deterministic_tie_break']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` aabf16790ec1145ef4f139cb12fc92b6511926d34381dd17c574b23f0f08802e
+- `cases.json` c630a5e2c8e77982a411c3c1c4c10bbe1c6936a0d7e048c2499ad0dbeea11418
+- `fixtures/ambiguous_duplicate_role.json` 5178d6db19fce51abebd6a72ea3f274c6b090a2e42243a5aa9713741090680d5
+- `fixtures/boundary_age_equal.json` 6b7d847c29c1e125452ca20c8d3a1ecdce854f953f6ce47cd501b866ff0fd09a
+- `fixtures/boundary_age_exceeded.json` 1b85d8a8c91c1315b1ff058649555ee008903da055dbf509a58daa3884b3b7b4
+- `fixtures/boundary_future_quote.json` 476a682ac69e5b41df62f5d5e71141daec051151d3080a17dc1b24d48abdd153
+- `fixtures/boundary_threshold_above.json` 2cace46fe4a5f42be53e57cb1dd9af2d60e25aa7006ba116efd51c35a5b5f533
+- `fixtures/boundary_threshold_below.json` c05460c7eb6e52b310c47f239f12dc9e0680977963d87099d524155a7e771f2c
+- `fixtures/boundary_threshold_equal.json` eb508c9d9bc9bb875d5579d7767eed4c21c75029add3bd25dacd7bbfb91fbd44
+- `fixtures/boundary_tick_exact.json` 628bba738d840036b0d55d12078cb6664872c465f7449a252d1c632e2e5468dd
+- `fixtures/boundary_tie.json` ea9aa898710bec0515014f071e250c56b8f043eeeacfbb8a87ef6dcac1e6d00f
+- `fixtures/interaction_invalid_over_mismatch.json` 7e329d98ed0ac7cd1d39f7e39c732a1c2ac91a9259263bfc3e04662c696a637f
+- `fixtures/interaction_mismatch_over_stale.json` 7c3d420cf6d08413b675337e1fe8400381ddc1e9034468e8adea2d99f1204d7c
+- `fixtures/negative_incomplete.json` e9dc386721fe33baa7b059070ee938d7749d056b62b5b9d5012a201fa1f81930
+- `fixtures/negative_leg_mismatch.json` 2bc6c51eba18175f665aee4075f1568c1551ba826af71dceac03f4c0883a18d9
+- `fixtures/negative_stale.json` 6ec6e6130c96e23c7184a8e3f224c77988a92a360da2d26bbb7f9c31510e98c0
+- `fixtures/positive_buy_spread.json` aa7c7a697f748f261e635d49b32f99c9439bf5cfb05badfba7626becd8d8772e
+- `fixtures/positive_sell_spread.json` 5a3ae82a10a6e6f7eb2a97b4d411f3fcaf4c8193357f21556c32326ad0ae5a50
+- `grader.py` 3ebcbfaa9030c423c65f6a4687e27deeac18ca2dfd55a0b6f0de7e686b0ef26f
+- `mutants/m1.py` c7b0bf244e43312174b71aae5bbba5dca75eaa25464666e8b6877bdc6e163ee7
+- `mutants/m2.py` f3d57c81757045c847349d7dafcb606ad8ca0cabba4e81ea8d61a752190207b1
+- `mutants/m3.py` ccb316c26d38e61cb27c97ebe05233dc880110b81302a8c37301255329110a79
+- `mutants/m4.py` 87e78bd7f0e834f30d96d533964fa9bdefb923539bbe0f2cef8429df7789edf3
+- `mutants/m5.py` 60671fc1b7c6fa6955f52c2b73f00f3b7e80b9749a51b3dd0c195e6601d1230e
+- `mutants/m6.py` e416180242c06e371ac5593b7751f769fd5390d0bca05b6684c4c0abf3a5bc3d
+- `mutants/m7.py` 023fcd4e60638248184ea1369f6e31a852f458dae43d538d936c5c77ce8b5564
+- `mutants/m8.py` 5f87a29ec09c86ffbedaa10b4e348883965005aca29c868b5e73de43226f9ee5
+- `mutants/m9.py` 3bf8c20bf5879e327325008aa0a59f1ac7a4aae67988fc17cc59ada515cfdfb4
+- `reference.py` a04a17298812751088a36211a4a25a5a5fa4cda054d3144ce266f97be479b985
+- `spec.md` c334c1fa79a02a2e78cb09cd79785adf44d3baf085700153195f2432427bc05e
+- `task.json` 79097c95057cff78ba64ef1326fb0ae1d7dc55e1e6e4958949222a87063d4e86

@@ -1,0 +1,581 @@
+{
+ "cases": [
+  {
+   "name": "positive_bh_discoveries",
+   "kind": "positive",
+   "invariants": [
+    "exact_rational_threshold",
+    "family_denominator",
+    "bh_step_up",
+    "correction_binds",
+    "integer_cents_economics"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 4,
+    "cutoff_rank": 2,
+    "rejected": [
+     3,
+     4
+    ],
+    "retained": [
+     1,
+     12
+    ],
+    "thin": [],
+    "rejected_cents": 40000
+   },
+   "fixture": "fixtures/positive_bh_discoveries.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m7",
+    "m8",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m5",
+    "m6",
+    "m9"
+   ]
+  },
+  {
+   "name": "positive_mixed_legs_and_thin",
+   "kind": "positive",
+   "invariants": [
+    "family_denominator",
+    "sample_floor_lane",
+    "integer_cents_economics",
+    "correction_binds",
+    "bh_step_up"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 6,
+    "cutoff_rank": 2,
+    "rejected": [
+     21,
+     22
+    ],
+    "retained": [
+     23,
+     24
+    ],
+    "thin": [
+     11,
+     12
+    ],
+    "rejected_cents": 167500
+   },
+   "fixture": "fixtures/positive_mixed_legs_and_thin.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m4",
+    "reference"
+   ],
+   "fails": [
+    "m3",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9"
+   ]
+  },
+  {
+   "name": "negative_uncorrected_raw_significant",
+   "kind": "negative",
+   "invariants": [
+    "correction_binds",
+    "family_denominator",
+    "exact_rational_threshold"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 8,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/negative_uncorrected_raw_significant.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m6",
+    "m7"
+   ]
+  },
+  {
+   "name": "negative_unknown_leg",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "unknown_leg",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/negative_unknown_leg.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": []
+  },
+  {
+   "name": "interaction_invalid_over_unknown_leg",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/interaction_invalid_over_unknown_leg.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m11"
+   ]
+  },
+  {
+   "name": "boundary_q_equals_one",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "exact_rational_threshold",
+    "integer_cents_economics"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 2,
+    "cutoff_rank": 2,
+    "rejected": [
+     61,
+     62
+    ],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 75000
+   },
+   "fixture": "fixtures/boundary_q_equals_one.json",
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m6",
+    "m8",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m5",
+    "m7",
+    "m9"
+   ]
+  },
+  {
+   "name": "boundary_threshold_equality_inclusive",
+   "kind": "boundary",
+   "invariants": [
+    "exact_rational_threshold",
+    "correction_binds",
+    "bh_step_up",
+    "integer_cents_economics"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 5,
+    "cutoff_rank": 2,
+    "rejected": [
+     71,
+     72
+    ],
+    "retained": [
+     73,
+     74,
+     75
+    ],
+    "thin": [],
+    "rejected_cents": 150000
+   },
+   "fixture": "fixtures/boundary_threshold_equality_inclusive.json",
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m8",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m5",
+    "m6",
+    "m7",
+    "m9"
+   ]
+  },
+  {
+   "name": "boundary_threshold_one_unit_outside",
+   "kind": "boundary",
+   "invariants": [
+    "exact_rational_threshold",
+    "correction_binds"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 5,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     81,
+     82,
+     83,
+     84,
+     85
+    ],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_threshold_one_unit_outside.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m6",
+    "m7"
+   ]
+  },
+  {
+   "name": "boundary_float_rounding_trap",
+   "kind": "boundary",
+   "invariants": [
+    "exact_rational_threshold",
+    "correction_binds"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 5,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     91,
+     92,
+     93,
+     94,
+     95
+    ],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_float_rounding_trap.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m3",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m2",
+    "m6",
+    "m7"
+   ]
+  },
+  {
+   "name": "boundary_step_up_crossing",
+   "kind": "boundary",
+   "invariants": [
+    "bh_step_up",
+    "exact_rational_threshold",
+    "correction_binds"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 10,
+    "cutoff_rank": 3,
+    "rejected": [
+     101,
+     102,
+     103
+    ],
+    "retained": [
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110
+    ],
+    "thin": [],
+    "rejected_cents": 112500
+   },
+   "fixture": "fixtures/boundary_step_up_crossing.json",
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m6",
+    "m7",
+    "m8",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m4",
+    "m5",
+    "m9"
+   ]
+  },
+  {
+   "name": "boundary_sample_floor_exact",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor_lane",
+    "family_denominator"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 2,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     111
+    ],
+    "thin": [
+     112
+    ],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_sample_floor_exact.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m3",
+    "m6",
+    "m7"
+   ]
+  },
+  {
+   "name": "causality_shuffled_family_order",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_ranking",
+    "integer_cents_economics"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 4,
+    "cutoff_rank": 2,
+    "rejected": [
+     123,
+     124
+    ],
+    "retained": [
+     121,
+     122
+    ],
+    "thin": [],
+    "rejected_cents": 120000
+   },
+   "fixture": "fixtures/causality_shuffled_family_order.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m7",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m5",
+    "m6",
+    "m8",
+    "m9"
+   ]
+  },
+  {
+   "name": "boundary_output_order_shuffled",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_ranking",
+    "integer_cents_economics",
+    "family_denominator"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 5,
+    "cutoff_rank": 4,
+    "rejected": [
+     131,
+     132,
+     134,
+     135
+    ],
+    "retained": [
+     133
+    ],
+    "thin": [],
+    "rejected_cents": 47500
+   },
+   "fixture": "fixtures/boundary_output_order_shuffled.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m6",
+    "m7",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m5",
+    "m8",
+    "m9"
+   ]
+  },
+  {
+   "name": "negative_no_discoveries_clean",
+   "kind": "negative",
+   "invariants": [
+    "correction_binds"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 3,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     141,
+     142,
+     143
+    ],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/negative_no_discoveries_clean.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m7"
+   ]
+  }
+ ]
+}

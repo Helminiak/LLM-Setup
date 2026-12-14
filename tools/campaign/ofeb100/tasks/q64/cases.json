@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "name": "positive_buy_spread",
+      "kind": "positive",
+      "invariants": [
+        "integer_cents_economics",
+        "outright_spread_tick_regime",
+        "deterministic_tie_break"
+      ],
+      "fixture": "fixtures/positive_buy_spread.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 1150
+      }
+    },
+    {
+      "name": "positive_sell_spread",
+      "kind": "positive",
+      "invariants": [
+        "integer_cents_economics",
+        "outright_spread_tick_regime",
+        "deterministic_tie_break"
+      ],
+      "fixture": "fixtures/positive_sell_spread.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "sell_spread",
+        "edge_cents": 2400
+      }
+    },
+    {
+      "name": "negative_leg_mismatch",
+      "kind": "negative",
+      "invariants": [
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/negative_leg_mismatch.json",
+      "expected": {
+        "status": "leg_mismatch",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "negative_stale",
+      "kind": "negative",
+      "invariants": [
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/negative_stale.json",
+      "expected": {
+        "status": "stale",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "boundary_age_equal",
+      "kind": "boundary",
+      "invariants": [
+        "stale_or_mismatched_not_opportunity",
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/boundary_age_equal.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 1150
+      }
+    },
+    {
+      "name": "boundary_age_exceeded",
+      "kind": "boundary",
+      "invariants": [
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/boundary_age_exceeded.json",
+      "expected": {
+        "status": "stale",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "boundary_threshold_equal",
+      "kind": "boundary",
+      "invariants": [
+        "exact_threshold_boundary",
+        "integer_cents_economics",
+        "outright_spread_tick_regime"
+      ],
+      "fixture": "fixtures/boundary_threshold_equal.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 1100
+      }
+    },
+    {
+      "name": "boundary_threshold_below",
+      "kind": "boundary",
+      "invariants": [
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/boundary_threshold_below.json",
+      "expected": {
+        "status": "no_arb",
+        "direction": null,
+        "edge_cents": 1100
+      }
+    },
+    {
+      "name": "boundary_threshold_above",
+      "kind": "boundary",
+      "invariants": [
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/boundary_threshold_above.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 1100
+      }
+    },
+    {
+      "name": "boundary_tick_exact",
+      "kind": "boundary",
+      "invariants": [
+        "outright_spread_tick_regime",
+        "integer_cents_economics",
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/boundary_tick_exact.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 250
+      }
+    },
+    {
+      "name": "boundary_tie",
+      "kind": "boundary",
+      "invariants": [
+        "deterministic_tie_break",
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/boundary_tie.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_over_mismatch",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/interaction_invalid_over_mismatch.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "interaction_mismatch_over_stale",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/interaction_mismatch_over_stale.json",
+      "expected": {
+        "status": "leg_mismatch",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "negative_incomplete",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_incomplete.json",
+      "expected": {
+        "status": "incomplete",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "ambiguous_duplicate_role",
+      "kind": "ambiguous",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/ambiguous_duplicate_role.json",
+      "expected": {
+        "status": "ambiguous",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "boundary_future_quote",
+      "kind": "causality",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_future_quote.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    }
+  ]
+}
