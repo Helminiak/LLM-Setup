@@ -1,0 +1,82 @@
+{
+ "record": "ofeb100-first-attempt-qualification",
+ "at": "2026-12-14T00:30:57-0500",
+ "frozen_subset_commit": "54ec7a062f6f2f92695c2e5473f16b0e8a882fb9",
+ "rule": "These are first-attempt results and are never replaced. Retests and assisted runs are recorded elsewhere and are not comparable to this block.",
+ "models": [
+  {
+   "model": "gsq-iq3s-262144",
+   "endpoint": "127.0.0.1:19098 (BASE-GSQ-001 IQ3_S)",
+   "temperature": 0,
+   "attempts": "one answer per task, no feedback, no retry",
+   "score": {
+    "passed": 2,
+    "total": 7
+   },
+   "tasks": {
+    "q07": {
+     "verdict": "reject",
+     "failure": "artifact",
+     "planned": 66,
+     "failed": 0,
+     "completion_tokens": 3000,
+     "seconds": 55.7
+    },
+    "q08": {
+     "verdict": "pass",
+     "failure": null,
+     "planned": 36,
+     "failed": 0,
+     "completion_tokens": 821,
+     "seconds": 14.2
+    },
+    "q09": {
+     "verdict": "reject",
+     "failure": "execution",
+     "planned": 54,
+     "failed": 0,
+     "completion_tokens": 1185,
+     "seconds": 17.6
+    },
+    "q10": {
+     "verdict": "reject",
+     "failure": "mismatch",
+     "planned": 66,
+     "failed": 28,
+     "completion_tokens": 1285,
+     "seconds": 4.8
+    },
+    "q11": {
+     "verdict": "pass",
+     "failure": null,
+     "planned": 26,
+     "failed": 0,
+     "completion_tokens": 999,
+     "seconds": 17.9
+    },
+    "q16": {
+     "verdict": "reject",
+     "failure": "execution",
+     "planned": 104,
+     "failed": 0,
+     "completion_tokens": 1768,
+     "seconds": 22.2
+    },
+    "q23": {
+     "verdict": "reject",
+     "failure": "mismatch",
+     "planned": 54,
+     "failed": 4,
+     "completion_tokens": 1070,
+     "seconds": 6.9
+    }
+   }
+  },
+  {
+   "model": "qwen4-35b-a3b",
+   "endpoint": "127.0.0.1:19097 (Basalt, GPU0)",
+   "status": "NOT MEASURED \u2014 unloaded behind the guard; qualification pending an authorised load window",
+   "score": null
+  }
+ ]
+}
