@@ -56,9 +56,10 @@
   expected value is exact arithmetic on the supplied integers; none is an estimate.
 - [HYPOTHESIS] Whether combining this way improves realised outcomes is untested. Only the
   arithmetic consequences of the stated rules are graded.
-- [OWNER] The eleven mutants shipped with this task are author-written, each violating one rule;
-  they are not the independent mutation A3 requires, and that challenge remains outstanding.
-  Rules with no dedicated mutant, carried by cases, are listed at the end of the mutant table.
+- [OWNER] The thirteen mutants shipped with this task are author-written, each breaking one rule or
+  one precedence; they are not the independent mutation A3 requires, and that challenge remains
+  outstanding. Rules with no dedicated mutant, carried by cases, are listed at the end of the
+  mutant table.
 
 ## Candidate contract
 
@@ -145,8 +146,9 @@ rule 2 the staleness test is applied before the informativeness test.
 6. **Direction, confidence, threshold.** If `N > D` the direction is `"up"`, otherwise `"down"`.
    With `strong = max(N, D)` and `weak = min(N, D)`, the confidence is
    `confidence_bps = (10000 * strong) // (strong + weak)`, an integer floor — truncation toward
-   zero, never rounding to nearest. If `confidence_bps < min_confidence_bps`, the answer is
-   `"abstain"` with reason `"below_threshold"` and both fields null. Otherwise the answer is
+   zero, never rounding to nearest and never rounding up to a ceiling. If
+   `confidence_bps < min_confidence_bps`, the answer is `"abstain"` with reason `"below_threshold"`
+   and both fields null. Otherwise the answer is
    `"enter"` with reason `"combined"`, the direction and the confidence. A confidence exactly
    equal to the threshold enters.
 
@@ -198,7 +200,7 @@ failure, not a near miss.
 
 ## Mutant coverage
 
-[OWNER] Eleven author-written mutants, one violation each. `# violates:` names the declared
+[OWNER] Thirteen author-written mutants, one violation each. `# violates:` names the declared
 invariant each breaks.
 
 | Mutant | Single change | Rule | Invariant |
@@ -210,24 +212,46 @@ invariant each breaks.
 | `m4_threshold_exclusive` | `<=` instead of `<` at the confidence threshold | 6 | deterministic_limits |
 | `m6_tiebreak_highest_id` | tie broken toward the largest `source_id` | 3 | deterministic_limits |
 | `m9_age_bound_exclusive` | `age_ms < max_age_ms` for admissibility | 2 | deterministic_limits |
-| `m10_rounds_up_confidence` | confidence rounded to nearest instead of floored | 6 | deterministic_limits |
+| `m10_rounds_up_confidence` | the confidence is a ceiling, `(10000*strong + strong + weak - 1) // (strong + weak)`, instead of the floor | 6 | deterministic_limits |
 | `m7_enters_on_zero_edge` | `N == D` enters up | 5 | no_entry_invalid_state |
-| `m8_accepts_accuracy_below_5000` | the rule-1 range check is removed | 1 | no_entry_invalid_state |
+| `m8_accepts_accuracy_below_5000` | only the lower bound of the rule-1 range check is dropped; `10000` is still rejected | 1 | no_entry_invalid_state |
 | `m11_quorum_counts_idle` | a 0-vote representative counts toward the quorum | 4 | no_entry_invalid_state |
+| `m12_stale_filter_precedes_validity` | rule 2 is applied to every source before rule 1, so a stale source with an invalid accuracy is tagged `stale` and the payload can enter | 1, 2 | no_entry_invalid_state |
+| `m13_lower_bound_starts_at_4999` | the rule-1 lower bound is tested as `< 4999`, so an accuracy of exactly `4999` is admitted | 1 | no_entry_invalid_state |
 
 [OWNER] Rules with no dedicated mutant, carried by cases and therefore proved only to the extent
-those cases reach: the exact reject branch and its `excluded` contents (`reject_accuracy_below_5000`,
-`reject_accuracy_10000`, `reject_outranks_staleness`); the order of the two rule-2 tests
-(`stale_and_uninformative_is_tagged_stale`, `stale_source_excluded`,
-`accuracy_5000_is_uninformative`); the `age == max_age_ms` inclusive edge
-(`age_at_max_is_admissible`, `age_one_past_max_is_stale`, and
-`exact_threshold_entry_on_minimum_evidence` for the other side); the `accuracy_bps == 9999` upper
-edge (`accuracy_9999_is_accepted`); the quorum definition that excludes a 0-vote representative
-(`idle_representative_shadows_voting_member`, `insufficient_outranks_no_net_evidence`);
-`insufficient_sources` outranking both rule 5 and rule 6
-(`insufficient_outranks_no_net_evidence`, `insufficient_outranks_below_threshold`,
-`stale_high_accuracy_cannot_supply_independence`); `no_net_evidence` outranking the threshold
-(`no_net_evidence_equal_opposition`); the shadowed member's discarded opposing vote
-(`disagreeing_shadowed_source_is_discarded`, `family_tie_uses_lowest_source_id`); the sorting of
-`excluded` (`excluded_is_sorted_by_id`, `all_uninformative_abstains`); and `counted_families`
-being an integer on every path. None of these is claimed stronger than its cases.
+those cases reach:
+
+- The reject branch's `excluded` contents. `reject_accuracy_below_5000` and `reject_accuracy_10000`
+  each carry exactly one offender, so they say nothing about a multi-offender list or about the
+  4999 boundary itself. `accuracy_4999_rejected` is the only case at that boundary, and
+  `two_offenders_listed_out_of_order` is the only case whose reject-path input order differs from
+  sorted order. `reject_outranks_staleness` proves only that a reject wins over a *different*
+  source's stale exclusion: its stale source (7000) is valid and its invalid source (10000) is
+  fresh, so it never puts validity and staleness on one source.
+  `stale_invalid_source_beside_fresh_valid` is what puts both on one source and so decides which
+  test reads it first.
+- The order of the two rule-2 tests (`stale_and_uninformative_is_tagged_stale`,
+  `stale_source_excluded`, `accuracy_5000_is_uninformative`) and the `accuracy_bps == 9999` upper
+  edge (`accuracy_9999_is_accepted`).
+- `insufficient_sources` outranking both rule 5 and rule 6 (`insufficient_outranks_no_net_evidence`,
+  `insufficient_outranks_below_threshold`). `stale_high_accuracy_cannot_supply_independence` is not
+  evidence for either precedence: a stale 9000 source is removed by rule 2, rule 4 then sees one
+  family and decides before rules 5 and 6 are reached. It proves only that a stale source cannot
+  fill the quorum however accurate it is.
+- That `no_net_evidence` outranks the threshold (`balanced_odds_above_threshold`).
+  `no_net_evidence_equal_opposition` cannot order the two: its threshold is 5000 and at `N == D`
+  the confidence is exactly 5000, so `5000 < 5000` is false and a threshold-first implementation
+  falls through to the same `no_net_evidence` answer. Only a threshold above 5000 separates them.
+- The shadowed member's discarded opposing vote (`disagreeing_shadowed_source_is_discarded`,
+  `family_tie_higher_id_listed_first`). `family_tie_uses_lowest_source_id` lists its winner first,
+  so "first wins" passes it; the higher-id-first case is what tests the tie-break.
+- The sorting of `excluded` (`excluded_is_sorted_by_id`, `stale_ids_a_and_a1`), and
+  `counted_families` being an integer on every path.
+
+[OWNER] `all_uninformative_abstains` is carried as evidence for the all-uninformative collapse
+only: `counted_families` stays 0 and both sources are tagged. Its ids `s1` and `s2` are already in
+order, so it tests no sorting. `age_at_max_is_admissible`, `age_one_past_max_is_stale`,
+`exact_threshold_entry_on_minimum_evidence`, `idle_representative_shadows_voting_member` and
+`insufficient_outranks_no_net_evidence` read the m9 age edge and the m11 quorum rule; they document
+those mutants rather than substituting for one. None of these is claimed stronger than its cases.

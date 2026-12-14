@@ -563,6 +563,130 @@
      "s1:stale"
     ]
    }
+  },
+  {
+   "name": "stale_invalid_source_beside_fresh_valid",
+   "kind": "interaction",
+   "rule": "[OWNER] s1 is 900 ms old, past max_age_ms 500, and its accuracy 10000 is outside 5000-9999; s2 is fresh and valid at 7000. Rule 1 reads every source before rule 2 looks at any age, so 10000 > 9999 rejects the whole request: N and D are never formed, excluded is [s1:invalid_accuracy], counted_families is 0, and direction and confidence are null. Sweeping stale sources out first would instead tag s1:stale and enter up at 10000*7000//(7000+3000) = 7000, so this case is what orders validity ahead of staleness on one and the same source.",
+   "fixture": "fixtures/stale_invalid_source_beside_fresh_valid.json",
+   "invariants": [
+    "no_entry_invalid_state",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_source",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s1:invalid_accuracy"
+    ]
+   }
+  },
+  {
+   "name": "accuracy_4999_rejected",
+   "kind": "boundary",
+   "rule": "[OWNER] s1 sits exactly one basis point under the floor, 4999, beside a valid 9000 in another family. 4999 < 5000 is outside 5000-9999, so rule 1 rejects: excluded is [s1:invalid_accuracy] and counted_families is 0. The other below-range case uses 4900, so this is the only case at the boundary itself: were 4999 admitted, N = 4999*9000 = 44,991,000 and D = 5001*1000 = 5,001,000, so 10000*44,991,000//49,992,000 = 8999 and the answer would be an entry.",
+   "fixture": "fixtures/accuracy_4999_rejected.json",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_source",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s1:invalid_accuracy"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "two_offenders_listed_out_of_order",
+   "kind": "boundary",
+   "rule": "[OWNER] Two offenders whose ids sort against the input order: s9 (4900, below the floor) is listed first and s2 (10000, above the ceiling) second. With 4900 < 5000 and 10000 > 9999 both are invalid, so rule 1 rejects and excluded must be sorted by the composed string: [s2:invalid_accuracy, s9:invalid_accuracy], the reverse of input order. Every other reject case has a single offender or ids already in order, so this is the only case that tests the ordering of the reject list.",
+   "fixture": "fixtures/two_offenders_listed_out_of_order.json",
+   "invariants": [
+    "no_entry_invalid_state",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_source",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s2:invalid_accuracy",
+     "s9:invalid_accuracy"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "balanced_odds_above_threshold",
+   "kind": "boundary",
+   "rule": "[OWNER] Exactly balanced odds at a threshold above the floor: 6000 up and 6000 down give N = 6000*4000 = 24,000,000 and D = 4000*6000 = 24,000,000, so N == D. min_confidence_bps is 7000, not 5000. A threshold-first implementation would form 10000*24,000,000//48,000,000 = 5000, see 5000 < 7000, and abstain below_threshold; rule 5 outranks rule 6, so the answer is abstain no_net_evidence with counted_families 2 and no direction or confidence. This is the case that orders rule 5 ahead of rule 6.",
+   "fixture": "fixtures/balanced_odds_above_threshold.json",
+   "invariants": [
+    "no_entry_invalid_state",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "no_net_evidence",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 2,
+    "excluded": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "family_tie_higher_id_listed_first",
+   "kind": "boundary",
+   "rule": "[OWNER] One lineage holds two sources at exactly 6500: the higher id s_b, voting down, is listed first and the lower id s_a, voting up, second. Rule 3 breaks the tie on the lowest source_id, so s_a represents the family and s_b is shadowed; the representative's up vote alone gives N = 6500 over D = 3500, so 10000*6500//10,000 = 6500 and the answer is an entry up at 6500. Listing the winner first (as the other tie case does) would let 'first wins' pass, so this case is what tests the tie-break.",
+   "fixture": "fixtures/family_tie_higher_id_listed_first.json",
+   "invariants": [
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 6500,
+    "counted_families": 1,
+    "excluded": [
+     "s_b:shadowed"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "stale_ids_a_and_a1",
+   "kind": "boundary",
+   "rule": "[OWNER] Two stale ids that are a prefix pair, a and a1, listed in the order a then a1. Both are 900 ms old, past max_age_ms 500, so both are tagged stale and excluded is sorted by the composed string: at index 1 the character '1' (0x31) precedes ':' (0x3A), so the order is [a1:stale, a:stale] - neither the input order nor a source_id order. The fresh 7000 source enters alone, counted_families 1.",
+   "fixture": "fixtures/stale_ids_a_and_a1.json",
+   "invariants": [
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 7000,
+    "counted_families": 1,
+    "excluded": [
+     "a1:stale",
+     "a:stale"
+    ]
+   },
+   "boundary": true
   }
  ]
 }
