@@ -56,3 +56,33 @@ codex_guided_run4 — UNISOLATED_FIXTURE | Q15 and Q95 never distinguish keyed a
 ## Ordering
 
 FIRST | claude_join_run5 — SPEC_REFERENCE_CONFLICT | Q85’s oracle itself violates the as-of cutoff, so it can reject a causally correct implementation and reward future-data leakage.
+
+## Correction after Claude joined (executed probes, not reading)
+
+Claude ran the suites rather than reading the findings, and **disagreed with Codex on most groups because
+the defects Codex named are already closed in the working tree**. Where they disagree, the probe wins.
+The actionable remainder is Claude's third column: the assertion Codex did not name.
+
+**The assertion form matters more than the fix.** Codex proposed assertions of the shape
+`all(m["failure"]=="mismatch" for m in added_mutants)`. That is vacuous when no mutant is added, and it is
+also satisfied by a new mutant that dies on an OLD case. The requirement is therefore structural: a new mutant
+must fail on a case that did not exist in the pre-correction suite. `ofeb-discriminate.py` enforces exactly
+that by rebuilding the baseline suite from git and requiring the failing case to be an added one.
+
+### Per group: what remains, per Claude
+
+- **claude_join_run5 BOUNDARY_NOT_REACHED** — missed: `tasks/q26/grader.py` computes answers with its own `expected()` copy, and `estimate_ticks < 0` in place of `<= 0` still passes; Codex's `(0,-1,4)` cannot catch it because both operands fire. — assertion: `estimate=0, ci95=[1,4]` on an otherwise clean payload gives `selection_step == "NON_POSITIVE_HOLDOUT_EXCESS"`.
+- **claude_join_run5 MISSING_CASE** — missed: New Q32 and Q37 fixtures also need entries in `EXPECTED` in their `grader.py`, or grading ends in a grader error; Q27's `grader.py` has a separate `expected()` that must change with `reference.py`. — assertion: In Q27, a FILL on an unknown `order_id` does not consume its `exec_id`, so a later known-order fill with that ID still counts.
+- **claude_join_run5 OTHER** — missed: `tasks/q36/grader.py` holds literal `EXPECTED` values that new fixtures must extend, and Q36's `task.json` prompt is worded separately from `spec.md`, so ordering text added only to the spec may never reach the worker. — assertion: An EMERGENCY_CONTROL outside every session appears in `unresolved_record_ids` and still leaves `emergency_active == true`.
+- **claude_join_run5 PRECEDENCE_UNSPECIFIED** — missed: The fix needs a fixture in `tasks/q40/fixtures/` with descending IDs and a matching `EXPECTED` entry in `tasks/q40/grader.py`; Codex's "reversed earliest witness order" does not require reversed IDs. — assertion: With faulty implementations supplied as `[902, 901]`, `faulty_implementation_id == 902`.
+- **claude_join_run5 PROVENANCE** — missed: The remaining gap is attribution in `validate_assignment.py`: it accepts any mismatch and discards `report.failed`, so it cannot show which case killed a mutant. — assertion: The Q67 exit-cutoff mutant's `failed` list contains `exit_mark_received_after_decision`.
+- **claude_join_run5 SPEC_REFERENCE_CONFLICT** — missed: `tasks/q85/task.json` lacks the spec's sentences that `received_at` is not part of identity and that limit price is not enforced, so workers are graded on rules they were not given. — assertion: The Q85 prompt contains both of those rules verbatim from `spec.md`.
+- **claude_join_run5 UNISOLATED_FIXTURE** — missed: Q25 has its own oracle in `grader.py`, while Q31, Q35 and Q38 use literal `EXPECTED` maps there; Codex's edit list omits these files. — assertion: For Q31, Q35 and Q38, the `EXPECTED` keys equal the fixture stems, and equal the fixtures named in `cases.json`.
+- **codex_guided_run4 MISSING_CASE** — missed: `tasks/q56/cases.json` and `fixtures/` need only the endpoint case from what I probed; re-adding the others creates redundant cases (Q56 invalid precedence not probed). — assertion: With sessions listed latest-first, a report falling between two sessions is `unmapped` with reason `"gap"`.
+- **codex_guided_run4 OTHER** — missed: Keying `tasks/q44` baselines by book changes the input schema, so `task.json`, every fixture, `cases.json` and the mutants must migrate together. — assertion: A calendar burst with only an outright baseline for its `(session, direction)` returns `status == "missing"`.
+- **codex_guided_run4 PROVENANCE** — missed: `tasks/q24/task.json` already carries the statement too; check that `RECEIPT.md` was regenerated after the latest spec edit rather than editing text again. — assertion: The `spec.md` hash in `tasks/q24/RECEIPT.md` equals the file's current SHA-256.
+- **codex_guided_run4 UNISOLATED_FIXTURE** — missed: `tasks/q95/spec.md` now defines parity as the remainder, so the reported-parity concern is a contract decision to leave or change explicitly, not a fixture split. — assertion: A single-session 20-versus-0 report of `"parity"` at margin 0 has `report_accepted == 1`, matching the current spec.
+
+### Highest risk named by Claude
+
+DEFECT-CLASS RISK | claude_join_run5 UNISOLATED_FIXTURE: its eight cards invite redundant splits whose new mutants die on older cases, and because the validator only checks for `mismatch`, the run looks green while the new fixtures discriminate nothing (Codex's `all(... added_mutants)` is also true when no mutant was added).
