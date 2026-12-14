@@ -231,3 +231,16 @@ routine DeepSeek pass would be the same experiment a sixteenth time.
 Acceptance is now gated on evidence rather than on inspection, and the two things that were silently
 wrong are fixed: unchanged artifacts are not re-reviewed, and a silent run cannot inherit the previous
 verdict.
+
+## 14:35 ET — Codex lane exhausted, and q41 reaches the end of its rope
+
+Codex on 5090fe printed `You've hit your usage limit ... try again at 6:06 PM` at the end of the q91
+audit. The block is recorded in the bridge's existing failover slot so the tick stops offering that
+lane cards it cannot audit. Until 18:06 acceptance runs on Claude alone - roughly half the audit
+throughput, and that, not the pass rate, is now the limiting factor.
+
+q41 was re-audited after its fourteenth correction and returned DEFECTIVE again with a new finding
+(no case splits the 30-lot gate and the 4x-peak gate across different IDs). Its escalation basis was
+scoped to one further independent review, and that review has now happened. Per the SOP it goes to the
+owner rather than into a sixteenth cycle: the corrective loop is not converging on this task and more
+identical attempts are waste.
