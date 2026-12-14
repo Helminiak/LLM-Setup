@@ -32,12 +32,17 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m3",
         "m5",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
@@ -77,14 +82,19 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m2",
         "m3",
         "m5",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m4"
@@ -141,12 +151,17 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m3",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
@@ -181,14 +196,19 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m2",
         "m3",
         "m4",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m5"
@@ -305,12 +325,17 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m5",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
@@ -358,12 +383,17 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m5",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
@@ -421,13 +451,18 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m3",
         "m5",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
@@ -486,10 +521,15 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
+        "m10",
+        "m11",
+        "m12",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m1",
@@ -541,10 +581,15 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
+        "m10",
+        "m11",
+        "m12",
         "m3",
-        "m6"
+        "m6",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m1",
@@ -602,12 +647,17 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m3",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
@@ -644,15 +694,255 @@
         "uncertainty": "unestimated"
       },
       "pass": [
-        "reference",
         "alt_correct",
         "m1",
+        "m10",
+        "m11",
+        "m12",
         "m3",
         "m6",
-        "m7"
+        "m7",
+        "m8",
+        "m9",
+        "reference"
       ],
       "fail": [
         "m2",
+        "m4",
+        "m5"
+      ]
+    },
+    {
+      "name": "target_before_stop",
+      "kind": "boundary",
+      "invariants": [
+        "stop_first",
+        "net_accounting",
+        "causal_snapshot"
+      ],
+      "fixture": "fixtures/target_before_stop.json",
+      "expected": {
+        "rows": [
+          {
+            "status": "target",
+            "filled": 1,
+            "realized": 10000,
+            "unrealized": 0,
+            "gross": 10000,
+            "costs": 1250,
+            "net": 8750,
+            "risk": 0
+          }
+        ],
+        "closed": 1,
+        "net_closed": 8750,
+        "expectancy": [
+          8750,
+          1
+        ],
+        "uncertainty": "unestimated"
+      },
+      "pass": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "reference"
+      ],
+      "fail": [
+        "m4",
+        "m8"
+      ]
+    },
+    {
+      "name": "no_exit_before_cancel",
+      "kind": "boundary",
+      "invariants": [
+        "net_accounting",
+        "queue_priority",
+        "causal_snapshot"
+      ],
+      "fixture": "fixtures/no_exit_before_cancel.json",
+      "expected": {
+        "rows": [
+          {
+            "status": "time",
+            "filled": 1,
+            "realized": 1250,
+            "unrealized": 0,
+            "gross": 1250,
+            "costs": 1250,
+            "net": 0,
+            "risk": 0
+          }
+        ],
+        "closed": 1,
+        "net_closed": 0,
+        "expectancy": [
+          0,
+          1
+        ],
+        "uncertainty": "unestimated"
+      },
+      "pass": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m12",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "reference"
+      ],
+      "fail": [
+        "m4",
+        "m9"
+      ]
+    },
+    {
+      "name": "end_ns_boundary",
+      "kind": "boundary",
+      "invariants": [
+        "net_accounting",
+        "causal_snapshot",
+        "queue_priority"
+      ],
+      "fixture": "fixtures/end_ns_boundary.json",
+      "expected": {
+        "rows": [
+          {
+            "status": "open",
+            "filled": 2,
+            "realized": 0,
+            "unrealized": 0,
+            "gross": 0,
+            "costs": 1250,
+            "net": -1250,
+            "risk": 21250
+          }
+        ],
+        "closed": 0,
+        "net_closed": 0,
+        "expectancy": [],
+        "uncertainty": "unestimated"
+      },
+      "pass": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m12",
+        "m2",
+        "m3",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fail": [
+        "m11",
+        "m4",
+        "m5"
+      ]
+    },
+    {
+      "name": "revision_highest",
+      "kind": "causality",
+      "invariants": [
+        "causal_snapshot",
+        "queue_priority",
+        "net_accounting"
+      ],
+      "fixture": "fixtures/revision_highest.json",
+      "expected": {
+        "rows": [
+          {
+            "status": "unfilled",
+            "filled": 0,
+            "realized": 0,
+            "unrealized": 0,
+            "gross": 0,
+            "costs": 0,
+            "net": 0,
+            "risk": 0
+          }
+        ],
+        "closed": 0,
+        "net_closed": 0,
+        "expectancy": [],
+        "uncertainty": "unestimated"
+      },
+      "pass": [
+        "alt_correct",
+        "m1",
+        "m11",
+        "m12",
+        "m2",
+        "m3",
+        "m4",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fail": [
+        "m10",
+        "m5"
+      ]
+    },
+    {
+      "name": "risk_stop12",
+      "kind": "boundary",
+      "invariants": [
+        "net_accounting",
+        "stop_first"
+      ],
+      "fixture": "fixtures/risk_stop12.json",
+      "expected": {
+        "rows": [
+          {
+            "status": "open",
+            "filled": 2,
+            "realized": 0,
+            "unrealized": 5000,
+            "gross": 5000,
+            "costs": 1250,
+            "net": 3750,
+            "risk": 36250
+          }
+        ],
+        "closed": 0,
+        "net_closed": 0,
+        "expectancy": [],
+        "uncertainty": "unestimated"
+      },
+      "pass": [
+        "alt_correct",
+        "m1",
+        "m10",
+        "m11",
+        "m2",
+        "m3",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "reference"
+      ],
+      "fail": [
+        "m12",
         "m4",
         "m5"
       ]

@@ -1,0 +1,83 @@
+{
+ "decision_time_ns": 1000,
+ "session_open_ns": 0,
+ "session_close_ns": 2000,
+ "max_age_ns": 10,
+ "max_position_qty": 20,
+ "local_position_qty": 0,
+ "sent_intent_ids": [],
+ "connections": [
+  {
+   "kind": "connect",
+   "epoch": 1,
+   "event_time_ns": 0,
+   "recv_time_ns": 0
+  }
+ ],
+ "watermark": {
+  "seq": 3,
+  "epoch": 1,
+  "event_time_ns": 999,
+  "recv_time_ns": 999
+ },
+ "events": [
+  {
+   "kind": "snapshot",
+   "seq": 1,
+   "epoch": 1,
+   "event_time_ns": 1,
+   "recv_time_ns": 1,
+   "position_qty": 0,
+   "orders": [
+    {
+     "order_id": 1,
+     "intent_id": 1,
+     "side": 1,
+     "leaves_qty": 10,
+     "phase": "working"
+    },
+    {
+     "order_id": 2,
+     "intent_id": 2,
+     "side": -1,
+     "leaves_qty": 2,
+     "phase": "working"
+    }
+   ],
+   "used_intent_ids": [
+    1,
+    2
+   ],
+   "executions": []
+  },
+  {
+   "kind": "fill",
+   "seq": 2,
+   "epoch": 1,
+   "event_time_ns": 10,
+   "recv_time_ns": 10,
+   "exec_id": 2,
+   "order_id": 1,
+   "qty": 4,
+   "price_ticks": 100
+  },
+  {
+   "kind": "fill",
+   "seq": 3,
+   "epoch": 1,
+   "event_time_ns": 20,
+   "recv_time_ns": 20,
+   "exec_id": 3,
+   "order_id": 2,
+   "qty": 2,
+   "price_ticks": 102
+  }
+ ],
+ "intent": {
+  "side": 1,
+  "qty": 1,
+  "mode": "entry",
+  "id": 3
+ },
+ "mark_ticks": 101
+}

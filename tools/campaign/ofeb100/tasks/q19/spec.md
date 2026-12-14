@@ -71,10 +71,11 @@ the selected snapshot starts flat with empty execution history. Each fill
 also carries integer `price_ticks` relative to the same fixed zero as the mark.
 Include price in execution identity. Count each unique execution once.
 No fill crosses through zero. Maintain average cost in cents per contract.
-On increases use the quantity-weighted mean entry value. On reductions
+On increases use the quantity-weighted mean entry value, rounded down to an
+integer number of cents with floor division (`//`). On reductions
 realise closed quantity times (exit value minus average) times prior position
 sign. Retain the average on partial exits and reset it to zero when flat.
-All divisions are exact in cents, including fractional ticks.
+`unrealised_cents` is computed from that integer average.
 
 - `average_cents` is the current average. `realised_cents` accumulates gross closed gains.
 - `unrealised_cents` is signed position times (mark value minus average).

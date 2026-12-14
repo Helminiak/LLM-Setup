@@ -14,7 +14,9 @@ TRANSITIONS = {
 
 class Ledger:
     def __init__(self, snapshot):
-        self.cash = self.basis = self.volume = 0
+        self.volume = 0
+        self.average_cents = 0
+        self.realised_cents = 0
         self.position = snapshot["position_qty"]
         self.pending = {o["order_id"]: copy.deepcopy(o) for o in snapshot["orders"]}
         self.intents = set(snapshot["used_intent_ids"])
@@ -64,13 +66,14 @@ class Ledger:
         self.executions[execution] = identity
         if "price_ticks" in event:
             signed = qty * order["side"]
-            amount = signed * event["price_ticks"] * 1250
-            self.cash -= amount
+            value = event["price_ticks"] * 1250
             self.volume += qty
-            if signed * self.position < 0:
-                self.basis += signed * (self.basis // self.position)
+            if signed * self.position >= 0:
+                self.average_cents = (abs(self.position) * self.average_cents + qty * value) // (abs(self.position) + qty)
             else:
-                self.basis += amount
+                self.realised_cents += signed * (self.average_cents - value)
+                if qty == abs(self.position):
+                    self.average_cents = 0
         self.position += qty * order["side"]
         order["leaves_qty"] -= qty
         if order["leaves_qty"] == 0:
@@ -184,13 +187,13 @@ def reconcile(data):
         result["accounting"] = None
         if ledger is not None:
             p = ledger.position
-            market = p * data["mark_ticks"] * 1250
-            gross = ledger.cash + market
+            unrealised = p * (data["mark_ticks"] * 1250 - ledger.average_cents)
+            gross = ledger.realised_cents + unrealised
             fees = ledger.volume * 625
             result["accounting"] = dict(
-                average_cents=ledger.basis // p if p else 0,
-                realised_cents=ledger.cash + ledger.basis,
-                unrealised_cents=market - ledger.basis,
+                average_cents=ledger.average_cents,
+                realised_cents=ledger.realised_cents,
+                unrealised_cents=unrealised,
                 gross_cents=gross, cost_cents=fees, net_cents=gross - fees,
                 risk_cents=1250 * abs(p))
     return result
