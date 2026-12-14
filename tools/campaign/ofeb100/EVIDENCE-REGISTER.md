@@ -12,7 +12,7 @@ Flow42 theory-of-operation reports. Paths and digests below were verified on dis
 |---|---|---|---|---|
 | E01 | Flow.42 → DR100 / Bookmap / TTW comparison matrix | `/home/joe/DR100/program/ttw/FLOW42-MATRIX.md` | sha256 `0cb202b0…` | per-tool status DIRECT / PARTIAL / CUSTOM with verification notes for 15 Flow.42 components |
 | E02 | Point-in-time order-flow engine v0 | `/home/joe/DR100/program/ttw/engine/flow_engine.py` | sha256 `de5b6008…`, 663 lines | causal aggressor groups, ER/ChopState with hysteresis, developing VPOC/VAH/VAL/HVN, VWAP, opening range, iceberg proxy, near-touch depth, absorption, stop-run proxy, breakout acceptance/failure, level-touch confluence |
-| E03 | Outcome labeller | `/home/joe/DR100/program/ttw/engine/label_outcomes.py` | sha256 `d5c31d74…` | entry 1 s after signal, +0.5 tick, 8-tick target, stops 8/12, 900 s horizon, 1.0 tick round-trip cost, thinning gap compared directly against raw event timestamps (`--thin 120` is 120 ns on nanosecond times; intended 120 s means 120000000000 — unit mismatch recorded), direction-matched per-session baseline, stop-first conservative tie |
+| E03 | Outcome labeller | `/home/joe/DR100/program/ttw/engine/label_outcomes.py` | sha256 `d5c31d74…` | entry 1 s after signal, +0.5 tick, 8-tick target, stops 8/12, 900 s horizon, 1.0 tick round-trip cost, thinning gap compared directly against raw event timestamps (`--thin 120` is 120 ns on nanosecond times; intended 120 s means 120000000000 — unit mismatch recorded), direction-matched per-session baseline, stop-first conservative tie. **Prices and costs are float ticks (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`) and the labeller contains no integer-cent accounting and no calendar-spread handling**: integer-cent arithmetic, 5000-cent point value and the 1250/250 tick split are an `[OWNER]` OFEB requirement, not an E03 capability, and no task may cite E03 for them |
 | E04 | Predeclared F4 screen | `/home/joe/DR100/program/ttw/engine/aggregate.py` | sha256 `056c8c56…` | n ≥ min-n pooled independent events, events in ≥6 sessions, positive pooled excess **and** positive leave-one-session-out minimum at every stop, ≥70 % of sessions positive, keep ≤5, session-block bootstrap CI, Benjamini–Hochberg, plus a `--i-have-frozen-the-definitions` gate before validation or holdout data may be touched |
 | E05 | Flow42 theory of operation (REA) | `/home/joe/DR100/reports/flow42-rea-20261116/docs/THEORY_OF_OPERATION.md` | sha256 `a1971aea…` | 15-component pipeline, component roles, epistemic status per component |
 | E06 | Flow42 REA series | `/home/joe/DR100/reports/flow42-rea-20261116`, `…-20261117` | — | decompilation-derived component dossiers: AbsorptionMap 9,784 L / SHA `71c4703d…`, 63 registry rows, 10 public `Series<double>` including `BloodHoundAbsorptionLongSignal` / `ShortSignal`, `AbsorptionZoneLow/High`, `AbsorptionVolume`, `AbsorptionStateValue`; Auction Engine 17 states, 11 published plots, Structure and Tape Agreement as separate scores |
@@ -87,3 +87,20 @@ expected value.
    improvement. An assignment that improves on a commercial detector must say what specifically it adds.
 5. Do not repeat a completed investigation. If evidence is needed, name the specific unresolved question first.
 6. Vendor binaries, licensing, authentication and protected REA infrastructure are read-only and untouched.
+
+## Known provenance overclaim patterns (recorded 2026-12-14)
+
+Two repeated Provenance defects were found by independent audits of the Stage-3/4 tasks. Both are
+closed at the source here, so no task may repeat them and no reviewer needs to re-derive them:
+
+1. **Citing E03 for integer-cent arithmetic.** `label_outcomes.py` uses float ticks
+   (`TICK = 0.25`, `SLIP = 0.5`, `COST = 1.0`), no cents and no calendar-spread handling. Integer
+   cents, the 5000-cent point value and the 1250/250 tick split are a campaign `[OWNER]` rule.
+   Cite them to `[OWNER]` / `[EXCHANGE]`, never to E03.
+2. **Citing a `Qnn` register row that does not exist.** The Q-table above has rows for **Q01–Q20
+   only**. There is no Q21–Q100 row. A task whose domain has no row must say so explicitly in its
+   Provenance ("no register row; reuse and gap stated inline") rather than inventing one. Rows for
+   Q21–Q100 are bookkeeping that has not been done, and inventing one hides that.
+
+A third pattern, already recorded: naming an invariant does not exercise it. A rule is covered only
+when a case fails on an implementation that breaks it.
