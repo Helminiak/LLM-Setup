@@ -937,6 +937,91 @@
         "m7": "pass",
         "m8": "pass"
       }
+    },
+    {
+      "name": "precedence_locked_before_empty",
+      "kind": "boundary",
+      "fixture": "fixtures/precedence_locked_before_empty.json",
+      "invariants": [
+        "as_of",
+        "session_block"
+      ],
+      "expected": {
+        "status": "locked",
+        "rows": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "fail",
+        "m10": "pass"
+      }
+    },
+    {
+      "name": "reported_loso_six_sessions",
+      "kind": "boundary",
+      "fixture": "fixtures/reported_loso_six_sessions.json",
+      "invariants": [
+        "every_stop",
+        "session_block"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  0,
+                  0
+                ],
+                "loso": 0,
+                "mean": 1,
+                "pct": 83,
+                "raw": 2180,
+                "passed": 0,
+                "bh": 2180
+              },
+              {
+                "ci": [
+                  0,
+                  0
+                ],
+                "loso": 0,
+                "mean": 1,
+                "pct": 83,
+                "raw": 2180,
+                "passed": 0,
+                "bh": 2180
+              }
+            ],
+            "screen": 0,
+            "worst": 0
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass",
+        "m9": "pass",
+        "m10": "fail"
+      }
     }
   ]
 }

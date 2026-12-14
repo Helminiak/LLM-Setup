@@ -3172,5 +3172,67 @@
       }
     ],
     "decision_time_ns": 1000
+  },
+  "sync_over_gap": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 13,
+        "kind": "ack",
+        "seq": 12
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "cancel_over_stale": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "request",
+        "seq": 11
+      }
+    ],
+    "decision_time_ns": 1000
   }
 }

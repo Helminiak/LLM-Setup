@@ -36,7 +36,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -74,7 +75,8 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -109,7 +111,8 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -152,7 +155,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -191,7 +195,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "fail",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -235,7 +240,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -276,7 +282,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -315,7 +322,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -355,7 +363,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -379,7 +388,8 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -403,7 +413,8 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -427,7 +438,8 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -491,7 +503,8 @@
         "m5": "fail",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -548,7 +561,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -595,7 +609,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "fail"
+        "m8": "fail",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -649,7 +664,8 @@
         "m5": "pass",
         "m6": "fail",
         "m7": "pass",
-        "m8": "fail"
+        "m8": "fail",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -675,7 +691,8 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
       }
     },
     {
@@ -714,7 +731,49 @@
         "m5": "pass",
         "m6": "pass",
         "m7": "pass",
-        "m8": "pass"
+        "m8": "pass",
+        "m9_floorless_survivors": "pass"
+      }
+    },
+    {
+      "name": "survivor_pool_floor",
+      "kind": "negative",
+      "invariants": [
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/survivor_pool_floor.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            20,
+            "SELECTION",
+            [],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass",
+        "m9_floorless_survivors": "fail"
       }
     }
   ]

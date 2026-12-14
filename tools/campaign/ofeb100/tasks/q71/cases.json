@@ -2258,6 +2258,90 @@
         "m9",
         "m10"
       ]
+    },
+    {
+      "name": "sync_over_gap",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1",
+        "m11"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m12"
+      ]
+    },
+    {
+      "name": "cancel_over_stale",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 4,
+        "pending": 1,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 6,
+        "gate": "CANCEL"
+      },
+      "fail": [
+        "m4",
+        "m12"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11"
+      ]
     }
   ]
 }

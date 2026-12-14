@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `alt_correct.py` fda82d6a3903b47311f3db9ee7a71bf10fd4be62e6585a724637f5dbdeb5c578
-- `cases.json` 83d87c0f8c035717211ed57d93238127fad11137c9cbbc58cf47399b4d530260
+- `cases.json` 98d61c15e18d07c36fa410ab6fc86ac4136abdc5cfa70a5ef9eef4c29d5406c3
 - `fixtures/both_screens_agree.json` 5a3a51cefc3fd2ee68b82b5898f1f4a658ff01330d11df316598906a974cc641
 - `fixtures/empty_eligible.json` 9cc4616542f3beb221fb431591389e4e4f7b7f85195d67d8623a88103721560e
 - `fixtures/floor_and_cutoff_tie.json` 3a12ee7d293e4fd2f7376643ea24f02c083dbae33ec6c0cd768373a25f7cb3e9
@@ -31,6 +31,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/no_archive.json` 1f03cff34cb335eefbea93d1b16b3a0b9c28b535ff3623dc0be7bebd21444634
 - `fixtures/no_survivors.json` 2489ff166a5a4f9b41eea0bbb6f11d734d529da01d902733e3e9f67fd05024d1
 - `fixtures/partial_refill.json` 9342bb38c235a141b2e5fad138ecf2ad617063285832cb47812d900b93c29f3b
+- `fixtures/survivor_pool_floor.json` c686930c52608e15f40e0e27871a1ec36831800caecd4c1175df03e6ec818974
 - `fixtures/survivor_refill.json` 62b9660ea9eec7649927beb9a50f72c0d2be417fbab92fe64975d0b8deba7ed5
 - `grader.py` d94430e2d6a4c8e16771153fbe6b943b8706771dc6d3d67b9aece372c8af26e8
 - `mutants/m1.py` d6b590c829e3cae79fd9d06cf2c1c0c27d7a3d8893e6084ae2f99f7f888f5e2a
@@ -41,6 +42,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m6.py` 81553a00ab2068f80eed8989705d13eb31c2a4d405d87c8f3779534d5e4157e2
 - `mutants/m7.py` 84b7292503502a93d52690f5d9a5a62beb3724f4dc11399e647f2073e0459845
 - `mutants/m8.py` 4e248f11da6f92cbb100181c8b21519bc39650471aec456209513491e9d09d2e
+- `mutants/m9_floorless_survivors.py` 34f4c56a297236ffc48ef01f4b545b8cfd60fb68bce9331398fd820c6ceadbfc
+- `probes/probe_survivor_pool_floor.py` 32ded1673f11dd2f945089c6f775eb5face70d4c2bad776a7d55b0d8a32205e8
 - `reference.py` 7c0137e4ddaa4b70d03cb0487c4493a626d399954f3aa5b8c09786a5189084cf
 - `spec.md` 522c8d8b48aeabc856edbf2db08ae6d772de7e8afc9512ead282e595dcd5f716
 - `task.json` afa1bf32baad167b7206c8e8c1222867410a006f8a12e809c62073f19e01a259

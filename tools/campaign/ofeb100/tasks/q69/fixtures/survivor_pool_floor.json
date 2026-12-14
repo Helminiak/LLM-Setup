@@ -1,0 +1,37 @@
+{
+  "freeze_ns": 8,
+  "access_ns": 10,
+  "ids": [
+    1,
+    2
+  ],
+  "terminal": [
+    2
+  ],
+  "k": 1,
+  "floor": 10,
+  "events": [
+    {
+      "id": 1,
+      "event_time_ns": 1,
+      "recv_time_ns": 1,
+      "active": 1,
+      "volume": 20
+    },
+    {
+      "id": 2,
+      "event_time_ns": 1,
+      "recv_time_ns": 2,
+      "active": 1,
+      "volume": 5
+    }
+  ],
+  "decisions": [
+    {
+      "decision_time_ns": 20,
+      "used": [
+        2
+      ]
+    }
+  ]
+}

@@ -492,6 +492,36 @@
       "fails": [
         "m6_gross_signal"
       ]
+    },
+    {
+      "name": "entry_age_990",
+      "scenario": "entry_age_990",
+      "kind": "causality",
+      "invariants": [
+        "causal_marks"
+      ],
+      "expected": {
+        "qty": 1,
+        "gross_cents": 1250,
+        "cost_cents": 1250,
+        "net_cents": 0,
+        "signal_cents": null,
+        "execution_cents": null,
+        "effect": "missing_entry"
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1_lookahead",
+        "m2_requested",
+        "m3_replay",
+        "m4_strict_cross",
+        "m5_stale",
+        "m6_gross_signal"
+      ],
+      "fails": [
+        "m7_receipt_age"
+      ]
     }
   ]
 }
