@@ -122,3 +122,28 @@ by asserting coverage.
 file, run the grader against it, record the mismatch count. Report `before: 0/N` and `after: k/M`.
 A falsification list without a pasted count is a claim, not evidence - and it is the exact claim
 three audits have now rejected.
+
+## Why the mechanical screen cannot predict an audit verdict
+
+Measured across all 99 task directories: **every declared invariant in every task already has at least
+one mutant that violates it.** The `invariants` list in `task.json` and the `# violates:` lines in
+`mutants/*.py` agree completely - there is no task carrying a rule that no mutant attacks. A
+"naked invariant" gate would therefore reject nothing.
+
+That result is the useful one, because it explains the rejections. The audits are not finding
+untested invariants; they are finding untested **sub-rules within an already-covered invariant**:
+
+- a precedence between two conditions that are never both true in the same case
+- a boundary the fixtures approach but never reach (the inclusive upper limit, the exact quarter)
+- a branch reached only through inputs that are themselves invalid, so the branch asserts nothing
+- a per-branch type check exercised on one branch and not the other
+
+No mechanical screen over `task.json` can see those, because the schema's unit of coverage is the
+invariant and the auditor's unit is the rule. Raising the schema to rule granularity would mean
+rewriting 99 contracts and the harness - new grading framework, which the campaign forbids.
+
+What follows is that the pass rate is set at authoring time, not at admission time. The lever that
+works is the one now enforced: a corrective must write the violating implementation, run it against
+the whole suite, and show it passing everything before the fix. That is the only thing that has ever
+moved a card from DEFECTIVE to SOUND on its next audit, and it is why q93, q94 and q97-q100 closed
+first time and why the pre-probe batches did not.
