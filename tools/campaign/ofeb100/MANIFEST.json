@@ -873,6 +873,25 @@
    "rework_done": "q01 q02 q05 q06 q12 q13 q14 q15 q17 q18 q19 q20 q21 q24 q27 q28 q33 q34 q41 q66 q68 q70 q72 in flight or delivered; q12 and q13 accepted after re-audit",
    "next_action": "close the final authoring batch (q97-q100), keep rework flowing, then the remaining work is acceptance only, which the bridge performs unattended on its 5-minute tick",
    "untouched": "production lanes and observation, guards, model files, gateway, GPU leases, HOLDs"
+  },
+  {
+   "at": "2026-12-14T11:27:06-0500",
+   "scope_revision": "7667150812",
+   "board": {
+    "blocked": 13,
+    "done": 25,
+    "review": 72,
+    "running": 1,
+    "todo": 7
+   },
+   "accepted_q": 20,
+   "accepted": "q07 q08 q09 q10 q11 q12 q13 q16 q19 q23 q43 q45 q47 q53 q57 q59 q61 q63 q75 q77",
+   "task_dirs": 99,
+   "authoring": "COMPLETE - 99 of 100. q51 blocked on a real API incompatibility (two positional args vs the harness payload call).",
+   "acceptance": "the long pole: 72 cards in review, ~19 audits/hour across the two bridge lanes, unattended on the 5-minute tick",
+   "rework": "q83 q93 q94 in flight under the executed-probe requirement; q21 q27 q28 also in flight; q04 still queued",
+   "lesson": "three audits of freshly authored tasks rejected all three for unexercised rules, not arithmetic. The four defect classes and the executed-probe requirement are now written into ACCEPTANCE-STANDARD.md so authors inherit them.",
+   "untouched": "production lanes and observation, guards, model files, gateway, GPU leases, HOLDs"
   }
  ],
  "scope_revision": "7667150812",
