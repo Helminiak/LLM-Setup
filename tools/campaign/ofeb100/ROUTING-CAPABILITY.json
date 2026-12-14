@@ -1,0 +1,55 @@
+{
+ "record": "ofeb100-paired-gpu-capability-routing",
+ "at": "2026-12-14T11:30:00-05:00",
+ "authority": "owner comment 7667150812, section 'OWNER-APPROVED OFEB-100 routing optimization (2026-12-14)'",
+ "rule": "Derived from the retained first-attempt qualification results only. No inference was run to build this table, Basalt's individual passes were not inferred from its aggregate, and first-attempt and assisted scores are not mixed.",
+ "source": {
+  "qualification_record": "tools/campaign/ofeb100/QUALIFICATION.json",
+  "frozen_subset": "54ec7a062f6f2f92695c2e5473f16b0e8a882fb9",
+  "conditions": "temperature 0, one answer per task, no feedback, no retry, task's declared max_tokens",
+  "frozen_tasks": ["q07", "q08", "q09", "q10", "q11", "q16", "q23"]
+ },
+ "lanes": {
+  "gpu0": {"name": "Basalt", "model": "qwen4-35b-a3b", "route": "127.0.0.1:19297 (production service), guard 19097", "first_attempt": "3/7"},
+  "gpu1": {"name": "GSQ", "model": "gsq-iq3s-262144", "route": "127.0.0.1:18999 (BASE-GSQ-001 IQ3_S), guard 19098", "first_attempt": "2/7"},
+  "delegation": {"name": "DeepSeek Flash on the Nous subscription route", "role": "fallback for tasks neither local lane passed; no metered API"}
+ },
+ "tasks": {
+  "q07": {"gpu0": {"verdict": "pass", "seconds": 14.4, "completion_tokens": 8132},
+          "gpu1": {"verdict": "reject", "failure": "artifact", "seconds": 55.7, "completion_tokens": 3000, "note": "3000-token supervisor cap truncated the first attempt; the uncapped retest (6093 tokens) also failed with failure=execution"},
+          "route": "gpu0", "basis": "only gpu0 passed"},
+  "q08": {"gpu0": {"verdict": "pass", "seconds": 4.6, "completion_tokens": 2855},
+          "gpu1": {"verdict": "pass", "seconds": 14.2, "completion_tokens": 821},
+          "route": "gpu0", "basis": "both passed; gpu0 is 3.1x faster on wall seconds, gpu1 is 3.5x cheaper in completion tokens"},
+  "q09": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 11.8, "completion_tokens": 7259},
+          "gpu1": {"verdict": "reject", "failure": "execution", "seconds": 17.6, "completion_tokens": 1185},
+          "route": "delegation", "basis": "neither lane passed"},
+  "q10": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 4.1, "completion_tokens": 2627},
+          "gpu1": {"verdict": "reject", "failure": "mismatch", "seconds": 4.8, "completion_tokens": 1285},
+          "route": "delegation", "basis": "neither lane passed"},
+  "q11": {"gpu0": {"verdict": "pass", "seconds": 8.5, "completion_tokens": 5084},
+          "gpu1": {"verdict": "pass", "seconds": 17.9, "completion_tokens": 999},
+          "route": "gpu0", "basis": "both passed; gpu0 is 2.1x faster, gpu1 is 5.1x cheaper in completion tokens"},
+  "q16": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 13.6, "completion_tokens": 7733},
+          "gpu1": {"verdict": "reject", "failure": "execution", "seconds": 22.2, "completion_tokens": 1768},
+          "route": "delegation", "basis": "neither lane passed"},
+  "q23": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 6.4, "completion_tokens": 4093},
+          "gpu1": {"verdict": "reject", "failure": "mismatch", "seconds": 6.9, "completion_tokens": 1070},
+          "route": "delegation", "basis": "neither lane passed"}
+ },
+ "decision_rule": [
+  "1. If a task's own record shows exactly one lane passed, route to that lane.",
+  "2. If both lanes passed, route to the lane with the lower measured wall seconds for that task; break a tie under 20 percent by completion tokens, then by current availability.",
+  "3. If neither passed, or the task has no retained paired result, do not use a local lane: route to DeepSeek delegation or the existing bounded escalation route.",
+  "4. A pass on a benchmark solve is NOT qualification to author a benchmark task, to act autonomously on risk, or to accept work independently."
+ ],
+ "provenance_exclusions": {
+  "deepseek": ["q43", "q45", "q47"],
+  "reason": "a model is never scored on a task it helped author"
+ },
+ "limits": [
+  "Seven tasks are not a routing table for the hundred: every task without a retained paired result routes by rule 3, not by interpolation.",
+  "The assisted GSQ run (3/7) and the retests are recorded separately and are not used for routing.",
+  "gpu1's q07 record is capped at 3000 tokens; it is used only as a failure, never as a timing comparison."
+ ]
+}
