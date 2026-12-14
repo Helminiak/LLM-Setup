@@ -1,0 +1,3176 @@
+{
+  "corrected_short": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "transport_only": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "offline_old_fill": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "second_outage": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 988,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 987,
+        "event_time_ns": 17,
+        "kind": "release",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 986,
+        "event_time_ns": 16,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 15,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "down"
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "epoch_boundary_0": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 0
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "epoch_boundary_1": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "epoch_boundary_2": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 2
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "release_boundary_6": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "release",
+        "token": 6
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "release_boundary_7": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "release",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "release_boundary_8": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "release",
+        "token": 8
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "halt_survives_recovery": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 899,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "wrong_release": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "release",
+        "token": 6
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "halt",
+        "token": 7
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "offline_release": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "release",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "down"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "halt",
+        "token": 7
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "release_does_not_sync": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "release",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "no_mark": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "age_boundary_99": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 901,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "age_boundary_100": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 900,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "age_boundary_101": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 899,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "future_snapshot": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 1001,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "at_cutoff": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 1000,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "gap_over_cancel": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "ack",
+        "seq": 13
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "request",
+        "seq": 11
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "race_pending": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "request",
+        "seq": 11
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "ack_after_missing_fill": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 987,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 986,
+        "event_time_ns": 16,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 15,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "request",
+        "seq": 11
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "ack",
+        "seq": 13
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "snapshot_repairs_gap": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "fill",
+        "seq": 12,
+        "qty": 1,
+        "price": 105
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "missing_report": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "replay_after_equal_cut": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            99,
+            102
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "down"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "regressive_snapshot": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "late_covered_fill": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "duplicate_offline": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 986,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 15,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "distinct_equal_trades": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "covered_boundary_10": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 10,
+        "qty": 1,
+        "price": 102
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "covered_boundary_11": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": 1,
+        "price": 102
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "covered_boundary_12": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 12,
+        "qty": 1,
+        "price": 102
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "close_boundary_1": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "close_boundary_2": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -2,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "close_boundary_3": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -3,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "flat_stale": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -2,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "cancel_exhausted": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -4,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "request",
+        "seq": 11
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "repeated_fill": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "opening_short_add": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 12,
+        "qty": -2,
+        "price": 108
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "new_halt_over_old_release": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "release",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "halt",
+        "token": 8
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "halt",
+        "token": 7
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "late_halt": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 1000,
+        "event_time_ns": 1,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "snapshot_pending": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 12,
+          "lots": [
+            101
+          ],
+          "side": 1,
+          "working": 3,
+          "pending": 1,
+          "realized": 3750,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "two_repairs": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "fill",
+        "seq": 12,
+        "qty": 1,
+        "price": 109
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "fill",
+        "seq": 13,
+        "qty": 1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "fresh_flat": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -2,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "stale_last_mark": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 850,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "snapshot_during_outage": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "late_report_in_snapshot": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "trailing_fill": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 15,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "old_release_recovery": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 15,
+        "kind": "release",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "old_halt_offline": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "halt",
+        "token": 7
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "short_cover_loss": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 12,
+        "qty": 1,
+        "price": 110
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "snapshot_flattens": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 12,
+          "lots": [],
+          "side": 0,
+          "working": 0,
+          "pending": 0,
+          "realized": 3750,
+          "fees": 2500
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "open_gap_over_stale": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 13,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "snapshot_later_cut": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 985,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      },
+      {
+        "recv_time_ns": 984,
+        "event_time_ns": 14,
+        "kind": "snapshot",
+        "state": {
+          "seq": 11,
+          "lots": [
+            106,
+            107
+          ],
+          "side": -1,
+          "working": 3,
+          "pending": 0,
+          "realized": -1250,
+          "fees": 1875
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 983,
+        "event_time_ns": 13,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 982,
+        "event_time_ns": 12,
+        "kind": "snapshot",
+        "state": {
+          "seq": 10,
+          "lots": [
+            100,
+            101
+          ],
+          "side": 1,
+          "working": 4,
+          "pending": 0,
+          "realized": 0,
+          "fees": 1250
+        },
+        "epoch": 1
+      },
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "up"
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 10,
+        "kind": "down"
+      }
+    ],
+    "decision_time_ns": 1000
+  },
+  "no_outage": {
+    "initial": {
+      "seq": 10,
+      "lots": [
+        100,
+        101
+      ],
+      "side": 1,
+      "working": 4,
+      "pending": 0,
+      "realized": 0,
+      "fees": 1250
+    },
+    "events": [
+      {
+        "recv_time_ns": 981,
+        "event_time_ns": 11,
+        "kind": "fill",
+        "seq": 11,
+        "qty": -1,
+        "price": 103
+      },
+      {
+        "recv_time_ns": 980,
+        "event_time_ns": 950,
+        "kind": "mark",
+        "price": 104
+      }
+    ],
+    "decision_time_ns": 1000
+  }
+}

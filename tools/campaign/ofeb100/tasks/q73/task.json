@@ -1,0 +1,24 @@
+{
+  "id": "ofeb-q73",
+  "category": "statistical_estimation",
+  "prompt": "[OWNER] Return only one ```python fenced block defining estimate(x) in Python 3.\nUse integer arithmetic only, including exact ratios via integer operations.\nAllowed imports are random, collections, itertools, math, functools, bisect and\ntyping. No I/O, environment access, processes or persistent state between calls.\nBoth calls on fresh copies in one process must agree with the specified result.\n\nEstimate nominal 95% intervals for event-weighted mean excess. Treat sessions\nas the outer sampling units. An independent draw from all pooled events loses\nsession clustering. A session-only draw misses the required inner resampling.\n\nInput x is a dict with split (\"dev\" or \"val\"), frozen (0 or 1), decision_time_ns\nand sessions. Definitions are causal and predeclared. For val, frozen certifies\nthe retained definitions were frozen before access. If val and frozen is 0,\nreturn {\"status\":\"locked\",\"rows\":[]} before inspecting sessions. Otherwise\nkeep only batches received by decision_time_ns inclusive. If none remain,\nreturn {\"status\":\"empty\",\"rows\":[]}. Otherwise return {\"status\":\"ok\",\"rows\":R}.\nThese are the only statuses, in that precedence.\n\nSessions is an ordered list (key \"sessions\") of unique complete session dicts.\nEach contains event_time_ns (batch completion), recv_time_ns (availability,\nat or after completion) and data. Times are integer ns on one clock. Only\nreceipt governs visibility. Preserve input order. Each data list has the same\none or more hypotheses in fixed order. Each hypothesis is a two-element list\nin stop order 8 then 12 ticks. Each element is [base, nets], with base the\nsame-session, same-direction baseline and nets a nonempty ordered list of\nalready thinned event net outcomes for that direction. Both use signed integer\nhundredths of a tick, already net of costs. Subtract base once from each net.\nNo missing or invalid fields. Sizes can differ between sessions.\n\nR is a list in hypothesis order. Each row has exactly keys stops (two result\ndicts in stop order), screen (1 if both passed else 0), worst (smaller of the\ntwo lower CI endpoints). Each stop result has exactly the following keys.\nRound all requested numbers to nearest integer with exact ties to even.\nFlags are integers, never booleans.\n\n- mean is the pooled event mean excess in thousandths of a tick (multiply\n  the mean in input units by 10 before rounding).\n- loso is the minimum remaining pooled event mean after dropping each whole\n  session in turn, rounded in input units. Use [] for just one session.\n- pct is the rounded integer percentage of sessions with strictly positive\n  sum among sessions having at least three events. Use -1 if none qualify.\n- ci is [lower, upper] in input units. Start a fresh Python random.Random(5)\n  per stop per call. Continue its stream across hypotheses in input order,\n  even for insufficient samples. For each of 2000 replicates first use\n  rng.choice on the ordered session list S times with replacement, S being\n  the number visible. Then for each selected occurrence in draw order use\n  rng.choice on that session's excess list once per original event there,\n  with replacement and fresh draws even for repeated sessions. Pool all drawn\n  events and divide their sum by their actual count. Sort the 2000 means\n  ascending and report rounded elements at zero-based indices 50 and 1949.\n- raw is the E04 two-sided tail statistic in ten-thousandths. Count unrounded\n  replicate means <= 0 and >= 0 separately, including ties in both. Return\n  max(5, 10 times the smaller count). Even 20000 is possible for all zeros.\n- bh is Benjamini\u2013Hochberg adjusted raw in the same units. Within each stop\n  sort all m hypotheses by raw ascending. For each one-based rank i report\n  the rounded minimum of 10000 and all raw[j] * m / j for ranks j >= i.\n  Map back to input order. Neither BH nor CI gates the screen.\n- passed is 1 exactly when there are at least 30 events and 6 sessions,\n  reported pct >= 70, reported mean > 0 and reported loso exists and > 0.\n  Otherwise 0. Always report all diagnostics even when passed is 0.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "causality_probe": true,
+  "invariants": [
+    "session_block",
+    "as_of",
+    "every_stop",
+    "stop_bh"
+  ],
+  "execution": "repeat",
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q73/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

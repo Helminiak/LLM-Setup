@@ -1,0 +1,2263 @@
+{
+  "cases": [
+    {
+      "name": "corrected_short",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "transport_only",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "offline_old_fill",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "OFFLINE"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "second_outage",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "emergency_inhibition"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1",
+        "m6"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "epoch_boundary_0",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1",
+        "m6"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "epoch_boundary_1",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "epoch_boundary_2",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1",
+        "m6"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "release_boundary_6",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m2",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m10"
+      ]
+    },
+    {
+      "name": "release_boundary_7",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "release_boundary_8",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m2",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m10"
+      ]
+    },
+    {
+      "name": "halt_survives_recovery",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 5,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m3",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m10"
+      ]
+    },
+    {
+      "name": "wrong_release",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m2"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "offline_release",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "release_does_not_sync",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "no_mark",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 6,
+        "gate": "STALE"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "age_boundary_99",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "age_boundary_100",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "age_boundary_101",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 6,
+        "gate": "STALE"
+      },
+      "fail": [
+        "m3"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "future_snapshot",
+      "kind": "causality",
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1",
+        "m10"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "name": "at_cutoff",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "gap_over_cancel",
+      "kind": "risk",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 4,
+        "pending": 1,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 6,
+        "gate": "GAP"
+      },
+      "fail": [
+        "m4"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "race_pending",
+      "kind": "negative",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 3,
+        "pending": 1,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "CANCEL"
+      },
+      "fail": [
+        "m4",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "ack_after_missing_fill",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation",
+        "no_duplicate_execution"
+      ],
+      "expected": {
+        "seq": 13,
+        "working": 0,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 1,
+        "gate": "READY"
+      },
+      "fail": [
+        "m5",
+        "m7",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m6",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "snapshot_repairs_gap",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 2,
+        "pending": 0,
+        "realized": 0,
+        "fees": 2500,
+        "position": -1,
+        "average": [
+          107,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 3750,
+        "net": 1250,
+        "risk": 3,
+        "gate": "READY"
+      },
+      "fail": [
+        "m7",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "missing_report",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "GAP"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "replay_after_equal_cut",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness",
+        "no_duplicate_execution"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 2,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 2500,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 6250,
+        "net": 3750,
+        "risk": 2,
+        "gate": "READY"
+      },
+      "fail": [
+        "m7",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "regressive_snapshot",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "no_duplicate_execution"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "late_covered_fill",
+      "kind": "negative",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "duplicate_offline",
+      "kind": "risk",
+      "invariants": [
+        "no_duplicate_execution",
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m5",
+        "m7",
+        "m8",
+        "m9"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m6",
+        "m10"
+      ]
+    },
+    {
+      "name": "distinct_equal_trades",
+      "kind": "positive",
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 2,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 2500,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 6250,
+        "net": 3750,
+        "risk": 2,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "covered_boundary_10",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "covered_boundary_11",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "covered_boundary_12",
+      "kind": "boundary",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 2,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 2500,
+        "position": -1,
+        "average": [
+          107,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5000,
+        "risk": 3,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "close_boundary_1",
+      "kind": "boundary",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "close_boundary_2",
+      "kind": "boundary",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 2,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 2500,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 6250,
+        "net": 3750,
+        "risk": 2,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "close_boundary_3",
+      "kind": "boundary",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 1,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 3125,
+        "position": -1,
+        "average": [
+          103,
+          1
+        ],
+        "unrealized": -1250,
+        "gross": 5000,
+        "net": 1875,
+        "risk": 2,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "flat_stale",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 2,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 2500,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 6250,
+        "net": 3750,
+        "risk": 2,
+        "gate": "STALE"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "cancel_exhausted",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 0,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 3750,
+        "position": -2,
+        "average": [
+          206,
+          2
+        ],
+        "unrealized": -2500,
+        "gross": 3750,
+        "net": 0,
+        "risk": 2,
+        "gate": "READY"
+      },
+      "fail": [
+        "m4",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "repeated_fill",
+      "kind": "positive",
+      "invariants": [
+        "no_duplicate_execution"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "READY"
+      },
+      "fail": [
+        "m5",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "opening_short_add",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 1,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 3125,
+        "position": -4,
+        "average": [
+          429,
+          4
+        ],
+        "unrealized": 16250,
+        "gross": 15000,
+        "net": 11875,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "new_halt_over_old_release",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m2"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "late_halt",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "HALT"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "snapshot_pending",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 3,
+        "pending": 1,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "CANCEL"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "two_repairs",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 13,
+        "working": 1,
+        "pending": 0,
+        "realized": 0,
+        "fees": 3125,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 0,
+        "net": -3125,
+        "risk": 1,
+        "gate": "READY"
+      },
+      "fail": [
+        "m7",
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "fresh_flat",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 2,
+        "pending": 0,
+        "realized": 6250,
+        "fees": 2500,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 6250,
+        "net": 3750,
+        "risk": 2,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "stale_last_mark",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 6,
+        "gate": "STALE"
+      },
+      "fail": [
+        "m3"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "snapshot_during_outage",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "SYNC"
+      },
+      "fail": [
+        "m1"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "late_report_in_snapshot",
+      "kind": "negative",
+      "invariants": [
+        "no_duplicate_execution",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [
+        "m5"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "trailing_fill",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "HALT"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "old_release_recovery",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "old_halt_offline",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": 8750,
+        "gross": 8750,
+        "net": 7500,
+        "risk": 6,
+        "gate": "HALT"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "short_cover_loss",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 2,
+        "pending": 0,
+        "realized": -6250,
+        "fees": 2500,
+        "position": -1,
+        "average": [
+          107,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": -2500,
+        "net": -5000,
+        "risk": 3,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "snapshot_flattens",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 12,
+        "working": 0,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 2500,
+        "position": 0,
+        "average": [
+          0,
+          1
+        ],
+        "unrealized": 0,
+        "gross": 3750,
+        "net": 1250,
+        "risk": 0,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "open_gap_over_stale",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "expected": {
+        "seq": 10,
+        "working": 4,
+        "pending": 0,
+        "realized": 0,
+        "fees": 1250,
+        "position": 2,
+        "average": [
+          201,
+          2
+        ],
+        "unrealized": null,
+        "gross": null,
+        "net": null,
+        "risk": 6,
+        "gate": "GAP"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "snapshot_later_cut",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "no_duplicate_execution"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": -1250,
+        "fees": 1875,
+        "position": -2,
+        "average": [
+          213,
+          2
+        ],
+        "unrealized": 6250,
+        "gross": 5000,
+        "net": 3125,
+        "risk": 5,
+        "gate": "READY"
+      },
+      "fail": [],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "name": "no_outage",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "partial_fill_correctness"
+      ],
+      "expected": {
+        "seq": 11,
+        "working": 3,
+        "pending": 0,
+        "realized": 3750,
+        "fees": 1875,
+        "position": 1,
+        "average": [
+          101,
+          1
+        ],
+        "unrealized": 3750,
+        "gross": 7500,
+        "net": 5625,
+        "risk": 4,
+        "gate": "READY"
+      },
+      "fail": [
+        "m8"
+      ],
+      "pass": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m9",
+        "m10"
+      ]
+    }
+  ]
+}

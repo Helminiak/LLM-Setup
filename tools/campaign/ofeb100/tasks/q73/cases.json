@@ -1,0 +1,942 @@
+{
+  "cases": [
+    {
+      "name": "exact_30_clustered",
+      "kind": "boundary",
+      "fixture": "fixtures/exact_30_clustered.json",
+      "invariants": [
+        "session_block",
+        "as_of",
+        "every_stop",
+        "stop_bh"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  -100,
+                  100
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 83,
+                "raw": 5160,
+                "passed": 1,
+                "bh": 5160
+              },
+              {
+                "ci": [
+                  7,
+                  43
+                ],
+                "loso": 21,
+                "mean": 262,
+                "pct": 100,
+                "raw": 90,
+                "passed": 1,
+                "bh": 270
+              }
+            ],
+            "screen": 1,
+            "worst": -100
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  7,
+                  42
+                ],
+                "loso": 21,
+                "mean": 262,
+                "pct": 100,
+                "raw": 80,
+                "passed": 1,
+                "bh": 240
+              },
+              {
+                "ci": [
+                  -100,
+                  100
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 83,
+                "raw": 5050,
+                "passed": 1,
+                "bh": 5050
+              }
+            ],
+            "screen": 1,
+            "worst": -100
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  -20,
+                  87
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 100,
+                "raw": 2880,
+                "passed": 1,
+                "bh": 4320
+              },
+              {
+                "ci": [
+                  -20,
+                  87
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 100,
+                "raw": 2830,
+                "passed": 1,
+                "bh": 4245
+              }
+            ],
+            "screen": 1,
+            "worst": -20
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "dispersed",
+      "kind": "positive",
+      "fixture": "fixtures/dispersed.json",
+      "invariants": [
+        "session_block",
+        "as_of",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  -33,
+                  87
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 100,
+                "raw": 2710,
+                "passed": 1,
+                "bh": 2710
+              },
+              {
+                "ci": [
+                  -33,
+                  87
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 100,
+                "raw": 2710,
+                "passed": 1,
+                "bh": 2710
+              }
+            ],
+            "screen": 1,
+            "worst": -33
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "unequal_31",
+      "kind": "positive",
+      "fixture": "fixtures/unequal_31.json",
+      "invariants": [
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  7,
+                  43
+                ],
+                "loso": 21,
+                "mean": 262,
+                "pct": 100,
+                "raw": 90,
+                "passed": 1,
+                "bh": 90
+              },
+              {
+                "ci": [
+                  7,
+                  43
+                ],
+                "loso": 21,
+                "mean": 262,
+                "pct": 100,
+                "raw": 90,
+                "passed": 1,
+                "bh": 90
+              }
+            ],
+            "screen": 1,
+            "worst": 7
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "late_sixth",
+      "kind": "causality",
+      "fixture": "fixtures/late_sixth.json",
+      "invariants": [
+        "as_of",
+        "every_stop",
+        "session_block"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  -140,
+                  100
+                ],
+                "loso": 0,
+                "mean": 200,
+                "pct": 80,
+                "raw": 5010,
+                "passed": 0,
+                "bh": 5010
+              },
+              {
+                "ci": [
+                  1,
+                  48
+                ],
+                "loso": 16,
+                "mean": 264,
+                "pct": 100,
+                "raw": 370,
+                "passed": 0,
+                "bh": 370
+              }
+            ],
+            "screen": 0,
+            "worst": -140
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "unfrozen",
+      "kind": "negative",
+      "fixture": "fixtures/unfrozen.json",
+      "invariants": [
+        "as_of"
+      ],
+      "expected": {
+        "status": "locked",
+        "rows": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "nothing_visible",
+      "kind": "boundary",
+      "fixture": "fixtures/nothing_visible.json",
+      "invariants": [
+        "as_of",
+        "session_block"
+      ],
+      "expected": {
+        "status": "empty",
+        "rows": []
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "one_visible",
+      "kind": "boundary",
+      "fixture": "fixtures/one_visible.json",
+      "invariants": [
+        "session_block",
+        "stop_bh"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  -2,
+                  1
+                ],
+                "loso": [],
+                "mean": -5,
+                "pct": -1,
+                "raw": 4960,
+                "passed": 0,
+                "bh": 4960
+              },
+              {
+                "ci": [
+                  1,
+                  2
+                ],
+                "loso": [],
+                "mean": 15,
+                "pct": -1,
+                "raw": 5,
+                "passed": 0,
+                "bh": 5
+              }
+            ],
+            "screen": 0,
+            "worst": -2
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "loso_zero_and_neighbors",
+      "kind": "interaction",
+      "fixture": "fixtures/loso_zero_and_neighbors.json",
+      "invariants": [
+        "session_block",
+        "as_of",
+        "every_stop",
+        "stop_bh"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  -148,
+                  100
+                ],
+                "loso": 1,
+                "mean": 175,
+                "pct": 83,
+                "raw": 5160,
+                "passed": 1,
+                "bh": 7480
+              },
+              {
+                "ci": [
+                  -150,
+                  100
+                ],
+                "loso": 0,
+                "mean": 167,
+                "pct": 83,
+                "raw": 5160,
+                "passed": 0,
+                "bh": 7480
+              }
+            ],
+            "screen": 0,
+            "worst": -150
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  -152,
+                  100
+                ],
+                "loso": -1,
+                "mean": 158,
+                "pct": 83,
+                "raw": 5080,
+                "passed": 0,
+                "bh": 7480
+              },
+              {
+                "ci": [
+                  -148,
+                  100
+                ],
+                "loso": 1,
+                "mean": 175,
+                "pct": 83,
+                "raw": 5080,
+                "passed": 1,
+                "bh": 7480
+              }
+            ],
+            "screen": 0,
+            "worst": -152
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  -148,
+                  100
+                ],
+                "loso": 1,
+                "mean": 175,
+                "pct": 83,
+                "raw": 5610,
+                "passed": 1,
+                "bh": 7480
+              },
+              {
+                "ci": [
+                  -148,
+                  100
+                ],
+                "loso": 1,
+                "mean": 175,
+                "pct": 83,
+                "raw": 5610,
+                "passed": 1,
+                "bh": 7480
+              }
+            ],
+            "screen": 1,
+            "worst": -148
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  0,
+                  0
+                ],
+                "loso": 0,
+                "mean": 0,
+                "pct": 0,
+                "raw": 20000,
+                "passed": 0,
+                "bh": 10000
+              },
+              {
+                "ci": [
+                  0,
+                  0
+                ],
+                "loso": 0,
+                "mean": 0,
+                "pct": 0,
+                "raw": 20000,
+                "passed": 0,
+                "bh": 10000
+              }
+            ],
+            "screen": 0,
+            "worst": 0
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "fail",
+        "m7": "fail",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "below_29",
+      "kind": "negative",
+      "fixture": "fixtures/below_29.json",
+      "invariants": [
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  8,
+                  43
+                ],
+                "loso": 20,
+                "mean": 261,
+                "pct": 100,
+                "raw": 160,
+                "passed": 0,
+                "bh": 160
+              },
+              {
+                "ci": [
+                  -33,
+                  87
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 100,
+                "raw": 2710,
+                "passed": 1,
+                "bh": 2710
+              }
+            ],
+            "screen": 0,
+            "worst": -33
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "exact_seventy",
+      "kind": "boundary",
+      "fixture": "fixtures/exact_seventy.json",
+      "invariants": [
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  20,
+                  200
+                ],
+                "loso": 100,
+                "mean": 1100,
+                "pct": 70,
+                "raw": 200,
+                "passed": 1,
+                "bh": 200
+              },
+              {
+                "ci": [
+                  -10,
+                  170
+                ],
+                "loso": 67,
+                "mean": 800,
+                "pct": 60,
+                "raw": 1150,
+                "passed": 0,
+                "bh": 1150
+              }
+            ],
+            "screen": 0,
+            "worst": -10
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "zero_ties",
+      "kind": "boundary",
+      "fixture": "fixtures/zero_ties.json",
+      "invariants": [
+        "stop_bh",
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  0,
+                  0
+                ],
+                "loso": 0,
+                "mean": 0,
+                "pct": 0,
+                "raw": 20000,
+                "passed": 0,
+                "bh": 10000
+              },
+              {
+                "ci": [
+                  0,
+                  0
+                ],
+                "loso": 0,
+                "mean": 0,
+                "pct": 0,
+                "raw": 20000,
+                "passed": 0,
+                "bh": 10000
+              }
+            ],
+            "screen": 0,
+            "worst": 0
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  -100,
+                  100
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 83,
+                "raw": 5080,
+                "passed": 1,
+                "bh": 7620
+              },
+              {
+                "ci": [
+                  -33,
+                  87
+                ],
+                "loso": 20,
+                "mean": 333,
+                "pct": 100,
+                "raw": 2660,
+                "passed": 1,
+                "bh": 3990
+              }
+            ],
+            "screen": 1,
+            "worst": -100
+          },
+          {
+            "stops": [
+              {
+                "ci": [
+                  8,
+                  44
+                ],
+                "loso": 21,
+                "mean": 262,
+                "pct": 100,
+                "raw": 60,
+                "passed": 1,
+                "bh": 180
+              },
+              {
+                "ci": [
+                  8,
+                  44
+                ],
+                "loso": 21,
+                "mean": 262,
+                "pct": 100,
+                "raw": 60,
+                "passed": 1,
+                "bh": 180
+              }
+            ],
+            "screen": 1,
+            "worst": 8
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "five_sessions",
+      "kind": "negative",
+      "fixture": "fixtures/five_sessions.json",
+      "invariants": [
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  1,
+                  1
+                ],
+                "loso": 1,
+                "mean": 10,
+                "pct": 100,
+                "raw": 5,
+                "passed": 0,
+                "bh": 5
+              },
+              {
+                "ci": [
+                  1,
+                  1
+                ],
+                "loso": 1,
+                "mean": 10,
+                "pct": 100,
+                "raw": 5,
+                "passed": 0,
+                "bh": 5
+              }
+            ],
+            "screen": 0,
+            "worst": 1
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "seven_sessions",
+      "kind": "positive",
+      "fixture": "fixtures/seven_sessions.json",
+      "invariants": [
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  1,
+                  1
+                ],
+                "loso": 1,
+                "mean": 10,
+                "pct": 100,
+                "raw": 5,
+                "passed": 1,
+                "bh": 5
+              },
+              {
+                "ci": [
+                  2,
+                  2
+                ],
+                "loso": 2,
+                "mean": 20,
+                "pct": 100,
+                "raw": 5,
+                "passed": 1,
+                "bh": 5
+              }
+            ],
+            "screen": 1,
+            "worst": 1
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "half_even",
+      "kind": "boundary",
+      "fixture": "fixtures/half_even.json",
+      "invariants": [
+        "session_block",
+        "every_stop"
+      ],
+      "expected": {
+        "status": "ok",
+        "rows": [
+          {
+            "stops": [
+              {
+                "ci": [
+                  -3,
+                  -1
+                ],
+                "loso": -2,
+                "mean": -20,
+                "pct": -1,
+                "raw": 5,
+                "passed": 0,
+                "bh": 5
+              },
+              {
+                "ci": [
+                  2,
+                  4
+                ],
+                "loso": 2,
+                "mean": 30,
+                "pct": -1,
+                "raw": 5,
+                "passed": 0,
+                "bh": 5
+              }
+            ],
+            "screen": 0,
+            "worst": -3
+          }
+        ]
+      },
+      "implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    }
+  ]
+}

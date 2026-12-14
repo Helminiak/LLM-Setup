@@ -1,0 +1,721 @@
+{
+  "cases": [
+    {
+      "name": "historical_leader",
+      "kind": "positive",
+      "invariants": [
+        "freeze_gate",
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/historical_leader.json",
+      "expected": {
+        "status": "PASS",
+        "rows": [
+          [
+            20,
+            "MATCH",
+            [],
+            [
+              8,
+              2
+            ],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "both_screens_agree",
+      "kind": "positive",
+      "invariants": [
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/both_screens_agree.json",
+      "expected": {
+        "status": "PASS",
+        "rows": [
+          [
+            21,
+            "MATCH",
+            [],
+            [
+              2,
+              15
+            ],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "empty_eligible",
+      "kind": "positive",
+      "invariants": [
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/empty_eligible.json",
+      "expected": {
+        "status": "PASS",
+        "rows": [
+          [
+            20,
+            "MATCH",
+            [],
+            [],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "survivor_refill",
+      "kind": "negative",
+      "invariants": [
+        "freeze_gate",
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/survivor_refill.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            20,
+            "SURVIVOR",
+            [],
+            [
+              8,
+              2
+            ],
+            [
+              8
+            ],
+            [
+              15
+            ]
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "partial_refill",
+      "kind": "negative",
+      "invariants": [
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/partial_refill.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            20,
+            "SELECTION",
+            [],
+            [
+              8,
+              2
+            ],
+            [
+              8
+            ],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "fail",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "inactive_and_below_floor",
+      "kind": "negative",
+      "invariants": [
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/inactive_and_below_floor.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            20,
+            "SELECTION",
+            [],
+            [
+              8,
+              2
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "floor_and_cutoff_tie",
+      "kind": "boundary",
+      "invariants": [
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/floor_and_cutoff_tie.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            20,
+            "SELECTION",
+            [],
+            [
+              8,
+              2
+            ],
+            [
+              2
+            ],
+            [
+              15
+            ]
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "floor_inclusive_spare_seats",
+      "kind": "boundary",
+      "invariants": [
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/floor_inclusive_spare_seats.json",
+      "expected": {
+        "status": "PASS",
+        "rows": [
+          [
+            20,
+            "MATCH",
+            [],
+            [
+              8,
+              2,
+              15
+            ],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "no_survivors",
+      "kind": "boundary",
+      "invariants": [
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/no_survivors.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            20,
+            "SURVIVOR",
+            [],
+            [
+              8,
+              2
+            ],
+            [
+              2,
+              8
+            ],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "freeze_at_access",
+      "kind": "boundary",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "fixture": "fixtures/freeze_at_access.json",
+      "expected": {
+        "status": "UNFROZEN",
+        "rows": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "freeze_after_access",
+      "kind": "negative",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "fixture": "fixtures/freeze_after_access.json",
+      "expected": {
+        "status": "UNFROZEN",
+        "rows": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "freeze_absent",
+      "kind": "negative",
+      "invariants": [
+        "freeze_gate"
+      ],
+      "fixture": "fixtures/freeze_absent.json",
+      "expected": {
+        "status": "UNFROZEN",
+        "rows": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "late_history",
+      "kind": "causality",
+      "invariants": [
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/late_history.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            19,
+            "MATCH",
+            [],
+            [
+              8,
+              2
+            ],
+            [],
+            []
+          ],
+          [
+            20,
+            "SELECTION",
+            [],
+            [
+              2,
+              15
+            ],
+            [
+              15
+            ],
+            [
+              8
+            ]
+          ],
+          [
+            21,
+            "MATCH",
+            [],
+            [
+              2,
+              15
+            ],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "fail",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "listing_exact",
+      "kind": "boundary",
+      "invariants": [
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/listing_exact.json",
+      "expected": {
+        "status": "PASS",
+        "rows": [
+          [
+            19,
+            "MATCH",
+            [],
+            [
+              8
+            ],
+            [],
+            []
+          ],
+          [
+            20,
+            "MATCH",
+            [],
+            [
+              7
+            ],
+            [],
+            []
+          ],
+          [
+            21,
+            "MATCH",
+            [],
+            [
+              7
+            ],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "missing_then_complete",
+      "kind": "ambiguous",
+      "invariants": [
+        "point_in_time"
+      ],
+      "fixture": "fixtures/missing_then_complete.json",
+      "expected": {
+        "status": "ABSTAIN",
+        "rows": [
+          [
+            19,
+            "UNKNOWN",
+            [
+              2,
+              15
+            ],
+            [],
+            [],
+            []
+          ],
+          [
+            20,
+            "MATCH",
+            [],
+            [
+              8,
+              2
+            ],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "known_defect_over_gap",
+      "kind": "interaction",
+      "invariants": [
+        "freeze_gate",
+        "point_in_time",
+        "frozen_rank",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/known_defect_over_gap.json",
+      "expected": {
+        "status": "REJECT",
+        "rows": [
+          [
+            19,
+            "UNKNOWN",
+            [
+              2,
+              15
+            ],
+            [],
+            [],
+            []
+          ],
+          [
+            20,
+            "SURVIVOR",
+            [],
+            [
+              8,
+              2
+            ],
+            [
+              8
+            ],
+            [
+              15
+            ]
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass",
+        "m4": "fail",
+        "m5": "pass",
+        "m6": "fail",
+        "m7": "pass",
+        "m8": "fail"
+      }
+    },
+    {
+      "name": "freeze_over_gap_and_defect",
+      "kind": "interaction",
+      "invariants": [
+        "freeze_gate",
+        "point_in_time",
+        "survivor_diagnosis"
+      ],
+      "fixture": "fixtures/freeze_over_gap_and_defect.json",
+      "expected": {
+        "status": "UNFROZEN",
+        "rows": []
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    },
+    {
+      "name": "no_archive",
+      "kind": "negative",
+      "invariants": [
+        "point_in_time"
+      ],
+      "fixture": "fixtures/no_archive.json",
+      "expected": {
+        "status": "ABSTAIN",
+        "rows": [
+          [
+            20,
+            "UNKNOWN",
+            [
+              2,
+              4,
+              7,
+              8,
+              15
+            ],
+            [],
+            [],
+            []
+          ]
+        ]
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass",
+        "m4": "pass",
+        "m5": "pass",
+        "m6": "pass",
+        "m7": "pass",
+        "m8": "pass"
+      }
+    }
+  ]
+}

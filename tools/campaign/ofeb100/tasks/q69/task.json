@@ -1,0 +1,24 @@
+{
+  "id": "ofeb-q69",
+  "category": "backtest_integrity",
+  "prompt": "Return exactly one fenced ```python block with no surrounding prose. Define audit(x) in Python 3, pure and repeatable, using builtins only. No imports, I/O, environment, network or processes. Use exact integers only, no floats or booleans. Return a dict with exactly the specified keys and native lists.\n\nAudit a proposed validation backtest against a predeclared selection rule. Input x is a dict with these fields. Times are nonnegative integer nanoseconds on one clock.\n\n* freeze_ns is the rule freeze time (-1 means absent). access_ns is first validation access, no later than any decision. Unless 0 <= freeze_ns < access_ns, immediately return {\"status\":\"UNFROZEN\",\"rows\":[]} without auditing any decisions.\n* ids lists all distinct positive integer instrument IDs across history. terminal is a unique subset still listed at study end. Use terminal only for diagnosis. k is a positive seat limit and floor a nonnegative liquidity minimum.\n* events is an unordered list of full snapshots with keys id (from ids), event_time_ns, recv_time_ns, active (1 listed, 0 inactive), volume (nonnegative contracts). Receipt is at or after event time. Per ID and event time the content is unique, with identical retransmissions allowed. Inactive snapshots also describe periods before first listing.\n* decisions is a nonempty unordered list of dicts with distinct decision_time_ns and used (the submitted set as a list of distinct IDs from ids, any order). Lists may otherwise be empty.\n\nFor each decision use only snapshots whose event and receipt times are both <= decision_time_ns. For each ID take the latest event time among those visible. State persists until replaced. If any ID lacks visible state, emit [decision_time_ns,\"UNKNOWN\",missing_ids,[],[],[]] with missing_ids ascending. Never infer inactivity from silence.\n\nOtherwise rank active IDs with volume >= floor by descending volume then ascending numeric ID. Take the first k or all if fewer, yielding target. Separately restrict the eligible pool to terminal IDs BEFORE taking k to form the survivor counterfactual. Compare as sets. Emit [decision_time_ns,code,[],target,omitted,extra]. Keep target in rank order. Sort omitted (target minus used) and extra (used minus target) by ascending ID. Empty lists are [].\n\nUse \"MATCH\" for exact target even if both screens agree. Otherwise use \"SURVIVOR\" for an exact survivor counterfactual, \"SELECTION\" for any other mismatch, including partial survivor matches. For example, if the ranked pool is [8,2,5], k is 2, terminal is [2,5] and used is [5,2], the row at time 30 is [30,\"SURVIVOR\",[],[8,2],[8],[5]].\n\nReturn {\"status\":s,\"rows\":rows} with all rows sorted by increasing decision time. Set s to \"REJECT\" for any SURVIVOR or SELECTION, else \"ABSTAIN\" for any UNKNOWN, else \"PASS\". A PASS concerns only this universe audit.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [
+    "freeze_gate",
+    "point_in_time",
+    "frozen_rank",
+    "survivor_diagnosis"
+  ],
+  "causality_probe": true,
+  "execution": "repeat",
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q69/grader.py .",
+    "timeout": 300,
+    "write": {
+      "path": "model_output.txt"
+    }
+  }
+}

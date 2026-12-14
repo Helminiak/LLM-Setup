@@ -1,0 +1,1419 @@
+{
+  "cases": [
+    {
+      "name": "officer_reopens",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "officer_reopens",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "reconnect_then_retry",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "reconnect_then_retry",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "strategy_denied",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "strategy_denied",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "operator_denied",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "operator_denied",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "heartbeat_absent",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "heartbeat_absent",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 0,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 3,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "unready_over_stale",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "unready_over_stale",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 0,
+        "fresh": 0,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 2,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "fresh_cannot_reset",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "fresh_cannot_reset",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "trailing_delayed_kill",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "trailing_delayed_kill",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "no_latch_or_reuse",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "no_latch_or_reuse",
+      "expected": {
+        "epoch": 2,
+        "killed": 1,
+        "accepted": 1,
+        "denied": 3,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "delayed_release",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "delayed_release",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "epoch_boundary_1",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "epoch_boundary_1",
+      "expected": {
+        "epoch": 2,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "epoch_boundary_2",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "epoch_boundary_2",
+      "expected": {
+        "epoch": 2,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "epoch_boundary_3",
+      "kind": "boundary",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "epoch_boundary_3",
+      "expected": {
+        "epoch": 2,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "age_boundary_99",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "age_boundary_99",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "age_boundary_100",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "age_boundary_100",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "age_boundary_101",
+      "kind": "boundary",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "age_boundary_101",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 0,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 3,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_older_quote",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "late_older_quote",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_release",
+      "kind": "causality",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "future_release",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "cutoff_tie",
+      "kind": "causality",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "cutoff_tie",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "tie_reversed",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "tie_reversed",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "future_quote",
+      "kind": "causality",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "future_quote",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 0,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 3,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "race_fractional_long",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "scenario": "race_fractional_long",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 201,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 8750,
+        "gross": 8750,
+        "costs": 1250,
+        "net": 7500,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "cancel_pending_flat",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "cancel_pending_flat",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 2,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "ack_no_deferred_release",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "ack_no_deferred_release",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "ack_then_retry",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "ack_then_retry",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "open_after_ack",
+      "kind": "negative",
+      "invariants": [
+        "emergency_inhibition"
+      ],
+      "scenario": "open_after_ack",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 2,
+        "working": 0,
+        "basis": 201,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 8750,
+        "gross": 8750,
+        "costs": 1250,
+        "net": 7500,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "closed_replayed_recovery",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "closed_replayed_recovery",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 6250,
+        "unrealized": 0,
+        "gross": 6250,
+        "costs": 2500,
+        "net": 3750,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "short_partial_close",
+      "kind": "risk",
+      "invariants": [
+        "position_reconciliation",
+        "emergency_inhibition"
+      ],
+      "scenario": "short_partial_close",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": -2,
+        "working": 0,
+        "basis": 217,
+        "reason": 1,
+        "enter": 0,
+        "realized": -3750,
+        "unrealized": 11250,
+        "gross": 7500,
+        "costs": 3750,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "short_recovered",
+      "kind": "positive",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "short_recovered",
+      "expected": {
+        "epoch": 1,
+        "killed": 0,
+        "accepted": 1,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 0,
+        "enter": 1,
+        "realized": 10000,
+        "unrealized": 0,
+        "gross": 10000,
+        "costs": 5000,
+        "net": 5000,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "stale_fill_last",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "position_reconciliation"
+      ],
+      "scenario": "stale_fill_last",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": -1,
+        "working": 1,
+        "basis": 105,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 1250,
+        "gross": 1250,
+        "costs": 625,
+        "net": 625,
+        "risk": 1250
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "position_boundary_1",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "scenario": "position_boundary_1",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 0,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 204,
+        "reason": 2,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 1250,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "working_boundary_1",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "scenario": "working_boundary_1",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 0,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 204,
+        "reason": 2,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 1250,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "position_boundary_2",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "scenario": "position_boundary_2",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 204,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 1250,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "working_boundary_2",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "scenario": "working_boundary_2",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 204,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 1250,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "position_boundary_3",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "scenario": "position_boundary_3",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 0,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 204,
+        "reason": 2,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 1250,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "working_boundary_3",
+      "kind": "boundary",
+      "invariants": [
+        "position_reconciliation"
+      ],
+      "scenario": "working_boundary_3",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 0,
+        "fresh": 1,
+        "position": 2,
+        "working": 2,
+        "basis": 204,
+        "reason": 2,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 1250,
+        "net": 3750,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "sync_mismatch_blocks_release",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "sync_mismatch_blocks_release",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 0,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "sync_correction",
+      "kind": "positive",
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "sync_correction",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 1,
+        "position": 1,
+        "working": 2,
+        "basis": 100,
+        "reason": 0,
+        "enter": 1,
+        "realized": 0,
+        "unrealized": 5000,
+        "gross": 5000,
+        "costs": 625,
+        "net": 4375,
+        "risk": 1250
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "mismatch_revokes",
+      "kind": "negative",
+      "invariants": [
+        "position_reconciliation",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "mismatch_revokes",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 0,
+        "fresh": 1,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 2,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "disconnected_fill",
+      "kind": "risk",
+      "invariants": [
+        "emergency_inhibition",
+        "failsafe_on_stale_or_unknown",
+        "position_reconciliation"
+      ],
+      "scenario": "disconnected_fill",
+      "expected": {
+        "epoch": 1,
+        "killed": 1,
+        "accepted": 0,
+        "denied": 1,
+        "ready": 1,
+        "fresh": 1,
+        "position": -2,
+        "working": 0,
+        "basis": 214,
+        "reason": 1,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 7500,
+        "gross": 7500,
+        "costs": 1250,
+        "net": 6250,
+        "risk": 2500
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "empty",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "scenario": "empty",
+      "expected": {
+        "epoch": 0,
+        "killed": 0,
+        "accepted": 0,
+        "denied": 0,
+        "ready": 1,
+        "fresh": 0,
+        "position": 0,
+        "working": 0,
+        "basis": 0,
+        "reason": 3,
+        "enter": 0,
+        "realized": 0,
+        "unrealized": 0,
+        "gross": 0,
+        "costs": 0,
+        "net": 0,
+        "risk": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

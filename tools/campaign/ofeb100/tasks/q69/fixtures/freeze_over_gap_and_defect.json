@@ -1,0 +1,69 @@
+{
+  "freeze_ns": 11,
+  "access_ns": 10,
+  "ids": [
+    15,
+    8,
+    7,
+    4,
+    2
+  ],
+  "terminal": [
+    2,
+    15,
+    4,
+    7
+  ],
+  "k": 2,
+  "floor": 10,
+  "events": [
+    {
+      "id": 8,
+      "event_time_ns": 1,
+      "recv_time_ns": 2,
+      "active": 1,
+      "volume": 31
+    },
+    {
+      "id": 4,
+      "event_time_ns": 1,
+      "recv_time_ns": 4,
+      "active": 1,
+      "volume": 9
+    },
+    {
+      "id": 7,
+      "event_time_ns": 1,
+      "recv_time_ns": 4,
+      "active": 0,
+      "volume": 99
+    },
+    {
+      "id": 2,
+      "event_time_ns": 11,
+      "recv_time_ns": 20,
+      "active": 1,
+      "volume": 11
+    },
+    {
+      "id": 15,
+      "event_time_ns": 12,
+      "recv_time_ns": 20,
+      "active": 1,
+      "volume": 10
+    }
+  ],
+  "decisions": [
+    {
+      "decision_time_ns": 19,
+      "used": []
+    },
+    {
+      "decision_time_ns": 20,
+      "used": [
+        2,
+        15
+      ]
+    }
+  ]
+}
