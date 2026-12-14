@@ -1,0 +1,115 @@
+# Admission enforcement — implementation and executed evidence
+
+Enforcement lives in the executor bridge that already runs the campaign tick. There is no second
+dispatcher: `ofeb100_bridge.py` imports `ofeb_admission.py` from its own directory and calls one gate
+immediately before it claims a card for rework or hands one to a reviewer. A denied admission does not
+raise, does not retry and does not fall through to another lane — the card stays where it is and the
+reason is recorded on it.
+
+## Implementation revision (sha256)
+
+| file | sha256 |
+|---|---|
+| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb100_bridge.py` | `c86afe4b0fb406ede78b3ba69a800ed72f6f60307aa0444f1b01e69ee5183578` |
+| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb_admission.py` | `79f61388cdd76f12592a231cb8d2b4e4cd4cc6428af52ded4bc9174f12701e54` |
+| `~/.hermes/profiles/hermes-supervisor/scripts/ofeb-receipt.py` | `a098a259e3f79c3d9d6e17da0884ceef456a991359a5c96acc9af2052607971a` |
+| `~/.hermes/profiles/hermes-supervisor/scripts/test_ofeb_admission.py` | `0d75f35c02ec6b82b56c3daa1c9a3501d97c1f54e3beb6303656cb357bf45cfb` |
+
+Harness digest at the time of writing: `028c9e9a90708a85`.
+
+## What each gate enforces, and on what evidence
+
+Review admission (`admit_review`) refuses unless all of the following hold. Every input is recomputed
+locally; none of it is a worker's claim about itself.
+
+1. a mechanical receipt exists with `verdict: PASS`
+2. the receipt's `harness_sha` equals the digest recomputed from the four harness files
+3. the receipt carries `artifact_sha` for the task directory and it equals the hashes recomputed now
+4. the receipt is newer than the newest DEFECTIVE verdict
+5. every outstanding finding of the newest audit verdict has a probe record whose `before` shows the
+   violating implementation passing everything, whose `after` shows it failing, and whose mutant is in
+   the validator's own CAUGHT list
+6. the probe failure signal is behavioural (`case_mismatch`, `assertion`, `output_mismatch`); an
+   `import_error`, `execution_error`, `timeout`, `exception` or `crash` is refused because it says the
+   probe was never run, not that the rule was tested
+7. the reviewer host is not `authored_by_host`
+8. the rejection count, counted from the audit comments rather than the card, does not exceed the
+   corrective limit without a recorded escalation basis
+
+Rework admission (`admit_rework`) refuses a frontier host (Codex, Claude) unless a valid, unexpired
+escalation basis is recorded for that card; routine correction is admitted on the DeepSeek lane.
+
+`ofeb-receipt.py` builds the receipt from the validator's own output — it runs the validator, parses
+`MUTANT <name> CAUGHT`, recomputes the artifact hashes, and writes `PASS` only if every probe checks
+out. A probe that does not discriminate or a mutant the validator did not catch produces a `FAIL`
+receipt with the reasons listed.
+
+## Executed evidence
+
+### Deterministic suite — 20 passed, 0 failed
+
+```
+== negative: review must be refused ==
+no receipt at all                              PASS
+stale harness digest                           PASS
+no artifact hashes                             PASS
+artifacts changed after receipt                PASS
+unchanged since rejection                      PASS
+probe failed by import error                   PASS
+probe passes before the fix                    PASS
+probe mutant not caught                        PASS
+probe does not cover finding                   PASS
+reviewer authored the correction               PASS
+beyond corrective limit, no escalation         PASS
+== positive: review must be admitted ==
+valid receipt                                  PASS
+other lane reviews deepseek work               PASS
+migration with nothing outstanding, no probes  PASS
+== negative: frontier rework must be refused ==
+codex rework without escalation                PASS
+  denial names the escalation basis            PASS
+codex rework beyond limit                      PASS
+== positive: escalation and routine lane ==
+codex rework with recorded basis               PASS
+routine lane admits deepseek                   PASS
+expired basis refuses frontier rework          PASS
+```
+
+The positive controls are deliberate: a gate that refused everything would pass every negative case
+and stop the campaign silently.
+
+### Live proof 1 — attempted unauthorised Codex rework, denied before invocation
+
+Authoring lane forced on against the real board and a real rejected card:
+
+```
+REWORK DENIED t_58a040ed on 5090fe: frontier rework on 5090fe requires a recorded escalation
+basis; routine correction routes to DeepSeek 1214
+```
+
+No packet was created and no Codex process was started for that card — the gate runs before `claim`
+and before `launch`, so there is nothing to invoke.
+
+### Live proof 2 — review dispatch lacking current evidence, denied
+
+```
+REVIEW DENIED t_bcbe03a6 on 5090fe: receipt carries no artifact hashes - evidence is not bound to this revision
+REVIEW DENIED t_c00d9657 on 5090fe: receipt carries no artifact hashes - evidence is not bound to this revision
+REVIEW DENIED t_9a62b8b9 on 5090fe: receipt carries no artifact hashes - evidence is not bound to this revision
+REVIEW DENIED t_30b262ad on 5090fe: receipt carries no artifact hashes - evidence is not bound to this revision
+```
+
+### End to end — a card that now passes on real evidence
+
+q04 after its third corrective: validator `VALIDATED`, 13 mutants caught, receipt `PASS` with 9
+probes each `0/N -> k/M` and artifact hashes bound; `admit_review(t_3f7f70ef, '5090fe')` returns
+`(True, 'admitted')`. The same gate refused one of its own probes (m12, `1/5 -> 2/21`) because a
+probe that already failed before the fix does not discriminate; it was removed rather than recorded as
+evidence it is not.
+
+## Correction to the record
+
+The earlier count of "133 defective audits" in the status report is the count of audit verdicts that
+returned DEFECTIVE across the day's comment history, including re-audits of the same card. It is
+measured, not estimated, but it is a count of verdicts rather than of distinct tasks: 52 distinct
+tasks were audited. Both numbers are in `ofeb-metrics.py`.

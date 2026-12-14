@@ -1,0 +1,74 @@
+[
+ {
+  "defect": "reference never raises ValueError: bad side/aggressor, negative or float qty, negative threshold, missing field",
+  "mutant": "m4",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "7/21",
+  "why": "m4 removes input validation; it passes the five original cases and fails all seven rejection fixtures"
+ },
+ {
+  "defect": "unknown_aggressor returns final_displayed_qty 6 where the spec's rule gives 0",
+  "mutant": "m5",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "2/21",
+  "why": "m5 does not update final_displayed_qty on an unknown trade"
+ },
+ {
+  "defect": "precedence contradictory: conflicting evidence checked after unknown and low volume",
+  "mutant": "m6",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "1/21",
+  "why": "m6 evaluates unknown before conflict and fails conflict_with_unknown_precedence"
+ },
+ {
+  "defect": "replenishment summed only over target-direction aggressor trades (ambiguous reading)",
+  "mutant": "m9",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "2/21",
+  "why": "m9 fails opposite_aggressor_replenishment, which defines the reading the spec now states"
+ },
+ {
+  "defect": "spec claimed out-of-order fixtures but all five were in event-time order",
+  "mutant": "m7",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "1/21",
+  "why": "m7 removes sorting and now fails out_of_order_sorted"
+ },
+ {
+  "defect": "side B logic unexercised",
+  "mutant": "m8",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "2/21",
+  "why": "m8 hardcodes side A and fails both side B cases"
+ },
+ {
+  "defect": "per-event decision_time_ns filter unexercised",
+  "mutant": "m10",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "1/21",
+  "why": "m10 ignores the event decision_time_ns and fails event_decision_time_filter"
+ },
+ {
+  "defect": "later-book override unexercised",
+  "mutant": "m11",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "1/21",
+  "why": "m11 ignores the later book and fails later_book_override"
+ },
+ {
+  "defect": "insufficient_aggressive_volume reason unexercised",
+  "mutant": "m13",
+  "signal": "case_mismatch",
+  "before": "0/5",
+  "after": "1/21",
+  "why": "m13 omits the reason and fails insufficient_aggressive_volume"
+ }
+]
