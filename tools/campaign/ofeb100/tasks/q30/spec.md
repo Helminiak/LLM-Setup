@@ -47,11 +47,12 @@
 - [OWNER] E02, `evidence/flow_engine.py`, `Engine.emit` and `feed`, provides the market observation and signal-producer boundary reused here. This exercise adds an independent exposure gate and an outage operating decision.
 - [VENDOR] E06 via E05, `evidence/THEORY_OF_OPERATION.md`, “What the product is” and pipeline step 6, document published context consumed by other indicators. E01, `evidence/FLOW42-MATRIX.md`, “VolDrive”, documents its signal gate chain. These are behavioural references for signal consumers. Trade authorisation and stop continuity are owner-defined.
 - [OWNER] E10 identifies the bridge lifecycle evidence in the register. The original vectors are absent from the packet. The exercise adopts an explicit owner event model with acknowledged cancellations and authoritative fills.
+- [OWNER] The evidence register defines rows for Q01–Q20 only; Q30 has no register row. Reuse and gap are stated inline here.
 
 ## Boundaries
 
 - [EXCHANGE] The outright ES tick is 1250 cents per contract, and a calendar-spread tick is 250 cents per spread. Only outrights appear here. See the ES table and CME specification cited in `BASELINE.md`.
 - [VENDOR] Actual bridge wire fields, vendor heartbeat timeouts and venue-specific stop hosting and reduce-only mechanics are outside scoring.
 - [OWNER] Risk-critical invariants are `no_unauthorized_size_increase` (gate reachable and whole request within permit for routing when market and control are eligible), `failsafe_on_stale_or_unknown` (explicit degraded state, continued stop protection and a separate cancellation path for entries), and `emergency_inhibition` (halt persists until an authoritative release). Score requires every case. Token budget 8192. Grader timeout 300 seconds.
-- [EMPIRICAL] All outages, latencies, fills and stop stress assumptions in the fixtures are synthetic. The exercise makes no measured claim.
+- [OWNER] All outages, latencies, fills and stop stress assumptions in the fixtures are synthetic fixture design choices. The exercise makes no measured empirical claim.
 - [HYPOTHESIS] Live stop survival for a specific venue or deployment needs separate evidence and is outside scoring.

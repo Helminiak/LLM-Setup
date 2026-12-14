@@ -12,6 +12,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `CITATIONS.json` 3b8aa7fa7c2891cd2dd075ca6333568e3ef35af7d5847d922d9f98233ec4d923
 - `alt_correct.py` 08f7e8dd708ecc969ec41970aeeeb2ec741eb7854fcedc7ea5f52e6c39b9a4a3
 - `cases.json` 5f716453754dc263f64d6d57e7bafe6d13255f1feeddf771b181a5620ffa57c9
 - `fixtures/scenarios.json` c8d0c1f33f5e5921e45c6652ab281399efe7affa777fdde88a8d4df268e6483e
@@ -22,5 +23,5 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m4.py` 7f9bf8ba510377d5ebdfd8fde782592d283b32de5b0c0edc11dcfb0d85d7576e
 - `mutants/m5.py` 78e3146b838f30f3aceba730eb78f80e8ad0d8a069b98912a027d11e2e08cdbc
 - `reference.py` daa52b0c23745830522a57b2e81e9b737095e09110dce67e5d9ed9076d3bf40a
-- `spec.md` dc40b02188b0d47f7f5b6f03aedf2c63f542b774010f5f2e2c37d2ed84ed002a
+- `spec.md` f423e06b6b39422bb7b04a3d87d4dc41e941452af7311a7e6bb4e050772c355e
 - `task.json` ddf35d72dce20ff0798787ba1e6753ca49f248a003a12098959c38dc6c5b9ed8

@@ -9,7 +9,8 @@ def expected(p):
     from fractions import Fraction
     pos = int(p["initial_position"]["qty"])
     avg = Fraction(*p["initial_position"]["avg_entry_ticks"])
-    realized = fees = filled = stale = 0
+    realized = Fraction(0)
+    fees = filled = stale = 0
     orders = {x["order_id"]: [x["state"], int(x["working_qty"])] for x in p["local_orders"]}
     seen = set()
     mark = int(p["initial_mark_ticks"])
@@ -29,7 +30,7 @@ def expected(p):
             pos += q
         else:
             close = min(abs(pos), abs(q))
-            realized += integral_cents(((px - avg) if pos > 0 else (avg - px)) * close * 1250)
+            realized += ((px - avg) if pos > 0 else (avg - px)) * close * 1250
             pos += q if close == abs(pos) else (-close if pos > 0 else close)
             rem = abs(q) - close
             if rem:
@@ -62,10 +63,12 @@ def expected(p):
     states = [{"order_id": k, "state": v[0], "working_qty": v[1] if v[0] == "WORKING" else 0}
               for k, v in sorted(orders.items())]
     working = sum(x["working_qty"] for x in states)
-    unrealized = 0 if not pos else integral_cents(((mark - avg) if pos > 0 else (avg - mark)) * abs(pos) * 1250)
+    realized_int = integral_cents(realized)
+    unrealized = 0 if not pos else integral_cents(
+        ((mark - avg) if pos > 0 else (avg - mark)) * abs(pos) * 1250)
     emergency = "INHIBITED" if inhibited else "CLEAR"
     return {"position": pos, "filled_qty": filled, "working_qty": working, "order_states": states,
-            "avg_entry_ticks": [avg.numerator, avg.denominator], "realized_pnl_cents": realized,
+            "avg_entry_ticks": [avg.numerator, avg.denominator], "realized_pnl_cents": realized_int,
             "unrealized_pnl_cents": unrealized, "fees_cents": fees, "mark_ticks": mark,
             "stale_market_ignored": stale, "emergency_state": emergency,
             "safe_to_trade": (not inhibited) and all(x["state"] != "UNKNOWN" for x in states)}

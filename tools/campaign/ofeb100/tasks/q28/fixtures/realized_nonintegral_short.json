@@ -1,5 +1,5 @@
 {
-  "initial_position": {"qty": -3, "avg_entry_ticks": [201, 1]},
+  "initial_position": {"qty": -3, "avg_entry_ticks": [604, 3]},
   "local_orders": [{"order_id":"O4","working_qty":3,"state":"WORKING"}],
   "as_of_time_ns": 1000,
   "market_max_age_ns": 100,
@@ -8,7 +8,12 @@
   "records": [
     {"record_kind":"venue_snapshot","event_time_ns":900,"recv_time_ns":10,"order_id":"O4","state":"WORKING","working_qty":3},
     {"record_kind":"execution","event_time_ns":901,"recv_time_ns":20,"order_id":"O4","exec_id":"x4","side":"BUY","qty":1,"price_ticks":199},
-    {"record_kind":"execution","event_time_ns":902,"recv_time_ns":30,"order_id":"O4","exec_id":"x5","side":"BUY","qty":2,"price_ticks":198},
-    {"record_kind":"market","event_time_ns":950,"recv_time_ns":40,"mark_ticks":198}
+    {"record_kind":"execution","event_time_ns":901,"recv_time_ns":22,"order_id":"O4","exec_id":"x4","side":"BUY","qty":1,"price_ticks":199},
+    {"record_kind":"market","event_time_ns":800,"recv_time_ns":25,"mark_ticks":150},
+    {"record_kind":"execution","event_time_ns":700,"recv_time_ns":30,"order_id":"O4","exec_id":"x5","side":"BUY","qty":2,"price_ticks":198},
+    {"record_kind":"venue_snapshot","event_time_ns":905,"recv_time_ns":35,"order_id":"O7","state":"UNKNOWN","working_qty":5},
+    {"record_kind":"emergency","event_time_ns":906,"recv_time_ns":40,"action":"INHIBIT"},
+    {"record_kind":"market","event_time_ns":950,"recv_time_ns":45,"mark_ticks":198},
+    {"record_kind":"emergency","event_time_ns":907,"recv_time_ns":50,"action":"RELEASE"}
   ]
 }

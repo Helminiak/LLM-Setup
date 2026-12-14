@@ -1,0 +1,30 @@
+[
+ {
+  "defect": "Duplicate executions and exact market age limit untested.",
+  "mutant": "m6",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "4/16"
+ },
+ {
+  "defect": "Short case uses 201/1 and lacks its tagged duplicate, stale, unknown and emergency events.",
+  "mutant": "m7",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16"
+ },
+ {
+  "defect": "Short variation at 604/3 returns 11249 instead of 11250 cents. Fractional unrealized cents are also floored.",
+  "mutant": "m8",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16"
+ },
+ {
+  "defect": "WORKING to FILLED at zero is implicit.",
+  "mutant": "m9",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/16"
+ }
+]

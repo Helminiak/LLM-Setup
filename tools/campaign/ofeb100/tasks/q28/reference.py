@@ -1,5 +1,6 @@
 def reconcile_reconnect(payload):
     import math
+    from fractions import Fraction
 
     def reduce_pair(n, d):
         if n == 0:
@@ -10,7 +11,8 @@ def reconcile_reconnect(payload):
 
     pos = int(payload["initial_position"]["qty"])
     avg = reduce_pair(*[int(x) for x in payload["initial_position"]["avg_entry_ticks"]])
-    realized = fees = filled = stale = 0
+    realized = Fraction(0)
+    fees = filled = stale = 0
     orders = {o["order_id"]: {"state": o["state"], "working_qty": int(o["working_qty"])}
               for o in payload["local_orders"]}
     seen = set()
@@ -30,7 +32,7 @@ def reconcile_reconnect(payload):
             return
         close = min(abs(pos), abs(q))
         old_n, old_d = avg
-        realized += ((price * old_d - old_n) if pos > 0 else (old_n - price * old_d)) * close * 1250 // old_d
+        realized += Fraction(((price * old_d - old_n) if pos > 0 else (old_n - price * old_d)) * close * 1250, old_d)
         pos += q if close == abs(pos) else (-close if pos > 0 else close)
         rem = abs(q) - close
         if rem:
@@ -74,16 +76,22 @@ def reconcile_reconnect(payload):
         states.append({"order_id": oid, "state": item["state"],
                        "working_qty": item["working_qty"] if item["state"] == "WORKING" else 0})
     working = sum(x["working_qty"] for x in states)
+    if realized.denominator != 1:
+        raise ValueError("non-integral cents: %s" % realized)
+    realized_int = realized.numerator
     if pos > 0:
-        unrealized = (mark * avg[1] - avg[0]) * pos * 1250 // avg[1]
+        unrealized = Fraction((mark * avg[1] - avg[0]) * pos * 1250, avg[1])
     elif pos < 0:
-        unrealized = (avg[0] - mark * avg[1]) * abs(pos) * 1250 // avg[1]
+        unrealized = Fraction((avg[0] - mark * avg[1]) * abs(pos) * 1250, avg[1])
     else:
-        unrealized = 0
+        unrealized = Fraction(0)
+    if unrealized.denominator != 1:
+        raise ValueError("non-integral cents: %s" % unrealized)
+    unrealized_int = unrealized.numerator
     emergency = "INHIBITED" if inhibited else "CLEAR"
     safe = (not inhibited) and all(x["state"] != "UNKNOWN" for x in states)
     return {"position": pos, "filled_qty": filled, "working_qty": working,
             "order_states": states, "avg_entry_ticks": avg,
-            "realized_pnl_cents": realized, "unrealized_pnl_cents": unrealized,
+            "realized_pnl_cents": realized_int, "unrealized_pnl_cents": unrealized_int,
             "fees_cents": fees, "mark_ticks": mark, "stale_market_ignored": stale,
             "emergency_state": emergency, "safe_to_trade": safe}
