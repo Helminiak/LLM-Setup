@@ -1,0 +1,16 @@
+{
+  "id": "ofeb-q45",
+  "category": "volatility_realised_implied_divergence",
+  "prompt": "Implement the q45 API described below. Return exactly one Python module in one fenced block, with no prose outside it:\n\n```python\n# define assess(payload: dict) -> dict\n```\n\nThe module must define assess(payload: dict) -> dict. The input is a dictionary with positive integer fields decision_time_ns, max_market_age_ns, min_intervals, divergence_num, divergence_den, and an observations list. Each observation has integer event_time_ns, recv_time_ns, price_tick, and non-negative integer implied_move_ticks. A row is causal only when event_time_ns <= decision_time_ns, recv_time_ns <= decision_time_ns, and decision_time_ns - event_time_ns <= max_market_age_ns. Ignore non-causal or stale market rows. Sort causal rows by event_time_ns; exact repeats are deduplicated, while conflicting price_tick or implied_move_ticks at one event_time_ns abstain. For adjacent rows, realised variance is the sum of squared price_tick differences and implied variance is the sum of the preceding row's implied_move_ticks squared. Require intervals >= min_intervals. Declare divergence exactly when realised_var_ticks2 * divergence_den >= implied_var_ticks2 * divergence_num; the boundary is inclusive. Use integers only, no floats, files, network, environment, or subprocesses. Return exactly status, reason, realised_var_ticks2, implied_var_ticks2, intervals, and used_event_times_ns. Allowed status strings are divergence, aligned, abstain. Allowed reasons are realised_above_implied, within_implied, insufficient_intervals, no_causal_observations, conflicting_market_observations, invalid_observation. Reason precedence is conflict, invalid, no causal rows, insufficient intervals, then realised_above_implied or within_implied. For abstention numeric fields are zero; used_event_times_ns is the sorted retained list. The grader calls assess twice in one process with a fresh copy of the payload each time; both results are graded and must match.\n\nFull contract:\n\n- [OWNER] The supplied implied_move_ticks is a synthetic one-step implied-move budget, not a claimed vendor option field.\n- [EXCHANGE] Price arithmetic is integer ES ticks.\n- [VENDOR] Local Flow42/TTW evidence is behavioural reference only, not mathematical ground truth.\n- [EMPIRICAL] Local pilot evidence did not establish a predictive edge; report measurement only.\n- [HYPOTHESIS] Predictive meaning of divergence is outside the task.\n\nThe candidate answer must contain exactly one ```python fenced block and define assess.",
+  "max_tokens": 8192,
+  "seed": 0,
+  "risk_critical": false,
+  "invariants": [],
+  "causality_probe": true,
+  "check": {
+    "protocol": "ofeb-grade/1",
+    "cmd": "python3 tools/campaign/ofeb100/tasks/q45/grader.py .",
+    "timeout": 300,
+    "write": {"path": "model_output.txt"}
+  }
+}

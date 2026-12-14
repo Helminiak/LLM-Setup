@@ -1,0 +1,956 @@
+{
+  "cases": [
+    {
+      "name": "keep_on_positive_exact_tie",
+      "kind": "positive",
+      "fixture": "fixtures/keep_on_positive_exact_tie.json",
+      "invariants": [
+        "paired_net_economics",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "keep",
+        "reason": "robust_choice",
+        "total_weight": 2,
+        "keep": {
+          "fill_contracts": [
+            2,
+            2
+          ],
+          "gross_cents": [
+            7500,
+            7500
+          ],
+          "cost_cents": [
+            2500,
+            2500
+          ],
+          "net_cents": [
+            5000,
+            5000
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            4,
+            4
+          ],
+          "gross_cents": [
+            10000,
+            10000
+          ],
+          "cost_cents": [
+            5000,
+            5000
+          ],
+          "net_cents": [
+            5000,
+            5000
+          ]
+        }
+      },
+      "boundary": true,
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "improve_ask_over_uncertain_queue",
+      "kind": "positive",
+      "fixture": "fixtures/improve_ask_over_uncertain_queue.json",
+      "invariants": [
+        "queue_consumption",
+        "paired_net_economics",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "improve",
+        "reason": "robust_choice",
+        "total_weight": 3,
+        "keep": {
+          "fill_contracts": [
+            0,
+            3
+          ],
+          "gross_cents": [
+            0,
+            15000
+          ],
+          "cost_cents": [
+            0,
+            3750
+          ],
+          "net_cents": [
+            0,
+            11250
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            9,
+            9
+          ],
+          "gross_cents": [
+            33750,
+            33750
+          ],
+          "cost_cents": [
+            11250,
+            11250
+          ],
+          "net_cents": [
+            22500,
+            22500
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "withdraw_when_only_adverse_paths_fill",
+      "kind": "negative",
+      "fixture": "fixtures/withdraw_when_only_adverse_paths_fill.json",
+      "invariants": [
+        "paired_net_economics",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "withdraw",
+        "reason": "robust_choice",
+        "total_weight": 4,
+        "keep": {
+          "fill_contracts": [
+            6,
+            6
+          ],
+          "gross_cents": [
+            -15000,
+            -15000
+          ],
+          "cost_cents": [
+            7500,
+            7500
+          ],
+          "net_cents": [
+            -22500,
+            -22500
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            6,
+            6
+          ],
+          "gross_cents": [
+            -22500,
+            -22500
+          ],
+          "cost_cents": [
+            7500,
+            7500
+          ],
+          "net_cents": [
+            -30000,
+            -30000
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "fail",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "receive_boundary_inside",
+      "kind": "boundary",
+      "fixture": "fixtures/receive_boundary_inside.json",
+      "invariants": [
+        "causal_snapshot"
+      ],
+      "expected": {
+        "action": "improve",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            0,
+            0
+          ],
+          "gross_cents": [
+            0,
+            0
+          ],
+          "cost_cents": [
+            0,
+            0
+          ],
+          "net_cents": [
+            0,
+            0
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            2,
+            2
+          ],
+          "gross_cents": [
+            7500,
+            7500
+          ],
+          "cost_cents": [
+            2500,
+            2500
+          ],
+          "net_cents": [
+            5000,
+            5000
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "fail",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "receive_boundary_exact_with_reorder_and_duplicate",
+      "kind": "causality",
+      "fixture": "fixtures/receive_boundary_exact_with_reorder_and_duplicate.json",
+      "invariants": [
+        "causal_snapshot",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "keep",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            1,
+            1
+          ],
+          "gross_cents": [
+            3750,
+            3750
+          ],
+          "cost_cents": [
+            1250,
+            1250
+          ],
+          "net_cents": [
+            2500,
+            2500
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            2,
+            2
+          ],
+          "gross_cents": [
+            5000,
+            5000
+          ],
+          "cost_cents": [
+            2500,
+            2500
+          ],
+          "net_cents": [
+            2500,
+            2500
+          ]
+        }
+      },
+      "boundary": true,
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "fail",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "receive_boundary_outside_newer_source_wins",
+      "kind": "boundary",
+      "fixture": "fixtures/receive_boundary_outside_newer_source_wins.json",
+      "invariants": [
+        "causal_snapshot"
+      ],
+      "expected": {
+        "action": "improve",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            1,
+            1
+          ],
+          "gross_cents": [
+            6250,
+            6250
+          ],
+          "cost_cents": [
+            1250,
+            1250
+          ],
+          "net_cents": [
+            5000,
+            5000
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            2,
+            2
+          ],
+          "gross_cents": [
+            10000,
+            10000
+          ],
+          "cost_cents": [
+            2500,
+            2500
+          ],
+          "net_cents": [
+            7500,
+            7500
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "newer_unknown_queue_preserves_improve_valuation",
+      "kind": "ambiguous",
+      "fixture": "fixtures/newer_unknown_queue_preserves_improve_valuation.json",
+      "invariants": [
+        "causal_snapshot",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "unknown_queue",
+        "total_weight": 2,
+        "keep": null,
+        "improve": {
+          "fill_contracts": [
+            4,
+            4
+          ],
+          "gross_cents": [
+            20000,
+            20000
+          ],
+          "cost_cents": [
+            5000,
+            5000
+          ],
+          "net_cents": [
+            15000,
+            15000
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "all_snapshots_late",
+      "kind": "negative",
+      "fixture": "fixtures/all_snapshots_late.json",
+      "invariants": [
+        "causal_snapshot"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "missing_snapshot",
+        "total_weight": 3,
+        "keep": null,
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "fail",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "empty_snapshot_set",
+      "kind": "negative",
+      "fixture": "fixtures/empty_snapshot_set.json",
+      "invariants": [
+        "causal_snapshot"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "missing_snapshot",
+        "total_weight": 1,
+        "keep": null,
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "unknown_queue_and_no_improve_price",
+      "kind": "ambiguous",
+      "fixture": "fixtures/unknown_queue_and_no_improve_price.json",
+      "invariants": [
+        "causal_snapshot",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "unknown_queue",
+        "total_weight": 1,
+        "keep": null,
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "queue_boundary_below_depletion",
+      "kind": "boundary",
+      "fixture": "fixtures/queue_boundary_below_depletion.json",
+      "invariants": [
+        "queue_consumption"
+      ],
+      "expected": {
+        "action": "withdraw",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            0,
+            0
+          ],
+          "gross_cents": [
+            0,
+            0
+          ],
+          "cost_cents": [
+            0,
+            0
+          ],
+          "net_cents": [
+            0,
+            0
+          ]
+        },
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "queue_boundary_exact_depletion",
+      "kind": "boundary",
+      "fixture": "fixtures/queue_boundary_exact_depletion.json",
+      "invariants": [
+        "queue_consumption"
+      ],
+      "expected": {
+        "action": "withdraw",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            0,
+            0
+          ],
+          "gross_cents": [
+            0,
+            0
+          ],
+          "cost_cents": [
+            0,
+            0
+          ],
+          "net_cents": [
+            0,
+            0
+          ]
+        },
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "queue_boundary_above_depletion",
+      "kind": "boundary",
+      "fixture": "fixtures/queue_boundary_above_depletion.json",
+      "invariants": [
+        "queue_consumption"
+      ],
+      "expected": {
+        "action": "keep",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            1,
+            1
+          ],
+          "gross_cents": [
+            3750,
+            3750
+          ],
+          "cost_cents": [
+            1250,
+            1250
+          ],
+          "net_cents": [
+            2500,
+            2500
+          ]
+        },
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "excess_cancellations_do_not_fill",
+      "kind": "negative",
+      "fixture": "fixtures/excess_cancellations_do_not_fill.json",
+      "invariants": [
+        "queue_consumption"
+      ],
+      "expected": {
+        "action": "withdraw",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            0,
+            0
+          ],
+          "gross_cents": [
+            0,
+            0
+          ],
+          "cost_cents": [
+            0,
+            0
+          ],
+          "net_cents": [
+            0,
+            0
+          ]
+        },
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "fail",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "interior_depth_overturns_endpoint_winner",
+      "kind": "interaction",
+      "fixture": "fixtures/interior_depth_overturns_endpoint_winner.json",
+      "invariants": [
+        "queue_consumption",
+        "paired_net_economics",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "queue_sensitive",
+        "total_weight": 2,
+        "keep": {
+          "fill_contracts": [
+            0,
+            4
+          ],
+          "gross_cents": [
+            0,
+            10000
+          ],
+          "cost_cents": [
+            0,
+            5000
+          ],
+          "net_cents": [
+            -2500,
+            7500
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            2,
+            2
+          ],
+          "gross_cents": [
+            7500,
+            7500
+          ],
+          "cost_cents": [
+            2500,
+            2500
+          ],
+          "net_cents": [
+            5000,
+            5000
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "fail",
+        "m4_endpoint_only_ranking": "fail"
+      }
+    },
+    {
+      "name": "robust_keep_ties_improve_at_worst_depth",
+      "kind": "positive",
+      "fixture": "fixtures/robust_keep_ties_improve_at_worst_depth.json",
+      "invariants": [
+        "queue_consumption",
+        "paired_net_economics",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "keep",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            2,
+            3
+          ],
+          "gross_cents": [
+            10000,
+            15000
+          ],
+          "cost_cents": [
+            2500,
+            3750
+          ],
+          "net_cents": [
+            7500,
+            11250
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            3,
+            3
+          ],
+          "gross_cents": [
+            11250,
+            11250
+          ],
+          "cost_cents": [
+            3750,
+            3750
+          ],
+          "net_cents": [
+            7500,
+            7500
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "zero_net_boundary_prefers_withdraw",
+      "kind": "boundary",
+      "fixture": "fixtures/zero_net_boundary_prefers_withdraw.json",
+      "invariants": [
+        "paired_net_economics",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "withdraw",
+        "reason": "robust_choice",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            1,
+            1
+          ],
+          "gross_cents": [
+            1250,
+            1250
+          ],
+          "cost_cents": [
+            1250,
+            1250
+          ],
+          "net_cents": [
+            0,
+            0
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            1,
+            1
+          ],
+          "gross_cents": [
+            0,
+            0
+          ],
+          "cost_cents": [
+            1250,
+            1250
+          ],
+          "net_cents": [
+            -1250,
+            -1250
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "queue_uncertainty_spans_keep_and_withdraw",
+      "kind": "ambiguous",
+      "fixture": "fixtures/queue_uncertainty_spans_keep_and_withdraw.json",
+      "invariants": [
+        "queue_consumption",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "queue_sensitive",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            0,
+            1
+          ],
+          "gross_cents": [
+            0,
+            3750
+          ],
+          "cost_cents": [
+            0,
+            1250
+          ],
+          "net_cents": [
+            0,
+            2500
+          ]
+        },
+        "improve": null
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "large_weight_requires_exact_cents",
+      "kind": "boundary",
+      "fixture": "fixtures/large_weight_requires_exact_cents.json",
+      "invariants": [
+        "paired_net_economics"
+      ],
+      "expected": {
+        "action": "keep",
+        "reason": "robust_choice",
+        "total_weight": 9007199254740993,
+        "keep": {
+          "fill_contracts": [
+            9007199254740993,
+            9007199254740993
+          ],
+          "gross_cents": [
+            33776997205278723750,
+            33776997205278723750
+          ],
+          "cost_cents": [
+            11258999068426241250,
+            11258999068426241250
+          ],
+          "net_cents": [
+            22517998136852482500,
+            22517998136852482500
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            9007199254740993,
+            9007199254740993
+          ],
+          "gross_cents": [
+            22517998136852482500,
+            22517998136852482500
+          ],
+          "cost_cents": [
+            11258999068426241250,
+            11258999068426241250
+          ],
+          "net_cents": [
+            11258999068426241250,
+            11258999068426241250
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    },
+    {
+      "name": "maximum_depth_inclusive_and_price_improve",
+      "kind": "boundary",
+      "fixture": "fixtures/maximum_depth_inclusive_and_price_improve.json",
+      "invariants": [
+        "queue_consumption",
+        "robust_policy"
+      ],
+      "expected": {
+        "action": "abstain",
+        "reason": "queue_sensitive",
+        "total_weight": 1,
+        "keep": {
+          "fill_contracts": [
+            0,
+            1
+          ],
+          "gross_cents": [
+            0,
+            5000
+          ],
+          "cost_cents": [
+            0,
+            1250
+          ],
+          "net_cents": [
+            0,
+            3750
+          ]
+        },
+        "improve": {
+          "fill_contracts": [
+            1,
+            1
+          ],
+          "gross_cents": [
+            3750,
+            3750
+          ],
+          "cost_cents": [
+            1250,
+            1250
+          ],
+          "net_cents": [
+            2500,
+            2500
+          ]
+        }
+      },
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_event_clock_only": "pass",
+        "m2_cancellation_as_fill": "pass",
+        "m3_unpaired_markout": "pass",
+        "m4_endpoint_only_ranking": "pass"
+      }
+    }
+  ]
+}

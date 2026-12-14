@@ -1,0 +1,26 @@
+{
+  "side": "ask",
+  "qty": 3,
+  "decision_time_ns": 100,
+  "snapshots": [
+    {
+      "event_time_ns": 90,
+      "recv_time_ns": 95,
+      "bid_ticks": 400,
+      "ask_ticks": 404,
+      "ahead": [
+        3,
+        4
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "weight": 3,
+      "cancel_ahead": 0,
+      "keep_take": 4,
+      "improve_take": 3,
+      "mark_ticks": 400
+    }
+  ]
+}

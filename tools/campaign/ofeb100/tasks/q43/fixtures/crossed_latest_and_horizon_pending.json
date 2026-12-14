@@ -1,0 +1,70 @@
+{
+  "decision_time_ns": 15000000000,
+  "fills": [
+    {
+      "book": "outright",
+      "contracts": 2,
+      "event_time_ns": 10000000000,
+      "exec_id": 1,
+      "fee_cents_per_contract": 100,
+      "fill_ticks": 100,
+      "order_id": 1,
+      "recv_time_ns": 10000000000,
+      "session_id": 1,
+      "side": 1
+    },
+    {
+      "book": "outright",
+      "contracts": 1,
+      "event_time_ns": 10000000001,
+      "exec_id": 2,
+      "fee_cents_per_contract": 100,
+      "fill_ticks": 100,
+      "order_id": 1,
+      "recv_time_ns": 10000000001,
+      "session_id": 3,
+      "side": 1
+    },
+    {
+      "book": "outright",
+      "contracts": 1,
+      "event_time_ns": 10000000000,
+      "exec_id": 3,
+      "fee_cents_per_contract": 100,
+      "fill_ticks": 100,
+      "order_id": 1,
+      "recv_time_ns": 10000000000,
+      "session_id": 3,
+      "side": 1
+    }
+  ],
+  "quotes": [
+    {
+      "ask_ticks": 103,
+      "bid_ticks": 100,
+      "book": "outright",
+      "event_time_ns": 10000000000,
+      "quote_id": 1,
+      "recv_time_ns": 10000000000,
+      "session_id": 1
+    },
+    {
+      "ask_ticks": 102,
+      "bid_ticks": 100,
+      "book": "outright",
+      "event_time_ns": 15000000000,
+      "quote_id": 2,
+      "recv_time_ns": 15000000000,
+      "session_id": 1
+    },
+    {
+      "ask_ticks": 102,
+      "bid_ticks": 103,
+      "book": "outright",
+      "event_time_ns": 10000000000,
+      "quote_id": 3,
+      "recv_time_ns": 15000000000,
+      "session_id": 1
+    }
+  ]
+}

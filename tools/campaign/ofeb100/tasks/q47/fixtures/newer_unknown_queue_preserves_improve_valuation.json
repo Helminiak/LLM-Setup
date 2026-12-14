@@ -1,0 +1,33 @@
+{
+  "side": "bid",
+  "qty": 3,
+  "decision_time_ns": 100,
+  "snapshots": [
+    {
+      "event_time_ns": 95,
+      "recv_time_ns": 96,
+      "bid_ticks": -3,
+      "ask_ticks": -1,
+      "ahead": null
+    },
+    {
+      "event_time_ns": 92,
+      "recv_time_ns": 99,
+      "bid_ticks": -3,
+      "ask_ticks": -1,
+      "ahead": [
+        1,
+        2
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "weight": 2,
+      "cancel_ahead": 0,
+      "keep_take": 3,
+      "improve_take": 2,
+      "mark_ticks": 2
+    }
+  ]
+}

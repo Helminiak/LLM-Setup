@@ -1,0 +1,547 @@
+{
+  "cases": [
+    {
+      "name": "buy_partials_adverse_with_positive_net",
+      "kind": "positive",
+      "fixture": "fixtures/buy_partials_adverse_with_positive_net.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": 3750,
+            "drift_cents": -1250,
+            "gross_cents": 2500,
+            "net_cents": 2300,
+            "selection": "adverse",
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "marked"
+          },
+          {
+            "capture_cents": 1875,
+            "drift_cents": -1875,
+            "gross_cents": 0,
+            "net_cents": -300,
+            "selection": "adverse",
+            "exec_id": 2,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 3,
+            "fee_cents": 300,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": 5625,
+          "drift_cents": -3125,
+          "gross_cents": 2500,
+          "net_cents": 2000,
+          "executed_contracts": 5,
+          "marked_contracts": 5,
+          "fee_cents": 500,
+          "marked_fee_cents": 500
+        }
+      },
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "Two distinct buy executions on the same order remain separate. Both see adverse drift and aggregate net remains positive.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "calendar_short_signed_favorable",
+      "kind": "positive",
+      "fixture": "fixtures/calendar_short_signed_favorable.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": 375,
+            "drift_cents": 1500,
+            "gross_cents": 1875,
+            "net_cents": 1776,
+            "selection": "favorable",
+            "exec_id": 3,
+            "order_id": 1,
+            "side": -1,
+            "contracts": 3,
+            "fee_cents": 99,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": 375,
+          "drift_cents": 1500,
+          "gross_cents": 1875,
+          "net_cents": 1776,
+          "executed_contracts": 3,
+          "marked_contracts": 3,
+          "fee_cents": 99,
+          "marked_fee_cents": 99
+        }
+      },
+      "invariants": [
+        "partial_fill_correctness",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "Short calendar fill uses signed half-tick differences of 125 cents at negative spread prices.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "replay_and_cutoff_boundary_ns",
+      "kind": "risk",
+      "fixture": "fixtures/replay_and_cutoff_boundary_ns.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": 3750,
+            "drift_cents": -1250,
+            "gross_cents": 2500,
+            "net_cents": 2300,
+            "selection": "adverse",
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "marked"
+          },
+          {
+            "capture_cents": 1875,
+            "drift_cents": -1875,
+            "gross_cents": 0,
+            "net_cents": -300,
+            "selection": "adverse",
+            "exec_id": 2,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 3,
+            "fee_cents": 300,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": 5625,
+          "drift_cents": -3125,
+          "gross_cents": 2500,
+          "net_cents": 2000,
+          "executed_contracts": 5,
+          "marked_contracts": 5,
+          "fee_cents": 500,
+          "marked_fee_cents": 500
+        }
+      },
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "purpose": "Copies just inside and at cutoff count once. An execution received one ns outside is excluded.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "boundary": true
+    },
+    {
+      "name": "quote_age_boundary_ns",
+      "kind": "risk",
+      "fixture": "fixtures/quote_age_boundary_ns.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": 625,
+            "drift_cents": 0,
+            "gross_cents": 625,
+            "net_cents": 525,
+            "selection": "flat",
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 1,
+            "fee_cents": 100,
+            "status": "marked"
+          },
+          {
+            "capture_cents": 625,
+            "drift_cents": 0,
+            "gross_cents": 625,
+            "net_cents": 525,
+            "selection": "flat",
+            "exec_id": 2,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 1,
+            "fee_cents": 100,
+            "status": "marked"
+          },
+          {
+            "capture_cents": null,
+            "drift_cents": null,
+            "gross_cents": null,
+            "net_cents": null,
+            "selection": null,
+            "exec_id": 3,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 1,
+            "fee_cents": 100,
+            "status": "missing_horizon_quote"
+          }
+        ],
+        "totals": {
+          "capture_cents": 1250,
+          "drift_cents": 0,
+          "gross_cents": 1250,
+          "net_cents": 1050,
+          "executed_contracts": 3,
+          "marked_contracts": 2,
+          "fee_cents": 300,
+          "marked_fee_cents": 200
+        }
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "The latest horizon snapshot is one ns newer than, exactly at, and one ns beyond the age limit.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "fail"
+      },
+      "boundary": true
+    },
+    {
+      "name": "quantity_boundary_and_replay",
+      "kind": "boundary",
+      "fixture": "fixtures/quantity_boundary_and_replay.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": 1875,
+            "drift_cents": -625,
+            "gross_cents": 1250,
+            "net_cents": 1150,
+            "selection": "adverse",
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 1,
+            "fee_cents": 100,
+            "status": "marked"
+          },
+          {
+            "capture_cents": 3750,
+            "drift_cents": -1250,
+            "gross_cents": 2500,
+            "net_cents": 2300,
+            "selection": "adverse",
+            "exec_id": 2,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "marked"
+          },
+          {
+            "capture_cents": 5625,
+            "drift_cents": -1875,
+            "gross_cents": 3750,
+            "net_cents": 3450,
+            "selection": "adverse",
+            "exec_id": 3,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 3,
+            "fee_cents": 300,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": 11250,
+          "drift_cents": -3750,
+          "gross_cents": 7500,
+          "net_cents": 6900,
+          "executed_contracts": 6,
+          "marked_contracts": 6,
+          "fee_cents": 600,
+          "marked_fee_cents": 600
+        }
+      },
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "purpose": "Single-contract through three-contract executions coexist. The exact replay and same-order partials exercise identity precedence.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "pass"
+      },
+      "boundary": true
+    },
+    {
+      "name": "crossed_latest_and_horizon_pending",
+      "kind": "negative",
+      "fixture": "fixtures/crossed_latest_and_horizon_pending.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": null,
+            "drift_cents": null,
+            "gross_cents": null,
+            "net_cents": null,
+            "selection": null,
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "missing_fill_quote"
+          },
+          {
+            "capture_cents": null,
+            "drift_cents": null,
+            "gross_cents": null,
+            "net_cents": null,
+            "selection": null,
+            "exec_id": 2,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 1,
+            "fee_cents": 100,
+            "status": "pending_horizon"
+          },
+          {
+            "capture_cents": null,
+            "drift_cents": null,
+            "gross_cents": null,
+            "net_cents": null,
+            "selection": null,
+            "exec_id": 3,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 1,
+            "fee_cents": 100,
+            "status": "missing_fill_quote"
+          }
+        ],
+        "totals": {
+          "capture_cents": null,
+          "drift_cents": null,
+          "gross_cents": null,
+          "net_cents": null,
+          "executed_contracts": 4,
+          "marked_contracts": 0,
+          "fee_cents": 400,
+          "marked_fee_cents": 0
+        }
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "Crossed latest quote invalidates an older valid snapshot. Pending horizon outranks missing fill quote.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "late_replay_missing_horizon",
+      "kind": "interaction",
+      "fixture": "fixtures/late_replay_missing_horizon.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": null,
+            "drift_cents": null,
+            "gross_cents": null,
+            "net_cents": null,
+            "selection": null,
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "missing_horizon_quote"
+          },
+          {
+            "capture_cents": -1000,
+            "drift_cents": 1000,
+            "gross_cents": 0,
+            "net_cents": -200,
+            "selection": "favorable",
+            "exec_id": 2,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": -1000,
+          "drift_cents": 1000,
+          "gross_cents": 0,
+          "net_cents": -200,
+          "executed_contracts": 4,
+          "marked_contracts": 2,
+          "fee_cents": 400,
+          "marked_fee_cents": 200
+        }
+      },
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness",
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "Replayed old exposure counts once and carries its fee even when its horizon cannot be marked. A different book is marked.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "fail",
+        "m2": "fail",
+        "m3": "fail"
+      }
+    },
+    {
+      "name": "causal_quote_tie_and_foreign_session",
+      "kind": "causality",
+      "fixture": "fixtures/causal_quote_tie_and_foreign_session.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": 3750,
+            "drift_cents": 2500,
+            "gross_cents": 6250,
+            "net_cents": 6050,
+            "selection": "favorable",
+            "exec_id": 1,
+            "order_id": 1,
+            "side": 1,
+            "contracts": 2,
+            "fee_cents": 200,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": 3750,
+          "drift_cents": 2500,
+          "gross_cents": 6250,
+          "net_cents": 6050,
+          "executed_contracts": 2,
+          "marked_contracts": 2,
+          "fee_cents": 200,
+          "marked_fee_cents": 200
+        }
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "Respect event and receipt cuts, book/session isolation, and the receipt/ID snapshot tie-break.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "large_ticks_exact_cents_flat",
+      "kind": "positive",
+      "fixture": "fixtures/large_ticks_exact_cents_flat.json",
+      "expected": {
+        "rows": [
+          {
+            "capture_cents": -22517998136852480000,
+            "drift_cents": 0,
+            "gross_cents": -22517998136852480000,
+            "net_cents": -26120877838748876800,
+            "selection": "flat",
+            "exec_id": 1,
+            "order_id": 1,
+            "side": -1,
+            "contracts": 36028797018963968,
+            "fee_cents": 3602879701896396800,
+            "status": "marked"
+          }
+        ],
+        "totals": {
+          "capture_cents": -22517998136852480000,
+          "drift_cents": 0,
+          "gross_cents": -22517998136852480000,
+          "net_cents": -26120877838748876800,
+          "executed_contracts": 36028797018963968,
+          "marked_contracts": 36028797018963968,
+          "fee_cents": 3602879701896396800,
+          "marked_fee_cents": 3602879701896396800
+        }
+      },
+      "invariants": [
+        "partial_fill_correctness"
+      ],
+      "purpose": "Equal half-tick midpoints at a large origin yield flat drift and exact large integer fees and markouts.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "fail",
+        "m3": "pass"
+      }
+    },
+    {
+      "name": "empty",
+      "kind": "negative",
+      "fixture": "fixtures/empty.json",
+      "expected": {
+        "rows": [],
+        "totals": {
+          "capture_cents": null,
+          "drift_cents": null,
+          "gross_cents": null,
+          "net_cents": null,
+          "executed_contracts": 0,
+          "marked_contracts": 0,
+          "fee_cents": 0,
+          "marked_fee_cents": 0
+        }
+      },
+      "invariants": [
+        "failsafe_on_stale_or_unknown"
+      ],
+      "purpose": "Zero known contracts and fees, with null money sums over no marked fills.",
+      "expected_implementations": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1": "pass",
+        "m2": "pass",
+        "m3": "pass"
+      }
+    }
+  ]
+}

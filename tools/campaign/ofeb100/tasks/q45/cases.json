@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "burst_above_implied",
+      "scenario": "burst_above_implied",
+      "kind": "positive",
+      "payload": {"decision_time_ns": 5000000000, "max_market_age_ns": 5000000000, "min_intervals": 2, "divergence_num": 2, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 100, "implied_move_ticks": 1},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 101, "implied_move_ticks": 1},
+        {"event_time_ns": 3000000000, "recv_time_ns": 3000000000, "price_tick": 103, "implied_move_ticks": 1}
+      ]},
+      "expected": {"status": "divergence", "reason": "realised_above_implied", "realised_var_ticks2": 5, "implied_var_ticks2": 2, "intervals": 2, "used_event_times_ns": [1000000000, 2000000000, 3000000000]}
+    },
+    {
+      "name": "second_positive_boundary_exact",
+      "scenario": "second_positive_boundary_exact",
+      "kind": "positive",
+      "boundary": true,
+      "payload": {"decision_time_ns": 4000000000, "max_market_age_ns": 4000000000, "min_intervals": 2, "divergence_num": 2, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 100, "implied_move_ticks": 1},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 102, "implied_move_ticks": 1},
+        {"event_time_ns": 3000000000, "recv_time_ns": 3000000000, "price_tick": 102, "implied_move_ticks": 1}
+      ]},
+      "expected": {"status": "divergence", "reason": "realised_above_implied", "realised_var_ticks2": 4, "implied_var_ticks2": 2, "intervals": 2, "used_event_times_ns": [1000000000, 2000000000, 3000000000]}
+    },
+    {
+      "name": "within_implied",
+      "scenario": "within_implied",
+      "kind": "negative",
+      "payload": {"decision_time_ns": 4000000000, "max_market_age_ns": 4000000000, "min_intervals": 2, "divergence_num": 2, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 200, "implied_move_ticks": 2},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 201, "implied_move_ticks": 2},
+        {"event_time_ns": 3000000000, "recv_time_ns": 3000000000, "price_tick": 200, "implied_move_ticks": 2}
+      ]},
+      "expected": {"status": "aligned", "reason": "within_implied", "realised_var_ticks2": 2, "implied_var_ticks2": 8, "intervals": 2, "used_event_times_ns": [1000000000, 2000000000, 3000000000]}
+    },
+    {
+      "name": "stale_market_ignored",
+      "scenario": "stale_market_ignored",
+      "kind": "negative",
+      "payload": {"decision_time_ns": 10000000000, "max_market_age_ns": 3000000000, "min_intervals": 2, "divergence_num": 2, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 90, "implied_move_ticks": 1},
+        {"event_time_ns": 8000000000, "recv_time_ns": 8000000000, "price_tick": 100, "implied_move_ticks": 2},
+        {"event_time_ns": 9000000000, "recv_time_ns": 9000000000, "price_tick": 101, "implied_move_ticks": 2},
+        {"event_time_ns": 10000000000, "recv_time_ns": 10000000000, "price_tick": 100, "implied_move_ticks": 2}
+      ]},
+      "expected": {"status": "aligned", "reason": "within_implied", "realised_var_ticks2": 2, "implied_var_ticks2": 8, "intervals": 2, "used_event_times_ns": [8000000000, 9000000000, 10000000000]}
+    },
+    {
+      "name": "future_and_late_market_ignored",
+      "scenario": "future_and_late_market_ignored",
+      "kind": "causality",
+      "payload": {"decision_time_ns": 3000000000, "max_market_age_ns": 3000000000, "min_intervals": 1, "divergence_num": 2, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 100, "implied_move_ticks": 2},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 101, "implied_move_ticks": 2},
+        {"event_time_ns": 3000000000, "recv_time_ns": 4000000000, "price_tick": 110, "implied_move_ticks": 1},
+        {"event_time_ns": 4000000000, "recv_time_ns": 4000000000, "price_tick": 130, "implied_move_ticks": 1}
+      ]},
+      "expected": {"status": "aligned", "reason": "within_implied", "realised_var_ticks2": 1, "implied_var_ticks2": 4, "intervals": 1, "used_event_times_ns": [1000000000, 2000000000]}
+    },
+    {
+      "name": "out_of_order_exact_duplicate",
+      "scenario": "out_of_order_exact_duplicate",
+      "kind": "positive",
+      "payload": {"decision_time_ns": 4000000000, "max_market_age_ns": 4000000000, "min_intervals": 2, "divergence_num": 2, "divergence_den": 1, "observations": [
+        {"event_time_ns": 3000000000, "recv_time_ns": 3000000000, "price_tick": 102, "implied_move_ticks": 2},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 101, "implied_move_ticks": 2},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2500000000, "price_tick": 101, "implied_move_ticks": 2},
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 100, "implied_move_ticks": 2}
+      ]},
+      "expected": {"status": "aligned", "reason": "within_implied", "realised_var_ticks2": 2, "implied_var_ticks2": 8, "intervals": 2, "used_event_times_ns": [1000000000, 2000000000, 3000000000]}
+    },
+    {
+      "name": "insufficient_intervals",
+      "scenario": "insufficient_intervals",
+      "kind": "negative",
+      "payload": {"decision_time_ns": 2000000000, "max_market_age_ns": 2000000000, "min_intervals": 2, "divergence_num": 1, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 55, "implied_move_ticks": 1},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 57, "implied_move_ticks": 1}
+      ]},
+      "expected": {"status": "abstain", "reason": "insufficient_intervals", "realised_var_ticks2": 0, "implied_var_ticks2": 0, "intervals": 1, "used_event_times_ns": [1000000000, 2000000000]}
+    },
+    {
+      "name": "conflicting_duplicate_abstains",
+      "scenario": "conflicting_duplicate_abstains",
+      "kind": "negative",
+      "payload": {"decision_time_ns": 3000000000, "max_market_age_ns": 3000000000, "min_intervals": 1, "divergence_num": 1, "divergence_den": 1, "observations": [
+        {"event_time_ns": 1000000000, "recv_time_ns": 1000000000, "price_tick": 10, "implied_move_ticks": 1},
+        {"event_time_ns": 1000000000, "recv_time_ns": 1100000000, "price_tick": 11, "implied_move_ticks": 1},
+        {"event_time_ns": 2000000000, "recv_time_ns": 2000000000, "price_tick": 11, "implied_move_ticks": 1}
+      ]},
+      "expected": {"status": "abstain", "reason": "conflicting_market_observations", "realised_var_ticks2": 0, "implied_var_ticks2": 0, "intervals": 0, "used_event_times_ns": [1000000000]}
+    }
+  ]
+}

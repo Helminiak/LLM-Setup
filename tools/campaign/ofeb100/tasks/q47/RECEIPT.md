@@ -1,0 +1,44 @@
+# RECEIPT — q47
+
+Validator: tools/campaign/ofeb100/validate_assignment.py
+State: VALIDATED (reference accepted, every mutant caught, deterministic)
+Risk-critical: False
+Invariants: ['causal_snapshot', 'queue_consumption', 'paired_net_economics', 'robust_policy']
+Budgets: max_tokens 8192, grader timeout 300 s
+
+## File hashes (sha256)
+
+- `../../ofeb_child.py` 962f9302e2d300e47dd00ee8bbf8bf65279d31547de1de25b56c15a8000d7a7c
+- `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
+- `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
+- `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
+- `alt_correct.py` 34d42b6ac4fbbcdcdaf75a11dd04b71197fe1832b5124023ce526d796721b7f8
+- `cases.json` 8d4919057eb254cf767d00836fa6e5ab21d3a3d5bab6fd153df967c0c3efb3d1
+- `fixtures/all_snapshots_late.json` 46062bc8c227ab20acfa5d61d0f92775f117d7dea1a981e0488b73efe66dec44
+- `fixtures/empty_snapshot_set.json` 8b51759589fde4c73cdfd34f6d36083933814a930b939c1bb8abc7aee4461bcd
+- `fixtures/excess_cancellations_do_not_fill.json` c62deaebbb50a1af555d28fb047ab71194a721421b5ed61843420bcc1648cd23
+- `fixtures/improve_ask_over_uncertain_queue.json` 8b23803ecf9ee0758fa1c7a76561c401e1788c3e42ae1ac14ec85ff3783e0acf
+- `fixtures/interior_depth_overturns_endpoint_winner.json` 3e15388d1b6d955ec3a306109791f1a6e2a76afcb7017cd1049939613330181e
+- `fixtures/keep_on_positive_exact_tie.json` 850d04161fe9f65a6ce9080364d5e26345feb76e5dc5f8605d44f009dd5b3b08
+- `fixtures/large_weight_requires_exact_cents.json` 349ff008ba36d1a7ac7dd519c8240980e523a8e395d82de7d715e9a957936a4b
+- `fixtures/maximum_depth_inclusive_and_price_improve.json` cf7e720224259d19ad18f6c0506d3641c69508661ff7cc2e852599c1fdc2e5f2
+- `fixtures/newer_unknown_queue_preserves_improve_valuation.json` 2690cc51aca727e890cf9f95fbf830164e885e525ead1087137b4323b634052d
+- `fixtures/queue_boundary_above_depletion.json` 70a7d944c2897cdbedfa48e3bc1f85f06dac22eb83162df00ba73001ce738f68
+- `fixtures/queue_boundary_below_depletion.json` 58e1503be3758e6803e428478098fcae7bb1a7aecbd7633326dced7761888a80
+- `fixtures/queue_boundary_exact_depletion.json` d510ca34447b27ce23033123ecc1b099459bf42fb663f97b61c15c176c1627ba
+- `fixtures/queue_uncertainty_spans_keep_and_withdraw.json` 69ae89702db12b7891bacb41c098b0058d239c1f6b9fa17dce2ffb4c09919cde
+- `fixtures/receive_boundary_exact_with_reorder_and_duplicate.json` cf8bb7740fbb990a6ad15ec43a8d9f934beb68a9b6c000340886850cb77e8018
+- `fixtures/receive_boundary_inside.json` ef1cc4cf45b902bbc7f1b1b30169dee69aa9d9266e1908027cf51b18fbced64b
+- `fixtures/receive_boundary_outside_newer_source_wins.json` 247099bc5ca18d2af2d9f87fb4969cc695d589f27e1f948704d3d4fd673b0a98
+- `fixtures/robust_keep_ties_improve_at_worst_depth.json` 9f843acf28d54a08d462b167c7398b3684c85151287af1057ceb8ae2c9f04d76
+- `fixtures/unknown_queue_and_no_improve_price.json` 801e1d31cbabf85c47ad6e4d19af9a34651d05e4f799e31c5c3fc2c9e834c2ca
+- `fixtures/withdraw_when_only_adverse_paths_fill.json` 25efdba5602e255c635389d1f76dee7e56ec79a091b4f6a01af7902b83780a3d
+- `fixtures/zero_net_boundary_prefers_withdraw.json` a143cb451669e24245de86d8cfe54b9f03509ca25c785f4952f7ced6ccc3124d
+- `grader.py` 889680d6de9a8b47df0834d02ad67c430c6e2f71f386bcb11db75681cee2ac82
+- `mutants/m1_event_clock_only.py` 6413e0114f308d34e8638f5b2d7dc48d4d9cb1caf3b0a1a62d861ee693d7e030
+- `mutants/m2_cancellation_as_fill.py` 26dc3ff8a4476b7a9f8822766775a72f52221d60c99670798af03c7696629c32
+- `mutants/m3_unpaired_markout.py` f52b0a0f946f0153837f19a3a7278164c6328e558f8e5ab6098f4b30762733aa
+- `mutants/m4_endpoint_only_ranking.py` 7fa6e585af37257cd47f7c106f3e264debfeb40fc27e61c331d3c9d0205ea28d
+- `reference.py` 66b6cd79031edd1ad4f41b56928eab35bcf64f3b1109a572f04fd8eca222659f
+- `spec.md` 18c2aa084f470e0c5bc54e1cf62ae1a9b714ab8fe7580c1ae3749442bbc782c2
+- `task.json` 8d93594572218099f8748f421daa3843f6e9d127bd1a8ed4913edc543acb8326
