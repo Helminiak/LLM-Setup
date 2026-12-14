@@ -757,6 +757,23 @@
    },
    "note": "review backlog is the constraint: 39 cards await independent acceptance, Claude reviews about seven per run",
    "next_action": "apply batch-2 verdicts to their cards, dispatch batch 3, keep authoring filling the idle host"
+  },
+  {
+   "at": "2026-12-14T10:45:41-0500",
+   "scope_revision": "github comment 7667150812 (re-read at session start 10:33 and again after reconciliation)",
+   "model": "deepseek/deepseek-v4.1-flash-1214 pinned as default and delegation model; 1017 retained as rollback; the running supervisor session itself is 1017 for continuity",
+   "board": {
+    "todo": 60,
+    "blocked": 14,
+    "done": 19,
+    "review": 24
+   },
+   "accepted": 17,
+   "in_review": 21,
+   "gated_todo": 59,
+   "active": "DeepSeek 1214 authoring wave 1: q42 q44 q46 q48 (4 workers, isolated task dirs)",
+   "next_action": "import wave-1 results, validate each independently, close DS-WAVE-1 and hand the validated cards to review; keep the bridge auditing two review cards per tick; dispatch wave 2 (q50 q52 q54 q56) when wave 1 closes",
+   "note": "no production inference, no model load, no gateway restart, no GPU action; both production lanes and the observation untouched"
   }
  ],
  "scope_revision": "7667150812",
