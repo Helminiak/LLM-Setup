@@ -142,11 +142,12 @@ q77 — with q12 and q13 having gone through the full reject/rework/re-audit cyc
 in review or rework.
 
 **The one number that matters**: mechanical validation is *not* acceptance, and it never was. Every
-freshly authored batch has been rejected on first audit — 11 of 11 tasks across q83, q93-q100 — and
-the reason is never arithmetic. It is always a rule that no case can falsify. Four shapes, written up
-in `ACCEPTANCE-STANDARD.md`: a precedence pair where neither side is ever alone, missing sign/short/
-zero-crossing coverage, a per-branch check tested on one branch, and a citation that outruns its
-register row.
+authored task that has been independently audited so far has been rejected on first audit — 7 of 7
+(q83, q93, q94, q97, q98, q99, q100) — and the reason is never arithmetic. It is always a rule that
+no case can falsify. Four shapes, written up in `ACCEPTANCE-STANDARD.md`: a precedence pair where
+neither side is ever alone, missing sign/short/zero-crossing coverage, a per-branch check tested on
+one branch, and a citation that outruns its register row. The other 17 authored tasks (q80-q92, q95,
+q96) have not been audited yet, so their first-audit result is unknown rather than assumed good.
 
 **Requirement for every corrective dispatch**: the worker must write the violating implementation,
 run the grader against it, and paste `before: 0/N` and `after: k/M`. Correctives that returned a list
