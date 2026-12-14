@@ -187,3 +187,25 @@ suite as it stood at the last rejection from git, runs the mutant against it and
 then requires a case mismatch against the corrected suite. Applied to the representative five - q02,
 q03, q15, q28, q87 - every probe discriminated: the wrong implementation passed the pre-correction
 suite and failed the corrected one on a named case.
+
+### The representative five, verified by execution (17:40)
+
+`ofeb-discriminate.py` was run against five corrected assignments chosen to span the defect shapes the
+audits keep finding. Every probe passed the test the SOP actually requires: the deliberately wrong
+implementation was accepted by the suite as it stood at the last rejection, and rejected by the corrected
+suite on a named case with a `mismatch`.
+
+| task | shape | probes | result |
+|---|---|---|---|
+| q02 | reference vs spec contradiction | 6 | all discriminate |
+| q03 | a fixture that could not fail | 4 | all discriminate |
+| q15 | branch that never reached the rule | 3 | all discriminate |
+| q28 | exact-rational boundary (604/3) | 4 | all discriminate |
+| q87 | baseline-order independence | 1 | all discriminate |
+
+**Three of five was the bar; five of five cleared it**, so the method expands to the rest of the backlog.
+
+One defect in the tool surfaced here and was fixed rather than worked around: q15 edited a fixture as
+part of its correction, and the first version of the checker only pruned extra fixtures, so it validated
+the correction against its own edited content. Fixtures are now restored from git at the baseline
+revision before the before-run, which is the only version of the check that proves anything.
