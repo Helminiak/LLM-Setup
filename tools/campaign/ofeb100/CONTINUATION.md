@@ -209,3 +209,25 @@ Changed at the owner's instruction:
 Local GPUs: both lanes answer health (GPU0 :19297 behind :19097, GPU1 :18999 behind :19098) and are
 used per ROUTING-CAPABILITY.json where a capability was measured. The current correction class is
 executed-probe falsification, which no local lane has demonstrated, so it goes to the DeepSeek workers.
+
+## 14:30 ET — the review column is now evidence-backed, and six cards are parked
+
+The receipt sweep ran over every never-rejected task and produced 35 PASS receipts from the real
+validator, plus one correct refusal: q51, whose entry takes two positional arguments and cannot be
+expressed in `ofeb-grade/1`. That is the same incompatibility the card has carried all along, so the
+sweep agreeing with it is a check on the sweep.
+
+State of the review column: 68 cards, **43 admissible** on current evidence, 25 with genuine
+outstanding findings. None of the 25 is merely missing a receipt — every one has an audit finding that
+has not been closed. Seventeen of them are within the corrective limit and were dispatched to the
+DeepSeek lane in five batches (q02, q15, q18, q20, q22, q25, q26, q27, q29, q31, q32, q34, q35, q36,
+q37, q38, q40); q83 and q85 are already in flight.
+
+Six are parked rather than cycled: **q01 (15 rejections), q05 (15), q14 (9), q06 (6), q17 (4), q21
+(4)**. They are past the corrective limit and each has an unclosed finding. The SOP says escalate, not
+cycle, so they are held for substantive escalation with their escalation bases recorded; another
+routine DeepSeek pass would be the same experiment a sixteenth time.
+
+Acceptance is now gated on evidence rather than on inspection, and the two things that were silently
+wrong are fixed: unchanged artifacts are not re-reviewed, and a silent run cannot inherit the previous
+verdict.
