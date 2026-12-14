@@ -12,8 +12,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
-- `CITATIONS.json` f3a1e63a5591a40e8c3aa5dc36bd7e01798d4c1abe933a9228589ed1387cdb70
-- `PROBES.json` 47f403d981ac259d6baebaf83d61d904b8b0a83af035fa339c21a4a58ba30205
+- `CITATIONS.json` 074c7b273d83b6e9b40386050a15d9307cf68615f2337df97bcb6b82dafd6da2
+- `PROBES.json` 2b4af0e832c7600f0c33fa69059ce28ce60c9eafd1d4d6567087141b18900635
 - `PROBES.md` f3b743aebde8d617f279e10ab5d1e1e359e4929761157f009c1e0dba95767704
 - `alt_correct.py` 22830a880a24c8e829535e4b8096507ef5ec1e2dfedd422cd3e6d60da89358bc
 - `cases.json` 372d552ed4d9c3ebaa5c4b81b9f292d12499916d6f0b7f3ad1911e772c6d8773
