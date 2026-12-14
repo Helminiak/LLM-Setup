@@ -798,6 +798,46 @@
    ],
    "next_action": "close wave 3 when its validator runs pass, dispatch wave 4 (q66 q68 q70 q72), continue rework (q20 q24 q41 q06 q13 q15 q02 q04 q27 q28 q33 q34 q21) and keep the two acceptance lanes fed",
    "untouched": "both production lanes and the observation, guards, model files, gateway, GPU leases, all HOLDs; no model loaded or evicted"
+  },
+  {
+   "at": "2026-12-14T11:04:15-0500",
+   "scope_revision": "7667150812",
+   "board": {
+    "blocked": 13,
+    "done": 22,
+    "review": 46,
+    "todo": 37
+   },
+   "accepted_q": 18,
+   "accepted_list": [
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q16",
+    "q23",
+    "q43",
+    "q45",
+    "q47",
+    "q53",
+    "q57",
+    "q59",
+    "q61",
+    "q63",
+    "q75",
+    "q77"
+   ],
+   "active": "authoring batch 6 (q80 q81 q82 q84); rework q66 q68 q70 q72; acceptance lanes both live",
+   "first_loop_closure": "q12: independent audit DEFECTIVE (10:45) -> 1214 rework (4 unexercised rules) -> delta audit SOUND (11:00) -> accepted. First task through the full author/audit/rework/re-audit cycle this session.",
+   "systemic_findings": [
+    "four 1214-authored tasks (q66 q68 q70 q72) all failed their independent audit on CASE GAPS, not arithmetic: no short/zero-crossing case, precedence pairs swappable, invalid conditions unexercised, replay conflicts differing only in qty/price untested.",
+    "all four credited E03 with integer-cent accounting it does not have (label_outcomes.py uses float TICK=0.25/SLIP=0.5/COST=1.0). Closed at source in EVIDENCE-REGISTER (f7d4c5f) together with the invented-Qnn-row pattern (table has Q01-Q20 only).",
+    "authoring prompts now carry a six-point coverage discipline distilled from those audits: falsify every rule, cover sign/zero, one case per invalid condition and return invalid rather than raise, no fixture reuse, correct provenance, both sides of every threshold."
+   ],
+   "next_action": "close batch 6, keep the rework queue (q41 q06 q13 q15 q02 q04 q27 q28 q33 q34 q21) flowing two at a time, dispatch batch 7 (q85 q86 q87 q88), and let the acceptance lanes drain the 44-card review backlog",
+   "untouched": "both production lanes and the observation, guards, model files, gateway, GPU leases, all HOLDs"
   }
  ],
  "scope_revision": "7667150812",
