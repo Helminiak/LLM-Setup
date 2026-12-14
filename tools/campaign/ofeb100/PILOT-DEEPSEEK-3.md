@@ -37,5 +37,16 @@ author. Its 7/7 on the frozen subset is unaffected: it authored none of q07–q2
 
 ## Acceptance
 
-Committed as `91b8a45`. Independent review of that exact revision is the remaining gate; expansion beyond three
-assignments is conditional on it.
+## Acceptance
+
+Independent review of `91b8a45` **rejected q45 and q47**: both graders passed `imports=[]` while their prompts promised
+stdlib modules, so a model following the prompt would have been scored as a dependency failure. The oracle was intact;
+the tasks were unfair. Fixed in `ea82aed` and re-reviewed.
+
+Delta review verdict at `ea82aed`: **ACCEPT q43, ACCEPT q45, ACCEPT q47 — set ACCEPT.**
+
+Prevention: `tools/campaign/ofeb100/preacceptance_imports.py` compares every prompt's declared module list with its
+grader's imports before a task can reach a reviewer.
+
+The pilot criterion is met: 3/3 mechanical and 3/3 independent acceptance, at a cost of one batched acceptance review and
+one delta review — no frontier authoring.
