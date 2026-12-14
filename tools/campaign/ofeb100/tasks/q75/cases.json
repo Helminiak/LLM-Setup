@@ -429,6 +429,27 @@
     "avg_price_cents": 450060,
     "slippage_cents": 300
    }
+  },
+  {
+   "name": "stop_limit_sell_accumulates_across_two_prints",
+   "kind": "positive",
+   "rule": "[OWNER] Sell stop-limit trigger 4500.00, limit 4497.50, 5 contracts. Print 1 at 4500.25 does not trigger; print 2 at 4499.00 triggers the order 4 ticks through its trigger and fills only the 2 it offers. Print 3 at 4496.75 is below the limit, the unprotected side of a sell limit, and must be skipped rather than filled. Print 4 at 4498.00 is inside the limit and fills the remaining 3, so the sell side also accumulates across prints: stopping after the first fill leaves a partial of 2 instead of a fill of 5.",
+   "fixture": "fixtures/stop_limit_sell_accumulates_across_two_prints.json",
+   "invariants": [
+    "partial_fill_correctness",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "fill",
+    "reason": "filled",
+    "trigger_seq": 2,
+    "trigger_price_cents": 449900,
+    "trigger_gap_ticks": 4,
+    "filled_qty": 5,
+    "notional_cents": 2249200,
+    "avg_price_cents": 449840,
+    "slippage_cents": 800
+   }
   }
  ]
 }
