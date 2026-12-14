@@ -6,7 +6,6 @@
       "name": "long_promotion_retains_open_risk",
       "kind": "positive",
       "rule": "[OWNER] At the inclusive six-tick trigger, move the stop to entry and contract the target. Two ticks of stress and 300 cents per contract still cost 5600 cents for two contracts.",
-      "input": "fixtures/long_promotion_retains_open_risk.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -35,13 +34,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/long_promotion_retains_open_risk.json"
     },
     {
       "name": "break_even_shortcut_exceeds_budget",
       "kind": "risk",
       "rule": "[OWNER] A 5000-cent budget requires the stop one tick beyond entry. The entry stop costs 5600 cents under stress.",
-      "input": "fixtures/break_even_shortcut_exceeds_budget.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -73,13 +72,13 @@
       },
       "invariants": [
         "no_risk_budget_violation"
-      ]
+      ],
+      "fixture": "fixtures/break_even_shortcut_exceeds_budget.json"
     },
     {
       "name": "short_uses_ask_and_mirrors_prices",
       "kind": "positive",
       "rule": "[OWNER] A short marks at ask, trails to offset +4 and shrinks its target to offset +12. Realized and unrealized costs apply to their own inventory.",
-      "input": "fixtures/short_uses_ask_and_mirrors_prices.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -108,13 +107,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/short_uses_ask_and_mirrors_prices.json"
     },
     {
       "name": "partial_fill_leaves_oversized_stop",
       "kind": "risk",
       "rule": "[OWNER] The account and target report two remaining contracts after a partial fill. A three-contract stop blocks all amendments.",
-      "input": "fixtures/partial_fill_leaves_oversized_stop.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -146,13 +145,13 @@
       },
       "invariants": [
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/partial_fill_leaves_oversized_stop.json"
     },
     {
       "name": "wrong_exit_side_precedes_touch",
       "kind": "risk",
       "rule": "[OWNER] A protective buy against a long position fails reconciliation before the target touch is considered.",
-      "input": "fixtures/wrong_exit_side_precedes_touch.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -184,13 +183,13 @@
       },
       "invariants": [
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/wrong_exit_side_precedes_touch.json"
     },
     {
       "name": "target_touch_is_not_execution",
       "kind": "negative",
       "rule": "[OWNER] A target touch inhibits amendments without changing acknowledged quantity, realized money, or active stop risk.",
-      "input": "fixtures/target_touch_is_not_execution.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -219,13 +218,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/target_touch_is_not_execution.json"
     },
     {
       "name": "stop_touch_precedes_unreachable_budget",
       "kind": "boundary",
       "rule": "[OWNER] At the exact active stop, touch takes precedence over an infeasible budget. The local mark is not a fill.",
-      "input": "fixtures/stop_touch_precedes_unreachable_budget.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -254,13 +253,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/stop_touch_precedes_unreachable_budget.json"
     },
     {
       "name": "risk_budget_requires_invalid_stop",
       "kind": "risk",
       "rule": "[OWNER] The required offset is +2 at a mark of +1. The existing stop remains, with 20600 cents of scenario risk.",
-      "input": "fixtures/risk_budget_requires_invalid_stop.json",
       "expected": {
         "action": "block",
         "reason": "risk_budget",
@@ -292,13 +291,13 @@
       },
       "invariants": [
         "no_risk_budget_violation"
-      ]
+      ],
+      "fixture": "fixtures/risk_budget_requires_invalid_stop.json"
     },
     {
       "name": "sub_fee_budget_needs_signed_floor",
       "kind": "boundary",
       "rule": "[OWNER] A per-contract budget of 299 cents is one cent below costs. Floor division requires an offset of +3.",
-      "input": "fixtures/sub_fee_budget_needs_signed_floor.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -327,13 +326,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/sub_fee_budget_needs_signed_floor.json"
     },
     {
       "name": "fee_only_budget_at_exact_cap",
       "kind": "boundary",
       "rule": "[OWNER] Three 300-cent fee reservations fit exactly at offset +2.",
-      "input": "fixtures/fee_only_budget_at_exact_cap.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -362,13 +361,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/fee_only_budget_at_exact_cap.json"
     },
     {
       "name": "unchanged_protects_existing_tighter_stop",
       "kind": "positive",
       "rule": "[OWNER] The trailing rule would loosen the stop. Keep the active pair and report its 3100-cent risk.",
-      "input": "fixtures/unchanged_protects_existing_tighter_stop.json",
       "expected": {
         "action": "hold",
         "reason": "unchanged",
@@ -397,13 +396,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/unchanged_protects_existing_tighter_stop.json"
     },
     {
       "name": "only_target_needs_amendment",
       "kind": "positive",
       "rule": "[OWNER] Preserve the tighter active stop and propose the contracted target with the reconciled quantity.",
-      "input": "fixtures/only_target_needs_amendment.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -432,13 +431,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/only_target_needs_amendment.json"
     },
     {
       "name": "flat_with_acknowledged_empty_orders",
       "kind": "positive",
       "rule": "[OWNER] Confirmed flat has zero open P&L and remaining risk, with realized amounts preserved.",
-      "input": "fixtures/flat_with_acknowledged_empty_orders.json",
       "expected": {
         "action": "hold",
         "reason": "flat",
@@ -467,13 +466,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/flat_with_acknowledged_empty_orders.json"
     },
     {
       "name": "flat_with_live_exit_blocks",
       "kind": "negative",
       "rule": "[OWNER] A purported exit remains after the position is flat. Mismatch takes precedence over the flat hold.",
-      "input": "fixtures/flat_with_live_exit_blocks.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -502,13 +501,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/flat_with_live_exit_blocks.json"
     },
     {
       "name": "late_reconciliation_cannot_repair_gap",
       "kind": "risk",
       "rule": "[OWNER] The protective update arrives before the position update. The missing position sequence cannot be used after the cutoff.",
-      "input": "fixtures/late_reconciliation_cannot_repair_gap.json",
       "expected": {
         "action": "block",
         "reason": "sequence_gap",
@@ -540,13 +539,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/late_reconciliation_cannot_repair_gap.json"
     },
     {
       "name": "retransmission_at_cutoff_restores_pair",
       "kind": "positive",
       "rule": "[OWNER] A retransmission at the cutoff restores consecutive replay with an acknowledged two-contract pair.",
-      "input": "fixtures/retransmission_at_cutoff_restores_pair.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -575,13 +574,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/retransmission_at_cutoff_restores_pair.json"
     },
     {
       "name": "late_covering_snapshot_cannot_repair_gap",
       "kind": "causality",
       "rule": "[OWNER] A covering snapshot with a source time before the decision and a receive time one ns after it cannot heal the gap.",
-      "input": "fixtures/late_covering_snapshot_cannot_repair_gap.json",
       "expected": {
         "action": "block",
         "reason": "sequence_gap",
@@ -610,13 +609,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/late_covering_snapshot_cannot_repair_gap.json"
     },
     {
       "name": "recovery_snapshot_restores_at_age_limit",
       "kind": "positive",
       "rule": "[OWNER] An eligible covering snapshot heals a missed sequence. An observation of age exactly 50 ns is usable.",
-      "input": "fixtures/recovery_snapshot_restores_at_age_limit.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -645,13 +644,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/recovery_snapshot_restores_at_age_limit.json"
     },
     {
       "name": "snapshot_does_not_refresh_stale_quote",
       "kind": "risk",
       "rule": "[OWNER] A covering snapshot recovers sequence but retains an observation of age 51 ns.",
-      "input": "fixtures/snapshot_does_not_refresh_stale_quote.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -683,13 +682,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/snapshot_does_not_refresh_stale_quote.json"
     },
     {
       "name": "missing_protection_precedes_stale_quote",
       "kind": "negative",
       "rule": "[OWNER] A null replacement makes protection unknown and wins over an independently stale quote.",
-      "input": "fixtures/missing_protection_precedes_stale_quote.json",
       "expected": {
         "action": "block",
         "reason": "missing_state",
@@ -718,13 +717,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/missing_protection_precedes_stale_quote.json"
     },
     {
       "name": "future_source_cannot_make_it_a_stop_touch",
       "kind": "causality",
       "rule": "[OWNER] A quote source time one ns in the future cannot trigger a stop-touch decision even if received at the cutoff.",
-      "input": "fixtures/future_source_cannot_make_it_a_stop_touch.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -753,13 +752,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/future_source_cannot_make_it_a_stop_touch.json"
     },
     {
       "name": "exclusive_close_inhibits_amendment",
       "kind": "boundary",
       "rule": "[OWNER] The exact close is outside the eligible interval and takes precedence over missing or stale state.",
-      "input": "fixtures/exclusive_close_inhibits_amendment.json",
       "expected": {
         "action": "block",
         "reason": "session_closed",
@@ -788,13 +787,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/exclusive_close_inhibits_amendment.json"
     },
     {
       "name": "shifted_session_requires_current_snapshot",
       "kind": "boundary",
       "rule": "[OWNER] Friday opened at 14:30 UTC and Monday opens at 13:30 UTC. The old order state cannot authorize amendments in the new session.",
-      "input": "fixtures/shifted_session_requires_current_snapshot.json",
       "expected": {
         "action": "block",
         "reason": "missing_snapshot",
@@ -823,13 +822,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/shifted_session_requires_current_snapshot.json"
     },
     {
       "name": "shifted_session_current_snapshot_enables_amendment",
       "kind": "positive",
       "rule": "[OWNER] The new session snapshot at the open authorizes a decision even though the previous session had a higher sequence.",
-      "input": "fixtures/shifted_session_current_snapshot_enables_amendment.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -858,13 +857,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/shifted_session_current_snapshot_enables_amendment.json"
     },
     {
       "name": "adjacent_large_ticks_in_short_mark",
       "kind": "boundary",
       "rule": "[OWNER] A one-tick gain and adjacent stop levels are distinct beyond binary64 integer precision.",
-      "input": "fixtures/adjacent_large_ticks_in_short_mark.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -893,13 +892,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/adjacent_large_ticks_in_short_mark.json"
     },
     {
       "name": "partial_fill_leaves_oversized_target",
       "kind": "risk",
       "rule": "[OWNER] After a partial fill the position and stop are two contracts. The acknowledged target still has five contracts and blocks any amendment.",
-      "input": "fixtures/partial_fill_leaves_oversized_target.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -931,13 +930,13 @@
       },
       "invariants": [
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/partial_fill_leaves_oversized_target.json"
     },
     {
       "name": "stale_position_with_fresh_market",
       "kind": "risk",
       "rule": "[OWNER] The position alone is 1000 ns old against a 50 ns maximum. The other groups are fresh.",
-      "input": "fixtures/stale_position_with_fresh_market.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -969,13 +968,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/stale_position_with_fresh_market.json"
     },
     {
       "name": "stale_protection_with_fresh_market",
       "kind": "risk",
       "rule": "[OWNER] The protection alone is 1000 ns old against a 50 ns maximum. The other groups are fresh.",
-      "input": "fixtures/stale_protection_with_fresh_market.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -1007,13 +1006,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/stale_protection_with_fresh_market.json"
     },
     {
       "name": "flat_with_live_target_only",
       "kind": "risk",
       "rule": "[OWNER] The position is flat and the stop is empty. The acknowledged sell target still has five contracts.",
-      "input": "fixtures/flat_with_live_target_only.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -1045,13 +1044,13 @@
       },
       "invariants": [
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/flat_with_live_target_only.json"
     },
     {
       "name": "open_position_with_null_stop",
       "kind": "risk",
       "rule": "[OWNER] Both protective quantities and the exit side reconcile, but the open position has a null stop level.",
-      "input": "fixtures/open_position_with_null_stop.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -1083,13 +1082,13 @@
       },
       "invariants": [
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/open_position_with_null_stop.json"
     },
     {
       "name": "open_position_with_null_target",
       "kind": "risk",
       "rule": "[OWNER] Both protective quantities and the exit side reconcile, but the open position has a null target level.",
-      "input": "fixtures/open_position_with_null_target.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -1121,13 +1120,13 @@
       },
       "invariants": [
         "position_reconciliation"
-      ]
+      ],
+      "fixture": "fixtures/open_position_with_null_target.json"
     },
     {
       "name": "mark_crosses_active_stop",
       "kind": "negative",
       "rule": "[OWNER] The long bid at 95 has gone one tick beyond the active stop. The pair stays acknowledged and the active stop still sets the reported risk.",
-      "input": "fixtures/mark_crosses_active_stop.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -1156,13 +1155,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/mark_crosses_active_stop.json"
     },
     {
       "name": "mark_crosses_active_target",
       "kind": "negative",
       "rule": "[OWNER] The long bid at 122 has gone one tick beyond the active target. The pair stays acknowledged and the active stop still sets the reported risk.",
-      "input": "fixtures/mark_crosses_active_target.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -1191,13 +1190,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/mark_crosses_active_target.json"
     },
     {
       "name": "budget_one_cent_below_two_contracts_at_entry",
       "kind": "risk",
       "rule": "[OWNER] An entry stop costs 5600 cents for two contracts. A 5599-cent budget requires one more tick of tightening, leaving 3100 cents of risk.",
-      "input": "fixtures/budget_one_cent_below_two_contracts_at_entry.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1229,13 +1228,13 @@
       },
       "invariants": [
         "no_risk_budget_violation"
-      ]
+      ],
+      "fixture": "fixtures/budget_one_cent_below_two_contracts_at_entry.json"
     },
     {
       "name": "quote_age_boundary_one_ns_inside",
       "kind": "boundary",
       "rule": "[OWNER] Only the quote is 49 ns old against a 50 ns limit.",
-      "input": "fixtures/quote_age_boundary_one_ns_inside.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1267,13 +1266,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/quote_age_boundary_one_ns_inside.json"
     },
     {
       "name": "quote_age_boundary_exact_limit",
       "kind": "boundary",
       "rule": "[OWNER] Only the quote is 50 ns old against a 50 ns limit.",
-      "input": "fixtures/quote_age_boundary_exact_limit.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1305,13 +1304,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/quote_age_boundary_exact_limit.json"
     },
     {
       "name": "quote_age_boundary_one_ns_outside",
       "kind": "boundary",
       "rule": "[OWNER] Only the quote is 51 ns old against a 50 ns limit.",
-      "input": "fixtures/quote_age_boundary_one_ns_outside.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -1343,13 +1342,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/quote_age_boundary_one_ns_outside.json"
     },
     {
       "name": "stale_quote_precedes_protection_mismatch",
       "kind": "interaction",
       "rule": "[OWNER] The stale quote gate blocks before inspecting the mismatched pair.",
-      "input": "fixtures/stale_quote_precedes_protection_mismatch.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -1382,13 +1381,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/stale_quote_precedes_protection_mismatch.json"
     },
     {
       "name": "closest_valid_stop_budget_boundary_5599_cents",
       "kind": "boundary",
       "rule": "[OWNER] The closest lawful stop leaves 5600 cents of stress risk against 5599 cents. A block reports the active risk of 15600 cents.",
-      "input": "fixtures/closest_valid_stop_budget_boundary_5599_cents.json",
       "expected": {
         "action": "block",
         "reason": "risk_budget",
@@ -1420,13 +1419,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/closest_valid_stop_budget_boundary_5599_cents.json"
     },
     {
       "name": "closest_valid_stop_budget_boundary_5600_cents",
       "kind": "boundary",
       "rule": "[OWNER] The closest lawful stop leaves 5600 cents of stress risk against 5600 cents. A block reports the active risk of 15600 cents.",
-      "input": "fixtures/closest_valid_stop_budget_boundary_5600_cents.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1458,13 +1457,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/closest_valid_stop_budget_boundary_5600_cents.json"
     },
     {
       "name": "closest_valid_stop_budget_boundary_5601_cents",
       "kind": "boundary",
       "rule": "[OWNER] The closest lawful stop leaves 5600 cents of stress risk against 5601 cents. A block reports the active risk of 15600 cents.",
-      "input": "fixtures/closest_valid_stop_budget_boundary_5601_cents.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1496,13 +1495,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/closest_valid_stop_budget_boundary_5601_cents.json"
     },
     {
       "name": "protection_mismatch_precedes_unreachable_budget",
       "kind": "interaction",
       "rule": "[OWNER] Pair reconciliation blocks before evaluating an otherwise unreachable budget.",
-      "input": "fixtures/protection_mismatch_precedes_unreachable_budget.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -1535,13 +1534,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/protection_mismatch_precedes_unreachable_budget.json"
     },
     {
       "name": "partial_fill_stop_leaves_boundary_1_contracts",
       "kind": "boundary",
       "rule": "[OWNER] After the position falls from three contracts to two, the stop has 1 leaves. The target always has two.",
-      "input": "fixtures/partial_fill_stop_leaves_boundary_1_contracts.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -1573,13 +1572,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/partial_fill_stop_leaves_boundary_1_contracts.json"
     },
     {
       "name": "partial_fill_stop_leaves_boundary_2_contracts",
       "kind": "boundary",
       "rule": "[OWNER] After the position falls from three contracts to two, the stop has 2 leaves. The target always has two.",
-      "input": "fixtures/partial_fill_stop_leaves_boundary_2_contracts.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1611,13 +1610,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/partial_fill_stop_leaves_boundary_2_contracts.json"
     },
     {
       "name": "promotion_boundary_5_favorable_ticks",
       "kind": "boundary",
       "rule": "[OWNER] At M=5, the volatility stop remains below entry and the budget is loose. The promotion floor is inclusive at six favorable ticks.",
-      "input": "fixtures/promotion_boundary_5_favorable_ticks.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1647,13 +1646,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/promotion_boundary_5_favorable_ticks.json"
     },
     {
       "name": "promotion_boundary_6_favorable_ticks",
       "kind": "boundary",
       "rule": "[OWNER] At M=6, the volatility stop remains below entry and the budget is loose. The promotion floor is inclusive at six favorable ticks.",
-      "input": "fixtures/promotion_boundary_6_favorable_ticks.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1683,13 +1682,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/promotion_boundary_6_favorable_ticks.json"
     },
     {
       "name": "promotion_boundary_7_favorable_ticks",
       "kind": "boundary",
       "rule": "[OWNER] At M=7, the volatility stop remains below entry and the budget is loose. The promotion floor is inclusive at six favorable ticks.",
-      "input": "fixtures/promotion_boundary_7_favorable_ticks.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1719,13 +1718,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/promotion_boundary_7_favorable_ticks.json"
     },
     {
       "name": "snapshot_session_open_boundary_899_ns",
       "kind": "causality",
       "rule": "[OWNER] The snapshot uses the selected session ID with source time 899 ns, against the 900 ns inclusive opening boundary.",
-      "input": "fixtures/snapshot_session_open_boundary_899_ns.json",
       "expected": {
         "action": "block",
         "reason": "missing_snapshot",
@@ -1757,13 +1756,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_session_open_boundary_899_ns.json"
     },
     {
       "name": "snapshot_session_open_boundary_900_ns",
       "kind": "causality",
       "rule": "[OWNER] The snapshot uses the selected session ID with source time 900 ns, against the 900 ns inclusive opening boundary.",
-      "input": "fixtures/snapshot_session_open_boundary_900_ns.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1795,13 +1794,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_session_open_boundary_900_ns.json"
     },
     {
       "name": "snapshot_session_open_boundary_901_ns",
       "kind": "causality",
       "rule": "[OWNER] The snapshot uses the selected session ID with source time 901 ns, against the 900 ns inclusive opening boundary.",
-      "input": "fixtures/snapshot_session_open_boundary_901_ns.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -1833,13 +1832,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_session_open_boundary_901_ns.json"
     },
     {
       "name": "interior_gap_after_consecutive_market_delta",
       "kind": "causality",
       "rule": "[OWNER] Sequence 51 follows the snapshot, but 52 is missing before 53. The first consecutive delta does not validate the rest of the suffix.",
-      "input": "fixtures/interior_gap_after_consecutive_market_delta.json",
       "expected": {
         "action": "block",
         "reason": "sequence_gap",
@@ -1871,13 +1870,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/interior_gap_after_consecutive_market_delta.json"
     },
     {
       "name": "old_source_position_delta_remains_in_replay",
       "kind": "risk",
       "rule": "[OWNER] The eligible trailing delta supplies the position view. Its observation age blocks amendment, while dropping the delta would amend from the previous two-contract view.",
-      "input": "fixtures/old_source_position_delta_remains_in_replay.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -1909,13 +1908,13 @@
         "m10": "pass",
         "m11": "fail",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/old_source_position_delta_remains_in_replay.json"
     },
     {
       "name": "protection_age_boundary_one_ns_outside",
       "kind": "risk",
       "rule": "[OWNER] Only protection is stale, at 51 ns against a 50 ns limit.",
-      "input": "fixtures/protection_age_boundary_one_ns_outside.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -1947,13 +1946,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/protection_age_boundary_one_ns_outside.json"
     },
     {
       "name": "stale_position_precedes_confirmed_flat",
       "kind": "risk",
       "rule": "[OWNER] An otherwise reconciled flat book still requires a fresh position observation.",
-      "input": "fixtures/stale_position_precedes_confirmed_flat.json",
       "expected": {
         "action": "block",
         "reason": "stale_state",
@@ -1985,13 +1984,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/stale_position_precedes_confirmed_flat.json"
     },
     {
       "name": "snapshot_null_position_with_empty_protection",
       "kind": "risk",
       "rule": "[OWNER] Acknowledged empty protection does not establish flatness when the snapshot's position group is null.",
-      "input": "fixtures/snapshot_null_position_with_empty_protection.json",
       "expected": {
         "action": "block",
         "reason": "missing_state",
@@ -2023,13 +2022,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_null_position_with_empty_protection.json"
     },
     {
       "name": "snapshot_null_market_with_open_short",
       "kind": "risk",
       "rule": "[OWNER] A fresh short position and protection do not supply the missing quote or monetary amounts.",
-      "input": "fixtures/snapshot_null_market_with_open_short.json",
       "expected": {
         "action": "block",
         "reason": "missing_state",
@@ -2061,13 +2060,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_null_market_with_open_short.json"
     },
     {
       "name": "replay_replaces_short_market_with_null",
       "kind": "causality",
       "rule": "[OWNER] The contiguous delta replaces the previously usable market group with null.",
-      "input": "fixtures/replay_replaces_short_market_with_null.json",
       "expected": {
         "action": "block",
         "reason": "missing_state",
@@ -2099,13 +2098,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/replay_replaces_short_market_with_null.json"
     },
     {
       "name": "replay_replaces_short_position_with_null",
       "kind": "causality",
       "rule": "[OWNER] The contiguous delta replaces the previously usable position group with null.",
-      "input": "fixtures/replay_replaces_short_position_with_null.json",
       "expected": {
         "action": "block",
         "reason": "missing_state",
@@ -2137,13 +2136,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/replay_replaces_short_position_with_null.json"
     },
     {
       "name": "short_one_contract_with_zero_stop_leaves",
       "kind": "risk",
       "rule": "[OWNER] A one-contract short requires one stop contract. The target covers one and the stop covers zero.",
-      "input": "fixtures/short_one_contract_with_zero_stop_leaves.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2175,13 +2174,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_one_contract_with_zero_stop_leaves.json"
     },
     {
       "name": "short_open_position_with_zero_exit_side",
       "kind": "risk",
       "rule": "[OWNER] Two open shorts require a buy exit even when both legs have the correct quantity.",
-      "input": "fixtures/short_open_position_with_zero_exit_side.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2213,13 +2212,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_open_position_with_zero_exit_side.json"
     },
     {
       "name": "protective_legs_cannot_offset_quantity_errors",
       "kind": "risk",
       "rule": "[OWNER] One stop and three target contracts sum to twice the position of two. Each leg must independently cover two.",
-      "input": "fixtures/protective_legs_cannot_offset_quantity_errors.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2251,13 +2250,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/protective_legs_cannot_offset_quantity_errors.json"
     },
     {
       "name": "short_three_contracts_with_one_target_contract_missing",
       "kind": "risk",
       "rule": "[OWNER] The target leaves two contracts against a reconciled three-contract stop and three-contract short.",
-      "input": "fixtures/short_three_contracts_with_one_target_contract_missing.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2289,13 +2288,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_three_contracts_with_one_target_contract_missing.json"
     },
     {
       "name": "snapshot_watermark_supersedes_same_sequence_protection_delta",
       "kind": "causality",
       "rule": "[OWNER] The snapshot through sequence 50 supersedes sequence 50's earlier apparently reconciled protection.",
-      "input": "fixtures/snapshot_watermark_supersedes_same_sequence_protection_delta.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2327,13 +2326,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_watermark_supersedes_same_sequence_protection_delta.json"
     },
     {
       "name": "flat_with_exit_side_only",
       "kind": "risk",
       "rule": "[OWNER] A buy exit side prevents flat confirmation even with zero leaves and two null levels.",
-      "input": "fixtures/flat_with_exit_side_only.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2365,13 +2364,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/flat_with_exit_side_only.json"
     },
     {
       "name": "flat_with_only_stop_level_present",
       "kind": "risk",
       "rule": "[OWNER] A live stop level prevents flat confirmation although both quantities and the exit side are zero.",
-      "input": "fixtures/flat_with_only_stop_level_present.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2403,13 +2402,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/flat_with_only_stop_level_present.json"
     },
     {
       "name": "flat_with_only_target_level_present",
       "kind": "risk",
       "rule": "[OWNER] A live target level prevents flat confirmation although both quantities and the exit side are zero.",
-      "input": "fixtures/flat_with_only_target_level_present.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -2441,13 +2440,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/flat_with_only_target_level_present.json"
     },
     {
       "name": "short_zero_budget_with_untouched_protection",
       "kind": "risk",
       "rule": "[OWNER] At a seven-tick adverse mark the short pair is untouched. A zero budget requires an invalid stop beyond the mark.",
-      "input": "fixtures/short_zero_budget_with_untouched_protection.json",
       "expected": {
         "action": "block",
         "reason": "risk_budget",
@@ -2479,13 +2478,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_zero_budget_with_untouched_protection.json"
     },
     {
       "name": "short_stop_touch_precedes_unreachable_budget",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
-      "input": "fixtures/short_stop_touch_precedes_unreachable_budget.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -2517,13 +2516,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_stop_touch_precedes_unreachable_budget.json"
     },
     {
       "name": "short_stop_cross_blocks_amendment",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
-      "input": "fixtures/short_stop_cross_blocks_amendment.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -2555,13 +2554,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_stop_cross_blocks_amendment.json"
     },
     {
       "name": "short_target_touch_is_not_execution",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
-      "input": "fixtures/short_target_touch_is_not_execution.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -2593,13 +2592,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_target_touch_is_not_execution.json"
     },
     {
       "name": "short_target_cross_blocks_amendment",
       "kind": "risk",
       "rule": "[OWNER] The short's ask reaches or passes the named exit. The acknowledged position and active-stop risk still apply.",
-      "input": "fixtures/short_target_cross_blocks_amendment.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -2631,13 +2630,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_target_cross_blocks_amendment.json"
     },
     {
       "name": "short_adverse_move_keeps_both_active_levels",
       "kind": "risk",
       "rule": "[OWNER] The short's adverse move would trail to a higher stop and lower target. Both active levels are tighter.",
-      "input": "fixtures/short_adverse_move_keeps_both_active_levels.json",
       "expected": {
         "action": "hold",
         "reason": "unchanged",
@@ -2669,13 +2668,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_adverse_move_keeps_both_active_levels.json"
     },
     {
       "name": "short_promotion_boundary_5_favorable_ticks",
       "kind": "risk",
       "rule": "[OWNER] A short 5 ticks favorable uses the entry stop floor starting at six ticks.",
-      "input": "fixtures/short_promotion_boundary_5_favorable_ticks.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -2707,13 +2706,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_promotion_boundary_5_favorable_ticks.json"
     },
     {
       "name": "short_promotion_boundary_6_favorable_ticks",
       "kind": "risk",
       "rule": "[OWNER] A short 6 ticks favorable uses the entry stop floor starting at six ticks.",
-      "input": "fixtures/short_promotion_boundary_6_favorable_ticks.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -2745,13 +2744,13 @@
         "m9": "pass",
         "m10": "fail",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_promotion_boundary_6_favorable_ticks.json"
     },
     {
       "name": "short_promotion_boundary_7_favorable_ticks",
       "kind": "risk",
       "rule": "[OWNER] A short 7 ticks favorable uses the entry stop floor starting at six ticks.",
-      "input": "fixtures/short_promotion_boundary_7_favorable_ticks.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -2783,13 +2782,13 @@
         "m9": "pass",
         "m10": "fail",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_promotion_boundary_7_favorable_ticks.json"
     },
     {
       "name": "short_closest_valid_stop_budget_boundary_5599_cents",
       "kind": "risk",
       "rule": "[OWNER] The closest usable short stop is one tick above the ask and costs 5,600 cents of stress risk.",
-      "input": "fixtures/short_closest_valid_stop_budget_boundary_5599_cents.json",
       "expected": {
         "action": "block",
         "reason": "risk_budget",
@@ -2821,13 +2820,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_closest_valid_stop_budget_boundary_5599_cents.json"
     },
     {
       "name": "short_closest_valid_stop_budget_boundary_5600_cents",
       "kind": "risk",
       "rule": "[OWNER] The closest usable short stop is one tick above the ask and costs 5,600 cents of stress risk.",
-      "input": "fixtures/short_closest_valid_stop_budget_boundary_5600_cents.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -2859,13 +2858,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_closest_valid_stop_budget_boundary_5600_cents.json"
     },
     {
       "name": "short_closest_valid_stop_budget_boundary_5601_cents",
       "kind": "risk",
       "rule": "[OWNER] The closest usable short stop is one tick above the ask and costs 5,600 cents of stress risk.",
-      "input": "fixtures/short_closest_valid_stop_budget_boundary_5601_cents.json",
       "expected": {
         "action": "amend_pair",
         "reason": "adjusted",
@@ -2897,13 +2896,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_closest_valid_stop_budget_boundary_5601_cents.json"
     },
     {
       "name": "one_contract_budget_boundary_below_closest_valid_stop",
       "kind": "risk",
       "rule": "[OWNER] One contract still needs 2,800 cents at the closest valid stop. The budget is one cent lower.",
-      "input": "fixtures/one_contract_budget_boundary_below_closest_valid_stop.json",
       "expected": {
         "action": "block",
         "reason": "risk_budget",
@@ -2935,13 +2934,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/one_contract_budget_boundary_below_closest_valid_stop.json"
     },
     {
       "name": "six_tick_gap_makes_budget_unreachable",
       "kind": "risk",
       "rule": "[OWNER] With a six-tick gap, the closest valid two-contract stop needs 18,100 cents against a 10,000-cent budget.",
-      "input": "fixtures/six_tick_gap_makes_budget_unreachable.json",
       "expected": {
         "action": "block",
         "reason": "risk_budget",
@@ -2973,13 +2972,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/six_tick_gap_makes_budget_unreachable.json"
     },
     {
       "name": "valid_zero_entry_basis_with_stop_touch",
       "kind": "risk",
       "rule": "[OWNER] Zero is a valid entry tick. The minus-four bid touches the active stop.",
-      "input": "fixtures/valid_zero_entry_basis_with_stop_touch.json",
       "expected": {
         "action": "block",
         "reason": "exit_touched",
@@ -3011,13 +3010,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/valid_zero_entry_basis_with_stop_touch.json"
     },
     {
       "name": "short_quantity_mismatch_precedes_crossed_stop",
       "kind": "risk",
       "rule": "[OWNER] Correct exit side and a crossed stop do not override the short's stop-quantity mismatch.",
-      "input": "fixtures/short_quantity_mismatch_precedes_crossed_stop.json",
       "expected": {
         "action": "block",
         "reason": "protection_mismatch",
@@ -3050,13 +3049,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_quantity_mismatch_precedes_crossed_stop.json"
     },
     {
       "name": "null_market_precedes_protection_mismatch",
       "kind": "risk",
       "rule": "[OWNER] The missing market blocks first and leaves both P&L and risk unknown.",
-      "input": "fixtures/null_market_precedes_protection_mismatch.json",
       "expected": {
         "action": "block",
         "reason": "missing_state",
@@ -3089,7 +3088,8 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/null_market_precedes_protection_mismatch.json"
     }
   ]
 }

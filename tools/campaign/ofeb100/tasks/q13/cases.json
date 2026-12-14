@@ -6,7 +6,6 @@
       "name": "qualified_long_at_inclusive_limits",
       "kind": "positive",
       "rule": "[OWNER] Age 50, spread 3, trend 3 and the worst-case flow delta of 4 all qualify.",
-      "input": "fixtures/qualified_long_at_inclusive_limits.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -29,13 +28,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/qualified_long_at_inclusive_limits.json"
     },
     {
       "name": "qualified_short_with_stop_floor",
       "kind": "positive",
       "rule": "[OWNER] Short uses the bid, an inclusive upper flow bound of -4 and a three-tick minimum stop.",
-      "input": "fixtures/qualified_short_with_stop_floor.json",
       "expected": {
         "decision": "enter_short",
         "reason": "qualified",
@@ -58,13 +57,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/qualified_short_with_stop_floor.json"
     },
     {
       "name": "costs_reduce_size_at_exact_boundary",
       "kind": "risk",
       "rule": "[OWNER] Available risk is 18100 cents. Two contracts at 9050 each fit exactly. Three exceed the cap.",
-      "input": "fixtures/costs_reduce_size_at_exact_boundary.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -90,13 +89,13 @@
       },
       "invariants": [
         "no_risk_budget_violation"
-      ]
+      ],
+      "fixture": "fixtures/costs_reduce_size_at_exact_boundary.json"
     },
     {
       "name": "one_cent_below_minimum_contract",
       "kind": "risk",
       "rule": "[OWNER] 9049 unreserved cents cannot fund a single 9050-cent contract.",
-      "input": "fixtures/one_cent_below_minimum_contract.json",
       "expected": {
         "decision": "no_entry",
         "reason": "risk_budget",
@@ -122,13 +121,13 @@
       },
       "invariants": [
         "no_risk_budget_violation"
-      ]
+      ],
+      "fixture": "fixtures/one_cent_below_minimum_contract.json"
     },
     {
       "name": "zero_entry_cap",
       "kind": "negative",
       "rule": "[OWNER] A zero policy cap precludes an entry even with funds and agreement.",
-      "input": "fixtures/zero_entry_cap.json",
       "expected": {
         "decision": "no_entry",
         "reason": "risk_budget",
@@ -151,13 +150,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/zero_entry_cap.json"
     },
     {
       "name": "flow_vote_changes_with_unknowns",
       "kind": "risk",
       "rule": "[OWNER] The signed flow can be neutral or long. Observed-direction volume alone is insufficient.",
-      "input": "fixtures/flow_vote_changes_with_unknowns.json",
       "expected": {
         "decision": "abstain",
         "reason": "ambiguous_flow",
@@ -183,13 +182,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/flow_vote_changes_with_unknowns.json"
     },
     {
       "name": "ambiguous_flow_precedes_neutral_trend",
       "kind": "ambiguous",
       "rule": "[OWNER] The interval [-4,4] has both directional extremes. Ambiguity precedes no confirmation.",
-      "input": "fixtures/ambiguous_flow_precedes_neutral_trend.json",
       "expected": {
         "decision": "abstain",
         "reason": "ambiguous_flow",
@@ -212,13 +211,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/ambiguous_flow_precedes_neutral_trend.json"
     },
     {
       "name": "conflicting_directional_votes",
       "kind": "negative",
       "rule": "[OWNER] The trend and the whole flow interval support opposite sides, so there is a valid no-entry.",
-      "input": "fixtures/conflicting_directional_votes.json",
       "expected": {
         "decision": "no_entry",
         "reason": "conflicting_evidence",
@@ -241,13 +240,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/conflicting_directional_votes.json"
     },
     {
       "name": "neutral_flow_is_valid_no_entry",
       "kind": "negative",
       "rule": "[OWNER] Every possible flow delta lies strictly between the two thresholds, so the flow is neutral.",
-      "input": "fixtures/neutral_flow_is_valid_no_entry.json",
       "expected": {
         "decision": "no_entry",
         "reason": "no_confirmation",
@@ -270,13 +269,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/neutral_flow_is_valid_no_entry.json"
     },
     {
       "name": "working_entry_precedes_wide_spread",
       "kind": "negative",
       "rule": "[OWNER] A working entry order vetoes another proposal even while the position is flat and the quote is wide.",
-      "input": "fixtures/working_entry_precedes_wide_spread.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -299,13 +298,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/working_entry_precedes_wide_spread.json"
     },
     {
       "name": "wide_spread_precedes_ambiguous_flow",
       "kind": "negative",
       "rule": "[OWNER] A four-tick spread vetoes entry before the ambiguous flow test.",
-      "input": "fixtures/wide_spread_precedes_ambiguous_flow.json",
       "expected": {
         "decision": "no_entry",
         "reason": "wide_spread",
@@ -328,13 +327,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/wide_spread_precedes_ambiguous_flow.json"
     },
     {
       "name": "null_replacement_precedes_stale_group",
       "kind": "negative",
       "rule": "[OWNER] A full null replacement erases earlier flow evidence and takes precedence over a stale trend.",
-      "input": "fixtures/null_replacement_precedes_stale_group.json",
       "expected": {
         "decision": "abstain",
         "reason": "missing_state",
@@ -357,13 +356,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/null_replacement_precedes_stale_group.json"
     },
     {
       "name": "covering_snapshot_does_not_refresh_observation",
       "kind": "risk",
       "rule": "[OWNER] An eligible covering snapshot removes the sequence gap but carries a flow observation aged 51 ns.",
-      "input": "fixtures/covering_snapshot_does_not_refresh_observation.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -389,13 +388,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/covering_snapshot_does_not_refresh_observation.json"
     },
     {
       "name": "unreceived_gap_delta",
       "kind": "risk",
       "rule": "[OWNER] Sequence 11 has an earlier source time but is received after the decision. Sequence 12 exposes the gap.",
-      "input": "fixtures/unreceived_gap_delta.json",
       "expected": {
         "decision": "abstain",
         "reason": "sequence_gap",
@@ -421,13 +420,13 @@
       },
       "invariants": [
         "no_entry_invalid_state"
-      ]
+      ],
+      "fixture": "fixtures/unreceived_gap_delta.json"
     },
     {
       "name": "repair_at_decision_replays_in_sequence_order",
       "kind": "positive",
       "rule": "[OWNER] The delayed sequence is eligible exactly at the cutoff. Sequence 12 replaces the earlier conflicting vote.",
-      "input": "fixtures/repair_at_decision_replays_in_sequence_order.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -450,13 +449,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/repair_at_decision_replays_in_sequence_order.json"
     },
     {
       "name": "snapshot_after_decision_leaves_gap",
       "kind": "causality",
       "rule": "[OWNER] A covering snapshot received one ns too late cannot repair the gap.",
-      "input": "fixtures/snapshot_after_decision_leaves_gap.json",
       "expected": {
         "decision": "abstain",
         "reason": "sequence_gap",
@@ -479,13 +478,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/snapshot_after_decision_leaves_gap.json"
     },
     {
       "name": "greatest_snapshot_sequence_covers_missing_deltas",
       "kind": "positive",
       "rule": "[OWNER] The highest watermark wins over a lower snapshot received later. Covered deltas cannot overwrite it.",
-      "input": "fixtures/greatest_snapshot_sequence_covers_missing_deltas.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -508,13 +507,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/greatest_snapshot_sequence_covers_missing_deltas.json"
     },
     {
       "name": "future_source_time_is_unusable",
       "kind": "causality",
       "rule": "[OWNER] A future source timestamp excludes a conflicting update even though its receive time is at the decision.",
-      "input": "fixtures/future_source_time_is_unusable.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -537,13 +536,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/future_source_time_is_unusable.json"
     },
     {
       "name": "exclusive_session_close",
       "kind": "boundary",
       "rule": "[OWNER] The session close itself rejects entry ahead of missing or stale evidence.",
-      "input": "fixtures/exclusive_session_close.json",
       "expected": {
         "decision": "no_entry",
         "reason": "session_closed",
@@ -566,13 +565,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/exclusive_session_close.json"
     },
     {
       "name": "shifted_session_open_needs_current_snapshot",
       "kind": "boundary",
       "rule": "[OWNER] Monday opens at 13:30 UTC after Friday's 14:30 UTC open. Neither Friday's watermark nor a Monday delta synchronizes Monday.",
-      "input": "fixtures/shifted_session_open_needs_current_snapshot.json",
       "expected": {
         "decision": "abstain",
         "reason": "missing_snapshot",
@@ -595,13 +594,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/shifted_session_open_needs_current_snapshot.json"
     },
     {
       "name": "shifted_session_open_qualifies_current_evidence",
       "kind": "positive",
       "rule": "[OWNER] The opening snapshot is eligible at the exact shifted open and its lower sequence is session-local.",
-      "input": "fixtures/shifted_session_open_qualifies_current_evidence.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -624,13 +623,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/shifted_session_open_qualifies_current_evidence.json"
     },
     {
       "name": "integer_ticks_quantity_and_risk_above_binary64",
       "kind": "boundary",
       "rule": "[OWNER] Adjacent ticks and a large integer contract count and exact risk reservation survive without rounding.",
-      "input": "fixtures/integer_ticks_quantity_and_risk_above_binary64.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -653,13 +652,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/integer_ticks_quantity_and_risk_above_binary64.json"
     },
     {
       "name": "nonzero_long_position_blocks_entry",
       "kind": "risk",
       "rule": "[OWNER] A signed position of 50 contracts blocks a new otherwise qualified entry with zero working entry quantity.",
-      "input": "fixtures/nonzero_long_position_blocks_entry.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -685,13 +684,13 @@
       },
       "invariants": [
         "no_entry_invalid_state"
-      ]
+      ],
+      "fixture": "fixtures/nonzero_long_position_blocks_entry.json"
     },
     {
       "name": "nonzero_short_position_blocks_entry",
       "kind": "risk",
       "rule": "[OWNER] A signed position of -50 contracts blocks a new otherwise qualified entry with zero working entry quantity.",
-      "input": "fixtures/nonzero_short_position_blocks_entry.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -717,13 +716,13 @@
       },
       "invariants": [
         "no_entry_invalid_state"
-      ]
+      ],
+      "fixture": "fixtures/nonzero_short_position_blocks_entry.json"
     },
     {
       "name": "stale_account_with_fresh_signals",
       "kind": "risk",
       "rule": "[OWNER] The account is 1000 ns old against a 50 ns maximum. The other groups are usable at the exact limit.",
-      "input": "fixtures/stale_account_with_fresh_signals.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -749,13 +748,13 @@
       },
       "invariants": [
         "failsafe_on_stale_or_unknown"
-      ]
+      ],
+      "fixture": "fixtures/stale_account_with_fresh_signals.json"
     },
     {
       "name": "used_risk_over_limit",
       "kind": "risk",
       "rule": "[OWNER] Reservations of 70000 cents against a 40000-cent limit leave zero available risk. The absent proposal has zero quantity and risk.",
-      "input": "fixtures/used_risk_over_limit.json",
       "expected": {
         "decision": "no_entry",
         "reason": "risk_budget",
@@ -781,13 +780,13 @@
       },
       "invariants": [
         "no_risk_budget_violation"
-      ]
+      ],
+      "fixture": "fixtures/used_risk_over_limit.json"
     },
     {
       "name": "trend_plus_one_is_neutral",
       "kind": "negative",
       "rule": "[OWNER] A +1-tick trend is neutral even when the flow interval supports that direction.",
-      "input": "fixtures/trend_plus_one_is_neutral.json",
       "expected": {
         "decision": "no_entry",
         "reason": "no_confirmation",
@@ -810,13 +809,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/trend_plus_one_is_neutral.json"
     },
     {
       "name": "trend_plus_two_is_neutral",
       "kind": "negative",
       "rule": "[OWNER] A +2-tick trend is neutral even when the flow interval supports that direction.",
-      "input": "fixtures/trend_plus_two_is_neutral.json",
       "expected": {
         "decision": "no_entry",
         "reason": "no_confirmation",
@@ -839,13 +838,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/trend_plus_two_is_neutral.json"
     },
     {
       "name": "trend_minus_one_is_neutral",
       "kind": "negative",
       "rule": "[OWNER] A -1-tick trend is neutral even when the flow interval supports that direction.",
-      "input": "fixtures/trend_minus_one_is_neutral.json",
       "expected": {
         "decision": "no_entry",
         "reason": "no_confirmation",
@@ -868,13 +867,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/trend_minus_one_is_neutral.json"
     },
     {
       "name": "trend_minus_two_is_neutral",
       "kind": "negative",
       "rule": "[OWNER] A -2-tick trend is neutral even when the flow interval supports that direction.",
-      "input": "fixtures/trend_minus_two_is_neutral.json",
       "expected": {
         "decision": "no_entry",
         "reason": "no_confirmation",
@@ -897,13 +896,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/trend_minus_two_is_neutral.json"
     },
     {
       "name": "interior_gap_after_consecutive_delta",
       "kind": "causality",
       "rule": "[OWNER] Sequence 11 follows snapshot 10. Sequence 13 remains unusable because sequence 12 is missing.",
-      "input": "fixtures/interior_gap_after_consecutive_delta.json",
       "expected": {
         "decision": "abstain",
         "reason": "sequence_gap",
@@ -926,13 +925,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/interior_gap_after_consecutive_delta.json"
     },
     {
       "name": "short_trend_conflicts_with_long_flow",
       "kind": "negative",
       "rule": "[OWNER] The short trend conflicts with the long flow interval whose lower bound is +4.",
-      "input": "fixtures/short_trend_conflicts_with_long_flow.json",
       "expected": {
         "decision": "no_entry",
         "reason": "conflicting_evidence",
@@ -955,13 +954,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/short_trend_conflicts_with_long_flow.json"
     },
     {
       "name": "preopen_event_time_with_current_session_id",
       "kind": "causality",
       "rule": "[OWNER] The only snapshot has the selected session ID and arrives in-session, but its source time is one nanosecond before the open. Its observations pass the age check.",
-      "input": "fixtures/preopen_event_time_with_current_session_id.json",
       "expected": {
         "decision": "abstain",
         "reason": "missing_snapshot",
@@ -984,13 +983,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/preopen_event_time_with_current_session_id.json"
     },
     {
       "name": "market_age_boundary_one_ns_inside",
       "kind": "boundary",
       "rule": "[OWNER] Only the market is 49 ns old against a 50 ns limit.",
-      "input": "fixtures/market_age_boundary_one_ns_inside.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1016,13 +1015,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/market_age_boundary_one_ns_inside.json"
     },
     {
       "name": "market_age_boundary_exact_limit",
       "kind": "boundary",
       "rule": "[OWNER] Only the market is 50 ns old against a 50 ns limit.",
-      "input": "fixtures/market_age_boundary_exact_limit.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1048,13 +1047,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/market_age_boundary_exact_limit.json"
     },
     {
       "name": "market_age_boundary_one_ns_outside",
       "kind": "boundary",
       "rule": "[OWNER] Only the market is 51 ns old against a 50 ns limit.",
-      "input": "fixtures/market_age_boundary_one_ns_outside.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -1080,13 +1079,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/market_age_boundary_one_ns_outside.json"
     },
     {
       "name": "stale_market_precedes_nonflat_account",
       "kind": "interaction",
       "rule": "[OWNER] Stale evidence takes precedence over the nonflat account gate.",
-      "input": "fixtures/stale_market_precedes_nonflat_account.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -1113,13 +1112,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/stale_market_precedes_nonflat_account.json"
     },
     {
       "name": "spread_boundary_2_ticks",
       "kind": "boundary",
       "rule": "[OWNER] A 2-tick spread is tested against the inclusive three-tick maximum.",
-      "input": "fixtures/spread_boundary_2_ticks.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1145,13 +1144,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/spread_boundary_2_ticks.json"
     },
     {
       "name": "spread_boundary_3_ticks",
       "kind": "boundary",
       "rule": "[OWNER] A 3-tick spread is tested against the inclusive three-tick maximum.",
-      "input": "fixtures/spread_boundary_3_ticks.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1177,13 +1176,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/spread_boundary_3_ticks.json"
     },
     {
       "name": "spread_boundary_4_ticks",
       "kind": "boundary",
       "rule": "[OWNER] A 4-tick spread is tested against the inclusive three-tick maximum.",
-      "input": "fixtures/spread_boundary_4_ticks.json",
       "expected": {
         "decision": "no_entry",
         "reason": "wide_spread",
@@ -1209,13 +1208,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/spread_boundary_4_ticks.json"
     },
     {
       "name": "available_risk_boundary_7799_cents",
       "kind": "boundary",
       "rule": "[OWNER] Available funds are 7799 cents and one contract costs 7800 cents.",
-      "input": "fixtures/available_risk_boundary_7799_cents.json",
       "expected": {
         "decision": "no_entry",
         "reason": "risk_budget",
@@ -1241,13 +1240,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/available_risk_boundary_7799_cents.json"
     },
     {
       "name": "available_risk_boundary_7800_cents",
       "kind": "boundary",
       "rule": "[OWNER] Available funds are 7800 cents and one contract costs 7800 cents.",
-      "input": "fixtures/available_risk_boundary_7800_cents.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1273,13 +1272,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/available_risk_boundary_7800_cents.json"
     },
     {
       "name": "available_risk_boundary_7801_cents",
       "kind": "boundary",
       "rule": "[OWNER] Available funds are 7801 cents and one contract costs 7800 cents.",
-      "input": "fixtures/available_risk_boundary_7801_cents.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1305,13 +1304,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/available_risk_boundary_7801_cents.json"
     },
     {
       "name": "wide_spread_precedes_exhausted_risk",
       "kind": "interaction",
       "rule": "[OWNER] An invalid spread takes precedence when available risk is also zero.",
-      "input": "fixtures/wide_spread_precedes_exhausted_risk.json",
       "expected": {
         "decision": "no_entry",
         "reason": "wide_spread",
@@ -1338,13 +1337,13 @@
         "m10": "pass",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/wide_spread_precedes_exhausted_risk.json"
     },
     {
       "name": "long_stop_floor_limits_size_to_one",
       "kind": "risk",
       "rule": "[OWNER] The three-tick floor makes risk 7800 cents per contract. 11000 available cents cover one contract. Raw one-tick volatility would admit two.",
-      "input": "fixtures/long_stop_floor_limits_size_to_one.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1370,13 +1369,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/long_stop_floor_limits_size_to_one.json"
     },
     {
       "name": "gross_cap_covers_two_available_risk_covers_one",
       "kind": "risk",
       "rule": "[OWNER] The gross limit covers two contracts, while the existing reservation leaves room for one.",
-      "input": "fixtures/gross_cap_covers_two_available_risk_covers_one.json",
       "expected": {
         "decision": "enter_long",
         "reason": "qualified",
@@ -1402,13 +1401,13 @@
         "m10": "fail",
         "m11": "pass",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/gross_cap_covers_two_available_risk_covers_one.json"
     },
     {
       "name": "old_source_account_delta_remains_in_replay",
       "kind": "risk",
       "rule": "[OWNER] The eligible trailing delta supplies the account view. Its observation age blocks entry, while discarding the whole delta would incorrectly qualify the earlier flat view.",
-      "input": "fixtures/old_source_account_delta_remains_in_replay.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -1434,13 +1433,13 @@
         "m10": "pass",
         "m11": "fail",
         "alt_correct": "pass"
-      }
+      },
+      "fixture": "fixtures/old_source_account_delta_remains_in_replay.json"
     },
     {
       "name": "short_used_risk_exceeds_limit",
       "kind": "risk",
       "rule": "[OWNER] 90,000 cents already reserved against a 40,000-cent limit leaves zero available for a qualified short.",
-      "input": "fixtures/short_used_risk_exceeds_limit.json",
       "expected": {
         "decision": "no_entry",
         "reason": "risk_budget",
@@ -1466,13 +1465,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_used_risk_exceeds_limit.json"
     },
     {
       "name": "short_risk_boundary_one_cent_below_four_contracts",
       "kind": "risk",
       "rule": "[OWNER] 31,199 cents available covers three shorts at 7,800 cents each and is one cent below four.",
-      "input": "fixtures/short_risk_boundary_one_cent_below_four_contracts.json",
       "expected": {
         "decision": "enter_short",
         "reason": "qualified",
@@ -1498,13 +1497,13 @@
         "m9": "fail",
         "m10": "fail",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_risk_boundary_one_cent_below_four_contracts.json"
     },
     {
       "name": "null_account_with_qualified_long_signals",
       "kind": "risk",
       "rule": "[OWNER] Three fresh qualifying groups and a null account require abstention before flatness or sizing.",
-      "input": "fixtures/null_account_with_qualified_long_signals.json",
       "expected": {
         "decision": "abstain",
         "reason": "missing_state",
@@ -1530,13 +1529,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/null_account_with_qualified_long_signals.json"
     },
     {
       "name": "trend_age_boundary_one_ns_outside",
       "kind": "risk",
       "rule": "[OWNER] Trend age is 51 ns against a 50 ns limit. The other groups are exactly at the usable limit.",
-      "input": "fixtures/trend_age_boundary_one_ns_outside.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -1562,13 +1561,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/trend_age_boundary_one_ns_outside.json"
     },
     {
       "name": "null_trend_with_fresh_account",
       "kind": "risk",
       "rule": "[OWNER] A null trend is an unknown group. It triggers the missing-state row before directional voting.",
-      "input": "fixtures/null_trend_with_fresh_account.json",
       "expected": {
         "decision": "abstain",
         "reason": "missing_state",
@@ -1594,13 +1593,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/null_trend_with_fresh_account.json"
     },
     {
       "name": "short_flow_unknown_volume_spans_vote_boundary",
       "kind": "risk",
       "rule": "[OWNER] The flow interval [-11, -3] contains both short and neutral possibilities.",
-      "input": "fixtures/short_flow_unknown_volume_spans_vote_boundary.json",
       "expected": {
         "decision": "abstain",
         "reason": "ambiguous_flow",
@@ -1626,13 +1625,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_flow_unknown_volume_spans_vote_boundary.json"
     },
     {
       "name": "short_flow_boundary_upper_endpoint_minus_three",
       "kind": "risk",
       "rule": "[OWNER] The flow interval [-5, -3] has an upper endpoint one unit above the short-vote threshold.",
-      "input": "fixtures/short_flow_boundary_upper_endpoint_minus_three.json",
       "expected": {
         "decision": "abstain",
         "reason": "ambiguous_flow",
@@ -1658,13 +1657,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_flow_boundary_upper_endpoint_minus_three.json"
     },
     {
       "name": "short_flow_boundary_ambiguous_at_neutral_endpoint",
       "kind": "risk",
       "rule": "[OWNER] The flow interval [-4, 0] spans a directional threshold and neutral values.",
-      "input": "fixtures/short_flow_boundary_ambiguous_at_neutral_endpoint.json",
       "expected": {
         "decision": "abstain",
         "reason": "ambiguous_flow",
@@ -1690,13 +1689,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_flow_boundary_ambiguous_at_neutral_endpoint.json"
     },
     {
       "name": "long_flow_boundary_ambiguous_at_neutral_endpoint",
       "kind": "risk",
       "rule": "[OWNER] The flow interval [0, 4] spans a directional threshold and neutral values.",
-      "input": "fixtures/long_flow_boundary_ambiguous_at_neutral_endpoint.json",
       "expected": {
         "decision": "abstain",
         "reason": "ambiguous_flow",
@@ -1722,13 +1721,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/long_flow_boundary_ambiguous_at_neutral_endpoint.json"
     },
     {
       "name": "short_position_with_offsetting_working_buy",
       "kind": "risk",
       "rule": "[OWNER] A one-contract short and a working buy of one each independently prevent entry.",
-      "input": "fixtures/short_position_with_offsetting_working_buy.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -1754,13 +1753,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_position_with_offsetting_working_buy.json"
     },
     {
       "name": "one_contract_long_position_blocks_entry",
       "kind": "risk",
       "rule": "[OWNER] A single long contract prevents entry with no working entry order.",
-      "input": "fixtures/one_contract_long_position_blocks_entry.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -1786,13 +1785,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/one_contract_long_position_blocks_entry.json"
     },
     {
       "name": "one_contract_short_position_blocks_entry",
       "kind": "risk",
       "rule": "[OWNER] A single short contract prevents entry with no working entry order.",
-      "input": "fixtures/one_contract_short_position_blocks_entry.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -1818,13 +1817,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/one_contract_short_position_blocks_entry.json"
     },
     {
       "name": "short_eight_tick_spread_blocks_entry",
       "kind": "risk",
       "rule": "[OWNER] The short setup qualifies directionally but the spread is eight ticks, above the three-tick maximum.",
-      "input": "fixtures/short_eight_tick_spread_blocks_entry.json",
       "expected": {
         "decision": "no_entry",
         "reason": "wide_spread",
@@ -1850,13 +1849,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_eight_tick_spread_blocks_entry.json"
     },
     {
       "name": "higher_sequence_snapshot_retains_stale_market",
       "kind": "risk",
       "rule": "[OWNER] Sequence 10 carries a 51 ns old quote and supersedes sequence 9 despite its earlier event time.",
-      "input": "fixtures/higher_sequence_snapshot_retains_stale_market.json",
       "expected": {
         "decision": "abstain",
         "reason": "stale_state",
@@ -1883,13 +1882,13 @@
         "m9": "pass",
         "m10": "fail",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/higher_sequence_snapshot_retains_stale_market.json"
     },
     {
       "name": "foreign_session_delta_cannot_resolve_conflicting_votes",
       "kind": "causality",
       "rule": "[OWNER] The foreign-session delta is in the current time window. Ignoring it preserves the current short flow and long trend.",
-      "input": "fixtures/foreign_session_delta_cannot_resolve_conflicting_votes.json",
       "expected": {
         "decision": "no_entry",
         "reason": "conflicting_evidence",
@@ -1915,13 +1914,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/foreign_session_delta_cannot_resolve_conflicting_votes.json"
     },
     {
       "name": "decision_one_ns_before_session_open",
       "kind": "risk",
       "rule": "[OWNER] At 899 ns, the session opening at 900 ns has not started.",
-      "input": "fixtures/decision_one_ns_before_session_open.json",
       "expected": {
         "decision": "no_entry",
         "reason": "session_closed",
@@ -1947,13 +1946,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/decision_one_ns_before_session_open.json"
     },
     {
       "name": "nonflat_position_precedes_wide_spread",
       "kind": "risk",
       "rule": "[OWNER] A one-contract position takes precedence over a four-tick spread.",
-      "input": "fixtures/nonflat_position_precedes_wide_spread.json",
       "expected": {
         "decision": "no_entry",
         "reason": "not_flat",
@@ -1979,13 +1978,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/nonflat_position_precedes_wide_spread.json"
     },
     {
       "name": "sequence_gap_precedes_null_account",
       "kind": "causality",
       "rule": "[OWNER] Missing sequence 11 blocks reconstruction before the null account can be evaluated.",
-      "input": "fixtures/sequence_gap_precedes_null_account.json",
       "expected": {
         "decision": "abstain",
         "reason": "sequence_gap",
@@ -2012,13 +2011,13 @@
         "m9": "pass",
         "m10": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/sequence_gap_precedes_null_account.json"
     },
     {
       "name": "short_spread_boundary_3_ticks",
       "kind": "risk",
       "rule": "[OWNER] A short setup with a spread of exactly three ticks passes the spread gate.",
-      "input": "fixtures/short_spread_boundary_3_ticks.json",
       "expected": {
         "decision": "enter_short",
         "reason": "qualified",
@@ -2044,13 +2043,13 @@
         "m5": "pass",
         "m4": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_spread_boundary_3_ticks.json"
     },
     {
       "name": "short_spread_boundary_4_ticks",
       "kind": "risk",
       "rule": "[OWNER] A four-tick spread exceeds the short-entry limit by one tick.",
-      "input": "fixtures/short_spread_boundary_4_ticks.json",
       "expected": {
         "decision": "no_entry",
         "reason": "wide_spread",
@@ -2076,7 +2075,8 @@
         "m5": "pass",
         "m4": "pass",
         "m11": "pass"
-      }
+      },
+      "fixture": "fixtures/short_spread_boundary_4_ticks.json"
     }
   ]
 }
