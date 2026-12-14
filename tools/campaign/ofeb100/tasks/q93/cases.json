@@ -1,0 +1,2067 @@
+{
+ "cases": [
+  {
+   "name": "positive_agreed_long_buy",
+   "kind": "positive",
+   "invariants": [
+    "authority_not_preference",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_agreed_long_buy.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 2,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   }
+  },
+  {
+   "name": "positive_resolved_execution_larger_older_ignored",
+   "kind": "positive",
+   "invariants": [
+    "authority_not_preference"
+   ],
+   "fixture": "fixtures/positive_resolved_execution_larger_older_ignored.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 8,
+    "discrepancy": 6,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   }
+  },
+  {
+   "name": "positive_resolved_execution_newer_smaller_ignored",
+   "kind": "positive",
+   "invariants": [
+    "authority_not_preference",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_resolved_execution_newer_smaller_ignored.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 4,
+    "ledger_position": 4,
+    "execution_position": 1,
+    "discrepancy": 3,
+    "tick_cents": 1250,
+    "exposure_cents": 25000000,
+    "projected_position": 5
+   }
+  },
+  {
+   "name": "positive_resolved_execution_larger_and_newer_ignored",
+   "kind": "positive",
+   "invariants": [
+    "authority_not_preference"
+   ],
+   "fixture": "fixtures/positive_resolved_execution_larger_and_newer_ignored.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 8,
+    "discrepancy": 6,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   }
+  },
+  {
+   "name": "positive_resolved_short_execution_larger_newer_ignored",
+   "kind": "positive",
+   "invariants": [
+    "authority_not_preference",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_resolved_short_execution_larger_newer_ignored.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": -1,
+    "ledger_position": -1,
+    "execution_position": -5,
+    "discrepancy": 4,
+    "tick_cents": 1250,
+    "exposure_cents": -6250000,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "positive_resolved_smaller_execution_discrepancy_positive",
+   "kind": "positive",
+   "invariants": [
+    "authority_not_preference",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_resolved_smaller_execution_discrepancy_positive.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 4,
+    "ledger_position": 4,
+    "execution_position": 1,
+    "discrepancy": 3,
+    "tick_cents": 1250,
+    "exposure_cents": 25000000,
+    "projected_position": 5
+   }
+  },
+  {
+   "name": "positive_spread_short_negative_mark",
+   "kind": "positive",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "exact_integer_cents_ticks"
+   ],
+   "fixture": "fixtures/positive_spread_short_negative_mark.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": -3,
+    "ledger_position": -3,
+    "execution_position": -3,
+    "discrepancy": 0,
+    "tick_cents": 250,
+    "exposure_cents": 37500,
+    "projected_position": -5
+   }
+  },
+  {
+   "name": "positive_cross_zero_long_to_short_allowed",
+   "kind": "positive",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "position_limit_threshold"
+   ],
+   "fixture": "fixtures/positive_cross_zero_long_to_short_allowed.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 2,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": -3
+   }
+  },
+  {
+   "name": "positive_short_to_long_cross_zero_allowed",
+   "kind": "positive",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "position_limit_threshold"
+   ],
+   "fixture": "fixtures/positive_short_to_long_cross_zero_allowed.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": -4,
+    "ledger_position": -4,
+    "execution_position": -4,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": -25000000,
+    "projected_position": 3
+   }
+  },
+  {
+   "name": "positive_exact_outright_tick_1250",
+   "kind": "positive",
+   "invariants": [
+    "exact_integer_cents_ticks",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_exact_outright_tick_1250.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 3,
+    "ledger_position": 3,
+    "execution_position": 3,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 15000000,
+    "projected_position": 2
+   }
+  },
+  {
+   "name": "boundary_resolved_flat_zero_position",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "authority_not_preference"
+   ],
+   "fixture": "fixtures/boundary_resolved_flat_zero_position.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 3,
+    "discrepancy": 3,
+    "tick_cents": 1250,
+    "exposure_cents": 0,
+    "projected_position": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exact_large_integer_cents",
+   "kind": "boundary",
+   "invariants": [
+    "exact_integer_cents_ticks"
+   ],
+   "fixture": "fixtures/boundary_exact_large_integer_cents.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 3,
+    "ledger_position": 3,
+    "execution_position": 3,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 33776997205278723750,
+    "projected_position": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_seq_lag_equality_authoritative",
+   "kind": "boundary",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/boundary_seq_lag_equality_authoritative.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 2,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_seq_lag_zero_exact",
+   "kind": "boundary",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/boundary_seq_lag_zero_exact.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 2,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_seq_lag_one_over_stale",
+   "kind": "boundary",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/boundary_seq_lag_one_over_stale.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_stale",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_seq_lag_negative_ahead",
+   "kind": "boundary",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/boundary_seq_lag_negative_ahead.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_ahead",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_ledger_unconfirmed_execution_newer_larger",
+   "kind": "negative",
+   "invariants": [
+    "authority_not_preference",
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/negative_ledger_unconfirmed_execution_newer_larger.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_unconfirmed",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "negative_ledger_unconfirmed_precedence_over_stale",
+   "kind": "negative",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/negative_ledger_unconfirmed_precedence_over_stale.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_unconfirmed",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "negative_ledger_stale_even_when_execution_agrees",
+   "kind": "negative",
+   "invariants": [
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/negative_ledger_stale_even_when_execution_agrees.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_stale",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "boundary_mark_age_equality_admissible",
+   "kind": "boundary",
+   "invariants": [
+    "market_staleness_scope"
+   ],
+   "fixture": "fixtures/boundary_mark_age_equality_admissible.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": 2,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_mark_age_one_over_stale",
+   "kind": "boundary",
+   "invariants": [
+    "market_staleness_scope"
+   ],
+   "fixture": "fixtures/boundary_mark_age_one_over_stale.json",
+   "expected": {
+    "status": "mark_stale",
+    "reason": "mark_stale",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exec_report_old_not_age_filtered",
+   "kind": "boundary",
+   "invariants": [
+    "market_staleness_scope",
+    "authority_not_preference"
+   ],
+   "fixture": "fixtures/boundary_exec_report_old_not_age_filtered.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 2,
+    "ledger_position": 2,
+    "execution_position": -3,
+    "discrepancy": 5,
+    "tick_cents": 1250,
+    "exposure_cents": 12500000,
+    "projected_position": 3
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_reports_old_mark_fresh",
+   "kind": "boundary",
+   "invariants": [
+    "market_staleness_scope"
+   ],
+   "fixture": "fixtures/boundary_reports_old_mark_fresh.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": -3,
+    "ledger_position": -3,
+    "execution_position": -3,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": -18750000,
+    "projected_position": -2
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_mark_stale_refuses",
+   "kind": "negative",
+   "invariants": [
+    "market_staleness_scope"
+   ],
+   "fixture": "fixtures/negative_mark_stale_refuses.json",
+   "expected": {
+    "status": "mark_stale",
+    "reason": "mark_stale",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "boundary_position_limit_equality_allowed",
+   "kind": "boundary",
+   "invariants": [
+    "position_limit_threshold"
+   ],
+   "fixture": "fixtures/boundary_position_limit_equality_allowed.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": 5,
+    "ledger_position": 5,
+    "execution_position": 5,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 31250000,
+    "projected_position": 10
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_position_limit_one_over_refused",
+   "kind": "boundary",
+   "invariants": [
+    "position_limit_threshold"
+   ],
+   "fixture": "fixtures/boundary_position_limit_one_over_refused.json",
+   "expected": {
+    "status": "refused",
+    "reason": "position_limit",
+    "action": "refuse",
+    "resolved_position": 5,
+    "ledger_position": 5,
+    "execution_position": 5,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 31250000,
+    "projected_position": 11
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_position_limit_negative_equality_allowed",
+   "kind": "boundary",
+   "invariants": [
+    "position_limit_threshold",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_position_limit_negative_equality_allowed.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": -4,
+    "ledger_position": -4,
+    "execution_position": -4,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": -25000000,
+    "projected_position": -10
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_position_limit_negative_one_over_refused",
+   "kind": "boundary",
+   "invariants": [
+    "position_limit_threshold",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_position_limit_negative_one_over_refused.json",
+   "expected": {
+    "status": "refused",
+    "reason": "position_limit",
+    "action": "refuse",
+    "resolved_position": -4,
+    "ledger_position": -4,
+    "execution_position": -4,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": -25000000,
+    "projected_position": -11
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_position_limit_zero_max_refuses",
+   "kind": "boundary",
+   "invariants": [
+    "position_limit_threshold"
+   ],
+   "fixture": "fixtures/boundary_position_limit_zero_max_refuses.json",
+   "expected": {
+    "status": "refused",
+    "reason": "position_limit",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 1250,
+    "exposure_cents": 0,
+    "projected_position": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_exposure_zero_spread_zero_mark",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "exact_integer_cents_ticks"
+   ],
+   "fixture": "fixtures/boundary_exposure_zero_spread_zero_mark.json",
+   "expected": {
+    "status": "agreed",
+    "reason": "ok",
+    "action": "allow",
+    "resolved_position": -2,
+    "ledger_position": -2,
+    "execution_position": -2,
+    "discrepancy": 0,
+    "tick_cents": 250,
+    "exposure_cents": 0,
+    "projected_position": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "causality_repeat_authority_stable",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_replay",
+    "authority_not_preference"
+   ],
+   "fixture": "fixtures/causality_repeat_authority_stable.json",
+   "expected": {
+    "status": "resolved",
+    "reason": "authoritative_ledger",
+    "action": "allow",
+    "resolved_position": 5,
+    "ledger_position": 5,
+    "execution_position": -4,
+    "discrepancy": 9,
+    "tick_cents": 1250,
+    "exposure_cents": 31250000,
+    "projected_position": 6
+   },
+   "boundary": true
+  },
+  {
+   "name": "causality_repeat_state_unknown_stable",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_replay",
+    "ledger_continuity_threshold"
+   ],
+   "fixture": "fixtures/causality_repeat_state_unknown_stable.json",
+   "expected": {
+    "status": "state_unknown",
+    "reason": "ledger_stale",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_as_of",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_as_of.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_max_age",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_max_age.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_max_seq_lag",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_max_seq_lag.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_max_abs_position",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_max_abs_position.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_leg",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_leg.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_mark",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_mark.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_journal_max_seq",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_journal_max_seq.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_report_ledger",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_report_ledger.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_report_execution",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_report_execution.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_missing_key_request",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_key_request.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_extra_key",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_as_of_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_as_of_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_as_of_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_as_of_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_age_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_age_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_age_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_age_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_age_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_age_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_seq_lag_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_seq_lag_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_seq_lag_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_seq_lag_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_seq_lag_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_seq_lag_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_abs_position_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_abs_position_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_abs_position_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_abs_position_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_max_abs_position_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_max_abs_position_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_journal_max_seq_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_journal_max_seq_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_journal_max_seq_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_journal_max_seq_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_journal_max_seq_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_journal_max_seq_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_leg_unknown_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_leg_unknown_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_leg_nonstring",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_leg_nonstring.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_wrong_len",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_wrong_len.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_tick_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_tick_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_tick_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_tick_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_tick_zero_outright",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_tick_zero_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_mark_tick_negative_outright",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_tick_negative_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_mark_observed_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_observed_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_observed_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_observed_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_mark_observed_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_observed_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_mark_observed_future",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_mark_observed_future.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_wrong_len",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_wrong_len.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_seq_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_seq_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_seq_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_seq_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_seq_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_seq_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_ledger_confirmed_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_confirmed_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_confirmed_two",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_confirmed_two.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_ledger_confirmed_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_confirmed_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_position_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_position_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_position_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_position_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_observed_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_observed_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_observed_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_observed_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_ledger_observed_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_observed_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_ledger_observed_future",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_ledger_observed_future.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_wrong_len",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_wrong_len.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_position_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_position_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_position_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_position_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_observed_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_observed_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_observed_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_observed_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_exec_observed_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_observed_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_exec_observed_future",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_exec_observed_future.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_wrong_len",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_wrong_len.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_side_invalid",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_side_invalid.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_side_nonstring",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_side_nonstring.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_qty_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_qty_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   }
+  },
+  {
+   "name": "invalid_request_qty_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_request_qty_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_request_qty_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "action": "refuse",
+    "resolved_position": 0,
+    "ledger_position": 0,
+    "execution_position": 0,
+    "discrepancy": 0,
+    "tick_cents": 0,
+    "exposure_cents": 0,
+    "projected_position": 0
+   },
+   "boundary": true
+  }
+ ]
+}

@@ -1,0 +1,3237 @@
+{
+ "cases": [
+  {
+   "name": "positive_outright_close_long_fee",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "fee_once_per_unique_fill",
+    "sign_and_zero_crossing",
+    "integer_arithmetic_only",
+    "tick_split_exact",
+    "deterministic_replay_sorting"
+   ],
+   "fixture": "fixtures/positive_outright_close_long_fee.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     21,
+     22
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 5000,
+    "fees_cents": 9,
+    "net_realized_cents": 4991,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "positive_spread_negative_prices_long",
+   "kind": "positive",
+   "invariants": [
+    "tick_split_exact",
+    "fifo_realized_pnl_exact",
+    "integer_arithmetic_only",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_spread_negative_prices_long.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     31,
+     32
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 500,
+    "fees_cents": 12,
+    "net_realized_cents": 488,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "positive_open_lots_fifo_partial",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency",
+    "fee_once_per_unique_fill",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_open_lots_fifo_partial.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     41
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 62600,
+    "fees_cents": 16,
+    "net_realized_cents": 62584,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "positive_duplicate_identical_fill_applied_once",
+   "kind": "positive",
+   "invariants": [
+    "fee_once_per_unique_fill",
+    "deterministic_replay_sorting",
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/positive_duplicate_identical_fill_applied_once.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     51,
+     52
+    ],
+    "duplicate_fill_ids": [
+     51
+    ],
+    "position": 0,
+    "realized_pnl_cents": 10000,
+    "fees_cents": 20,
+    "net_realized_cents": 9980,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "positive_new_session_reuses_fill_and_recovery_ids",
+   "kind": "positive",
+   "invariants": [
+    "session_scoped_idempotency",
+    "duplicate_fill_rejected",
+    "duplicate_recovery_rejected"
+   ],
+   "fixture": "fixtures/positive_new_session_reuses_fill_and_recovery_ids.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     100
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 0,
+    "fees_cents": 7,
+    "net_realized_cents": -7,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   }
+  },
+  {
+   "name": "positive_empty_fills_preserves_snapshot",
+   "kind": "positive",
+   "invariants": [
+    "fee_once_per_unique_fill",
+    "snapshot_lot_consistency",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_empty_fills_preserves_snapshot.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 20,
+    "fees_cents": 11,
+    "net_realized_cents": 9,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "boundary_realized_zero_equality_ok",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "fifo_realized_pnl_exact"
+   ],
+   "fixture": "fixtures/boundary_realized_zero_equality_ok.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     61
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_realized_negative_one_cent",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_realized_negative_one_cent.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     62
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": -1,
+    "fees_cents": 0,
+    "net_realized_cents": -1,
+    "realized_pnl_sign": -1,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_realized_positive_one_cent",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_realized_positive_one_cent.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     63
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 1,
+    "fees_cents": 0,
+    "net_realized_cents": 1,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_net_zero_equality_ok",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "fee_once_per_unique_fill"
+   ],
+   "fixture": "fixtures/boundary_net_zero_equality_ok.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 10,
+    "fees_cents": 10,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_net_negative_one_cent",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_net_negative_one_cent.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 1,
+    "net_realized_cents": -1,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_net_positive_one_cent",
+   "kind": "boundary",
+   "invariants": [
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/boundary_net_positive_one_cent.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 2,
+    "fees_cents": 1,
+    "net_realized_cents": 1,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_short_lot_negative_realized",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "sign_and_zero_crossing",
+    "tick_split_exact"
+   ],
+   "fixture": "fixtures/positive_short_lot_negative_realized.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     71
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": -5000,
+    "fees_cents": 8,
+    "net_realized_cents": -5008,
+    "realized_pnl_sign": -1,
+    "net_realized_sign": -1
+   }
+  },
+  {
+   "name": "positive_short_lot_positive_realized",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "sign_and_zero_crossing",
+    "tick_split_exact"
+   ],
+   "fixture": "fixtures/positive_short_lot_positive_realized.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     72
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 5000,
+    "fees_cents": 0,
+    "net_realized_cents": 5000,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "boundary_spread_zero_price_valid",
+   "kind": "boundary",
+   "invariants": [
+    "tick_split_exact",
+    "integer_arithmetic_only"
+   ],
+   "fixture": "fixtures/boundary_spread_zero_price_valid.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     81
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_spread_negative_price_valid",
+   "kind": "boundary",
+   "invariants": [
+    "tick_split_exact",
+    "integer_arithmetic_only"
+   ],
+   "fixture": "fixtures/boundary_spread_negative_price_valid.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     82
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": -750,
+    "fees_cents": 2,
+    "net_realized_cents": -752,
+    "realized_pnl_sign": -1,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_large_integer_exact",
+   "kind": "boundary",
+   "invariants": [
+    "integer_arithmetic_only",
+    "fifo_realized_pnl_exact"
+   ],
+   "fixture": "fixtures/boundary_large_integer_exact.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     91
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 5000000001250,
+    "fees_cents": 3,
+    "net_realized_cents": 5000000001247,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_huge_quantity_float_trap",
+   "kind": "boundary",
+   "invariants": [
+    "integer_arithmetic_only",
+    "fifo_realized_pnl_exact"
+   ],
+   "fixture": "fixtures/boundary_huge_quantity_float_trap.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     92
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 90071992547409930000,
+    "fees_cents": 0,
+    "net_realized_cents": 90071992547409930000,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_minimal_ids_seq_zero",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay_sorting",
+    "integer_arithmetic_only"
+   ],
+   "fixture": "fixtures/boundary_minimal_ids_seq_zero.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     1
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 0,
+    "fees_cents": 7,
+    "net_realized_cents": -7,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_sorting_unsorted_fills_seq_primary",
+   "kind": "positive",
+   "invariants": [
+    "deterministic_replay_sorting",
+    "fifo_realized_pnl_exact"
+   ],
+   "fixture": "fixtures/positive_sorting_unsorted_fills_seq_primary.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     30,
+     31,
+     32
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 6250,
+    "fees_cents": 0,
+    "net_realized_cents": 6250,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "positive_applied_and_duplicate_ids_sorted",
+   "kind": "positive",
+   "invariants": [
+    "deterministic_replay_sorting",
+    "fee_once_per_unique_fill"
+   ],
+   "fixture": "fixtures/positive_applied_and_duplicate_ids_sorted.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     501,
+     502,
+     503
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 15000,
+    "fees_cents": 12,
+    "net_realized_cents": 14988,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "boundary_duplicate_fill_ids_multiple_sorted",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_replay_sorting",
+    "fee_once_per_unique_fill"
+   ],
+   "fixture": "fixtures/boundary_duplicate_fill_ids_multiple_sorted.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     601,
+     602,
+     603
+    ],
+    "duplicate_fill_ids": [
+     601,
+     603
+    ],
+    "position": 1,
+    "realized_pnl_cents": 3750,
+    "fees_cents": 15,
+    "net_realized_cents": 3735,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_fee_carries_snapshot_and_unique_qty",
+   "kind": "positive",
+   "invariants": [
+    "fee_once_per_unique_fill"
+   ],
+   "fixture": "fixtures/positive_fee_carries_snapshot_and_unique_qty.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     611,
+     612
+    ],
+    "duplicate_fill_ids": [],
+    "position": 2,
+    "realized_pnl_cents": 10000,
+    "fees_cents": 49,
+    "net_realized_cents": 9951,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "negative_corrupt_duplicate_applied_fill_ids",
+   "kind": "negative",
+   "invariants": [
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/negative_corrupt_duplicate_applied_fill_ids.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_corrupt_duplicate_applied_recovery_ids",
+   "kind": "negative",
+   "invariants": [
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/negative_corrupt_duplicate_applied_recovery_ids.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_corrupt_lot_sum_mismatch",
+   "kind": "negative",
+   "invariants": [
+    "snapshot_lot_consistency",
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/negative_corrupt_lot_sum_mismatch.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_corrupt_mixed_lot_sides",
+   "kind": "boundary",
+   "invariants": [
+    "snapshot_lot_consistency",
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/boundary_corrupt_mixed_lot_sides.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_corrupt_empty_lots_nonzero_position",
+   "kind": "negative",
+   "invariants": [
+    "snapshot_lot_consistency",
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/negative_corrupt_empty_lots_nonzero_position.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_corrupt_negative_position_positive_lot",
+   "kind": "boundary",
+   "invariants": [
+    "snapshot_lot_consistency"
+   ],
+   "fixture": "fixtures/boundary_corrupt_negative_position_positive_lot.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_unknown_leg_continuous",
+   "kind": "negative",
+   "invariants": [
+    "status_precedence"
+   ],
+   "fixture": "fixtures/negative_unknown_leg_continuous.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_unknown_leg_empty_string",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_unknown_leg_empty_string.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_unknown_leg_trailing_space",
+   "kind": "negative",
+   "invariants": [
+    "status_precedence"
+   ],
+   "fixture": "fixtures/negative_unknown_leg_trailing_space.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_duplicate_recovery_same_session_replay",
+   "kind": "negative",
+   "invariants": [
+    "duplicate_recovery_rejected",
+    "session_scoped_idempotency",
+    "deterministic_replay_sorting"
+   ],
+   "fixture": "fixtures/negative_duplicate_recovery_same_session_replay.json",
+   "expected": {
+    "status": "duplicate_recovery",
+    "reason": "duplicate_recovery",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_duplicate_recovery_partial_replay_empty_fills",
+   "kind": "negative",
+   "invariants": [
+    "duplicate_recovery_rejected",
+    "session_scoped_idempotency"
+   ],
+   "fixture": "fixtures/negative_duplicate_recovery_partial_replay_empty_fills.json",
+   "expected": {
+    "status": "duplicate_recovery",
+    "reason": "duplicate_recovery",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_new_session_same_recovery_id_allowed",
+   "kind": "boundary",
+   "invariants": [
+    "session_scoped_idempotency",
+    "duplicate_recovery_rejected"
+   ],
+   "fixture": "fixtures/boundary_new_session_same_recovery_id_allowed.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     711
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 0,
+    "fees_cents": 5,
+    "net_realized_cents": -5,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_replay_exact_recovered_batch_rejected",
+   "kind": "boundary",
+   "invariants": [
+    "duplicate_recovery_rejected",
+    "duplicate_fill_rejected",
+    "session_scoped_idempotency"
+   ],
+   "fixture": "fixtures/boundary_replay_exact_recovered_batch_rejected.json",
+   "expected": {
+    "status": "duplicate_recovery",
+    "reason": "duplicate_recovery",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_duplicate_fill_same_session_reapplied",
+   "kind": "negative",
+   "invariants": [
+    "duplicate_fill_rejected",
+    "session_scoped_idempotency"
+   ],
+   "fixture": "fixtures/negative_duplicate_fill_same_session_reapplied.json",
+   "expected": {
+    "status": "duplicate_fill",
+    "reason": "duplicate_fill",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_duplicate_fill_one_of_many_rejected",
+   "kind": "negative",
+   "invariants": [
+    "duplicate_fill_rejected"
+   ],
+   "fixture": "fixtures/negative_duplicate_fill_one_of_many_rejected.json",
+   "expected": {
+    "status": "duplicate_fill",
+    "reason": "duplicate_fill",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_new_session_same_fill_id_allowed",
+   "kind": "boundary",
+   "invariants": [
+    "session_scoped_idempotency",
+    "duplicate_fill_rejected"
+   ],
+   "fixture": "fixtures/boundary_new_session_same_fill_id_allowed.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     120
+    ],
+    "duplicate_fill_ids": [],
+    "position": 1,
+    "realized_pnl_cents": 0,
+    "fees_cents": 5,
+    "net_realized_cents": -5,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_new_session_same_fill_repeated_identical",
+   "kind": "boundary",
+   "invariants": [
+    "session_scoped_idempotency",
+    "fee_once_per_unique_fill",
+    "deterministic_replay_sorting"
+   ],
+   "fixture": "fixtures/boundary_new_session_same_fill_repeated_identical.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     130
+    ],
+    "duplicate_fill_ids": [
+     130
+    ],
+    "position": 2,
+    "realized_pnl_cents": 0,
+    "fees_cents": 12,
+    "net_realized_cents": -12,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_recovery_new_id_reapplies_applied_fill_only",
+   "kind": "boundary",
+   "invariants": [
+    "duplicate_fill_rejected",
+    "session_scoped_idempotency"
+   ],
+   "fixture": "fixtures/boundary_recovery_new_id_reapplies_applied_fill_only.json",
+   "expected": {
+    "status": "duplicate_fill",
+    "reason": "duplicate_fill",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_conflict_fill_id_different_qty",
+   "kind": "negative",
+   "invariants": [
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/negative_conflict_fill_id_different_qty.json",
+   "expected": {
+    "status": "conflict",
+    "reason": "conflict",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_conflict_fill_id_different_seq",
+   "kind": "boundary",
+   "invariants": [
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/boundary_conflict_fill_id_different_seq.json",
+   "expected": {
+    "status": "conflict",
+    "reason": "conflict",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_conflict_fill_id_different_side",
+   "kind": "negative",
+   "invariants": [
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/negative_conflict_fill_id_different_side.json",
+   "expected": {
+    "status": "conflict",
+    "reason": "conflict",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_conflict_fill_id_different_price",
+   "kind": "negative",
+   "invariants": [
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/negative_conflict_fill_id_different_price.json",
+   "expected": {
+    "status": "conflict",
+    "reason": "conflict",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "positive_identical_duplicate_not_conflict",
+   "kind": "positive",
+   "invariants": [
+    "conflict_detection",
+    "deterministic_replay_sorting"
+   ],
+   "fixture": "fixtures/positive_identical_duplicate_not_conflict.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     805
+    ],
+    "duplicate_fill_ids": [
+     805
+    ],
+    "position": 2,
+    "realized_pnl_cents": 0,
+    "fees_cents": 14,
+    "net_realized_cents": -14,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": -1
+   }
+  },
+  {
+   "name": "boundary_precedence_invalid_over_corrupt",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "invalid_rejection",
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/boundary_precedence_invalid_over_corrupt.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_precedence_corrupt_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/boundary_precedence_corrupt_over_unknown_leg.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_precedence_unknown_leg_over_duplicate_recovery",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "duplicate_recovery_rejected"
+   ],
+   "fixture": "fixtures/boundary_precedence_unknown_leg_over_duplicate_recovery.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_precedence_duplicate_recovery_over_fill",
+   "kind": "negative",
+   "invariants": [
+    "status_precedence",
+    "duplicate_recovery_rejected",
+    "duplicate_fill_rejected"
+   ],
+   "fixture": "fixtures/negative_precedence_duplicate_recovery_over_fill.json",
+   "expected": {
+    "status": "duplicate_recovery",
+    "reason": "duplicate_recovery",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_precedence_conflict_over_duplicate_fill",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "conflict_detection",
+    "duplicate_fill_rejected"
+   ],
+   "fixture": "fixtures/boundary_precedence_conflict_over_duplicate_fill.json",
+   "expected": {
+    "status": "conflict",
+    "reason": "conflict",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_precedence_corrupt_over_duplicate_recovery",
+   "kind": "negative",
+   "invariants": [
+    "status_precedence",
+    "corrupt_snapshot_detection",
+    "duplicate_recovery_rejected"
+   ],
+   "fixture": "fixtures/negative_precedence_corrupt_over_duplicate_recovery.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "boundary_precedence_invalid_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/boundary_precedence_invalid_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "negative_precedence_duplicate_recovery_over_conflict",
+   "kind": "negative",
+   "invariants": [
+    "status_precedence",
+    "duplicate_recovery_rejected",
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/negative_precedence_duplicate_recovery_over_conflict.json",
+   "expected": {
+    "status": "duplicate_recovery",
+    "reason": "duplicate_recovery",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_top_session_id",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_top_session_id.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_top_leg",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_top_leg.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_top_fee_per_contract_cents",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_top_fee_per_contract_cents.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_top_snapshot",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_top_snapshot.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_missing_top_recovery",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_missing_top_recovery.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_packet_extra_top_key",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_packet_extra_top_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_session_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_session_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_session_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_session_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_session_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_session_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_session_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_session_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_session_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_session_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fee_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fee_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fee_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fee_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fee_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fee_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fee_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fee_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_session_id",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_session_id.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_position",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_position.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_realized_pnl_cents",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_realized_pnl_cents.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_fees_cents",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_fees_cents.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_applied_fill_ids",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_applied_fill_ids.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_applied_recovery_ids",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_applied_recovery_ids.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_missing_open_lots",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_missing_open_lots.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_extra_key",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_session_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_session_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_snapshot_session_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_session_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_session_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_session_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_position_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_position_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_position_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_position_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_position_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_position_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_realized_pnl_cents_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_realized_pnl_cents_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_realized_pnl_cents_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_realized_pnl_cents_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_realized_pnl_cents_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_realized_pnl_cents_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_fees_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_fees_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_snapshot_fees_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_fees_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_snapshot_fees_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_fees_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_fill_ids_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_fill_ids_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_fill_ids_element_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_fill_ids_element_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_fill_ids_element_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_fill_ids_element_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_fill_ids_element_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_fill_ids_element_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_applied_fill_ids_element_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_fill_ids_element_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_applied_fill_ids_element_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_fill_ids_element_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_recovery_ids_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_recovery_ids_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_recovery_ids_element_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_recovery_ids_element_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_recovery_ids_element_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_recovery_ids_element_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_applied_recovery_ids_element_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_recovery_ids_element_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_applied_recovery_ids_element_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_recovery_ids_element_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_applied_recovery_ids_element_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_applied_recovery_ids_element_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lots_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lots_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_length_two",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_length_two.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_length_four",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_length_four.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_side_unknown",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_side_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_qty_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_open_lot_qty_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_qty_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_open_lot_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_qty_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_qty_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_price_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_price_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_open_lot_price_zero_outright",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_price_zero_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_open_lot_price_negative_outright",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_price_negative_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_recovery_not_dict",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_not_dict.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_recovery_missing_recovery_id",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_missing_recovery_id.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_recovery_missing_fills",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_missing_fills.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_recovery_extra_key",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_extra_key.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_recovery_id_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_id_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_recovery_id_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_recovery_id_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_recovery_id_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_id_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_recovery_id_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_recovery_id_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fills_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fills_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_not_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_not_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_length_four",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_length_four.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_length_six",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_length_six.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_not_nested_list",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_not_nested_list.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_id_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_id_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_id_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_id_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_id_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_id_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_id_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_id_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_id_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_seq_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_seq_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_seq_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_seq_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_seq_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_seq_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_seq_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_seq_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_side_unknown",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_side_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_side_empty",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_side_empty.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_side_non_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_side_non_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_side_wrong_case",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_side_wrong_case.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_qty_zero",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_qty_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_qty_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_qty_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_qty_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_qty_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_qty_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_price_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_price_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_price_string",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_price_string.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fill_price_zero_outright",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_price_zero_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fill_price_negative_outright",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fill_price_negative_outright.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  }
+ ]
+}

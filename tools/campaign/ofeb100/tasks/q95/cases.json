@@ -1,0 +1,2052 @@
+{
+ "cases": [
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_not_dict.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_not_dict"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_missing_events.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_missing_events"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_missing_min_events.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_missing_min_events"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_missing_min_sessions.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_missing_min_sessions"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_missing_margin_cents.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_missing_margin_cents"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_missing_reported_claim.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_missing_reported_claim"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_packet_extra_key.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_packet_extra_key"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_events_not_list.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_events_not_list"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_events_empty.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_events_empty"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_not_list.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_not_list"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_wrong_length.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_wrong_length"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_id_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_id_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_id_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_id_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_id_negative.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_id_negative"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_id_duplicate.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_id_duplicate"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_session_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_session_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_session_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_session_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_session_zero.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_session_zero"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_session_negative.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_session_negative"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_direction_zero.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_direction_zero"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_direction_two.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_direction_two"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_direction_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_direction_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_direction_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_direction_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_detector_net_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_detector_net_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_detector_net_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_detector_net_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_reference_net_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_reference_net_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_event_reference_net_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_event_reference_net_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_events_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_events_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_events_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_events_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_events_zero.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_events_zero"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_events_negative.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_events_negative"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_sessions_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_sessions_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_sessions_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_sessions_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_sessions_zero.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_sessions_zero"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_min_sessions_negative.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_sessions_negative"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_margin_not_int.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_margin_not_int"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_margin_bool.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_margin_bool"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_margin_negative.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_margin_negative"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_reported_claim_not_string.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_reported_claim_not_string"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "invalid",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "invalid"
+   },
+   "fixture": "fixtures/invalid_reported_claim_unknown.json",
+   "invariants": [
+    "input_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_reported_claim_unknown"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 350,
+    "delta_sign": 1,
+    "delta_sum": 700,
+    "detector_sum": 900,
+    "event_count": 2,
+    "loso_max": 400,
+    "loso_min": 300,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 200,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/positive_accepted_superior.json",
+   "invariants": [
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "loso_computation",
+    "superiority_measurement",
+    "claim_precedence_acceptance",
+    "deterministic_replay"
+   ],
+   "kind": "positive",
+   "name": "positive_accepted_superior"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 250,
+    "event_count": 2,
+    "loso_max": 50,
+    "loso_min": -50,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 250,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/positive_accepted_parity_zero_crossing.json",
+   "invariants": [
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "loso_computation",
+    "superiority_measurement",
+    "claim_precedence_acceptance",
+    "deterministic_replay"
+   ],
+   "kind": "positive",
+   "name": "positive_accepted_parity_zero_crossing"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": -350,
+    "delta_sign": -1,
+    "delta_sum": -700,
+    "detector_sum": 200,
+    "event_count": 2,
+    "loso_max": -300,
+    "loso_min": -400,
+    "measured_claim": "inferior",
+    "reason": "ok",
+    "reference_sum": 900,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/positive_accepted_inferior.json",
+   "invariants": [
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "loso_computation",
+    "inferiority_measurement",
+    "claim_precedence_acceptance",
+    "deterministic_replay"
+   ],
+   "kind": "positive",
+   "name": "positive_accepted_inferior"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 3,
+    "delta_mean_num": 11,
+    "delta_sign": 1,
+    "delta_sum": 11,
+    "detector_sum": 9,
+    "event_count": 3,
+    "loso_max": 8,
+    "loso_min": 3,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": -2,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/positive_accepted_superior_reduced_mean.json",
+   "invariants": [
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "loso_computation",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "positive",
+   "name": "positive_accepted_superior_reduced_mean"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 10,
+    "delta_sign": 1,
+    "delta_sum": 20,
+    "detector_sum": 20,
+    "event_count": 2,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 1,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_min_events_equality.json",
+   "invariants": [
+    "sample_floors_thin",
+    "delta_exact_integer",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_min_events_equality"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "sample_floor",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "thin"
+   },
+   "fixture": "fixtures/boundary_min_events_one_below_thin.json",
+   "invariants": [
+    "sample_floors_thin",
+    "invalid_early_fields",
+    "honesty_superiority_rejection"
+   ],
+   "kind": "boundary",
+   "name": "boundary_min_events_one_below_thin"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 3,
+    "delta_mean_num": 11,
+    "delta_sign": 1,
+    "delta_sum": 11,
+    "detector_sum": 11,
+    "event_count": 3,
+    "loso_max": 6,
+    "loso_min": 5,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_min_sessions_equality.json",
+   "invariants": [
+    "sample_floors_thin",
+    "delta_exact_integer",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_min_sessions_equality"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "sample_floor",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "thin"
+   },
+   "fixture": "fixtures/boundary_min_sessions_one_below_thin.json",
+   "invariants": [
+    "sample_floors_thin",
+    "invalid_early_fields"
+   ],
+   "kind": "boundary",
+   "name": "boundary_min_sessions_one_below_thin"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 5,
+    "delta_sign": 1,
+    "delta_sum": 5,
+    "detector_sum": 5,
+    "event_count": 2,
+    "loso_max": 3,
+    "loso_min": 2,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_margin_zero_superior.json",
+   "invariants": [
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_margin_zero_superior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 11,
+    "delta_sign": 1,
+    "delta_sum": 11,
+    "detector_sum": 11,
+    "event_count": 2,
+    "loso_max": 6,
+    "loso_min": 5,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_above_margin_by_one_superior.json",
+   "invariants": [
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_above_margin_by_one_superior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 5,
+    "delta_sign": 1,
+    "delta_sum": 10,
+    "detector_sum": 10,
+    "event_count": 2,
+    "loso_max": 6,
+    "loso_min": 4,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_equal_margin_not_superior.json",
+   "invariants": [
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_equal_margin_not_superior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 9,
+    "delta_sign": 1,
+    "delta_sum": 9,
+    "detector_sum": 9,
+    "event_count": 2,
+    "loso_max": 5,
+    "loso_min": 4,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_below_margin_by_one.json",
+   "invariants": [
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_below_margin_by_one"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 2,
+    "delta_sign": 1,
+    "delta_sum": 6,
+    "detector_sum": 6,
+    "event_count": 3,
+    "loso_max": 8,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 3,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_loso_min_zero_not_superior.json",
+   "invariants": [
+    "loso_computation",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_min_zero_not_superior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 3,
+    "delta_sign": 1,
+    "delta_sum": 6,
+    "detector_sum": 6,
+    "event_count": 2,
+    "loso_max": 5,
+    "loso_min": 1,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_loso_min_positive_one_superior.json",
+   "invariants": [
+    "loso_computation",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_min_positive_one_superior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 9,
+    "delta_sign": 1,
+    "delta_sum": 9,
+    "detector_sum": 9,
+    "event_count": 2,
+    "loso_max": 10,
+    "loso_min": -1,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_loso_min_negative_one_not_superior.json",
+   "invariants": [
+    "loso_computation",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_min_negative_one_not_superior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": -9,
+    "delta_sign": -1,
+    "delta_sum": -9,
+    "detector_sum": 0,
+    "event_count": 2,
+    "loso_max": -4,
+    "loso_min": -5,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 9,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_above_neg_margin_by_one_not_inferior.json",
+   "invariants": [
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_above_neg_margin_by_one_not_inferior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": -5,
+    "delta_sign": -1,
+    "delta_sum": -10,
+    "detector_sum": 0,
+    "event_count": 2,
+    "loso_max": -4,
+    "loso_min": -6,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 10,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_equal_neg_margin_not_inferior.json",
+   "invariants": [
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_equal_neg_margin_not_inferior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": -11,
+    "delta_sign": -1,
+    "delta_sum": -11,
+    "detector_sum": 0,
+    "event_count": 2,
+    "loso_max": -5,
+    "loso_min": -6,
+    "measured_claim": "inferior",
+    "reason": "ok",
+    "reference_sum": 11,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_below_neg_margin_by_one_inferior.json",
+   "invariants": [
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_below_neg_margin_by_one_inferior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": -2,
+    "delta_sign": -1,
+    "delta_sum": -6,
+    "detector_sum": 3,
+    "event_count": 3,
+    "loso_max": 0,
+    "loso_min": -9,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 9,
+    "report_accepted": 1,
+    "session_count": 3,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_loso_max_zero_not_inferior.json",
+   "invariants": [
+    "loso_computation",
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_max_zero_not_inferior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": -3,
+    "delta_sign": -1,
+    "delta_sum": -6,
+    "detector_sum": 0,
+    "event_count": 2,
+    "loso_max": -1,
+    "loso_min": -5,
+    "measured_claim": "inferior",
+    "reason": "ok",
+    "reference_sum": 6,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_loso_max_negative_one_inferior.json",
+   "invariants": [
+    "loso_computation",
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_max_negative_one_inferior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": -7,
+    "delta_sign": -1,
+    "delta_sum": -7,
+    "detector_sum": 1,
+    "event_count": 2,
+    "loso_max": 1,
+    "loso_min": -8,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 8,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_loso_max_positive_not_inferior.json",
+   "invariants": [
+    "loso_computation",
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_loso_max_positive_not_inferior"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 1,
+    "delta_sign": 1,
+    "delta_sum": 1,
+    "detector_sum": 1,
+    "event_count": 1,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 1,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_sign_positive_one.json",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "delta_exact_integer",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_sign_positive_one"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": -1,
+    "delta_sign": -1,
+    "delta_sum": -1,
+    "detector_sum": 0,
+    "event_count": 1,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 1,
+    "report_accepted": 1,
+    "session_count": 1,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_sign_negative_one.json",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "delta_exact_integer",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_sign_negative_one"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 5,
+    "event_count": 1,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 5,
+    "report_accepted": 1,
+    "session_count": 1,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_delta_sign_zero_requested_parity.json",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "delta_exact_integer",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_delta_sign_zero_requested_parity"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 3,
+    "delta_sign": 1,
+    "delta_sum": 6,
+    "detector_sum": 6,
+    "event_count": 4,
+    "loso_max": 4,
+    "loso_min": 2,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_mean_reduced_gcd.json",
+   "invariants": [
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_mean_reduced_gcd"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 10,
+    "event_count": 2,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 10,
+    "report_accepted": 1,
+    "session_count": 2,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_mean_zero_encoded_zero_over_one.json",
+   "invariants": [
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_mean_zero_encoded_zero_over_one"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 1,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 1,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_valid_all_fields_minimal.json",
+   "invariants": [
+    "input_validation",
+    "sample_floors_thin",
+    "delta_exact_integer",
+    "sign_and_zero_crossing",
+    "claim_precedence_acceptance",
+    "deterministic_replay"
+   ],
+   "kind": "boundary",
+   "name": "boundary_valid_all_fields_minimal"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 4,
+    "event_count": 1,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "superiority_unestablished",
+    "reference_sum": 4,
+    "report_accepted": 0,
+    "session_count": 1,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/boundary_reported_superior_on_zero_delta_rejected.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "sign_and_zero_crossing",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_reported_superior_on_zero_delta_rejected"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 5,
+    "delta_sign": 1,
+    "delta_sum": 10,
+    "detector_sum": 10,
+    "event_count": 2,
+    "loso_max": 6,
+    "loso_min": 4,
+    "measured_claim": "parity",
+    "reason": "superiority_unestablished",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/boundary_reported_superior_on_equal_margin_rejected.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "boundary",
+   "name": "boundary_reported_superior_on_equal_margin_rejected"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 30,
+    "delta_sign": 1,
+    "delta_sum": 90,
+    "detector_sum": 120,
+    "event_count": 3,
+    "loso_max": 70,
+    "loso_min": 50,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 30,
+    "report_accepted": 1,
+    "session_count": 3,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_event_order_reversed.json",
+   "invariants": [
+    "event_order_independence",
+    "delta_exact_integer",
+    "loso_computation",
+    "deterministic_replay"
+   ],
+   "kind": "boundary",
+   "name": "boundary_event_order_reversed"
+  },
+  {
+   "boundary": true,
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 30,
+    "delta_sign": 1,
+    "delta_sum": 90,
+    "detector_sum": 90,
+    "event_count": 3,
+    "loso_max": 70,
+    "loso_min": 50,
+    "measured_claim": "superior",
+    "reason": "ok",
+    "reference_sum": 0,
+    "report_accepted": 1,
+    "session_count": 3,
+    "status": "accepted"
+   },
+   "fixture": "fixtures/boundary_event_order_rotated.json",
+   "invariants": [
+    "event_order_independence",
+    "delta_exact_integer",
+    "loso_computation",
+    "deterministic_replay"
+   ],
+   "kind": "boundary",
+   "name": "boundary_event_order_rotated"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 9,
+    "delta_sign": 1,
+    "delta_sum": 9,
+    "detector_sum": 9,
+    "event_count": 2,
+    "loso_max": 6,
+    "loso_min": 3,
+    "measured_claim": "parity",
+    "reason": "superiority_unestablished",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_superiority_rejected_below_margin.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "superiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "negative",
+   "name": "negative_superiority_rejected_below_margin"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 3,
+    "delta_sign": 1,
+    "delta_sum": 9,
+    "detector_sum": 9,
+    "event_count": 3,
+    "loso_max": 13,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "superiority_unestablished",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 3,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_superiority_rejected_loso_zero.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "loso_computation",
+    "superiority_measurement"
+   ],
+   "kind": "negative",
+   "name": "negative_superiority_rejected_loso_zero"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 1,
+    "delta_mean_num": 3,
+    "delta_sign": 1,
+    "delta_sum": 6,
+    "detector_sum": 6,
+    "event_count": 2,
+    "loso_max": 10,
+    "loso_min": -4,
+    "measured_claim": "parity",
+    "reason": "superiority_unestablished",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_superiority_rejected_loso_negative.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "loso_computation",
+    "superiority_measurement"
+   ],
+   "kind": "negative",
+   "name": "negative_superiority_rejected_loso_negative"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": -17,
+    "delta_sign": -1,
+    "delta_sum": -17,
+    "detector_sum": 0,
+    "event_count": 2,
+    "loso_max": -5,
+    "loso_min": -12,
+    "measured_claim": "inferior",
+    "reason": "superiority_unestablished",
+    "reference_sum": 17,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_superiority_rejected_measured_inferior.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "inferiority_measurement",
+    "claim_precedence_acceptance"
+   ],
+   "kind": "negative",
+   "name": "negative_superiority_rejected_measured_inferior"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 0,
+    "delta_mean_num": 0,
+    "delta_sign": 0,
+    "delta_sum": 0,
+    "detector_sum": 0,
+    "event_count": 0,
+    "loso_max": 0,
+    "loso_min": 0,
+    "measured_claim": "inconclusive",
+    "reason": "sample_floor",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 0,
+    "status": "thin"
+   },
+   "fixture": "fixtures/negative_superiority_rejected_thin.json",
+   "invariants": [
+    "honesty_superiority_rejection",
+    "sample_floors_thin",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "negative_superiority_rejected_thin"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 35,
+    "delta_sign": 1,
+    "delta_sum": 35,
+    "detector_sum": 35,
+    "event_count": 2,
+    "loso_max": 20,
+    "loso_min": 15,
+    "measured_claim": "superior",
+    "reason": "claim_mismatch",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_claim_mismatch_reported_parity_measured_superior.json",
+   "invariants": [
+    "claim_precedence_acceptance",
+    "superiority_measurement"
+   ],
+   "kind": "negative",
+   "name": "negative_claim_mismatch_reported_parity_measured_superior"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": 5,
+    "delta_sign": 1,
+    "delta_sum": 5,
+    "detector_sum": 5,
+    "event_count": 2,
+    "loso_max": 5,
+    "loso_min": 0,
+    "measured_claim": "parity",
+    "reason": "claim_mismatch",
+    "reference_sum": 0,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_claim_mismatch_reported_inferior_measured_parity.json",
+   "invariants": [
+    "claim_precedence_acceptance",
+    "inferiority_measurement"
+   ],
+   "kind": "negative",
+   "name": "negative_claim_mismatch_reported_inferior_measured_parity"
+  },
+  {
+   "expected": {
+    "delta_mean_den": 2,
+    "delta_mean_num": -35,
+    "delta_sign": -1,
+    "delta_sum": -35,
+    "detector_sum": 0,
+    "event_count": 2,
+    "loso_max": -15,
+    "loso_min": -20,
+    "measured_claim": "inferior",
+    "reason": "claim_mismatch",
+    "reference_sum": 35,
+    "report_accepted": 0,
+    "session_count": 2,
+    "status": "rejected"
+   },
+   "fixture": "fixtures/negative_claim_mismatch_reported_parity_measured_inferior.json",
+   "invariants": [
+    "claim_precedence_acceptance",
+    "inferiority_measurement"
+   ],
+   "kind": "negative",
+   "name": "negative_claim_mismatch_reported_parity_measured_inferior"
+  }
+ ]
+}
