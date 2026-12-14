@@ -1,0 +1,37 @@
+[
+  {
+    "defect": "budget<0 -> invalid has no case: removing it passes 17/17",
+    "mutant": "m9_budget_negative",
+    "signal": "case_mismatch",
+    "before": "0/17",
+    "after": "1/22"
+  },
+  {
+    "defect": "enter_cents<exit_cents has no case (only equality): checking enter==exit passes 17/17",
+    "mutant": "m10_inverted_band",
+    "signal": "case_mismatch",
+    "before": "0/17",
+    "after": "1/22"
+  },
+  {
+    "defect": "unknown_leg-before-warmup precedence unexercised: swapping the order passes 17/17",
+    "mutant": "m11_unknown_leg_after_warmup",
+    "signal": "case_mismatch",
+    "before": "0/17",
+    "after": "1/22"
+  },
+  {
+    "defect": "invalid-before-warmup precedence unexercised: checking warmup first passes 17/17",
+    "mutant": "m12_warmup_before_invalid",
+    "signal": "case_mismatch",
+    "before": "0/17",
+    "after": "2/22"
+  },
+  {
+    "defect": "warm-up floor has no non-empty short-tape warmup case: returning warmup only when len(obs) < min(window,2) passes 17/17",
+    "mutant": "m13_short_tape_warmup",
+    "signal": "case_mismatch",
+    "before": "0/17",
+    "after": "1/22"
+  }
+]
