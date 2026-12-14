@@ -271,3 +271,15 @@ specific case named above, followed by acceptance with any residual divergence r
 rather than triggering another cycle. q05, q06 and q17 need one case each. q41's two remaining findings
 are also single-case (split the 30-lot and 4x-peak gates across different IDs on one side; add a
 boundary where binary floats miss exactly 1/4).
+
+## Correction to the commit record: 8b46fde contains twenty task directories, not seventeen
+
+`8b46fde` says "seventeen correctives" and was made with `git add -A tools/campaign/ofeb100/tasks/`
+while q83 and q85 were still being corrected in the same tree. It therefore also captured their
+in-progress files, plus q04's PROBES.json. Nothing in it is wrong - `361ef78` finalises q83 and q85 and
+every task in the tree validates - but the commit boundary does not match its message, and a reviewer
+checking "which work landed in that commit" would find twenty directories.
+
+The fix is procedural, not historical: from here, task commits name their paths explicitly instead of
+sweeping the tasks tree. History is not rewritten, because a rewritten pushed branch is worse evidence
+than a documented discrepancy.
