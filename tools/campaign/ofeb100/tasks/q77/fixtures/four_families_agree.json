@@ -1,0 +1,35 @@
+{
+ "max_age_ms": 500,
+ "min_confidence_bps": 5000,
+ "min_families": 4,
+ "sources": [
+  {
+   "accuracy_bps": 6000,
+   "age_ms": 10,
+   "dependency": "tape",
+   "source_id": "s1",
+   "vote": 1
+  },
+  {
+   "accuracy_bps": 6500,
+   "age_ms": 20,
+   "dependency": "profile",
+   "source_id": "s2",
+   "vote": 1
+  },
+  {
+   "accuracy_bps": 7000,
+   "age_ms": 30,
+   "dependency": "depth",
+   "source_id": "s3",
+   "vote": 1
+  },
+  {
+   "accuracy_bps": 5500,
+   "age_ms": 40,
+   "dependency": "vendor_flow",
+   "source_id": "s4",
+   "vote": 1
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+# violates: no_entry_invalid_state
+# balanced odds are turned into an entry instead of an abstention
+"""Combine conditionally independent signal families into one edge in basis points.
+
+Every accuracy is an integer number of basis points. One family contributes the exact likelihood
+ratio a/(10000-a) for an up vote and its reciprocal for a down vote; the product over families is
+kept as an integer numerator and denominator, so nothing is ever rounded until the single stated
+floor at the end. `N` is the numerator of the odds for UP, `D` the denominator.
+"""
+
+
+def _verdict(action, reason, counted, excluded, direction=None, confidence=None):
+    return {"action": action, "reason": reason, "direction": direction,
+            "confidence_bps": confidence, "counted_families": counted,
+            "excluded": sorted(excluded)}
+
+
+def combine_signals(payload):
+    sources = payload["sources"]
+    min_families = payload["min_families"]
+    threshold = payload["min_confidence_bps"]
+    max_age = payload["max_age_ms"]
+
+    # Rule 1: an accuracy outside 5000..9999 cannot be turned into a finite likelihood ratio.
+    invalid = sorted("%s:invalid_accuracy" % src["source_id"] for src in sources
+                     if src["accuracy_bps"] < 5000 or src["accuracy_bps"] > 9999)
+    if invalid:
+        return _verdict("reject", "invalid_source", 0, invalid)
+
+    # Rule 2: admissibility. Staleness is tested before informativeness, and the first reason wins.
+    excluded = []
+    admissible = []
+    for src in sources:
+        if src["age_ms"] > max_age:
+            excluded.append("%s:stale" % src["source_id"])
+        elif src["accuracy_bps"] == 5000:
+            excluded.append("%s:uninformative" % src["source_id"])
+        else:
+            admissible.append(src)
+
+    # Rule 3: one representative per dependency family - best accuracy, then lowest id.
+    best = {}
+    for src in admissible:
+        held = best.get(src["dependency"])
+        if (held is None
+                or src["accuracy_bps"] > held["accuracy_bps"]
+                or (src["accuracy_bps"] == held["accuracy_bps"]
+                    and src["source_id"] < held["source_id"])):
+            best[src["dependency"]] = src
+    reps = list(best.values())
+    for src in admissible:
+        if not any(src is rep for rep in reps):
+            excluded.append("%s:shadowed" % src["source_id"])
+
+    # Rule 4: quorum counts only representatives that actually take a side.
+    voting = [rep for rep in reps if rep["vote"] != 0]
+    counted = len(voting)
+    if counted < min_families:
+        return _verdict("abstain", "insufficient_sources", counted, excluded)
+
+    # Rule 5: exact product of likelihood ratios, numerator of the odds for UP.
+    upper, lower = 1, 1
+    for rep in voting:
+        acc = rep["accuracy_bps"]
+        if rep["vote"] > 0:
+            upper *= acc
+            lower *= 10000 - acc
+        else:
+            upper *= 10000 - acc
+            lower *= acc
+    if upper == lower and False:
+        return _verdict("abstain", "no_net_evidence", counted, excluded)
+
+    # Rule 6: direction, then the one floor, then the threshold.
+    if upper > lower:
+        direction, strong, weak = "up", upper, lower
+    else:
+        direction, strong, weak = "down", lower, upper
+    confidence = (10000 * strong) // (strong + weak)
+    if confidence < threshold:
+        return _verdict("abstain", "below_threshold", counted, excluded)
+    return _verdict("enter", "combined", counted, excluded, direction, confidence)

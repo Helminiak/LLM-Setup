@@ -1,0 +1,568 @@
+{
+ "cases": [
+  {
+   "name": "two_independent_families_agree_up",
+   "kind": "positive",
+   "rule": "[OWNER] Two families, 7000 and 6500, both vote up. N = 7000*6500 = 45,500,000 and D = 3000*3500 = 10,500,000, so the confidence is 10000*45,500,000//56,000,000 = 8125, above the 7000 threshold.",
+   "fixture": "fixtures/two_independent_families_agree_up.json",
+   "invariants": [
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 8125,
+    "counted_families": 2,
+    "excluded": []
+   }
+  },
+  {
+   "name": "two_independent_families_agree_down",
+   "kind": "positive",
+   "rule": "[OWNER] The mirror of the up case: 6500 and 7000 both vote down, so N = 3500*3000 = 10,500,000 and D = 6500*7000 = 45,500,000. Strong is D, direction is down, and the confidence is the same 8125, above 8000.",
+   "fixture": "fixtures/two_independent_families_agree_down.json",
+   "invariants": [
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "down",
+    "confidence_bps": 8125,
+    "counted_families": 2,
+    "excluded": []
+   }
+  },
+  {
+   "name": "three_families_mixed_accuracies_agree",
+   "kind": "positive",
+   "rule": "[OWNER] Three families at 6000, 7000 and 7500 all vote up. N = 315e9 and D = 30e9, so 10000*315//345 = 9130, above the 9000 threshold.",
+   "fixture": "fixtures/three_families_mixed_accuracies_agree.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 9130,
+    "counted_families": 3,
+    "excluded": []
+   }
+  },
+  {
+   "name": "four_families_agree",
+   "kind": "positive",
+   "rule": "[OWNER] Four distinct families at 6000, 6500, 7000 and 5500 all vote up. N and D are four-factor products, and 10000*N//(N+D) = 8881 for the 15015/16905 ratio.",
+   "fixture": "fixtures/four_families_agree.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 8881,
+    "counted_families": 4,
+    "excluded": []
+   }
+  },
+  {
+   "name": "same_dependency_collapses_to_one",
+   "kind": "negative",
+   "rule": "[OWNER] s1 and s2 both read the tape lineage at 7000 and 6000; rule 3 keeps s1 and shadows s2. With s3 at 5500 the arithmetic is 7000*5500 over 3000*4500, giving 7403, not the 8105 that counting the duplicate would give.",
+   "fixture": "fixtures/same_dependency_collapses_to_one.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 7403,
+    "counted_families": 2,
+    "excluded": [
+     "s2:shadowed"
+    ]
+   }
+  },
+  {
+   "name": "no_net_evidence_equal_opposition",
+   "kind": "negative",
+   "rule": "[OWNER] Two families, both 6000, one up and one down: N = 6000*4000 = D, so the evidence is exactly balanced and the answer is no_net_evidence, not an entry at the 5000 floor.",
+   "fixture": "fixtures/no_net_evidence_equal_opposition.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "no_net_evidence",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 2,
+    "excluded": []
+   }
+  },
+  {
+   "name": "insufficient_families_abstains",
+   "kind": "negative",
+   "rule": "[OWNER] Two families at 8000 and 7000 vote up, which would be a 9032 entry, but min_families is 3. Rule 4 outranks the arithmetic, so the answer abstains.",
+   "fixture": "fixtures/insufficient_families_abstains.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 2,
+    "excluded": []
+   }
+  },
+  {
+   "name": "stale_source_excluded",
+   "kind": "negative",
+   "rule": "[OWNER] The tape source at 7000 is 501 ms old against a 500 ms limit, so it is stale and excluded; the profile source at 7000 carries the answer alone at 7000, not the 8448 two families would give.",
+   "fixture": "fixtures/stale_source_excluded.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 7000,
+    "counted_families": 1,
+    "excluded": [
+     "s1:stale"
+    ]
+   }
+  },
+  {
+   "name": "age_at_max_is_admissible",
+   "kind": "boundary",
+   "rule": "[OWNER] An age of exactly max_age_ms is admissible: 6500 and 6000 both count, giving 10000*39//53 = 7358.",
+   "fixture": "fixtures/age_at_max_is_admissible.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 7358,
+    "counted_families": 2,
+    "excluded": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "age_one_past_max_is_stale",
+   "kind": "boundary",
+   "rule": "[OWNER] One millisecond past the limit the source is stale, so only one family votes and the quorum of 2 fails.",
+   "fixture": "fixtures/age_one_past_max_is_stale.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 1,
+    "excluded": [
+     "s1:stale"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "confidence_exactly_at_threshold_enters",
+   "kind": "boundary",
+   "rule": "[OWNER] The 8125 combination against a threshold of exactly 8125 enters: rule 6 compares with <, not <=.",
+   "fixture": "fixtures/confidence_exactly_at_threshold_enters.json",
+   "invariants": [
+    "deterministic_limits",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 8125,
+    "counted_families": 2,
+    "excluded": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "confidence_one_bps_below_threshold_abstains",
+   "kind": "boundary",
+   "rule": "[OWNER] The same 8125 combination against 8126 abstains with below_threshold; the counted families are still reported.",
+   "fixture": "fixtures/confidence_one_bps_below_threshold_abstains.json",
+   "invariants": [
+    "deterministic_limits",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "below_threshold",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 2,
+    "excluded": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "accuracy_5000_is_uninformative",
+   "kind": "boundary",
+   "rule": "[OWNER] A source at exactly 5000 is valid but carries no evidence: it is excluded and cannot satisfy the quorum, so one remaining family is not enough.",
+   "fixture": "fixtures/accuracy_5000_is_uninformative.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 1,
+    "excluded": [
+     "s1:uninformative"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "confidence_truncates_not_rounds",
+   "kind": "boundary",
+   "rule": "[OWNER] 7000 and 6000 up give 10000*42//54 = 7777.77, floored to 7777, not rounded to 7778.",
+   "fixture": "fixtures/confidence_truncates_not_rounds.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 7777,
+    "counted_families": 2,
+    "excluded": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "accuracy_9999_is_accepted",
+   "kind": "boundary",
+   "rule": "[OWNER] 9999 is the largest admissible accuracy: a single source gives 10000*9999//10000 = 9999 exactly, which meets a threshold of 9999.",
+   "fixture": "fixtures/accuracy_9999_is_accepted.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 9999,
+    "counted_families": 1,
+    "excluded": []
+   },
+   "boundary": true
+  },
+  {
+   "name": "family_tie_uses_lowest_source_id",
+   "kind": "boundary",
+   "rule": "[OWNER] Two members of one family both at 6500 disagree; the tie-break takes the lowest source_id, so s_a's up vote represents the family and s_b's down vote is discarded.",
+   "fixture": "fixtures/family_tie_uses_lowest_source_id.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 6500,
+    "counted_families": 1,
+    "excluded": [
+     "s_b:shadowed"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "disagreeing_shadowed_source_is_discarded",
+   "kind": "interaction",
+   "rule": "[OWNER] A 6000 down vote inside the tape family is shadowed by the 7000 up vote, so the counted pairs are 7000 up and 7000 up: 10000*49//58 = 8448. Counting the shadowed opposing vote would cancel one family and give 7840.",
+   "fixture": "fixtures/disagreeing_shadowed_source_is_discarded.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 8448,
+    "counted_families": 2,
+    "excluded": [
+     "s2:shadowed"
+    ]
+   }
+  },
+  {
+   "name": "stale_representative_yields_to_fresh_member",
+   "kind": "interaction",
+   "rule": "[OWNER] Admissibility (rule 2) runs before family selection (rule 3): the stale 8000 member is excluded and the fresh 6000 member of the same family becomes its representative, so the answer is 6000, not an abstention and not 8000.",
+   "fixture": "fixtures/stale_representative_yields_to_fresh_member.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 6000,
+    "counted_families": 1,
+    "excluded": [
+     "s1:stale"
+    ]
+   }
+  },
+  {
+   "name": "idle_representative_shadows_voting_member",
+   "kind": "interaction",
+   "rule": "[OWNER] The 7500 member of the tape family votes 0, so it represents the family and silences the 6500 up vote beside it; only one family votes and the quorum of 2 fails.",
+   "fixture": "fixtures/idle_representative_shadows_voting_member.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 1,
+    "excluded": [
+     "s2:shadowed"
+    ]
+   }
+  },
+  {
+   "name": "insufficient_outranks_no_net_evidence",
+   "kind": "interaction",
+   "rule": "[OWNER] Two families at 6000 oppose exactly, which is no_net_evidence, but min_families is 3, so rule 4 decides first and the reason is insufficient_sources.",
+   "fixture": "fixtures/insufficient_outranks_no_net_evidence.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 2,
+    "excluded": []
+   }
+  },
+  {
+   "name": "insufficient_outranks_below_threshold",
+   "kind": "interaction",
+   "rule": "[OWNER] One 6000 family is both short of the quorum of 2 and far below the 9000 threshold; rule 4 outranks rule 6, so the reason is insufficient_sources.",
+   "fixture": "fixtures/insufficient_outranks_below_threshold.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 1,
+    "excluded": []
+   }
+  },
+  {
+   "name": "reject_accuracy_below_5000",
+   "kind": "risk",
+   "rule": "[OWNER] A source at 4900 is worse than a coin flip and its ratio is not usable evidence. Rule 1 rejects the whole request even though the other source at 9000 would enter alone.",
+   "fixture": "fixtures/reject_accuracy_below_5000.json",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_source",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s1:invalid_accuracy"
+    ]
+   }
+  },
+  {
+   "name": "reject_accuracy_10000",
+   "kind": "risk",
+   "rule": "[OWNER] 10000 implies an infinite ratio and is rejected, so the 7000 source never gets to speak.",
+   "fixture": "fixtures/reject_accuracy_10000.json",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_source",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s1:invalid_accuracy"
+    ]
+   }
+  },
+  {
+   "name": "reject_outranks_staleness",
+   "kind": "risk",
+   "rule": "[OWNER] Rule 1 outranks rule 2: with one stale source and one impossible accuracy the answer is reject, and excluded lists only the invalid entry, not the stale one.",
+   "fixture": "fixtures/reject_outranks_staleness.json",
+   "invariants": [
+    "no_entry_invalid_state"
+   ],
+   "expected": {
+    "action": "reject",
+    "reason": "invalid_source",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s2:invalid_accuracy"
+    ]
+   }
+  },
+  {
+   "name": "stale_high_accuracy_cannot_supply_independence",
+   "kind": "risk",
+   "rule": "[OWNER] A 9000 source that is 600 ms old is not evidence, and no fresh source can stand in for the second family it would have provided, so the answer abstains.",
+   "fixture": "fixtures/stale_high_accuracy_cannot_supply_independence.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 1,
+    "excluded": [
+     "s1:stale"
+    ]
+   }
+  },
+  {
+   "name": "stale_and_uninformative_is_tagged_stale",
+   "kind": "interaction",
+   "rule": "[OWNER] One source is both 501 ms old and at exactly 5000. Rule 2 tests staleness first, so the entry is s1:stale, not s1:uninformative, and the fresh 6500 family still enters.",
+   "fixture": "fixtures/stale_and_uninformative_is_tagged_stale.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 6500,
+    "counted_families": 1,
+    "excluded": [
+     "s1:stale"
+    ]
+   }
+  },
+  {
+   "name": "excluded_is_sorted_by_id",
+   "kind": "boundary",
+   "rule": "[OWNER] The payload lists z9 before a1 and both are stale, so insertion order and sort order differ: excluded must be a1 then z9, which is the only ordering rule.",
+   "fixture": "fixtures/excluded_is_sorted_by_id.json",
+   "invariants": [
+    "deterministic_limits"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 7000,
+    "counted_families": 1,
+    "excluded": [
+     "a1:stale",
+     "z9:stale"
+    ]
+   },
+   "boundary": true
+  },
+  {
+   "name": "no_sources_abstains",
+   "kind": "risk",
+   "rule": "[OWNER] An empty source list has no representative to count, so the quorum fails before any arithmetic.",
+   "fixture": "fixtures/no_sources_abstains.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": []
+   }
+  },
+  {
+   "name": "all_uninformative_abstains",
+   "kind": "risk",
+   "rule": "[OWNER] Two sources at 5000 in different families carry no evidence; both are excluded and counted_families stays 0, so there is no entry at the 5000 floor.",
+   "fixture": "fixtures/all_uninformative_abstains.json",
+   "invariants": [
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "abstain",
+    "reason": "insufficient_sources",
+    "direction": null,
+    "confidence_bps": null,
+    "counted_families": 0,
+    "excluded": [
+     "s1:uninformative",
+     "s2:uninformative"
+    ]
+   }
+  },
+  {
+   "name": "exact_threshold_entry_on_minimum_evidence",
+   "kind": "risk",
+   "rule": "[OWNER] One fresh 8000 family against a threshold of exactly 8000 enters with no margin at 10000*8000//10000 = 8000, while the stale 8000 source beside it is excluded; counting that expired source would have reported 9411 instead.",
+   "fixture": "fixtures/exact_threshold_entry_on_minimum_evidence.json",
+   "invariants": [
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "action": "enter",
+    "reason": "combined",
+    "direction": "up",
+    "confidence_bps": 8000,
+    "counted_families": 1,
+    "excluded": [
+     "s1:stale"
+    ]
+   }
+  }
+ ]
+}

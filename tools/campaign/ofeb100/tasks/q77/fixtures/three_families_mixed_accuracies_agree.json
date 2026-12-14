@@ -1,0 +1,28 @@
+{
+ "max_age_ms": 500,
+ "min_confidence_bps": 9000,
+ "min_families": 3,
+ "sources": [
+  {
+   "accuracy_bps": 6000,
+   "age_ms": 50,
+   "dependency": "tape",
+   "source_id": "s1",
+   "vote": 1
+  },
+  {
+   "accuracy_bps": 7000,
+   "age_ms": 60,
+   "dependency": "profile",
+   "source_id": "s2",
+   "vote": 1
+  },
+  {
+   "accuracy_bps": 7500,
+   "age_ms": 70,
+   "dependency": "depth",
+   "source_id": "s3",
+   "vote": 1
+  }
+ ]
+}
