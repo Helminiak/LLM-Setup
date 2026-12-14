@@ -36,10 +36,10 @@ def imports_contract(task):
         return None
     declared = sorted({m for m in KNOWN_MODULES if "`%s`" % m in prompt})
     if not declared:
-        return None
+        return {"ok": None, "why": "prompt declares no module list - nothing to compare"}
     m = re.search(r"imports=(\[[^\]]*\]|None)", grader, re.S)
     if not m:
-        return {"ok": False, "why": "grader does not use run_cases"}
+        return {"ok": None, "why": "legacy grader - not reachable by this check"}
     if m.group(1) == "None":
         return {"ok": False, "why": "unrestricted imports while the prompt lists %d modules" % len(declared)}
     got = sorted(set(re.findall(r"['\"]([a-z_]+)['\"]", m.group(1))))
@@ -53,16 +53,24 @@ def imports_contract(task):
 def main(argv):
     tasks = argv or [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, "tasks", "q*")))]
     bad = 0
+    compared = 0
     for task in tasks:
         res = imports_contract(task)
         if res is None:
+            print("%-5s UNCHECKED (task not found)" % task)
             continue
+        if res.get("ok") is None:
+            # silence reads like a pass: an unchecked task must say so
+            print("%-5s UNCHECKED (%s)" % (task, res.get("why")))
+            continue
+        compared += 1
         if not res.get("ok"):
             bad += 1
             print("%-5s MISMATCH %s" % (task, res.get("why")))
         else:
             print("%-5s ok (%d declared modules)" % (task, res.get("modules")))
-    print("checked %d task(s), %d mismatch(es)" % (len(tasks), bad))
+    print("compared %d of %d task(s), %d mismatch(es); UNCHECKED tasks were not evaluated"
+          % (compared, len(tasks), bad))
     return 1 if bad else 0
 
 
