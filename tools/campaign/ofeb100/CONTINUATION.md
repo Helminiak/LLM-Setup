@@ -317,3 +317,21 @@ rejected since that receipt cannot be re-reviewed until the work actually change
 Lane capacity is the binding constraint. Codex is out until 18:06 on its usage limit; Claude runs one
 audit per five-minute tick. That is roughly twelve audits an hour against 65 admissible cards, so the
 remainder is a matter of hours of subscription time, and no paid fallback will be used to shorten it.
+
+## 17:10 ET — 2h20m unattended: the lane ran, the corrective queue did not
+
+Between 14:47 and 17:10 the bridge audited 33 more cards unassisted: **37 audits, 4 SOUND, 33 DEFECTIVE**
+(q89 14:15, q18 14:45, q69 16:15, q73 16:20). Every corrective queued at 14:47 still stood unexamined,
+because nothing in the system corrects a card - only the supervisor dispatches that work. An idle
+supervisor is therefore a growing DEFECTIVE queue, not a steady state.
+
+State at 17:10: accepted 26, admissible 39, 26 cards carrying fresh findings, 7 parked past the
+corrective limit (q01, q05, q14, q06, q17, q21, q41), 2 structurally blocked (q51, MAINT-1).
+
+Twenty-six correctives went out in six parallel batches. The instruction that matters, learned from the
+17-task batch that was re-rejected 15 times in the 15:00-16:00 window: write the wrong implementation
+FIRST and confirm it passes the entire current suite, then add the one case that kills it. Batches that
+start from the case rather than from the violation are what produced cases that did not discriminate.
+
+Acceptance rate is unchanged at ~11% per audit. The method is not failing to work; it is working at the
+rate the auditors' standard allows, which is roughly one acceptance per nine audits.
