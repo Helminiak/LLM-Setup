@@ -792,6 +792,183 @@
         "status": "missing",
         "classes": []
       }
+    },
+    {
+      "name": "threshold_absorbed_minus29_indistinct",
+      "kind": "boundary",
+      "invariants": [
+        "discriminating_statistic",
+        "signed_excess"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/threshold_absorbed_minus29_indistinct.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -145000,
+            "up_cents": 43750,
+            "down_cents": 80000,
+            "stat": -29,
+            "verdict": "indistinct"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 12,
+            "excess_cents": 145000,
+            "up_cents": 62500,
+            "down_cents": 26250,
+            "stat": 29,
+            "verdict": "indistinct"
+          }
+        ]
+      }
+    },
+    {
+      "name": "absorbed_seven_sessions_impulse_six",
+      "kind": "positive",
+      "invariants": [
+        "class_minimum",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/absorbed_seven_sessions_impulse_six.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 7,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "long_direction_calendar_and_outright",
+      "kind": "positive",
+      "invariants": [
+        "matched_baseline",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/long_direction_calendar_and_outright.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 145000,
+            "up_cents": 81250,
+            "down_cents": 8750,
+            "stat": 80,
+            "verdict": "cont"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -192,
+            "excess_cents": -395000,
+            "up_cents": 0,
+            "down_cents": 90000,
+            "stat": -100,
+            "verdict": "rev"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed_direction_absorbed",
+      "kind": "positive",
+      "invariants": [
+        "signed_excess",
+        "matched_baseline",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/mixed_direction_absorbed.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 96,
+            "excess_cents": 240000,
+            "up_cents": 80000,
+            "down_cents": 0,
+            "stat": 100,
+            "verdict": "cont"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty_bursts_returns_thin",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/empty_bursts_returns_thin.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "empty_baselines_returns_missing",
+      "kind": "negative",
+      "invariants": [
+        "matched_baseline"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/empty_baselines_returns_missing.json",
+      "expected": {
+        "status": "missing",
+        "classes": []
+      }
     }
   ]
 }

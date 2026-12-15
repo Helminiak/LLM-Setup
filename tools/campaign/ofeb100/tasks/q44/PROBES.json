@@ -110,5 +110,54 @@
   "signal": "case_mismatch",
   "before": "0/40",
   "after": "2/58"
+ },
+ {
+  "defect": "Class verdict must be 'rev' only when SCS <= -30; an SCS of -29 must be 'indistinct', so the negative threshold must be bracketed from both sides.",
+  "mutant": "m19_neg_threshold_minus29",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
+ },
+ {
+  "defect": "Each class row's 'sessions' field must be the number of distinct sessions in that class, even when that differs from the packet-wide session count or from 6.",
+  "mutant": "m20_sessions_global",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
+ },
+ {
+  "defect": "tick_cents is 1250 for 'outright' and 250 for 'calendar' regardless of direction; a direction=+1 calendar burst must be weighted at 250 cents.",
+  "mutant": "m21_calendar_cents_short_only",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
+ },
+ {
+  "defect": "A baseline row matches only bursts with the same session, direction AND book; the book key must be enforced for direction=+1 as well as direction=-1.",
+  "mutant": "m22_baseline_book_long_only",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
+ },
+ {
+  "defect": "For each burst of a class, d is that burst's own direction; a class may mix direction=+1 and -1 bursts in the graded path.",
+  "mutant": "m23_direction_from_first",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
+ },
+ {
+  "defect": "Input contract permits empty bursts and empty baselines lists. Empty bursts must return status \"thin\" (both named classes have zero bursts/sessions); non-empty bursts with an empty baselines list must return \"missing\" because every burst lacks its baseline. No fixture exercises either empty collection; a candidate mishandling empties passes the current suite.",
+  "mutant": "m24_empty_bursts_indistinct",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
+ },
+ {
+  "defect": "Input contract permits empty bursts and empty baselines lists. Empty bursts must return status \"thin\" (both named classes have zero bursts/sessions); non-empty bursts with an empty baselines list must return \"missing\" because every burst lacks its baseline. No fixture exercises either empty collection; a candidate mishandling empties passes the current suite.",
+  "mutant": "m25_empty_baselines_thin",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/70"
  }
 ]
