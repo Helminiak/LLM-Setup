@@ -299,6 +299,56 @@
       "boundary": false,
       "expected": {"status":"ready","route_entry_qty":1,"working_entry_ids":[],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":1,"stop_stress_loss_cents":null,"accounting":{"position_qty":1,"avg_entry_ticks":[100,1],"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
       "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass","m_dup_shadow":"fail"}
+    },
+    {
+      "name": "market_selection_prefers_greatest_event_over_recv",
+      "kind": "boundary",
+      "input": "market_selection_prefers_greatest_event_over_recv",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":1,"working_entry_ids":[],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":1,"stop_stress_loss_cents":null,"accounting":{"position_qty":1,"avg_entry_ticks":[100,1],"gross_realized_cents":0,"gross_unrealized_cents":37500,"costs_cents":0,"net_pnl_cents":37500}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass","m16_event_recv_key_swap":"fail"}
+    },
+    {
+      "name": "healthy_gate_zero_permit_routes_zero",
+      "kind": "boundary",
+      "input": "healthy_gate_zero_permit_routes_zero",
+      "invariants": ["no_unauthorized_size_increase"],
+      "classes": ["boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":0,"working_entry_ids":[],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":0,"stop_stress_loss_cents":0,"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass","m17_permit_zero_unlimited":"fail"}
+    },
+    {
+      "name": "late_halt_is_excluded",
+      "kind": "causality",
+      "input": "late_halt_is_excluded",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["causality","boundary"],
+      "boundary": true,
+      "expected": {"status":"ready","route_entry_qty":1,"working_entry_ids":[],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":0,"stop_stress_loss_cents":0,"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass","m18_late_halt_included":"fail"}
+    },
+    {
+      "name": "cancel_ack_unknown_id_is_noop",
+      "kind": "positive",
+      "input": "cancel_ack_unknown_id_is_noop",
+      "invariants": ["failsafe_on_stale_or_unknown"],
+      "classes": ["positive"],
+      "boundary": false,
+      "expected": {"status":"ready","route_entry_qty":1,"working_entry_ids":[5],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":0,"stop_stress_loss_cents":0,"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass","m19_cancel_ack_nonmember":"fail"}
+    },
+    {
+      "name": "fifo_fill_matches_multiple_lots",
+      "kind": "positive",
+      "input": "fifo_fill_matches_multiple_lots",
+      "invariants": ["no_unauthorized_size_increase"],
+      "classes": ["positive"],
+      "boundary": false,
+      "expected": {"status":"ready","route_entry_qty":1,"working_entry_ids":[],"cancel_entry_ids":[],"preserve_stop":null,"covered_qty":0,"uncovered_qty":0,"stop_stress_loss_cents":0,"accounting":{"position_qty":0,"avg_entry_ticks":null,"gross_realized_cents":0,"gross_unrealized_cents":0,"costs_cents":0,"net_pnl_cents":0}},
+      "implementations": {"reference":"pass","alt_correct":"pass","m1":"pass","m2":"pass","m3":"pass","m20_single_lot_match":"fail"}
     }
   ]
 }

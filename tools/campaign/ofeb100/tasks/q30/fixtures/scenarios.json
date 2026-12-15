@@ -507,5 +507,77 @@
       {"kind":"fill","event_time_ns":10,"recv_time_ns":20,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
       {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
     ]
+  },
+  "market_selection_prefers_greatest_event_over_recv": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":95,"recv_time_ns":99,"price_ticks":120},
+      {"kind":"market","event_time_ns":97,"recv_time_ns":98,"price_ticks":130}
+    ]
+  },
+  "healthy_gate_zero_permit_routes_zero": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 2,
+    "permit_qty": 0,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "late_halt_is_excluded": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"halt","event_time_ns":10,"recv_time_ns":101,"seq":1},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "cancel_ack_unknown_id_is_noop": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [5],
+    "records": [
+      {"kind":"cancel_ack","event_time_ns":10,"recv_time_ns":20,"seq":1,"id":999},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "fifo_fill_matches_multiple_lots": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":20,"seq":2,"id":1,"side":1,"qty":1,"price_ticks":110,"leaves":0},
+      {"kind":"fill","event_time_ns":30,"recv_time_ns":30,"seq":3,"id":1,"side":-1,"qty":2,"price_ticks":105,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":105}
+    ]
   }
 }

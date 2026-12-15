@@ -1,12 +1,17 @@
 [
  {
   "defect": "Missing no-register-row disclosure in Provenance",
-  "quote": "The evidence register defines rows for Q01–Q20 only; Q30 has no register row.",
+  "quote": "The evidence register defines rows for Q01\u2013Q20 only; Q30 has no register row.",
   "source": "spec.md"
  },
  {
   "defect": "[EMPIRICAL] used for synthetic fixture assumptions",
   "quote": "All outages, latencies, fills and stop stress assumptions in the fixtures are synthetic fixture design choices. The exercise makes no measured empirical claim.",
+  "source": "spec.md"
+ },
+ {
+  "defect": "task.json prompt omitted the Provenance no-register-row disclosure and the Boundaries synthetic-fixture statement present in spec.md (Q30-06 prompt_contract)",
+  "quote": "The evidence register defines rows for Q01\u2013Q20 only; Q30 has no register row.",
   "source": "spec.md"
  }
 ]

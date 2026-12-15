@@ -82,5 +82,40 @@
   "signal": "case_mismatch",
   "before": "0/16",
   "after": "1/30"
+ },
+ {
+  "defect": "Market observation selection must rank greatest usable event_time_ns before greatest recv_time_ns before later list item; no case has two usable markets with different event times where the older event has the later receipt.",
+  "mutant": "m16_event_recv_key_swap",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "1/35"
+ },
+ {
+  "defect": "route_entry_qty is the full request only when status is ready and request_qty <= permit_qty; permit_qty is nonnegative, so the zero boundary must route zero.",
+  "mutant": "m17_permit_zero_unlimited",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "1/35"
+ },
+ {
+  "defect": "Every record kind, including halt, is included only when recv_time_ns <= decision_time_ns.",
+  "mutant": "m18_late_halt_included",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "1/35"
+ },
+ {
+  "defect": "cancel_ack removes the indicated entry ID only if it is in the working set; an acknowledgement for a non-member must be a no-op.",
+  "mutant": "m19_cancel_ack_nonmember",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "1/35"
+ },
+ {
+  "defect": "Accounting must match each fill against opposite inventory in FIFO order across all opposite lots, consuming multiple lots when the fill quantity exceeds the first lot.",
+  "mutant": "m20_single_lot_match",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "1/35"
  }
 ]
