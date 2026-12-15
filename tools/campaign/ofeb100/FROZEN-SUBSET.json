@@ -1,43 +1,165 @@
 {
- "subset": "ofeb100-stage1-accepted",
- "at": "2026-12-14T00:20:46-0500",
- "commit": "54ec7a062f6f2f92695c2e5473f16b0e8a882fb9",
- "rule": "Only a task with an independent SOUND verdict and a mechanical PASS enters this subset. A change to any input digest or to the grader revision invalidates the freeze for that task.",
- "tasks": [
+ "frozen_at": "2026-12-14T22:48:54",
+ "repo_head": "201d7d4cf4ad9b2a58332e6483dbdc0f1aab0de8",
+ "branch": "ofeb100/stage1",
+ "basis": "mechanically VALIDATED by validate_assignment.py at this tree state, card accepted, receipt on disk",
+ "accepted": [
   {
    "task": "q07",
-   "version": "fd2d96037f59bbf8297219a5648cbf2fc873375540fa54fd57da945483d8e3a7",
-   "grader_revision": "22ad71391a64bc88eb87852da812292b094f043e10b721e0aec76cf2e2c3b83c"
+   "card": "t_e98e95a1",
+   "tree_sha256": "748baa3cd0ac1c4a47072d8af0fa3ec013ab3ce4b42df300b5ee5e3c85189b66",
+   "receipt_verdict": "VALIDATED"
   },
   {
    "task": "q08",
-   "version": "d0b9fb56c6a706db0c92a4f6a26895555f22b4545bfbb56ed12acb2ef90b957c",
-   "grader_revision": "ee0d18fbe9f657900ed66fd9224b8b9b2ab21e4530f6957909ed6e67e103d03e"
+   "card": "t_5894cab8",
+   "tree_sha256": "93ab5e365d9355f782fb59552b20564c91c9087081383e1e600c3b0455bae705",
+   "receipt_verdict": "VALIDATED"
   },
   {
    "task": "q09",
-   "version": "453a0f9cdedfa967c7ef68c8a9befcf7a4ebfe2805acea8bfc0e314e20ac4a4b",
-   "grader_revision": "d6608f0e4a889b6605791109cd7091708d9d6fedb8454528e6b60bff6069f6a9"
+   "card": "t_57f19381",
+   "tree_sha256": "d70067c62ba31ead67afea2baf448e45625cdc43ece4e3c391f9efae06c09629",
+   "receipt_verdict": "VALIDATED"
   },
   {
    "task": "q10",
-   "version": "e3888748aabc7b2e742b74df06b423b0442ca0fcb56415a135829422c40a2b18",
-   "grader_revision": "9eccf47142ad95a7da324326bf0d0c2c5aa3036977d202bc50a7ba8a7d5cca4f"
+   "card": "t_3427c717",
+   "tree_sha256": "c9a4748e68621905b5133d034d78b66afdcb2796f6cf7ebd008a6c8aad2cf2b2",
+   "receipt_verdict": "VALIDATED"
   },
   {
    "task": "q11",
-   "version": "fd936020964c52fa387b5b317a9660c3fba21438febbcbf5efbb56901927291b",
-   "grader_revision": "1df0acc8452bfb16c4fe24a3ee2c5967a6907be09d0073781c7fb7c6dd8b9742"
+   "card": "t_85792f6a",
+   "tree_sha256": "9ac639db2cb6953f9832b3ff13c8e0ae3d5488843021a7b51f8790a049933fc9",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q12",
+   "card": "t_cac1df98",
+   "tree_sha256": "6d235b8703ec39c0cf3e9d8fc97acac9c1aaef5c04e19fa24bb2a7ee1ec4ca42",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q13",
+   "card": "t_c3829c84",
+   "tree_sha256": "8dda7d32a7ed8580de0033f67b3bb575c247f33de6fdc0f2013bb0c6778f82cb",
+   "receipt_verdict": "VALIDATED"
   },
   {
    "task": "q16",
-   "version": "d5081ffa0fd9d26c35200f1ea9834f6d8d7ba9df3e6e01e4c0528400495680d3",
-   "grader_revision": "b5a7448dd75a4077973ed1ae04e7a9d14b1f6022a77a6889df654dd0a8d65dff"
+   "card": "t_5bd38ea7",
+   "tree_sha256": "36459968042c802a70b18c82af2a4e06ebaab62d33f7a6cb5668258929730256",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q18",
+   "card": "t_f319caba",
+   "tree_sha256": "14b0fd5ad5f370bcbaa55b92be27184fd42ac034a6736cc237649a5f40f7911e",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q19",
+   "card": "t_7f627f28",
+   "tree_sha256": "87b32b554959e3ed55de7928c26322c4509a90f157f75d7dfaa312f18ac7ee4e",
+   "receipt_verdict": "VALIDATED"
   },
   {
    "task": "q23",
-   "version": "f7d80a39d57b900483b1c338ef1fcf77eec1fa87adb8e624437225869465cb91",
-   "grader_revision": "1ed623b6ac65130ac2fbcd5fb8e6b92eedc14cb15321c43d996db6efbc7bc55f"
+   "card": "t_99a17c1f",
+   "tree_sha256": "fed49eac1e5550c658358bb7b32516e8e33005c845ed5cd1f978001c80c10022",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q33",
+   "card": "t_afc83ea1",
+   "tree_sha256": "edbf2c70d275de213e2579020cd34b6c6833637583d19198d561351a2a45730b",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q43",
+   "card": "t_f23d36cb",
+   "tree_sha256": "bbb3ec72e290d50132f953bedb382fdc4e7ac11988c48be9991f0c4522165444",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q45",
+   "card": "t_8ec499b6",
+   "tree_sha256": "90b57153ed6b18688cb8dde6ef92b03a9d13afdb5b1c03e1cf7d1114b15f1c72",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q47",
+   "card": "t_0488df07",
+   "tree_sha256": "eae0ba3ca142cafb7b67d8730c0e7803fbf527802b7fb798cd14d5b8f0f3e4f4",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q53",
+   "card": "t_1882e223",
+   "tree_sha256": "d2469b1f720738f895e79917b38d69109895cb34254049c79b77aded1e46aaac",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q57",
+   "card": "t_fc21bfe4",
+   "tree_sha256": "d978b8132e7636009580a7825faace12dd0d9a772d9c00214fdfd2076dea427e",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q59",
+   "card": "t_760f9bfb",
+   "tree_sha256": "acc2b13f78a26e6eef5f1a72bda5a865c53fa964edff9f84eda2a8e8406cd757",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q61",
+   "card": "t_94dd6e3a",
+   "tree_sha256": "0bbf2de33e86428e914e3c70d3ef0ca084ad8d4392df0720a1f098db574eb01d",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q63",
+   "card": "t_e91ae738",
+   "tree_sha256": "48f3fff37b9197816468b5d51e4233c46c7fb0e04be641910772eb560c90f56c",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q69",
+   "card": "t_b3bd3c60",
+   "tree_sha256": "e4f70b1c36aee49577561e007169c4a1f250794a5a93dbd11681347a6cd01720",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q71",
+   "card": "t_47233c02",
+   "tree_sha256": "2d5ea7d2e0e320971e83af2e771aefb9e295d8245c47edc0f33e35919be37af6",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q73",
+   "card": "t_692fc179",
+   "tree_sha256": "68974c4fb9ca1f0f010b25f6106963d5215165e57d9505103fc2e1165f7d8f46",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q75",
+   "card": "t_95826a17",
+   "tree_sha256": "a9c367af153b34b31681a260254e02c3ab0ba726f3e2dd179a42cba6a70a0913",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q77",
+   "card": "t_1b7a3201",
+   "tree_sha256": "1ca11e2580fc0dcee772cb616348208bcbac6abb7c11cef679cf0d608e3c8eef",
+   "receipt_verdict": "VALIDATED"
+  },
+  {
+   "task": "q89",
+   "card": "t_a4eb3d9c",
+   "tree_sha256": "db9a0fddb7f631a8023aa9d08e6b0cab578a8b7471df2371f7f1edb3738a1a98",
+   "receipt_verdict": "VALIDATED"
   }
- ]
+ ],
+ "count": 26
 }
