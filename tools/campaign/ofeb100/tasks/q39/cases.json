@@ -123,6 +123,38 @@
         "deterministic_limits"
       ],
       "expected": "first matching rule wins in list order even when a later overlapping rule has a smaller min_input_ticks"
+    },
+    {
+      "name": "boundary_outside_lower",
+      "fixture": "fixtures/boundary_outside_lower.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "an observed run one tick below a rule minimum falls to default_action and agrees, so no divergence is declared"
+    },
+    {
+      "name": "empty_observed_runs_marker_zero",
+      "fixture": "fixtures/empty_observed_runs_marker_zero.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "expected": "an empty observed_runs record with self_tests_passed=0 still returns the no-divergence sentinel"
+    },
+    {
+      "name": "last_rule_upper_plus_one_uses_default",
+      "fixture": "fixtures/last_rule_upper_plus_one_uses_default.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "an observed run one tick above the final rule maximum falls to default_action and declares no divergence"
     }
   ]
 }

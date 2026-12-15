@@ -18,7 +18,7 @@ EXPECTED = {
     },
     "first_witness_wins": {
         "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
-        "witness_input_ticks": -3, "expected_action": "EXIT_LONG", "observed_action": "HOLD",
+        "witness_input_ticks": 4, "expected_action": "ENTER_LONG", "observed_action": "EXIT_LONG",
         "evidence": "OBSERVED_RUN_WITNESS",
     },
     "no_witness_no_fault": {
@@ -38,7 +38,7 @@ EXPECTED = {
     },
     "default_domain_mismatch": {
         "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
-        "witness_input_ticks": 9, "expected_action": "ENTER_LONG", "observed_action": "NONE",
+        "witness_input_ticks": -3, "expected_action": "ENTER_LONG", "observed_action": "NONE",
         "evidence": "OBSERVED_RUN_WITNESS",
     },
     "no_witness_marker_zero": {
@@ -65,6 +65,21 @@ EXPECTED = {
         "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
         "witness_input_ticks": 0, "expected_action": "ENTER_LONG", "observed_action": "HOLD",
         "evidence": "OBSERVED_RUN_WITNESS",
+    },
+    "boundary_outside_lower": {
+        "status": "NO_DIVERGENCE", "divergence_kind": "NO_DIVERGENCE",
+        "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
+        "evidence": "NO_WITNESS_NO_FAULT",
+    },
+    "empty_observed_runs_marker_zero": {
+        "status": "NO_DIVERGENCE", "divergence_kind": "NO_DIVERGENCE",
+        "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
+        "evidence": "NO_WITNESS_NO_FAULT",
+    },
+    "last_rule_upper_plus_one_uses_default": {
+        "status": "NO_DIVERGENCE", "divergence_kind": "NO_DIVERGENCE",
+        "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
+        "evidence": "NO_WITNESS_NO_FAULT",
     },
 }
 

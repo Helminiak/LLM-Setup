@@ -61,5 +61,47 @@
   "signal": "case_mismatch",
   "before": "0/11",
   "after": "2/12"
+ },
+ {
+  "defect": "Spec requires each rule to match the closed integer set [min_input_ticks, max_input_ticks], but no fixture observes an input at min_input_ticks - 1, so widening every interval downward by one tick is not falsified.",
+  "mutant": "m13_lower_minus_one",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "1/15"
+ },
+ {
+  "defect": "Spec requires the no-divergence sentinel to return expected_action=NONE and observed_action=NONE, but every no-divergence fixture has default_action=NONE, so using payload default_action as the sentinel expected_action is indistinguishable.",
+  "mutant": "m14_sentinel_uses_default",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/15"
+ },
+ {
+  "defect": "Spec requires default_action to fill the rest of the integer input domain, but no fixture has an observed run below every rule, so skipping default_action on negative unmatched inputs is untested.",
+  "mutant": "m15_negative_default_skipped",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "2/15"
+ },
+ {
+  "defect": "Spec requires observed_runs list order to give the first mismatch precedence over later mismatches, but every fixture lists observed_runs in ascending input_ticks order and first_witness_wins' first mismatch is also its minimum tick, so sorting by input_ticks is undetectable.",
+  "mutant": "m16_sort_runs_by_ticks",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "1/15"
+ },
+ {
+  "defect": "Spec requires an empty observed_runs list to take the no-divergence path regardless of self_tests_passed, but the only empty-record fixture sets self_tests_passed=1, so faulting on empty plus marker zero is untested.",
+  "mutant": "m17_empty_marker_zero_fault",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "1/15"
+ },
+ {
+  "defect": "Rule intervals are closed at both endpoints: an observed input at the final rule max_input_ticks + 1 must fall through to default_action. No fixture observes max_input_ticks + 1 for the final rule, so widening only the last interval upper endpoint by one tick passes all current assertions.",
+  "mutant": "m18_last_rule_upper_widen",
+  "signal": "case_mismatch",
+  "before": "0/12",
+  "after": "1/15"
  }
 ]
