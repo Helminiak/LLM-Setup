@@ -487,3 +487,45 @@ or production protection was changed; no new infrastructure, dispatcher, policy,
 model download, paid inference or live trading was introduced. Next eligible actions: reap q76/first-line
 results; owner decisions on the narrow coverage runs and optional GSQ raised-budget block; otherwise
 queue is at cap/HOLD and no further autonomous corrective is admissible without a decision.
+
+## Local-resource / subscription-conservation pass — 2026-12-15 01:08 ET onward
+
+**Scope and cadence.** Read the live controlling comment directly at 01:08 ET: same
+`0369efbd01c338b9` sha, 23,169 chars. The 15-minute receipt series continued with no gap:
+00:20:57, 00:35:56, 00:50:55, 01:05:55 ET, every one `ok=true`, supervisor/delegation
+1214/nous, frozen accepted 26, parked HOLD 11. No Codex or Claude call was made in this pass.
+
+**Admission gate defect repaired (authorized correction restored).** Seven cards (q28 q30 q39 q48 q49
+q87 q91) had completed one correction after an audit (2/3 worker runs), had a current first-line
+review returning corrections on that exact revision, and were still refused by
+`admit_corrective()` because the mechanical receipt timestamp was newer than the older audit
+rejection. Patched the existing condition to allow the next bounded run only when
+`first_line_state == "returned"`; existing admission suite 36/36 PASS; no run-cap, calibration or
+HOLD rule changed. The bridge dispatched run 3/3 as allowed: q39/q49 corrective outputs validated,
+receipted and committed `8d85b80`; q28/q30 produced validated corrective outputs; q87/q91 dispatched
+when the corrective lane freed; q48 remained queued behind two-lane concurrency. No counter reset,
+no unauthorized run beyond the cap.
+
+**Qualification — remaining previously authorized local work completed.** On the existing GPU1
+production lane `:18999` (`gsq-iq3s-candidate`), under the same frozen single-shot conditions
+(temperature 0, declared max_tokens/seed, task prompt verbatim, task's own grader, no retry), the
+seven frozen-subset tasks absent from the 19-task block were measured: q07,q08,q09,q10,q11,q16,q23
+-> 4/7 pass (q08 q09 q10 q11 pass; q07 q16 artifact with 8192/8192 completion tokens and no fenced
+block; q23 mismatch 2/54 at missing_origin). Combined current candidate score: 13/26; the earlier
+`gsq-iq3s-262144` 2/7 block remains separate and is not unioned. Basalt GPU0 remains 17/26. Neither
+GPU service was restarted, reconfigured or downloaded; no raised-budget comparison was run. MacBook
+Air SSH timed out at 01:18 ET and was not used; MINI-PC Hindsight `eng` bank was queried and its
+recalled qualification/task facts matched primary records.
+
+**Evidence deliverables (commit `6cfce63`).** `CORRECTION-RECONCILIATION-1214.md` reconciles the
+latest review findings (343 outstanding across 71 non-accepted cards; 18 repeated, 325 newly
+surfaced, 8 documentation/prompt/spec-text, 970 prior findings no longer present) and attributes
+repeated rejection primarily to insufficient rule coverage, with a small reference-defect subset
+and two supervisor-mechanics faults. `DR100-ASSET-RECOVERY-1214.md` indexes reusable adaptive/risk/
+execution references by exact revision (Q12/Q16/Q77 accepted plus Q14/Q15/Q20/Q44/Q46/Q78 and the
+critical safety set) and verifies E01–E10 hashes. `REVIEW-PACKETS-1214.md` prepares the outstanding
+frontier decision packets (six adaptive coverage decisions; q27 reference-contract discrepancy)
+and records that the mandatory independent acceptance queue has 0 admissible review cards, so no
+frontier capacity was spent. Independent CPU reproduction in isolated copies confirmed 6/6 sampled
+priority findings (Q14/Q15/Q20/Q44/Q46/Q78): spec-violating mutants passed 780/780 current
+assertions, with witness differences recorded in `reproduce-1214-results.json` (scratch).
