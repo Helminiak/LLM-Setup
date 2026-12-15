@@ -534,13 +534,20 @@
     },
     {
      "model": "gsq-iq3s-candidate",
-     "endpoint": "http://127.0.0.1:18999 (GPU1 BASE-GSQ-001 IQ3_S)",
+     "endpoint": "http://127.0.0.1:18999 (GPU1 BASE-GSQ-001 IQ3_S; confirmed gsq-iq3s-candidate before the completion round)",
      "reused_prior_block": [],
      "newly_measured": [
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
       "q12",
       "q13",
+      "q16",
       "q18",
       "q19",
+      "q23",
       "q33",
       "q43",
       "q45",
@@ -558,8 +565,8 @@
       "q89"
      ],
      "score": {
-      "passed": 9,
-      "total": 19
+      "passed": 13,
+      "total": 26
      },
      "tasks": {
       "q12": {
@@ -713,13 +720,80 @@
        "failed": 0,
        "detail": [],
        "seconds": 46.0
+      },
+      "q07": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 46.2
+      },
+      "q08": {
+       "completion_tokens": 2528,
+       "verdict": "pass",
+       "planned": 36,
+       "failed": 0,
+       "detail": [],
+       "seconds": 11.3
+      },
+      "q09": {
+       "completion_tokens": 4480,
+       "verdict": "pass",
+       "planned": 54,
+       "failed": 0,
+       "detail": [],
+       "seconds": 53.5
+      },
+      "q10": {
+       "completion_tokens": 7014,
+       "verdict": "pass",
+       "planned": 66,
+       "failed": 0,
+       "detail": [],
+       "seconds": 45.9
+      },
+      "q11": {
+       "completion_tokens": 2800,
+       "verdict": "pass",
+       "planned": 26,
+       "failed": 0,
+       "detail": [],
+       "seconds": 38.1
+      },
+      "q16": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 45.4
+      },
+      "q23": {
+       "completion_tokens": 3753,
+       "verdict": "mismatch",
+       "planned": 54,
+       "failed": 2,
+       "detail": [
+        [
+         "missing_origin",
+         1
+        ],
+        [
+         "missing_origin",
+         2
+        ]
+       ],
+       "seconds": 48.9
       }
      },
-     "not_unioned": "The earlier 2/7 block was recorded against model id gsq-iq3s-262144. The lane now reports gsq-iq3s-candidate, so the two are not assumed to be the same build and are not unioned.",
-     "artifact_mechanism": "All 10 non-passing tasks show completion_tokens == max_tokens (8192/8192) with no fenced block. Re-queried directly: q12 and q73 both return finish_reason=length, completion_tokens=8192, and zero characters of content. The build spends the entire completion budget in reasoning and emits nothing. This is budget exhaustion, not a wrong answer, and the score stands as the honest result for the configuration as served. A capability measurement needs its own block with a raised budget and must not be merged with this one.",
+     "not_unioned": "The earlier 2/7 block was recorded against model id gsq-iq3s-262144; the current candidate reports gsq-iq3s-candidate, so those two are not assumed to be the same build and are not unioned. The completion block measures the remaining seven frozen tasks on the current candidate, matching the 19-task block's endpoint, model id, driver and frozen conditions; combined current-candidate score is 13/26.",
+     "artifact_mechanism": "Among the current candidate's 26 tasks, 12 non-passing tasks are artifact: completion_tokens == max_tokens (8192/8192) with no fenced block. The first block directly re-queried q12 and q73 and found finish_reason=length and zero content characters. The completion block added q07 and q16 as artifact at 8192 completion tokens with no fenced block. One completion task (q23) is a recorded mismatch (2/54 assertions failed at missing_origin), not budget exhaustion. These are single-shot results for the configuration as served; a raised-budget capability measurement would need its own authorization and block.",
      "artifact_tasks": [
+      "q07",
       "q12",
       "q13",
+      "q16",
       "q18",
       "q19",
       "q33",
@@ -728,7 +802,95 @@
       "q61",
       "q71",
       "q73"
-     ]
+     ],
+     "completion_block": {
+      "record": "ofeb100-qualification",
+      "at": "2026-12-15T01:11:28",
+      "source": "/home/joe/.local/state/ofeb100/qual-gpu1-remain7.json",
+      "source_sha256": "3a44abbb9fd3d8a18d9e44b7e37cee80d99f1b72b66471e0df87acfda7339d0e",
+      "driver": "tools/campaign/ofeb100/qualify.py at a8479c2",
+      "conditions": {
+       "temperature": 0,
+       "mode": "single-shot",
+       "attempts": "one answer per task, no feedback, no retry",
+       "seed": "from task.json",
+       "prompt": "task.json verbatim",
+       "grader": "the task's own check.cmd"
+      },
+      "rule": "one answer per task, no feedback, no retry; never merged with agent-assisted runs",
+      "tasks": {
+       "q07": {
+        "completion_tokens": 8192,
+        "verdict": "artifact",
+        "planned": null,
+        "failed": null,
+        "detail": "no fenced python block",
+        "seconds": 46.2
+       },
+       "q08": {
+        "completion_tokens": 2528,
+        "verdict": "pass",
+        "planned": 36,
+        "failed": 0,
+        "detail": [],
+        "seconds": 11.3
+       },
+       "q09": {
+        "completion_tokens": 4480,
+        "verdict": "pass",
+        "planned": 54,
+        "failed": 0,
+        "detail": [],
+        "seconds": 53.5
+       },
+       "q10": {
+        "completion_tokens": 7014,
+        "verdict": "pass",
+        "planned": 66,
+        "failed": 0,
+        "detail": [],
+        "seconds": 45.9
+       },
+       "q11": {
+        "completion_tokens": 2800,
+        "verdict": "pass",
+        "planned": 26,
+        "failed": 0,
+        "detail": [],
+        "seconds": 38.1
+       },
+       "q16": {
+        "completion_tokens": 8192,
+        "verdict": "artifact",
+        "planned": null,
+        "failed": null,
+        "detail": "no fenced python block",
+        "seconds": 45.4
+       },
+       "q23": {
+        "completion_tokens": 3753,
+        "verdict": "mismatch",
+        "planned": 54,
+        "failed": 2,
+        "detail": [
+         [
+          "missing_origin",
+          1
+         ],
+         [
+          "missing_origin",
+          2
+         ]
+        ],
+        "seconds": 48.9
+       }
+      },
+      "score": {
+       "passed": 4,
+       "total": 7
+      },
+      "note": "The seven frozen-subset tasks q07,q08,q09,q10,q11,q16,q23 not present in the 19-task block were measured under identical frozen conditions with the same endpoint and model id. q08 was previously used only to validate the adapter and is included here as a recorded single-shot result; no retry was made."
+     }
     }
    ]
   }
