@@ -89,5 +89,82 @@
     "signal": "case_mismatch",
     "before": "0/66",
     "after": "2/68"
+  },
+  {
+    "defect": "Rule 1 requires every event to have exactly the keys for its type, but only a fill extra key is cased; an extra key on submit, replace_request, replace_ack or cancel_ack is accepted.",
+    "mutant": "m25_event_key_extras",
+    "signal": "case_mismatch",
+    "before": "0/68",
+    "after": "4/72"
+  },
+  {
+    "defect": "submit and replace_request price_tick must be a positive integer, but the suite tests only string price_tick and never zero or negative price_tick.",
+    "mutant": "m26_nonpositive_price_tick",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "4/76"
+  },
+  {
+    "defect": "Rule 1 requires integer seq >= 0 and integer numeric event fields, but the suite tests only negative integer seq, zero ids and bool fee; float seq and bool event quantities are accepted.",
+    "mutant": "m27_float_seq_bool_qty",
+    "signal": "case_mismatch",
+    "before": "0/76",
+    "after": "3/79"
+  },
+  {
+    "defect": "Rule 3/4 says a packet with an empty events list has no violation and must return status 'ok' with zero fields, but no case supplies empty events.",
+    "mutant": "m28_reject_empty_events",
+    "signal": "case_mismatch",
+    "before": "0/79",
+    "after": "1/80"
+  },
+  {
+    "defect": "Rule 3 defines ambiguous_race for a fill or cancel_ack for the specific order that has a pending replace, but no case acts on a second order while another order's replace is pending.",
+    "mutant": "m29_global_pending_replace",
+    "signal": "case_mismatch",
+    "before": "0/80",
+    "after": "2/82"
+  },
+  {
+    "defect": "Rule 4 requires FIFO matching of open short lots on a buy; no case opens more than one short lot before a buy closes them, so LIFO short matching passes.",
+    "mutant": "m30_lifo_short_lots",
+    "signal": "case_mismatch",
+    "before": "0/82",
+    "after": "1/83"
+  },
+  {
+    "defect": "Rule 1 requires status 'invalid' for an event with a wrong-typed or unknown type, but reference raises TypeError on an unhashable type value instead of returning invalid.",
+    "mutant": "m31_unhashable_type_accepted",
+    "signal": "case_mismatch",
+    "before": "0/83",
+    "after": "2/85"
+  },
+  {
+    "defect": "Rule 1 requires status invalid for a non-integer field on every event branch, including replace_request qty and price_tick, but no case supplies a bool or float there.",
+    "mutant": "m32_replace_request_nonint_qty_price",
+    "signal": "case_mismatch",
+    "before": "0/85",
+    "after": "2/92"
+  },
+  {
+    "defect": "Rule 1 requires every qty field to be a positive integer, so negative qty is invalid, but the suite tests zero and bool qty and never a negative qty.",
+    "mutant": "m33_negative_qty_accepted",
+    "signal": "case_mismatch",
+    "before": "0/85",
+    "after": "3/92"
+  },
+  {
+    "defect": "Rule 3 allows a replace_request after a completed replace_ack when remaining qty is non-zero and the new replace_id is fresh, but no positive case performs a second sequential replace on the same order.",
+    "mutant": "m34_reject_second_sequential_replace",
+    "signal": "case_mismatch",
+    "before": "0/85",
+    "after": "1/92"
+  },
+  {
+    "defect": "Rule 3 makes any event for an order already cancelled protocol, including a second submit of that order_id, but no fixture re-submits a cancelled order_id.",
+    "mutant": "m35_resubmit_cancelled_order",
+    "signal": "case_mismatch",
+    "before": "0/85",
+    "after": "1/92"
   }
 ]

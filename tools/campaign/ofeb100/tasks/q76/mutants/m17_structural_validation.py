@@ -27,7 +27,7 @@ def _event_ok(ev):
     if type(ev) is not dict:
         return False
     kind = ev.get("type")
-    if kind not in EVENT_KEYS or set(ev) != EVENT_KEYS[kind]:
+    if not isinstance(kind, str) or kind not in EVENT_KEYS or set(ev) != EVENT_KEYS[kind]:
         return False
     if kind == "fill":
         return _positive(ev["qty"])

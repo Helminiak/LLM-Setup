@@ -23,7 +23,7 @@ def _shape_problem(ev):
     if not isinstance(ev, dict):
         return True
     kind = ev.get("type")
-    if kind not in TYPES:
+    if not isinstance(kind, str) or kind not in TYPES:
         return True
     common = {"seq", "event_id", "order_id", "type"}
     extra = {

@@ -27,7 +27,7 @@ def _event_ok(ev):
     if type(ev) is not dict:
         return False
     kind = ev.get("type")
-    if kind not in EVENT_KEYS or set(ev) != EVENT_KEYS[kind]:
+    if not isinstance(kind, str) or kind not in EVENT_KEYS or set(ev) != EVENT_KEYS[kind]:
         return False
     if not _is_int(ev["seq"]) or ev["seq"] < 0:
         return False
@@ -57,7 +57,7 @@ def process(packet):
     for ev in events:
         if type(ev) is not dict:
             continue
-        if ev.get("type") not in EVENT_KEYS:
+        if not isinstance(ev.get("type"), str) or ev.get("type") not in EVENT_KEYS:
             continue
         if not _event_ok(ev):
             return _zero("invalid")
@@ -73,7 +73,7 @@ def process(packet):
     if tick_cents is None:
         return _zero("unknown_leg")
 
-    ordered = sorted((e for e in events if type(e) is dict and e.get("type") in EVENT_KEYS),
+    ordered = sorted((e for e in events if type(e) is dict and isinstance(e.get("type"), str) and e.get("type") in EVENT_KEYS),
                      key=lambda e: (e["seq"], e["event_id"]))
     orders = {}
     used_replace = set()
