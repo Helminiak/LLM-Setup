@@ -3445,6 +3445,84 @@
       },
       "implementations": {},
       "fixture": "fixtures/skewed_event_source_after_receive_is_eligible.json"
+    },
+    {
+      "name": "stop_only_amendment_preserves_tight_target",
+      "kind": "boundary",
+      "rule": "[OWNER] The trailing rule leaves the tighter active target unchanged, but the stop tightens from -4 to -1 in favorable-direction offsets. At least one level changed, so the pair is amended.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 99,
+        "target_ticks": 107,
+        "realized_gross_cents": 0,
+        "realized_net_cents": 0,
+        "unrealized_gross_cents": 12500,
+        "unrealized_net_cents": 11900,
+        "gross_pnl_cents": 12500,
+        "net_pnl_cents": 11900,
+        "remaining_risk_cents": 8100
+      },
+      "implementations": {
+        "reference": "pass",
+        "m25": "fail",
+        "m26": "pass",
+        "alt_correct": "pass"
+      },
+      "fixture": "fixtures/stop_only_amendment_preserves_tight_target.json"
+    },
+    {
+      "name": "sequence_gap_precedes_stale_state",
+      "kind": "interaction",
+      "rule": "[OWNER] A stale position observation and a discontinuous eligible delta suffix coexist. The precedence table selects sequence_gap before stale_state and nulls every monetary amount.",
+      "expected": {
+        "action": "block",
+        "reason": "sequence_gap",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m25": "pass",
+        "m26": "fail",
+        "alt_correct": "pass"
+      },
+      "fixture": "fixtures/sequence_gap_precedes_stale_state.json"
+    },
+    {
+      "name": "sequence_gap_precedes_missing_state",
+      "kind": "interaction",
+      "rule": "[OWNER] A null protection group and a discontinuous eligible delta suffix coexist. The precedence table selects sequence_gap before missing_state and nulls every monetary amount.",
+      "expected": {
+        "action": "block",
+        "reason": "sequence_gap",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": null,
+        "realized_net_cents": null,
+        "unrealized_gross_cents": null,
+        "unrealized_net_cents": null,
+        "gross_pnl_cents": null,
+        "net_pnl_cents": null,
+        "remaining_risk_cents": null
+      },
+      "implementations": {
+        "reference": "pass",
+        "m25": "pass",
+        "m26": "fail",
+        "alt_correct": "pass"
+      },
+      "fixture": "fixtures/sequence_gap_precedes_missing_state.json"
     }
   ]
 }

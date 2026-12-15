@@ -1,65 +1,79 @@
 [
- {
-  "defect": "No case has out-of-order deltas replacing the same group; input-order replay passes 87/87 and breaks position reconciliation.",
-  "mutant": "m16_delta_input_order",
-  "signal": "case_mismatch",
-  "before": "0/87",
-  "after": "1/93"
- },
- {
-  "defect": "Several cases tagged no_risk_budget_violation exit before any budget computation (e.g. short_stop_cross, short_target_touch, valid_zero_entry_basis_with_stop_touch).",
-  "mutant": "m17_zero_entry_skips_budget",
-  "signal": "case_mismatch",
-  "before": "0/87",
-  "after": "1/93"
- },
- {
-  "defect": "Several cases tagged no_risk_budget_violation exit before any budget computation (e.g. short_stop_cross, short_target_touch, valid_zero_entry_basis_with_stop_touch).",
-  "mutant": "m18_short_negative_mark_skips_budget",
-  "signal": "case_mismatch",
-  "before": "0/87",
-  "after": "3/93"
- },
- {
-  "defect": "Eligible snapshot selection must use the greatest sequence, even when event input order differs from sequence order.",
-  "mutant": "m19_last_input_order_snapshot",
-  "signal": "case_mismatch",
-  "before": "0/93",
-  "after": "1/99"
- },
- {
-  "defect": "A flat position reconciles only when the exit side AND each of stop_qty and target_qty are zero AND both levels are null; each leaf quantity must be checked independently.",
-  "mutant": "m20_flat_drops_stop_qty_check",
-  "signal": "case_mismatch",
-  "before": "0/93",
-  "after": "1/99"
- },
- {
-  "defect": "A flat position reconciles only when the exit side AND each of stop_qty and target_qty are zero AND both levels are null; each leaf quantity must be checked independently.",
-  "mutant": "m21_flat_drops_target_qty_check",
-  "signal": "case_mismatch",
-  "before": "0/93",
-  "after": "1/99"
- },
- {
-  "defect": "For an open short position the exit side must oppose the position (+1 buy); exit_side=-1 (sell, same direction as the short) must trigger protection_mismatch.",
-  "mutant": "m22_short_exit_side_any_nonzero",
-  "signal": "case_mismatch",
-  "before": "0/93",
-  "after": "1/99"
- },
- {
-  "defect": "Eligible deltas with sequence strictly below the snapshot watermark must be discarded.",
-  "mutant": "m23_applies_deltas_below_watermark",
-  "signal": "case_mismatch",
-  "before": "0/93",
-  "after": "1/99"
- },
- {
-  "defect": "Event eligibility allows source time to exceed receive time (synthetic clock skew); an event must not be rejected merely because event_time_ns > recv_time_ns.",
-  "mutant": "m24_rejects_source_ahead_of_receive",
-  "signal": "case_mismatch",
-  "before": "0/93",
-  "after": "1/99"
- }
+  {
+    "defect": "No case has out-of-order deltas replacing the same group; input-order replay passes 87/87 and breaks position reconciliation.",
+    "mutant": "m16_delta_input_order",
+    "signal": "case_mismatch",
+    "before": "0/87",
+    "after": "1/93"
+  },
+  {
+    "defect": "Several cases tagged no_risk_budget_violation exit before any budget computation (e.g. short_stop_cross, short_target_touch, valid_zero_entry_basis_with_stop_touch).",
+    "mutant": "m17_zero_entry_skips_budget",
+    "signal": "case_mismatch",
+    "before": "0/87",
+    "after": "1/93"
+  },
+  {
+    "defect": "Several cases tagged no_risk_budget_violation exit before any budget computation (e.g. short_stop_cross, short_target_touch, valid_zero_entry_basis_with_stop_touch).",
+    "mutant": "m18_short_negative_mark_skips_budget",
+    "signal": "case_mismatch",
+    "before": "0/87",
+    "after": "3/93"
+  },
+  {
+    "defect": "Eligible snapshot selection must use the greatest sequence, even when event input order differs from sequence order.",
+    "mutant": "m19_last_input_order_snapshot",
+    "signal": "case_mismatch",
+    "before": "0/93",
+    "after": "1/99"
+  },
+  {
+    "defect": "A flat position reconciles only when the exit side AND each of stop_qty and target_qty are zero AND both levels are null; each leaf quantity must be checked independently.",
+    "mutant": "m20_flat_drops_stop_qty_check",
+    "signal": "case_mismatch",
+    "before": "0/93",
+    "after": "1/99"
+  },
+  {
+    "defect": "A flat position reconciles only when the exit side AND each of stop_qty and target_qty are zero AND both levels are null; each leaf quantity must be checked independently.",
+    "mutant": "m21_flat_drops_target_qty_check",
+    "signal": "case_mismatch",
+    "before": "0/93",
+    "after": "1/99"
+  },
+  {
+    "defect": "For an open short position the exit side must oppose the position (+1 buy); exit_side=-1 (sell, same direction as the short) must trigger protection_mismatch.",
+    "mutant": "m22_short_exit_side_any_nonzero",
+    "signal": "case_mismatch",
+    "before": "0/93",
+    "after": "1/99"
+  },
+  {
+    "defect": "Eligible deltas with sequence strictly below the snapshot watermark must be discarded.",
+    "mutant": "m23_applies_deltas_below_watermark",
+    "signal": "case_mismatch",
+    "before": "0/93",
+    "after": "1/99"
+  },
+  {
+    "defect": "Event eligibility allows source time to exceed receive time (synthetic clock skew); an event must not be rejected merely because event_time_ns > recv_time_ns.",
+    "mutant": "m24_rejects_source_ahead_of_receive",
+    "signal": "case_mismatch",
+    "before": "0/93",
+    "after": "1/99"
+  },
+  {
+    "defect": "Spec requires amend_pair whenever at least one level changes, including a stop-only change when the target stays unchanged; no case has new_target == target and new_stop != stop, so a candidate that holds whenever the target is unchanged passes every case.",
+    "mutant": "m25_stop_only_holds_when_target_unchanged",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/102"
+  },
+  {
+    "defect": "Spec precedence table requires sequence_gap before missing_state and stale_state; every current gap fixture has complete fresh groups, so no case makes sequence_gap co-occur with missing_state or stale_state and a candidate checking missing/stale before gap passes every case.",
+    "mutant": "m26_state_checks_precede_sequence_gap",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "2/102"
+  }
 ]
