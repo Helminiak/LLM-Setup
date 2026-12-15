@@ -716,7 +716,7 @@
       }
      },
      "not_unioned": "The earlier 2/7 block was recorded against model id gsq-iq3s-262144. The lane now reports gsq-iq3s-candidate, so the two are not assumed to be the same build and are not unioned.",
-     "artifact_mechanism": "10 of 19 tasks returned empty content with finish_reason=length and completion_tokens = max_tokens (8192/8192 on q12, re-checked). The served build spends the whole completion budget in reasoning and emits nothing, so these are budget exhaustion, not wrong answers. The score stands as the honest result for the configuration as served; a capability measurement would need its own block with a raised budget and must not be merged with this one.",
+     "artifact_mechanism": "All 10 non-passing tasks show completion_tokens == max_tokens (8192/8192) with no fenced block. Re-queried directly: q12 and q73 both return finish_reason=length, completion_tokens=8192, and zero characters of content. The build spends the entire completion budget in reasoning and emits nothing. This is budget exhaustion, not a wrong answer, and the score stands as the honest result for the configuration as served. A capability measurement needs its own block with a raised budget and must not be merged with this one.",
      "artifact_tasks": [
       "q12",
       "q13",

@@ -335,3 +335,55 @@ start from the case rather than from the violation are what produced cases that 
 
 Acceptance rate is unchanged at ~11% per audit. The method is not failing to work; it is working at the
 rate the auditors' standard allows, which is roughly one acceptance per nine audits.
+
+## Controlled handoff to DeepSeek Flash 1214 — 2026-12-14T23:10
+
+Supervisor session hands off at a clean boundary. No gateway restart, no worker termination, no counter
+reset, no repeated work. New admission from this session stops here; in-flight work continues.
+
+**Branch and HEAD.** `ofeb100/stage1` at `c6009e85bd3546e6514cc8d617ae61cd1dc49e8f`.
+
+**Assignments.** Accepted and frozen 26. Done-with-marker on the board 26 total. In review 32, ready 39,
+triage 1, blocked 1 (q51, the two-positional-argument entry that `ofeb-grade/1` cannot express; plus
+MAINT-1). At or over the run cap 45. With allowance remaining 28: q100 r1, q28 q30 q39 q48 q49 q87 q91
+r2, q58 q60 q66 q68 q70 q72 q74 q76 q78 q80 q82 q84 q86 q88 q90 q92 q94 q96 q98 r3-q66-r4. HOLD and not
+to be touched: q01, q02, q03, q05, q06, q14, q17, q20, q21, q22, q41.
+
+**Active workers and leases.** All on the DeepSeek Flash lane: q52 first-line review pid 2540879;
+q56 first-line review pid 2540980; q62 corrective run 5 pid 2541385; q64 corrective run 5 pid 2541578.
+Leases are the four live entries in `state/runs.json`; the `state/claims` directory is empty, so nothing
+else may launch a duplicate of these cards. Qualification jobs finished, so no GPU lease is held by this
+campaign; :19297 and :18999 remain the owner's production lanes.
+
+**Pending reviews and allowances.** 130 first-line reviews on record, every one returned with corrections
+and none accepted. Eight owner-authorised runs are in play: q84 and q94 each hold one unused Codex-guided
+run (already the authorised run, no duplicate written); q55 and q65 were dispatched at run 6 under
+single-use owner authorisation; q56, q93, q52, q83 are authorised and queued. Single-use means the card
+must sit at exactly the cap, so the run consumes the permission and no further extension exists.
+
+**Qualification, both GPUs, single-shot, temperature 0, frozen subset.** GPU0 Basalt
+`qwen4-35b-a3b` :19297 scores **17/26** (14/19 measured now plus 3/7 reused on a matching model id).
+GPU1 `gsq-iq3s-candidate` :18999 scores **9/19**, not unioned with the earlier 2/7 because the model id
+differs. All 10 GSQ non-passes are completion at the cap with zero content: q12 and q73 re-queried
+directly return `finish_reason=length`, 8192/8192 tokens, empty content — the build spends the whole budget
+in reasoning. That is budget exhaustion, not a wrong answer, and it is recorded as such. Basalt's five
+mismatches are concentrated in duplicate and aggregate handling, replace-in-sequence, race between
+pending acknowledgements, acknowledgement after a missing fill, and clustered-versus-dispersed bucketing —
+ordering and duplication semantics, which is the same weakness the corrective findings describe.
+
+**Latest owner directives.** Option C: preserve the existing SOP and stop unproductive review cycles; no
+blanket runs, no counter resets. One bounded corrective run authorised for q84, q94, q55, q56, q93, q52,
+q83, q65, reconciled against already-authorised work. Recover the qualification driver or write the
+minimum thin adapter — recovery failed, adapter written and validated by reproduction. Keep the
+engineering-value ledger; references are reusable candidates, not production-qualified. Preserve the
+eleven HOLDs, production protections and run histories. No new infrastructure, policy, downloads, paid
+inference or live trading.
+
+**Next eligible actions.** (1) Let the four in-flight workers finish and reap them. (2) Dispatch the
+remaining authorised cards as slots free — q84, q94, q56, q93, q52, q83 — coverage-only, `reference.py`
+frozen unless a substantive reference defect is demonstrated. (3) The 28 cards with allowance are the only
+material that may be corrected without a new owner decision. (4) Nothing else moves without authorisation:
+45 cards are at cap and the first-line lane has accepted zero of 130, which is the open question for the
+owner, not a work item for the next session.
+
+**Safe to transition:** yes. Dispatch is paused by `state/PAUSE`; workers and their leases are preserved.
