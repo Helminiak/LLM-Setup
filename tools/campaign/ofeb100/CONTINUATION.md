@@ -479,10 +479,10 @@ unchanged); no such run was started pending authorization.
 ran the existing lanes on 1214: q62/q64 first-line returned (cap 5, HOLD); q66 run 5 PASS receipt then
 first-line returned (cap 5, HOLD); q72 runs 4-5 then first-line returned (cap 5, HOLD); q78/q84
 Codex-guided runs 4-5 then first-line returned (cap 5, HOLD); q94 run 4 first-line returned then run 5
-and first-line returned (cap 5, HOLD); q86 run 4 PASS receipt, first-line pending; q76 run 5 active at
-write time. Artifacts and receipt evidence for q66 `89eb1da`, q72 `4ab47fb`, q78 `2799a12`,
-q84 `094f540`, q94 `f70dc26`, q86 `c287813` were validated and committed per card; only q76 remains
-uncommitted because its worker is still active. No existing accepted task, HOLD disposition, run limit
+and first-line returned (cap 5, HOLD); q86 run 5 PASS receipt, first-line started 00:16; q76 run 5
+PASS receipt then first-line returned (cap 5, HOLD). Artifacts and receipt evidence for q66 `89eb1da`, q72 `4ab47fb`, q78 `2799a12`,
+q84 `094f540`, q94 `f70dc26`, q86 `02d4d1c`, q76 `0bb1379` were validated and committed per card;
+the worktree is clean while q86's read-only first-line review runs. No existing accepted task, HOLD disposition, run limit
 or production protection was changed; no new infrastructure, dispatcher, policy, grading framework,
 model download, paid inference or live trading was introduced. Next eligible actions: reap q76/first-line
 results; owner decisions on the narrow coverage runs and optional GSQ raised-budget block; otherwise
