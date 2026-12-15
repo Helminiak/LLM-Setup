@@ -2722,6 +2722,268 @@
           }
         ]
       }
+    },
+    {
+      "name": "positive_link_same_from_order",
+      "kind": "positive",
+      "fixture": "fixtures/positive_link_same_from_order.json",
+      "expected": {
+        "status": "audited",
+        "reason": "ok",
+        "admitted_count": 4,
+        "rejected_count": 0,
+        "earliest_canonical_ns": 1000000,
+        "latest_canonical_ns": 1000003,
+        "timeline": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "systems": [
+          {
+            "system": "alpha",
+            "sync_seq": 1,
+            "offset_ns": 0,
+            "delay_ns": 0,
+            "sync_status": "synchronized",
+            "reason": "ok"
+          }
+        ],
+        "events": [
+          {
+            "event_id": 1,
+            "system": "alpha",
+            "canonical_ns": 1000000,
+            "disposition": "admitted",
+            "reason": "ok"
+          },
+          {
+            "event_id": 2,
+            "system": "alpha",
+            "canonical_ns": 1000001,
+            "disposition": "admitted",
+            "reason": "ok"
+          },
+          {
+            "event_id": 3,
+            "system": "alpha",
+            "canonical_ns": 1000002,
+            "disposition": "admitted",
+            "reason": "ok"
+          },
+          {
+            "event_id": 4,
+            "system": "alpha",
+            "canonical_ns": 1000003,
+            "disposition": "admitted",
+            "reason": "ok"
+          }
+        ],
+        "links": [
+          {
+            "from": 1,
+            "to": 2,
+            "latency_ns": 1,
+            "status": "ok"
+          },
+          {
+            "from": 1,
+            "to": 4,
+            "latency_ns": 3,
+            "status": "ok"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "latency_ns": -2,
+            "status": "causal_inversion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "positive_shuffled_canonical_tie",
+      "kind": "positive",
+      "fixture": "fixtures/positive_shuffled_canonical_tie.json",
+      "expected": {
+        "status": "audited",
+        "reason": "ok",
+        "admitted_count": 3,
+        "rejected_count": 0,
+        "earliest_canonical_ns": 1000000,
+        "latest_canonical_ns": 1000000,
+        "timeline": [
+          1,
+          2,
+          5
+        ],
+        "systems": [
+          {
+            "system": "alpha",
+            "sync_seq": 1,
+            "offset_ns": 0,
+            "delay_ns": 0,
+            "sync_status": "synchronized",
+            "reason": "ok"
+          }
+        ],
+        "events": [
+          {
+            "event_id": 1,
+            "system": "alpha",
+            "canonical_ns": 1000000,
+            "disposition": "admitted",
+            "reason": "ok"
+          },
+          {
+            "event_id": 2,
+            "system": "alpha",
+            "canonical_ns": 1000000,
+            "disposition": "admitted",
+            "reason": "ok"
+          },
+          {
+            "event_id": 5,
+            "system": "alpha",
+            "canonical_ns": 1000000,
+            "disposition": "admitted",
+            "reason": "ok"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "name": "invalid_ids_negative",
+      "kind": "negative",
+      "fixture": "fixtures/invalid_ids_negative.json",
+      "expected": {
+        "status": "invalid",
+        "reason": "invalid",
+        "admitted_count": 0,
+        "rejected_count": 0,
+        "earliest_canonical_ns": 0,
+        "latest_canonical_ns": 0,
+        "timeline": [],
+        "systems": [],
+        "events": [],
+        "links": []
+      }
+    },
+    {
+      "name": "boundary_zero_bounds_valid",
+      "kind": "boundary",
+      "fixture": "fixtures/boundary_zero_bounds_valid.json",
+      "expected": {
+        "status": "audited",
+        "reason": "ok",
+        "admitted_count": 1,
+        "rejected_count": 0,
+        "earliest_canonical_ns": 0,
+        "latest_canonical_ns": 0,
+        "timeline": [
+          1
+        ],
+        "systems": [
+          {
+            "system": "alpha",
+            "sync_seq": 1,
+            "offset_ns": 0,
+            "delay_ns": 0,
+            "sync_status": "synchronized",
+            "reason": "ok"
+          }
+        ],
+        "events": [
+          {
+            "event_id": 1,
+            "system": "alpha",
+            "canonical_ns": 0,
+            "disposition": "admitted",
+            "reason": "ok"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "name": "positive_negative_local_clock",
+      "kind": "boundary",
+      "fixture": "fixtures/positive_negative_local_clock.json",
+      "expected": {
+        "status": "audited",
+        "reason": "ok",
+        "admitted_count": 2,
+        "rejected_count": 0,
+        "earliest_canonical_ns": 225,
+        "latest_canonical_ns": 275,
+        "timeline": [
+          1,
+          2
+        ],
+        "systems": [
+          {
+            "system": "alpha",
+            "sync_seq": 1,
+            "offset_ns": -325,
+            "delay_ns": 50,
+            "sync_status": "synchronized",
+            "reason": "ok"
+          }
+        ],
+        "events": [
+          {
+            "event_id": 1,
+            "system": "alpha",
+            "canonical_ns": 225,
+            "disposition": "admitted",
+            "reason": "ok"
+          },
+          {
+            "event_id": 2,
+            "system": "alpha",
+            "canonical_ns": 275,
+            "disposition": "admitted",
+            "reason": "ok"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "name": "interaction_stale_precedes_offset_exceeded",
+      "kind": "boundary",
+      "fixture": "fixtures/interaction_stale_precedes_offset_exceeded.json",
+      "expected": {
+        "status": "audited",
+        "reason": "ok",
+        "admitted_count": 0,
+        "rejected_count": 1,
+        "earliest_canonical_ns": 0,
+        "latest_canonical_ns": 0,
+        "timeline": [],
+        "systems": [
+          {
+            "system": "alpha",
+            "sync_seq": 0,
+            "offset_ns": 0,
+            "delay_ns": 0,
+            "sync_status": "unsynchronized",
+            "reason": "stale_sample"
+          }
+        ],
+        "events": [
+          {
+            "event_id": 1,
+            "system": "alpha",
+            "canonical_ns": 0,
+            "disposition": "rejected",
+            "reason": "unsynchronized"
+          }
+        ],
+        "links": []
+      }
     }
   ]
 }

@@ -96,5 +96,47 @@
     "signal": "case_mismatch",
     "before": "0/72",
     "after": "2/99"
+  },
+  {
+    "defect": "Rule 5 requires link rows ordered by ascending (from_event_id, to_event_id), but no fixture has two links sharing a from_event_id, so the secondary key is never enforced.",
+    "mutant": "m41_link_order_from_only",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/105"
+  },
+  {
+    "defect": "Rule 4 requires timeline ties broken by ascending event_id, and the contract requires result independence from events list order, but the only equal-canonical fixture lists events in ascending id order and the only shuffled fixture has no canonical ties.",
+    "mutant": "m42_timeline_tie_input_order",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/105"
+  },
+  {
+    "defect": "Rule 1 conditions 13, 22 and 29 require seq, event_id and link endpoints to be integers > 0; only zero and non-integer values are tested, never negative integers.",
+    "mutant": "m43_negative_ids_accepted",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/105"
+  },
+  {
+    "defect": "Rule 1 conditions 3-5 accept audit_at_ns, max_offset_ns and max_delay_ns equal to 0 (non-negative bounds), but no valid case uses 0 for any of the three.",
+    "mutant": "m44_zero_bounds_rejected",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/105"
+  },
+  {
+    "defect": "Rules 1 and 3 constrain only t1_ref_ns/t4_ref_ns to be >= 0; t2_local_ns, t3_local_ns and event local_ns may be negative, but no fixture contains a negative local-clock value.",
+    "mutant": "m45_negative_local_rejected",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/105"
+  },
+  {
+    "defect": "Rule 2 gives stale_sample precedence over offset_exceeded, but no case has age_ns > max_age_ns and abs(offset_ns) > max_offset_ns simultaneously (with valid delay), so their relative precedence is never exercised.",
+    "mutant": "m46_offset_precedes_stale",
+    "signal": "case_mismatch",
+    "before": "0/99",
+    "after": "1/105"
   }
 ]
