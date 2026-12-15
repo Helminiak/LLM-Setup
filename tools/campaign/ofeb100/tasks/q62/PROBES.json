@@ -150,5 +150,66 @@
     "before": "0/29",
     "after": "1/36",
     "why": "evaluates overlap and unknown_class per segment as it walks the list; passed the 29-case suite and fails precedence_overlap_over_unknown_class_across_segments expecting overlap"
+  },
+  {
+    "defect": "observed displacement is the signed difference settled_tick - pre_tick, so a packet with settled_tick below pre_tick must report negative permanent/transient/total ticks and cents and still satisfy imbalance comparison.",
+    "mutant": "m33_observed_abs_displacement",
+    "signal": "case_mismatch",
+    "before": "0/36",
+    "after": "2/40"
+  },
+  {
+    "defect": "Rule 1 rejects any segment with seg_id <= 0, so seg_id = -1 must return status invalid.",
+    "mutant": "m34_rule1_seg_id_zero_only",
+    "signal": "case_mismatch",
+    "before": "0/36",
+    "after": "1/40"
+  },
+  {
+    "defect": "A permanent label is admissible at any t >= 0, including strictly after horizon_s, so a permanent segment with t = horizon_s + 1 must yield status ok.",
+    "mutant": "m35_permanent_after_horizon_rejected",
+    "signal": "case_mismatch",
+    "before": "0/36",
+    "after": "1/40"
+  },
+  {
+    "defect": "Rule 3 overlap must precede rule 7 imbalance, but no fixture has both an overlap segment and sum(delta_ticks) != observed, so an implementation returning imbalance when both hold is not falsified.",
+    "mutant": "m36_imbalance_before_overlap",
+    "signal": "case_mismatch",
+    "before": "0/40",
+    "after": "1/54",
+    "why": "returns imbalance instead of overlap when a segment has both labels and sum(delta_ticks) != observed; passed the 40-case suite and fails precedence_overlap_over_imbalance"
+  },
+  {
+    "defect": "Rule 1 invalid must precede rules 2, 4, 5 and 7, but the only invalid+unknown_leg fixture uses horizon_s == 0 and no invalid fixture co-triggers unknown_class, unclassified or imbalance, so a candidate that validates horizon, then leg, then the remaining rule-1 conditions is not falsified.",
+    "mutant": "m37_leg_before_remaining_rule1",
+    "signal": "case_mismatch",
+    "before": "0/40",
+    "after": "1/54",
+    "why": "validates horizon/empty, then leg, then the remaining rule-1 conditions; passed the 40-case suite and fails precedence_invalid_over_unknown_leg (duplicate seg_id with unknown leg)"
+  },
+  {
+    "defect": "Rule 1 invalid must precede rules 2, 4, 5 and 7, but the only invalid+unknown_leg fixture uses horizon_s == 0 and no invalid fixture co-triggers unknown_class, unclassified or imbalance, so a candidate that validates horizon, then leg, then the remaining rule-1 conditions is not falsified.",
+    "mutant": "m38_label_rules_before_remaining_rule1",
+    "signal": "case_mismatch",
+    "before": "0/40",
+    "after": "4/54",
+    "why": "validates horizon/empty and leg, then rules 4, 5 and 7, before the remaining rule-1 conditions; passed the 40-case suite and fails the four invalid-over-rule-2/4/5/7 cases"
+  },
+  {
+    "defect": "Rule 2 unknown_leg must precede rules 4, 5 and 7, but no fixture pairs unknown_leg with unknown_class, unclassified or imbalance, so an implementation that returns unknown_class on (unknown_leg + unknown_class) is not falsified.",
+    "mutant": "m39_class_rules_before_unknown_leg",
+    "signal": "case_mismatch",
+    "before": "0/40",
+    "after": "3/54",
+    "why": "evaluates unknown_class, unclassified, label_time_conflict and imbalance before the unknown_leg return; passed the 40-case suite and fails the three unknown_leg-over-rule-4/5/7 cases"
+  },
+  {
+    "defect": "All validation rules 1 and 3-7 apply to both legs, but the only calendar_spread fixture is a valid ok case, so a per-branch implementation that skips validation for calendar_spread passes the suite while violating the contract.",
+    "mutant": "m40_spread_skips_validation",
+    "signal": "case_mismatch",
+    "before": "0/40",
+    "after": "6/54",
+    "why": "calendar_spread branch skips rule 1 and rules 3-7 and always returns ok; passed the 40-case suite (only valid spread case existed) and fails all six negative calendar_spread cases"
   }
 ]

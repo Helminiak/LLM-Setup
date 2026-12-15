@@ -760,6 +760,356 @@
     "total_cents": 0,
     "assigned": []
    }
+  },
+  {
+   "name": "boundary_negative_displacement_ok",
+   "kind": "boundary",
+   "invariants": [
+    "exact_conservation",
+    "integer_cents_economics",
+    "deterministic_order"
+   ],
+   "fixture": "fixtures/boundary_negative_displacement_ok.json",
+   "expected": {
+    "status": "ok",
+    "permanent_ticks": -2,
+    "transient_ticks": -3,
+    "residual_ticks": 0,
+    "permanent_cents": -2500,
+    "transient_cents": -3750,
+    "total_cents": -6250,
+    "assigned": [
+     [
+      1,
+      "transient"
+     ],
+     [
+      2,
+      "permanent"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "negative_imbalance_sign",
+   "kind": "negative",
+   "invariants": [
+    "exact_conservation",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_imbalance_sign.json",
+   "expected": {
+    "status": "imbalance",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "invalid_negative_seg_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_negative_seg_id.json",
+   "expected": {
+    "status": "invalid",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "boundary_permanent_after_horizon_ok",
+   "kind": "boundary",
+   "invariants": [
+    "label_time_boundary",
+    "exact_conservation"
+   ],
+   "fixture": "fixtures/boundary_permanent_after_horizon_ok.json",
+   "expected": {
+    "status": "ok",
+    "permanent_ticks": 4,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 5000,
+    "transient_cents": 0,
+    "total_cents": 5000,
+    "assigned": [
+     [
+      1,
+      "permanent"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "precedence_overlap_over_imbalance",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence",
+    "overlap_rejection",
+    "exact_conservation"
+   ],
+   "fixture": "fixtures/precedence_overlap_over_imbalance.json",
+   "expected": {
+    "status": "overlap",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_invalid_over_unknown_leg",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/precedence_invalid_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_invalid_over_unknown_class",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/precedence_invalid_over_unknown_class.json",
+   "expected": {
+    "status": "invalid",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_invalid_over_unclassified",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/precedence_invalid_over_unclassified.json",
+   "expected": {
+    "status": "invalid",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_invalid_over_imbalance",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence",
+    "exact_conservation"
+   ],
+   "fixture": "fixtures/precedence_invalid_over_imbalance.json",
+   "expected": {
+    "status": "invalid",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_unknown_leg_over_unknown_class",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/precedence_unknown_leg_over_unknown_class.json",
+   "expected": {
+    "status": "unknown_leg",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_unknown_leg_over_unclassified",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/precedence_unknown_leg_over_unclassified.json",
+   "expected": {
+    "status": "unknown_leg",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "precedence_unknown_leg_over_imbalance",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence",
+    "exact_conservation"
+   ],
+   "fixture": "fixtures/precedence_unknown_leg_over_imbalance.json",
+   "expected": {
+    "status": "unknown_leg",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "calendar_spread_overlap",
+   "kind": "negative",
+   "invariants": [
+    "overlap_rejection",
+    "validation_precedence",
+    "integer_cents_economics"
+   ],
+   "fixture": "fixtures/calendar_spread_overlap.json",
+   "expected": {
+    "status": "overlap",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "calendar_spread_unknown_class",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/calendar_spread_unknown_class.json",
+   "expected": {
+    "status": "unknown_class",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "calendar_spread_unclassified",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/calendar_spread_unclassified.json",
+   "expected": {
+    "status": "unclassified",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "calendar_spread_label_time_conflict",
+   "kind": "negative",
+   "invariants": [
+    "label_time_boundary",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/calendar_spread_label_time_conflict.json",
+   "expected": {
+    "status": "label_time_conflict",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "calendar_spread_imbalance",
+   "kind": "negative",
+   "invariants": [
+    "exact_conservation",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/calendar_spread_imbalance.json",
+   "expected": {
+    "status": "imbalance",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
+  },
+  {
+   "name": "calendar_spread_invalid",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/calendar_spread_invalid.json",
+   "expected": {
+    "status": "invalid",
+    "permanent_ticks": 0,
+    "transient_ticks": 0,
+    "residual_ticks": 0,
+    "permanent_cents": 0,
+    "transient_cents": 0,
+    "total_cents": 0,
+    "assigned": []
+   }
   }
  ]
 }
