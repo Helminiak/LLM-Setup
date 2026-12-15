@@ -7,7 +7,7 @@ def assess(p):
         return blank("invalid")
     if p["side"] not in ("sell", "buy"):
         return blank("invalid")
-    if p["qty"] < 1 or p["max_age"] < 0 or p["baseline_spread_ticks"] < 1:
+    if type(p["qty"]) is not int or p["qty"] < 1 or p["max_age"] < 0 or p["baseline_spread_ticks"] < 1:
         return blank("invalid")
 
     causal = sorted([row for row in p["quotes"] if row[0] <= p["decision_ts"]])

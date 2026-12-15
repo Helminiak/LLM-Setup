@@ -96,5 +96,47 @@
     "signal": "case_mismatch",
     "before": "0/46",
     "after": "4/58"
+  },
+  {
+    "defect": "Rule 5 must return status normal whenever excess_ticks == 0 even if net_cents <= 0, but no case has excess_ticks 0 with non-positive net_cents, so checking net_cents <= 0 before excess_ticks == 0 passes the suite.",
+    "mutant": "m18_cost_before_normal",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/72"
+  },
+  {
+    "defect": "Rule 1 invalid status must precede rule 2 unknown and rule 3 stale for every invalid field (instrument, side, qty, max_age, baseline), but only side+unknown and baseline+stale combinations exist, so moving the qty, instrument, max_age or baseline check after rule 2/3 passes the suite.",
+    "mutant": "m19_qty_after_stale",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "4/72"
+  },
+  {
+    "defect": "Rule 1 invalid status must precede rule 2 unknown and rule 3 stale for every invalid field (instrument, side, qty, max_age, baseline), but only side+unknown and baseline+stale combinations exist, so moving the qty, instrument, max_age or baseline check after rule 2/3 passes the suite.",
+    "mutant": "m20_baseline_after_unknown",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/72"
+  },
+  {
+    "defect": "Rule 1 invalid status must precede rule 2 unknown and rule 3 stale for every invalid field (instrument, side, qty, max_age, baseline), but only side+unknown and baseline+stale combinations exist, so moving the qty, instrument, max_age or baseline check after rule 2/3 passes the suite.",
+    "mutant": "m21_instrument_after_unknown",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/72"
+  },
+  {
+    "defect": "Rule 1 invalid status must precede rule 2 unknown and rule 3 stale for every invalid field (instrument, side, qty, max_age, baseline), but only side+unknown and baseline+stale combinations exist, so moving the qty, instrument, max_age or baseline check after rule 2/3 passes the suite.",
+    "mutant": "m22_max_age_after_unknown",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/72"
+  },
+  {
+    "defect": "Rule 1 requires status invalid when qty is not an integer, but no fixture supplies a non-integer qty and alt_correct omits the type check, so an implementation with only qty <= 0 passes all 58 assertions.",
+    "mutant": "m23_no_qty_type_check",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/72"
   }
 ]

@@ -5,7 +5,7 @@
     "source": "tools/campaign/ofeb100/tasks/q48/spec.md"
   },
   {
-    "defect": "Spec rule 1 listed only qty <= 0 as the qty invalidity while reference.py additionally rejects non-int qty with a type check applied to no other numeric field, so the spec and reference disagreed on a branch that was unreachable through the declared integer input contract and untested. Resolved by stating the integer-type requirement in rule 1 so spec and reference agree. A discriminating non-integer-qty case is not addable: the integer-arithmetic contract (ofeb_child native() rejects float results) makes any non-integer qty fixture raise an execution error rather than a case mismatch for the qty-check-omission mutant, and the existing m12 rule1-omission mutant would stop being caught by mismatch.",
+    "defect": "Spec rule 1 rejects non-integer qty while the suite had no non-integer-qty fixture and alt_correct omitted the type check, so an implementation with only qty <= 0 passed all 58 assertions (finding q48-03). Resolved on the fixture route: the frozen clause and reference guard stay, fixture invalid_qty_bool.json (qty true, fresh quote) expects invalid/zeros, alt_correct.py gained the matching type(qty) is not int check, and mutant m23_no_qty_type_check is rejected by the grader with failure mismatch on invalid_qty_bool. The earlier note that a non-integer-qty case is not addable was disproved for boolean qty: bool arithmetic yields integer outputs, so ofeb_child native() accepts them and the grader reports a case mismatch, not an execution error; that claim would hold only for float qty.",
     "quote": "qty is not an integer or qty <= 0",
     "source": "tools/campaign/ofeb100/tasks/q48/spec.md"
   }

@@ -628,6 +628,311 @@
         "gross_cents": 1500,
         "net_cents": 500
       }
+    },
+    {
+      "name": "spread_equals_baseline_losing",
+      "kind": "boundary",
+      "invariants": [
+        "widening_threshold",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/spread_equals_baseline_losing.json",
+      "expected": {
+        "status": "normal",
+        "spread_ticks": 2,
+        "excess_ticks": 0,
+        "cost_cents": 2500,
+        "gross_cents": -5000,
+        "net_cents": -7500
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m12_omits_rule1_checks",
+        "m13_unknown_before_invalid",
+        "m14_stale_before_side_validity",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m19_qty_after_stale",
+        "m20_baseline_after_unknown",
+        "m21_instrument_after_unknown",
+        "m22_max_age_after_unknown",
+        "m23_no_qty_type_check"
+      ],
+      "fails": [
+        "m4",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m18_cost_before_normal"
+      ],
+      "boundary": true
+    },
+    {
+      "name": "invalid_qty_unknown_quotes",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_qty_unknown_quotes.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m18_cost_before_normal",
+        "m20_baseline_after_unknown",
+        "m21_instrument_after_unknown",
+        "m22_max_age_after_unknown",
+        "m23_no_qty_type_check"
+      ],
+      "fails": [
+        "m12_omits_rule1_checks",
+        "m13_unknown_before_invalid",
+        "m14_stale_before_side_validity",
+        "m19_qty_after_stale"
+      ]
+    },
+    {
+      "name": "invalid_qty_stale_quote",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_qty_stale_quote.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m13_unknown_before_invalid",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m18_cost_before_normal",
+        "m20_baseline_after_unknown",
+        "m21_instrument_after_unknown",
+        "m22_max_age_after_unknown",
+        "m23_no_qty_type_check"
+      ],
+      "fails": [
+        "m12_omits_rule1_checks",
+        "m14_stale_before_side_validity",
+        "m19_qty_after_stale"
+      ]
+    },
+    {
+      "name": "invalid_instrument_unknown_quotes",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_instrument_unknown_quotes.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m12_omits_rule1_checks",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m18_cost_before_normal",
+        "m19_qty_after_stale",
+        "m20_baseline_after_unknown",
+        "m22_max_age_after_unknown",
+        "m23_no_qty_type_check"
+      ],
+      "fails": [
+        "m13_unknown_before_invalid",
+        "m14_stale_before_side_validity",
+        "m21_instrument_after_unknown"
+      ]
+    },
+    {
+      "name": "invalid_max_age_unknown_quotes",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_max_age_unknown_quotes.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m14_stale_before_side_validity",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m18_cost_before_normal",
+        "m19_qty_after_stale",
+        "m20_baseline_after_unknown",
+        "m21_instrument_after_unknown",
+        "m23_no_qty_type_check"
+      ],
+      "fails": [
+        "m12_omits_rule1_checks",
+        "m13_unknown_before_invalid",
+        "m22_max_age_after_unknown"
+      ]
+    },
+    {
+      "name": "invalid_baseline_unknown_quotes",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_baseline_unknown_quotes.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m18_cost_before_normal",
+        "m19_qty_after_stale",
+        "m21_instrument_after_unknown",
+        "m22_max_age_after_unknown",
+        "m23_no_qty_type_check"
+      ],
+      "fails": [
+        "m12_omits_rule1_checks",
+        "m13_unknown_before_invalid",
+        "m14_stale_before_side_validity",
+        "m20_baseline_after_unknown"
+      ]
+    },
+    {
+      "name": "invalid_qty_bool",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_qty_bool.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6_calendar_gross_uses_index_move",
+        "m7_stale_threshold_plus_1000",
+        "m8_last_listed_causal",
+        "m9_abs_sell_move",
+        "m10_abs_buy_move",
+        "m11_clamps_negative_forward",
+        "m13_unknown_before_invalid",
+        "m14_stale_before_side_validity",
+        "m15_qty_eq_zero",
+        "m16_baseline_eq_zero",
+        "m17_calendar_abs_move",
+        "m18_cost_before_normal",
+        "m19_qty_after_stale",
+        "m20_baseline_after_unknown",
+        "m21_instrument_after_unknown",
+        "m22_max_age_after_unknown"
+      ],
+      "fails": [
+        "m12_omits_rule1_checks",
+        "m23_no_qty_type_check"
+      ]
     }
   ]
 }
