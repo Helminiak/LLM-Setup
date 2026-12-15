@@ -1,55 +1,669 @@
 {
  "record": "ofeb100-paired-gpu-capability-routing",
- "at": "2026-12-14T11:30:00-05:00",
- "authority": "owner comment 7667150812, section 'OWNER-APPROVED OFEB-100 routing optimization (2026-12-14)'",
- "rule": "Derived from the retained first-attempt qualification results only. No inference was run to build this table, Basalt's individual passes were not inferred from its aggregate, and first-attempt and assisted scores are not mixed.",
+ "at": "2026-12-15T03:24:57-0500",
+ "authority": "owner comment 7667150812 plus 2026-12-15 acceptance of corrected-budget comparison; preference: Basalt general engineering, GSQ complementary/concurrent",
+ "rule": "Derived only from the accepted corrected-budget paired comparison on the frozen 26 tasks. Historical first-attempt QUALIFICATION.json is preserved separately and is not used for routing after the correction. No inference was run to build this table; assisted scores are not mixed.",
  "source": {
-  "qualification_record": "tools/campaign/ofeb100/QUALIFICATION.json",
-  "frozen_subset": "54ec7a062f6f2f92695c2e5473f16b0e8a882fb9",
-  "conditions": "temperature 0, one answer per task, no feedback, no retry, task's declared max_tokens",
-  "frozen_tasks": ["q07", "q08", "q09", "q10", "q11", "q16", "q23"]
+  "qualification_record": "tools/campaign/ofeb100/QUALIFICATION-CORRECTED-1215.json",
+  "qualification_record_sha256": "77ee4e1f403482986d2d69b5309030b23c1be062a069320ab79f76a9a7d7a423",
+  "source_commit": "7a4e8a8266e95ec91ddd7e5d5122d6c00e3159e9",
+  "historical_record_preserved": "tools/campaign/ofeb100/QUALIFICATION.json (unchanged; superseded for routing)",
+  "frozen_subset_commit": "5e175d45b487260d6be5eab4b28b9f86fb489114",
+  "conditions": "temperature 0, one answer per task, no feedback, no retry, corrected QwenGuard context-aware policy (MAX_COMPLETION=None, MAX_REASONING=24576, RESERVE_ANSWER=8192); exact protocol in QUALIFICATION-CORRECTED-1215.md",
+  "frozen_tasks": [
+   "q07",
+   "q08",
+   "q09",
+   "q10",
+   "q11",
+   "q12",
+   "q13",
+   "q16",
+   "q18",
+   "q19",
+   "q23",
+   "q33",
+   "q43",
+   "q45",
+   "q47",
+   "q53",
+   "q57",
+   "q59",
+   "q61",
+   "q63",
+   "q69",
+   "q71",
+   "q73",
+   "q75",
+   "q77",
+   "q89"
+  ]
  },
  "lanes": {
-  "gpu0": {"name": "Basalt", "model": "qwen4-35b-a3b", "route": "127.0.0.1:19297 (production service), guard 19097", "first_attempt": "3/7"},
-  "gpu1": {"name": "GSQ", "model": "gsq-iq3s-262144", "route": "127.0.0.1:18999 (BASE-GSQ-001 IQ3_S), guard 19098", "first_attempt": "2/7"},
-  "delegation": {"name": "DeepSeek Flash on the Nous subscription route", "role": "fallback for tasks neither local lane passed; no metered API"}
+  "gpu0": {
+   "name": "Basalt",
+   "model": "qwen4-35b-a3b",
+   "route": "127.0.0.1:19297 (production service), guard 19097",
+   "corrected_score": "22/26",
+   "accepted_per_hour": 231.09316376777022,
+   "tokens_per_accepted": 16566.68181818182,
+   "role": "default preferred general engineering lane"
+  },
+  "gpu1": {
+   "name": "GSQ",
+   "model": "gsq-iq3s-candidate",
+   "route": "127.0.0.1:18999 (BASE-GSQ-001 IQ3_S), guard 19098",
+   "corrected_score": "20/26",
+   "accepted_per_hour": 61.32200550499051,
+   "tokens_per_accepted": 14721.65,
+   "role": "demonstrated complementary capability (q10) and concurrent independent work where it also passed"
+  },
+  "delegation": {
+   "name": "DeepSeek Flash on the Nous subscription route",
+   "role": "fallback for tasks neither local lane passed, except DeepSeek-authored provenance exclusions route to existing bounded escalation"
+  }
+ },
+ "policy": {
+  "default_preferred_lane": "gpu0",
+  "reason": "Corrected paired outcomes: Basalt 22/26 vs GSQ 20/26; higher accepted-output throughput 231.09 vs 61.32 accepted/hour; both 19 paired passes.",
+  "gpu1_use": [
+   "demonstrated complementary capability where only GSQ passed (q10)",
+   "concurrent independent work when both lanes passed and gpu0 is busy"
+  ],
+  "fallback_rule": "If preferred or uniquely passing lane is unavailable, use the other lane only if it passed the same task; otherwise delegation/escalation; never assign a task neither lane passed to a local lane; never route a DeepSeek-authored provenance exclusion to DeepSeek scoring."
  },
  "tasks": {
-  "q07": {"gpu0": {"verdict": "pass", "seconds": 14.4, "completion_tokens": 8132},
-          "gpu1": {"verdict": "reject", "failure": "artifact", "seconds": 55.7, "completion_tokens": 3000, "note": "3000-token supervisor cap truncated the first attempt; the uncapped retest (6093 tokens) also failed with failure=execution"},
-          "route": "gpu0", "basis": "only gpu0 passed"},
-  "q08": {"gpu0": {"verdict": "pass", "seconds": 4.6, "completion_tokens": 2855},
-          "gpu1": {"verdict": "pass", "seconds": 14.2, "completion_tokens": 821},
-          "route": "gpu0", "basis": "both passed; gpu0 is 3.1x faster on wall seconds, gpu1 is 3.5x cheaper in completion tokens"},
-  "q09": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 11.8, "completion_tokens": 7259},
-          "gpu1": {"verdict": "reject", "failure": "execution", "seconds": 17.6, "completion_tokens": 1185},
-          "route": "delegation", "basis": "neither lane passed"},
-  "q10": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 4.1, "completion_tokens": 2627},
-          "gpu1": {"verdict": "reject", "failure": "mismatch", "seconds": 4.8, "completion_tokens": 1285},
-          "route": "delegation", "basis": "neither lane passed"},
-  "q11": {"gpu0": {"verdict": "pass", "seconds": 8.5, "completion_tokens": 5084},
-          "gpu1": {"verdict": "pass", "seconds": 17.9, "completion_tokens": 999},
-          "route": "gpu0", "basis": "both passed; gpu0 is 2.1x faster, gpu1 is 5.1x cheaper in completion tokens"},
-  "q16": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 13.6, "completion_tokens": 7733},
-          "gpu1": {"verdict": "reject", "failure": "execution", "seconds": 22.2, "completion_tokens": 1768},
-          "route": "delegation", "basis": "neither lane passed"},
-  "q23": {"gpu0": {"verdict": "reject", "failure": "mismatch", "seconds": 6.4, "completion_tokens": 4093},
-          "gpu1": {"verdict": "reject", "failure": "mismatch", "seconds": 6.9, "completion_tokens": 1070},
-          "route": "delegation", "basis": "neither lane passed"}
+  "q07": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 76.892,
+    "completion_tokens": 26850,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 2257,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 128.56,
+    "completion_tokens": 26690,
+    "reasoning_tokens_tokenized": 24576,
+    "answer_tokens_tokenized": 2112,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q08": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 6.983,
+    "completion_tokens": 2855,
+    "reasoning_tokens_tokenized": 2237,
+    "answer_tokens_tokenized": 616,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 9.654,
+    "completion_tokens": 2528,
+    "reasoning_tokens_tokenized": 1964,
+    "answer_tokens_tokenized": 562,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q09": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 18.851,
+    "completion_tokens": 7760,
+    "reasoning_tokens_tokenized": 6785,
+    "answer_tokens_tokenized": 973,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 27.517,
+    "completion_tokens": 4743,
+    "reasoning_tokens_tokenized": 3708,
+    "answer_tokens_tokenized": 1033,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q10": {
+   "gpu0": {
+    "verdict": "mismatch",
+    "seconds": 6.223,
+    "completion_tokens": 2627,
+    "reasoning_tokens_tokenized": 1622,
+    "answer_tokens_tokenized": 1003,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 145.157,
+    "completion_tokens": 7014,
+    "reasoning_tokens_tokenized": 6029,
+    "answer_tokens_tokenized": 983,
+    "finish_reason": "stop"
+   },
+   "route": "gpu1",
+   "basis": "only gpu1 (GSQ) passed - demonstrated complementary capability",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": false
+  },
+  "q11": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 9.708,
+    "completion_tokens": 3940,
+    "reasoning_tokens_tokenized": 3362,
+    "answer_tokens_tokenized": 576,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 139.186,
+    "completion_tokens": 3101,
+    "reasoning_tokens_tokenized": 2635,
+    "answer_tokens_tokenized": 464,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q12": {
+   "gpu0": {
+    "verdict": "mismatch",
+    "seconds": 74.252,
+    "completion_tokens": 26782,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 2189,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "mismatch",
+    "seconds": 140.869,
+    "completion_tokens": 26312,
+    "reasoning_tokens_tokenized": 23460,
+    "answer_tokens_tokenized": 2850,
+    "finish_reason": "stop"
+   },
+   "route": "delegation",
+   "basis": "neither local lane passed; existing DeepSeek delegation or bounded escalation",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": false
+  },
+  "q13": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 28.761,
+    "completion_tokens": 11296,
+    "reasoning_tokens_tokenized": 10009,
+    "answer_tokens_tokenized": 1285,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 185.339,
+    "completion_tokens": 18346,
+    "reasoning_tokens_tokenized": 16975,
+    "answer_tokens_tokenized": 1369,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q16": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 77.942,
+    "completion_tokens": 26166,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 1573,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 233.135,
+    "completion_tokens": 15263,
+    "reasoning_tokens_tokenized": 13869,
+    "answer_tokens_tokenized": 1392,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q18": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 69.542,
+    "completion_tokens": 25777,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 1184,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "mismatch",
+    "seconds": 191.718,
+    "completion_tokens": 15098,
+    "reasoning_tokens_tokenized": 13921,
+    "answer_tokens_tokenized": 1175,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "only gpu0 (Basalt) passed",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": false
+  },
+  "q19": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 73.544,
+    "completion_tokens": 28070,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 3477,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 237.082,
+    "completion_tokens": 27856,
+    "reasoning_tokens_tokenized": 24576,
+    "answer_tokens_tokenized": 3278,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q23": {
+   "gpu0": {
+    "verdict": "mismatch",
+    "seconds": 9.689,
+    "completion_tokens": 4093,
+    "reasoning_tokens_tokenized": 3251,
+    "answer_tokens_tokenized": 840,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "mismatch",
+    "seconds": 191.952,
+    "completion_tokens": 3753,
+    "reasoning_tokens_tokenized": 2932,
+    "answer_tokens_tokenized": 819,
+    "finish_reason": "stop"
+   },
+   "route": "delegation",
+   "basis": "neither local lane passed; existing DeepSeek delegation or bounded escalation",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": false
+  },
+  "q33": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 49.437,
+    "completion_tokens": 17238,
+    "reasoning_tokens_tokenized": 15208,
+    "answer_tokens_tokenized": 2028,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 183.514,
+    "completion_tokens": 13420,
+    "reasoning_tokens_tokenized": 11272,
+    "answer_tokens_tokenized": 2146,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q43": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 20.203,
+    "completion_tokens": 7807,
+    "reasoning_tokens_tokenized": 5709,
+    "answer_tokens_tokenized": 2096,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 96.871,
+    "completion_tokens": 7137,
+    "reasoning_tokens_tokenized": 4976,
+    "answer_tokens_tokenized": 2159,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": true
+  },
+  "q45": {
+   "gpu0": {
+    "verdict": "mismatch",
+    "seconds": 67.403,
+    "completion_tokens": 25825,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 1232,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "mismatch",
+    "seconds": 125.783,
+    "completion_tokens": 10439,
+    "reasoning_tokens_tokenized": 8587,
+    "answer_tokens_tokenized": 1850,
+    "finish_reason": "stop"
+   },
+   "route": "escalation",
+   "basis": "neither local lane passed; DeepSeek authored this task, so existing bounded escalation rather than DeepSeek self-scoring",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": true
+  },
+  "q47": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 24.738,
+    "completion_tokens": 10332,
+    "reasoning_tokens_tokenized": 8953,
+    "answer_tokens_tokenized": 1377,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 108.734,
+    "completion_tokens": 9380,
+    "reasoning_tokens_tokenized": 7754,
+    "answer_tokens_tokenized": 1624,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": true
+  },
+  "q53": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 7.086,
+    "completion_tokens": 2874,
+    "reasoning_tokens_tokenized": 1918,
+    "answer_tokens_tokenized": 954,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 91.599,
+    "completion_tokens": 2739,
+    "reasoning_tokens_tokenized": 1740,
+    "answer_tokens_tokenized": 997,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q57": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 13.354,
+    "completion_tokens": 5431,
+    "reasoning_tokens_tokenized": 4079,
+    "answer_tokens_tokenized": 1350,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 81.096,
+    "completion_tokens": 8080,
+    "reasoning_tokens_tokenized": 6566,
+    "answer_tokens_tokenized": 1512,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q59": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 66.084,
+    "completion_tokens": 25293,
+    "reasoning_tokens_tokenized": 24590,
+    "answer_tokens_tokenized": 700,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 117.735,
+    "completion_tokens": 17433,
+    "reasoning_tokens_tokenized": 16696,
+    "answer_tokens_tokenized": 735,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q61": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 81.443,
+    "completion_tokens": 26278,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 1685,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 158.445,
+    "completion_tokens": 12738,
+    "reasoning_tokens_tokenized": 11394,
+    "answer_tokens_tokenized": 1342,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q63": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 9.971,
+    "completion_tokens": 4355,
+    "reasoning_tokens_tokenized": 3270,
+    "answer_tokens_tokenized": 1083,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 143.26,
+    "completion_tokens": 4423,
+    "reasoning_tokens_tokenized": 3465,
+    "answer_tokens_tokenized": 956,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q69": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 37.554,
+    "completion_tokens": 12702,
+    "reasoning_tokens_tokenized": 12112,
+    "answer_tokens_tokenized": 588,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 85.75,
+    "completion_tokens": 4002,
+    "reasoning_tokens_tokenized": 3427,
+    "answer_tokens_tokenized": 573,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q71": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 71.477,
+    "completion_tokens": 25812,
+    "reasoning_tokens_tokenized": 24591,
+    "answer_tokens_tokenized": 1219,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "mismatch",
+    "seconds": 118.182,
+    "completion_tokens": 20966,
+    "reasoning_tokens_tokenized": 19703,
+    "answer_tokens_tokenized": 1261,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "only gpu0 (Basalt) passed",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": false
+  },
+  "q73": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 60.26,
+    "completion_tokens": 24329,
+    "reasoning_tokens_tokenized": 22725,
+    "answer_tokens_tokenized": 1601,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "mismatch",
+    "seconds": 181.922,
+    "completion_tokens": 20301,
+    "reasoning_tokens_tokenized": 18860,
+    "answer_tokens_tokenized": 1439,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "only gpu0 (Basalt) passed",
+   "concurrent_alternative": null,
+   "deepseek_provenance_excluded": false
+  },
+  "q75": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 9.508,
+    "completion_tokens": 4431,
+    "reasoning_tokens_tokenized": 3370,
+    "answer_tokens_tokenized": 1059,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 183.546,
+    "completion_tokens": 4471,
+    "reasoning_tokens_tokenized": 3426,
+    "answer_tokens_tokenized": 1043,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q77": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 4.312,
+    "completion_tokens": 2129,
+    "reasoning_tokens_tokenized": 1107,
+    "answer_tokens_tokenized": 1020,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 115.016,
+    "completion_tokens": 4202,
+    "reasoning_tokens_tokenized": 3129,
+    "answer_tokens_tokenized": 1071,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  },
+  "q89": {
+   "gpu0": {
+    "verdict": "pass",
+    "seconds": 8.125,
+    "completion_tokens": 3415,
+    "reasoning_tokens_tokenized": 1867,
+    "answer_tokens_tokenized": 1546,
+    "finish_reason": "stop"
+   },
+   "gpu1": {
+    "verdict": "pass",
+    "seconds": 49.041,
+    "completion_tokens": 3998,
+    "reasoning_tokens_tokenized": 2559,
+    "answer_tokens_tokenized": 1437,
+    "finish_reason": "stop"
+   },
+   "route": "gpu0",
+   "basis": "both passed; Basalt preferred for general engineering (22/26 vs 20/26; 231.09 vs 61.32 accepted/hour); GSQ available as concurrent independent alternative",
+   "concurrent_alternative": "gpu1",
+   "deepseek_provenance_excluded": false
+  }
+ },
+ "provenance_exclusions": {
+  "deepseek": [
+   "q43",
+   "q45",
+   "q47"
+  ],
+  "reason": "a model is never scored on a task it helped author; local paired qualification results remain usable for local-lane routing"
  },
  "decision_rule": [
-  "1. If a task's own record shows exactly one lane passed, route to that lane.",
-  "2. If both lanes passed, route to the lane with the lower measured wall seconds for that task; break a tie under 20 percent by completion tokens, then by current availability.",
-  "3. If neither passed, or the task has no retained paired result, do not use a local lane: route to DeepSeek delegation or the existing bounded escalation route.",
-  "4. A pass on a benchmark solve is NOT qualification to author a benchmark task, to act autonomously on risk, or to accept work independently."
+  "1. Only a task with a retained corrected paired outcome gets a local route; unmeasured tasks route by rule 4. ",
+  "2. If exactly one lane passed, route to that lane (gpu1-only q10 is the demonstrated complementary capability).",
+  "3. If both passed, default to Basalt GPU0 (general engineering preference); GSQ is the concurrent alternative when GPU0 is busy.",
+  "4. If neither passed, route to existing DeepSeek delegation, or to existing bounded escalation when the task is a DeepSeek provenance exclusion.",
+  "5. A pass on a benchmark solve is not qualification to author a benchmark task, act autonomously on risk, or accept work independently."
  ],
- "provenance_exclusions": {
-  "deepseek": ["q43", "q45", "q47"],
-  "reason": "a model is never scored on a task it helped author"
- },
  "limits": [
-  "Seven tasks are not a routing table for the hundred: every task without a retained paired result routes by rule 3, not by interpolation.",
-  "The assisted GSQ run (3/7) and the retests are recorded separately and are not used for routing.",
-  "gpu1's q07 record is capped at 3000 tokens; it is used only as a failure, never as a timing comparison."
+  "Only the 26 frozen tasks have retained paired corrected results; tasks outside the frozen set have no local route by interpolation.",
+  "This is capability routing evidence, not a scheduler; availability and current GPU leases remain the caller's responsibility.",
+  "Historical 2026-12-14 blocks and the 2026-12-15 corrected block remain separately preserved; routing uses only the accepted corrected block."
  ]
 }

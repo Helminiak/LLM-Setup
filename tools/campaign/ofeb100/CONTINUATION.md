@@ -600,3 +600,48 @@ Results (full JSON `QUALIFICATION-CORRECTED-1215.json` and report
   unchanged; 65536 production guard ceiling discrepancy remains deferred. No budget sweep,
   download, production change, holdout access, or frontier call. Remaining authorized OFEB
   engineering work continues after publication.
+
+## Accepted corrected comparison — routing, lessons, assets and owner decisions — 2026-12-15 03:45 ET
+
+Owner accepted the corrected-budget comparison as completed evidence (exact protocol, wire
+verification, qualification records and historical results preserved; no further qualification
+or budget sweep). Completed follow-up within scope:
+
+- **Routing evidence renewed:** `ROUTING-CAPABILITY.json` now carries the 26 corrected paired
+  outcomes (19 both pass, GPU0-only q18/q71/q73, GPU1-only q10, neither q12/q23/q45). Basalt
+  GPU0 is the default general-engineering lane (22/26, 231.09 accepted/hour); GSQ GPU1 is used
+  for the demonstrated complementary capability q10 and as the concurrent alternative on
+  both-pass tasks when GPU0 is busy. q45 (DeepSeek provenance exclusion, neither lane passed)
+  routes to existing bounded escalation, not self-scoring. `routing.py`/`test_routing.py`
+  updated; 12 tests pass. Unmeasured tasks are not interpolated.
+- **Lesson retained:** context-aware allocation (max_tokens caps total generation including
+  reasoning; separate reasoning 24576 + answer reserve 8192 + window-derived completion;
+  `MAX_COMPLETION=None`; never fixed 8192/16384) stored in Hindsight as `OFEB-100
+  qualification allocation lesson and corrected routing evidence` and in
+  `ENGINEERING-VALUE.md` §7 / `BUDGET-CEILING-RECONCILIATION-1215.md`. Deferred production
+  65536 discrepancy remains untouched; no production setting changed.
+- **39 READY cards reconciled** in `OWNER-DECISIONS-1215.md` (full table + special review
+  cards): 4 parked protected HOLD; 3 adaptive cap 5/5 (q15/q44/q46); 1 q27 reference at 5/5;
+  7 stale-guidance cap 3/3 (q28/q30/q39/q48/q49/q87/q91); 4 at 6/6 (prior authorization
+  consumed: q55/q65/q83/q93); 20 other capped 5/5 HOLD. Special q14 (parked review, 10 runs,
+  no first-line) and q78 (review, 5/5) are the other two of the six reproduced adaptive
+  defects. All 39 remain denied autonomous dispatch; no card/run state modified.
+- **Minimum owner decisions requested:** D1 one coverage-only run each for q15/q44/q46/q78
+  (existing valid escalations; q15/q44/q46 expire 18:04:18, q78 23:30:00; q14/q20 stay
+  protected HOLD and remain reusable references; optional explicit HOLD exception only);
+  D2 one bounded q27 reference/grader correction run with RED probe and existing claude_joint
+  escalation (expires 18:09:19); D3 one current-findings corrective run each for the seven
+  stale-guidance cards plus a single consolidated Codex-guided escalation prerequisite (or
+  explicit owner stale-guidance escalation exception). This is the smallest set; no other
+  authorizations requested.
+- **Reusable DR100 assets:** `DR100-REUSABLE-ASSETS-1215.json` (41 references: 26 frozen
+  accepted, 6 adaptive candidates, 8 safety/accounting candidates, q27 contract-open; exact
+  reference sha256/entry points/cases), `DR100-ASSET-PACKAGES-1215.md` (packages and
+  independently acceptable assignment packets D1/D2/D3); `ENGINEERING-VALUE.md` §7 updated to
+  the accepted corrected block. Verification: routing tests 12/12 pass; hashes of
+  `QUALIFICATION-CORRECTED-1215.json` (`77ee4e1f…`), `QUALIFICATION.json` (`d82342bc…`) and
+  `FROZEN-SUBSET.json` (`d48e845e…`) unchanged; no production change, no new qualification,
+  no new infrastructure, no protected HOLD altered.
+- **Next action:** owner decision D1/D2/D3 (or explicitly none); bridge remains on the
+  existing 5-minute tick with 15-minute scope enforcement; no autonomous dispatch eligible
+  until one of the above owner decisions exists.

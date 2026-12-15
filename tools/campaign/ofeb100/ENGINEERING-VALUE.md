@@ -5,6 +5,14 @@ reference implementations for the quantitative engineering DR100 actually needs.
 the second, because 73 of the 99 assignments are not accepted and acceptance status is the wrong lens on
 them.
 
+> **2026-12-15 update.** The corrected-budget qualification comparison is accepted and is now the
+> routing evidence (`QUALIFICATION-CORRECTED-1215.json`, `ROUTING-CAPABILITY.json`); the historical
+> `QUALIFICATION.json` and the measurements in §§1–6 remain preserved at their earlier revision and
+> were not re-run. Current 39-card/HOLD reconciliation and the minimum owner decisions are in
+> `OWNER-DECISIONS-1215.md`; reusable reference packages and assignment packets are in
+> `DR100-ASSET-PACKAGES-1215.md` and `DR100-REUSABLE-ASSETS-1215.json`. The earlier per-run
+> authorization request in §4 is historical: its eight cards already consumed their authorized runs.
+
 ## 1. Reference correctness is not grader coverage
 
 Measured by re-running `validate_assignment.py` across all 99 task trees at commit `9eeccf9`:
@@ -116,22 +124,31 @@ limits), q76 (cancel-replace races), q62 (transient versus permanent impact).
 - Independent acceptance is unchanged: a card closes only on an independent audit returning SOUND with a
   receipt bound to the current artifact hash. Nothing in this document accepts a card by argument.
 
-## 7. Model qualification
+## 7. Model qualification (corrected-budget comparison, accepted 2026-12-15)
 
-The frozen subset is the only evaluation set. The comparative block already on record
-(`QUALIFICATION.json`, first-attempt rule: one answer per task, no feedback, no retry) covers three
-configurations on seven frozen tasks:
+The accepted comparison covers the frozen 26-task subset on both local 5090 lanes under the verified
+context-aware QwenGuard allocation (exact prompt tokens + `RESERVE_ANSWER=8192` +
+`MAX_REASONING=24576`, `MAX_COMPLETION=None`; temperature 0, one answer per task, no feedback, no
+retry). Historical `QUALIFICATION.json` (first-attempt, seven tasks) is preserved but superseded for
+routing.
 
-| model | route | score |
-|---|---|---|
-| deepseek-flash-1017 | Nous subscription | 7 / 7 |
-| qwen4-35b-a3b | local, GPU lane | 3 / 7 |
-| gsq-iq3s-262144 | local, BASE-GSQ-001 IQ3_S `:19098`, temperature 0 | 2 / 7 |
+| model | route | corrected score (historical) | accepted/hour | tokens per accepted |
+|---|---|---:|---:|---:|
+| Basalt `qwen4-35b-a3b` | RTX 5090 GPU0, `:19297` / guard `:19097` | **22 / 26** (17/26) | **231.09** | 16,566.68 |
+| GSQ `gsq-iq3s-candidate` | RTX 5090 GPU1, `:18999` / guard `:19098` | **20 / 26** (13/26) | **61.32** | 14,721.65 |
 
-Both 5090 endpoints answer (`:19297` and `:18999` return 200), and the protocol, the grader and the
-frozen set all exist. What does not exist is a driver that sends a task to a local endpoint and scores
-the answer with the task's own grader — the original block was produced by a scratch script that is no
-longer in the tree. Extending the comparison from 7 to 26 tasks needs that driver, and writing one is
-infrastructure, so it is not done here. Two honest options: treat the existing seven-task block as the
-comparative qualification, or authorise a thin reuse-only driver that calls the existing protocol and
-grader and adds no new schema.
+Both lanes had 0 artifacts/incomplete/execution errors; GSQ budget artifacts fell 12 → 0. Paired
+outcomes: 19 both pass; GPU0-only q18/q71/q73; GPU1-only q10; neither q12/q23/q45. `ROUTING-CAPABILITY.json`
+therefore prefers Basalt GPU0 for general engineering work based on correctness and accepted-output
+throughput, uses GSQ for the demonstrated complementary capability q10 and concurrent independent work
+on both-pass tasks when GPU0 is busy, and does not route unmeasured tasks by interpolation. DeepSeek
+provenance exclusions remain; q45 (neither local lane passed) goes to bounded escalation, not
+self-scoring. `routing.py` + `test_routing.py` cover these rules (12 tests).
+
+Context-aware allocation lesson (retained in Hindsight and `BUDGET-CEILING-RECONCILIATION-1215.md`):
+`max_tokens` caps TOTAL generation including reasoning. A fixed 8192 or 16384 completion ceiling
+produces budget-exhaustion artifacts (`finish_reason=length`, `completion_tokens==max_tokens`, empty
+content/no fenced block) and is not the verified policy; the corrected run showed completion usage
+>16384 on 11 GPU0 and 7 GPU1 tasks (max 28,070 / 27,856). Keep reasoning allocation and answer reserve
+separate and derive total completion from the actual tokenized context. The deferred production
+QwenGuard 65536 ceiling discrepancy is untouched and not investigated here.

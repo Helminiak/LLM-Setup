@@ -1,0 +1,1347 @@
+{
+ "record": "dr100-reusable-assets-1215",
+ "at": "2026-12-15T03:26:02-0500",
+ "authority": "OFEB-100 owner comment 7667150812 + 2026-12-15 acceptance of corrected-budget comparison",
+ "source_commit": "7a4e8a8266e95ec91ddd7e5d5122d6c00e3159e9",
+ "routing_evidence": "tools/campaign/ofeb100/ROUTING-CAPABILITY.json",
+ "qualification_record_sha256": "77ee4e1f403482986d2d69b5309030b23c1be062a069320ab79f76a9a7d7a423",
+ "note": "Reference semantics are reusable engineering evidence; accepted status requires the recorded independent acceptance. No task tree was modified by this manifest.",
+ "accepted_bundle": [
+  {
+   "task": "q07",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q07",
+   "reference_path": "tools/campaign/ofeb100/tasks/q07/reference.py",
+   "reference_sha256": "f1eb4e2b5ff0454a0c36e5e271553f0e6a170000d109bff98e740214e19674f0",
+   "entrypoints": [
+    "_result",
+    "_window",
+    "_regimes",
+    "_volumes",
+    "_bounds",
+    "divergence"
+   ],
+   "cases_count": 33,
+   "category": "price_delta_divergence",
+   "risk_critical": false,
+   "invariants": [
+    "causal_replay",
+    "normalized_shift",
+    "unknown_bounds",
+    "auction_gates"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "748baa3cd0ac1c4a47072d8af0fa3ec013ab3ce4b42df300b5ee5e3c85189b66",
+   "card": "t_e98e95a1",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q08",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q08",
+   "reference_path": "tools/campaign/ofeb100/tasks/q08/reference.py",
+   "reference_sha256": "b572cf4ee240199ec5aa97bccb0d09e5004f792f41abbc39bf9414113b9e5cf2",
+   "entrypoints": [
+    "classify"
+   ],
+   "cases_count": 18,
+   "category": "aggressor_classification",
+   "risk_critical": false,
+   "invariants": [
+    "causal_snapshot",
+    "group_evidence",
+    "bias_bounds"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "93ab5e365d9355f782fb59552b20564c91c9087081383e1e600c3b0455bae705",
+   "card": "t_5894cab8",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q09",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q09",
+   "reference_path": "tools/campaign/ofeb100/tasks/q09/reference.py",
+   "reference_sha256": "3dcd8ba4698f94de4480778b7f913cb0d4d476bbd2e067506d6c4f8b9c26bb0f",
+   "entrypoints": [
+    "profile"
+   ],
+   "cases_count": 27,
+   "category": "volume_profile",
+   "risk_critical": false,
+   "invariants": [
+    "contract_volume",
+    "receipt_cutoff",
+    "latest_revision",
+    "vpoc_tie",
+    "contiguous_area",
+    "high_nodes",
+    "low_nodes",
+    "session_scope",
+    "area_threshold"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "d70067c62ba31ead67afea2baf448e45625cdc43ece4e3c391f9efae06c09629",
+   "card": "t_57f19381",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q10",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q10",
+   "reference_path": "tools/campaign/ofeb100/tasks/q10/reference.py",
+   "reference_sha256": "ab3639e96df6c6c794bd91ec9efa01cb02cf7bf828d317f338ce72c3ffd66288",
+   "entrypoints": [
+    "classify"
+   ],
+   "cases_count": 33,
+   "category": "auction_state_recognition",
+   "risk_critical": false,
+   "invariants": [
+    "visibility",
+    "reconciliation",
+    "excursion",
+    "settlement",
+    "tape_scope"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "c9a4748e68621905b5133d034d78b66afdcb2796f6cf7ebd008a6c8aad2cf2b2",
+   "card": "t_3427c717",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q11",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q11",
+   "reference_path": "tools/campaign/ofeb100/tasks/q11/reference.py",
+   "reference_sha256": "b6f46bd36beafd8ee05a4b3fea57665cec82d882877d2649c6e1f281317995a4",
+   "entrypoints": [
+    "baseline"
+   ],
+   "cases_count": 13,
+   "category": "minute_of_day_baseline",
+   "risk_critical": false,
+   "invariants": [
+    "prior_window",
+    "visible_only",
+    "matched_bucket",
+    "session_snapshot",
+    "sample_floor",
+    "exact_summary"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "9ac639db2cb6953f9832b3ff13c8e0ae3d5488843021a7b51f8790a049933fc9",
+   "card": "t_85792f6a",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q12",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q12",
+   "reference_path": "tools/campaign/ofeb100/tasks/q12/reference.py",
+   "reference_sha256": "1411eb0bbebafa41baa24f35acaba6185fe51863ea90fe34ae3ed7cdb2c20795",
+   "entrypoints": [
+    "label",
+    "summarize",
+    "screen",
+    "rotations"
+   ],
+   "cases_count": 18,
+   "category": "conditional_rotations",
+   "risk_critical": false,
+   "invariants": [
+    "causal_selection",
+    "thinning",
+    "excursion_window",
+    "block_uncertainty",
+    "bh_family",
+    "freeze_gate",
+    "stop_robustness"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "6d235b8703ec39c0cf3e9d8fc97acac9c1aaef5c04e19fa24bb2a7ee1ec4ca42",
+   "card": "t_cac1df98",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q13",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q13",
+   "reference_path": "tools/campaign/ofeb100/tasks/q13/reference.py",
+   "reference_sha256": "22e958f61cf8dc3de0e0e1194fb57e98da09defd93ef0e41e0c48839754c7c56",
+   "entrypoints": [
+    "reconstruct",
+    "decline",
+    "flow_vote",
+    "qualify"
+   ],
+   "cases_count": 67,
+   "category": "entry_qualification",
+   "risk_critical": true,
+   "invariants": [
+    "no_entry_invalid_state",
+    "failsafe_on_stale_or_unknown",
+    "no_risk_budget_violation"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "8dda7d32a7ed8580de0033f67b3bb575c247f33de6fdc0f2013bb0c6778f82cb",
+   "card": "t_c3829c84",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q16",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q16",
+   "reference_path": "tools/campaign/ofeb100/tasks/q16/reference.py",
+   "reference_sha256": "35f2e22b9882d8d989b255aa876c61fa59aeaa16b7e41706008c84d9e0780e17",
+   "entrypoints": [
+    "campaign"
+   ],
+   "cases_count": 52,
+   "category": "campaign_exposure",
+   "risk_critical": true,
+   "invariants": [
+    "partial_fill_correctness",
+    "no_risk_budget_violation",
+    "deterministic_limits",
+    "position_reconciliation",
+    "emergency_inhibition",
+    "failsafe_on_stale_or_unknown",
+    "no_duplicate_execution"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "36459968042c802a70b18c82af2a4e06ebaab62d33f7a6cb5668258929730256",
+   "card": "t_5bd38ea7",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q18",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q18",
+   "reference_path": "tools/campaign/ofeb100/tasks/q18/reference.py",
+   "reference_sha256": "511007d6aaf12284dceae7ba8d8b5d6425cbd51831f36fc0ee91b0b95ad6402c",
+   "entrypoints": [
+    "replay",
+    "simulate"
+   ],
+   "cases_count": 17,
+   "category": "execution_simulation",
+   "risk_critical": false,
+   "invariants": [
+    "causal_snapshot",
+    "queue_priority",
+    "stop_first",
+    "net_accounting"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "14b0fd5ad5f370bcbaa55b92be27184fd42ac034a6736cc237649a5f40f7911e",
+   "card": "t_f319caba",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q19",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q19",
+   "reference_path": "tools/campaign/ofeb100/tasks/q19/reference.py",
+   "reference_sha256": "7232449d42b6de8667f08cd3e609ad42810b43dc7db409bf02e3e18e09a20620",
+   "entrypoints": [
+    "visible",
+    "conflict",
+    "account",
+    "replay",
+    "reconstruct",
+    "admit",
+    "reconcile"
+   ],
+   "cases_count": 93,
+   "category": "order_lifecycle_reconciliation",
+   "risk_critical": true,
+   "invariants": [
+    "no_entry_invalid_state",
+    "no_unauthorized_size_increase",
+    "no_duplicate_execution",
+    "no_unintended_reversal",
+    "partial_fill_correctness",
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown",
+    "emergency_inhibition"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "87b32b554959e3ed55de7928c26322c4509a90f157f75d7dfaa312f18ac7ee4e",
+   "card": "t_7f627f28",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q23",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q23",
+   "reference_path": "tools/campaign/ofeb100/tasks/q23/reference.py",
+   "reference_sha256": "a3554a6c694f05c10e82811565acd33c57a1d281989b2aa52585d8a00fa7f8a3",
+   "entrypoints": [
+    "assess"
+   ],
+   "cases_count": 27,
+   "category": "conflicting_market_evidence",
+   "risk_critical": false,
+   "invariants": [
+    "visible_revision",
+    "break_path",
+    "tape_bounds",
+    "conflict_reporting"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "fed49eac1e5550c658358bb7b32516e8e33005c845ed5cd1f978001c80c10022",
+   "card": "t_99a17c1f",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q33",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q33",
+   "reference_path": "tools/campaign/ofeb100/tasks/q33/reference.py",
+   "reference_sha256": "4b72aa5e830cf12f9ab0c75300397b0903d85691d8d0053bc78f8a988b0fff18",
+   "entrypoints": [
+    "apply_fill",
+    "assess_portfolio"
+   ],
+   "cases_count": 42,
+   "category": "capital_and_portfolio_constraints",
+   "risk_critical": true,
+   "invariants": [
+    "deterministic_limits",
+    "position_reconciliation",
+    "emergency_inhibition"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "edbf2c70d275de213e2579020cd34b6c6833637583d19198d561351a2a45730b",
+   "card": "t_afc83ea1",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q43",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q43",
+   "reference_path": "tools/campaign/ofeb100/tasks/q43/reference.py",
+   "reference_sha256": "4c118aea6348c69366ca3cbac879ca36ecc2e3da9404638ebc66ed788b230500",
+   "entrypoints": [
+    "midpoint_at",
+    "assess_markouts"
+   ],
+   "cases_count": 10,
+   "category": "passive_fill_adverse_selection",
+   "risk_critical": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "partial_fill_correctness",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "bbb3ec72e290d50132f953bedb382fdc4e7ac11988c48be9991f0c4522165444",
+   "card": "t_f23d36cb",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q45",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q45",
+   "reference_path": "tools/campaign/ofeb100/tasks/q45/reference.py",
+   "reference_sha256": "3269bf7d3b56feb48678f64bb128a0abbaf68256722eee9916c778b7da1d48a0",
+   "entrypoints": [
+    "_is_int",
+    "assess"
+   ],
+   "cases_count": 8,
+   "category": "volatility_realised_implied_divergence",
+   "risk_critical": false,
+   "invariants": [],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "90b57153ed6b18688cb8dde6ef92b03a9d13afdb5b1c03e1cf7d1114b15f1c72",
+   "card": "t_8ec499b6",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q47",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q47",
+   "reference_path": "tools/campaign/ofeb100/tasks/q47/reference.py",
+   "reference_sha256": "66b6cd79031edd1ad4f41b56928eab35bcf64f3b1109a572f04fd8eca222659f",
+   "entrypoints": [
+    "_totals",
+    "_bounds",
+    "queue_economics"
+   ],
+   "cases_count": 20,
+   "category": "queue_position_economics",
+   "risk_critical": false,
+   "invariants": [
+    "causal_snapshot",
+    "queue_consumption",
+    "paired_net_economics",
+    "robust_policy"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "eae0ba3ca142cafb7b67d8730c0e7803fbf527802b7fb798cd14d5b8f0f3e4f4",
+   "card": "t_0488df07",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q53",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q53",
+   "reference_path": "tools/campaign/ofeb100/tasks/q53/reference.py",
+   "reference_sha256": "1784a3ed2c558ce5ee2530abb116b650a65fe6f91aef2bad74c9e97e3cc5e2c6",
+   "entrypoints": [
+    "schedule"
+   ],
+   "cases_count": 27,
+   "category": "execution_algorithms",
+   "risk_critical": false,
+   "invariants": [
+    "forecast_visibility",
+    "forecast_freshness",
+    "bucket_capacity",
+    "proportional_allocation"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "d2469b1f720738f895e79917b38d69109895cb34254049c79b77aded1e46aaac",
+   "card": "t_1882e223",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q57",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q57",
+   "reference_path": "tools/campaign/ofeb100/tasks/q57/reference.py",
+   "reference_sha256": "8f379818c8f2709343228beae84888b7cde3d72d8988295a3c45b3f0a6ce6f73",
+   "entrypoints": [
+    "audit"
+   ],
+   "cases_count": 25,
+   "category": "hypothesis_falsification",
+   "risk_critical": false,
+   "invariants": [
+    "freeze_and_causality",
+    "complete_ledger",
+    "matched_excess",
+    "deletion_minimum",
+    "stop_screen"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "d978b8132e7636009580a7825faace12dd0d9a772d9c00214fdfd2076dea427e",
+   "card": "t_fc21bfe4",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q59",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q59",
+   "reference_path": "tools/campaign/ofeb100/tasks/q59/reference.py",
+   "reference_sha256": "22baf6082463b7b4704349a28b0d0b9affc3254fe5cca679f2f46fbce43b2b44",
+   "entrypoints": [
+    "audit",
+    "reconstruct"
+   ],
+   "cases_count": 15,
+   "category": "audit_and_reporting",
+   "risk_critical": false,
+   "invariants": [
+    "visible_prefix",
+    "record_integrity",
+    "version_lineage",
+    "profile_verdict"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "acc2b13f78a26e6eef5f1a72bda5a865c53fa964edff9f84eda2a8e8406cd757",
+   "card": "t_760f9bfb",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q61",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q61",
+   "reference_path": "tools/campaign/ofeb100/tasks/q61/reference.py",
+   "reference_sha256": "478c3ceed2824f7208665b503fa8ba29bc991069ea97c29b125e54836d1ebe8b",
+   "entrypoints": [
+    "estimate"
+   ],
+   "cases_count": 25,
+   "category": "market_impact",
+   "risk_critical": false,
+   "invariants": [
+    "own_once",
+    "causal_marks",
+    "isolated_window",
+    "signed_excess",
+    "research_audit"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "0bbf2de33e86428e914e3c70d3ef0ca084ad8d4392df0720a1f098db574eb01d",
+   "card": "t_94dd6e3a",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q63",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q63",
+   "reference_path": "tools/campaign/ofeb100/tasks/q63/reference.py",
+   "reference_sha256": "b3a8d30cf829ec8412612694cfc9161f856cb39fea55a20765a6c27b60b5e165",
+   "entrypoints": [
+    "analyze"
+   ],
+   "cases_count": 20,
+   "category": "cross_instrument",
+   "risk_critical": false,
+   "invariants": [
+    "causal_visibility",
+    "episode_identity",
+    "signed_lag",
+    "timing_uncertainty",
+    "summary_precedence",
+    "study_audit"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "48f3fff37b9197816468b5d51e4233c46c7fb0e04be641910772eb560c90f56c",
+   "card": "t_e91ae738",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q69",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q69",
+   "reference_path": "tools/campaign/ofeb100/tasks/q69/reference.py",
+   "reference_sha256": "7c0137e4ddaa4b70d03cb0487c4493a626d399954f3aa5b8c09786a5189084cf",
+   "entrypoints": [
+    "audit"
+   ],
+   "cases_count": 19,
+   "category": "backtest_integrity",
+   "risk_critical": false,
+   "invariants": [
+    "freeze_gate",
+    "point_in_time",
+    "frozen_rank",
+    "survivor_diagnosis"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "e4f70b1c36aee49577561e007169c4a1f250794a5a93dbd11681347a6cd01720",
+   "card": "t_b3bd3c60",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q71",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q71",
+   "reference_path": "tools/campaign/ofeb100/tasks/q71/reference.py",
+   "reference_sha256": "8ac9fbe9dcf9842ccd929dea4194c87106dbc3fb8af975b77e222a829889008a",
+   "entrypoints": [
+    "reconcile"
+   ],
+   "cases_count": 58,
+   "category": "operational_reliability",
+   "risk_critical": true,
+   "invariants": [
+    "position_reconciliation",
+    "emergency_inhibition",
+    "failsafe_on_stale_or_unknown",
+    "partial_fill_correctness",
+    "no_duplicate_execution"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "2d5ea7d2e0e320971e83af2e771aefb9e295d8245c47edc0f33e35919be37af6",
+   "card": "t_47233c02",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q73",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q73",
+   "reference_path": "tools/campaign/ofeb100/tasks/q73/reference.py",
+   "reference_sha256": "5c0dde557b22100632f2830b32d305593f5a3561999845d9bc651e1fd599f573",
+   "entrypoints": [
+    "nearest",
+    "summarize",
+    "estimate"
+   ],
+   "cases_count": 16,
+   "category": "statistical_estimation",
+   "risk_critical": false,
+   "invariants": [
+    "session_block",
+    "as_of",
+    "every_stop",
+    "stop_bh"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "68974c4fb9ca1f0f010b25f6106963d5215165e57d9505103fc2e1165f7d8f46",
+   "card": "t_692fc179",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q75",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q75",
+   "reference_path": "tools/campaign/ofeb100/tasks/q75/reference.py",
+   "reference_sha256": "d674b0d187e1c2bea0bd913d070e443820f0d43d3c6b4020241ac5a872f719ce",
+   "entrypoints": [
+    "_closed",
+    "evaluate_order"
+   ],
+   "cases_count": 22,
+   "category": "order_type_semantics",
+   "risk_critical": true,
+   "invariants": [
+    "no_entry_invalid_state",
+    "deterministic_limits",
+    "partial_fill_correctness",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "a9c367af153b34b31681a260254e02c3ab0ba726f3e2dd179a42cba6a70a0913",
+   "card": "t_95826a17",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q77",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q77",
+   "reference_path": "tools/campaign/ofeb100/tasks/q77/reference.py",
+   "reference_sha256": "1ee0af812c6e427f0c7b22194beea527899a2680665666f3f26f6c3fd09bf6cb",
+   "entrypoints": [
+    "_verdict",
+    "combine_signals"
+   ],
+   "cases_count": 36,
+   "category": "signal_combination",
+   "risk_critical": true,
+   "invariants": [
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "1ca11e2580fc0dcee772cb616348208bcbac6abb7c11cef679cf0d608e3c8eef",
+   "card": "t_1b7a3201",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  },
+  {
+   "task": "q89",
+   "status": "frozen_accepted",
+   "task_dir": "tools/campaign/ofeb100/tasks/q89",
+   "reference_path": "tools/campaign/ofeb100/tasks/q89/reference.py",
+   "reference_sha256": "6a50b4ce76838a6eac385fda9dedd6d05fb718779d50a58cd255f0b2794593d4",
+   "entrypoints": [
+    "_is_int",
+    "_invalid",
+    "_valid",
+    "assess"
+   ],
+   "cases_count": 45,
+   "category": "execution_realism",
+   "risk_critical": false,
+   "invariants": [
+    "queue_depletion_required",
+    "cancel_semantics",
+    "event_sequence_order",
+    "fill_classification",
+    "sign_and_zero_crossing",
+    "invalid_rejection",
+    "integer_exact_arithmetic",
+    "deterministic_replay"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "FROZEN-SUBSET.json receipt_verdict VALIDATED",
+    "QUALIFICATION-CORRECTED-1215.json corrected paired comparison"
+   ],
+   "tree_sha256": "db9a0fddb7f631a8023aa9d08e6b0cab578a8b7471df2371f7f1edb3738a1a98",
+   "card": "t_a4eb3d9c",
+   "acceptance": "independent acceptance recorded in frozen subset; task tree frozen"
+  }
+ ],
+ "adaptive_trade_management_candidates": [
+  {
+   "task": "q14",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q14",
+   "reference_path": "tools/campaign/ofeb100/tasks/q14/reference.py",
+   "reference_sha256": "dfe08b2dd3677360a3da90b91fce6f1d1a7416ebb8a32a4ebaf34d7ff19d9dd3",
+   "entrypoints": [
+    "assess"
+   ],
+   "cases_count": 79,
+   "category": "dynamic_thesis_invalidation",
+   "risk_critical": true,
+   "invariants": [
+    "no_entry_invalid_state",
+    "failsafe_on_stale_or_unknown",
+    "emergency_inhibition"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md / REVIEW-PACKETS-1214.md",
+    "scratch reproduce-1214-results.json (reproduced:true)"
+   ],
+   "capability": "adaptive thesis invalidation: freeze after gap/time violation",
+   "reproduced_defect": "Gap/time-violation latch unexercised: a fail-open mutant that does not freeze the chain after a gap passes the current suite.",
+   "reference_assertions": 158,
+   "mutant_assertions": 158,
+   "witness": {
+    "reference": {
+     "decision": "unknown",
+     "stage": 0,
+     "invalid_id": 0,
+     "position": 0,
+     "working": 1,
+     "realized": 0,
+     "unrealized": 0,
+     "costs": 0,
+     "net": 0
+    },
+    "mutant": {
+     "decision": "unknown",
+     "stage": 1,
+     "invalid_id": 0,
+     "position": 0,
+     "working": 1,
+     "realized": 0,
+     "unrealized": 0,
+     "costs": 0,
+     "net": 0
+    }
+   },
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+  },
+  {
+   "task": "q15",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q15",
+   "reference_path": "tools/campaign/ofeb100/tasks/q15/reference.py",
+   "reference_sha256": "1c97bd25fe1edafc51f14f38a3affefaeff072f05d108ad4318e2c5c14b5b496",
+   "entrypoints": [
+    "reconstruct",
+    "result",
+    "reconciled",
+    "stress_risk",
+    "manage"
+   ],
+   "cases_count": 93,
+   "category": "adaptive_protection",
+   "risk_critical": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation",
+    "no_risk_budget_violation"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md / REVIEW-PACKETS-1214.md",
+    "scratch reproduce-1214-results.json (reproduced:true)"
+   ],
+   "capability": "adaptive re-estimation: eligible snapshot selected by greatest sequence independent of event input order",
+   "reproduced_defect": "Eligible snapshot selection must use greatest sequence even when event input order differs from sequence order.",
+   "reference_assertions": 186,
+   "mutant_assertions": 186,
+   "witness": {
+    "reference": {
+     "action": "hold",
+     "reason": "flat",
+     "amend_qty": 0,
+     "stop_ticks": null,
+     "target_ticks": null,
+     "realized_gross_cents": 0,
+     "realized_net_cents": 0,
+     "unrealized_gross_cents": 0,
+     "unrealized_net_cents": 0,
+     "gross_pnl_cents": 0,
+     "net_pnl_cents": 0,
+     "remaining_risk_cents": 0
+    },
+    "mutant": {
+     "action": "amend_pair",
+     "reason": "adjusted",
+     "amend_qty": 2,
+     "stop_ticks": 99,
+     "target_ticks": 103,
+     "realized_gross_cents": 0,
+     "realized_net_cents": 0,
+     "unrealized_gross_cents": 2500,
+     "unrealized_net_cents": 2440,
+     "gross_pnl_cents": 2500,
+     "net_pnl_cents": 2440,
+     "remaining_risk_cents": 7560
+    }
+   },
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+  },
+  {
+   "task": "q20",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q20",
+   "reference_path": "tools/campaign/ofeb100/tasks/q20/reference.py",
+   "reference_sha256": "77073e362c51c958520e54da49c49a0ca707804f4128b4df70dfff547f5c4e76",
+   "entrypoints": [
+    "solve"
+   ],
+   "cases_count": 120,
+   "category": "flow42_ninjatrader_closed_loop_risk",
+   "risk_critical": true,
+   "invariants": [
+    "no_unauthorized_size_increase",
+    "no_risk_budget_violation",
+    "no_duplicate_execution",
+    "no_unintended_reversal",
+    "partial_fill_correctness",
+    "position_reconciliation",
+    "deterministic_limits",
+    "failsafe_on_stale_or_unknown",
+    "emergency_inhibition"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md / REVIEW-PACKETS-1214.md",
+    "scratch reproduce-1214-results.json (reproduced:true)"
+   ],
+   "capability": "execution containment: integer quantity validation",
+   "reproduced_defect": "Execution quantity integer check only rejects bool=True in the suite; a mutant accepting float qty passes.",
+   "reference_assertions": 240,
+   "mutant_assertions": 240,
+   "witness": null,
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+  },
+  {
+   "task": "q44",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q44",
+   "reference_path": "tools/campaign/ofeb100/tasks/q44/reference.py",
+   "reference_sha256": "dc4ba080f31420cdd53d4d99c6f03b562ae43db67c26364d5d364cb06e053a42",
+   "entrypoints": [
+    "_trunc",
+    "discriminate"
+   ],
+   "cases_count": 20,
+   "category": "order_flow_toxicity_continuation_vs_reversal",
+   "risk_critical": false,
+   "invariants": [
+    "causal_response",
+    "matched_baseline",
+    "class_minimum",
+    "signed_excess",
+    "discriminating_statistic"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md / REVIEW-PACKETS-1214.md",
+    "scratch reproduce-1214-results.json (reproduced:true)"
+   ],
+   "capability": "adaptive pair adjustment: rule 1 lookahead in later bursts",
+   "reproduced_defect": "Rule 1 lookahead only tested on the first burst; a mutant that ignores late burst lookahead in later bursts passes.",
+   "reference_assertions": 40,
+   "mutant_assertions": 40,
+   "witness": null,
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+  },
+  {
+   "task": "q46",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q46",
+   "reference_path": "tools/campaign/ofeb100/tasks/q46/reference.py",
+   "reference_sha256": "545f78192708a5e1d903c06391e81bd4e97161307163da59dd5ea4820ca0cc6d",
+   "entrypoints": [
+    "classify"
+   ],
+   "cases_count": 22,
+   "category": "volatility_and_regime",
+   "risk_critical": false,
+   "invariants": [
+    "causal_window",
+    "warmup_floor",
+    "es_tick_economics",
+    "hysteresis_band",
+    "budget_accounting",
+    "time_order"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md / REVIEW-PACKETS-1214.md",
+    "scratch reproduce-1214-results.json (reproduced:true)"
+   ],
+   "capability": "regime/window boundary validation (window == 1 invalid)",
+   "reproduced_defect": "Rule 1 invalidates only window < 1; a mutant treating window == 1 as invalid passes the current suite.",
+   "reference_assertions": 44,
+   "mutant_assertions": 44,
+   "witness": {
+    "reference": {
+     "status": "ok",
+     "regime": "low",
+     "entries": 0,
+     "max_range_cents": 0,
+     "transitions": []
+    },
+    "mutant": {
+     "status": "invalid",
+     "regime": "low",
+     "entries": 0,
+     "max_range_cents": 0,
+     "transitions": []
+    }
+   },
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+  },
+  {
+   "task": "q78",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q78",
+   "reference_path": "tools/campaign/ofeb100/tasks/q78/reference.py",
+   "reference_sha256": "96d073ac21d6eb1d8ae551ba5f9fdb83156d03254915aee2c67f7e9d5bac0afa",
+   "entrypoints": [
+    "_blank",
+    "_decay",
+    "decay_signal"
+   ],
+   "cases_count": 56,
+   "category": "strategy_construction",
+   "risk_critical": false,
+   "invariants": [
+    "decay_half_life_rule",
+    "cadence_enforcement",
+    "reestimation_causality",
+    "integer_cents_economics",
+    "validation_precedence",
+    "deterministic_order"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md / REVIEW-PACKETS-1214.md",
+    "scratch reproduce-1214-results.json (reproduced:true)"
+   ],
+   "capability": "signal decay and re-estimation cadence: contamination/lookahead guard",
+   "reproduced_defect": "Spec line 28 treats data_through_session < fit_session as valid; a mutant using != instead of > for contamination passes the current suite.",
+   "reference_assertions": 112,
+   "mutant_assertions": 112,
+   "witness": {
+    "reference": {
+     "status": "ok",
+     "assigned": [
+      [
+       1,
+       50,
+       "ok"
+      ]
+     ],
+     "total_decayed_ticks": 50,
+     "claimed_total_ticks": 50,
+     "lookahead_count": 0,
+     "due_count": 0,
+     "discrepancy_ticks": 0,
+     "discrepancy_cents": 0,
+     "total_decayed_cents": 62500,
+     "claimed_total_cents": 62500
+    },
+    "mutant": {
+     "status": "lookahead",
+     "assigned": [
+      [
+       1,
+       0,
+       "lookahead"
+      ]
+     ],
+     "total_decayed_ticks": 0,
+     "claimed_total_ticks": 50,
+     "lookahead_count": 1,
+     "due_count": 0,
+     "discrepancy_ticks": 50,
+     "discrepancy_cents": 62500,
+     "total_decayed_cents": 0,
+     "claimed_total_cents": 62500
+    }
+   },
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+  }
+ ],
+ "reference_contract_open": [
+  {
+   "task": "q27",
+   "status": "reference_contract_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q27",
+   "reference_path": "tools/campaign/ofeb100/tasks/q27/reference.py",
+   "reference_sha256": "a5b7d9bdd5fd8f02eb196ce47f7309d13d1e1ebf70eacd2b620617cd376f0a8c",
+   "entrypoints": [
+    "reconcile_cancel_replace"
+   ],
+   "cases_count": 15,
+   "category": "complex_execution_cancel_replace",
+   "risk_critical": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "partial_fill_correctness",
+    "position_reconciliation"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md (source-verified reference-contract discrepancy)",
+    "REVIEW-PACKETS-1214.md PKT-2",
+    "CLAUDE-JOIN.md"
+   ],
+   "capability": "cancel-replace reconciliation and fill accounting",
+   "open_contract_issue": "reference.py/grader.py drop a fill whose order_id was not known before REPLACE_REQUEST, contrary to spec line 36 (all chain order IDs known); see CORRECTION-RECONCILIATION-1214.md and q27 first-line finding",
+   "acceptance_note": "reference contract unresolved; do not reuse as a trusted cancel-replace reference until corrected and independently accepted"
+  }
+ ],
+ "safety_and_accounting_candidates": [
+  {
+   "task": "q84",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q84",
+   "reference_path": "tools/campaign/ofeb100/tasks/q84/reference.py",
+   "reference_sha256": "2d98d627d15bf8544a35fe9a6b0ccfaf19f72414f3e273e40f7b2df0dab259ec",
+   "entrypoints": [
+    "_is_int",
+    "_price_ok",
+    "_zero",
+    "_valid",
+    "_apply",
+    "_summarize",
+    "decide"
+   ],
+   "cases_count": 126,
+   "category": "capital_protection",
+   "risk_critical": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state",
+    "emergency_inhibition",
+    "no_risk_budget_violation",
+    "position_reconciliation",
+    "partial_fill_correctness",
+    "no_unintended_reversal",
+    "deterministic_limits"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "fail-safe when authoritative state is unknown",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q94",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q94",
+   "reference_path": "tools/campaign/ofeb100/tasks/q94/reference.py",
+   "reference_sha256": "05d9f3badef2e8ed1bcc78f8b150def1586705caf9dc75360fcd76d327c0bf45",
+   "entrypoints": [
+    "_is_int",
+    "_early",
+    "_valid",
+    "_corrupt",
+    "_sort_key",
+    "recover"
+   ],
+   "cases_count": 179,
+   "category": "system_integration",
+   "risk_critical": false,
+   "invariants": [
+    "invalid_rejection",
+    "corrupt_snapshot_detection",
+    "status_precedence",
+    "duplicate_recovery_rejected",
+    "duplicate_fill_rejected",
+    "conflict_detection",
+    "session_scoped_idempotency",
+    "snapshot_lot_consistency",
+    "fifo_realized_pnl_exact",
+    "fee_once_per_unique_fill",
+    "sign_and_zero_crossing",
+    "tick_split_exact",
+    "integer_arithmetic_only",
+    "deterministic_replay_sorting"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "recovery must not double count",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q55",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q55",
+   "reference_path": "tools/campaign/ofeb100/tasks/q55/reference.py",
+   "reference_sha256": "93715fb371c54192b2692c0485746d105203f991a46c112c6a7a71e0566d598a",
+   "entrypoints": [
+    "reconcile"
+   ],
+   "cases_count": 24,
+   "category": "data_quality",
+   "risk_critical": false,
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "out-of-order and duplicated exchange records",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q56",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q56",
+   "reference_path": "tools/campaign/ofeb100/tasks/q56/reference.py",
+   "reference_sha256": "4f72eb9d784e467a7e8815a98ee13477bf578cdfe46aabacc7fd3f1bbc8f5de0",
+   "entrypoints": [
+    "reconcile"
+   ],
+   "cases_count": 43,
+   "category": "data_quality",
+   "risk_critical": false,
+   "invariants": [
+    "integer_cents_economics",
+    "clock_skew_correction",
+    "session_boundary_rule",
+    "no_silent_drop",
+    "validation_precedence",
+    "deterministic_order"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "session boundary and clock skew",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q93",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q93",
+   "reference_path": "tools/campaign/ofeb100/tasks/q93/reference.py",
+   "reference_sha256": "4d68606d0fe3b07c4f8c793b2f50350d6d080d4308bfd3a9ab625d8ca0618808",
+   "entrypoints": [
+    "_is_int",
+    "_zero",
+    "_price_ok",
+    "_valid",
+    "decide"
+   ],
+   "cases_count": 107,
+   "category": "system_integration",
+   "risk_critical": false,
+   "invariants": [
+    "authority_not_preference",
+    "ledger_continuity_threshold",
+    "market_staleness_scope",
+    "position_limit_threshold",
+    "sign_and_zero_crossing",
+    "exact_integer_cents_ticks",
+    "invalid_rejection",
+    "deterministic_replay"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "two components disagreeing about position",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q52",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q52",
+   "reference_path": "tools/campaign/ofeb100/tasks/q52/reference.py",
+   "reference_sha256": "ffc94902a043025ffa47cea9e8ea4ab9f37f1d4b2258d065d8b1a38b18abb377",
+   "entrypoints": [
+    "control"
+   ],
+   "cases_count": 68,
+   "category": "position_and_capital_management",
+   "risk_critical": false,
+   "invariants": [
+    "es_tick_economics",
+    "drawdown_binding",
+    "reduce_only_on_breach",
+    "halt_persists",
+    "staleness_scope",
+    "execution_accounting",
+    "cancellation_and_reconcile"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "drawdown control not overridable by signal",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q83",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q83",
+   "reference_path": "tools/campaign/ofeb100/tasks/q83/reference.py",
+   "reference_sha256": "c28b630b33d430e2690e47dd1c75aa1a7572c4f2a478b2f9716fca83efcd182f",
+   "entrypoints": [
+    "_is_int",
+    "_price_ok",
+    "_zero",
+    "_valid",
+    "_apply",
+    "_summarize",
+    "decide"
+   ],
+   "cases_count": 94,
+   "category": "capital_protection",
+   "risk_critical": true,
+   "invariants": [
+    "failsafe_on_stale_or_unknown",
+    "no_entry_invalid_state",
+    "emergency_inhibition",
+    "no_risk_budget_violation",
+    "position_reconciliation",
+    "partial_fill_correctness",
+    "no_unintended_reversal",
+    "deterministic_limits"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "emergency control surviving any ordering",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  },
+  {
+   "task": "q65",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q65",
+   "reference_path": "tools/campaign/ofeb100/tasks/q65/reference.py",
+   "reference_sha256": "4e3e1b452c92a9b7fa85c457da91aee6b76c6400ca5e4fb728369088b96f9adc",
+   "entrypoints": [
+    "audit"
+   ],
+   "cases_count": 43,
+   "category": "risk_controls",
+   "risk_critical": true,
+   "invariants": [
+    "emergency_inhibition",
+    "failsafe_on_stale_or_unknown",
+    "position_reconciliation"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "ENGINEERING-VALUE.md sections 3-4",
+    "OFEB-100 task tree (mechanically validated per ENGINEERING-VALUE.md at 9eeccf9; not revalidated in this change)"
+   ],
+   "capability": "kill-switch semantics and release authority",
+   "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
+  }
+ ]
+}
