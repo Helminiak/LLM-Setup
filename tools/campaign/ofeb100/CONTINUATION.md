@@ -502,9 +502,15 @@ review returning corrections on that exact revision, and were still refused by
 rejection. Patched the existing condition to allow the next bounded run only when
 `first_line_state == "returned"`; existing admission suite 36/36 PASS; no run-cap, calibration or
 HOLD rule changed. The bridge dispatched run 3/3 as allowed: q39/q49 corrective outputs validated,
-receipted and committed `8d85b80`; q28/q30 produced validated corrective outputs; q87/q91 dispatched
-when the corrective lane freed; q48 remained queued behind two-lane concurrency. No counter reset,
-no unauthorized run beyond the cap.
+receipted and committed `8d85b80`; q28/q30 `0c360fb`; q87/q91 `33b2332`; q48 run 3 was in flight.
+Discovered during execution that `launch()` selected the older audit `latest_defects()` before the
+current `lifecycle_findings()` for the worker prompt; fixed at 01:21 ET to prefer current first-line
+findings when `first_line_state == "returned"` (compile OK, admission tests 36/36 PASS). The seven
+run-3 prompts therefore addressed the older audit list and remain HOLD/cap for newer first-line
+findings; no rerun was launched after the fix. Mechanical receipts for all six completed cards are
+PASS with hash match true (q28/q30 refreshed through the existing validator/receipt path after a
+reaping race with a manual bridge invocation; no counter changed). No counter reset or unauthorized
+run beyond the cap.
 
 **Qualification — remaining previously authorized local work completed.** On the existing GPU1
 production lane `:18999` (`gsq-iq3s-candidate`), under the same frozen single-shot conditions

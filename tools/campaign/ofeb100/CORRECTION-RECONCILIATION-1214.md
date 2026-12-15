@@ -47,15 +47,19 @@ finding text and task/spec revision.
 2. **Worker execution** contributed repeats where a correction added a partial case but not the
    failure branch (q56/q72/q83 repeats above). Earlier cards q01/q05/q41 reached 15 audits each;
    frequency alone is not acceptance.
-3. **Supervisor guidance/mechanics** had two concrete faults: (a) `admit_corrective()` in the
-   existing bridge refused seven cards that still had an authorized ordinary correction because a
-   receipt timestamp was newer than the audit rejection, even though a current first-line review
-   had returned corrections on that revision; fixed at 2026-12-15 01:11 ET to allow the bounded next
-   run only when `first_line_state == "returned"` (existing suite 36/36 PASS; q28/q30/q39/q49
-   started run 3/3, q48/q87/q91 remain queued under the two-lane corrective concurrency), and
-   (b) candidate prompts for q15/q97 lacked the required Provenance/Boundaries sections that
-   spec.md carries. The earlier 5-run `codex_guided` record without a per-card `claude_joint` record
-   remains disclosed as a process gap; no card got a run beyond its existing cap/authorization.
+3. **Supervisor guidance/mechanics** had concrete faults: (a) `admit_corrective()` in the
+   existing bridge refused seven cards (q28 q30 q39 q48 q49 q87 q91) that still had an authorized
+   ordinary correction because a receipt timestamp was newer than the audit rejection, even though a
+   current first-line review had returned corrections on that revision; fixed at 2026-12-15 01:11 ET
+   to allow the bounded next run only when `first_line_state == "returned"` (existing suite 36/36
+   PASS), and (b) the same bridge's `launch()` selected `latest_defects()` (the older audit list)
+   before the current `lifecycle_findings()` when building the corrective prompt. The seven run-3
+   launches therefore addressed the older audit list, not the newer first-line list. Fixed at 01:21
+   ET to prefer current first-line findings when `first_line_state == "returned"` (compile OK, tests
+   36/36 PASS); no rerun was started after the fix because those cards reached 3/3. (c) candidate
+   prompts for q15/q97 lacked the required Provenance/Boundaries sections that spec.md carries. The
+   earlier 5-run `codex_guided` record without a per-card `claude_joint` record remains disclosed as
+   a process gap; no card got a run beyond its existing cap/authorization.
 4. **Reference defects** are a small, evidenced subset: reference changes landed for q02 (`ce51902`),
    q04 (`a268608`), q21/q27/q28 (`412ab83`), q32/q38/q85 (`3b615da`), q34 (`79002db`), and
    q44/q48/q72/q76/q82 (`9eeccf9`). `ENGINEERING-VALUE.md` records q85's causal-oracle accusation
@@ -96,7 +100,13 @@ reference/mutant witness differences.
   falsification suites; Q14/Q20 remain HOLD/parked, Q15/Q44/Q46/Q78 remain at their run limits with
   existing dispositions. No corrective run was authorized or consumed by this analysis.
 - Seven already-authorized ordinary corrections (q28 q30 q39 q48 q49 q87 q91) were restored by the
-  admission-gate fix; no counter was reset and no run beyond 3/3 was admitted. q28/q30/q39/q49
-  executed run 3; q48/q87/q91 stay queued for the two-lane bridge.
+  admission-gate fix; no counter was reset and no run beyond 3/3 was admitted. Run 3 executed and
+  produced validated, receipted artifacts: q39/q49 committed `8d85b80`, q28/q30 `0c360fb`,
+  q87/q91 `33b2332`; q48 run 3 was in flight at this writing. Because `launch()` used the older
+  audit list in those prompts, the newer first-line findings remain for first-line review/HOLD
+  rather than being claimed closed; the prompt-selection defect is fixed for future launches.
+  A concurrent manual bridge invocation briefly overlapped reaping of q28/q30; their mechanical
+  receipts were refreshed with the existing validator/`ofeb-receipt.py` path after the first-line
+  review and match the committed artifacts (PASS, hash match true). No run counter changed.
 - Existing references remain reusable DR100 candidates; see `DR100-ASSET-RECOVERY-1214.md`.
 - Frozen accepted 26 unchanged; 11 HOLD dispositions and corrective histories preserved.
