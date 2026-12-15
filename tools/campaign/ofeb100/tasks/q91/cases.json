@@ -1504,6 +1504,85 @@
     "total_correction_delta_cents": 0,
     "flow_sign": 1
    }
+  },
+  {
+   "name": "invalid_precedence_bad_leg_ambiguous_records",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection",
+    "ambiguous_not_guessed"
+   ],
+   "fixture": "fixtures/invalid_precedence_bad_leg_ambiguous_records.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_record_length_seven",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_record_length_seven.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_spread_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "boundary_materiality_multiple_corrections_mixed",
+   "kind": "boundary",
+   "invariants": [
+    "materiality_threshold",
+    "correction_not_new_observation"
+   ],
+   "fixture": "fixtures/boundary_materiality_multiple_corrections_mixed.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 2,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 20000,
+    "naive_flow_cents": 30000,
+    "total_correction_delta_cents": 10000,
+    "flow_sign": 1
+   },
+   "boundary": true
   }
  ]
 }

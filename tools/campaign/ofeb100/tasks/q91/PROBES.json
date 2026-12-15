@@ -103,5 +103,33 @@
   "signal": "case_mismatch",
   "before": "0/74",
   "after": "1/75"
+ },
+ {
+  "defect": "[q91-01] Rule 1 invalid-input rejection must take precedence over rule 5 ambiguity when a packet is both invalid (e.g. unknown leg) and contains an ambiguous id.",
+  "mutant": "m39_invalid_after_ambiguous",
+  "signal": "case_mismatch",
+  "before": "0/75",
+  "after": "1/76"
+ },
+ {
+  "defect": "[q91-02] Rule 1 requires a record to be a six-element list; a seven-element record must be rejected as invalid.",
+  "mutant": "m40_record_length_below_six",
+  "signal": "case_mismatch",
+  "before": "0/76",
+  "after": "1/77"
+ },
+ {
+  "defect": "[q91-03] Rule 1 states true/false are not integers for every integer field; price_tick=true on a calendar_spread leg must be invalid, not merely on an outright leg.",
+  "mutant": "m41_spread_price_bool",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "1/78"
+ },
+ {
+  "defect": "[q91-04] Rule 7 applies the materiality threshold per correction; with multiple corrections whose individual deltas are below materiality_cents but whose sum is above it, material_correction_count must be 0, and with mixed materiality it must count only the material correction.",
+  "mutant": "m42_materiality_aggregate",
+  "signal": "case_mismatch",
+  "before": "0/78",
+  "after": "1/79"
  }
 ]
