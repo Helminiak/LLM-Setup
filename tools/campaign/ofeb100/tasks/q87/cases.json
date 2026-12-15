@@ -983,6 +983,236 @@
         "control_mean_num": 20,
         "control_mean_den": 1
       }
+    },
+    {
+      "name": "invalid_min_events_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_min_events_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_event_id_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_event_id_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_event_session_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_event_session_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_event_direction_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_event_direction_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_event_bucket_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_event_bucket_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_baseline_session_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_baseline_session_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_baseline_direction_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_baseline_direction_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_baseline_bucket_boolean",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_baseline_bucket_boolean.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_missing_min_events",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_missing_min_events.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_missing_min_sessions",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_missing_min_sessions.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "invalid_missing_events",
+      "kind": "boundary",
+      "invariants": [
+        "invalid_inputs"
+      ],
+      "fixture": "fixtures/invalid_missing_events.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_beats_thin",
+      "kind": "interaction",
+      "invariants": [
+        "invalid_inputs",
+        "sample_floor"
+      ],
+      "fixture": "fixtures/interaction_invalid_beats_thin.json",
+      "expected": {
+        "status": "invalid",
+        "event_count": 0,
+        "session_count": 0,
+        "raw_sum": 0,
+        "control_sum": 0,
+        "raw_mean_num": 0,
+        "raw_mean_den": 0,
+        "control_mean_num": 0,
+        "control_mean_den": 0
+      },
+      "boundary": true
     }
   ]
 }

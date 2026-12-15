@@ -20,6 +20,14 @@ def reconcile_cancel_replace(payload):
     fee = 0
     chain = payload["chain"]
     ids = {chain["root_order_id"]}
+    # All chain order IDs are known up front (prompt guarantee), so a fill applies
+    # regardless of whether its request or acknowledgement has already appeared.
+    for e in payload["events"]:
+        if e["kind"] == "SUBMIT":
+            ids.add(e["order_id"])
+        elif e["kind"] == "REPLACE_REQUEST":
+            ids.add(e["old_order_id"])
+            ids.add(e["new_order_id"])
     active = chain["root_order_id"]
     wanted = int(chain["initial_qty"])
     canceled = set()

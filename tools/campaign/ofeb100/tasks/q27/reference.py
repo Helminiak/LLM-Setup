@@ -28,6 +28,16 @@ def reconcile_cancel_replace(payload):
     root = chain["root_order_id"]
     side = 1 if chain["side"] == "BUY" else -1
     known = {root}
+    # The prompt guarantees every order ID in the chain is known, and a fill is applied
+    # regardless of whether its request or acknowledgement has already appeared, so seed
+    # the known set from every order ID the payload mentions instead of discovering IDs
+    # only at the REPLACE_REQUEST that introduces them.
+    for event in payload["events"]:
+        if event["kind"] == "SUBMIT":
+            known.add(event["order_id"])
+        elif event["kind"] == "REPLACE_REQUEST":
+            known.add(event["old_order_id"])
+            known.add(event["new_order_id"])
     active = root
     target = int(chain["initial_qty"])
     cancelled = set()

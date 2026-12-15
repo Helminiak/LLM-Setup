@@ -61,5 +61,40 @@
     "signal": "case_mismatch",
     "before": "0/28",
     "after": "8/46"
+  },
+  {
+    "defect": "Rule 1 invalid status must precede rule 2 unknown when an invalid field coincides with no quote at or before decision_ts; no fixture combines an invalid field with an empty/future-only quote list",
+    "mutant": "m13_unknown_before_invalid",
+    "signal": "case_mismatch",
+    "before": "0/46",
+    "after": "2/58"
+  },
+  {
+    "defect": "Rule 1 invalid status must precede rule 3 stale when an invalid side/qty/baseline/instrument coincides with a stale causal quote; no fixture combines an invalid field other than max_age with a stale causal quote",
+    "mutant": "m14_stale_before_side_validity",
+    "signal": "case_mismatch",
+    "before": "0/46",
+    "after": "4/58"
+  },
+  {
+    "defect": "Rule 1 rejects qty <= 0, but only qty = 0 is exercised; qty < 0 is never tested, so a qty == 0 check is accepted",
+    "mutant": "m15_qty_eq_zero",
+    "signal": "case_mismatch",
+    "before": "0/46",
+    "after": "2/58"
+  },
+  {
+    "defect": "Rule 1 rejects baseline_spread_ticks <= 0, but only baseline = 0 is exercised; baseline < 0 is never tested, so a baseline == 0 check is accepted",
+    "mutant": "m16_baseline_eq_zero",
+    "signal": "case_mismatch",
+    "before": "0/46",
+    "after": "2/58"
+  },
+  {
+    "defect": "Rule 4 says forward_spread_ticks is a signed calendar-spread change and the favourable move is negated for a sell, but no fixture has a negative forward_spread_ticks or a favourable calendar sell, so an abs() on the calendar move passes",
+    "mutant": "m17_calendar_abs_move",
+    "signal": "case_mismatch",
+    "before": "0/46",
+    "after": "4/58"
   }
 ]

@@ -13,11 +13,11 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `CITATIONS.json` c163979297de54ac9cdce696638ab77539cc2e09e8f041611e1f9b595cedce38
-- `PROBES.json` b49485cded7c800bc58d52cd42d8cae32a680a412b71231075d4475ee3a6be4a
+- `PROBES.json` 53f54aad7d87e5b797890f7eb743b2e477bd9a990a8bb01031c15e3f4853257d
 - `__pycache__/alt_correct.cpython-314.pyc` f0967626202a4862601145f27f08af69b17c386262548937bb0717c360836228
 - `__pycache__/reference.cpython-314.pyc` 3f4cb1641ed2d6761ea3a044e598e4c7700a07d300f34c127814e74262b7fcec
 - `alt_correct.py` 9e4c6e1dfd44dd501a13478eb30b316b878be63f27e78f8889531848aeb10a1d
-- `cases.json` c2de0d29d9660e4d40e37c768ffa2a8e4d3d264866795b146c9796f7a16fcded
+- `cases.json` 79bbdbe08d5c9d0d47da62fb41eb45287d6b7c9f91c665079c3c9be35076fc7b
 - `fixtures/ambiguous_empty_obs.json` 287c27eef531f8484a6dd0135356d067f9b8e086a06678cd94d4c4eca58030b1
 - `fixtures/boundary_budget_equal.json` 884a3e369e3ede6c99ecc8c2e3754be3e9cc73d31de0e91eba0e3739318a81e4
 - `fixtures/boundary_enter_equal.json` 01295762e1296f5df75a4b71fbd140bd72878c9ff55e06b32b9025616e5aa5b1
@@ -27,6 +27,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_warmup_exact.json` d31c1dff463d423077465f27bad239d8d32b1f747cb61305018b3acacfdd58ae
 - `fixtures/boundary_warmup_short_tape.json` 586312ce1a1b3c5e8ad848836a6710c06aee14e02385277eb41782150a4fdd27
 - `fixtures/boundary_warmup_spike.json` ff211a9f3d9d3c3576d32ddad46c3387788dc13fdf7e9e6a5f2161fe9d5e1229
+- `fixtures/boundary_window_one.json` 384471caff3164bc87b8b2e03da8edeaaeb10221519714ecfcb55d548479f752
 - `fixtures/boundary_zero_budget_flat.json` 06b6c6d973348040643f156b35a53233722dc41a5c43c93772d78c9650cdc1fd
 - `fixtures/causality_peek.json` 94c9ef67a343d6378166b090721891148ddacebda1287ec25f4e75472a18a778
 - `fixtures/interaction_invalid_before_warmup.json` 3e3370fd1421dd868b5ec133f1ac997c944e694502d1bc58ca033ad3c4ea455a
@@ -34,6 +35,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/interaction_shuffled_exact_window.json` 22dcb80ffd093bde2d3baea84ac5b55a12f46a1049bbd79a35a62c8f069110ee
 - `fixtures/interaction_unknown_leg_warmup.json` ef7fd4e20e729ef256676cbe6f56089d36162db7dd7512f9fe810350dbfdfdf9
 - `fixtures/negative_budget_exceeded.json` 6cbeba5d041f5bfa93d9482af49e69777047881ed56e4e36029b98b6345497ce
+- `fixtures/negative_budget_zero_entry.json` dced6bd11c730df1445db77170910535a1139cd0d5901d1dafdc6d40d22655c5
 - `fixtures/negative_invalid_band.json` 0506c419d929e538cb6ad7f44e6ab8f2863b76dfbb5d0984dc330d0c08345c6d
 - `fixtures/negative_inverted_band.json` 48ba97fe57c66a18c2833304602df017633699c7d78c0620c687282a6c972395
 - `fixtures/negative_negative_budget.json` 007bfb48a6f1fe49556e522d056d571d3758cb56cc8d5624576109a3125569f9
@@ -46,6 +48,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/__pycache__/m11_unknown_leg_after_warmup.cpython-314.pyc` 2daa3e65a474008c144a18b2653aed91f17b2bc3e34f032396701dc6b5445f70
 - `mutants/__pycache__/m12_warmup_before_invalid.cpython-314.pyc` 9f02b3e661c8d331f77f215152cbe61e012293fc1f3c4406dd360615d1f5da7b
 - `mutants/__pycache__/m13_short_tape_warmup.cpython-314.pyc` dd8d4690cbd33a5a633d73ab27422e9dc196a2399f9ec6a48bd783aa594a5898
+- `mutants/__pycache__/m14_window_one_invalid.cpython-314.pyc` b2c575c0af173a2853f2ded3bfcb95efa9932ab471f196508fbce99b3537a85f
+- `mutants/__pycache__/m15_zero_budget_floor.cpython-314.pyc` 9159679bf4232e24350f82b131bece465e965a086dabe4a3599b58c884150952
 - `mutants/__pycache__/m2.cpython-314.pyc` 887cebccb9cd09a87acf714c6df3e8805a90949a97daf4906c86922c3e86ba2e
 - `mutants/__pycache__/m3.cpython-314.pyc` 7b4d1e076818dc881f38479312cafe26b7a53d4eb2d9ccf4cd27e8c8f2eb3618
 - `mutants/__pycache__/m4.cpython-314.pyc` 7fd26a7f3749584ecfcaf52f833200df6ed1a13ba73cfd081d759eacf79b7653
@@ -59,6 +63,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m11_unknown_leg_after_warmup.py` 0a099428d113c828b614a78bf49ca1f613b1360ac74540c24864c91983bfc517
 - `mutants/m12_warmup_before_invalid.py` 3f414f94b708763fd979423e3df59bd9cc347e01f1e416cb019ad597020c7ec1
 - `mutants/m13_short_tape_warmup.py` 7d7e7343a6411929034a7c336de1e9d16fecc1df16aff2473c4ca0c7889c062b
+- `mutants/m14_window_one_invalid.py` ea1d524a197ab89f544cacf98cd993b5698cf6bcba0456b25e2a06a271df6537
+- `mutants/m15_zero_budget_floor.py` 74b587821de9e7e981918822a4ac81063a878a273b5cd7132099ad0071e9f288
 - `mutants/m2.py` 74127516223de16d1bac7496c919d6762cce53f0212e2bfd7d998dea892fa48d
 - `mutants/m3.py` 52c5986218f8c7a3aa6259f7e25dc532f1d3f8e12c681ade8e132879033adb2a
 - `mutants/m4.py` fc250f2d90e9be32e535661d996e515d6007c44df0be92288ab9cfbf7c73e425

@@ -1,1 +1,86 @@
-[]
+[
+ {
+  "defect": "A visible fill with leaves==0 must remove its ID from working_entry_ids; no case has a zero-leaves fill received by decision_time_ns.",
+  "mutant": "m10_leaves0",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "A fill larger than opposite inventory must match all existing lots and open the remainder as a new lot in the fill direction; no fixture crosses zero.",
+  "mutant": "m4_crosszero",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "avg_entry_ticks must be the reduced rational pair; every nonflat fixture has gcd(basis,|position|)==1.",
+  "mutant": "m15_unreduced",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "stop_stress_loss_cents uses max(0, s*(mark_ticks - stress_ticks)); every fixture has positive adverse_ticks so the clamp is never exercised.",
+  "mutant": "m12_noclamp",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "Halt persists until an authoritative release in ascending seq order; only halt-before-release is tested, never release-before-halt.",
+  "mutant": "m14_release_any",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "Market mark selection must maximize (event_time_ns, recv_time_ns, list index); no fixture has competing usable marks with different prices.",
+  "mutant": "m11_market_first",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/30"
+ },
+ {
+  "defect": "A market observation is usable only when event age is in the inclusive range 0..market_max_age_ns; the lower bound 0 is never tested with an event_time_ns greater than decision_time_ns.",
+  "mutant": "m8_future_market",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "Empty fills must yield position 0, avg_entry_ticks null, and zero realised/unrealised/costs/net; every fixture contains at least one fill.",
+  "mutant": "m6_empty_fills",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "5/30"
+ },
+ {
+  "defect": "The flat-with-supplied-stop branch must report covered_qty=0/uncovered_qty=0, and the nonflat-with-null-stop branch must report covered 0 and uncovered=|position|.",
+  "mutant": "m7_flat_stop",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "The flat-with-supplied-stop branch must report covered_qty=0/uncovered_qty=0, and the nonflat-with-null-stop branch must report covered 0 and uncovered=|position|.",
+  "mutant": "m13_nonflat_nostop",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "8/30"
+ },
+ {
+  "defect": "Records of every kind with recv_time_ns > decision_time_ns must be excluded; hidden cancel_ack exclusion is never tested.",
+  "mutant": "m9_hidden_cancel",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ },
+ {
+  "defect": "Duplicate deliveries share a sequence and may have different receipt times; deduplication must use a copy received by decision_time_ns, not an invisible first copy.",
+  "mutant": "m5_dup_shadow",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/30"
+ }
+]

@@ -1,7 +1,12 @@
 [
- {
-  "defect": "spec.md lacks the Provenance and Boundaries sections the evidence register calls for, and does not cite the Q15 row (E03 cost model).",
-  "quote": "Q15 has a register row in `EVIDENCE-REGISTER.md`: it is VERIFIED on E03 for the cost model (stops 8/12 and 1.0 tick round-trip cost) and DR100 three-contract execution work.",
-  "source": "tools/campaign/ofeb100/tasks/q15/spec.md"
- }
+  {
+    "defect": "spec.md lacks the Provenance and Boundaries sections the evidence register calls for, and does not cite the Q15 row (E03 cost model).",
+    "quote": "Q15 has a register row in `EVIDENCE-REGISTER.md`: it is VERIFIED on E03 for the cost model (stops 8/12 and 1.0 tick round-trip cost) and DR100 three-contract execution work.",
+    "source": "tools/campaign/ofeb100/tasks/q15/spec.md"
+  },
+  {
+    "defect": "The candidate-facing assignment prompt must include the required Provenance and Boundaries sections and match spec.md. task.json['prompt'] was a stale copy of the pre-correction spec: it ended at the older grading paragraph and carried no Grading, Provenance or Boundaries text. Resolved by regenerating task.json['prompt'] from the current spec.md so the shipped prompt is byte-identical to it.",
+    "quote": "- Q15 has a register row in `EVIDENCE-REGISTER.md`: it is VERIFIED on E03 for the cost model (stops 8/12 and 1.0 tick round-trip cost) and DR100 three-contract execution work. This task reuses the cost model shape and treats ES contract economics as `[EXCHANGE]`; integer-cent accounting, the 1250-cent tick value and the risk-budget formulas are `[OWNER]`.",
+    "source": "tools/campaign/ofeb100/tasks/q15/spec.md"
+  }
 ]

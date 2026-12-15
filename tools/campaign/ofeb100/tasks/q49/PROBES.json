@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "defect": "Rule 3 measures age as decision_time_ns - event_time_ns, but every stale and age-boundary case has recv_time_ns == decision_time_ns, so computing age from recv_time_ns - event_time_ns passes every case.",
+  "mutant": "m7_age_from_receipt",
+  "signal": "case_mismatch",
+  "before": "0/26",
+  "after": "2/29"
+ },
+ {
+  "defect": "Rule 3 tests quality only on the selected greatest snapshot and rule 2 says every snapshot is a full replacement, but no case has a newer complete snapshot superseding an older incomplete one, so returning incomplete whenever any visible snapshot is incomplete passes every case.",
+  "mutant": "m8_any_incomplete",
+  "signal": "case_mismatch",
+  "before": "0/26",
+  "after": "2/29"
+ },
+ {
+  "defect": "Rule ordering makes auction_closed precede stale, but no case has decision_time_ns >= auction_time_ns together with a visible stale snapshot, so a stale check placed before the closed check passes every case.",
+  "mutant": "m9_stale_before_closed",
+  "signal": "case_mismatch",
+  "before": "0/26",
+  "after": "2/29"
+ }
+]

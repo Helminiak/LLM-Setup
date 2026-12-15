@@ -22,7 +22,7 @@
 
 [OWNER] Apply these rules in order and return exactly {"status": string, "spread_ticks": int, "excess_ticks": int, "cost_cents": int, "gross_cents": int, "net_cents": int}.
 
-1. If instrument is not "outright" or "calendar_spread", or side is not "buy" or "sell", or qty <= 0, or max_age < 0, or baseline_spread_ticks <= 0, return status "invalid" with all five numeric fields 0. This check precedes all quote handling.
+1. If instrument is not "outright" or "calendar_spread", or side is not "buy" or "sell", or qty is not an integer or qty <= 0, or max_age < 0, or baseline_spread_ticks <= 0, return status "invalid" with all five numeric fields 0. This check precedes all quote handling.
 2. Keep only quotes with ts <= decision_ts. If none remain, return status "unknown" with all numeric fields 0.
 3. Take the kept quote with the largest ts (the causal quote). If decision_ts minus its ts is strictly greater than max_age, return status "stale" with all numeric fields 0. Equality with max_age is admissible. Future quotes never rescue a stale causal quote.
 4. Let spread_ticks = ask - bid and excess_ticks = max(0, spread_ticks - baseline_spread_ticks). Let tick_cents be selected by instrument as above. Let cost_cents = qty * spread_ticks * tick_cents. For "outright", let the move be forward_move_points in whole points worth 5000 cents per contract per point; for "calendar_spread", let the move be forward_spread_ticks in calendar-spread ticks worth 250 cents per contract per tick. Let the favourable move be that move for a buy and its negation for a sell. Let gross_cents = qty * favourable_move * move_cents (where move_cents is 5000 for outright points and 250 for calendar-spread ticks) and net_cents = gross_cents - cost_cents.

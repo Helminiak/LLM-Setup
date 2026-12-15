@@ -551,6 +551,247 @@
         "status": "missing",
         "classes": []
       }
+    },
+    {
+      "name": "lookahead_thick_classes",
+      "kind": "causality",
+      "invariants": [
+        "causal_response"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/lookahead_thick_classes.json",
+      "expected": {
+        "status": "lookahead",
+        "classes": []
+      }
+    },
+    {
+      "name": "known_time_before_signal",
+      "kind": "boundary",
+      "invariants": [
+        "causal_response",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/known_time_before_signal.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 30,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 30,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "impulse_sessions_five_of_six",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/impulse_sessions_five_of_six.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "absorbed_class_absent",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/absorbed_class_absent.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "discriminated_absorbed_cont_impulse_rev",
+      "kind": "positive",
+      "invariants": [
+        "discriminating_statistic",
+        "signed_excess"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/discriminated_absorbed_cont_impulse_rev.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          }
+        ]
+      }
+    },
+    {
+      "name": "calendar_baseline_differs_from_outright",
+      "kind": "positive",
+      "invariants": [
+        "matched_baseline",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/calendar_baseline_differs_from_outright.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -64,
+            "excess_cents": -180000,
+            "up_cents": 0,
+            "down_cents": 90000,
+            "stat": -100,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -64,
+            "excess_cents": 255000,
+            "up_cents": 81250,
+            "down_cents": 8750,
+            "stat": 80,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "direction_negative_baseline_two",
+      "kind": "positive",
+      "invariants": [
+        "matched_baseline",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/direction_negative_baseline_two.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -64,
+            "excess_cents": -72500,
+            "up_cents": 8750,
+            "down_cents": 16250,
+            "stat": -30,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -64,
+            "excess_cents": -27500,
+            "up_cents": 16250,
+            "down_cents": 8750,
+            "stat": 30,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unordered_bursts_positive",
+      "kind": "positive",
+      "invariants": [
+        "matched_baseline",
+        "signed_excess",
+        "discriminating_statistic"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/unordered_bursts_positive.json",
+      "expected": {
+        "status": "discriminated",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": -200000,
+            "up_cents": 37500,
+            "down_cents": 87500,
+            "stat": -40,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 0,
+            "excess_cents": 200000,
+            "up_cents": 87500,
+            "down_cents": 37500,
+            "stat": 40,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_absorbed_only",
+      "kind": "negative",
+      "invariants": [
+        "matched_baseline"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/missing_absorbed_only.json",
+      "expected": {
+        "status": "missing",
+        "classes": []
+      }
     }
   ]
 }

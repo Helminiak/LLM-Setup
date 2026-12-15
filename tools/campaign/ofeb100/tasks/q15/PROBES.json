@@ -19,5 +19,47 @@
   "signal": "case_mismatch",
   "before": "0/87",
   "after": "3/93"
+ },
+ {
+  "defect": "Eligible snapshot selection must use the greatest sequence, even when event input order differs from sequence order.",
+  "mutant": "m19_last_input_order_snapshot",
+  "signal": "case_mismatch",
+  "before": "0/93",
+  "after": "1/99"
+ },
+ {
+  "defect": "A flat position reconciles only when the exit side AND each of stop_qty and target_qty are zero AND both levels are null; each leaf quantity must be checked independently.",
+  "mutant": "m20_flat_drops_stop_qty_check",
+  "signal": "case_mismatch",
+  "before": "0/93",
+  "after": "1/99"
+ },
+ {
+  "defect": "A flat position reconciles only when the exit side AND each of stop_qty and target_qty are zero AND both levels are null; each leaf quantity must be checked independently.",
+  "mutant": "m21_flat_drops_target_qty_check",
+  "signal": "case_mismatch",
+  "before": "0/93",
+  "after": "1/99"
+ },
+ {
+  "defect": "For an open short position the exit side must oppose the position (+1 buy); exit_side=-1 (sell, same direction as the short) must trigger protection_mismatch.",
+  "mutant": "m22_short_exit_side_any_nonzero",
+  "signal": "case_mismatch",
+  "before": "0/93",
+  "after": "1/99"
+ },
+ {
+  "defect": "Eligible deltas with sequence strictly below the snapshot watermark must be discarded.",
+  "mutant": "m23_applies_deltas_below_watermark",
+  "signal": "case_mismatch",
+  "before": "0/93",
+  "after": "1/99"
+ },
+ {
+  "defect": "Event eligibility allows source time to exceed receive time (synthetic clock skew); an event must not be rejected merely because event_time_ns > recv_time_ns.",
+  "mutant": "m24_rejects_source_ahead_of_receive",
+  "signal": "case_mismatch",
+  "before": "0/93",
+  "after": "1/99"
  }
 ]

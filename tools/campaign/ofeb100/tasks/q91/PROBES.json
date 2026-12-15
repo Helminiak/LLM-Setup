@@ -40,5 +40,68 @@
   "signal": "case_mismatch",
   "before": "0/61",
   "after": "1/66"
+ },
+ {
+  "defect": "Rule 8 precedence: zero_naive must outrank sign_flipped, but no case has authoritative_flow_cents > 0 and naive_flow_cents == 0, so moving the zero_naive test after sign_flipped passes the whole suite.",
+  "mutant": "m30_zero_naive_after_sign_flipped",
+  "signal": "case_mismatch",
+  "before": "0/66",
+  "after": "1/67"
+ },
+ {
+  "defect": "Rule 8 sign_flipped: signs differ is symmetric, but the suite only covers authoritative < 0 with naive > 0; a mutant that checks only `auth_flow < 0 and naive_flow > 0` passes every case.",
+  "mutant": "m31_asymmetric_sign_flipped",
+  "signal": "case_mismatch",
+  "before": "0/67",
+  "after": "1/68"
+ },
+ {
+  "defect": "Rule 1 and line 39 state true/false are not integers for every integer field, yet cases only test bool for qty and id; accepting bool for as_of, materiality_cents, rev, price_tick or observed_at (and non-integer float rev) passes the suite.",
+  "mutant": "m32_accepts_bool_as_of",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/74"
+ },
+ {
+  "defect": "Rule 1 and line 39 state true/false are not integers for every integer field, yet cases only test bool for qty and id; accepting bool for as_of, materiality_cents, rev, price_tick or observed_at (and non-integer float rev) passes the suite.",
+  "mutant": "m33_accepts_bool_materiality",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/74"
+ },
+ {
+  "defect": "Rule 1 and line 39 state true/false are not integers for every integer field, yet cases only test bool for qty and id; accepting bool for as_of, materiality_cents, rev, price_tick or observed_at (and non-integer float rev) passes the suite.",
+  "mutant": "m34_accepts_bool_rev",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/74"
+ },
+ {
+  "defect": "Rule 1 and line 39 state true/false are not integers for every integer field, yet cases only test bool for qty and id; accepting bool for as_of, materiality_cents, rev, price_tick or observed_at (and non-integer float rev) passes the suite.",
+  "mutant": "m35_accepts_bool_price_tick",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/74"
+ },
+ {
+  "defect": "Rule 1 and line 39 state true/false are not integers for every integer field, yet cases only test bool for qty and id; accepting bool for as_of, materiality_cents, rev, price_tick or observed_at (and non-integer float rev) passes the suite.",
+  "mutant": "m36_accepts_bool_observed_at",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/74"
+ },
+ {
+  "defect": "Rule 1 and line 39 state true/false are not integers for every integer field, yet cases only test bool for qty and id; accepting bool for as_of, materiality_cents, rev, price_tick or observed_at (and non-integer float rev) passes the suite.",
+  "mutant": "m37_accepts_integral_float_rev",
+  "signal": "case_mismatch",
+  "before": "0/68",
+  "after": "1/74"
+ },
+ {
+  "defect": "Rule 3 with rule 5: duplicate retransmissions of an unchanged payload collapse to one observation even when rev is null; no case has multiple same-id rows with identical payload and rev null, so returning ambiguous_no_revision_marker for that id passes.",
+  "mutant": "m38_unchanged_duplicate_null_rev",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/75"
  }
 ]

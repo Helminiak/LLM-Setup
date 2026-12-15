@@ -47,5 +47,40 @@
   "signal": "case_mismatch",
   "before": "0/16",
   "after": "2/30"
+ },
+ {
+  "defect": "Spec requires the active order to remain the old order until REPLACE_ACK, so an old-order CANCEL_ACK leaves the old order CANCELLED when no replacement is ever acknowledged; no case exercises REPLACE_REQUEST plus old CANCEL_ACK with no REPLACE_ACK, so a candidate that activates new_order_id at REPLACE_REQUEST survives.",
+  "mutant": "m16_early_active_at_replace_request",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
+ },
+ {
+  "defect": "Spec says a fill is applied regardless of whether a request or acknowledgement has appeared, and working_qty tracks unique fills on the whole chain; no case places a fill on new_order_id between REPLACE_REQUEST and REPLACE_ACK, so accepting only order IDs registered at REPLACE_ACK survives.",
+  "mutant": "m17_knows_new_only_at_ack",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "4/40"
+ },
+ {
+  "defect": "Spec says a fill is authoritative even after a replacement acknowledgement and the old order remains part of the chain; no case has a fill on the old order after REPLACE_ACK, so a candidate that accepts fills only for the currently active order survives.",
+  "mutant": "m18_active_only_fills",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "6/40"
+ },
+ {
+  "defect": "Spec says duplicate exec_id is ignored before any quantity, position, fee or P&L change, independent of payload fields; every duplicate fixture repeats an identical fill payload, so a candidate deduplicating only on (exec_id, order, side, qty, price) survives.",
+  "mutant": "m19_dedupe_content_key",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
+ },
+ {
+  "defect": "Spec says a fill is applied regardless of whether a request or acknowledgement has already appeared and the task prompt says all chain order IDs are known; reference.py and grader.py instead drop a fill whose order_id has not yet been added by an earlier REPLACE_REQUEST, and no fixture tests a new-order fill before its REPLACE_REQUEST.",
+  "mutant": "m20_fill_before_request_dropped",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
  }
 ]

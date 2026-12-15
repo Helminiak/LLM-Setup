@@ -33,5 +33,19 @@
     "signal": "case_mismatch",
     "before": "0/17",
     "after": "1/22"
+  },
+  {
+    "defect": "Rule 1 invalidates only window < 1, so window == 1 must be accepted and evaluated (single-observation window yields range 0); no case exercises window == 1.",
+    "mutant": "m14_window_one_invalid",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "1/24"
+  },
+  {
+    "defect": "Rule 6 sets status 'budget_exceeded' iff entries > budget with equality within budget; a zero budget with one or more entries must be budget_exceeded, but no case pairs budget=0 with entries>0.",
+    "mutant": "m15_zero_budget_floor",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "1/24"
   }
 ]

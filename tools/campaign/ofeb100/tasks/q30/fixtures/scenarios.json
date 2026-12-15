@@ -309,5 +309,203 @@
       {"kind":"fill","event_time_ns":30,"recv_time_ns":93,"seq":3,"id":10,"side":-1,"qty":1,"price_ticks":100,"leaves":0},
       {"kind":"market","event_time_ns":99,"recv_time_ns":101,"price_ticks":2000}
     ]
+  },
+  "visible_zero_leaves_fill_clears_entry": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [7],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":7,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "long_to_short_flip_opens_remainder_lot": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 7,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"fill","event_time_ns":20,"recv_time_ns":20,"seq":2,"id":1,"side":-1,"qty":2,"price_ticks":101,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":101}
+    ]
+  },
+  "avg_entry_ticks_reduced_pair": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":2,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "stop_stress_clamped_at_zero_adverse_ticks": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 7,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": {"id":301,"side":-1,"leaves":1,"stop_ticks":110},
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "release_before_halt_stays_halted": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"release","event_time_ns":10,"recv_time_ns":10,"seq":1},
+      {"kind":"halt","event_time_ns":20,"recv_time_ns":20,"seq":2},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "market_selection_prefers_greatest_recv": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":80,"price_ticks":101},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":90,"price_ticks":100}
+    ]
+  },
+  "market_selection_tie_prefers_later_item": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":105}
+    ]
+  },
+  "future_event_market_is_unusable": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"market","event_time_ns":101,"recv_time_ns":90,"price_ticks":100}
+    ]
+  },
+  "age_zero_market_is_usable": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":100,"recv_time_ns":100,"price_ticks":101}
+    ]
+  },
+  "clear_market_without_fills_is_flat": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"market","event_time_ns":100,"recv_time_ns":100,"price_ticks":100}
+    ]
+  },
+  "flat_with_stop_reports_zero_coverage": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": {"id":301,"side":-1,"leaves":3,"stop_ticks":99},
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "nonflat_without_stop_reports_uncovered": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":10,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "late_cancel_ack_is_excluded": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [7],
+    "records": [
+      {"kind":"cancel_ack","event_time_ns":10,"recv_time_ns":101,"seq":1,"id":7},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
+  },
+  "duplicate_fill_visible_copy_applied": {
+    "decision_time_ns": 100,
+    "market_max_age_ns": 10,
+    "fee_cents": 0,
+    "request_qty": 1,
+    "permit_qty": 1,
+    "gate_up": 1,
+    "stop": null,
+    "preexisting_entry_ids": [],
+    "records": [
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":101,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"fill","event_time_ns":10,"recv_time_ns":20,"seq":1,"id":1,"side":1,"qty":1,"price_ticks":100,"leaves":0},
+      {"kind":"market","event_time_ns":99,"recv_time_ns":99,"price_ticks":100}
+    ]
   }
 }

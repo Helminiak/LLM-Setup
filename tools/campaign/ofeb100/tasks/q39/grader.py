@@ -46,6 +46,26 @@ EXPECTED = {
         "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
         "evidence": "NO_WITNESS_NO_FAULT",
     },
+    "mismatch_expected_hold": {
+        "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+        "witness_input_ticks": 2, "expected_action": "HOLD", "observed_action": "ENTER_LONG",
+        "evidence": "OBSERVED_RUN_WITNESS",
+    },
+    "mismatch_default_none": {
+        "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+        "witness_input_ticks": 9, "expected_action": "NONE", "observed_action": "HOLD",
+        "evidence": "OBSERVED_RUN_WITNESS",
+    },
+    "mismatch_marker_zero": {
+        "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+        "witness_input_ticks": 2, "expected_action": "ENTER_LONG", "observed_action": "HOLD",
+        "evidence": "OBSERVED_RUN_WITNESS",
+    },
+    "unsorted_overlapping_rules": {
+        "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+        "witness_input_ticks": 0, "expected_action": "ENTER_LONG", "observed_action": "HOLD",
+        "evidence": "OBSERVED_RUN_WITNESS",
+    },
 }
 
 

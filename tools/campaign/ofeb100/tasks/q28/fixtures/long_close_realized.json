@@ -1,0 +1,11 @@
+{
+  "initial_position": {"qty": 2, "avg_entry_ticks": [100, 1]},
+  "local_orders": [{"order_id": "O1", "working_qty": 2, "state": "WORKING"}],
+  "as_of_time_ns": 1000,
+  "market_max_age_ns": 100,
+  "initial_mark_ticks": 100,
+  "fee_cents_per_contract": 10,
+  "records": [
+    {"record_kind": "execution", "event_time_ns": 900, "recv_time_ns": 10, "order_id": "O1", "exec_id": "xl", "side": "SELL", "qty": 2, "price_ticks": 105}
+  ]
+}

@@ -538,6 +538,96 @@
         "gross_cents": 0,
         "net_cents": 0
       }
+    },
+    {
+      "name": "invalid_side_unknown_quotes",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_side_unknown_quotes.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      }
+    },
+    {
+      "name": "invalid_baseline_stale_quote",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_baseline_stale_quote.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      }
+    },
+    {
+      "name": "invalid_qty_negative",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_qty_negative.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      }
+    },
+    {
+      "name": "invalid_baseline_negative",
+      "kind": "negative",
+      "invariants": [],
+      "fixture": "fixtures/invalid_baseline_negative.json",
+      "expected": {
+        "status": "invalid",
+        "spread_ticks": 0,
+        "excess_ticks": 0,
+        "cost_cents": 0,
+        "gross_cents": 0,
+        "net_cents": 0
+      }
+    },
+    {
+      "name": "calendar_buy_negative_spread_move",
+      "kind": "positive",
+      "invariants": [
+        "tick_economics",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/calendar_buy_negative_spread_move.json",
+      "expected": {
+        "status": "cost",
+        "spread_ticks": 2,
+        "excess_ticks": 1,
+        "cost_cents": 1000,
+        "gross_cents": -10000,
+        "net_cents": -11000
+      }
+    },
+    {
+      "name": "calendar_sell_favourable_negative_move",
+      "kind": "positive",
+      "invariants": [
+        "tick_economics",
+        "signal_cost_rule"
+      ],
+      "fixture": "fixtures/calendar_sell_favourable_negative_move.json",
+      "expected": {
+        "status": "signal",
+        "spread_ticks": 2,
+        "excess_ticks": 1,
+        "cost_cents": 1000,
+        "gross_cents": 1500,
+        "net_cents": 500
+      }
     }
   ]
 }

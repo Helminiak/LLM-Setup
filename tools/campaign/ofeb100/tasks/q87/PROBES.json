@@ -5,5 +5,26 @@
   "signal": "case_mismatch",
   "before": "0/50",
   "after": "1/51"
+ },
+ {
+  "defect": "Spec line 28 requires every JSON boolean in an integer position to return invalid, but booleans are tested only for event net, baseline net, and min_sessions, so boolean event_id/session/direction/bucket, min_events, and baseline session/direction/bucket are unenforced.",
+  "mutant": "m19_bool_accepted_on_key_branches",
+  "signal": "case_mismatch",
+  "before": "0/51",
+  "after": "8/63"
+ },
+ {
+  "defect": "Spec line 18 requires invalid when any required key is omitted, including min_events and min_sessions, but only omission of baselines is tested.",
+  "mutant": "m20_default_missing_floors",
+  "signal": "case_mismatch",
+  "before": "0/51",
+  "after": "2/63"
+ },
+ {
+  "defect": "Spec lines 17/37 and rule order require invalid to precede thin when both hold, but no executed case combines thin counts with a malformed/invalid baseline or event in a non-empty packet.",
+  "mutant": "m21_deferred_baseline_key_check",
+  "signal": "case_mismatch",
+  "before": "0/51",
+  "after": "1/63"
  }
 ]

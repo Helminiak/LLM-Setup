@@ -1,6 +1,6 @@
 {
  "record": "dr100-reusable-assets-1215",
- "at": "2026-12-15T03:26:02-0500",
+ "at": "2026-12-15T04:54:50-0500",
  "authority": "OFEB-100 owner comment 7667150812 + 2026-12-15 acceptance of corrected-budget comparison",
  "source_commit": "7a4e8a8266e95ec91ddd7e5d5122d6c00e3159e9",
  "routing_evidence": "tools/campaign/ofeb100/ROUTING-CAPABILITY.json",
@@ -824,7 +824,7 @@
     "stress_risk",
     "manage"
    ],
-   "cases_count": 93,
+   "cases_count": 99,
    "category": "adaptive_protection",
    "risk_critical": true,
    "invariants": [
@@ -871,7 +871,21 @@
      "remaining_risk_cents": 7560
     }
    },
-   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance",
+   "execution_1215": {
+    "receipt": [
+     "PASS",
+     "basalt-local",
+     "2026-12-15T03:40:02-0500"
+    ],
+    "first_line": [
+     "2026-12-15T03:44:11",
+     "RETURN_WITH_CORRECTION",
+     true
+    ],
+    "remaining_findings_count": 2,
+    "status": "executed_once_under_owner_exception_not_accepted"
+   }
   },
   {
    "task": "q20",
@@ -918,7 +932,7 @@
     "_trunc",
     "discriminate"
    ],
-   "cases_count": 20,
+   "cases_count": 29,
    "category": "order_flow_toxicity_continuation_vs_reversal",
    "risk_critical": false,
    "invariants": [
@@ -938,7 +952,21 @@
    "reference_assertions": 40,
    "mutant_assertions": 40,
    "witness": null,
-   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance",
+   "execution_1215": {
+    "receipt": [
+     "PASS",
+     "gsq-local",
+     "2026-12-15T03:44:17-0500"
+    ],
+    "first_line": [
+     "2026-12-15T03:47:09",
+     "RETURN_WITH_CORRECTION",
+     true
+    ],
+    "remaining_findings_count": 5,
+    "status": "executed_once_under_owner_exception_not_accepted"
+   }
   },
   {
    "task": "q46",
@@ -949,7 +977,7 @@
    "entrypoints": [
     "classify"
    ],
-   "cases_count": 22,
+   "cases_count": 24,
    "category": "volatility_and_regime",
    "risk_critical": false,
    "invariants": [
@@ -985,7 +1013,21 @@
      "transitions": []
     }
    },
-   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance",
+   "execution_1215": {
+    "receipt": [
+     "PASS",
+     "gsq-local",
+     "2026-12-15T04:10:12-0500"
+    ],
+    "first_line": [
+     "2026-12-15T04:12:51",
+     "RETURN_WITH_CORRECTION",
+     true
+    ],
+    "remaining_findings_count": 3,
+    "status": "executed_once_under_owner_exception_not_accepted"
+   }
   },
   {
    "task": "q78",
@@ -1056,38 +1098,24 @@
      "claimed_total_cents": 62500
     }
    },
-   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance"
+   "acceptance_note": "reference passes current suite; grader coverage not yet closed; do not treat suite score as trusted until an authorized coverage-only run and independent acceptance",
+   "execution_1215": {
+    "receipt": [
+     "PASS",
+     "deepseek-1214",
+     "2026-12-14T23:56:12-0500"
+    ],
+    "first_line": [
+     "2026-12-15T00:01:05",
+     "RETURN_WITH_CORRECTION",
+     true
+    ],
+    "remaining_findings_count": 6,
+    "status": "executed_once_under_owner_exception_not_accepted"
+   }
   }
  ],
- "reference_contract_open": [
-  {
-   "task": "q27",
-   "status": "reference_contract_open",
-   "task_dir": "tools/campaign/ofeb100/tasks/q27",
-   "reference_path": "tools/campaign/ofeb100/tasks/q27/reference.py",
-   "reference_sha256": "a5b7d9bdd5fd8f02eb196ce47f7309d13d1e1ebf70eacd2b620617cd376f0a8c",
-   "entrypoints": [
-    "reconcile_cancel_replace"
-   ],
-   "cases_count": 15,
-   "category": "complex_execution_cancel_replace",
-   "risk_critical": true,
-   "invariants": [
-    "no_duplicate_execution",
-    "partial_fill_correctness",
-    "position_reconciliation"
-   ],
-   "grading_protocol": "ofeb-grade/1",
-   "evidence": [
-    "CORRECTION-RECONCILIATION-1214.md (source-verified reference-contract discrepancy)",
-    "REVIEW-PACKETS-1214.md PKT-2",
-    "CLAUDE-JOIN.md"
-   ],
-   "capability": "cancel-replace reconciliation and fill accounting",
-   "open_contract_issue": "reference.py/grader.py drop a fill whose order_id was not known before REPLACE_REQUEST, contrary to spec line 36 (all chain order IDs known); see CORRECTION-RECONCILIATION-1214.md and q27 first-line finding",
-   "acceptance_note": "reference contract unresolved; do not reuse as a trusted cancel-replace reference until corrected and independently accepted"
-  }
- ],
+ "reference_contract_open": [],
  "safety_and_accounting_candidates": [
   {
    "task": "q84",
@@ -1343,5 +1371,296 @@
    "capability": "kill-switch semantics and release authority",
    "acceptance_note": "executable reference semantics usable by DR100 with attribution; grader coverage not closed; not an independent acceptance"
   }
- ]
+ ],
+ "execution_and_recovery_candidates": [
+  {
+   "task": "q27",
+   "status": "reusable_reference_coverage_open",
+   "task_dir": "tools/campaign/ofeb100/tasks/q27",
+   "reference_path": "tools/campaign/ofeb100/tasks/q27/reference.py",
+   "reference_sha256": "0534ac25c30104fbc698f7faecb66e02cde6078639ffc5261f1a67ff28708d75",
+   "entrypoints": [
+    "reconcile_cancel_replace"
+   ],
+   "cases_count": 20,
+   "category": "complex_execution_cancel_replace",
+   "risk_critical": true,
+   "invariants": [
+    "no_duplicate_execution",
+    "partial_fill_correctness",
+    "position_reconciliation"
+   ],
+   "grading_protocol": "ofeb-grade/1",
+   "evidence": [
+    "CORRECTION-RECONCILIATION-1214.md (source-verified reference-contract discrepancy)",
+    "REVIEW-PACKETS-1214.md PKT-2",
+    "CLAUDE-JOIN.md"
+   ],
+   "capability": "cancel-replace reconciliation and fill accounting",
+   "open_contract_issue": "reference.py/grader.py drop a fill whose order_id was not known before REPLACE_REQUEST, contrary to spec line 36 (all chain order IDs known); see CORRECTION-RECONCILIATION-1214.md and q27 first-line finding",
+   "acceptance_note": "reference contract unresolved; do not reuse as a trusted cancel-replace reference until corrected and independently accepted",
+   "execution_1215": {
+    "receipt": [
+     "PASS",
+     "gsq-local",
+     "2026-12-15T03:51:00-0500"
+    ],
+    "first_line": [
+     "2026-12-15T03:55:55",
+     "RETURN_WITH_CORRECTION",
+     true
+    ],
+    "remaining_findings_count": 4,
+    "note": "D2 fill-before-REPLACE_REQUEST reference/grader correction executed; receipt PASS (20 mutants caught, 12 probes); first-line reviewed current artifact and closed the seven prior audit findings, leaving four new coverage gaps; not independently accepted."
+   }
+  }
+ ],
+ "authorized_execution_results": {
+  "q15": {
+   "card": "t_a00003c4",
+   "group": "D1",
+   "runs_nonvoid": 6,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "basalt-local",
+    "2026-12-15T03:40:02-0500"
+   ],
+   "first_line": [
+    "2026-12-15T03:44:11",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 2,
+   "reference_sha256": "1c97bd25fe1edafc51f14f38a3affefaeff072f05d108ad4318e2c5c14b5b496",
+   "cases_count": 99
+  },
+  "q44": {
+   "card": "t_d9d0c741",
+   "group": "D1",
+   "runs_nonvoid": 6,
+   "voids": [
+    [
+     3,
+     "deepseek",
+     "launch produced no output and changed no artifact (0-byte log, dead pid)"
+    ]
+   ],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T03:44:17-0500"
+   ],
+   "first_line": [
+    "2026-12-15T03:47:09",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 5,
+   "reference_sha256": "dc4ba080f31420cdd53d4d99c6f03b562ae43db67c26364d5d364cb06e053a42",
+   "cases_count": 29
+  },
+  "q46": {
+   "card": "t_ecec55e8",
+   "group": "D1",
+   "runs_nonvoid": 6,
+   "voids": [
+    [
+     6,
+     "basalt",
+     "dispatch stalled in local worker API call (>20 min, zero stdout, no task artifact change); existing void rule: dispatch failure, not a worker run"
+    ]
+   ],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:10:12-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:12:51",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 3,
+   "reference_sha256": "545f78192708a5e1d903c06391e81bd4e97161307163da59dd5ea4820ca0cc6d",
+   "cases_count": 24
+  },
+  "q78": {
+   "card": "t_dfd61882",
+   "group": "D1",
+   "runs_nonvoid": 5,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "deepseek-1214",
+    "2026-12-14T23:56:12-0500"
+   ],
+   "first_line": [
+    "2026-12-15T00:01:05",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 6,
+   "reference_sha256": "96d073ac21d6eb1d8ae551ba5f9fdb83156d03254915aee2c67f7e9d5bac0afa",
+   "cases_count": 56
+  },
+  "q27": {
+   "card": "t_5b9ec749",
+   "group": "D2",
+   "runs_nonvoid": 6,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T03:51:00-0500"
+   ],
+   "first_line": [
+    "2026-12-15T03:55:55",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 4,
+   "reference_sha256": "0534ac25c30104fbc698f7faecb66e02cde6078639ffc5261f1a67ff28708d75",
+   "cases_count": 20
+  },
+  "q28": {
+   "card": "t_0faabf1b",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T03:56:38-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:00:55",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 9,
+   "reference_sha256": "abd953794d8f8dd6706eea3c08f69caad013e2a737a5a1fee85f8e1bc611f18b",
+   "cases_count": 19
+  },
+  "q30": {
+   "card": "t_e3d53d18",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:07:22-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:09:42",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 6,
+   "reference_sha256": "1ea8f5b7b207e754d0ba18275d242b48e68bd28d618ac5571567728f39ce64e1",
+   "cases_count": 30
+  },
+  "q39": {
+   "card": "t_34efddba",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [
+    [
+     4,
+     "basalt",
+     "launch produced no output and changed no artifact"
+    ]
+   ],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:35:10-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:37:37",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 5,
+   "reference_sha256": "b1584d7a3f9b4d5f10dc22ec3c3e2ee214bcb4d4d5b5ef05e79d8dade50c6d5c",
+   "cases_count": 12
+  },
+  "q48": {
+   "card": "t_f521e2ca",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:50:11-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:53:42",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 3,
+   "reference_sha256": "39d3fa60b47393d64f8754578b609987d7f9e3a991d10105551cd402dd21814d",
+   "cases_count": 29
+  },
+  "q49": {
+   "card": "t_f2999838",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:21:50-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:25:55",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 6,
+   "reference_sha256": "bad4316d22ccbc70bca6dab4e7be051c49d5efcdf2d370b569ebaf6061e5452a",
+   "cases_count": 29
+  },
+  "q87": {
+   "card": "t_58a040ed",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:32:41-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:35:15",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 2,
+   "reference_sha256": "03d10bcfd5f2e1ea079c84a078dabfc1ef33fb2b40cf86eaa34e724d99b430db",
+   "cases_count": 63
+  },
+  "q91": {
+   "card": "t_96d1f475",
+   "group": "D3",
+   "runs_nonvoid": 4,
+   "voids": [],
+   "receipt": [
+    "PASS",
+    "gsq-local",
+    "2026-12-15T04:40:59-0500"
+   ],
+   "first_line": [
+    "2026-12-15T04:43:43",
+    "RETURN_WITH_CORRECTION",
+    true
+   ],
+   "remaining_findings_count": 4,
+   "reference_sha256": "288c8848be804b615e5dfe858a3379b8c4d8ca88202c979f91e0540ad8059689",
+   "cases_count": 75
+  }
+ }
 }

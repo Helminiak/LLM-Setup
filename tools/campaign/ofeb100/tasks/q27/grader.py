@@ -20,6 +20,14 @@ def expected(p):
     fees = filled = 0
     root = p["chain"]["root_order_id"]
     ids = {root}
+    # Lockstep with reference.py: all chain order IDs are known up front (prompt guarantee),
+    # so a fill applies regardless of whether its request or acknowledgement has appeared.
+    for e in p["events"]:
+        if e["kind"] == "SUBMIT":
+            ids.add(e["order_id"])
+        elif e["kind"] == "REPLACE_REQUEST":
+            ids.add(e["old_order_id"])
+            ids.add(e["new_order_id"])
     active = root
     target = int(p["chain"]["initial_qty"])
     cancelled = set()

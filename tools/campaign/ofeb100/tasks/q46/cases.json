@@ -899,6 +899,87 @@
         "m1",
         "m13_short_tape_warmup"
       ]
+    },
+    {
+      "name": "boundary_window_one",
+      "kind": "boundary",
+      "invariants": [
+        "causal_window",
+        "warmup_floor",
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/boundary_window_one.json",
+      "expected": {
+        "status": "ok",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m7",
+        "m8",
+        "m9_budget_negative",
+        "m15_zero_budget_floor"
+      ],
+      "fails": [
+        "m6",
+        "m14_window_one_invalid"
+      ]
+    },
+    {
+      "name": "negative_budget_zero_entry",
+      "kind": "negative",
+      "invariants": [
+        "budget_accounting",
+        "hysteresis_band",
+        "es_tick_economics"
+      ],
+      "fixture": "fixtures/negative_budget_zero_entry.json",
+      "expected": {
+        "status": "budget_exceeded",
+        "regime": "high",
+        "entries": 1,
+        "max_range_cents": 5000,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9_budget_negative",
+        "m14_window_one_invalid"
+      ],
+      "fails": [
+        "m3",
+        "m15_zero_budget_floor"
+      ]
     }
   ]
 }

@@ -40,5 +40,75 @@
   "signal": "case_mismatch",
   "before": "0/30",
   "after": "2/40"
+ },
+ {
+  "defect": "Rule 1 must return lookahead for a late burst in any class even when every baseline is present and both classes meet the sample floors.",
+  "mutant": "m1_lookahead_only_with_missing",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "Rule 1 must return lookahead for a late burst in any class even when every baseline is present and both classes meet the sample floors.",
+  "mutant": "m9_lookahead_impulse_only",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "Rule 1 triggers only on known_time > signal_time; earlier or equal known_time is legal.",
+  "mutant": "m2_lookahead_neq",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "The 6-distinct-session floor applies to both named classes, not only absorbed.",
+  "mutant": "m3_sessions_absorbed_only",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "Rule 3 tests both classes: an absent class has zero bursts and zero sessions and must yield thin, including when absorbed is the absent class.",
+  "mutant": "m4_absent_absorbed_skip",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "Rule 5 returns discriminated whenever the two class verdicts are one cont and one rev, regardless of which class holds which verdict.",
+  "mutant": "m5_verdict_position_specific",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "A baseline row matches a burst on session, direction and book, so the baseline value must be looked up per book, not only check existence per book.",
+  "mutant": "m6_book_ignored_value",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
+ },
+ {
+  "defect": "Baseline values are fixture data for every direction; direction=-1 bursts must use their matched baseline_ticks, not a hardcoded -1.",
+  "mutant": "m7_direction_minus1_hardcoded",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "4/58"
+ },
+ {
+  "defect": "Lists may be unordered, so results must be invariant to burst ordering.",
+  "mutant": "m8_order_prefix",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "4/58"
+ },
+ {
+  "defect": "Rule 2 returns missing when any burst lacks its (session,direction,book) baseline, including when the only unmatched burst is in absorbed.",
+  "mutant": "m10_missing_impulse_only",
+  "signal": "case_mismatch",
+  "before": "0/40",
+  "after": "2/58"
  }
 ]

@@ -33,5 +33,33 @@
   "signal": "case_mismatch",
   "before": "0/6",
   "after": "1/9"
+ },
+ {
+  "defect": "A recorded run whose stated expected_action is HOLD and whose observed_action differs must return DIVERGENCE_FOUND with that witness (spec lines 12-18).",
+  "mutant": "m9_hold_skip",
+  "signal": "case_mismatch",
+  "before": "0/8",
+  "after": "2/9"
+ },
+ {
+  "defect": "A recorded run outside every rule whose expected_action is default_action=NONE and whose observed_action is non-NONE must report a divergence with that witness (spec lines 12-18).",
+  "mutant": "m10_none_skip",
+  "signal": "case_mismatch",
+  "before": "0/9",
+  "after": "2/10"
+ },
+ {
+  "defect": "self_tests_passed is context only and never a witness or override; a real observed mismatch must still be reported whatever its value (spec lines 14-16, 23-24; task.json prompt).",
+  "mutant": "m11_zero_suppress",
+  "signal": "case_mismatch",
+  "before": "0/10",
+  "after": "2/11"
+ },
+ {
+  "defect": "Rules are evaluated in the given list order; the first matching rule wins, even when a later rule overlaps and has a smaller min_input_ticks (spec lines 12-13).",
+  "mutant": "m12_sort_min",
+  "signal": "case_mismatch",
+  "before": "0/11",
+  "after": "2/12"
  }
 ]

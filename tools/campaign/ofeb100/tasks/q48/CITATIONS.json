@@ -3,5 +3,10 @@
     "defect": "cost convention unstated: full quoted spread is charged without saying it is a round trip or what reference price the forward move is measured from",
     "quote": "Cost and reference convention: the forward move is measured from the causal quote's mid-price, and cost_cents charges the full quoted bid-ask spread once per contract as a round trip (half the quoted spread on entry and half on exit) against that same mid-price reference. gross_cents therefore contains no spread crossing and net_cents = gross_cents - cost_cents is the round-trip result.",
     "source": "tools/campaign/ofeb100/tasks/q48/spec.md"
+  },
+  {
+    "defect": "Spec rule 1 listed only qty <= 0 as the qty invalidity while reference.py additionally rejects non-int qty with a type check applied to no other numeric field, so the spec and reference disagreed on a branch that was unreachable through the declared integer input contract and untested. Resolved by stating the integer-type requirement in rule 1 so spec and reference agree. A discriminating non-integer-qty case is not addable: the integer-arithmetic contract (ofeb_child native() rejects float results) makes any non-integer qty fixture raise an execution error rather than a case mismatch for the qty-check-omission mutant, and the existing m12 rule1-omission mutant would stop being caught by mismatch.",
+    "quote": "qty is not an integer or qty <= 0",
+    "source": "tools/campaign/ofeb100/tasks/q48/spec.md"
   }
 ]

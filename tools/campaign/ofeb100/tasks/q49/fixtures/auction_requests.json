@@ -905,5 +905,89 @@
         ]
       }
     ]
+  },
+  "age_stale_despite_recent_receipt": {
+    "session_id": "DayA",
+    "phase": "open",
+    "decision_time_ns": 100,
+    "auction_time_ns": 110,
+    "max_age_ns": 20,
+    "min_tick": 0,
+    "max_tick": 0,
+    "reference_half_ticks": 0,
+    "snapshots": [
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 75,
+        "recv_time_ns": 76,
+        "revision": 0,
+        "quality": "complete",
+        "market_buy_lots": 4,
+        "market_sell_lots": 4,
+        "buys": [],
+        "sells": []
+      }
+    ]
+  },
+  "newer_complete_replaces_older_incomplete": {
+    "session_id": "DayA",
+    "phase": "open",
+    "decision_time_ns": 100,
+    "auction_time_ns": 110,
+    "max_age_ns": 20,
+    "min_tick": 0,
+    "max_tick": 0,
+    "reference_half_ticks": 0,
+    "snapshots": [
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 90,
+        "recv_time_ns": 90,
+        "revision": 0,
+        "quality": "incomplete",
+        "market_buy_lots": 4,
+        "market_sell_lots": 4,
+        "buys": [],
+        "sells": []
+      },
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 98,
+        "recv_time_ns": 98,
+        "revision": 1,
+        "quality": "complete",
+        "market_buy_lots": 4,
+        "market_sell_lots": 4,
+        "buys": [],
+        "sells": []
+      }
+    ]
+  },
+  "closed_over_visible_stale": {
+    "session_id": "DayA",
+    "phase": "open",
+    "decision_time_ns": 100,
+    "auction_time_ns": 100,
+    "max_age_ns": 20,
+    "min_tick": 0,
+    "max_tick": 0,
+    "reference_half_ticks": 0,
+    "snapshots": [
+      {
+        "session_id": "DayA",
+        "phase": "open",
+        "event_time_ns": 70,
+        "recv_time_ns": 80,
+        "revision": 0,
+        "quality": "complete",
+        "market_buy_lots": 4,
+        "market_sell_lots": 4,
+        "buys": [],
+        "sells": []
+      }
+    ]
   }
 }

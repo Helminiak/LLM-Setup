@@ -3319,6 +3319,132 @@
       ],
       "implementations": {},
       "fixture": "fixtures/out_of_order_delta_replaces_position.json"
+    },
+    {
+      "name": "snapshot_greatest_sequence_not_input_order",
+      "kind": "causality",
+      "rule": "[OWNER] The input list carries the sequence 53 snapshot before the sequence 50 snapshot, so the greatest sequence 53 provides the state, not the last received snapshot. An age of exactly the limit stays usable.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 112,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 5600
+      },
+      "implementations": {},
+      "fixture": "fixtures/snapshot_greatest_sequence_not_input_order.json"
+    },
+    {
+      "name": "flat_stop_qty_without_exit_or_level",
+      "kind": "negative",
+      "rule": "[OWNER] A flat position with one contract still on the stop leaf does not reconcile even though the exit side and target leaf are empty and both levels are null. Leaf quantities are checked independently.",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": null
+      },
+      "implementations": {},
+      "fixture": "fixtures/flat_stop_qty_without_exit_or_level.json"
+    },
+    {
+      "name": "flat_target_qty_without_exit_or_level",
+      "kind": "negative",
+      "rule": "[OWNER] A flat position with one contract still on the target leaf does not reconcile even though the exit side and stop leaf are empty and both levels are null. Leaf quantities are checked independently.",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 0,
+        "unrealized_net_cents": 0,
+        "gross_pnl_cents": 2500,
+        "net_pnl_cents": 2200,
+        "remaining_risk_cents": null
+      },
+      "implementations": {},
+      "fixture": "fixtures/flat_target_qty_without_exit_or_level.json"
+    },
+    {
+      "name": "short_exit_side_same_direction_mismatch",
+      "kind": "negative",
+      "rule": "[OWNER] A short position must carry the opposing plus-one buy exit side. A minus-one sell exit side runs with the short and does not reconcile even when both leaf quantities and both levels match.",
+      "expected": {
+        "action": "block",
+        "reason": "protection_mismatch",
+        "amend_qty": 0,
+        "stop_ticks": null,
+        "target_ticks": null,
+        "realized_gross_cents": -1250,
+        "realized_net_cents": -1550,
+        "unrealized_gross_cents": 30000,
+        "unrealized_net_cents": 29100,
+        "gross_pnl_cents": 28750,
+        "net_pnl_cents": 27550,
+        "remaining_risk_cents": null
+      },
+      "implementations": {},
+      "fixture": "fixtures/short_exit_side_same_direction_mismatch.json"
+    },
+    {
+      "name": "older_delta_below_snapshot_watermark_discarded",
+      "kind": "boundary",
+      "rule": "[OWNER] An eligible delta at sequence 49 is strictly below the sequence 50 snapshot watermark and is discarded; the snapshot replay alone decides even though the older delta would change reconciliation.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 100,
+        "target_ticks": 86,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 15000,
+        "unrealized_net_cents": 14400,
+        "gross_pnl_cents": 17500,
+        "net_pnl_cents": 16600,
+        "remaining_risk_cents": 5600
+      },
+      "implementations": {},
+      "fixture": "fixtures/older_delta_below_snapshot_watermark_discarded.json"
+    },
+    {
+      "name": "skewed_event_source_after_receive_is_eligible",
+      "kind": "causality",
+      "rule": "[OWNER] Synthetic clock skew puts the source time one nanosecond after the receive time. The snapshot stays eligible and supplies the state, giving the same decision as without the skew.",
+      "expected": {
+        "action": "amend_pair",
+        "reason": "adjusted",
+        "amend_qty": 2,
+        "stop_ticks": 102,
+        "target_ticks": 114,
+        "realized_gross_cents": 2500,
+        "realized_net_cents": 2200,
+        "unrealized_gross_cents": 20000,
+        "unrealized_net_cents": 19400,
+        "gross_pnl_cents": 22500,
+        "net_pnl_cents": 21600,
+        "remaining_risk_cents": 600
+      },
+      "implementations": {},
+      "fixture": "fixtures/skewed_event_source_after_receive_is_eligible.json"
     }
   ]
 }

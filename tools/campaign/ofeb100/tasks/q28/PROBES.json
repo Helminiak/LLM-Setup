@@ -26,5 +26,61 @@
   "signal": "case_mismatch",
   "before": "0/12",
   "after": "2/16"
+ },
+ {
+  "defect": "Spec requires exact realised P&L when a position is closed on either side; no fixture closes a long position, so a wrong long-side sign passes every case.",
+  "mutant": "m10",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "4/38"
+ },
+ {
+  "defect": "Spec same-side averaging uses |p| and |q|; no fixture adds to a short position, so a signed-position averaging bug passes.",
+  "mutant": "m11",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/38"
+ },
+ {
+  "defect": "Spec position arithmetic must flip position and reset the average when an execution exceeds the open size; no fixture crosses zero, so the remainder branch is untested.",
+  "mutant": "m12",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "4/38"
+ },
+ {
+  "defect": "Task states an acknowledgement never changes accounting; every fixture acknowledgement repeats an already-seen execution exec_id, so routing acknowledgements through the execution branch passes.",
+  "mutant": "m13",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/38"
+ },
+ {
+  "defect": "Spec requires order_states sorted by ascending order_id; every fixture inserts order IDs in already-ascending order, so insertion-order output passes.",
+  "mutant": "m14",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/38"
+ },
+ {
+  "defect": "Spec computes unrealised P&L as an exact rational using the average denominator; all non-flat endings have denominator 1, so ignoring the denominator passes.",
+  "mutant": "m15",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "4/38"
+ },
+ {
+  "defect": "Spec marks a market record stale exactly when as_of-event_time exceeds market_max_age_ns; equality is tested usable but no fixture tests one unit outside (101), so an offset threshold passes.",
+  "mutant": "m16",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/38"
+ },
+ {
+  "defect": "Task accepts venue snapshot states CANCELLED and FILLED and says snapshots set an order's state; no fixture uses either state, so ignoring those snapshots passes.",
+  "mutant": "m17",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "6/38"
  }
 ]

@@ -1,0 +1,49 @@
+# violates: rule1_precedence_over_rule2
+def assess(packet):
+    def zero(status):
+        return {"status": status, "spread_ticks": 0, "excess_ticks": 0,
+                "cost_cents": 0, "gross_cents": 0, "net_cents": 0}
+
+    instrument = packet["instrument"]
+    side = packet["side"]
+    qty = packet["qty"]
+    max_age = packet["max_age"]
+    baseline = packet["baseline_spread_ticks"]
+
+    decision = packet["decision_ts"]
+    usable = [q for q in packet["quotes"] if q[0] <= decision]
+    if not usable:
+        return zero("unknown")
+    if instrument not in ("outright", "calendar_spread") or side not in ("buy", "sell"):
+        return zero("invalid")
+    if type(qty) is not int or qty <= 0 or max_age < 0 or baseline <= 0:
+        return zero("invalid")
+
+    ts, bid, ask = max(usable)
+    if decision - ts > max_age:
+        return zero("stale")
+
+    tick_cents = 1250 if instrument == "outright" else 250
+    spread = ask - bid
+    excess = spread - baseline
+    if excess < 0:
+        excess = 0
+    cost = qty * spread * tick_cents
+    if instrument == "outright":
+        raw_move = packet["forward_move_points"]
+        move_cents = 5000
+    else:
+        raw_move = packet["forward_spread_ticks"]
+        move_cents = 250
+    move = raw_move if side == "buy" else -raw_move
+    gross = qty * move * move_cents
+    net = gross - cost
+
+    if excess == 0:
+        status = "normal"
+    elif net > 0:
+        status = "signal"
+    else:
+        status = "cost"
+    return {"status": status, "spread_ticks": spread, "excess_ticks": excess,
+            "cost_cents": cost, "gross_cents": gross, "net_cents": net}

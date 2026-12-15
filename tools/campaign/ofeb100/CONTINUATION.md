@@ -645,3 +645,36 @@ or budget sweep). Completed follow-up within scope:
 - **Next action:** owner decision D1/D2/D3 (or explicitly none); bridge remains on the
   existing 5-minute tick with 15-minute scope enforcement; no autonomous dispatch eligible
   until one of the above owner decisions exists.
+
+## D1/D2/D3 authorized executions — 2026-12-15 03:36–04:54 ET
+
+Owner amended the controlling scope comment 7667150812 at 08:31:15Z with the narrow D1/D2/D3
+exceptions and execution controls; updated body read back (26010 chars, sha256 91ffca6c…). Plan
+and actionable RED/GREEN criteria recorded before execution in `EXECUTION-PLAN-1215.*`.
+
+- Executed once each under single-use exceptions: D1 q15/q44/q46, D2 q27, D3
+  q28/q30/q39/q48/q49/q87/q91 (11 runs). Q78 was parked before execution: escalation is
+  Codex-guided only and CLAUDE-JOIN.md has no q78 Claude collaboration (mandatory D1 prerequisite
+  unsatisfied), so no authorization was created and no run occurred. Q14/Q20 untouched.
+- Local qualified GPU workers executed the corrections; Basalt hung twice (q46 attempt 1, q39)
+  with zero GPU use/output and was voided under the dispatch-failure rule, then GSQ completed
+  them; DeepSeek subscription was used only for mandatory first-line reviews. Q15 completed on
+  Basalt. Q44/Q46/Q39 include voided dispatch-failure records; historical counters preserved.
+- All eleven changed task trees validate `VALIDATED PASS` and have receipt PASS. Data hygiene
+  only (recorded in report): q15 PROBES `.py` suffix normalized; q30 non-numeric mutant filenames
+  mapped to validator-discoverable m4–m15 and PROBES updated; q49 added exact audit-defect
+  citation quote already in spec.md.
+- First-line review returned further corrections on all eleven: **0 newly accepted assignments**.
+  Actual resolutions: q15 fixed prior 6 (2 new gaps); q44 closed 6 prior audit findings (5 new);
+  q46 closed prior findings/provenance (3 new); q27 fixed fill-before-REPLACE_REQUEST reference/
+  grader contract (receipt PASS 20 mutants/12 probes; 7 prior findings closed; 4 new gaps); D3
+  q28 fixed prior findings (9 remain), q30 fixed text findings (6 remain), q39 addressed 5 listed
+  items (5 remain), q48 fixed listed defects (3 remain), q49 fixed no-register disclosure (6
+  remain), q87 closed baseline permutation (2 remain), q91 closed prior audit findings (4 remain).
+  All single-use exceptions consumed; no further autonomous run eligible.
+- Evidence report `AUTHORIZED-EXECUTIONS-1215.md`; manifest
+  `DR100-REUSABLE-ASSETS-1215.json` updated with current reference hashes/case counts and
+  outcomes; frozen 26 accepted trees and qualification records unchanged. All runs empty at
+  closeout; production/guards untouched; 5-minute wake and 15-minute scope enforcement remain
+  active. Next action: no eligible autonomous work; owner decision needed for any further
+  coverage execution on the concrete blockers documented per card, otherwise reuse references.

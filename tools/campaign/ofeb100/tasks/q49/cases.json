@@ -659,6 +659,88 @@
         "m4_incomplete_fallback": "pass",
         "m5_reference_first": "pass"
       }
+    },
+    {
+      "name": "age_stale_despite_recent_receipt",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "age_stale_despite_recent_receipt",
+      "invariants": [
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "Age is measured from event time, not receipt time: a one-ns receipt lag cannot mask a decision-time age past the limit.",
+      "expected": {
+        "status": "stale",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m7_age_from_receipt": "fail"
+      }
+    },
+    {
+      "name": "newer_complete_replaces_older_incomplete",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "newer_complete_replaces_older_incomplete",
+      "invariants": [
+        "as_of_visibility",
+        "abstain_on_insufficient_book"
+      ],
+      "purpose": "A newer complete snapshot fully replaces an older incomplete one; quality is judged on the selected greatest version only.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 4,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m6_ignores_revision": "pass",
+        "m8_any_incomplete": "fail"
+      }
+    },
+    {
+      "name": "closed_over_visible_stale",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "closed_over_visible_stale",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "as_of_visibility"
+      ],
+      "purpose": "The call-time cutoff precedes staleness: a visible stale snapshot at decision >= auction still returns auction_closed.",
+      "expected": {
+        "status": "auction_closed",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m6_ignores_revision": "pass",
+        "m9_stale_before_closed": "fail"
+      }
     }
   ]
 }

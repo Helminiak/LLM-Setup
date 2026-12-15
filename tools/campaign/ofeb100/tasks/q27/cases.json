@@ -152,6 +152,60 @@
         "position_reconciliation"
       ],
       "expected": "an old-order CANCEL_ACK before REPLACE_ACK does not cancel the replacement activated by the later acknowledgement"
+    },
+    {
+      "name": "old_cancel_before_ack_no_ack",
+      "fixture": "fixtures/old_cancel_before_ack_no_ack.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "no REPLACE_ACK ever arrives, so the still-active old order stays CANCELLED with zero working quantity and filled quantity despite the pending replacement"
+    },
+    {
+      "name": "fill_new_before_replace_ack",
+      "fixture": "fixtures/fill_new_before_replace_ack.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "the fill on the replacement order between REPLACE_REQUEST and REPLACE_ACK counts against the chain target: filled 2 of 3, working 1, position 2, fees 20"
+    },
+    {
+      "name": "old_order_fill_after_replace_ack",
+      "fixture": "fixtures/old_order_fill_after_replace_ack.json",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "a fill on the old order after REPLACE_ACK is authoritative because the old order remains part of the chain: filled 2 of 4, working 2, position 2, avg [100,1], fees 20"
+    },
+    {
+      "name": "duplicate_exec_id_changed_payload",
+      "fixture": "fixtures/duplicate_exec_id_changed_payload.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "expected": "the second report reusing exec_id x1 with different qty and price is ignored before any quantity, position, fee or P&L change: filled 2, position 2, avg [100,1], fees 50"
+    },
+    {
+      "name": "fill_before_replace_request",
+      "fixture": "fixtures/fill_before_replace_request.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "a fill on the replacement order before its REPLACE_REQUEST is applied because all chain order IDs are known: filled 1, position 1, working 3, fees 10"
     }
   ]
 }

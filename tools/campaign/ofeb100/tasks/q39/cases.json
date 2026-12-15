@@ -83,6 +83,46 @@
         "deterministic_limits"
       ],
       "expected": "self_tests_passed=0 is not a witness when all observed runs agree"
+    },
+    {
+      "name": "mismatch_expected_hold",
+      "fixture": "fixtures/mismatch_expected_hold.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "detect a mismatch whose stated rule action is HOLD despite passing self-tests"
+    },
+    {
+      "name": "mismatch_default_none",
+      "fixture": "fixtures/mismatch_default_none.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "detect a mismatch outside every rule whose default expected action is NONE"
+    },
+    {
+      "name": "mismatch_marker_zero",
+      "fixture": "fixtures/mismatch_marker_zero.json",
+      "kind": "risk",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "self_tests_passed=0 is context only and never suppresses a real observed mismatch witness"
+    },
+    {
+      "name": "unsorted_overlapping_rules",
+      "fixture": "fixtures/unsorted_overlapping_rules.json",
+      "kind": "positive",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "first matching rule wins in list order even when a later overlapping rule has a smaller min_input_ticks"
     }
   ]
 }
