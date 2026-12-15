@@ -6,7 +6,7 @@
 
 [OWNER] Return exactly one ```python fenced block containing a Python 3 module defining `process(packet)`. Use integer arithmetic only: no floats, no I/O, no external state, no third-party libraries. Return a fresh JSON-native dict. The grader invokes `process(packet)` twice on fresh copies of each packet in one process and compares both results; the second call must return the same result as the first. Candidate code that relies on module-global state between calls, exits, or kills the process does not satisfy the contract; the harness rejects a timeout or exit rather than scoring it.
 
-[OWNER] Input is a dict with exactly the keys `leg`, `fee_per_contract_cents` and `events`. All numbers are integers. `leg` is `"outright"` or `"calendar_spread"`; any other value is unknown. `fee_per_contract_cents` is a non-negative integer fee charged once per filled contract. `events` is a list of event dicts, delivered in arbitrary order; chronological order is ascending by `(seq, event_id)`.
+[OWNER] Input is a dict with exactly the keys `leg`, `fee_per_contract_cents` and `events`. All numbers are integers. `leg` is the string `"outright"` or `"calendar_spread"`; any other string value is unknown. `fee_per_contract_cents` is a non-negative integer fee charged once per filled contract. `events` is a list of event dicts, delivered in arbitrary order; chronological order is ascending by `(seq, event_id)`.
 
 [OWNER] Every event has exactly the keys `seq` (integer >= 0), `event_id` (positive integer, unique in the packet), `order_id` (positive integer), `type` (string), plus the keys listed for its type. No other keys are permitted.
 
@@ -20,8 +20,8 @@
 
 [OWNER] Apply these rules in order. Return exactly `{"status": string, "fills": list, "position": int, "realized_pnl_cents": int, "fees_cents": int, "net_realized_cents": int}`. For every non-`"ok"` status, every integer field is 0 and `fills` is empty.
 
-1. Structural validation over the whole packet, before any lifecycle processing: wrong packet keys or types, `fee_per_contract_cents < 0`, an event that is not a dict, has an unknown `type`, does not have exactly the keys required for its type, has an out-of-range or non-integer field, repeats an `event_id`, or repeats a `fill_id` returns status `"invalid"`.
-2. If `leg` is neither `"outright"` nor `"calendar_spread"`, return `"unknown_leg"`.
+1. Structural validation over the whole packet, before any lifecycle processing: wrong packet keys or types (including a non-string `leg`), `fee_per_contract_cents < 0`, an event that is not a dict, has an unknown `type`, does not have exactly the keys required for its type, has an out-of-range or non-integer field, repeats an `event_id`, or repeats a `fill_id` returns status `"invalid"`.
+2. If `leg` is a string other than `"outright"` or `"calendar_spread"`, return `"unknown_leg"`.
 3. Otherwise walk the events in ascending `(seq, event_id)` order, keeping per-order state, and return the status of the first violation encountered:
    - `"protocol"`: any event for an order that was never submitted or has already been cancelled; a second `submit` for the same `order_id`; a `replace_request` while another replace for that order is pending, or for an order whose remaining quantity is 0, or reusing a `replace_id`; a `replace_ack` whose `replace_id` does not match the order's pending replace; a `cancel_ack` for an order whose remaining quantity is 0.
    - `"ambiguous_race"`: a `fill` or `cancel_ack` for an order that has a replace request pending acknowledgement. This is the ambiguous middle: the event sits strictly between the request and its acknowledgement and cannot be attributed to either order version, so the packet is rejected rather than guessed.

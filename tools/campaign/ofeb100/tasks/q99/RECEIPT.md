@@ -12,7 +12,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
-- `PROBES.json` ed714d6b29ca29fc7d6bde51bc64b716659d026436c99a7a7ca4b3e0a5f8ae6e
+- `PROBES.json` 3126fc6fe02f8bc9fdf3b24e4ee61f5ca2394e6a0734ac90d5d265b1e25c63c9
 - `alt_correct.py` 4f194d82d7eb42aa1d9ccc445eeaf7b0fa8452f4bf72543019c49f2822e778bb
 - `cases.json` 5b3642d04aef66f14d3d9c7264c9af7bce6a2617b8d5bca3b31aa9f0998bd15a
 - `fixtures/boundary_insufficient_folds_below.json` 58864f84a6696c3f633d39c2d365846d529ed98b990748d23684f467a70b1bbd

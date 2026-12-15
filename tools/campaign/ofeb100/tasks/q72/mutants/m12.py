@@ -23,7 +23,7 @@ def process(packet):
     ledger = packet["ledger"]
     incoming = packet["incoming"]
     leg = packet["leg"]
-    if (fee < 0 or not _records_ok(ledger, leg == "outright")
+    if (not isinstance(fee, int) or isinstance(fee, bool) or fee < 0 or not _records_ok(ledger, leg == "outright")
             or not _records_ok(incoming, leg == "outright")):
         return _empty("invalid")
 

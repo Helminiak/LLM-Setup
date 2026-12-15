@@ -1,472 +1,1142 @@
 {
-  "cases": [
-    {
-      "name": "positive_outright_halt_reopen",
-      "kind": "positive",
-      "invariants": [
-        "es_tick_economics",
-        "halt_persistence",
-        "reopen_acceptance_band"
-      ],
-      "fixture": "fixtures/positive_outright_halt_reopen.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 7513750,
-        "reopen_volume": 120,
-        "max_move_cents": 12500
-      }
-    },
-    {
-      "name": "positive_spread_auction",
-      "kind": "positive",
-      "invariants": [
-        "es_tick_economics",
-        "reopen_acceptance_band"
-      ],
-      "fixture": "fixtures/positive_spread_auction.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 250500,
-        "reopen_volume": 7,
-        "max_move_cents": 750
-      }
-    },
-    {
-      "name": "negative_halt_not_released_by_open",
-      "kind": "negative",
-      "invariants": [
-        "halt_persistence",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/negative_halt_not_released_by_open.json",
-      "expected": {
-        "status": "halted",
-        "state": "HALTED",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 6250
-      }
-    },
-    {
-      "name": "negative_gap_blocks_reopen",
-      "kind": "negative",
-      "invariants": [
-        "sequence_gap_recovery",
-        "unknown_state_abstention",
-        "reopen_acceptance_band"
-      ],
-      "fixture": "fixtures/negative_gap_blocks_reopen.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "gap",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 2500
-      }
-    },
-    {
-      "name": "negative_unknown_notice",
-      "kind": "negative",
-      "invariants": [
-        "unknown_state_abstention",
-        "halt_persistence"
-      ],
-      "fixture": "fixtures/negative_unknown_notice.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "notice",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 5000
-      }
-    },
-    {
-      "name": "negative_auction_out_of_band",
-      "kind": "negative",
-      "invariants": [
-        "reopen_acceptance_band",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/negative_auction_out_of_band.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "auction",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 1250
-      }
-    },
-    {
-      "name": "negative_invalid_band",
-      "kind": "negative",
-      "invariants": [],
-      "fixture": "fixtures/negative_invalid_band.json",
-      "expected": {
-        "status": "invalid",
-        "state": "UNKNOWN",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "negative_unknown_instrument",
-      "kind": "negative",
-      "invariants": [],
-      "fixture": "fixtures/negative_unknown_instrument.json",
-      "expected": {
-        "status": "unknown_instrument",
-        "state": "UNKNOWN",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "boundary_band_equal_spread",
-      "kind": "boundary",
-      "invariants": [
-        "reopen_acceptance_band",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/boundary_band_equal_spread.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 500500,
-        "reopen_volume": 9,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "boundary_band_one_cent_over",
-      "kind": "boundary",
-      "invariants": [
-        "reopen_acceptance_band",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/boundary_band_one_cent_over.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "auction",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "boundary_halt_survives_fresher_obs",
-      "kind": "boundary",
-      "invariants": [
-        "halt_persistence",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/boundary_halt_survives_fresher_obs.json",
-      "expected": {
-        "status": "halted",
-        "state": "HALTED",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 3750
-      }
-    },
-    {
-      "name": "boundary_seq_exact_contiguous",
-      "kind": "boundary",
-      "invariants": [
-        "sequence_gap_recovery",
-        "reopen_acceptance_band",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/boundary_seq_exact_contiguous.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 6255000,
-        "reopen_volume": 30,
-        "max_move_cents": 1250
-      }
-    },
-    {
-      "name": "boundary_auction_volume_zero",
-      "kind": "boundary",
-      "invariants": [
-        "reopen_acceptance_band",
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/boundary_auction_volume_zero.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "auction",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "boundary_auction_price_zero",
-      "kind": "boundary",
-      "invariants": [
-        "reopen_acceptance_band",
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/boundary_auction_price_zero.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "auction",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "boundary_empty_events",
-      "kind": "boundary",
-      "invariants": [
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/boundary_empty_events.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "boundary_obs_in_halt_no_effect",
-      "kind": "boundary",
-      "invariants": [
-        "causal_time_order",
-        "halt_persistence",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/boundary_obs_in_halt_no_effect.json",
-      "expected": {
-        "status": "halted",
-        "state": "HALTED",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 12500
-      }
-    },
-    {
-      "name": "boundary_max_move_spread",
-      "kind": "boundary",
-      "invariants": [
-        "es_tick_economics",
-        "causal_time_order"
-      ],
-      "fixture": "fixtures/boundary_max_move_spread.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 1250
-      }
-    },
-    {
-      "name": "boundary_invalid_precedence",
-      "kind": "boundary",
-      "invariants": [],
-      "fixture": "fixtures/boundary_invalid_precedence.json",
-      "expected": {
-        "status": "invalid",
-        "state": "UNKNOWN",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "ambiguous_obs_only",
-      "kind": "ambiguous",
-      "invariants": [
-        "unknown_state_abstention",
-        "causal_time_order",
-        "es_tick_economics"
-      ],
-      "fixture": "fixtures/ambiguous_obs_only.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 10000
-      }
-    },
-    {
-      "name": "ambiguous_notice_then_open",
-      "kind": "ambiguous",
-      "invariants": [
-        "unknown_state_abstention",
-        "causal_time_order"
-      ],
-      "fixture": "fixtures/ambiguous_notice_then_open.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 1250
-      }
-    },
-    {
-      "name": "ambiguous_sync_invalid_status",
-      "kind": "ambiguous",
-      "invariants": [
-        "unknown_state_abstention",
-        "sequence_gap_recovery"
-      ],
-      "fixture": "fixtures/ambiguous_sync_invalid_status.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "sync",
-        "halt_count": 0,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "ambiguous_unknown_after_reopen_recorded",
-      "kind": "ambiguous",
-      "invariants": [
-        "reopen_acceptance_band",
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/ambiguous_unknown_after_reopen_recorded.json",
-      "expected": {
-        "status": "unknown",
-        "state": "UNKNOWN",
-        "unknown_cause": "notice",
-        "halt_count": 0,
-        "reopen_cents": 6251250,
-        "reopen_volume": 4,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "causality_shuffled_times",
-      "kind": "causality",
-      "invariants": [
-        "causal_time_order",
-        "reopen_acceptance_band",
-        "halt_persistence"
-      ],
-      "fixture": "fixtures/causality_shuffled_times.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 6252500,
-        "reopen_volume": 11,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "interaction_gap_then_halt_then_sync",
-      "kind": "interaction",
-      "invariants": [
-        "sequence_gap_recovery",
-        "halt_persistence",
-        "reopen_acceptance_band",
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/interaction_gap_then_halt_then_sync.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 2500
-      }
-    },
-    {
-      "name": "interaction_gap_then_halt_applies",
-      "kind": "interaction",
-      "invariants": [
-        "sequence_gap_recovery",
-        "halt_persistence",
-        "reopen_acceptance_band",
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/interaction_gap_then_halt_applies.json",
-      "expected": {
-        "status": "trading",
-        "state": "TRADING",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    },
-    {
-      "name": "interaction_unknown_then_halt_then_open",
-      "kind": "interaction",
-      "invariants": [
-        "halt_persistence",
-        "unknown_state_abstention"
-      ],
-      "fixture": "fixtures/interaction_unknown_then_halt_then_open.json",
-      "expected": {
-        "status": "halted",
-        "state": "HALTED",
-        "unknown_cause": "",
-        "halt_count": 1,
-        "reopen_cents": 0,
-        "reopen_volume": 0,
-        "max_move_cents": 0
-      }
-    }
-  ]
+ "cases": [
+  {
+   "name": "positive_outright_halt_reopen",
+   "kind": "positive",
+   "invariants": [
+    "es_tick_economics",
+    "halt_persistence",
+    "reopen_acceptance_band"
+   ],
+   "fixture": "fixtures/positive_outright_halt_reopen.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 7513750,
+    "reopen_volume": 120,
+    "max_move_cents": 12500
+   }
+  },
+  {
+   "name": "positive_spread_auction",
+   "kind": "positive",
+   "invariants": [
+    "es_tick_economics",
+    "reopen_acceptance_band"
+   ],
+   "fixture": "fixtures/positive_spread_auction.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 250500,
+    "reopen_volume": 7,
+    "max_move_cents": 750
+   }
+  },
+  {
+   "name": "negative_halt_not_released_by_open",
+   "kind": "negative",
+   "invariants": [
+    "halt_persistence",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/negative_halt_not_released_by_open.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 6250
+   }
+  },
+  {
+   "name": "negative_gap_blocks_reopen",
+   "kind": "negative",
+   "invariants": [
+    "sequence_gap_recovery",
+    "unknown_state_abstention",
+    "reopen_acceptance_band"
+   ],
+   "fixture": "fixtures/negative_gap_blocks_reopen.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 2500
+   }
+  },
+  {
+   "name": "negative_unknown_notice",
+   "kind": "negative",
+   "invariants": [
+    "unknown_state_abstention",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/negative_unknown_notice.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "notice",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 5000
+   }
+  },
+  {
+   "name": "negative_auction_out_of_band",
+   "kind": "negative",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/negative_auction_out_of_band.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "negative_invalid_band",
+   "kind": "negative",
+   "invariants": [],
+   "fixture": "fixtures/negative_invalid_band.json",
+   "expected": {
+    "status": "invalid",
+    "state": "UNKNOWN",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "negative_unknown_instrument",
+   "kind": "negative",
+   "invariants": [],
+   "fixture": "fixtures/negative_unknown_instrument.json",
+   "expected": {
+    "status": "unknown_instrument",
+    "state": "UNKNOWN",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "boundary_band_equal_spread",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/boundary_band_equal_spread.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 500500,
+    "reopen_volume": 9,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "boundary_band_one_cent_over",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/boundary_band_one_cent_over.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "boundary_halt_survives_fresher_obs",
+   "kind": "boundary",
+   "invariants": [
+    "halt_persistence",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/boundary_halt_survives_fresher_obs.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 3750
+   }
+  },
+  {
+   "name": "boundary_seq_exact_contiguous",
+   "kind": "boundary",
+   "invariants": [
+    "sequence_gap_recovery",
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/boundary_seq_exact_contiguous.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 6255000,
+    "reopen_volume": 30,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "boundary_auction_volume_zero",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/boundary_auction_volume_zero.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "boundary_auction_price_zero",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/boundary_auction_price_zero.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "boundary_empty_events",
+   "kind": "boundary",
+   "invariants": [
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/boundary_empty_events.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "boundary_obs_in_halt_no_effect",
+   "kind": "boundary",
+   "invariants": [
+    "causal_time_order",
+    "halt_persistence",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/boundary_obs_in_halt_no_effect.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 12500
+   }
+  },
+  {
+   "name": "boundary_max_move_spread",
+   "kind": "boundary",
+   "invariants": [
+    "es_tick_economics",
+    "causal_time_order"
+   ],
+   "fixture": "fixtures/boundary_max_move_spread.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "boundary_invalid_precedence",
+   "kind": "boundary",
+   "invariants": [],
+   "fixture": "fixtures/boundary_invalid_precedence.json",
+   "expected": {
+    "status": "invalid",
+    "state": "UNKNOWN",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "ambiguous_obs_only",
+   "kind": "ambiguous",
+   "invariants": [
+    "unknown_state_abstention",
+    "causal_time_order",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/ambiguous_obs_only.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 10000
+   }
+  },
+  {
+   "name": "ambiguous_notice_then_open",
+   "kind": "ambiguous",
+   "invariants": [
+    "unknown_state_abstention",
+    "causal_time_order"
+   ],
+   "fixture": "fixtures/ambiguous_notice_then_open.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "ambiguous_sync_invalid_status",
+   "kind": "ambiguous",
+   "invariants": [
+    "unknown_state_abstention",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/ambiguous_sync_invalid_status.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "sync",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "ambiguous_unknown_after_reopen_recorded",
+   "kind": "ambiguous",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/ambiguous_unknown_after_reopen_recorded.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "notice",
+    "halt_count": 0,
+    "reopen_cents": 6251250,
+    "reopen_volume": 4,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "causality_shuffled_times",
+   "kind": "causality",
+   "invariants": [
+    "causal_time_order",
+    "reopen_acceptance_band",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/causality_shuffled_times.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 6252500,
+    "reopen_volume": 11,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "interaction_gap_then_halt_then_sync",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "halt_persistence",
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/interaction_gap_then_halt_then_sync.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 2500
+   }
+  },
+  {
+   "name": "interaction_gap_then_halt_applies",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "halt_persistence",
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/interaction_gap_then_halt_applies.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_then_halt_then_open",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/interaction_unknown_then_halt_then_open.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule1_reference_ticks_zero",
+   "kind": "boundary",
+   "invariants": [],
+   "fixture": "fixtures/probe_rule1_reference_ticks_zero.json",
+   "expected": {
+    "status": "invalid",
+    "state": "UNKNOWN",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule1_band_cents_one",
+   "kind": "positive",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/probe_rule1_band_cents_one.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 7500000,
+    "reopen_volume": 10,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_halted_then_open",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_halted_then_open.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_trading_clears_halt_for_open",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_trading_clears_halt_for_open.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_clears_gap_before_reopen",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "reopen_acceptance_band"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_clears_gap_before_reopen.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 7502500,
+    "reopen_volume": 5,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "probe_rule5_sync_preserves_integer_outputs",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_preserves_integer_outputs.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 7501250,
+    "reopen_volume": 4,
+    "max_move_cents": 6250
+   }
+  },
+  {
+   "name": "probe_rule7_unknown_notice_preserves_halt_flag",
+   "kind": "interaction",
+   "invariants": [
+    "unknown_state_abstention",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/probe_rule7_unknown_notice_preserves_halt_flag.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "notice",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_accepted_reopen_clears_halt_for_open",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "halt_persistence",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_accepted_reopen_clears_halt_for_open.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 7501250,
+    "reopen_volume": 5,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_rejected_reopen_preserves_halt_flag",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "halt_persistence",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_rejected_reopen_preserves_halt_flag.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_rejected_reopen_preserves_gap_flag",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule7_rejected_reopen_preserves_gap_flag.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_rejected_reopen_preserves_recorded_values",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band"
+   ],
+   "fixture": "fixtures/probe_rule7_rejected_reopen_preserves_recorded_values.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 0,
+    "reopen_cents": 7501250,
+    "reopen_volume": 4,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_gap_skips_reopen_before_validation",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule7_gap_skips_reopen_before_validation.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule6_duplicate_seq_raises_gap",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule6_duplicate_seq_raises_gap.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 2500
+   }
+  },
+  {
+   "name": "probe_rule7_open_blocked_by_gap",
+   "kind": "interaction",
+   "invariants": [
+    "unknown_state_abstention",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule7_open_blocked_by_gap.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "probe_rule6_unknown_after_gap_overrides_cause",
+   "kind": "interaction",
+   "invariants": [
+    "unknown_state_abstention",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule6_unknown_after_gap_overrides_cause.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "notice",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_reopen_price_zero_within_band",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_reopen_price_zero_within_band.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_reopen_negative_volume",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_reopen_negative_volume.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_unknown_clears_halt_flag",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_unknown_clears_halt_flag.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_two_halts_increment_halt_count",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/probe_rule7_two_halts_increment_halt_count.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 2,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_unknown_preserves_gap_flag",
+   "kind": "interaction",
+   "invariants": [
+    "unknown_state_abstention",
+    "sequence_gap_recovery",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/probe_rule7_unknown_preserves_gap_flag.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "notice",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_sets_expected_sequence",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_sets_expected_sequence.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 2500
+   }
+  },
+  {
+   "name": "probe_rule7_reopen_negative_price_within_band",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_reopen_negative_price_within_band.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_accepted_reopen_clears_notice_cause",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_accepted_reopen_clears_notice_cause.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 6251250,
+    "reopen_volume": 5,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_halted_clears_notice_cause",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_halted_clears_notice_cause.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_unknown_releases_prior_halt",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_unknown_releases_prior_halt.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_unknown_overrides_prior_cause",
+   "kind": "interaction",
+   "invariants": [
+    "unknown_state_abstention",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_unknown_overrides_prior_cause.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "sync",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_halted_clears_gap_for_reopen",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "reopen_acceptance_band",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_halted_clears_gap_for_reopen.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 7502500,
+    "reopen_volume": 5,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "probe_rule6_gap_overrides_prior_notice_cause",
+   "kind": "interaction",
+   "invariants": [
+    "unknown_state_abstention",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule6_gap_overrides_prior_notice_cause.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "probe_rule7_rejected_reopen_overrides_prior_notice_cause",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule7_rejected_reopen_overrides_prior_notice_cause.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_halt_clears_gap_cause",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery"
+   ],
+   "fixture": "fixtures/probe_rule7_halt_clears_gap_cause.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule3_time_order_disagrees_with_sequence",
+   "kind": "causality",
+   "invariants": [
+    "causal_time_order",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/probe_rule3_time_order_disagrees_with_sequence.json",
+   "expected": {
+    "status": "halted",
+    "state": "HALTED",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_reopen_below_reference_out_of_band",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "unknown_state_abstention",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/probe_rule7_reopen_below_reference_out_of_band.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "auction",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_reopen_outright_band_equal",
+   "kind": "boundary",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/probe_rule7_reopen_outright_band_equal.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 7501250,
+    "reopen_volume": 5,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule7_second_accepted_reopen_overwrites",
+   "kind": "interaction",
+   "invariants": [
+    "reopen_acceptance_band",
+    "es_tick_economics"
+   ],
+   "fixture": "fixtures/probe_rule7_second_accepted_reopen_overwrites.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 7502500,
+    "reopen_volume": 7,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_other_status_clears_halt_flag",
+   "kind": "interaction",
+   "invariants": [
+    "halt_persistence",
+    "sequence_gap_recovery",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_other_status_clears_halt_flag.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 1,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 0
+   }
+  },
+  {
+   "name": "probe_rule5_sync_unknown_clears_gap_for_open",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "unknown_state_abstention"
+   ],
+   "fixture": "fixtures/probe_rule5_sync_unknown_clears_gap_for_open.json",
+   "expected": {
+    "status": "trading",
+    "state": "TRADING",
+    "unknown_cause": "",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  },
+  {
+   "name": "probe_rule7_blocked_open_preserves_gap_flag",
+   "kind": "interaction",
+   "invariants": [
+    "sequence_gap_recovery",
+    "unknown_state_abstention",
+    "halt_persistence"
+   ],
+   "fixture": "fixtures/probe_rule7_blocked_open_preserves_gap_flag.json",
+   "expected": {
+    "status": "unknown",
+    "state": "UNKNOWN",
+    "unknown_cause": "gap",
+    "halt_count": 0,
+    "reopen_cents": 0,
+    "reopen_volume": 0,
+    "max_move_cents": 1250
+   }
+  }
+ ]
 }

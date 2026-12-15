@@ -1,0 +1,79 @@
+[
+  {
+    "defect": "The volatile branch must compute volatile_count, volatile_session_count and volatile_loso_min over volatile observations grouped by distinct session, including multiple observations sharing one session.",
+    "mutant": "m36_volatile_ungrouped_sessions",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "1/92"
+  },
+  {
+    "defect": "An observation element must be rejected unless it has exactly four elements, including rows shorter than four.",
+    "mutant": "m37_accepts_short_observation_row",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "1/92"
+  },
+  {
+    "defect": "All numeric fields (obs_id, session, net_cents, min_events, min_sessions, margin_cents) must reject non-integer JSON numbers such as floats, and every integer field must enforce this independently.",
+    "mutant": "m38_accepts_float_integer_fields",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "6/92"
+  },
+  {
+    "defect": "Invalid-input validation (including margin_cents<0 and unknown reported_scope) must take precedence over the thin sample-floor return and still return status invalid.",
+    "mutant": "m39_thin_before_invalid_margin_scope",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "2/92"
+  },
+  {
+    "defect": "total_sign must be the sign of total_sum_cents for all sums, including opposite-sign calm and volatile sums whose magnitudes do not cancel.",
+    "mutant": "m40_total_sign_opposite_assumed_zero",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "1/92"
+  },
+  {
+    "defect": "LOSO and session counts are per-regime groupings; session IDs may overlap across regimes without combining sums from the other regime.",
+    "mutant": "m41_sessions_not_per_regime",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "1/92"
+  },
+  {
+    "defect": "obs_id must be unique across all observations, including repeated ids within the same regime, not only across calm and volatile.",
+    "mutant": "m42_duplicate_obs_id_only_cross_regime",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "1/92"
+  },
+  {
+    "defect": "Observation regime and reported_scope must exactly equal the lowercase vocabulary strings; case variants and whitespace-padded strings are invalid.",
+    "mutant": "m43_normalizes_vocab_case_whitespace",
+    "signal": "case_mismatch",
+    "before": "0/75",
+    "after": "4/92"
+  },
+  {
+    "defect": "Every observation row must enforce obs_id/session/net_cents integer type and range checks regardless of regime; a volatile row with session 0 or a float net must be invalid.",
+    "mutant": "m44_skips_volatile_row_validation",
+    "signal": "case_mismatch",
+    "before": "0/92",
+    "after": "1/95"
+  },
+  {
+    "defect": "obs_id must be unique across all observations; a repeat of any earlier obs_id, not only the immediately preceding row, is invalid.",
+    "mutant": "m45_duplicate_obs_id_only_adjacent",
+    "signal": "case_mismatch",
+    "before": "0/92",
+    "after": "1/95"
+  },
+  {
+    "defect": "Session sums, session counts and leave-one-session-out minima must group by distinct session id within a regime regardless of contiguity; non-contiguous observations sharing a session id belong to one session.",
+    "mutant": "m46_session_grouping_by_contiguous_run",
+    "signal": "case_mismatch",
+    "before": "0/92",
+    "after": "1/95"
+  }
+]

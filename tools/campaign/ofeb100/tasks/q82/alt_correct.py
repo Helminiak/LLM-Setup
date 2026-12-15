@@ -21,7 +21,7 @@ def audit(packet):
             return dict(bad)
         if rid not in declared or cat not in ("violating", "conforming"):
             return dict(bad)
-        if accepted != 0 and accepted != 1:
+        if type(accepted) is not int or (accepted != 0 and accepted != 1):
             return dict(bad)
         seen_probe_ids.add(pid)
         buckets[rid].append((pid, cat, accepted))

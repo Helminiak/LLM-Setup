@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `CITATIONS.json` aa7019b81912a6f5b4594c0e989c7e99f30d04ba54ad1203c8c0579148c8904e
-- `PROBES.json` dd3cdd4a2fcb89c8fe1d24a024bbcb7dcdc3830942ce84aace5707ce6e1d1271
+- `PROBES.json` 2796864cea367cd014371ea7a9f3f561d9765c04ed020ce57b0441e1583dd1ee
 - `__pycache__/alt_correct.cpython-314.pyc` bdb291905a430d4253ddc9be9014367a499e6a3ede224ecbdc6d381b1374fcae
 - `__pycache__/reference.cpython-314.pyc` cd763f44ce3a5f3a015442b8a56d65d575883bddf287973537d5ed4648aa9123
 - `alt_correct.py` b917dbb81e0fc25266172e21315ebd3e2205c9bd03645808d4fb21e7c8c0f705

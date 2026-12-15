@@ -49,7 +49,7 @@ def process(packet):
         return _zero("invalid")
     fee = packet["fee_per_contract_cents"]
     events = packet["events"]
-    if not _is_int(fee) or fee < 0 or type(events) is not list:
+    if type(packet["leg"]) is not str or not _is_int(fee) or fee < 0 or type(events) is not list:
         return _zero("invalid")
 
     event_ids = set()

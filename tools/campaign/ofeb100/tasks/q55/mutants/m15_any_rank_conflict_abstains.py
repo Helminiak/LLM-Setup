@@ -1,3 +1,6 @@
+# violates: position_reconciliation
+# Abstains when any lower revision contains a same-rank disagreement, instead of evaluating
+# conflict only at the winning revision and authority.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

@@ -9,14 +9,14 @@
 [OWNER] Input is a dict with keys `bursts` and `baselines`. All numbers are integers. Lists may be unordered. IDs and session numbers are positive. Values of `cls` are exactly `"absorbed"` and `"impulse"`; values of `book` are exactly `"outright"` and `"calendar"`; `direction` is -1 or 1. Input records follow these schemas, so malformed records are outside scope.
 
 - `bursts` rows are `[id, session, cls, direction, contracts, book, signal_time, known_time, response_ticks]`. IDs are globally unique. `contracts` is positive. `signal_time` is when the burst was signalled and `known_time` is when its features were available, both integer seconds on one clock. `response_ticks` is the signed mid-price change over the fixed owner horizon after the signal, in the book's own ticks; a positive value is an upward move.
-- `baselines` rows are `[session, direction, baseline_ticks]`, the expected response in the burst's direction, in ticks, for that session and direction. Each `(session, direction)` occurs at most once. Ignore keys that no burst requires.
+- `baselines` rows are `[session, direction, book, baseline_ticks]`, the expected response in the burst's direction, in ticks, for that session, direction and book. Each `(session, direction, book)` occurs at most once. Ignore keys that no burst requires. `baseline_ticks` is an integer count in that book's own tick unit (`outright` 0.25 index points, `calendar` 0.05 index points); a baseline row matches only bursts with the same session, direction and book.
 
 [OWNER] Apply these rules in order. Return exactly `{"status": string, "classes": list}`. On every early return `classes` is the empty list.
 
 1. If any burst has `known_time > signal_time`, return `"lookahead"` before consulting baselines. Equality is legal.
-2. If any burst's `(session, direction)` has no baseline row, return `"missing"`. Never impute or discard an unmatched burst.
+2. If any burst's `(session, direction, book)` has no baseline row, return `"missing"`. Never impute or discard an unmatched burst.
 3. If either named class has fewer than 30 bursts, or covers fewer than 6 distinct sessions, return `"thin"`. A class absent from `bursts` has zero of each. Both classes are tested.
-4. Otherwise for each class, in ascending class-name order (`"absorbed"` then `"impulse"`), and for each burst of that class, with `d = direction`, `e = d * response_ticks - baseline_ticks`, `tick_cents = 1250` for `"outright"` and `250` for `"calendar"`, and `weight = contracts * tick_cents`:
+4. Otherwise for each class, in ascending class-name order (`"absorbed"` then `"impulse"`), and for each burst of that class, with `d = direction`, `baseline_ticks` from the burst's `(session, direction, book)` baseline row, `e = d * response_ticks - baseline_ticks`, `tick_cents = 1250` for `"outright"` and `250` for `"calendar"`, and `weight = contracts * tick_cents`:
    - let `T` be the sum of `weight` over all bursts of the class, `U` the sum over bursts with `e > 0`, and `D` the sum over bursts with `e < 0`;
    - the named discriminating statistic is the **signed continuation share**, `SCS = 100 * (U - D) / T` truncated toward zero, that is `sign(numerator) * (abs(numerator) // denominator)` with `T > 0`;
    - the class verdict is `"cont"` if `SCS >= 30`, `"rev"` if `SCS <= -30`, and `"indistinct"` otherwise.
@@ -27,7 +27,7 @@
 - `class`: the class name string.
 - `n`: number of bursts in the class.
 - `sessions`: number of distinct sessions in the class.
-- `excess_ticks`: sum of `e` over the class's bursts, one term per burst, unweighted by contracts.
+- `excess_ticks`: sum of `e` over the class's bursts, one term per burst, unweighted by contracts. Each term is in its own burst's book tick unit, so a class mixing `outright` and `calendar` bursts sums unnormalised per-burst tick excesses; `excess_ticks` is not a common-unit quantity (use `excess_cents` for the common integer-cent sum).
 - `excess_cents`: sum of `contracts * e * tick_cents` over the class's bursts, integer cents.
 - `up_cents`: `U`. `down_cents`: `D`.
 - `stat`: the `SCS` integer percent in `[-100, 100]`.

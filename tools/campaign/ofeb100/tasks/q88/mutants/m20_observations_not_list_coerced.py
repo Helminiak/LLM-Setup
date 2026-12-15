@@ -28,6 +28,8 @@ def _valid(packet):
         return False
     obs = packet.get("observations")
     if type(obs) is not list:
+        if obs is None:
+            return False
         obs = list(obs.values())
         packet["observations"] = obs
     if not obs:

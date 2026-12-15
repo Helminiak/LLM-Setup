@@ -1,0 +1,65 @@
+[
+  {
+    "defect": "Rule 1 requires every record numeric field to be an integer, rejecting float/bool values, but no case sends a non-integer numeric field so deleting the type check is undetected.",
+    "mutant": "m16",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "2/41"
+  },
+  {
+    "defect": "Rule 1 rejects exec_id<=0, qty<=0 and outright price_tick<=0, but cases hit only the exact zero on those fields, never -1, so checks of ==0 satisfy the suite.",
+    "mutant": "m17",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "3/41"
+  },
+  {
+    "defect": "Rule 2 says duplicate exec_id in ledger is corrupt_ledger whether or not payloads match, but the only valid-leg corrupt case has differing payloads and the identical-duplicate case is preempted by invalid rule-1 input.",
+    "mutant": "m18",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/41"
+  },
+  {
+    "defect": "Rule 4 requires conflict when any of (seq, side, qty, price_tick) differs, but every conflict fixture also differs in seq/qty/price, so a side-only difference (buy vs sell) is never detected as conflict.",
+    "mutant": "m19",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "2/41"
+  },
+  {
+    "defect": "Rule 5 charges fee once per unique execution (never for repeated incoming copy), but the only fixture with a repeated retained incoming record has fee_per_contract_cents=0, hiding double charging.",
+    "mutant": "m20",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/41"
+  },
+  {
+    "defect": "Rule 1 requires every record numeric field to be an integer on both ledger and incoming, but only incoming type errors exist, so a candidate skipping integer/bool checks on ledger records is undetected.",
+    "mutant": "m21",
+    "signal": "case_mismatch",
+    "before": "0/41",
+    "after": "2/45"
+  },
+  {
+    "defect": "Rule 1 requires exec_id and seq to be integers, but no fixture supplies a non-integer or bool exec_id/seq, so a candidate that type-checks only qty and price_tick is undetected.",
+    "mutant": "m22",
+    "signal": "case_mismatch",
+    "before": "0/41",
+    "after": "2/45"
+  },
+  {
+    "defect": "Rule 4 requires conflict when an incoming record differs from its ledger record in any of (seq, side, qty, price_tick), but no ledger conflict fixture differs in seq alone, so a ledger comparison that omits seq is undetected.",
+    "mutant": "m23",
+    "signal": "case_mismatch",
+    "before": "0/41",
+    "after": "2/45"
+  },
+  {
+    "defect": "The contract requires fee_per_contract_cents to be a non-negative integer and all cents fields to be exact integers on ok, but no case sends a non-integer fee and reference.py accepts it, returning float cents.",
+    "mutant": "m24",
+    "signal": "case_mismatch",
+    "before": "0/41",
+    "after": "2/45"
+  }
+]

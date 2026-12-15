@@ -91,7 +91,7 @@ def process(packet):
         return _rejected("invalid")
     fee = packet["fee_per_contract_cents"]
     events = packet["events"]
-    if not _int_at_least(fee, 0) or not isinstance(events, list):
+    if not isinstance(packet["leg"], str) or not _int_at_least(fee, 0) or not isinstance(events, list):
         return _rejected("invalid")
 
     used_events = set()

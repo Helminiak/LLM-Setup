@@ -501,6 +501,311 @@
     "signed_bias_num": -3,
     "signed_bias_den": 3
    }
+  },
+  {
+   "name": "negative_invalid_est_id_zero",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_est_id_zero.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_obs_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_obs_id.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "negative_invalid_min_n_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/negative_invalid_min_n_negative.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_min_n_zero_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/boundary_invalid_min_n_zero_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_unknown_leg_over_unknown_bias",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_unknown_leg_over_unknown_bias.json",
+   "expected": {
+    "status": "unknown_leg",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_over_unknown_bias",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/boundary_insufficient_over_unknown_bias.json",
+   "expected": {
+    "status": "unknown_bias",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor"
+   ],
+   "fixture": "fixtures/boundary_insufficient_over_unknown_leg.json",
+   "expected": {
+    "status": "unknown_leg",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   }
+  },
+  {
+   "name": "boundary_midrange_ceil_odd_sum_upward_chosen",
+   "kind": "boundary",
+   "invariants": [
+    "estimator_selection",
+    "bias_direction_match",
+    "integer_ratio_exact",
+    "tick_economics"
+   ],
+   "fixture": "fixtures/boundary_midrange_ceil_odd_sum_upward_chosen.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "midrange_ceil",
+    "estimate_ticks": 2,
+    "estimate_cents": 2500,
+    "direction": "upward",
+    "observation_count": 2,
+    "observation_sum_ticks": 3,
+    "signed_bias_num": 1,
+    "signed_bias_den": 2
+   }
+  },
+  {
+   "name": "boundary_midrange_floor_odd_sum_downward_chosen",
+   "kind": "boundary",
+   "invariants": [
+    "estimator_selection",
+    "bias_direction_match",
+    "integer_ratio_exact",
+    "tick_economics"
+   ],
+   "fixture": "fixtures/boundary_midrange_floor_odd_sum_downward_chosen.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "midrange_floor",
+    "estimate_ticks": 3,
+    "estimate_cents": 3750,
+    "direction": "downward",
+    "observation_count": 2,
+    "observation_sum_ticks": 7,
+    "signed_bias_num": -1,
+    "signed_bias_den": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_mean_floor_negative_sum_truncation_downward",
+   "kind": "boundary",
+   "invariants": [
+    "integer_ratio_exact",
+    "bias_direction_match",
+    "tick_economics"
+   ],
+   "fixture": "fixtures/boundary_mean_floor_negative_sum_truncation_downward.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "mean_floor",
+    "estimate_ticks": -3,
+    "estimate_cents": -3750,
+    "direction": "downward",
+    "observation_count": 2,
+    "observation_sum_ticks": -5,
+    "signed_bias_num": -1,
+    "signed_bias_den": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_empty_observations_insufficient_sample",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_empty_observations_insufficient_sample.json",
+   "expected": {
+    "status": "insufficient_sample",
+    "admissible_ids": [],
+    "chosen_id": 0,
+    "chosen_rule": "",
+    "estimate_ticks": 0,
+    "estimate_cents": 0,
+    "direction": "",
+    "observation_count": 0,
+    "observation_sum_ticks": 0,
+    "signed_bias_num": 0,
+    "signed_bias_den": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_negative_estimate_signed_min_chosen",
+   "kind": "boundary",
+   "invariants": [
+    "tick_economics",
+    "bias_direction_match",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/boundary_negative_estimate_signed_min_chosen.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "min",
+    "estimate_ticks": -4,
+    "estimate_cents": -5000,
+    "direction": "downward",
+    "observation_count": 2,
+    "observation_sum_ticks": 6,
+    "signed_bias_num": -14,
+    "signed_bias_den": 2
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_float_division_precision_direction",
+   "kind": "boundary",
+   "invariants": [
+    "integer_ratio_exact",
+    "bias_direction_match",
+    "estimator_selection"
+   ],
+   "fixture": "fixtures/boundary_float_division_precision_direction.json",
+   "expected": {
+    "status": "ok",
+    "admissible_ids": [
+     1
+    ],
+    "chosen_id": 1,
+    "chosen_rule": "max",
+    "estimate_ticks": 1000000000000000000,
+    "estimate_cents": 1250000000000000000000,
+    "direction": "upward",
+    "observation_count": 2,
+    "observation_sum_ticks": 1999999999999999999,
+    "signed_bias_num": 1,
+    "signed_bias_den": 2
+   },
+   "boundary": true
   }
  ]
 }

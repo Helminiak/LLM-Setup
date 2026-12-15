@@ -439,6 +439,118 @@
           }
         ]
       }
+    },
+    {
+      "name": "varying_baseline_by_session",
+      "kind": "positive",
+      "invariants": [
+        "matched_baseline"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/varying_baseline_by_session.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 64,
+            "excess_cents": 160000,
+            "up_cents": 80000,
+            "down_cents": 0,
+            "stat": 100,
+            "verdict": "cont"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": 64,
+            "excess_cents": 240000,
+            "up_cents": 120000,
+            "down_cents": 0,
+            "stat": 100,
+            "verdict": "cont"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baseline_flips_excess_sign",
+      "kind": "boundary",
+      "invariants": [
+        "matched_baseline",
+        "signed_excess"
+      ],
+      "boundary": true,
+      "fixture": "fixtures/baseline_flips_excess_sign.json",
+      "expected": {
+        "status": "indistinct",
+        "classes": [
+          {
+            "class": "absorbed",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -32,
+            "excess_cents": -80000,
+            "up_cents": 0,
+            "down_cents": 80000,
+            "stat": -100,
+            "verdict": "rev"
+          },
+          {
+            "class": "impulse",
+            "n": 32,
+            "sessions": 6,
+            "excess_ticks": -32,
+            "excess_cents": -120000,
+            "up_cents": 0,
+            "down_cents": 120000,
+            "stat": -100,
+            "verdict": "rev"
+          }
+        ]
+      }
+    },
+    {
+      "name": "impulse_only_thin",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/impulse_only_thin.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "impulse_class_absent",
+      "kind": "negative",
+      "invariants": [
+        "class_minimum"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/impulse_class_absent.json",
+      "expected": {
+        "status": "thin",
+        "classes": []
+      }
+    },
+    {
+      "name": "calendar_burst_requires_calendar_baseline",
+      "kind": "negative",
+      "invariants": [
+        "matched_baseline"
+      ],
+      "boundary": false,
+      "fixture": "fixtures/calendar_burst_requires_calendar_baseline.json",
+      "expected": {
+        "status": "missing",
+        "classes": []
+      }
     }
   ]
 }

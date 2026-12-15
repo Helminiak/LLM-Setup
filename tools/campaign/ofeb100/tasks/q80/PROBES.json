@@ -1,0 +1,51 @@
+[
+ {
+  "defect": "Economics fields for a gate-failing result must use the leg's own tick value (250 for calendar_spread), but the suite only exercises calendar_spread in the single positive actionable case.",
+  "mutant": "m9_calendar_spread_not_actionable_economics",
+  "signal": "case_mismatch",
+  "before": "0/45",
+  "after": "1/47"
+ },
+ {
+  "defect": "Status precedence places 'invalid' before 'unknown_leg' for every invalid predicate, but only contracts=0 is ever combined with an unknown leg, so invalid checks placed after the leg check are unobservable.",
+  "mutant": "m10_invalid_after_leg_check",
+  "signal": "case_mismatch",
+  "before": "0/45",
+  "after": "1/47"
+ },
+ {
+  "defect": "contracts is any positive integer, so contracts=1 must be valid and produce position_edge_cents equal to net_edge_cents_per_trade, but no case uses contracts=1.",
+  "mutant": "m11_contracts_one_invalid",
+  "signal": "case_mismatch",
+  "before": "0/47",
+  "after": "1/52"
+ },
+ {
+  "defect": "not_significant_after_multiplicity fails when p_value_ppm * n_variants_tested > alpha_ppm, including exactly one unit above alpha, yet all failing cases overshoot by at least 5.",
+  "mutant": "m12_multiplicity_slack_five",
+  "signal": "case_mismatch",
+  "before": "0/47",
+  "after": "1/52"
+ },
+ {
+  "defect": "For leg calendar_spread tick_cents must be 250 and a negative net_edge_ticks must produce net_edge_cents_per_trade = net_edge_ticks * 250, but no calendar_spread case has a negative net edge.",
+  "mutant": "m13_calendar_spread_negative_tick",
+  "signal": "case_mismatch",
+  "before": "0/47",
+  "after": "1/52"
+ },
+ {
+  "defect": "Status precedence invalid before unknown_leg applies to every invalid predicate, but only contracts<=0 and alpha<1 are combined with an unknown leg.",
+  "mutant": "m14_invalid_cost_after_unknown_leg",
+  "signal": "case_mismatch",
+  "before": "0/47",
+  "after": "1/52"
+ },
+ {
+  "defect": "Status precedence invalid before the gate outcome requires invalid to win even when gates fail, but several invalid predicates (cost<0, evidence_cutoff<0, effective_n>n_trades, variants<1, p<0, alpha>1e6) are only tested on fixtures whose gates all pass.",
+  "mutant": "m15_invalid_variants_after_gates",
+  "signal": "case_mismatch",
+  "before": "0/47",
+  "after": "1/52"
+ }
+]

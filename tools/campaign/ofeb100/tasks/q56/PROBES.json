@@ -1,0 +1,130 @@
+[
+ {
+  "defect": "Spec rule 1 requires status invalid for skew_limit < 0, empty sessions, start >= end and a repeated session ID, but no case exercises those four conditions.",
+  "mutant": "m13_accepts_negative_skew_limit",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/42",
+  "why": "m13 drops the skew_limit < 0 guard from rule 1; it passed the 16 original cases (0/32 assertions) and fails invalid_negative_skew_limit on both repeats (2/42)."
+ },
+ {
+  "defect": "Spec rule 1 requires status invalid for skew_limit < 0, empty sessions, start >= end and a repeated session ID, but no case exercises those four conditions.",
+  "mutant": "m14_accepts_empty_sessions",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/42",
+  "why": "m14 drops the empty-sessions guard from rule 1 and tolerates an empty ordered table; it passed the 16 original cases (0/32 assertions) and fails invalid_empty_sessions on both repeats (2/42)."
+ },
+ {
+  "defect": "Spec rule 1 requires status invalid for skew_limit < 0, empty sessions, start >= end and a repeated session ID, but no case exercises those four conditions.",
+  "mutant": "m15_accepts_bad_session_window",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/42",
+  "why": "m15 drops the start >= end window guard from rule 1; it passed the 16 original cases (0/32 assertions) and fails invalid_session_window_empty (start == end) on both repeats (2/42)."
+ },
+ {
+  "defect": "Spec rule 1 requires status invalid for skew_limit < 0, empty sessions, start >= end and a repeated session ID, but no case exercises those four conditions.",
+  "mutant": "m16_accepts_repeated_session_id",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/42",
+  "why": "m16 drops the repeated-session-ID check from rule 1; it passed the 16 original cases (0/32 assertions) and fails invalid_repeated_session_id on both repeats (2/42)."
+ },
+ {
+  "defect": "Spec rule 6 requires unmapped ordered ascending by report ID, but no fixture presents unmapped report IDs out of order, so an implementation that sorts used and reassigned but never sorts unmapped passes every case.",
+  "mutant": "m17_unmapped_unsorted",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/42",
+  "why": "m17 removes only unmapped.sort; it passed the 16 original cases where unmapped IDs were already ascending (0/32 assertions) and fails boundary_unmapped_order_shuffled on both repeats (2/42)."
+ },
+ {
+  "defect": "Rule 3 requires skew_exceeded whenever abs(offset) > skew_limit, but no case exercises a negative offset whose magnitude exceeds the limit.",
+  "mutant": "m18_skew_ignores_negative_offset",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/44",
+  "why": "m18 tests offset > limit instead of abs(offset) > limit; it passed the 21 existing cases (0/42 assertions) and fails negative_skew_exceeded_negative_offset (offset -9, limit 8) on both repeats (2/44)."
+ },
+ {
+  "defect": "Rule 1 requires invalid when any session window has start >= end, but the suite only tests equality start == end and never start > end.",
+  "mutant": "m19_accepts_reversed_window",
+  "signal": "case_mismatch",
+  "before": "0/44",
+  "after": "2/46",
+  "why": "m19 rejects only start == end instead of start >= end; it passed all 22 cases existing when added (0/44 assertions) and fails invalid_session_window_reversed (start 200, end 100) on both repeats (2/46)."
+ },
+ {
+  "defect": "Rule 1 requires invalid on a repeated session ID anywhere, but the only fixture places the duplicate IDs in adjacent sorted positions so an adjacency-only check is indistinguishable.",
+  "mutant": "m20_duplicate_session_id_adjacent_only",
+  "signal": "case_mismatch",
+  "before": "0/46",
+  "after": "2/48",
+  "why": "m20 compares a session ID only with the previous sorted row; it passed all 23 cases existing when added (0/46 assertions) and fails invalid_repeated_session_id_nonadjacent (IDs 1,2,1) on both repeats (2/48)."
+ },
+ {
+  "defect": "Rule 6 requires reassigned ascending by report ID; no case has two reassigned reports whose ID order differs from their exchange-time order, so time-sorted reassigned passes.",
+  "mutant": "m21_reassigned_sorted_by_time",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/62",
+  "why": "m21 sorts reassigned by corrected exchange time instead of report ID; it passed all 24 pre-existing cases (0/48 assertions) and fails boundary_reassigned_order_time_reversed on both repeats (2/62)."
+ },
+ {
+  "defect": "Rule 5 unmapped reason must use the earliest start and latest end of the sorted session table; no fixture combines unordered sessions with an unmapped report, so raw sessions[0]/sessions[-1] endpoints pass.",
+  "mutant": "m22_unmapped_raw_session_endpoints",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "2/62",
+  "why": "m22 classifies unmapped reasons with raw sessions[0][1] and sessions[-1][2] instead of the sorted table endpoints; it passed all 24 pre-existing cases (0/48 assertions) and fails boundary_unmapped_unordered_sessions_gap on both repeats (2/62)."
+ },
+ {
+  "defect": "Validation precedence requires invalid before unknown_leg before skew_exceeded for every rule-1 invalid condition; interaction_invalid_over_leg_and_skew only pairs unknown_leg/skew with the overlap condition, so other invalid conditions can be checked after the leg.",
+  "mutant": "m23_invalid_conditions_after_leg",
+  "signal": "case_mismatch",
+  "before": "0/48",
+  "after": "10/62",
+  "why": "m23 checks only session overlap before the leg and moves the remaining rule-1 guards (negative skew_limit, empty sessions, start>=end, repeated ID) after it; it passed all 24 pre-existing cases (0/48 assertions) and fails the five interaction_unknown_leg_over_* cases on both repeats (10/62)."
+ },
+ {
+  "defect": "Rule 5 classifies an unmapped report's reason from corrected exchange time tc, but no feed fixture has corrected tc on one side of before_open/after_close while raw t falls in a different reason region, so classifying by raw t passes.",
+  "mutant": "m24_unmapped_reason_by_raw_t",
+  "signal": "case_mismatch",
+  "before": "0/62",
+  "after": "2/74",
+  "why": "m24 compares raw t against the sorted session endpoints when choosing an unmapped reason; it passed all 31 pre-existing cases (0/62 assertions) and fails boundary_unmapped_reason_uses_tc (tc 70 is before_open but raw t 120 is in the gap region) on both repeats (2/74)."
+ },
+ {
+  "defect": "Rules 1, 5 and 6 require numeric ascending order over session starts and report IDs, but every fixture uses equal-digit-width integers within each compared list, so string-key sorting passes.",
+  "mutant": "m25_string_key_sorting",
+  "signal": "case_mismatch",
+  "before": "0/62",
+  "after": "4/74",
+  "why": "m25 sorts session starts and used/reassigned/unmapped report IDs by str; it passed all 31 pre-existing cases (0/62 assertions) and fails boundary_numeric_order_mixed_width_sessions (starts 50 and 100) and boundary_numeric_order_mixed_width_ids (IDs 9/10, 8/100, 7/60) on both repeats (4/74)."
+ },
+ {
+  "defect": "Rule 5 requires any matched report whose session ID differs from vendor_session to be reassigned, but no mapped report carries a vendor_session absent from the session table, so treating unknown labels as used passes.",
+  "mutant": "m26_unknown_vendor_label_used",
+  "signal": "case_mismatch",
+  "before": "0/62",
+  "after": "2/74",
+  "why": "m26 appends a matched report to used when its vendor_session is absent from the session table; it passed all 31 pre-existing cases (0/62 assertions) and fails boundary_unknown_vendor_label_reassigned (vendor_session 99 with only session 1) on both repeats (2/74)."
+ },
+ {
+  "defect": "Rule 1 requires status invalid when any session window has start >= end, but every bad-window fixture uses a single-window session table, so validating start>=end only on the first ordered window passes.",
+  "mutant": "m27_bad_window_only_first",
+  "signal": "case_mismatch",
+  "before": "0/62",
+  "after": "2/74",
+  "why": "m27 checks start >= end only on the first ordered window; it passed all 31 pre-existing cases (0/62 assertions) and fails invalid_later_session_window_bad (second window 400..300) on both repeats (2/74)."
+ },
+ {
+  "defect": "Rule 1 requires status invalid for an overlap between any two windows after sorting by start, but overlap is exercised only in one two-window fixture, so checking only the first adjacent pair passes.",
+  "mutant": "m28_overlap_first_pair_only",
+  "signal": "case_mismatch",
+  "before": "0/62",
+  "after": "2/74",
+  "why": "m28 compares only ordered[1].start with ordered[0].end; it passed all 31 pre-existing cases (0/62 assertions) and fails invalid_overlap_not_first_pair (windows 2 and 3 overlap while windows 1 and 2 do not) on both repeats (2/74)."
+ }
+]

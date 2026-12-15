@@ -1,3 +1,6 @@
+# violates: failsafe_on_stale_or_unknown
+# Exact-duplicate signature omits recv_time_ns, so distinct same-rank records that differ only
+# in arrival time are collapsed into one instead of raising the required conflict abstention.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

@@ -1,0 +1,72 @@
+[
+ {
+  "defect": "Rule 1: every invalid predicate except duplicate variant_id can be deleted without any case failing, so most of the invalid contract is unenforced.",
+  "mutant": "m12_invalid_predicates_deleted",
+  "signal": "case_mismatch",
+  "before": "0/14",
+  "after": "12/31"
+ },
+ {
+  "defect": "Rule 1 precedence: invalid-before-unknown_leg is only co-tested with duplicate variant_id, so a candidate that puts duplicate-id checking first, then unknown_leg, then the other invalid checks passes.",
+  "mutant": "m13_unknown_before_other_invalid",
+  "signal": "case_mismatch",
+  "before": "0/14",
+  "after": "2/31"
+ },
+ {
+  "defect": "Rule 5: rejected_cents may be negative, but every fixture has non-negative expected rejected_cents; clamping the sum to zero passes the suite.",
+  "mutant": "m14_clamps_negative_rejected_cents",
+  "signal": "case_mismatch",
+  "before": "0/14",
+  "after": "1/31"
+ },
+ {
+  "defect": "Rule 6: thin list must be ascending by variant ID, but the only fixture with two thin variants lists them in ascending input order; omitting thin.sort() passes.",
+  "mutant": "m15_thin_not_sorted",
+  "signal": "case_mismatch",
+  "before": "0/14",
+  "after": "1/31"
+ },
+ {
+  "defect": "Valid lower boundaries q_num=0, min_events=0 and p_num=0 are permitted by the spec but no fixture reaches zero; rejecting them with <= instead of < passes.",
+  "mutant": "m16_rejects_zero_lower_bounds",
+  "signal": "case_mismatch",
+  "before": "0/14",
+  "after": "3/31"
+ },
+ {
+  "defect": "Rule 1 requires validation of every declared variant before the thin split (spec.md:19,21), but no fixture has a thin variant with an invalid p-value, so validating p-values only on tested variants is uncaught.",
+  "mutant": "m17_validate_p_only_tested",
+  "signal": "case_mismatch",
+  "before": "0/31",
+  "after": "1/37"
+ },
+ {
+  "defect": "Rule 2 returns unknown_leg for any variant with an unknown leg and rule 3 only classifies thin after validation (spec.md:20,21), but no fixture has a thin variant with an unknown leg, so checking leg only on tested variants is uncaught.",
+  "mutant": "m18_leg_checked_only_tested",
+  "signal": "case_mismatch",
+  "before": "0/31",
+  "after": "1/37"
+ },
+ {
+  "defect": "Rule 1 invalidates events<=0 and variant_id<=0 (spec.md:19), but the suite only supplies the zero value, so candidates using ==0 instead of <=0 pass and mishandle negative values.",
+  "mutant": "m19_rejects_only_zero_bounds",
+  "signal": "case_mismatch",
+  "before": "0/31",
+  "after": "2/37"
+ },
+ {
+  "defect": "Rules 3 and 6 require a valid family with no tested variants to return status 'none', family_size=len(family), all IDs in thin, and empty rejected/retained (spec.md:21,26), but every fixture has at least one tested variant.",
+  "mutant": "m20_all_thin_early_zero_family_size",
+  "signal": "case_mismatch",
+  "before": "0/31",
+  "after": "1/37"
+ },
+ {
+  "defect": "Rule 4's inclusive BH equality must reject when q_num=0 and p_num=0 because 0*m*q_den<=r*0*p_den holds (spec.md:23), but the only q_num=0 fixture uses p_num=1 so this equality is never reached.",
+  "mutant": "m21_zero_equality_not_inclusive",
+  "signal": "case_mismatch",
+  "before": "0/31",
+  "after": "1/37"
+ }
+]

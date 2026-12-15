@@ -952,6 +952,500 @@
     "tick_value_cents": 0
    },
    "boundary": true
+  },
+  {
+   "name": "invalid_spread_qty_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_qty_zero.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_limit_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_limit_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_decision_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_decision_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_level_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_level_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_level_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_level_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "boundary_spread_zero_limit_price",
+   "kind": "boundary",
+   "invariants": [
+    "instrument_economics",
+    "limit_eligibility_and_direction",
+    "signed_slippage_and_zero"
+   ],
+   "fixture": "fixtures/boundary_spread_zero_limit_price.json",
+   "expected": {
+    "status": "filled",
+    "reason": "filled",
+    "filled_qty": 1,
+    "unfilled_qty": 0,
+    "fill_ticks_total": -1,
+    "notional_cents": -250,
+    "levels_used": 1,
+    "slippage_cents": 0,
+    "tick_value_cents": 250
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_spread_zero_decision_price",
+   "kind": "boundary",
+   "invariants": [
+    "instrument_economics",
+    "limit_eligibility_and_direction",
+    "signed_slippage_and_zero"
+   ],
+   "fixture": "fixtures/boundary_spread_zero_decision_price.json",
+   "expected": {
+    "status": "filled",
+    "reason": "filled",
+    "filled_qty": 1,
+    "unfilled_qty": 0,
+    "fill_ticks_total": -1,
+    "notional_cents": -250,
+    "levels_used": 1,
+    "slippage_cents": -250,
+    "tick_value_cents": 250
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_spread_zero_level_price",
+   "kind": "boundary",
+   "invariants": [
+    "instrument_economics",
+    "limit_eligibility_and_direction",
+    "signed_slippage_and_zero"
+   ],
+   "fixture": "fixtures/boundary_spread_zero_level_price.json",
+   "expected": {
+    "status": "filled",
+    "reason": "filled",
+    "filled_qty": 1,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 1,
+    "slippage_cents": -250,
+    "tick_value_cents": 250
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_buy_spread_tick_value",
+   "kind": "positive",
+   "invariants": [
+    "instrument_economics",
+    "exact_book_walk",
+    "limit_eligibility_and_direction",
+    "signed_slippage_and_zero"
+   ],
+   "fixture": "fixtures/positive_buy_spread_tick_value.json",
+   "expected": {
+    "status": "filled",
+    "reason": "filled",
+    "filled_qty": 2,
+    "unfilled_qty": 0,
+    "fill_ticks_total": -10,
+    "notional_cents": -2500,
+    "levels_used": 1,
+    "slippage_cents": 1500,
+    "tick_value_cents": 250
+   }
+  },
+  {
+   "name": "boundary_sell_limit_equal_best_bid_marketable",
+   "kind": "boundary",
+   "invariants": [
+    "limit_eligibility_and_direction",
+    "exact_book_walk",
+    "instrument_economics",
+    "signed_slippage_and_zero"
+   ],
+   "fixture": "fixtures/boundary_sell_limit_equal_best_bid_marketable.json",
+   "expected": {
+    "status": "filled",
+    "reason": "filled",
+    "filled_qty": 2,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 10000,
+    "notional_cents": 12500000,
+    "levels_used": 1,
+    "slippage_cents": 0,
+    "tick_value_cents": 1250
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_spread_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_limit_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_limit_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_decision_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_decision_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_level_price_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_level_price_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_level_qty_bool",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_level_qty_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_duplicate_bid_price",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_duplicate_bid_price.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_duplicate_ask_price",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_duplicate_ask_price.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_crossed_book",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_crossed_book.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_locked_book",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_locked_book.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_level_price_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_level_price_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_level_qty_nonint",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_level_qty_nonint.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "invalid_spread_level_wrong_length",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_spread_level_wrong_length.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
+  },
+  {
+   "name": "negative_spread_unfilled_sell",
+   "kind": "negative",
+   "invariants": [
+    "limit_eligibility_and_direction",
+    "instrument_economics"
+   ],
+   "fixture": "fixtures/negative_spread_unfilled_sell.json",
+   "expected": {
+    "status": "unfilled",
+    "reason": "limit_not_marketable",
+    "filled_qty": 0,
+    "unfilled_qty": 3,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 250
+   }
+  },
+  {
+   "name": "negative_spread_depth_exhausted_buy",
+   "kind": "negative",
+   "invariants": [
+    "exact_book_walk",
+    "depth_exhaustion_reported",
+    "instrument_economics"
+   ],
+   "fixture": "fixtures/negative_spread_depth_exhausted_buy.json",
+   "expected": {
+    "status": "depth_exhausted",
+    "reason": "depth_exhausted",
+    "filled_qty": 2,
+    "unfilled_qty": 3,
+    "fill_ticks_total": -10,
+    "notional_cents": -2500,
+    "levels_used": 1,
+    "slippage_cents": -500,
+    "tick_value_cents": 250
+   }
+  },
+  {
+   "name": "invalid_qty_missing",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_qty_missing.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "filled_qty": 0,
+    "unfilled_qty": 0,
+    "fill_ticks_total": 0,
+    "notional_cents": 0,
+    "levels_used": 0,
+    "slippage_cents": 0,
+    "tick_value_cents": 0
+   }
   }
  ]
 }

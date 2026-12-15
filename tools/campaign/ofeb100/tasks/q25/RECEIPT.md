@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `CITATIONS.json` 1b5231b1db809eba89cd888a898af1c6ba1a057dfb817dfc34ac7fd9581e5799
-- `PROBES.json` 02f4ea220cd6d3feaaf6602bef1bac7daa0cc9f3abc1cd2e005a643605702932
+- `PROBES.json` b6accf9716d9348caa154524b3f65b5ce4b6d4c343a3f66ec734e97799c44bef
 - `__pycache__/alt_correct.cpython-314.pyc` baef48832e35b5946569b046b2639c8f9fe9083bede983556cc51bd0e18ded9f
 - `__pycache__/reference.cpython-314.pyc` ec2d119ff42101dfb3a9d03eb8e1523fa6885be0773f3d50388588be36795bb0
 - `alt_correct.py` f8b0743a0e4a0a2a3db718961bf414de4659946d5be81071645c96cbd87dc478
@@ -46,7 +46,13 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m12_reverses_rules3_to_6.py` f84ff8e75145c5d37865d1bd0a8f4ee0f523cce3a3a0920478552aebdb022d3e
 - `mutants/m14_loso_eq_zero_only.py` 5830c8abe59c3f00d93057f816321f98aa321ff9968dd0e7b9fe7366ef100863
 - `mutants/m15_variants_gt_two_only.py` 460fe5583c762234049fc60d23908e71e50bdbe0204bc1a83e459a8a12e683c7
+- `mutants/m16_swaps_rule3_and_rule4.py` ff1f0eda88bdc602a88ef369a54b86316ff837f85ca5314237e72827a2aad91e
+- `mutants/m17_swaps_rule3_and_rule5.py` c35d9f8de8e7b6b3f0fe3f5f5bb0b2d1aa0ae50ff1dd49e06afe79a16090a18a
+- `mutants/m18_swaps_rule3_and_rule6.py` 0ed586181acc7a3412e5fb4e929e38112372b155e58ec756c563beb12adcb653
+- `mutants/m19_swaps_rule4_and_rule5.py` bf3e197bd95423e3b1f167d5b2f484823817efe79c380824e04bb9bdd2b87d95
 - `mutants/m2.py` 08c533e98b391ecbe126eed6a2e471310093b7c487e64d897ae951aea5a477a8
+- `mutants/m20_swaps_rule4_and_rule6.py` d0185a0aee011127d70f5f140372801e5fae92284f9278a68ccfa67cacb26d17
+- `mutants/m21_swaps_rule5_and_rule6.py` 66a0cc88f4d9e6b3e709d955bc5aa7e64d2924c457363ee00c575d7bb60ee39f
 - `mutants/m3.py` 074278abf6c5a120b1e97cac6d233cff4a206ff2a6db73af2de4c856b7936d23
 - `mutants/m4_ignores_definitions_frozen.py` 453f048d46ad485b1dfc9143756ce677779cd881e2cba865f08e38d411a6168d
 - `mutants/m5_ignores_loso_zero.py` 986c18624f212d52da73dd1d0ce8eae8bdf3a0d55630ba6b1c4b5532f4e1dde8

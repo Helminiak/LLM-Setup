@@ -1,0 +1,65 @@
+[
+  {
+    "defect": "calendar_spread gross_cents = qty * outright index move * 5000: a calendar position earns the change in the spread price, not the index move, and whole-point moves cannot express 0.05-point spread moves",
+    "mutant": "m6_calendar_gross_uses_index_move",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "2/46"
+  },
+  {
+    "defect": "age_one_over_max has age 1011 (7000-5989) against max_age 10, not 11",
+    "mutant": "m7_stale_threshold_plus_1000",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "4/46"
+  },
+  {
+    "defect": "a max_age+1000 off-by-threshold implementation passes all 14 cases",
+    "mutant": "m7_stale_threshold_plus_1000",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "4/46"
+  },
+  {
+    "defect": "no fixture has an unordered quotes list",
+    "mutant": "m8_last_listed_causal",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "2/46"
+  },
+  {
+    "defect": "taking the last listed causal quote instead of the largest ts passes all cases",
+    "mutant": "m8_last_listed_causal",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "2/46"
+  },
+  {
+    "defect": "no negative forward_move_points and no favourable sell",
+    "mutant": "m11_clamps_negative_forward",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "4/46"
+  },
+  {
+    "defect": "abs() sign errors on either side pass all cases",
+    "mutant": "m9_abs_sell_move",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "2/46"
+  },
+  {
+    "defect": "abs() sign errors on either side pass all cases",
+    "mutant": "m10_abs_buy_move",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "2/46"
+  },
+  {
+    "defect": "rule 1 invalid branches for side, qty, max_age and baseline are untested; removing them passes all cases",
+    "mutant": "m12_omits_rule1_checks",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "8/46"
+  }
+]

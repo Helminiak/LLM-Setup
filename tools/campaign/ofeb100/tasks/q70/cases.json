@@ -1,875 +1,1126 @@
 {
-  "cases": [
-    {
-      "name": "positive_outright_known_revision_ok",
-      "kind": "positive",
-      "invariants": [
-        "revision_causality",
-        "integer_cents_economics"
-      ],
-      "fixture": "fixtures/positive_outright_known_revision_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            102,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 102,
-        "claimed_total_ticks": 102,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 127500,
-        "claimed_total_cents": 127500
-      }
-    },
-    {
-      "name": "positive_spread_no_revision_ok",
-      "kind": "positive",
-      "invariants": [
-        "integer_cents_economics",
-        "revision_causality"
-      ],
-      "fixture": "fixtures/positive_spread_no_revision_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            9,
-            "ok"
-          ],
-          [
-            2,
-            7,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 16,
-        "claimed_total_ticks": 16,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 4000,
-        "claimed_total_cents": 4000
-      }
-    },
-    {
-      "name": "boundary_revision_at_decision_time_ok",
-      "kind": "boundary",
-      "invariants": [
-        "revision_causality",
-        "lookahead_rejection"
-      ],
-      "fixture": "fixtures/boundary_revision_at_decision_time_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            53,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 53,
-        "claimed_total_ticks": 53,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 66250,
-        "claimed_total_cents": 66250
-      }
-    },
-    {
-      "name": "boundary_revision_one_after_lookahead",
-      "kind": "boundary",
-      "invariants": [
-        "lookahead_rejection",
-        "revision_causality"
-      ],
-      "fixture": "fixtures/boundary_revision_one_after_lookahead.json",
-      "expected": {
-        "status": "lookahead",
-        "assigned": [
-          [
-            1,
-            50,
-            "ok"
-          ],
-          [
-            2,
-            50,
-            "lookahead"
-          ]
-        ],
-        "pit_total_ticks": 100,
-        "claimed_total_ticks": 103,
-        "lookahead_count": 1,
-        "discrepancy_ticks": 3,
-        "discrepancy_cents": 3750,
-        "pit_total_cents": 125000,
-        "claimed_total_cents": 128750
-      }
-    },
-    {
-      "name": "negative_lookahead_future_revision",
-      "kind": "negative",
-      "invariants": [
-        "lookahead_rejection",
-        "revision_causality"
-      ],
-      "fixture": "fixtures/negative_lookahead_future_revision.json",
-      "expected": {
-        "status": "lookahead",
-        "assigned": [
-          [
-            3,
-            10,
-            "lookahead"
-          ]
-        ],
-        "pit_total_ticks": 10,
-        "claimed_total_ticks": 11,
-        "lookahead_count": 1,
-        "discrepancy_ticks": 1,
-        "discrepancy_cents": 250,
-        "pit_total_cents": 2500,
-        "claimed_total_cents": 2750
-      }
-    },
-    {
-      "name": "negative_lookahead_future_record",
-      "kind": "negative",
-      "invariants": [
-        "lookahead_rejection"
-      ],
-      "fixture": "fixtures/negative_lookahead_future_record.json",
-      "expected": {
-        "status": "lookahead",
-        "assigned": [
-          [
-            1,
-            0,
-            "lookahead"
-          ]
-        ],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 40,
-        "lookahead_count": 1,
-        "discrepancy_ticks": 40,
-        "discrepancy_cents": 50000,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 50000
-      }
-    },
-    {
-      "name": "boundary_stale_superseded_revision",
-      "kind": "boundary",
-      "invariants": [
-        "revision_precedence"
-      ],
-      "fixture": "fixtures/boundary_stale_superseded_revision.json",
-      "expected": {
-        "status": "value_mismatch",
-        "assigned": [
-          [
-            1,
-            8,
-            "stale"
-          ]
-        ],
-        "pit_total_ticks": 8,
-        "claimed_total_ticks": 6,
-        "lookahead_count": 0,
-        "discrepancy_ticks": -2,
-        "discrepancy_cents": -2500,
-        "pit_total_cents": 10000,
-        "claimed_total_cents": 7500
-      }
-    },
-    {
-      "name": "boundary_latest_known_revision_precedence_ok",
-      "kind": "boundary",
-      "invariants": [
-        "revision_precedence",
-        "revision_causality"
-      ],
-      "fixture": "fixtures/boundary_latest_known_revision_precedence_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            3,
-            8,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 8,
-        "claimed_total_ticks": 8,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 10000,
-        "claimed_total_cents": 10000
-      }
-    },
-    {
-      "name": "negative_wrong_value",
-      "kind": "negative",
-      "invariants": [
-        "revision_precedence",
-        "integer_cents_economics"
-      ],
-      "fixture": "fixtures/negative_wrong_value.json",
-      "expected": {
-        "status": "value_mismatch",
-        "assigned": [
-          [
-            1,
-            5,
-            "wrong"
-          ]
-        ],
-        "pit_total_ticks": 5,
-        "claimed_total_ticks": 9,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 4,
-        "discrepancy_cents": 5000,
-        "pit_total_cents": 6250,
-        "claimed_total_cents": 11250
-      }
-    },
-    {
-      "name": "negative_unknown_leg",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_unknown_leg.json",
-      "expected": {
-        "status": "unknown_leg",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_unknown_record",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_unknown_record.json",
-      "expected": {
-        "status": "unknown_record",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_unknown_record_decision",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_unknown_record_decision.json",
-      "expected": {
-        "status": "unknown_record",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "boundary_invalid_over_unknown_leg",
-      "kind": "boundary",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/boundary_invalid_over_unknown_leg.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "interaction_unknown_leg_over_unknown_record",
-      "kind": "interaction",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/interaction_unknown_leg_over_unknown_record.json",
-      "expected": {
-        "status": "unknown_leg",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "boundary_cents_exact_spread",
-      "kind": "boundary",
-      "invariants": [
-        "integer_cents_economics"
-      ],
-      "fixture": "fixtures/boundary_cents_exact_spread.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            9,
-            "ok"
-          ],
-          [
-            2,
-            -3,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 6,
-        "claimed_total_ticks": 6,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 1500,
-        "claimed_total_cents": 1500
-      }
-    },
-    {
-      "name": "causality_shuffled_inputs",
-      "kind": "causality",
-      "invariants": [
-        "deterministic_order",
-        "revision_precedence"
-      ],
-      "fixture": "fixtures/causality_shuffled_inputs.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            22,
-            "ok"
-          ],
-          [
-            2,
-            10,
-            "ok"
-          ],
-          [
-            3,
-            33,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 65,
-        "claimed_total_ticks": 65,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 81250,
-        "claimed_total_cents": 81250
-      }
-    },
-    {
-      "name": "boundary_output_order_shuffled",
-      "kind": "boundary",
-      "invariants": [
-        "deterministic_order"
-      ],
-      "fixture": "fixtures/boundary_output_order_shuffled.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            2,
-            17,
-            "ok"
-          ],
-          [
-            5,
-            17,
-            "ok"
-          ],
-          [
-            9,
-            17,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 51,
-        "claimed_total_ticks": 51,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 63750,
-        "claimed_total_cents": 63750
-      }
-    },
-    {
-      "name": "ambiguous_empty_inputs",
-      "kind": "ambiguous",
-      "invariants": [
-        "revision_causality"
-      ],
-      "fixture": "fixtures/ambiguous_empty_inputs.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "boundary_revision_published_at_zero_known",
-      "kind": "boundary",
-      "invariants": [
-        "revision_causality",
-        "revision_precedence"
-      ],
-      "fixture": "fixtures/boundary_revision_published_at_zero_known.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            7,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 7,
-        "claimed_total_ticks": 7,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 8750,
-        "claimed_total_cents": 8750
-      }
-    },
-    {
-      "name": "boundary_revision_order_independent_ok",
-      "kind": "boundary",
-      "invariants": [
-        "revision_precedence",
-        "revision_causality"
-      ],
-      "fixture": "fixtures/boundary_revision_order_independent_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            3,
-            8,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 8,
-        "claimed_total_ticks": 8,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 10000,
-        "claimed_total_cents": 10000
-      }
-    },
-    {
-      "name": "boundary_lookahead_over_superseded_stale",
-      "kind": "boundary",
-      "invariants": [
-        "revision_precedence",
-        "lookahead_rejection"
-      ],
-      "fixture": "fixtures/boundary_lookahead_over_superseded_stale.json",
-      "expected": {
-        "status": "lookahead",
-        "assigned": [
-          [
-            1,
-            8,
-            "lookahead"
-          ]
-        ],
-        "pit_total_ticks": 8,
-        "claimed_total_ticks": 6,
-        "lookahead_count": 1,
-        "discrepancy_ticks": -2,
-        "discrepancy_cents": -2500,
-        "pit_total_cents": 10000,
-        "claimed_total_cents": 7500
-      }
-    },
-    {
-      "name": "boundary_lookahead_over_value_mismatch_status",
-      "kind": "boundary",
-      "invariants": [
-        "lookahead_rejection",
-        "revision_precedence"
-      ],
-      "fixture": "fixtures/boundary_lookahead_over_value_mismatch_status.json",
-      "expected": {
-        "status": "lookahead",
-        "assigned": [
-          [
-            1,
-            7,
-            "lookahead"
-          ],
-          [
-            2,
-            12,
-            "wrong"
-          ]
-        ],
-        "pit_total_ticks": 19,
-        "claimed_total_ticks": 20,
-        "lookahead_count": 1,
-        "discrepancy_ticks": 1,
-        "discrepancy_cents": 1250,
-        "pit_total_cents": 23750,
-        "claimed_total_cents": 25000
-      }
-    },
-    {
-      "name": "boundary_claim_equals_pit_and_future_revision_ok",
-      "kind": "boundary",
-      "invariants": [
-        "lookahead_rejection",
-        "revision_causality"
-      ],
-      "fixture": "fixtures/boundary_claim_equals_pit_and_future_revision_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            7,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 7,
-        "claimed_total_ticks": 7,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 8750,
-        "claimed_total_cents": 8750
-      }
-    },
-    {
-      "name": "negative_invalid_duplicate_record_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_duplicate_record_id.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_duplicate_rev_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_duplicate_rev_id.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_duplicate_decision_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_duplicate_decision_id.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_shared_published_at",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_shared_published_at.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_nonpositive_record_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_nonpositive_record_id.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_nonpositive_rev_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_nonpositive_rev_id.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_nonpositive_decision_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_nonpositive_decision_id.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_negative_event_time",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_negative_event_time.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_negative_decision_time",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_negative_decision_time.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_negative_published_at",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_negative_published_at.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_nonpositive_record_id_revision",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_nonpositive_record_id_revision.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "negative_invalid_nonpositive_record_id_decision",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_nonpositive_record_id_decision.json",
-      "expected": {
-        "status": "invalid",
-        "assigned": [],
-        "pit_total_ticks": 0,
-        "claimed_total_ticks": 0,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 0,
-        "claimed_total_cents": 0
-      }
-    },
-    {
-      "name": "boundary_event_time_equals_decision_time_ok",
-      "kind": "boundary",
-      "invariants": [
-        "revision_causality",
-        "lookahead_rejection"
-      ],
-      "fixture": "fixtures/boundary_event_time_equals_decision_time_ok.json",
-      "expected": {
-        "status": "ok",
-        "assigned": [
-          [
-            1,
-            12,
-            "ok"
-          ]
-        ],
-        "pit_total_ticks": 12,
-        "claimed_total_ticks": 12,
-        "lookahead_count": 0,
-        "discrepancy_ticks": 0,
-        "discrepancy_cents": 0,
-        "pit_total_cents": 15000,
-        "claimed_total_cents": 15000
-      }
-    },
-    {
-      "name": "boundary_superseded_original_claim_wrong",
-      "kind": "boundary",
-      "invariants": [
-        "revision_precedence"
-      ],
-      "fixture": "fixtures/boundary_superseded_original_claim_wrong.json",
-      "expected": {
-        "status": "value_mismatch",
-        "assigned": [
-          [
-            1,
-            8,
-            "wrong"
-          ]
-        ],
-        "pit_total_ticks": 8,
-        "claimed_total_ticks": 5,
-        "lookahead_count": 0,
-        "discrepancy_ticks": -3,
-        "discrepancy_cents": -3750,
-        "pit_total_cents": 10000,
-        "claimed_total_cents": 6250
-      }
-    }
-  ]
+ "cases": [
+  {
+   "name": "positive_outright_known_revision_ok",
+   "kind": "positive",
+   "invariants": [
+    "revision_causality",
+    "integer_cents_economics"
+   ],
+   "fixture": "fixtures/positive_outright_known_revision_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      102,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 102,
+    "claimed_total_ticks": 102,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 127500,
+    "claimed_total_cents": 127500
+   }
+  },
+  {
+   "name": "positive_spread_no_revision_ok",
+   "kind": "positive",
+   "invariants": [
+    "integer_cents_economics",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/positive_spread_no_revision_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      9,
+      "ok"
+     ],
+     [
+      2,
+      7,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 16,
+    "claimed_total_ticks": 16,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 4000,
+    "claimed_total_cents": 4000
+   }
+  },
+  {
+   "name": "boundary_revision_at_decision_time_ok",
+   "kind": "boundary",
+   "invariants": [
+    "revision_causality",
+    "lookahead_rejection"
+   ],
+   "fixture": "fixtures/boundary_revision_at_decision_time_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      53,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 53,
+    "claimed_total_ticks": 53,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 66250,
+    "claimed_total_cents": 66250
+   }
+  },
+  {
+   "name": "boundary_revision_one_after_lookahead",
+   "kind": "boundary",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_revision_one_after_lookahead.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      50,
+      "ok"
+     ],
+     [
+      2,
+      50,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 100,
+    "claimed_total_ticks": 103,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 3,
+    "discrepancy_cents": 3750,
+    "pit_total_cents": 125000,
+    "claimed_total_cents": 128750
+   }
+  },
+  {
+   "name": "negative_lookahead_future_revision",
+   "kind": "negative",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/negative_lookahead_future_revision.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      3,
+      10,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 10,
+    "claimed_total_ticks": 11,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 1,
+    "discrepancy_cents": 250,
+    "pit_total_cents": 2500,
+    "claimed_total_cents": 2750
+   }
+  },
+  {
+   "name": "negative_lookahead_future_record",
+   "kind": "negative",
+   "invariants": [
+    "lookahead_rejection"
+   ],
+   "fixture": "fixtures/negative_lookahead_future_record.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      0,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 40,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 40,
+    "discrepancy_cents": 50000,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 50000
+   }
+  },
+  {
+   "name": "boundary_stale_superseded_revision",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence"
+   ],
+   "fixture": "fixtures/boundary_stale_superseded_revision.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      8,
+      "stale"
+     ]
+    ],
+    "pit_total_ticks": 8,
+    "claimed_total_ticks": 6,
+    "lookahead_count": 0,
+    "discrepancy_ticks": -2,
+    "discrepancy_cents": -2500,
+    "pit_total_cents": 10000,
+    "claimed_total_cents": 7500
+   }
+  },
+  {
+   "name": "boundary_latest_known_revision_precedence_ok",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_latest_known_revision_precedence_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      3,
+      8,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 8,
+    "claimed_total_ticks": 8,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 10000,
+    "claimed_total_cents": 10000
+   }
+  },
+  {
+   "name": "negative_wrong_value",
+   "kind": "negative",
+   "invariants": [
+    "revision_precedence",
+    "integer_cents_economics"
+   ],
+   "fixture": "fixtures/negative_wrong_value.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      5,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 5,
+    "claimed_total_ticks": 9,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 4,
+    "discrepancy_cents": 5000,
+    "pit_total_cents": 6250,
+    "claimed_total_cents": 11250
+   }
+  },
+  {
+   "name": "negative_unknown_leg",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_unknown_leg.json",
+   "expected": {
+    "status": "unknown_leg",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_unknown_record",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_unknown_record.json",
+   "expected": {
+    "status": "unknown_record",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_unknown_record_decision",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_unknown_record_decision.json",
+   "expected": {
+    "status": "unknown_record",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_invalid_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_leg_over_unknown_record",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_over_unknown_record.json",
+   "expected": {
+    "status": "unknown_leg",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_cents_exact_spread",
+   "kind": "boundary",
+   "invariants": [
+    "integer_cents_economics"
+   ],
+   "fixture": "fixtures/boundary_cents_exact_spread.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      9,
+      "ok"
+     ],
+     [
+      2,
+      -3,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 6,
+    "claimed_total_ticks": 6,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 1500,
+    "claimed_total_cents": 1500
+   }
+  },
+  {
+   "name": "causality_shuffled_inputs",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_order",
+    "revision_precedence"
+   ],
+   "fixture": "fixtures/causality_shuffled_inputs.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      22,
+      "ok"
+     ],
+     [
+      2,
+      10,
+      "ok"
+     ],
+     [
+      3,
+      33,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 65,
+    "claimed_total_ticks": 65,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 81250,
+    "claimed_total_cents": 81250
+   }
+  },
+  {
+   "name": "boundary_output_order_shuffled",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order"
+   ],
+   "fixture": "fixtures/boundary_output_order_shuffled.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      2,
+      17,
+      "ok"
+     ],
+     [
+      5,
+      17,
+      "ok"
+     ],
+     [
+      9,
+      17,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 51,
+    "claimed_total_ticks": 51,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 63750,
+    "claimed_total_cents": 63750
+   }
+  },
+  {
+   "name": "ambiguous_empty_inputs",
+   "kind": "ambiguous",
+   "invariants": [
+    "revision_causality"
+   ],
+   "fixture": "fixtures/ambiguous_empty_inputs.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_revision_published_at_zero_known",
+   "kind": "boundary",
+   "invariants": [
+    "revision_causality",
+    "revision_precedence"
+   ],
+   "fixture": "fixtures/boundary_revision_published_at_zero_known.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      7,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 7,
+    "claimed_total_ticks": 7,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 8750,
+    "claimed_total_cents": 8750
+   }
+  },
+  {
+   "name": "boundary_revision_order_independent_ok",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_revision_order_independent_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      3,
+      8,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 8,
+    "claimed_total_ticks": 8,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 10000,
+    "claimed_total_cents": 10000
+   }
+  },
+  {
+   "name": "boundary_lookahead_over_superseded_stale",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence",
+    "lookahead_rejection"
+   ],
+   "fixture": "fixtures/boundary_lookahead_over_superseded_stale.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      8,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 8,
+    "claimed_total_ticks": 6,
+    "lookahead_count": 1,
+    "discrepancy_ticks": -2,
+    "discrepancy_cents": -2500,
+    "pit_total_cents": 10000,
+    "claimed_total_cents": 7500
+   }
+  },
+  {
+   "name": "boundary_lookahead_over_value_mismatch_status",
+   "kind": "boundary",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_precedence"
+   ],
+   "fixture": "fixtures/boundary_lookahead_over_value_mismatch_status.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      7,
+      "lookahead"
+     ],
+     [
+      2,
+      12,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 19,
+    "claimed_total_ticks": 20,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 1,
+    "discrepancy_cents": 1250,
+    "pit_total_cents": 23750,
+    "claimed_total_cents": 25000
+   }
+  },
+  {
+   "name": "boundary_claim_equals_pit_and_future_revision_ok",
+   "kind": "boundary",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_claim_equals_pit_and_future_revision_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      7,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 7,
+    "claimed_total_ticks": 7,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 8750,
+    "claimed_total_cents": 8750
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_record_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_record_id.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_rev_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_rev_id.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_decision_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_decision_id.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_shared_published_at",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_shared_published_at.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_nonpositive_record_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_nonpositive_record_id.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_nonpositive_rev_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_nonpositive_rev_id.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_nonpositive_decision_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_nonpositive_decision_id.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_negative_event_time",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_negative_event_time.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_negative_decision_time",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_negative_decision_time.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_negative_published_at",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_negative_published_at.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_nonpositive_record_id_revision",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_nonpositive_record_id_revision.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "negative_invalid_nonpositive_record_id_decision",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_nonpositive_record_id_decision.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_event_time_equals_decision_time_ok",
+   "kind": "boundary",
+   "invariants": [
+    "revision_causality",
+    "lookahead_rejection"
+   ],
+   "fixture": "fixtures/boundary_event_time_equals_decision_time_ok.json",
+   "expected": {
+    "status": "ok",
+    "assigned": [
+     [
+      1,
+      12,
+      "ok"
+     ]
+    ],
+    "pit_total_ticks": 12,
+    "claimed_total_ticks": 12,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 15000,
+    "claimed_total_cents": 15000
+   }
+  },
+  {
+   "name": "boundary_superseded_original_claim_wrong",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence"
+   ],
+   "fixture": "fixtures/boundary_superseded_original_claim_wrong.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      8,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 8,
+    "claimed_total_ticks": 5,
+    "lookahead_count": 0,
+    "discrepancy_ticks": -3,
+    "discrepancy_cents": -3750,
+    "pit_total_cents": 10000,
+    "claimed_total_cents": 6250
+   }
+  },
+  {
+   "name": "negative_cross_record_future_revision_wrong",
+   "kind": "negative",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/negative_cross_record_future_revision_wrong.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      10,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 10,
+    "claimed_total_ticks": 30,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 20,
+    "discrepancy_cents": 25000,
+    "pit_total_cents": 12500,
+    "claimed_total_cents": 37500
+   }
+  },
+  {
+   "name": "negative_cross_record_stale_revision_wrong",
+   "kind": "negative",
+   "invariants": [
+    "revision_precedence",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/negative_cross_record_stale_revision_wrong.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      10,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 10,
+    "claimed_total_ticks": 21,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 11,
+    "discrepancy_cents": 13750,
+    "pit_total_cents": 12500,
+    "claimed_total_cents": 26250
+   }
+  },
+  {
+   "name": "boundary_future_record_known_revision_pit_zero",
+   "kind": "boundary",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_future_record_known_revision_pit_zero.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      0,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 20,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 20,
+    "discrepancy_cents": 25000,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 25000
+   }
+  },
+  {
+   "name": "boundary_future_record_zero_claim_lookahead",
+   "kind": "boundary",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_future_record_zero_claim_lookahead.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      0,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_record_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_invalid_record_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_decision_over_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_invalid_decision_over_unknown_leg.json",
+   "expected": {
+    "status": "invalid",
+    "assigned": [],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 0,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 0,
+    "discrepancy_cents": 0,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 0
+   }
+  },
+  {
+   "name": "boundary_event_time_one_after_decision_lookahead",
+   "kind": "boundary",
+   "invariants": [
+    "lookahead_rejection",
+    "revision_causality"
+   ],
+   "fixture": "fixtures/boundary_event_time_one_after_decision_lookahead.json",
+   "expected": {
+    "status": "lookahead",
+    "assigned": [
+     [
+      1,
+      0,
+      "lookahead"
+     ]
+    ],
+    "pit_total_ticks": 0,
+    "claimed_total_ticks": 11,
+    "lookahead_count": 1,
+    "discrepancy_ticks": 11,
+    "discrepancy_cents": 13750,
+    "pit_total_cents": 0,
+    "claimed_total_cents": 13750
+   }
+  },
+  {
+   "name": "boundary_stale_unrelated_future_revision",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence",
+    "lookahead_rejection"
+   ],
+   "fixture": "fixtures/boundary_stale_unrelated_future_revision.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      8,
+      "stale"
+     ]
+    ],
+    "pit_total_ticks": 8,
+    "claimed_total_ticks": 6,
+    "lookahead_count": 0,
+    "discrepancy_ticks": -2,
+    "discrepancy_cents": -2500,
+    "pit_total_cents": 10000,
+    "claimed_total_cents": 7500
+   }
+  },
+  {
+   "name": "boundary_wrong_unrelated_future_revision",
+   "kind": "boundary",
+   "invariants": [
+    "revision_precedence",
+    "lookahead_rejection"
+   ],
+   "fixture": "fixtures/boundary_wrong_unrelated_future_revision.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      5,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 5,
+    "claimed_total_ticks": 99,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 94,
+    "discrepancy_cents": 117500,
+    "pit_total_cents": 6250,
+    "claimed_total_cents": 123750
+   }
+  },
+  {
+   "name": "boundary_spread_value_mismatch_cents",
+   "kind": "boundary",
+   "invariants": [
+    "integer_cents_economics",
+    "revision_precedence"
+   ],
+   "fixture": "fixtures/boundary_spread_value_mismatch_cents.json",
+   "expected": {
+    "status": "value_mismatch",
+    "assigned": [
+     [
+      1,
+      8,
+      "stale"
+     ],
+     [
+      2,
+      3,
+      "wrong"
+     ]
+    ],
+    "pit_total_ticks": 11,
+    "claimed_total_ticks": 15,
+    "lookahead_count": 0,
+    "discrepancy_ticks": 4,
+    "discrepancy_cents": 1000,
+    "pit_total_cents": 2750,
+    "claimed_total_cents": 3750
+   }
+  }
+ ]
 }

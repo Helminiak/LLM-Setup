@@ -1,3 +1,6 @@
+# violates: failsafe_on_stale_or_unknown
+# A same-rank pair differing only in price_ticks is accepted by picking the first candidate
+# instead of abstaining as the contract requires.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

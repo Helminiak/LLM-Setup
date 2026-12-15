@@ -1,0 +1,93 @@
+[
+ {
+  "defect": "Rule 1 must return invalid for est_id <= 0 and for duplicate obs_id, but no case supplies either condition.",
+  "mutant": "m8_est_id_zero_not_invalid",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "Rule 1 must return invalid for est_id <= 0 and for duplicate obs_id, but no case supplies either condition.",
+  "mutant": "m9_duplicate_obs_allowed",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "min_n must be at least 1 (min_n < 1 invalid), but only min_n=0 is tested and never min_n < 0 or min_n invalid co-occurring with unknown_leg.",
+  "mutant": "m10_min_n_negative_not_invalid",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "min_n must be at least 1 (min_n < 1 invalid), but only min_n=0 is tested and never min_n < 0 or min_n invalid co-occurring with unknown_leg.",
+  "mutant": "m11_min_n_checked_after_leg",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "Precedence rule 2 (unknown_leg) over rule 3 (unknown_bias) is required, but no valid-invalid packet has both conditions true.",
+  "mutant": "m12_bias_checked_before_leg",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "Precedence rule 3 (unknown_bias) and rule 2 over rule 4 (insufficient_sample) are required, but no insufficient-sample fixture has unknown bias or unknown leg.",
+  "mutant": "m13_insufficient_before_bias",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "Precedence rule 3 (unknown_bias) and rule 2 over rule 4 (insufficient_sample) are required, but no insufficient-sample fixture has unknown bias or unknown leg.",
+  "mutant": "m14_insufficient_before_leg",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "4/58"
+ },
+ {
+  "defect": "Every offered rule must produce the specified integer estimate, including midrange_ceil = ceil_div(lo+hi, 2), but midrange_ceil is never selected or distinguishingly evaluated.",
+  "mutant": "m15_midrange_ceil_uses_floor",
+  "signal": "case_mismatch",
+  "before": "0/42",
+  "after": "2/58"
+ },
+ {
+  "defect": "midrange_floor is defined as (lo + hi) // 2, but every evaluated midrange_floor fixture has an even lo + hi, so replacing floor with ceil is never detected.",
+  "mutant": "m16_midrange_floor_uses_ceil",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/68"
+ },
+ {
+  "defect": "Integer division uses floor toward negative infinity, but every fixture has a non-negative observation sum, so mean_floor truncation toward zero on negative sums is never detected.",
+  "mutant": "m17_mean_floor_truncates_zero",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/68"
+ },
+ {
+  "defect": "Observations may be empty and n < min_n must return insufficient_sample, but no case has empty observations, so any other status for n=0 is accepted.",
+  "mutant": "m18_empty_observations_wrong_status",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/68"
+ },
+ {
+  "defect": "ticks and estimate_cents are signed, but no case selects an estimator with a negative estimate, so sign-destroying arithmetic such as abs() on estimate_cents is never caught.",
+  "mutant": "m19_estimate_cents_abs",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "4/68"
+ },
+ {
+  "defect": "Ratios and bias directions must be decided by exact integer comparison, never float division, but all fixture integers are small, so a float implementation is accepted.",
+  "mutant": "m20_float_direction_division",
+  "signal": "case_mismatch",
+  "before": "0/58",
+  "after": "2/68"
+ }
+]

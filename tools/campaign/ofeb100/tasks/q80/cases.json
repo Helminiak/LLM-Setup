@@ -809,6 +809,133 @@
         "position_edge_cents": 0,
         "min_gross_ticks_for_positive_net": 0
       }
+    },
+    {
+      "name": "negative_calendar_spread_gate_failing_economics",
+      "kind": "negative",
+      "invariants": [
+        "integer_cents_economics",
+        "cost_adjusted_edge_required"
+      ],
+      "fixture": "fixtures/negative_calendar_spread_gate_failing_economics.json",
+      "expected": {
+        "status": "not_actionable",
+        "blockers": [
+          "not_out_of_sample"
+        ],
+        "tick_cents": 250,
+        "net_edge_ticks": 6,
+        "net_edge_cents_per_trade": 1500,
+        "position_edge_cents": 4500,
+        "min_gross_ticks_for_positive_net": 5
+      }
+    },
+    {
+      "name": "boundary_invalid_alpha_zero_over_unknown_leg",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_invalid_alpha_zero_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "blockers": [],
+        "tick_cents": 0,
+        "net_edge_ticks": 0,
+        "net_edge_cents_per_trade": 0,
+        "position_edge_cents": 0,
+        "min_gross_ticks_for_positive_net": 0
+      }
+    },
+    {
+      "name": "boundary_contracts_one_single_position",
+      "kind": "boundary",
+      "invariants": [
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_contracts_one_single_position.json",
+      "expected": {
+        "status": "actionable",
+        "blockers": [],
+        "tick_cents": 1250,
+        "net_edge_ticks": 2,
+        "net_edge_cents_per_trade": 2500,
+        "position_edge_cents": 2500,
+        "min_gross_ticks_for_positive_net": 5
+      }
+    },
+    {
+      "name": "boundary_product_one_unit_over_alpha",
+      "kind": "boundary",
+      "invariants": [
+        "multiplicity_adjusted_significance"
+      ],
+      "fixture": "fixtures/boundary_product_one_unit_over_alpha.json",
+      "expected": {
+        "status": "not_actionable",
+        "blockers": [
+          "not_significant_after_multiplicity"
+        ],
+        "tick_cents": 1250,
+        "net_edge_ticks": 2,
+        "net_edge_cents_per_trade": 2500,
+        "position_edge_cents": 5000,
+        "min_gross_ticks_for_positive_net": 5
+      }
+    },
+    {
+      "name": "boundary_calendar_spread_negative_net_economics",
+      "kind": "boundary",
+      "invariants": [
+        "integer_cents_economics",
+        "cost_adjusted_edge_required"
+      ],
+      "fixture": "fixtures/boundary_calendar_spread_negative_net_economics.json",
+      "expected": {
+        "status": "not_actionable",
+        "blockers": [
+          "not_cost_positive"
+        ],
+        "tick_cents": 250,
+        "net_edge_ticks": -4,
+        "net_edge_cents_per_trade": -1000,
+        "position_edge_cents": -2000,
+        "min_gross_ticks_for_positive_net": 5
+      }
+    },
+    {
+      "name": "boundary_invalid_cost_over_unknown_leg",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_invalid_cost_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "blockers": [],
+        "tick_cents": 0,
+        "net_edge_ticks": 0,
+        "net_edge_cents_per_trade": 0,
+        "position_edge_cents": 0,
+        "min_gross_ticks_for_positive_net": 0
+      }
+    },
+    {
+      "name": "boundary_invalid_variants_after_failing_gate",
+      "kind": "boundary",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/boundary_invalid_variants_after_failing_gate.json",
+      "expected": {
+        "status": "invalid",
+        "blockers": [],
+        "tick_cents": 0,
+        "net_edge_ticks": 0,
+        "net_edge_cents_per_trade": 0,
+        "position_edge_cents": 0,
+        "min_gross_ticks_for_positive_net": 0
+      }
     }
   ]
 }

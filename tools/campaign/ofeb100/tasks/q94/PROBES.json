@@ -1,0 +1,65 @@
+[
+  {
+    "defect": "Rule 1 requires price_tick to be an integer for both legs; only positivity is leg-specific to outright, so a calendar_spread fill or open lot with a non-integer price_tick must return status invalid.",
+    "mutant": "m30_price_tick_type_only_outright",
+    "signal": "case_mismatch",
+    "before": "0/159",
+    "after": "2/163"
+  },
+  {
+    "defect": "Rule 1 requires snapshot.session_id to be a positive integer, so a negative snapshot.session_id must return status invalid.",
+    "mutant": "m31_snapshot_session_negative_accepted",
+    "signal": "case_mismatch",
+    "before": "0/159",
+    "after": "1/163"
+  },
+  {
+    "defect": "Spec line 12 and rule 3 require any leg value other than \"outright\"/\"calendar_spread\", including a non-string such as a list, to return status unknown_leg without raising.",
+    "mutant": "m32_unhashable_leg_returns_invalid",
+    "signal": "case_mismatch",
+    "before": "0/159",
+    "after": "1/163"
+  },
+  {
+    "defect": "Spec FIFO matching requires a partially matched open lot to retain its reduced quantity for later fills, but no case closes a snapshot lot partially and then matches the remainder with a second fill.",
+    "mutant": "m33_fifo_partial_lot_discarded",
+    "signal": "case_mismatch",
+    "before": "0/163",
+    "after": "1/171"
+  },
+  {
+    "defect": "Spec rule 1 forbids non-positive price_tick only when leg == 'outright', so an unknown leg with zero or negative price_tick must reach rule 3 and return unknown_leg rather than invalid.",
+    "mutant": "m34_unknown_leg_requires_positive_price",
+    "signal": "case_mismatch",
+    "before": "0/163",
+    "after": "2/171"
+  },
+  {
+    "defect": "Spec rule 1 requires snapshot.open_lots side not in {'long','short'} of any type to return invalid without raising, but only a string side 'flat' is tested and no non-string lot side is tested.",
+    "mutant": "m35_open_lot_side_nonstring_unchecked",
+    "signal": "case_mismatch",
+    "before": "0/163",
+    "after": "1/171"
+  },
+  {
+    "defect": "Spec rule 7 requires a crossing fill's opened remainder lot to remain available for a subsequent fill in the same recovery, but no case performs a fill that both closes an open lot and opens a remainder and then closes that remainder with a later fill.",
+    "mutant": "m36_crossing_remainder_not_stored",
+    "signal": "case_mismatch",
+    "before": "0/163",
+    "after": "1/171"
+  },
+  {
+    "defect": "Spec says snapshot.applied_fill_ids and applied_recovery_ids may be unordered and a repeated value anywhere makes the snapshot corrupt, but every duplicate fixture repeats adjacent values in a sorted list.",
+    "mutant": "m37_duplicate_snapshot_ids_adjacent_only",
+    "signal": "case_mismatch",
+    "before": "0/163",
+    "after": "2/171"
+  },
+  {
+    "defect": "Spec rule 5 groups recovery.fills by fill_id regardless of input order, but every conflicting pair in the suite is adjacent in the input list so a non-adjacent conflicting repeat is untested.",
+    "mutant": "m38_conflict_only_adjacent_fills",
+    "signal": "case_mismatch",
+    "before": "0/163",
+    "after": "1/171"
+  }
+]

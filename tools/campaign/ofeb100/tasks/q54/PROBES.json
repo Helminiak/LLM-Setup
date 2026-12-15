@@ -1,0 +1,156 @@
+[
+  {
+    "defect": "Spec rule 1 must reject qty<1, fill qty<1, zero/negative decision/arrival/close/fill prices, phase start_t>=end_t, and invalid phase components; no case exercises any of these, so only side validation is enforced.",
+    "mutant": "m6_rule1_side_only",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "8/35"
+  },
+  {
+    "defect": "Spec rule 3 must reject decision_t>arrival_t, arrival_t>close_t, and fill t>close_t; cases test only fill t<arrival_t plus the inclusive window edges.",
+    "mutant": "m7_rule3_partial_causality",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "3/35"
+  },
+  {
+    "defect": "Spec rule 2 unknown_leg must precede rule 3 causality; no fixture has both conditions true, so swapping the two checks is undetectable.",
+    "mutant": "m8_rule2_after_causality",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/35"
+  },
+  {
+    "defect": "Spec rule 4 overlap must precede rule 5 unclassified; no fixture has both conditions true, so swapping the two checks is undetectable.",
+    "mutant": "m9_rule5_before_overlap",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/35"
+  },
+  {
+    "defect": "Spec sums qty*(px-arrival_px) over every fill in each phase; no ok-status fixture has two fills in one phase, so overwriting instead of accumulating passes.",
+    "mutant": "m10_single_fill_overwrite",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/35"
+  },
+  {
+    "defect": "Spec phase membership is half-open start_t<=t<end_t; the upper exclusion is not falsified because the only fill sitting on a phase end in boundary_adjacent_phases is priced at arrival_px, so assigning it to impact or timing changes no number.",
+    "mutant": "m11_closed_phase_end",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/35"
+  },
+  {
+    "defect": "Spec allows unordered phase lists and rejects any overlapping phase pair; every fixture has at most two phases in ascending order, so an adjacent-only overlap check passes.",
+    "mutant": "m12_adjacent_only_overlap",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/35"
+  },
+  {
+    "defect": "Rule 1 must reject any qty < 1, fill qty < 1, or price <= 0, but only the exact zero value is tested, so a check written as == 0 instead of < 1 / <= 0 passes the whole suite.",
+    "mutant": "m13_rule1_zero_only_checks",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "6/44"
+  },
+  {
+    "defect": "Rule 1 requires side to be exactly 1 or -1, but only side=0 is tested, so accepting other invalid side values passes the suite.",
+    "mutant": "m14_rule1_side_zero_only",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "2/44"
+  },
+  {
+    "defect": "Rule 1 must reject any phase with start_t >= end_t, but only start_t == end_t is tested, so accepting a reversed interval start_t > end_t passes the suite.",
+    "mutant": "m15_rule1_reversed_phase",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 1 (qty, fill prices, fill quantities and phase validity) must return invalid before rule 3 causality, but no fixture combines a non-side rule-1 defect with a causality defect.",
+    "mutant": "m16_rule1_nonside_after_causality",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/45"
+  },
+  {
+    "defect": "Rule 1 must return invalid before rule 2 unknown_leg for every malformed field, but the only co-occurrence fixture tests invalid via side=0 only.",
+    "mutant": "m17_rule1_nonside_after_leg",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "8/53"
+  },
+  {
+    "defect": "All four rule 3 causality conditions must precede rule 4 overlap, but only fill_t<arrival_t is combined with overlapping phases.",
+    "mutant": "m18_rule3_partial_before_overlap",
+    "signal": "case_mismatch",
+    "before": "0/53",
+    "after": "3/56"
+  },
+  {
+    "defect": "The side sign s must apply to calendar_spread exactly as to outright for both side=+1 and side=-1, but every existing calendar_spread fixture has side=-1.",
+    "mutant": "m19_spread_sign_hardcoded_negative",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/57"
+  },
+  {
+    "defect": "Prices are positive integer ticks, so price 1 must be valid, but no fixture places any price at the lower positive boundary 1.",
+    "mutant": "m20_price_one_rejected",
+    "signal": "case_mismatch",
+    "before": "0/57",
+    "after": "1/58"
+  },
+  {
+    "defect": "Lists may be unordered, but every fixture lists fills in chronological order and no positive fixture has unordered fills.",
+    "mutant": "m21_fills_order_dependent",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "1/59"
+  },
+  {
+    "defect": "Rule 1 must reject any fill qty<1 or px<=0 and any phase start>=end or bad component, but validation is only falsified for the first/sole fill and first/sole phase.",
+    "mutant": "m22_rule1_first_fill_phase_only",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "4/71"
+  },
+  {
+    "defect": "Rule 3 must reject any fill with t<arrival_t or t>close_t, but causality is only falsified for a sole/leading fill.",
+    "mutant": "m23_rule3_first_fill_only",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "2/71"
+  },
+  {
+    "defect": "Rule 4 must reject any pair satisfying start_a<end_b and start_b<end_a, including nesting where the second phase contains the first and identical intervals.",
+    "mutant": "m24_partial_overlap_only",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "2/71"
+  },
+  {
+    "defect": "Rule 4 rejects any two overlapping phases regardless of component, but overlap between two 'impact' (or two 'timing') phases is never tested.",
+    "mutant": "m25_overlap_requires_mixed_component",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "2/71"
+  },
+  {
+    "defect": "Rule 5 requires any fill not contained in a phase to return unclassified; an empty phases list with a nonempty fill is never tested.",
+    "mutant": "m26_empty_phases_no_unclassified",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "1/71"
+  },
+  {
+    "defect": "Spec says lists may be unordered, so non-overlapping phases delivered out of chronological order must still classify fills correctly; no positive fixture has unordered phases.",
+    "mutant": "m27_phases_assume_sorted",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "1/71"
+  }
+]

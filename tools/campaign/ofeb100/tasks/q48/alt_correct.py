@@ -24,7 +24,13 @@ def assess(p):
         over = 0
     charge = p["qty"] * width * unit
     direction = 1 if p["side"] == "buy" else -1
-    reward = p["qty"] * p["forward_move_points"] * direction * 5000
+    if p["instrument"] == "calendar_spread":
+        basis = p["forward_spread_ticks"]
+        scale = 250
+    else:
+        basis = p["forward_move_points"]
+        scale = 5000
+    reward = p["qty"] * basis * direction * scale
     residual = reward - charge
 
     if over == 0:

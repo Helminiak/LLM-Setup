@@ -24,7 +24,7 @@
   "why": "m6 selects the least favorable conclusion regardless of requested population and passed every original success case; signal_triggered_required now requests the more favorable conclusion of the fixed pair"
  },
  {
-  "defect": "No case has SIGNAL_TRIGGERED_EVENTS required and absent; a mutant substituting only in that direction passes 4/4",
+  "defect": "No case has SIGNAL_TRIGGERED_EVENTS required and absent; a mutant substituting only in that direction passes 4/4; reference.py raises StopIteration when only the required population is present; spec, task.json and cases do not define other_population/other_conclusion for that input",
   "mutant": "m7",
   "signal": "case_mismatch",
   "before": "0/8",
@@ -32,7 +32,7 @@
   "why": "m7 substitutes the other population only when SIGNAL_TRIGGERED_EVENTS is required and absent; it passed all 4 original cases (0/8) and fails signal_triggered_absent twice (2/16)"
  },
  {
-  "defect": "reference.py raises StopIteration when only the required population is present; spec, task.json and cases do not define other_population/other_conclusion for that input",
+  "defect": "No case has SIGNAL_TRIGGERED_EVENTS required and absent; a mutant substituting only in that direction passes 4/4; reference.py raises StopIteration when only the required population is present; spec, task.json and cases do not define other_population/other_conclusion for that input",
   "mutant": "m8",
   "signal": "case_mismatch",
   "before": "0/8",
@@ -48,7 +48,7 @@
   "why": "m9 treats a duplicate required-population analysis as present and returns the first one; it passed all 4 original cases (0/8) and fails duplicate_required_population twice (2/16)"
  },
  {
-  "defect": "NEGATIVE_ASSOCIATION is accepted but in no fixture; a mutant rewriting it to NO_ASSOCIATION passes 4/4",
+  "defect": "NEGATIVE_ASSOCIATION is accepted but in no fixture; a mutant rewriting it to NO_ASSOCIATION passes 4/4; spec.md says returned strings are enumerated in the fixtures, but the fixtures hold inputs only",
   "mutant": "m10",
   "signal": "case_mismatch",
   "before": "0/8",

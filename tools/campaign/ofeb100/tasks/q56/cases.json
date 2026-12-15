@@ -1,666 +1,1146 @@
 {
-  "cases": [
-    {
-      "name": "positive_outright_skew",
-      "kind": "positive",
-      "invariants": [
-        "integer_cents_economics",
-        "clock_skew_correction",
-        "no_silent_drop"
-      ],
-      "fixture": "fixtures/positive_outright_skew.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          101,
-          102,
-          104
-        ],
-        "reassigned": [
-          [
-            103,
-            1,
-            2
-          ]
-        ],
-        "unmapped": [],
-        "cents": 92500
-      },
-      "passes": [
-        "alt_correct",
-        "m10",
-        "m11",
-        "m5",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m1",
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m6",
-        "m8"
-      ]
-    },
-    {
-      "name": "positive_spread_skew",
-      "kind": "positive",
-      "invariants": [
-        "integer_cents_economics",
-        "clock_skew_correction",
-        "session_boundary_rule"
-      ],
-      "fixture": "fixtures/positive_spread_skew.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          201,
-          202,
-          203
-        ],
-        "reassigned": [
-          [
-            204,
-            4,
-            7
-          ]
-        ],
-        "unmapped": [],
-        "cents": 5250
-      },
-      "passes": [
-        "alt_correct",
-        "m10",
-        "m11",
-        "m3",
-        "m5",
-        "m8",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m1",
-        "m12",
-        "m2",
-        "m4",
-        "m6",
-        "m7"
-      ]
-    },
-    {
-      "name": "negative_skew_exceeded",
-      "kind": "negative",
-      "invariants": [
-        "clock_skew_correction",
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_skew_exceeded.json",
-      "expected": {
-        "status": "skew_exceeded",
-        "used": [],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 0
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m10",
-        "m11",
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m8",
-        "m9",
-        "reference"
-      ],
-      "fails": []
-    },
-    {
-      "name": "boundary_offset_equal",
-      "kind": "boundary",
-      "invariants": [
-        "clock_skew_correction",
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/boundary_offset_equal.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          301,
-          302
-        ],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 15000
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m10",
-        "m11",
-        "m12",
-        "m8"
-      ]
-    },
-    {
-      "name": "boundary_zero_offset_zero_skew",
-      "kind": "boundary",
-      "invariants": [
-        "clock_skew_correction",
-        "integer_cents_economics"
-      ],
-      "fixture": "fixtures/boundary_zero_offset_zero_skew.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          401
-        ],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 1250
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m11",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m10",
-        "m12",
-        "m8"
-      ]
-    },
-    {
-      "name": "boundary_window_end_exclusive",
-      "kind": "boundary",
-      "invariants": [
-        "session_boundary_rule",
-        "clock_skew_correction"
-      ],
-      "fixture": "fixtures/boundary_window_end_exclusive.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          502,
-          503
-        ],
-        "reassigned": [
-          [
-            501,
-            1,
-            2
-          ]
-        ],
-        "unmapped": [],
-        "cents": 3750
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m10",
-        "m11",
-        "m2",
-        "m5",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m12",
-        "m3",
-        "m4",
-        "m6",
-        "m8"
-      ]
-    },
-    {
-      "name": "boundary_window_start_inclusive",
-      "kind": "boundary",
-      "invariants": [
-        "session_boundary_rule",
-        "no_silent_drop",
-        "clock_skew_correction"
-      ],
-      "fixture": "fixtures/boundary_window_start_inclusive.json",
-      "expected": {
-        "status": "partial",
-        "used": [
-          601
-        ],
-        "reassigned": [
-          [
-            603,
-            1,
-            2
-          ]
-        ],
-        "unmapped": [
-          [
-            602,
-            "gap"
-          ],
-          [
-            604,
-            "gap"
-          ]
-        ],
-        "cents": 3750
-      },
-      "passes": [
-        "alt_correct",
-        "m11",
-        "m3",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m1",
-        "m10",
-        "m12",
-        "m2",
-        "m4",
-        "m5",
-        "m6",
-        "m8"
-      ]
-    },
-    {
-      "name": "boundary_gap_before_and_after",
-      "kind": "boundary",
-      "invariants": [
-        "session_boundary_rule",
-        "no_silent_drop"
-      ],
-      "fixture": "fixtures/boundary_gap_before_and_after.json",
-      "expected": {
-        "status": "partial",
-        "used": [
-          702
-        ],
-        "reassigned": [],
-        "unmapped": [
-          [
-            701,
-            "before_open"
-          ],
-          [
-            703,
-            "after_close"
-          ],
-          [
-            704,
-            "gap"
-          ]
-        ],
-        "cents": 1250
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m10",
-        "m11",
-        "m6",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m8"
-      ]
-    },
-    {
-      "name": "negative_unknown_leg",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_unknown_leg.json",
-      "expected": {
-        "status": "unknown_leg",
-        "used": [],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 0
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m10",
-        "m11",
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m8",
-        "reference"
-      ],
-      "fails": [
-        "m9"
-      ]
-    },
-    {
-      "name": "interaction_invalid_over_leg_and_skew",
-      "kind": "interaction",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/interaction_invalid_over_leg_and_skew.json",
-      "expected": {
-        "status": "invalid",
-        "used": [],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 0
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m10",
-        "m11",
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m8",
-        "m9",
-        "reference"
-      ],
-      "fails": []
-    },
-    {
-      "name": "ambiguous_empty_reports",
-      "kind": "ambiguous",
-      "invariants": [
-        "no_silent_drop",
-        "session_boundary_rule"
-      ],
-      "fixture": "fixtures/ambiguous_empty_reports.json",
-      "expected": {
-        "status": "ok",
-        "used": [],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 0
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m10",
-        "m11",
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m8",
-        "m9",
-        "reference"
-      ],
-      "fails": []
-    },
-    {
-      "name": "causality_shuffled_reports",
-      "kind": "causality",
-      "invariants": [
-        "deterministic_order",
-        "clock_skew_correction"
-      ],
-      "fixture": "fixtures/causality_shuffled_reports.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          901,
-          902,
-          904
-        ],
-        "reassigned": [
-          [
-            903,
-            2,
-            1
-          ],
-          [
-            905,
-            1,
-            2
-          ]
-        ],
-        "unmapped": [],
-        "cents": 12500
-      },
-      "passes": [
-        "alt_correct",
-        "m10",
-        "m2",
-        "m3",
-        "m5",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m1",
-        "m11",
-        "m12",
-        "m4",
-        "m6",
-        "m8"
-      ]
-    },
-    {
-      "name": "positive_sessions_unordered",
-      "kind": "positive",
-      "invariants": [
-        "session_boundary_rule",
-        "deterministic_order",
-        "clock_skew_correction"
-      ],
-      "fixture": "fixtures/positive_sessions_unordered.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          1101,
-          1103
-        ],
-        "reassigned": [
-          [
-            1102,
-            3,
-            9
-          ]
-        ],
-        "unmapped": [],
-        "cents": 16250
-      },
-      "passes": [
-        "alt_correct",
-        "m11",
-        "m5",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m1",
-        "m10",
-        "m12",
-        "m2",
-        "m3",
-        "m4",
-        "m6",
-        "m8"
-      ]
-    },
-    {
-      "name": "boundary_cents_exact",
-      "kind": "boundary",
-      "invariants": [
-        "integer_cents_economics",
-        "session_boundary_rule"
-      ],
-      "fixture": "fixtures/boundary_cents_exact.json",
-      "expected": {
-        "status": "ok",
-        "used": [
-          1201,
-          1202
-        ],
-        "reassigned": [],
-        "unmapped": [],
-        "cents": 6750
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m11",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m8",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m10",
-        "m12",
-        "m7"
-      ]
-    },
-    {
-      "name": "negative_unmapped_not_dropped",
-      "kind": "negative",
-      "invariants": [
-        "no_silent_drop",
-        "session_boundary_rule",
-        "clock_skew_correction"
-      ],
-      "fixture": "fixtures/negative_unmapped_not_dropped.json",
-      "expected": {
-        "status": "partial",
-        "used": [
-          1301
-        ],
-        "reassigned": [],
-        "unmapped": [
-          [
-            1302,
-            "after_close"
-          ],
-          [
-            1303,
-            "before_open"
-          ],
-          [
-            1304,
-            "after_close"
-          ]
-        ],
-        "cents": 2500
-      },
-      "passes": [
-        "alt_correct",
-        "m11",
-        "m2",
-        "m3",
-        "m6",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m1",
-        "m10",
-        "m12",
-        "m4",
-        "m5",
-        "m8"
-      ]
-    },
-    {
-      "name": "boundary_output_order_shuffled",
-      "kind": "boundary",
-      "invariants": [
-        "deterministic_order",
-        "session_boundary_rule",
-        "no_silent_drop"
-      ],
-      "fixture": "fixtures/boundary_output_order_shuffled.json",
-      "expected": {
-        "status": "partial",
-        "used": [
-          1401,
-          1402,
-          1405
-        ],
-        "reassigned": [],
-        "unmapped": [
-          [
-            1403,
-            "after_close"
-          ]
-        ],
-        "cents": 5000
-      },
-      "passes": [
-        "alt_correct",
-        "m1",
-        "m12",
-        "m2",
-        "m6",
-        "m7",
-        "m9",
-        "reference"
-      ],
-      "fails": [
-        "m10",
-        "m11",
-        "m3",
-        "m4",
-        "m5",
-        "m8"
-      ]
-    }
-  ]
+ "cases": [
+  {
+   "name": "positive_outright_skew",
+   "kind": "positive",
+   "invariants": [
+    "integer_cents_economics",
+    "clock_skew_correction",
+    "no_silent_drop"
+   ],
+   "fixture": "fixtures/positive_outright_skew.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     101,
+     102,
+     104
+    ],
+    "reassigned": [
+     [
+      103,
+      1,
+      2
+     ]
+    ],
+    "unmapped": [],
+    "cents": 92500
+   },
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m11",
+    "m5",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m6",
+    "m8"
+   ]
+  },
+  {
+   "name": "positive_spread_skew",
+   "kind": "positive",
+   "invariants": [
+    "integer_cents_economics",
+    "clock_skew_correction",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/positive_spread_skew.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     201,
+     202,
+     203
+    ],
+    "reassigned": [
+     [
+      204,
+      4,
+      7
+     ]
+    ],
+    "unmapped": [],
+    "cents": 5250
+   },
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m11",
+    "m3",
+    "m5",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m12",
+    "m2",
+    "m4",
+    "m6",
+    "m7"
+   ]
+  },
+  {
+   "name": "negative_skew_exceeded",
+   "kind": "negative",
+   "invariants": [
+    "clock_skew_correction",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_skew_exceeded.json",
+   "expected": {
+    "status": "skew_exceeded",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": []
+  },
+  {
+   "name": "boundary_offset_equal",
+   "kind": "boundary",
+   "invariants": [
+    "clock_skew_correction",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_offset_equal.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     301,
+     302
+    ],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 15000
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m11",
+    "m12",
+    "m8"
+   ]
+  },
+  {
+   "name": "boundary_zero_offset_zero_skew",
+   "kind": "boundary",
+   "invariants": [
+    "clock_skew_correction",
+    "integer_cents_economics"
+   ],
+   "fixture": "fixtures/boundary_zero_offset_zero_skew.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     401
+    ],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 1250
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m12",
+    "m8"
+   ]
+  },
+  {
+   "name": "boundary_window_end_exclusive",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/boundary_window_end_exclusive.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     502,
+     503
+    ],
+    "reassigned": [
+     [
+      501,
+      1,
+      2
+     ]
+    ],
+    "unmapped": [],
+    "cents": 3750
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m2",
+    "m5",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m12",
+    "m3",
+    "m4",
+    "m6",
+    "m8"
+   ]
+  },
+  {
+   "name": "boundary_window_start_inclusive",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "no_silent_drop",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/boundary_window_start_inclusive.json",
+   "expected": {
+    "status": "partial",
+    "used": [
+     601
+    ],
+    "reassigned": [
+     [
+      603,
+      1,
+      2
+     ]
+    ],
+    "unmapped": [
+     [
+      602,
+      "gap"
+     ],
+     [
+      604,
+      "gap"
+     ]
+    ],
+    "cents": 3750
+   },
+   "passes": [
+    "alt_correct",
+    "m11",
+    "m3",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m10",
+    "m12",
+    "m2",
+    "m4",
+    "m5",
+    "m6",
+    "m8"
+   ]
+  },
+  {
+   "name": "boundary_gap_before_and_after",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "no_silent_drop"
+   ],
+   "fixture": "fixtures/boundary_gap_before_and_after.json",
+   "expected": {
+    "status": "partial",
+    "used": [
+     702
+    ],
+    "reassigned": [],
+    "unmapped": [
+     [
+      701,
+      "before_open"
+     ],
+     [
+      703,
+      "after_close"
+     ],
+     [
+      704,
+      "gap"
+     ]
+    ],
+    "cents": 1250
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m6",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m8"
+   ]
+  },
+  {
+   "name": "negative_unknown_leg",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_unknown_leg.json",
+   "expected": {
+    "status": "unknown_leg",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "reference"
+   ],
+   "fails": [
+    "m9"
+   ]
+  },
+  {
+   "name": "interaction_invalid_over_leg_and_skew",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_invalid_over_leg_and_skew.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": []
+  },
+  {
+   "name": "ambiguous_empty_reports",
+   "kind": "ambiguous",
+   "invariants": [
+    "no_silent_drop",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/ambiguous_empty_reports.json",
+   "expected": {
+    "status": "ok",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": []
+  },
+  {
+   "name": "causality_shuffled_reports",
+   "kind": "causality",
+   "invariants": [
+    "deterministic_order",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/causality_shuffled_reports.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     901,
+     902,
+     904
+    ],
+    "reassigned": [
+     [
+      903,
+      2,
+      1
+     ],
+     [
+      905,
+      1,
+      2
+     ]
+    ],
+    "unmapped": [],
+    "cents": 12500
+   },
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m2",
+    "m3",
+    "m5",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m11",
+    "m12",
+    "m4",
+    "m6",
+    "m8"
+   ]
+  },
+  {
+   "name": "positive_sessions_unordered",
+   "kind": "positive",
+   "invariants": [
+    "session_boundary_rule",
+    "deterministic_order",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/positive_sessions_unordered.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     1101,
+     1103
+    ],
+    "reassigned": [
+     [
+      1102,
+      3,
+      9
+     ]
+    ],
+    "unmapped": [],
+    "cents": 16250
+   },
+   "passes": [
+    "alt_correct",
+    "m11",
+    "m5",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m10",
+    "m12",
+    "m2",
+    "m3",
+    "m4",
+    "m6",
+    "m8"
+   ]
+  },
+  {
+   "name": "boundary_cents_exact",
+   "kind": "boundary",
+   "invariants": [
+    "integer_cents_economics",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/boundary_cents_exact.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     1201,
+     1202
+    ],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 6750
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m11",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m12",
+    "m7"
+   ]
+  },
+  {
+   "name": "negative_unmapped_not_dropped",
+   "kind": "negative",
+   "invariants": [
+    "no_silent_drop",
+    "session_boundary_rule",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/negative_unmapped_not_dropped.json",
+   "expected": {
+    "status": "partial",
+    "used": [
+     1301
+    ],
+    "reassigned": [],
+    "unmapped": [
+     [
+      1302,
+      "after_close"
+     ],
+     [
+      1303,
+      "before_open"
+     ],
+     [
+      1304,
+      "after_close"
+     ]
+    ],
+    "cents": 2500
+   },
+   "passes": [
+    "alt_correct",
+    "m11",
+    "m2",
+    "m3",
+    "m6",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m10",
+    "m12",
+    "m4",
+    "m5",
+    "m8"
+   ]
+  },
+  {
+   "name": "boundary_output_order_shuffled",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "session_boundary_rule",
+    "no_silent_drop"
+   ],
+   "fixture": "fixtures/boundary_output_order_shuffled.json",
+   "expected": {
+    "status": "partial",
+    "used": [
+     1401,
+     1402,
+     1405
+    ],
+    "reassigned": [],
+    "unmapped": [
+     [
+      1403,
+      "after_close"
+     ]
+    ],
+    "cents": 5000
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m12",
+    "m2",
+    "m6",
+    "m7",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m10",
+    "m11",
+    "m3",
+    "m4",
+    "m5",
+    "m8"
+   ]
+  },
+  {
+   "name": "invalid_negative_skew_limit",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_negative_skew_limit.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_empty_sessions",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_empty_sessions.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_session_window_empty",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_session_window_empty.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_repeated_session_id",
+   "kind": "negative",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_repeated_session_id.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "boundary_unmapped_order_shuffled",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "no_silent_drop",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/boundary_unmapped_order_shuffled.json",
+   "expected": {
+    "status": "partial",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [
+     [
+      1901,
+      "before_open"
+     ],
+     [
+      1902,
+      "after_close"
+     ],
+     [
+      1903,
+      "gap"
+     ]
+    ],
+    "cents": 0
+   }
+  },
+  {
+   "name": "negative_skew_exceeded_negative_offset",
+   "kind": "negative",
+   "invariants": [
+    "clock_skew_correction",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_skew_exceeded_negative_offset.json",
+   "expected": {
+    "status": "skew_exceeded",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m13_accepts_negative_skew_limit",
+    "m14_accepts_empty_sessions",
+    "m15_accepts_bad_session_window",
+    "m16_accepts_repeated_session_id",
+    "m17_unmapped_unsorted",
+    "m19_accepts_reversed_window",
+    "m2",
+    "m20_duplicate_session_id_adjacent_only",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m18_skew_ignores_negative_offset"
+   ]
+  },
+  {
+   "name": "invalid_session_window_reversed",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_session_window_reversed.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m13_accepts_negative_skew_limit",
+    "m14_accepts_empty_sessions",
+    "m16_accepts_repeated_session_id",
+    "m17_unmapped_unsorted",
+    "m18_skew_ignores_negative_offset",
+    "m2",
+    "m20_duplicate_session_id_adjacent_only",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m15_accepts_bad_session_window",
+    "m19_accepts_reversed_window"
+   ]
+  },
+  {
+   "name": "invalid_repeated_session_id_nonadjacent",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/invalid_repeated_session_id_nonadjacent.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   },
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12",
+    "m13_accepts_negative_skew_limit",
+    "m14_accepts_empty_sessions",
+    "m15_accepts_bad_session_window",
+    "m17_unmapped_unsorted",
+    "m18_skew_ignores_negative_offset",
+    "m19_accepts_reversed_window",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m16_accepts_repeated_session_id",
+    "m20_duplicate_session_id_adjacent_only"
+   ]
+  },
+  {
+   "name": "boundary_reassigned_order_time_reversed",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/boundary_reassigned_order_time_reversed.json",
+   "expected": {
+    "status": "ok",
+    "used": [],
+    "reassigned": [
+     [
+      2201,
+      1,
+      2
+     ],
+     [
+      2202,
+      2,
+      1
+     ]
+    ],
+    "unmapped": [],
+    "cents": 2500
+   }
+  },
+  {
+   "name": "boundary_unmapped_unordered_sessions_gap",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "no_silent_drop",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/boundary_unmapped_unordered_sessions_gap.json",
+   "expected": {
+    "status": "partial",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [
+     [
+      2301,
+      "gap"
+     ],
+     [
+      2302,
+      "gap"
+     ]
+    ],
+    "cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_leg_over_negative_skew_limit",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_over_negative_skew_limit.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_leg_over_empty_sessions",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_over_empty_sessions.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_leg_over_session_window_empty",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_over_session_window_empty.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_leg_over_session_window_reversed",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_over_session_window_reversed.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "interaction_unknown_leg_over_repeated_session_id",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_over_repeated_session_id.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "boundary_unmapped_reason_uses_tc",
+   "kind": "boundary",
+   "invariants": [
+    "clock_skew_correction",
+    "session_boundary_rule",
+    "no_silent_drop"
+   ],
+   "fixture": "fixtures/boundary_unmapped_reason_uses_tc.json",
+   "expected": {
+    "status": "partial",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [
+     [
+      2401,
+      "before_open"
+     ]
+    ],
+    "cents": 0
+   }
+  },
+  {
+   "name": "boundary_numeric_order_mixed_width_sessions",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/boundary_numeric_order_mixed_width_sessions.json",
+   "expected": {
+    "status": "ok",
+    "used": [
+     2601
+    ],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 1250
+   }
+  },
+  {
+   "name": "boundary_numeric_order_mixed_width_ids",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "session_boundary_rule",
+    "no_silent_drop"
+   ],
+   "fixture": "fixtures/boundary_numeric_order_mixed_width_ids.json",
+   "expected": {
+    "status": "partial",
+    "used": [
+     9,
+     10
+    ],
+    "reassigned": [
+     [
+      8,
+      2,
+      1
+     ],
+     [
+      100,
+      2,
+      1
+     ]
+    ],
+    "unmapped": [
+     [
+      7,
+      "before_open"
+     ],
+     [
+      60,
+      "before_open"
+     ]
+    ],
+    "cents": 5000
+   }
+  },
+  {
+   "name": "boundary_unknown_vendor_label_reassigned",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/boundary_unknown_vendor_label_reassigned.json",
+   "expected": {
+    "status": "ok",
+    "used": [],
+    "reassigned": [
+     [
+      2501,
+      99,
+      1
+     ]
+    ],
+    "unmapped": [],
+    "cents": 7500
+   }
+  },
+  {
+   "name": "invalid_later_session_window_bad",
+   "kind": "negative",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_later_session_window_bad.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_overlap_not_first_pair",
+   "kind": "negative",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_overlap_not_first_pair.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  }
+ ]
 }

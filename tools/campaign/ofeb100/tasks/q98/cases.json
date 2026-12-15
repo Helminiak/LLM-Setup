@@ -2282,6 +2282,609 @@
    ],
    "kind": "negative",
    "name": "negative_thin_volatile_below_session_floor"
+  },
+  {
+   "expected": {
+    "calm_count": 2,
+    "calm_loso_min": 120,
+    "calm_session_count": 2,
+    "calm_sign": 1,
+    "calm_sum_cents": 240,
+    "calm_supported": 1,
+    "measured_scope": "general",
+    "observation_count": 5,
+    "reason": "ok",
+    "report_accepted": 1,
+    "status": "accepted",
+    "total_sign": 1,
+    "total_sum_cents": 420,
+    "volatile_count": 3,
+    "volatile_loso_min": 30,
+    "volatile_session_count": 2,
+    "volatile_sign": 1,
+    "volatile_sum_cents": 180,
+    "volatile_supported": 1
+   },
+   "fixture": "fixtures/boundary_volatile_shared_session_multi_obs.json",
+   "invariants": [
+    "per_regime_aggregates",
+    "loso_min_computation"
+   ],
+   "kind": "boundary",
+   "name": "boundary_volatile_shared_session_multi_obs"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_observation_short_row.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_observation_short_row"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_obs_id_float.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_obs_id_float"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_session_float.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_session_float"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_net_cents_float.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_net_cents_float"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_min_events_float.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_events_float"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_min_sessions_float.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_min_sessions_float"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_margin_cents_float.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_margin_cents_float"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_margin_cents_negative_below_floor.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields",
+    "sample_floors_thin"
+   ],
+   "kind": "negative",
+   "name": "invalid_margin_cents_negative_below_floor"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_reported_scope_unknown_below_floor.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields",
+    "sample_floors_thin"
+   ],
+   "kind": "negative",
+   "name": "invalid_reported_scope_unknown_below_floor"
+  },
+  {
+   "expected": {
+    "calm_count": 2,
+    "calm_loso_min": 100,
+    "calm_session_count": 2,
+    "calm_sign": 1,
+    "calm_sum_cents": 300,
+    "calm_supported": 1,
+    "measured_scope": "regime_limited",
+    "observation_count": 4,
+    "reason": "ok",
+    "report_accepted": 1,
+    "status": "accepted",
+    "total_sign": 1,
+    "total_sum_cents": 200,
+    "volatile_count": 2,
+    "volatile_loso_min": -60,
+    "volatile_session_count": 2,
+    "volatile_sign": -1,
+    "volatile_sum_cents": -100,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/boundary_total_sign_opposite_nonzero.json",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "per_regime_aggregates"
+   ],
+   "kind": "boundary",
+   "name": "boundary_total_sign_opposite_nonzero"
+  },
+  {
+   "expected": {
+    "calm_count": 2,
+    "calm_loso_min": 150,
+    "calm_session_count": 2,
+    "calm_sign": 1,
+    "calm_sum_cents": 300,
+    "calm_supported": 1,
+    "measured_scope": "general",
+    "observation_count": 4,
+    "reason": "ok",
+    "report_accepted": 1,
+    "status": "accepted",
+    "total_sign": 1,
+    "total_sum_cents": 480,
+    "volatile_count": 2,
+    "volatile_loso_min": 90,
+    "volatile_session_count": 2,
+    "volatile_sign": 1,
+    "volatile_sum_cents": 180,
+    "volatile_supported": 1
+   },
+   "fixture": "fixtures/boundary_overlapping_session_ids_per_regime.json",
+   "invariants": [
+    "per_regime_aggregates",
+    "loso_min_computation"
+   ],
+   "kind": "boundary",
+   "name": "boundary_overlapping_session_ids_per_regime"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_obs_id_duplicate_same_regime.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_obs_id_duplicate_same_regime"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_regime_case_variant.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_regime_case_variant"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_regime_whitespace_padded.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_regime_whitespace_padded"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_reported_scope_case_variant.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_reported_scope_case_variant"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_reported_scope_whitespace_padded.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_reported_scope_whitespace_padded"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_volatile_row_field_checks.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_volatile_row_field_checks"
+  },
+  {
+   "expected": {
+    "calm_count": 0,
+    "calm_loso_min": 0,
+    "calm_session_count": 0,
+    "calm_sign": 0,
+    "calm_sum_cents": 0,
+    "calm_supported": 0,
+    "measured_scope": "inconclusive",
+    "observation_count": 0,
+    "reason": "invalid",
+    "report_accepted": 0,
+    "status": "invalid",
+    "total_sign": 0,
+    "total_sum_cents": 0,
+    "volatile_count": 0,
+    "volatile_loso_min": 0,
+    "volatile_session_count": 0,
+    "volatile_sign": 0,
+    "volatile_sum_cents": 0,
+    "volatile_supported": 0
+   },
+   "fixture": "fixtures/invalid_obs_id_duplicate_non_adjacent.json",
+   "invariants": [
+    "packet_validation",
+    "invalid_early_fields"
+   ],
+   "kind": "negative",
+   "name": "invalid_obs_id_duplicate_non_adjacent"
+  },
+  {
+   "expected": {
+    "calm_count": 3,
+    "calm_loso_min": 50,
+    "calm_session_count": 2,
+    "calm_sign": 1,
+    "calm_sum_cents": 150,
+    "calm_supported": 1,
+    "measured_scope": "general",
+    "observation_count": 5,
+    "reason": "ok",
+    "report_accepted": 1,
+    "status": "accepted",
+    "total_sign": 1,
+    "total_sum_cents": 350,
+    "volatile_count": 2,
+    "volatile_loso_min": 100,
+    "volatile_session_count": 2,
+    "volatile_sign": 1,
+    "volatile_sum_cents": 200,
+    "volatile_supported": 1
+   },
+   "fixture": "fixtures/boundary_noncontiguous_session_shared.json",
+   "invariants": [
+    "per_regime_aggregates",
+    "loso_min_computation",
+    "sample_floors_thin"
+   ],
+   "kind": "positive",
+   "name": "boundary_noncontiguous_session_shared"
   }
  ]
 }

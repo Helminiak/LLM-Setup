@@ -24,7 +24,7 @@ def process(packet):
     incoming = packet["incoming"]
     if packet["leg"] != "outright" and packet["leg"] != "calendar_spread":
         return _empty("unknown_leg")
-    if (fee < 0 or not _records_ok(ledger, packet["leg"] == "outright")
+    if (not isinstance(fee, int) or isinstance(fee, bool) or fee < 0 or not _records_ok(ledger, packet["leg"] == "outright")
             or not _records_ok(incoming, packet["leg"] == "outright")):
         return _empty("invalid")
 

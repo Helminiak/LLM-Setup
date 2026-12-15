@@ -27,7 +27,7 @@
   "mutant": "m64_validate_future_records",
   "signal": "case_mismatch",
   "before": "0/87",
-  "after": "2/95"
+  "after": "3/95"
  },
  {
   "defect": "duplicate identity includes recorder received_at, so a genuine redelivery of the same execution observed later is rejected as invalid instead of collapsed",
@@ -41,6 +41,6 @@
   "mutant": "m66_future_count_dedups_future_records",
   "signal": "case_mismatch",
   "before": "0/87",
-  "after": "1/95"
+  "after": "4/95"
  }
 ]

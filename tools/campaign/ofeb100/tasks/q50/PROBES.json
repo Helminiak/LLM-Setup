@@ -1,0 +1,261 @@
+[
+  {
+    "defect": "Rule 1 requires reference_ticks < 1 to return status invalid, but no case sets reference_ticks below 1, so dropping that test from reference.py passes the suite.",
+    "mutant": "m10",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 1 makes band_cents=1 valid (threshold is band_cents < 1), but no fixture uses band_cents=1, so a mutant rejecting band_cents <= 1 passes every case.",
+    "mutant": "m11",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 5 requires sync status HALTED to set state HALTED, cause '', halt flag true so a later open cannot release it; no case has sync HALTED, so treating it as the catch-all branch passes.",
+    "mutant": "m12",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 5/7 requires sync TRADING to clear the halt flag so a later unknown+open returns to TRADING; no case has an open after sync TRADING, so a mutant that leaves the halt flag set passes.",
+    "mutant": "m13",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 5 requires sync to clear the gap flag so a later reopen is allowed; no fixture pairs a gap-forced sync with a subsequent reopen, so a sync that leaves gap set passes.",
+    "mutant": "m14",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 5 says a sync changes no integer output, including reopen_cents, reopen_volume and max_move_cents; no case has a sync after an accepted reopen or an observation, so a sync that zeroes them passes.",
+    "mutant": "m15",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "2/44"
+  },
+  {
+    "defect": "Rule 7 requires an unknown notice to change neither flag and preserve a latent halt flag; existing unknown-notice cases end without a following open, so clearing the halt flag passes.",
+    "mutant": "m16",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires an accepted reopen to clear the halt flag so a later unknown+open returns to TRADING; no case has an open after an accepted reopen, so leaving the halt flag set passes.",
+    "mutant": "m17",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires a rejected reopen to leave the halt flag unchanged; no rejected-reopen case has a later open, so clearing the halt flag on rejection passes.",
+    "mutant": "m18",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires a rejected reopen to leave the gap flag unchanged so it must not set gap and block a later open; no rejected-reopen case has a later open, so setting gap on rejection passes.",
+    "mutant": "m19",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires a rejected reopen to record nothing and preserve values from an earlier accepted reopen; no case has an accepted reopen followed by a rejected one, so zeroing reopen_cents/reopen_volume on rejection passes.",
+    "mutant": "m20",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 says while gap=true reopen is skipped before price/volume/band validation, so cause stays gap even for an invalid auction; all gap-skipped reopen fixtures use valid price/volume, so validating before skipping passes.",
+    "mutant": "m21",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 6 requires any sequence differing from expected, including backward or duplicate, to raise a gap; all fixtures have strictly increasing seq, so a forward-only comparison passes.",
+    "mutant": "m22",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires open to have no effect while gap is true so gap-raised UNKNOWN survives; no fixture has open after a gap without a halt, so an open that ignores gap passes.",
+    "mutant": "m23",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 6/7 precedence requires an unknown notice after a gap-raised UNKNOWN/gap to change the cause to notice; no fixture has unknown following a gap, so suppressing the notice under gap passes.",
+    "mutant": "m24",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires reopening price to be strictly positive, rejected even when within the band; the price-zero fixture is also out of band (ref 5000, band 20000), so deleting the price>0 check passes.",
+    "mutant": "m25",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires reopening volume to be strictly positive including negative values; only volume=0 is tested, so accepting any non-zero volume (including negative) passes and emits a negative reopen_volume.",
+    "mutant": "m26",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 5 requires sync status UNKNOWN to set state UNKNOWN, cause sync and halt flag false, so a later open returns to TRADING; only an invalid sync string is tested, so special-casing the literal UNKNOWN passes.",
+    "mutant": "m27",
+    "signal": "case_mismatch",
+    "before": "0/26",
+    "after": "1/44"
+  },
+  {
+    "defect": "Rule 7 requires every halt record to increment halt_count; the suite never contains two halts, so a halt_count that saturates at 1 passes.",
+    "mutant": "m28",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/50"
+  },
+  {
+    "defect": "Rule 7 requires an unknown notice to change neither flag; the suite tests halt-flag preservation but never clears/preserves gap, so clearing gap on unknown passes.",
+    "mutant": "m29",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/50"
+  },
+  {
+    "defect": "Rules 4-5 require sync to leave the expected sequence at sync.seq+1 so a later skipped sequence raises a gap; no fixture has a non-contiguous record after a sync, so dropping expected after sync passes.",
+    "mutant": "m30",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/50"
+  },
+  {
+    "defect": "Rule 7 requires reopening price strictly greater than 0; only price 0 is tested, so an implementation accepting any non-zero price including negative passes.",
+    "mutant": "m31",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/50"
+  },
+  {
+    "defect": "Rule 7 requires an acceptable reopen to set state TRADING and unknown_cause to \"\"; every accepted-reopen fixture has cause already empty, so failing to clear a prior notice cause passes.",
+    "mutant": "m32",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/50"
+  },
+  {
+    "defect": "Rule 5 requires sync HALTED to set state HALTED and unknown_cause to \"\"; the only sync-HALTED fixture starts with cause already empty, so leaving a prior notice cause passes.",
+    "mutant": "m33",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "1/50"
+  },
+  {
+    "defect": "Rule 5 requires sync status UNKNOWN (or any other string) to set the halt flag false, so a halt before sync UNKNOWN must be released for a following open.",
+    "mutant": "m34",
+    "signal": "case_mismatch",
+    "before": "0/50",
+    "after": "1/56"
+  },
+  {
+    "defect": "Rule 5 requires sync status UNKNOWN/other to set unknown_cause \"sync\" even when an earlier record left a different non-empty cause.",
+    "mutant": "m35",
+    "signal": "case_mismatch",
+    "before": "0/50",
+    "after": "1/56"
+  },
+  {
+    "defect": "Rule 5 says every sync resets the gap flag regardless of status, so a valid reopen after gap then sync HALTED must be accepted.",
+    "mutant": "m36",
+    "signal": "case_mismatch",
+    "before": "0/50",
+    "after": "1/56"
+  },
+  {
+    "defect": "Rule 6 requires any sequence mismatch to set state UNKNOWN and unknown_cause \"gap\" unconditionally, overriding a prior notice/sync/auction cause and re-raising gap after a later notice.",
+    "mutant": "m37",
+    "signal": "case_mismatch",
+    "before": "0/50",
+    "after": "1/56"
+  },
+  {
+    "defect": "Rule 7 requires a rejected reopen to set unknown_cause \"auction\" unconditionally, overriding a prior non-empty cause such as notice.",
+    "mutant": "m38",
+    "signal": "case_mismatch",
+    "before": "0/50",
+    "after": "1/56"
+  },
+  {
+    "defect": "Rule 7 requires a halt to set state HALTED and unknown_cause \"\" unconditionally, including when the prior cause is \"gap\" raised in the same or an earlier record.",
+    "mutant": "m39",
+    "signal": "case_mismatch",
+    "before": "0/50",
+    "after": "1/56"
+  },
+  {
+    "defect": "Rule 3/4 requires records to be processed in ascending time order even when time order disagrees with sequence order; every fixture has time order identical to seq order, so sorting by seq instead of time is never falsified.",
+    "mutant": "m40",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  },
+  {
+    "defect": "Rule 7 requires the reopen band test to use absolute deviation abs(price-reference_ticks)*tick_cents; every reopen fixture has price >= reference_ticks (non-positive prices are rejected by price>0 first), so omitting abs() on the lower side is never falsified.",
+    "mutant": "m41",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  },
+  {
+    "defect": "Rule 7 requires band acceptance inclusive at equality (<= band_cents) for both instruments; exact equality is only tested on the 250-cent calendar_spread branch, so a strict < on the 1250-cent outright branch is never falsified.",
+    "mutant": "m42",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  },
+  {
+    "defect": "Rule 7 requires every acceptable reopen to set reopen_cents to price*tick_cents and reopen_volume to volume; no fixture has two accepted reopens, so an implementation that keeps the first recorded values is never falsified.",
+    "mutant": "m43",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  },
+  {
+    "defect": "Rule 5 requires sync status UNKNOWN or any other string to set the halt-in-force flag false; only the literal \"UNKNOWN\" path is followed by an open, so leaving the halt flag unchanged for any other string is never falsified.",
+    "mutant": "m44",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  },
+  {
+    "defect": "Rule 5 requires every sync, regardless of status, to reset the gap flag to false; gap-then-sync is tested only for status TRADING and HALTED, so leaving gap set on the UNKNOWN/other catch-all branch is never falsified.",
+    "mutant": "m45",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  },
+  {
+    "defect": "Rule 7 requires an open record to have no effect at all when blocked by gap or halt; blocked-open fixtures end at the open (or only test the halt flag), so clearing the gap flag on a blocked open is never falsified.",
+    "mutant": "m46",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "1/63"
+  }
+]

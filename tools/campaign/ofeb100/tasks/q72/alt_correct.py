@@ -36,7 +36,7 @@ def process(packet):
     ledger = packet["ledger"]
     incoming = packet["incoming"]
     require_positive_price = packet["leg"] == "outright"
-    if (fee < 0 or not _valid(ledger, require_positive_price)
+    if (type(fee) is not int or fee < 0 or not _valid(ledger, require_positive_price)
             or not _valid(incoming, require_positive_price)):
         return _zero("invalid")
 

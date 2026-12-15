@@ -1,0 +1,7 @@
+[
+  {
+    "defect": "cost convention unstated: full quoted spread is charged without saying it is a round trip or what reference price the forward move is measured from",
+    "quote": "Cost and reference convention: the forward move is measured from the causal quote's mid-price, and cost_cents charges the full quoted bid-ask spread once per contract as a round trip (half the quoted spread on entry and half on exit) against that same mid-price reference. gross_cents therefore contains no spread crossing and net_cents = gross_cents - cost_cents is the round-trip result.",
+    "source": "tools/campaign/ofeb100/tasks/q48/spec.md"
+  }
+]

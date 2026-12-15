@@ -527,5 +527,173 @@
    "event_time_ns": 2000,
    "recv_time_ns": 2200
   }
+ ],
+ "distinct_exchange_seq_conflict": [
+  {
+   "event_id": 250,
+   "exchange_seq": 2501,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 2,
+   "price_ticks": 730,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 250,
+   "exchange_seq": 2502,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 2,
+   "price_ticks": 730,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  }
+ ],
+ "distinct_event_id_two_events": [
+  {
+   "event_id": 260,
+   "exchange_seq": 2601,
+   "revision": 0,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 740,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 261,
+   "exchange_seq": 2601,
+   "revision": 0,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 740,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  }
+ ],
+ "distinct_revision_same_fields": [
+  {
+   "event_id": 270,
+   "exchange_seq": 2701,
+   "revision": 0,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 750,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 270,
+   "exchange_seq": 2701,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 750,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  }
+ ],
+ "distinct_authoritative_same_fields": [
+  {
+   "event_id": 280,
+   "exchange_seq": 2801,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 760,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 280,
+   "exchange_seq": 2801,
+   "revision": 1,
+   "authoritative": 1,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 760,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  }
+ ],
+ "distinct_side_conflict": [
+  {
+   "event_id": 290,
+   "exchange_seq": 2901,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 2,
+   "price_ticks": 770,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 290,
+   "exchange_seq": 2901,
+   "revision": 1,
+   "authoritative": 0,
+   "side": -1,
+   "qty": 2,
+   "price_ticks": 770,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  }
+ ],
+ "distinct_qty_conflict": [
+  {
+   "event_id": 300,
+   "exchange_seq": 3001,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 780,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 300,
+   "exchange_seq": 3001,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 2,
+   "price_ticks": 780,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  }
+ ],
+ "distinct_event_time_conflict": [
+  {
+   "event_id": 310,
+   "exchange_seq": 3101,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 790,
+   "event_time_ns": 1000,
+   "recv_time_ns": 1100
+  },
+  {
+   "event_id": 310,
+   "exchange_seq": 3101,
+   "revision": 1,
+   "authoritative": 0,
+   "side": 1,
+   "qty": 1,
+   "price_ticks": 790,
+   "event_time_ns": 2000,
+   "recv_time_ns": 1100
+  }
  ]
 }

@@ -1,0 +1,114 @@
+[
+ {
+  "defect": "Spec rule 5 requires prompt_compliance_only to take precedence over the threshold comparison even when margin_num >= 0; both conditions must hold at once with threshold_num == 0.",
+  "mutant": "m74_prompt_only_requires_negative_margin",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires correct in {0,1} (integer) and points integer >= 1 for every row, on prompt_gave_answer==1 as well as ==0; rule 1 also requires item_id integer >=0 unique on every row.",
+  "mutant": "m75_exposed_correct_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires correct in {0,1} (integer) and points integer >= 1 for every row, on prompt_gave_answer==1 as well as ==0; rule 1 also requires item_id integer >=0 unique on every row.",
+  "mutant": "m76_exposed_points_range_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires correct in {0,1} (integer) and points integer >= 1 for every row, on prompt_gave_answer==1 as well as ==0; rule 1 also requires item_id integer >=0 unique on every row.",
+  "mutant": "m77_exposed_item_id_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires a result row to be a list of exactly four elements; a row with extra elements must return invalid without raising.",
+  "mutant": "m78_row_extra_element_accepted",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires correct and prompt_gave_answer to be exactly 0 or 1; negative integers such as -1 are out of range and must return invalid.",
+  "mutant": "m79_negative_correct_allowed",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires correct and prompt_gave_answer to be exactly 0 or 1; negative integers such as -1 are out of range and must return invalid.",
+  "mutant": "m80_negative_prompt_flag_allowed",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rules 4-5 require margin_num < 0 to yield capability_below_threshold when threshold_num == threshold_den (threshold 1/1) and capability_points < total_points.",
+  "mutant": "m81_threshold_one_ratio_below_as_equal",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires points to be a JSON integer >= 1 (boolean excluded); this must hold on prompt-exposed rows as well as clean ones, including points=0.",
+  "mutant": "m82_exposed_points_bool_allowed",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "1/74"
+ },
+ {
+  "defect": "Spec rule 1 requires points to be a JSON integer >= 1 (boolean excluded); this must hold on prompt-exposed rows as well as clean ones, including points=0.",
+  "mutant": "m83_exposed_points_all_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/65",
+  "after": "2/74"
+ },
+ {
+  "defect": "Spec rules 3 and 5 require insufficient (sample floors) to take precedence over prompt_compliance_only, but no fixture has a floor violation together with capability_points==0 and compliance_points>0.",
+  "mutant": "m84_prompt_only_before_floor",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/80"
+ },
+ {
+  "defect": "Spec rule 1 requires item_id to repeat no earlier item_id, but the only duplicate fixture has the duplicate in adjacent rows, so non-adjacent duplicates are untested.",
+  "mutant": "m85_nonadjacent_duplicate_allowed",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/80"
+ },
+ {
+  "defect": "Spec rule 1 says a boolean is not an integer, so correct must reject booleans on prompt_gave_answer==1 rows too, not only on prompt_gave_answer==0 rows.",
+  "mutant": "m86_exposed_correct_bool_allowed",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/80"
+ },
+ {
+  "defect": "Spec rule 1 says item_id must be an integer (boolean excluded) on every row, including prompt_gave_answer==1 rows, not only its range and uniqueness.",
+  "mutant": "m87_exposed_item_id_bool_allowed",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/80"
+ },
+ {
+  "defect": "Spec rule 1 requires prompt_gave_answer to be an integer in {0,1} on every row, including rows with correct==0; all current invalid prompt-flag fixtures use correct==1.",
+  "mutant": "m88_prompt_flag_unchecked_when_correct_zero",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/80"
+ },
+ {
+  "defect": "Spec rule 5 states margin_num==0 yields capability_at_threshold, so capability_points==0 and compliance_points==0 with threshold_num==0 must be at_threshold; existing zero-capability fixture uses threshold 1/2 and existing zero-threshold fixture has capability_points>0.",
+  "mutant": "m89_zero_capability_not_at_threshold",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "1/80"
+ }
+]

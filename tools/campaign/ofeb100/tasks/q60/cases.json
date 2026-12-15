@@ -808,6 +808,133 @@
       "fails": [
         "m8"
       ]
+    },
+    {
+      "name": "negative_non_positive_trades",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_non_positive_trades.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "invalid_sample"
+      }
+    },
+    {
+      "name": "negative_non_integer_trades",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_non_integer_trades.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "invalid_sample"
+      }
+    },
+    {
+      "name": "negative_non_integer_interval_element",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_non_integer_interval_element.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "invalid_interval"
+      }
+    },
+    {
+      "name": "negative_non_list_interval",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_non_list_interval.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "invalid_interval"
+      }
+    },
+    {
+      "name": "negative_single_session_invalid_sample",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_single_session_invalid_sample.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "invalid_sample"
+      }
+    },
+    {
+      "name": "negative_overlap_single_session",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_overlap_single_session.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "overlapping_sessions"
+      }
+    },
+    {
+      "name": "negative_non_integer_upper_interval",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_non_integer_upper_interval.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 267,
+        "required_lo_cents": 150,
+        "status": "invalid_interval"
+      }
+    },
+    {
+      "name": "negative_overlap_empty_sessions",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_overlap_empty_sessions.json",
+      "expected": {
+        "disposition": "reject",
+        "required_hi_cents": 0,
+        "required_lo_cents": 0,
+        "status": "overlapping_sessions"
+      }
+    },
+    {
+      "name": "boundary_negative_upper_endpoint",
+      "kind": "boundary",
+      "invariants": [
+        "outward_rounding",
+        "exact_rational_band"
+      ],
+      "fixture": "fixtures/boundary_negative_upper_endpoint.json",
+      "expected": {
+        "disposition": "accept",
+        "required_hi_cents": -2,
+        "required_lo_cents": -3,
+        "status": "adequate"
+      }
     }
   ]
 }

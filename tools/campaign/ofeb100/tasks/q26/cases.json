@@ -70,6 +70,20 @@
       "kind": "positive",
       "boundary": true,
       "expected": "a non-positive estimate is named even when the interval lower bound is positive"
+    },
+    {
+      "name": "zero_estimate_positive_ci_low",
+      "fixture": "fixtures/zero_estimate_positive_ci_low.json",
+      "kind": "positive",
+      "boundary": true,
+      "expected": "a zero estimate is named even when the interval lower bound is positive"
+    },
+    {
+      "name": "positive_estimate_negative_ci_low",
+      "fixture": "fixtures/positive_estimate_negative_ci_low.json",
+      "kind": "positive",
+      "boundary": true,
+      "expected": "a positive estimate with a negative interval lower bound is a non-positive holdout excess boundary"
     }
   ]
 }

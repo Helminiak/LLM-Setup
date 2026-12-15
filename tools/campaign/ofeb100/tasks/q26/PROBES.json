@@ -4,55 +4,69 @@
   "mutant": "m4_ignores_loso_zero",
   "signal": "case_mismatch",
   "before": "0/12",
-  "after": "4/18"
+  "after": "12/26"
  },
  {
   "defect": "No case returns MULTIPLE_TESTING_NOT_CORRECTED",
   "mutant": "m5_ignores_unadjusted_multiplicity",
   "signal": "case_mismatch",
   "before": "0/12",
-  "after": "4/18"
+  "after": "12/26"
  },
  {
   "defect": "Selection checks alone cannot establish positive excess",
   "mutant": "m6_omits_positive_excess_gate",
   "signal": "case_mismatch",
   "before": "0/12",
-  "after": "2/18"
+  "after": "10/26"
  },
  {
   "defect": "No case reaching gate 7 has a positive estimate with ci95 low <= 0: the 'interval excludes zero' requirement is unexercised",
   "mutant": "m10_gate7_and_instead_of_or",
   "signal": "case_mismatch",
   "before": "0/18",
-  "after": "4/22"
+  "after": "8/26"
  },
  {
   "defect": "Exact boundary ci95_ticks[0] == 0 never reaches gate 7 (the [0,4] fixtures stop at earlier gates), so '< 0' in place of '<= 0' survives",
   "mutant": "m11_gate7_strict_less_ci_low",
   "signal": "case_mismatch",
   "before": "0/18",
-  "after": "2/22"
+  "after": "2/26"
  },
  {
   "defect": "Mutants checking only estimate <= 0, only ci95 low <= 0, ci95 upper <= 0, or 'and' instead of 'or' all survive all nine cases",
   "mutant": "m7_gate7_only_estimate",
   "signal": "case_mismatch",
   "before": "0/18",
-  "after": "2/22"
+  "after": "4/26"
  },
  {
   "defect": "Mutants checking only estimate <= 0, only ci95 low <= 0, ci95 upper <= 0, or 'and' instead of 'or' all survive all nine cases",
   "mutant": "m8_gate7_only_ci_low",
   "signal": "case_mismatch",
   "before": "0/18",
-  "after": "2/22"
+  "after": "4/26"
  },
  {
   "defect": "Mutants checking only estimate <= 0, only ci95 low <= 0, ci95 upper <= 0, or 'and' instead of 'or' all survive all nine cases",
   "mutant": "m9_gate7_only_ci_upper",
   "signal": "case_mismatch",
   "before": "0/18",
-  "after": "4/22"
+  "after": "8/26"
+ },
+ {
+  "defect": "Mutants checking only estimate <= 0, only ci95 low <= 0, ci95 upper <= 0, or 'and' instead of 'or' all survive all nine cases",
+  "mutant": "m10_gate7_and_instead_of_or",
+  "signal": "case_mismatch",
+  "before": "0/18",
+  "after": "8/26"
+ },
+ {
+  "defect": "estimate_ticks < 0 in place of <= 0 still passes; estimate=0, ci95=[1,4] on an otherwise clean payload gives selection_step == NON_POSITIVE_HOLDOUT_EXCESS",
+  "mutant": "m12_gate7_strict_less_estimate",
+  "signal": "case_mismatch",
+  "before": "0/18",
+  "after": "2/26"
  }
 ]

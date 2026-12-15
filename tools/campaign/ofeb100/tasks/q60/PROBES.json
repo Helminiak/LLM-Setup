@@ -1,0 +1,65 @@
+[
+  {
+    "defect": "Rule 2 requires invalid_sample when any session's trades is not positive, but no fixture contains trades <= 0 or a non-integer trades.",
+    "mutant": "m14_trades_not_positive",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rule 2 requires invalid_sample when any session's trades is not positive, but no fixture contains trades <= 0 or a non-integer trades.",
+    "mutant": "m15_non_integer_trades",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rule 6 requires invalid_interval when claim_interval is not a two-element list of integers, but the suite only tests a 3-element list and a reversed pair; no fixture has a non-integer element or non-list value.",
+    "mutant": "m16_non_integer_interval",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rule 6 requires invalid_interval when claim_interval is not a two-element list of integers, but the suite only tests a 3-element list and a reversed pair; no fixture has a non-integer element or non-list value.",
+    "mutant": "m17_non_list_interval",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rules must apply in order (rule 2 invalid_sample before rule 3 insufficient_sample), but no fixture has a single session that also violates rule 2.",
+    "mutant": "m18_order_insufficient_before_invalid",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rule 1 overlapping_sessions must precede rule 3 insufficient_sample, but no fixture sets sessions_overlap true with fewer than two sessions.",
+    "mutant": "m19_order_insufficient_before_overlap",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rule 6 requires claim_interval to be a two-element list of integers, so a non-integer upper element must return invalid_interval, but only the lower element is ever tested non-integer.",
+    "mutant": "m20_upper_non_integer_interval",
+    "signal": "case_mismatch",
+    "before": "0/60",
+    "after": "2/66"
+  },
+  {
+    "defect": "Rule 1 (sessions_overlap true -> overlapping_sessions) must precede rule 2, including rule 2's empty-sessions branch, but no fixture has sessions empty with sessions_overlap true.",
+    "mutant": "m21_order_overlap_after_empty",
+    "signal": "case_mismatch",
+    "before": "0/60",
+    "after": "2/66"
+  },
+  {
+    "defect": "required_hi_cents must be the ceiling of the exact upper endpoint toward positive infinity for both signs, but no fixture has a negative non-integer exact upper endpoint.",
+    "mutant": "m22_negative_upper_ceiling",
+    "signal": "case_mismatch",
+    "before": "0/60",
+    "after": "2/66"
+  }
+]

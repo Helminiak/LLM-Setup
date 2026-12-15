@@ -576,6 +576,589 @@
    "fails": [
     "m7"
    ]
+  },
+  {
+   "name": "invalid_q_den_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_q_den_nonpositive.json"
+  },
+  {
+   "name": "invalid_q_num_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_q_num_negative.json"
+  },
+  {
+   "name": "invalid_q_num_exceeds_q_den",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_q_num_exceeds_q_den.json"
+  },
+  {
+   "name": "invalid_min_events_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_min_events_negative.json"
+  },
+  {
+   "name": "invalid_empty_family",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "family_denominator"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_empty_family.json"
+  },
+  {
+   "name": "invalid_variant_id_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_variant_id_nonpositive.json"
+  },
+  {
+   "name": "invalid_events_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_events_nonpositive.json"
+  },
+  {
+   "name": "invalid_p_den_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_p_den_nonpositive.json"
+  },
+  {
+   "name": "invalid_p_num_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_p_num_negative.json"
+  },
+  {
+   "name": "invalid_p_num_exceeds_p_den",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_p_num_exceeds_p_den.json"
+  },
+  {
+   "name": "interaction_unknown_leg_with_row_invalid",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/interaction_unknown_leg_with_row_invalid.json"
+  },
+  {
+   "name": "interaction_unknown_leg_with_toplevel_invalid",
+   "kind": "interaction",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/interaction_unknown_leg_with_toplevel_invalid.json"
+  },
+  {
+   "name": "boundary_negative_rejected_cents",
+   "kind": "boundary",
+   "invariants": [
+    "integer_cents_economics"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 1,
+    "cutoff_rank": 1,
+    "rejected": [
+     301
+    ],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": -75000
+   },
+   "fixture": "fixtures/boundary_negative_rejected_cents.json"
+  },
+  {
+   "name": "boundary_thin_ascending_order",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_ranking",
+    "sample_floor_lane"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 3,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     310
+    ],
+    "thin": [
+     311,
+     312
+    ],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_thin_ascending_order.json"
+  },
+  {
+   "name": "boundary_q_num_zero",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "exact_rational_threshold"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 1,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     401
+    ],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_q_num_zero.json"
+  },
+  {
+   "name": "boundary_min_events_zero",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor_lane"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 1,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [
+     402
+    ],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_min_events_zero.json"
+  },
+  {
+   "name": "boundary_p_num_zero",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "bh_step_up"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 1,
+    "cutoff_rank": 1,
+    "rejected": [
+     403
+    ],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 37500
+   },
+   "fixture": "fixtures/boundary_p_num_zero.json"
+  },
+  {
+   "name": "boundary_thin_invalid_p",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor_lane"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_thin_invalid_p.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m13_unknown_before_other_invalid",
+    "m14_clamps_negative_rejected_cents",
+    "m15_thin_not_sorted",
+    "m16_rejects_zero_lower_bounds",
+    "m18_leg_checked_only_tested",
+    "m19_rejects_only_zero_bounds",
+    "m2",
+    "m20_all_thin_early_zero_family_size",
+    "m21_zero_equality_not_inclusive",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m12_invalid_predicates_deleted",
+    "m17_validate_p_only_tested"
+   ]
+  },
+  {
+   "name": "boundary_thin_unknown_leg",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "sample_floor_lane"
+   ],
+   "expected": {
+    "status": "unknown_leg",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_thin_unknown_leg.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12_invalid_predicates_deleted",
+    "m13_unknown_before_other_invalid",
+    "m14_clamps_negative_rejected_cents",
+    "m15_thin_not_sorted",
+    "m16_rejects_zero_lower_bounds",
+    "m17_validate_p_only_tested",
+    "m19_rejects_only_zero_bounds",
+    "m2",
+    "m20_all_thin_early_zero_family_size",
+    "m21_zero_equality_not_inclusive",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m18_leg_checked_only_tested"
+   ]
+  },
+  {
+   "name": "invalid_events_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_events_negative.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m13_unknown_before_other_invalid",
+    "m14_clamps_negative_rejected_cents",
+    "m15_thin_not_sorted",
+    "m16_rejects_zero_lower_bounds",
+    "m17_validate_p_only_tested",
+    "m18_leg_checked_only_tested",
+    "m2",
+    "m20_all_thin_early_zero_family_size",
+    "m21_zero_equality_not_inclusive",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m12_invalid_predicates_deleted",
+    "m19_rejects_only_zero_bounds"
+   ]
+  },
+  {
+   "name": "invalid_variant_id_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "expected": {
+    "status": "invalid",
+    "family_size": 0,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/invalid_variant_id_negative.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m13_unknown_before_other_invalid",
+    "m14_clamps_negative_rejected_cents",
+    "m15_thin_not_sorted",
+    "m16_rejects_zero_lower_bounds",
+    "m17_validate_p_only_tested",
+    "m18_leg_checked_only_tested",
+    "m2",
+    "m20_all_thin_early_zero_family_size",
+    "m21_zero_equality_not_inclusive",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m12_invalid_predicates_deleted",
+    "m19_rejects_only_zero_bounds"
+   ]
+  },
+  {
+   "name": "boundary_all_thin_family",
+   "kind": "boundary",
+   "invariants": [
+    "family_denominator",
+    "sample_floor_lane",
+    "deterministic_ranking"
+   ],
+   "expected": {
+    "status": "none",
+    "family_size": 3,
+    "cutoff_rank": 0,
+    "rejected": [],
+    "retained": [],
+    "thin": [
+     429,
+     430,
+     431
+    ],
+    "rejected_cents": 0
+   },
+   "fixture": "fixtures/boundary_all_thin_family.json",
+   "passes": [
+    "alt_correct",
+    "m1",
+    "m10",
+    "m11",
+    "m12_invalid_predicates_deleted",
+    "m13_unknown_before_other_invalid",
+    "m14_clamps_negative_rejected_cents",
+    "m16_rejects_zero_lower_bounds",
+    "m17_validate_p_only_tested",
+    "m18_leg_checked_only_tested",
+    "m19_rejects_only_zero_bounds",
+    "m2",
+    "m21_zero_equality_not_inclusive",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "reference"
+   ],
+   "fails": [
+    "m15_thin_not_sorted",
+    "m20_all_thin_early_zero_family_size"
+   ]
+  },
+  {
+   "name": "boundary_zero_zero_equality",
+   "kind": "boundary",
+   "invariants": [
+    "exact_rational_threshold",
+    "bh_step_up",
+    "correction_binds"
+   ],
+   "expected": {
+    "status": "discoveries",
+    "family_size": 1,
+    "cutoff_rank": 1,
+    "rejected": [
+     441
+    ],
+    "retained": [],
+    "thin": [],
+    "rejected_cents": 25000
+   },
+   "fixture": "fixtures/boundary_zero_zero_equality.json",
+   "passes": [
+    "alt_correct",
+    "m10",
+    "m11",
+    "m12_invalid_predicates_deleted",
+    "m13_unknown_before_other_invalid",
+    "m14_clamps_negative_rejected_cents",
+    "m15_thin_not_sorted",
+    "m17_validate_p_only_tested",
+    "m18_leg_checked_only_tested",
+    "m19_rejects_only_zero_bounds",
+    "m2",
+    "m20_all_thin_early_zero_family_size",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m8",
+    "reference"
+   ],
+   "fails": [
+    "m1",
+    "m16_rejects_zero_lower_bounds",
+    "m21_zero_equality_not_inclusive",
+    "m7",
+    "m9"
+   ]
   }
  ]
 }

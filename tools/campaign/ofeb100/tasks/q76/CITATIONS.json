@@ -1,0 +1,7 @@
+[
+ {
+  "defect": "The candidate-facing contract must state the seq-tie rule it grades; task.json prompt says '`event_id` ties are broken by `event_id`' and omits the explicit same-seq window-edge rule present in spec.md.",
+  "quote": "A tie on `seq` is resolved by ascending `event_id`, so an event at the same `seq` as a `replace_request` with a higher `event_id` lies inside the replace window and is ambiguous; an event at the same `seq` as a `replace_ack` with a lower `event_id` also lies inside that window.",
+  "source": "tools/campaign/ofeb100/tasks/q76/spec.md"
+ }
+]

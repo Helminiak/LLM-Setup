@@ -66,10 +66,7 @@ def _valid(p):
     for row in events:
         if not isinstance(row, list) or len(row) != 6:
             return False
-        received_at = row[5]
-        if not _is_int(received_at) or received_at < 0:
-            return False
-        seq, kind, qty, px, event_time, _rt = row
+        seq, kind, qty, px, event_time, received_at = row
         if not _is_int(seq) or seq <= 0:
             return False
         if not isinstance(kind, str) or kind not in KINDS:
@@ -77,6 +74,8 @@ def _valid(p):
         if not _is_int(qty) or not _is_int(px):
             return False
         if not _is_int(event_time) or event_time < 0:
+            return False
+        if not _is_int(received_at) or received_at < 0:
             return False
         if event_time > received_at:
             return False
@@ -86,7 +85,7 @@ def _valid(p):
         else:
             if qty != 0 or px != 0:
                 return False
-        key = (seq, kind, qty, px, event_time)
+        key = (seq, kind, qty, px, event_time, received_at)
         if seq in seen:
             if seen[seq] != key:
                 return False

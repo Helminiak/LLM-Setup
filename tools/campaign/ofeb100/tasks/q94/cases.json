@@ -3378,6 +3378,263 @@
     "net_realized_sign": 1
    },
    "boundary": true
+  },
+  {
+   "name": "invalid_calendar_spread_fill_price_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_calendar_spread_fill_price_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "invalid_calendar_spread_open_lot_price_float",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_calendar_spread_open_lot_price_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_snapshot_session_negative",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_snapshot_session_negative.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_unknown_leg_unhashable_list",
+   "kind": "boundary",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/boundary_unknown_leg_unhashable_list.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "positive_fifo_partial_snapshot_lot_remainder_second_fill",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency",
+    "fee_once_per_unique_fill"
+   ],
+   "fixture": "fixtures/positive_fifo_partial_snapshot_lot_remainder_second_fill.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     21,
+     22
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 100000,
+    "fees_cents": 10,
+    "net_realized_cents": 99990,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "boundary_unknown_leg_zero_fill_price",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/boundary_unknown_leg_zero_fill_price.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_unknown_leg_negative_lot_price",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/boundary_unknown_leg_negative_lot_price.json",
+   "expected": {
+    "status": "unknown_leg",
+    "reason": "unknown_leg",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_open_lot_side_non_string_integer",
+   "kind": "negative",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_open_lot_side_non_string_integer.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "positive_crossing_opens_remainder_closed_by_later_fill",
+   "kind": "positive",
+   "invariants": [
+    "fifo_realized_pnl_exact",
+    "snapshot_lot_consistency",
+    "fee_once_per_unique_fill"
+   ],
+   "fixture": "fixtures/positive_crossing_opens_remainder_closed_by_later_fill.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "applied_fill_ids": [
+     31,
+     32
+    ],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 12500,
+    "fees_cents": 24,
+    "net_realized_cents": 12476,
+    "realized_pnl_sign": 1,
+    "net_realized_sign": 1
+   }
+  },
+  {
+   "name": "negative_corrupt_duplicate_applied_fill_ids_nonadjacent",
+   "kind": "negative",
+   "invariants": [
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/negative_corrupt_duplicate_applied_fill_ids_nonadjacent.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_corrupt_duplicate_applied_recovery_ids_nonadjacent",
+   "kind": "negative",
+   "invariants": [
+    "corrupt_snapshot_detection"
+   ],
+   "fixture": "fixtures/negative_corrupt_duplicate_applied_recovery_ids_nonadjacent.json",
+   "expected": {
+    "status": "corrupt_snapshot",
+    "reason": "corrupt_snapshot",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
+  },
+  {
+   "name": "negative_conflict_fill_id_nonadjacent",
+   "kind": "negative",
+   "invariants": [
+    "conflict_detection"
+   ],
+   "fixture": "fixtures/negative_conflict_fill_id_nonadjacent.json",
+   "expected": {
+    "status": "conflict",
+    "reason": "conflict",
+    "applied_fill_ids": [],
+    "duplicate_fill_ids": [],
+    "position": 0,
+    "realized_pnl_cents": 0,
+    "fees_cents": 0,
+    "net_realized_cents": 0,
+    "realized_pnl_sign": 0,
+    "net_realized_sign": 0
+   }
   }
  ]
 }

@@ -13,7 +13,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
 - `CITATIONS.json` 667741bb9172881ebf7f234533818cdb03e6493d2026901d7f0274adfd19c29b
-- `PROBES.json` 7b9b99e786f08922cc66c8d50187432f57c63b40f9713d554828487d45f5397b
+- `PROBES.json` 8fe3edf02076163601c9ffcde96d800c5dd728caa99d0a72a46fec8a59d44042
 - `PROBES.md` f3b743aebde8d617f279e10ab5d1e1e359e4929761157f009c1e0dba95767704
 - `alt_correct.py` e49c0ea22ef1a718c4cd4e3dc2ffe473e3f649ebaaf424ecc700d3781a1ca08e
 - `cases.json` 094dc7907490ad836bad725ab3e6a0274bfb0f764027ddf3220354ecec487e6f
@@ -176,9 +176,9 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m61_overfill_accepts_position_reversal.py` d2a8404fb0764d5f5084c577f7d16be4582db6793a87c96c0bbd01cd41156ce3
 - `mutants/m62_position_balance_ignored.py` 5f26543ba816dadec03fb5e1c07dec8cbd0b7c5084af52423590ad8ad5bd4a55
 - `mutants/m63_duplicate_conflict_compares_received_at_only.py` 2b81463062aa0f4f17a0eac064376696e90952493c5fb8e474f4f962633b60bb
-- `mutants/m64_validate_future_records.py` 8c968be4293fc3b76aff0db6c8966d41b54b5ff10630348c2b2a26f26b6f507a
+- `mutants/m64_validate_future_records.py` bee04dc2dea5e7fe8219c71cc9c9fcf0bd00b4d391d70fcd82c2b0d3b671e2d0
 - `mutants/m65_duplicate_identity_includes_received_at.py` bf0e77e990aeb0f62a589a66a041d932c9567fcfcefcb65a22673cc6e611a6d4
-- `mutants/m66_future_count_dedups_future_records.py` e2330162586f3f908e31d1d28752e25523ef18e0a7e737f21389eeb3eeb73a9e
+- `mutants/m66_future_count_dedups_future_records.py` 1411588d844e19994430b588163a439904185b71775b55ae4443fda0eac9d408
 - `reference.py` ec41b11046ed3a40b18f3a9092733a69bcace7c8a3020dac974ea587f1ba199d
 - `spec.md` 3994807c38866f600e971748735ec7b81ef947eccf681669e9371ea2eca79a76
-- `task.json` 675bb8e7bce08c7d4b9ab86c36d471a9d99fab094ff7757c8ac5b1b40d18747a
+- `task.json` 6b1c37b8dacda897b96d8d225d64a44a339d453e704d5841c7e43dd8fd1ab76d

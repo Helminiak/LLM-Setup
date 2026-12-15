@@ -1,3 +1,6 @@
+# violates: failsafe_on_stale_or_unknown
+# Exact-duplicate detection keys only on (event_id, exchange_seq), so distinct records sharing
+# that pair are collapsed instead of being recognized as a same-rank conflict.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

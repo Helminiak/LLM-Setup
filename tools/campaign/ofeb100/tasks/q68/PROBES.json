@@ -1,0 +1,58 @@
+[
+ {
+  "defect": "Rule 8 must attribute a trade whose total_ticks is negative (spec line 13 says total_ticks may be negative or zero) without rejecting it.",
+  "mutant": "m8_reject_negative_total",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "1/28"
+ },
+ {
+  "defect": "Rule 7 requires imbalance when components is empty and total_ticks is nonzero, since the empty sum 0 differs from total_ticks.",
+  "mutant": "m9_empty_components_imbalance_skipped",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "1/28"
+ },
+ {
+  "defect": "Rule 8's repeated-identical-bucket rule applies to both buckets: [\"slippage\",\"slippage\"] is one slippage contribution, not two.",
+  "mutant": "m10_duplicate_slippage_double",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "1/28"
+ },
+ {
+  "defect": "Rule 1 admits components recorded at t == 0, but no fixture contains a component with t == 0.",
+  "mutant": "m11_reject_t_zero",
+  "signal": "case_mismatch",
+  "before": "0/28",
+  "after": "1/33"
+ },
+ {
+  "defect": "Rule 1 rejects comp_id <= 0, but only comp_id == 0 is tested; negative comp_id is never exercised.",
+  "mutant": "m12_accept_negative_comp_id",
+  "signal": "case_mismatch",
+  "before": "0/28",
+  "after": "1/33"
+ },
+ {
+  "defect": "Rule 7 requires status imbalance whenever sum(amount_ticks) != total_ticks, but no case has sum(amount_ticks) > total_ticks.",
+  "mutant": "m13_imbalance_only_under_total",
+  "signal": "case_mismatch",
+  "before": "0/28",
+  "after": "1/33"
+ },
+ {
+  "defect": "Rule 3 overlap must trigger for any component carrying both buckets, but every overlap fixture puts both buckets on the first component only.",
+  "mutant": "m14_overlap_first_component_only",
+  "signal": "case_mismatch",
+  "before": "0/28",
+  "after": "1/33"
+ },
+ {
+  "defect": "Rule 3 requires overlap when a component contains both named buckets even if it also contains an unknown bucket, but no fixture combines both buckets with an extra bucket name in one component.",
+  "mutant": "m15_overlap_requires_exact_buckets",
+  "signal": "case_mismatch",
+  "before": "0/28",
+  "after": "1/33"
+ }
+]

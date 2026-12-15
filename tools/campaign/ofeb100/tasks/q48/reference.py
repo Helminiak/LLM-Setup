@@ -27,8 +27,14 @@ def assess(packet):
     if excess < 0:
         excess = 0
     cost = qty * spread * tick_cents
-    move = packet["forward_move_points"] if side == "buy" else -packet["forward_move_points"]
-    gross = qty * move * 5000
+    if instrument == "outright":
+        raw_move = packet["forward_move_points"]
+        move_cents = 5000
+    else:
+        raw_move = packet["forward_spread_ticks"]
+        move_cents = 250
+    move = raw_move if side == "buy" else -raw_move
+    gross = qty * move * move_cents
     net = gross - cost
 
     if excess == 0:

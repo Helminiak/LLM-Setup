@@ -1,0 +1,100 @@
+[
+  {
+    "defect": "Spec rule 2 requires abs(offset_ns) > max_offset_ns to reject, including negative offsets, but no case exercises a negative offset beyond the bound.",
+    "mutant": "m27_negative_offset_not_abs",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "1/72"
+  },
+  {
+    "defect": "Spec rule 2 gives delay_exceeded precedence over offset_exceeded, but no case has delay_ns > max_delay_ns and abs(offset_ns) > max_offset_ns simultaneously.",
+    "mutant": "m28_offset_precedes_delay",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "1/72"
+  },
+  {
+    "defect": "Spec rule 2 gives stale_sample precedence over delay_exceeded (and over offset_exceeded), but no case has age_ns > max_age_ns together with delay_ns > max_delay_ns.",
+    "mutant": "m29_delay_precedes_stale",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "1/72"
+  },
+  {
+    "defect": "Spec rule 2 requires evaluating samples in ascending seq and stopping at the first usable sample, so an unusable lower-seq sample must be skipped when a higher-seq sample is usable.",
+    "mutant": "m30_first_unusable_not_skipped",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "1/72"
+  },
+  {
+    "defect": "Spec rule 1 states booleans are not integers, so any boolean in an integer field must return the invalid object.",
+    "mutant": "m31_bool_accepted_as_int",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "1/72"
+  },
+  {
+    "defect": "Spec rule 1 conditions 4-6 require each non-negative bound to be both an integer and >=0, but type/range errors are exercised on only one bound each (max_offset only negative, max_delay only non-int, max_age only negative).",
+    "mutant": "m32_bound_validation_partial",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "3/72"
+  },
+  {
+    "defect": "Rule 2 admits a sample whose delay_ns equals 0 (only delay_ns < 0 is negative_delay), but no case exercises delay_ns == 0.",
+    "mutant": "m33_delay_zero_rejected",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "1/99"
+  },
+  {
+    "defect": "Rule 1 condition 19 allows t4_ref_ns == audit_at_ns (age 0), but no valid case has t4_ref_ns == audit_at_ns.",
+    "mutant": "m34_t4_equals_audit_at_invalid",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "1/99"
+  },
+  {
+    "defect": "Rule 1 condition 17 allows t1_ref_ns == t4_ref_ns (t1 <= t4), but no case has t1_ref_ns == t4_ref_ns.",
+    "mutant": "m35_t1_equals_t4_invalid",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "1/99"
+  },
+  {
+    "defect": "Rule 1 condition 15 requires each of the four sample timestamp fields t1,t2,t3,t4 to be an integer, but invalid_sample_ts_not_int only makes t2 non-integer.",
+    "mutant": "m36_sample_ts_only_t2_int",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "6/99"
+  },
+  {
+    "defect": "Rule 1 states booleans are not integers for every integer field, but the only boolean fixture is invalid_event_local_bool for event local_ns.",
+    "mutant": "m37_bool_accepted_except_event_local",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "12/99"
+  },
+  {
+    "defect": "Rule 1 condition 2 requires all seven required keys, but only missing 'links' is tested.",
+    "mutant": "m38_missing_key_only_links",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "6/99"
+  },
+  {
+    "defect": "Rule 1 conditions 13, 22 and 29 require seq, event_id and link endpoints to be integers > 0; non-integer values are untested (only zero values).",
+    "mutant": "m39_id_fields_non_int_accepted",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "5/99"
+  },
+  {
+    "defect": "Rule 5 requires a link to be unresolved whenever either endpoint is any rejected event, but the only rejected-endpoint link case uses an unknown_system event.",
+    "mutant": "m40_link_unresolved_only_unknown_system",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "2/99"
+  }
+]

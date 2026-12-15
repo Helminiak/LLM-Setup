@@ -37,7 +37,7 @@
 
 - [OWNER] E02, [flow_engine.py](../../evidence/flow_engine.py), separates `profile_levels` for the developing session from the prior-session levels loaded by `--prior`, and records completed RTH levels in `on_second`. This assignment reuses that separation. The packet contains the engine source. The task supplies value bounds directly and does not score profile construction.
 - [VENDOR] E05, [THEORY_OF_OPERATION.md](../../evidence/THEORY_OF_OPERATION.md), pipeline steps 2 and 5, is a decompilation-derived analysis documenting developing and completed profiles with prior-session value as an auction reference. E01, [FLOW42-MATRIX.md](../../evidence/FLOW42-MATRIX.md), records partial coverage and missing prior-session context for the local classifier. The packet has no paired chart and replay trace to adjudicate a discrepancy in live profile levels.
-- [OWNER] The evidence register defines rows for Q01–Q20 only; Q24 has no register row. Reuse and gap are stated inline here.
+- [OWNER] There is no Q24 register row in EVIDENCE-REGISTER.md. The register defines rows for Q01–Q20 only; reuse and gap are stated inline here.
 - [OWNER] Source designation, revision ranking and the comparison field are assignment additions. Fixtures deliberately include a developing snapshot and a completed replay that classify the same price differently. The returned comparison records the disagreement, while source designation determines which classification the report uses. No marker corpus, including holdout markers, enters the task.
 
 ## Boundaries

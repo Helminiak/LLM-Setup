@@ -1,851 +1,1268 @@
 {
-  "cases": [
-    {
-      "name": "positive_compliant_all_rules_within_budget",
-      "kind": "positive",
-      "invariants": [
-        "permissive_threshold",
-        "too_tight_threshold",
-        "per_rule_scoping",
-        "status_precedence",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/positive_compliant_all_rules_within_budget.json",
-      "expected": {
-        "status": "compliant",
-        "rule_verdicts": [
-          [
-            1,
-            "compliant",
-            1,
-            0,
-            1
-          ],
-          [
-            10,
-            "compliant",
-            0,
-            0,
-            0
-          ]
-        ],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 1,
-        "total_false_rejects": 0,
-        "net_bias": 1
-      }
-    },
-    {
-      "name": "positive_permissive_names_rule",
-      "kind": "positive",
-      "invariants": [
-        "permissive_threshold",
-        "defect_names_rule",
-        "per_rule_scoping",
-        "status_precedence",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/positive_permissive_names_rule.json",
-      "expected": {
-        "status": "permissive",
-        "rule_verdicts": [
-          [
-            3,
-            "compliant",
-            1,
-            0,
-            1
-          ],
-          [
-            7,
-            "permissive",
-            2,
-            0,
-            2
-          ]
-        ],
-        "defects": [
-          [
-            7,
-            "permissive",
-            30
-          ]
-        ],
-        "permissive_rules": [
-          7
-        ],
-        "tight_rules": [],
-        "total_leaks": 3,
-        "total_false_rejects": 0,
-        "net_bias": 3
-      }
-    },
-    {
-      "name": "positive_too_tight_negative_bias",
-      "kind": "positive",
-      "invariants": [
-        "too_tight_threshold",
-        "defect_names_rule",
-        "signed_net_bias",
-        "status_precedence"
-      ],
-      "fixture": "fixtures/positive_too_tight_negative_bias.json",
-      "expected": {
-        "status": "too_tight",
-        "rule_verdicts": [
-          [
-            5,
-            "too_tight",
-            0,
-            2,
-            -2
-          ],
-          [
-            6,
-            "compliant",
-            0,
-            1,
-            -1
-          ]
-        ],
-        "defects": [
-          [
-            5,
-            "too_tight",
-            41
-          ]
-        ],
-        "permissive_rules": [],
-        "tight_rules": [
-          5
-        ],
-        "total_leaks": 0,
-        "total_false_rejects": 3,
-        "net_bias": -3
-      }
-    },
-    {
-      "name": "positive_compliant_net_zero",
-      "kind": "positive",
-      "invariants": [
-        "signed_net_bias",
-        "permissive_threshold",
-        "too_tight_threshold",
-        "status_precedence"
-      ],
-      "fixture": "fixtures/positive_compliant_net_zero.json",
-      "expected": {
-        "status": "compliant",
-        "rule_verdicts": [
-          [
-            2,
-            "compliant",
-            1,
-            1,
-            0
-          ]
-        ],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 1,
-        "total_false_rejects": 1,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_leak_equal_budget_compliant",
-      "kind": "boundary",
-      "invariants": [
-        "permissive_threshold",
-        "status_precedence"
-      ],
-      "fixture": "fixtures/boundary_leak_equal_budget_compliant.json",
-      "expected": {
-        "status": "compliant",
-        "rule_verdicts": [
-          [
-            8,
-            "compliant",
-            2,
-            0,
-            2
-          ]
-        ],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 2,
-        "total_false_rejects": 0,
-        "net_bias": 2
-      }
-    },
-    {
-      "name": "boundary_leak_one_over_budget_permissive",
-      "kind": "boundary",
-      "invariants": [
-        "permissive_threshold",
-        "defect_names_rule",
-        "status_precedence"
-      ],
-      "fixture": "fixtures/boundary_leak_one_over_budget_permissive.json",
-      "expected": {
-        "status": "permissive",
-        "rule_verdicts": [
-          [
-            8,
-            "permissive",
-            3,
-            0,
-            3
-          ]
-        ],
-        "defects": [
-          [
-            8,
-            "permissive",
-            70
-          ]
-        ],
-        "permissive_rules": [
-          8
-        ],
-        "tight_rules": [],
-        "total_leaks": 3,
-        "total_false_rejects": 0,
-        "net_bias": 3
-      }
-    },
-    {
-      "name": "boundary_false_reject_equal_tight_budget_compliant",
-      "kind": "boundary",
-      "invariants": [
-        "too_tight_threshold",
-        "status_precedence",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/boundary_false_reject_equal_tight_budget_compliant.json",
-      "expected": {
-        "status": "compliant",
-        "rule_verdicts": [
-          [
-            9,
-            "compliant",
-            0,
-            2,
-            -2
-          ]
-        ],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 2,
-        "net_bias": -2
-      }
-    },
-    {
-      "name": "boundary_false_reject_one_over_tight_budget",
-      "kind": "boundary",
-      "invariants": [
-        "too_tight_threshold",
-        "defect_names_rule",
-        "status_precedence",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/boundary_false_reject_one_over_tight_budget.json",
-      "expected": {
-        "status": "too_tight",
-        "rule_verdicts": [
-          [
-            9,
-            "too_tight",
-            0,
-            3,
-            -3
-          ]
-        ],
-        "defects": [
-          [
-            9,
-            "too_tight",
-            90
-          ]
-        ],
-        "permissive_rules": [],
-        "tight_rules": [
-          9
-        ],
-        "total_leaks": 0,
-        "total_false_rejects": 3,
-        "net_bias": -3
-      }
-    },
-    {
-      "name": "boundary_both_directions_same_rule",
-      "kind": "boundary",
-      "invariants": [
-        "permissive_threshold",
-        "too_tight_threshold",
-        "status_precedence",
-        "defect_names_rule",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/boundary_both_directions_same_rule.json",
-      "expected": {
-        "status": "mixed",
-        "rule_verdicts": [
-          [
-            4,
-            "both",
-            2,
-            2,
-            0
-          ]
-        ],
-        "defects": [
-          [
-            4,
-            "permissive",
-            100
-          ],
-          [
-            4,
-            "too_tight",
-            102
-          ]
-        ],
-        "permissive_rules": [
-          4
-        ],
-        "tight_rules": [
-          4
-        ],
-        "total_leaks": 2,
-        "total_false_rejects": 2,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_mixed_across_two_rules",
-      "kind": "boundary",
-      "invariants": [
-        "status_precedence",
-        "signed_net_bias",
-        "too_tight_threshold",
-        "permissive_threshold",
-        "per_rule_scoping"
-      ],
-      "fixture": "fixtures/boundary_mixed_across_two_rules.json",
-      "expected": {
-        "status": "mixed",
-        "rule_verdicts": [
-          [
-            1,
-            "too_tight",
-            0,
-            1,
-            -1
-          ],
-          [
-            2,
-            "permissive",
-            1,
-            0,
-            1
-          ]
-        ],
-        "defects": [
-          [
-            1,
-            "too_tight",
-            110
-          ],
-          [
-            2,
-            "permissive",
-            111
-          ]
-        ],
-        "permissive_rules": [
-          2
-        ],
-        "tight_rules": [
-          1
-        ],
-        "total_leaks": 1,
-        "total_false_rejects": 1,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_zero_budgets_no_defects_compliant",
-      "kind": "boundary",
-      "invariants": [
-        "permissive_threshold",
-        "too_tight_threshold",
-        "status_precedence"
-      ],
-      "fixture": "fixtures/boundary_zero_budgets_no_defects_compliant.json",
-      "expected": {
-        "status": "compliant",
-        "rule_verdicts": [
-          [
-            3,
-            "compliant",
-            0,
-            0,
-            0
-          ]
-        ],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_both_same_rule_net_zero",
-      "kind": "boundary",
-      "invariants": [
-        "signed_net_bias",
-        "defect_names_rule",
-        "status_precedence",
-        "permissive_threshold",
-        "too_tight_threshold"
-      ],
-      "fixture": "fixtures/boundary_both_same_rule_net_zero.json",
-      "expected": {
-        "status": "mixed",
-        "rule_verdicts": [
-          [
-            4,
-            "both",
-            1,
-            1,
-            0
-          ]
-        ],
-        "defects": [
-          [
-            4,
-            "permissive",
-            130
-          ],
-          [
-            4,
-            "too_tight",
-            131
-          ]
-        ],
-        "permissive_rules": [
-          4
-        ],
-        "tight_rules": [
-          4
-        ],
-        "total_leaks": 1,
-        "total_false_rejects": 1,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_untested_rule_undetermined",
-      "kind": "boundary",
-      "invariants": [
-        "untested_not_compliant",
-        "status_precedence",
-        "per_rule_scoping"
-      ],
-      "fixture": "fixtures/boundary_untested_rule_undetermined.json",
-      "expected": {
-        "status": "undetermined",
-        "rule_verdicts": [
-          [
-            1,
-            "compliant",
-            0,
-            0,
-            0
-          ],
-          [
-            2,
-            "untested",
-            0,
-            0,
-            0
-          ]
-        ],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_unprobed_empty_probes",
-      "kind": "boundary",
-      "invariants": [
-        "status_precedence",
-        "untested_not_compliant",
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/boundary_unprobed_empty_probes.json",
-      "expected": {
-        "status": "unprobed",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_invalid_beats_unprobed",
-      "kind": "boundary",
-      "invariants": [
-        "validation_precedence",
-        "status_precedence"
-      ],
-      "fixture": "fixtures/boundary_invalid_beats_unprobed.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "boundary_witness_smallest_probe_shuffled",
-      "kind": "boundary",
-      "invariants": [
-        "defect_names_rule",
-        "per_rule_scoping",
-        "deterministic_order",
-        "status_precedence",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/boundary_witness_smallest_probe_shuffled.json",
-      "expected": {
-        "status": "mixed",
-        "rule_verdicts": [
-          [
-            5,
-            "too_tight",
-            0,
-            2,
-            -2
-          ],
-          [
-            6,
-            "permissive",
-            3,
-            0,
-            3
-          ]
-        ],
-        "defects": [
-          [
-            5,
-            "too_tight",
-            203
-          ],
-          [
-            6,
-            "permissive",
-            201
-          ]
-        ],
-        "permissive_rules": [
-          6
-        ],
-        "tight_rules": [
-          5
-        ],
-        "total_leaks": 3,
-        "total_false_rejects": 2,
-        "net_bias": 1
-      }
-    },
-    {
-      "name": "boundary_unordered_input_deterministic",
-      "kind": "boundary",
-      "invariants": [
-        "deterministic_order",
-        "per_rule_scoping",
-        "defect_names_rule",
-        "status_precedence",
-        "signed_net_bias"
-      ],
-      "fixture": "fixtures/boundary_unordered_input_deterministic.json",
-      "expected": {
-        "status": "too_tight",
-        "rule_verdicts": [
-          [
-            10,
-            "compliant",
-            1,
-            0,
-            1
-          ],
-          [
-            20,
-            "too_tight",
-            0,
-            2,
-            -2
-          ]
-        ],
-        "defects": [
-          [
-            20,
-            "too_tight",
-            302
-          ]
-        ],
-        "permissive_rules": [],
-        "tight_rules": [
-          20
-        ],
-        "total_leaks": 1,
-        "total_false_rejects": 2,
-        "net_bias": -1
-      }
-    },
-    {
-      "name": "boundary_untested_with_defect_defect_wins",
-      "kind": "boundary",
-      "invariants": [
-        "untested_not_compliant",
-        "status_precedence",
-        "defect_names_rule"
-      ],
-      "fixture": "fixtures/boundary_untested_with_defect_defect_wins.json",
-      "expected": {
-        "status": "permissive",
-        "rule_verdicts": [
-          [
-            1,
-            "permissive",
-            1,
-            0,
-            1
-          ],
-          [
-            2,
-            "untested",
-            0,
-            0,
-            0
-          ]
-        ],
-        "defects": [
-          [
-            1,
-            "permissive",
-            150
-          ]
-        ],
-        "permissive_rules": [
-          1
-        ],
-        "tight_rules": [],
-        "total_leaks": 1,
-        "total_false_rejects": 0,
-        "net_bias": 1
-      }
-    },
-    {
-      "name": "negative_invalid_empty_rules",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_empty_rules.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_rule_id_nonpositive",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_rule_id_nonpositive.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_duplicate_rule_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_duplicate_rule_id.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_leak_budget_negative",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_leak_budget_negative.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_tight_budget_negative",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_tight_budget_negative.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_probe_id_nonpositive",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_probe_id_nonpositive.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_duplicate_probe_id",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_duplicate_probe_id.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_probe_unknown_rule",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_probe_unknown_rule.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_category_unknown",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_category_unknown.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    },
-    {
-      "name": "negative_invalid_accepted_not_binary",
-      "kind": "negative",
-      "invariants": [
-        "validation_precedence"
-      ],
-      "fixture": "fixtures/negative_invalid_accepted_not_binary.json",
-      "expected": {
-        "status": "invalid",
-        "rule_verdicts": [],
-        "defects": [],
-        "permissive_rules": [],
-        "tight_rules": [],
-        "total_leaks": 0,
-        "total_false_rejects": 0,
-        "net_bias": 0
-      }
-    }
-  ]
+ "cases": [
+  {
+   "name": "positive_compliant_all_rules_within_budget",
+   "kind": "positive",
+   "invariants": [
+    "permissive_threshold",
+    "too_tight_threshold",
+    "per_rule_scoping",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/positive_compliant_all_rules_within_budget.json",
+   "expected": {
+    "status": "compliant",
+    "rule_verdicts": [
+     [
+      1,
+      "compliant",
+      1,
+      0,
+      1
+     ],
+     [
+      10,
+      "compliant",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 1,
+    "total_false_rejects": 0,
+    "net_bias": 1
+   }
+  },
+  {
+   "name": "positive_permissive_names_rule",
+   "kind": "positive",
+   "invariants": [
+    "permissive_threshold",
+    "defect_names_rule",
+    "per_rule_scoping",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/positive_permissive_names_rule.json",
+   "expected": {
+    "status": "permissive",
+    "rule_verdicts": [
+     [
+      3,
+      "compliant",
+      1,
+      0,
+      1
+     ],
+     [
+      7,
+      "permissive",
+      2,
+      0,
+      2
+     ]
+    ],
+    "defects": [
+     [
+      7,
+      "permissive",
+      30
+     ]
+    ],
+    "permissive_rules": [
+     7
+    ],
+    "tight_rules": [],
+    "total_leaks": 3,
+    "total_false_rejects": 0,
+    "net_bias": 3
+   }
+  },
+  {
+   "name": "positive_too_tight_negative_bias",
+   "kind": "positive",
+   "invariants": [
+    "too_tight_threshold",
+    "defect_names_rule",
+    "signed_net_bias",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/positive_too_tight_negative_bias.json",
+   "expected": {
+    "status": "too_tight",
+    "rule_verdicts": [
+     [
+      5,
+      "too_tight",
+      0,
+      2,
+      -2
+     ],
+     [
+      6,
+      "compliant",
+      0,
+      1,
+      -1
+     ]
+    ],
+    "defects": [
+     [
+      5,
+      "too_tight",
+      41
+     ]
+    ],
+    "permissive_rules": [],
+    "tight_rules": [
+     5
+    ],
+    "total_leaks": 0,
+    "total_false_rejects": 3,
+    "net_bias": -3
+   }
+  },
+  {
+   "name": "positive_compliant_net_zero",
+   "kind": "positive",
+   "invariants": [
+    "signed_net_bias",
+    "permissive_threshold",
+    "too_tight_threshold",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/positive_compliant_net_zero.json",
+   "expected": {
+    "status": "compliant",
+    "rule_verdicts": [
+     [
+      2,
+      "compliant",
+      1,
+      1,
+      0
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 1,
+    "total_false_rejects": 1,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_leak_equal_budget_compliant",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_leak_equal_budget_compliant.json",
+   "expected": {
+    "status": "compliant",
+    "rule_verdicts": [
+     [
+      8,
+      "compliant",
+      2,
+      0,
+      2
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 2,
+    "total_false_rejects": 0,
+    "net_bias": 2
+   }
+  },
+  {
+   "name": "boundary_leak_one_over_budget_permissive",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "defect_names_rule",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_leak_one_over_budget_permissive.json",
+   "expected": {
+    "status": "permissive",
+    "rule_verdicts": [
+     [
+      8,
+      "permissive",
+      3,
+      0,
+      3
+     ]
+    ],
+    "defects": [
+     [
+      8,
+      "permissive",
+      70
+     ]
+    ],
+    "permissive_rules": [
+     8
+    ],
+    "tight_rules": [],
+    "total_leaks": 3,
+    "total_false_rejects": 0,
+    "net_bias": 3
+   }
+  },
+  {
+   "name": "boundary_false_reject_equal_tight_budget_compliant",
+   "kind": "boundary",
+   "invariants": [
+    "too_tight_threshold",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_false_reject_equal_tight_budget_compliant.json",
+   "expected": {
+    "status": "compliant",
+    "rule_verdicts": [
+     [
+      9,
+      "compliant",
+      0,
+      2,
+      -2
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 2,
+    "net_bias": -2
+   }
+  },
+  {
+   "name": "boundary_false_reject_one_over_tight_budget",
+   "kind": "boundary",
+   "invariants": [
+    "too_tight_threshold",
+    "defect_names_rule",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_false_reject_one_over_tight_budget.json",
+   "expected": {
+    "status": "too_tight",
+    "rule_verdicts": [
+     [
+      9,
+      "too_tight",
+      0,
+      3,
+      -3
+     ]
+    ],
+    "defects": [
+     [
+      9,
+      "too_tight",
+      90
+     ]
+    ],
+    "permissive_rules": [],
+    "tight_rules": [
+     9
+    ],
+    "total_leaks": 0,
+    "total_false_rejects": 3,
+    "net_bias": -3
+   }
+  },
+  {
+   "name": "boundary_both_directions_same_rule",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "too_tight_threshold",
+    "status_precedence",
+    "defect_names_rule",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_both_directions_same_rule.json",
+   "expected": {
+    "status": "mixed",
+    "rule_verdicts": [
+     [
+      4,
+      "both",
+      2,
+      2,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      4,
+      "permissive",
+      100
+     ],
+     [
+      4,
+      "too_tight",
+      102
+     ]
+    ],
+    "permissive_rules": [
+     4
+    ],
+    "tight_rules": [
+     4
+    ],
+    "total_leaks": 2,
+    "total_false_rejects": 2,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_mixed_across_two_rules",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "signed_net_bias",
+    "too_tight_threshold",
+    "permissive_threshold",
+    "per_rule_scoping"
+   ],
+   "fixture": "fixtures/boundary_mixed_across_two_rules.json",
+   "expected": {
+    "status": "mixed",
+    "rule_verdicts": [
+     [
+      1,
+      "too_tight",
+      0,
+      1,
+      -1
+     ],
+     [
+      2,
+      "permissive",
+      1,
+      0,
+      1
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "too_tight",
+      110
+     ],
+     [
+      2,
+      "permissive",
+      111
+     ]
+    ],
+    "permissive_rules": [
+     2
+    ],
+    "tight_rules": [
+     1
+    ],
+    "total_leaks": 1,
+    "total_false_rejects": 1,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_zero_budgets_no_defects_compliant",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "too_tight_threshold",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_zero_budgets_no_defects_compliant.json",
+   "expected": {
+    "status": "compliant",
+    "rule_verdicts": [
+     [
+      3,
+      "compliant",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_both_same_rule_net_zero",
+   "kind": "boundary",
+   "invariants": [
+    "signed_net_bias",
+    "defect_names_rule",
+    "status_precedence",
+    "permissive_threshold",
+    "too_tight_threshold"
+   ],
+   "fixture": "fixtures/boundary_both_same_rule_net_zero.json",
+   "expected": {
+    "status": "mixed",
+    "rule_verdicts": [
+     [
+      4,
+      "both",
+      1,
+      1,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      4,
+      "permissive",
+      130
+     ],
+     [
+      4,
+      "too_tight",
+      131
+     ]
+    ],
+    "permissive_rules": [
+     4
+    ],
+    "tight_rules": [
+     4
+    ],
+    "total_leaks": 1,
+    "total_false_rejects": 1,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_untested_rule_undetermined",
+   "kind": "boundary",
+   "invariants": [
+    "untested_not_compliant",
+    "status_precedence",
+    "per_rule_scoping"
+   ],
+   "fixture": "fixtures/boundary_untested_rule_undetermined.json",
+   "expected": {
+    "status": "undetermined",
+    "rule_verdicts": [
+     [
+      1,
+      "compliant",
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      "untested",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_unprobed_empty_probes",
+   "kind": "boundary",
+   "invariants": [
+    "status_precedence",
+    "untested_not_compliant",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/boundary_unprobed_empty_probes.json",
+   "expected": {
+    "status": "unprobed",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_invalid_beats_unprobed",
+   "kind": "boundary",
+   "invariants": [
+    "validation_precedence",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_invalid_beats_unprobed.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_witness_smallest_probe_shuffled",
+   "kind": "boundary",
+   "invariants": [
+    "defect_names_rule",
+    "per_rule_scoping",
+    "deterministic_order",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_witness_smallest_probe_shuffled.json",
+   "expected": {
+    "status": "mixed",
+    "rule_verdicts": [
+     [
+      5,
+      "too_tight",
+      0,
+      2,
+      -2
+     ],
+     [
+      6,
+      "permissive",
+      3,
+      0,
+      3
+     ]
+    ],
+    "defects": [
+     [
+      5,
+      "too_tight",
+      203
+     ],
+     [
+      6,
+      "permissive",
+      201
+     ]
+    ],
+    "permissive_rules": [
+     6
+    ],
+    "tight_rules": [
+     5
+    ],
+    "total_leaks": 3,
+    "total_false_rejects": 2,
+    "net_bias": 1
+   }
+  },
+  {
+   "name": "boundary_unordered_input_deterministic",
+   "kind": "boundary",
+   "invariants": [
+    "deterministic_order",
+    "per_rule_scoping",
+    "defect_names_rule",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_unordered_input_deterministic.json",
+   "expected": {
+    "status": "too_tight",
+    "rule_verdicts": [
+     [
+      10,
+      "compliant",
+      1,
+      0,
+      1
+     ],
+     [
+      20,
+      "too_tight",
+      0,
+      2,
+      -2
+     ]
+    ],
+    "defects": [
+     [
+      20,
+      "too_tight",
+      302
+     ]
+    ],
+    "permissive_rules": [],
+    "tight_rules": [
+     20
+    ],
+    "total_leaks": 1,
+    "total_false_rejects": 2,
+    "net_bias": -1
+   }
+  },
+  {
+   "name": "boundary_untested_with_defect_defect_wins",
+   "kind": "boundary",
+   "invariants": [
+    "untested_not_compliant",
+    "status_precedence",
+    "defect_names_rule"
+   ],
+   "fixture": "fixtures/boundary_untested_with_defect_defect_wins.json",
+   "expected": {
+    "status": "permissive",
+    "rule_verdicts": [
+     [
+      1,
+      "permissive",
+      1,
+      0,
+      1
+     ],
+     [
+      2,
+      "untested",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "permissive",
+      150
+     ]
+    ],
+    "permissive_rules": [
+     1
+    ],
+    "tight_rules": [],
+    "total_leaks": 1,
+    "total_false_rejects": 0,
+    "net_bias": 1
+   }
+  },
+  {
+   "name": "negative_invalid_empty_rules",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_empty_rules.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_rule_id_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_rule_id_nonpositive.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_rule_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_rule_id.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_leak_budget_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_leak_budget_negative.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_tight_budget_negative",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_tight_budget_negative.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_probe_id_nonpositive",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_probe_id_nonpositive.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_probe_id",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_probe_id.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_probe_unknown_rule",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_probe_unknown_rule.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_category_unknown",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_category_unknown.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_accepted_not_binary",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_accepted_not_binary.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_tight_defect_with_untested_rule_defect_wins",
+   "kind": "boundary",
+   "invariants": [
+    "too_tight_threshold",
+    "untested_not_compliant",
+    "status_precedence",
+    "defect_names_rule"
+   ],
+   "fixture": "fixtures/boundary_tight_defect_with_untested_rule_defect_wins.json",
+   "expected": {
+    "status": "too_tight",
+    "rule_verdicts": [
+     [
+      1,
+      "too_tight",
+      0,
+      1,
+      -1
+     ],
+     [
+      2,
+      "untested",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "too_tight",
+      160
+     ]
+    ],
+    "permissive_rules": [],
+    "tight_rules": [
+     1
+    ],
+    "total_leaks": 0,
+    "total_false_rejects": 1,
+    "net_bias": -1
+   }
+  },
+  {
+   "name": "boundary_mixed_defect_with_untested_rule_defect_wins",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "too_tight_threshold",
+    "untested_not_compliant",
+    "status_precedence",
+    "defect_names_rule",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_mixed_defect_with_untested_rule_defect_wins.json",
+   "expected": {
+    "status": "mixed",
+    "rule_verdicts": [
+     [
+      1,
+      "too_tight",
+      0,
+      2,
+      -2
+     ],
+     [
+      2,
+      "permissive",
+      2,
+      0,
+      2
+     ],
+     [
+      3,
+      "untested",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "too_tight",
+      170
+     ],
+     [
+      2,
+      "permissive",
+      172
+     ]
+    ],
+    "permissive_rules": [
+     2
+    ],
+    "tight_rules": [
+     1
+    ],
+    "total_leaks": 2,
+    "total_false_rejects": 2,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_multi_permissive_tight_descending_rules",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "too_tight_threshold",
+    "status_precedence",
+    "deterministic_order",
+    "defect_names_rule",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_multi_permissive_tight_descending_rules.json",
+   "expected": {
+    "status": "mixed",
+    "rule_verdicts": [
+     [
+      10,
+      "permissive",
+      2,
+      0,
+      2
+     ],
+     [
+      20,
+      "permissive",
+      2,
+      0,
+      2
+     ],
+     [
+      30,
+      "too_tight",
+      0,
+      2,
+      -2
+     ],
+     [
+      40,
+      "too_tight",
+      0,
+      2,
+      -2
+     ]
+    ],
+    "defects": [
+     [
+      10,
+      "permissive",
+      201
+     ],
+     [
+      20,
+      "permissive",
+      206
+     ],
+     [
+      30,
+      "too_tight",
+      402
+     ],
+     [
+      40,
+      "too_tight",
+      401
+     ]
+    ],
+    "permissive_rules": [
+     10,
+     20
+    ],
+    "tight_rules": [
+     30,
+     40
+    ],
+    "total_leaks": 4,
+    "total_false_rejects": 4,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_untested_rule_nonzero_budgets",
+   "kind": "boundary",
+   "invariants": [
+    "untested_not_compliant",
+    "status_precedence",
+    "per_rule_scoping"
+   ],
+   "fixture": "fixtures/boundary_untested_rule_nonzero_budgets.json",
+   "expected": {
+    "status": "undetermined",
+    "rule_verdicts": [
+     [
+      1,
+      "compliant",
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      "untested",
+      0,
+      0,
+      0
+     ]
+    ],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_permissive_witness_ignores_smaller_nonleak_probe",
+   "kind": "boundary",
+   "invariants": [
+    "defect_names_rule",
+    "per_rule_scoping",
+    "status_precedence"
+   ],
+   "fixture": "fixtures/boundary_permissive_witness_ignores_smaller_nonleak_probe.json",
+   "expected": {
+    "status": "permissive",
+    "rule_verdicts": [
+     [
+      1,
+      "permissive",
+      2,
+      0,
+      2
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "permissive",
+      10
+     ]
+    ],
+    "permissive_rules": [
+     1
+    ],
+    "tight_rules": [],
+    "total_leaks": 2,
+    "total_false_rejects": 0,
+    "net_bias": 2
+   }
+  },
+  {
+   "name": "boundary_too_tight_witness_ignores_smaller_correct_conforming_probe",
+   "kind": "boundary",
+   "invariants": [
+    "defect_names_rule",
+    "per_rule_scoping",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_too_tight_witness_ignores_smaller_correct_conforming_probe.json",
+   "expected": {
+    "status": "too_tight",
+    "rule_verdicts": [
+     [
+      1,
+      "too_tight",
+      0,
+      2,
+      -2
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "too_tight",
+      20
+     ]
+    ],
+    "permissive_rules": [],
+    "tight_rules": [
+     1
+    ],
+    "total_leaks": 0,
+    "total_false_rejects": 2,
+    "net_bias": -2
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_probe_id_across_rules",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_probe_id_across_rules.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_duplicate_rule_id_different_budgets",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_duplicate_rule_id_different_budgets.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "negative_invalid_accepted_boolean",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/negative_invalid_accepted_boolean.json",
+   "expected": {
+    "status": "invalid",
+    "rule_verdicts": [],
+    "defects": [],
+    "permissive_rules": [],
+    "tight_rules": [],
+    "total_leaks": 0,
+    "total_false_rejects": 0,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_permissive_with_tolerated_false_reject",
+   "kind": "boundary",
+   "invariants": [
+    "permissive_threshold",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_permissive_with_tolerated_false_reject.json",
+   "expected": {
+    "status": "permissive",
+    "rule_verdicts": [
+     [
+      1,
+      "permissive",
+      1,
+      1,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "permissive",
+      1
+     ]
+    ],
+    "permissive_rules": [
+     1
+    ],
+    "tight_rules": [],
+    "total_leaks": 1,
+    "total_false_rejects": 1,
+    "net_bias": 0
+   }
+  },
+  {
+   "name": "boundary_too_tight_with_tolerated_leak",
+   "kind": "boundary",
+   "invariants": [
+    "too_tight_threshold",
+    "status_precedence",
+    "signed_net_bias"
+   ],
+   "fixture": "fixtures/boundary_too_tight_with_tolerated_leak.json",
+   "expected": {
+    "status": "too_tight",
+    "rule_verdicts": [
+     [
+      1,
+      "too_tight",
+      1,
+      1,
+      0
+     ]
+    ],
+    "defects": [
+     [
+      1,
+      "too_tight",
+      2
+     ]
+    ],
+    "permissive_rules": [],
+    "tight_rules": [
+     1
+    ],
+    "total_leaks": 1,
+    "total_false_rejects": 1,
+    "net_bias": 0
+   }
+  }
+ ]
 }

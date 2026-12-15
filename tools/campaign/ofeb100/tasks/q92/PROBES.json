@@ -1,0 +1,44 @@
+[
+ {
+  "defect": "Spec rule 'reference_cents may be negative, zero or positive' is unenforced: every valid fixture has reference_cents >= 0, so a candidate that rejects negative reference_cents is never falsified.",
+  "mutant": "m41_reference_negative_rejected",
+  "signal": "case_mismatch",
+  "before": "0/132",
+  "after": "2/140"
+ },
+ {
+  "defect": "Spec rule 'adjustment_cents may be negative, zero or positive' is unenforced: no fixture contains a negative adjustment_cents, so rejecting or abs()-ing negative adjustments is undetected.",
+  "mutant": "m42_adjustment_abs_negative",
+  "signal": "case_mismatch",
+  "before": "0/132",
+  "after": "2/140"
+ },
+ {
+  "defect": "Per-branch validity check for fee_cents is exercised only with include_fee=0: all three invalid_fee_* fixtures (bool, not_int, negative) set include_fee=0, so skipping fee validation when include_fee==1 is never caught.",
+  "mutant": "m43_fee_validation_skipped_when_included",
+  "signal": "case_mismatch",
+  "before": "0/132",
+  "after": "2/140"
+ },
+ {
+  "defect": "Per-branch validity check for adjustment_cents is exercised only with include_adjustment=0: both invalid_adjustment_* fixtures (bool, not_int) set include_adjustment=0, so skipping adjustment validation when include_adjustment==1 is never caught.",
+  "mutant": "m44_adjustment_validation_skipped_when_included",
+  "signal": "case_mismatch",
+  "before": "0/132",
+  "after": "2/140"
+ },
+ {
+  "defect": "Rule 1 requires fee_cents to be a non-negative integer on every branch, including when include_fee==1; a boolean or non-integer fee with include_fee==1 must return the invalid dict.",
+  "mutant": "m45_fee_type_skipped_when_included",
+  "signal": "case_mismatch",
+  "before": "0/140",
+  "after": "2/144"
+ },
+ {
+  "defect": "Rule 1 defines adjustment_cents as an integer that may be negative, zero or positive regardless of include_adjustment; a valid packet with include_adjustment==0 and negative adjustment_cents must return status ok/stat_num computed without it.",
+  "mutant": "m46_adjustment_negative_rejected_when_disabled",
+  "signal": "case_mismatch",
+  "before": "0/140",
+  "after": "2/144"
+ }
+]

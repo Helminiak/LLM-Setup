@@ -1468,6 +1468,339 @@
     "compliance_num": 0,
     "compliance_den": 0
    }
+  },
+  {
+   "name": "boundary_prompt_only_precedes_zero_threshold",
+   "kind": "boundary",
+   "invariants": [
+    "prompt_leak_separation",
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_prompt_only_precedes_zero_threshold.json",
+   "expected": {
+    "status": "prompt_compliance_only",
+    "item_count": 2,
+    "effective_count": 1,
+    "total_points": 6,
+    "capability_points": 0,
+    "compliance_points": 4,
+    "prompt_exposed_points": 4,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 1,
+    "compliance_num": 1,
+    "compliance_den": 1
+   }
+  },
+  {
+   "name": "invalid_correct_out_of_range_on_prompt_exposed",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_correct_out_of_range_on_prompt_exposed.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_points_zero_on_prompt_exposed",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_points_zero_on_prompt_exposed.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_item_id_negative_on_prompt_exposed",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_item_id_negative_on_prompt_exposed.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_result_row_extra_element",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_result_row_extra_element.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_correct_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_correct_negative.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_prompt_flag_negative",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_prompt_flag_negative.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "boundary_threshold_one_ratio_below",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality"
+   ],
+   "fixture": "fixtures/boundary_threshold_one_ratio_below.json",
+   "expected": {
+    "status": "capability_below_threshold",
+    "item_count": 2,
+    "effective_count": 2,
+    "total_points": 5,
+    "capability_points": 2,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": -3,
+    "capability_num": 2,
+    "capability_den": 5,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_points_bool_on_prompt_exposed",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_points_bool_on_prompt_exposed.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "boundary_insufficient_precedes_prompt_only",
+   "kind": "boundary",
+   "invariants": [
+    "sample_floor",
+    "prompt_leak_separation"
+   ],
+   "fixture": "fixtures/boundary_insufficient_precedes_prompt_only.json",
+   "expected": {
+    "status": "insufficient",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_item_id_duplicate_non_adjacent",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_item_id_duplicate_non_adjacent.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_correct_bool_on_prompt_exposed",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_correct_bool_on_prompt_exposed.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_item_id_bool_on_prompt_exposed",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_item_id_bool_on_prompt_exposed.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "invalid_prompt_flag_bool_with_correct_zero",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_inputs"
+   ],
+   "fixture": "fixtures/invalid_prompt_flag_bool_with_correct_zero.json",
+   "expected": {
+    "status": "invalid",
+    "item_count": 0,
+    "effective_count": 0,
+    "total_points": 0,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 0,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 0,
+    "compliance_num": 0,
+    "compliance_den": 0
+   }
+  },
+  {
+   "name": "boundary_zero_capability_zero_compliance_zero_threshold_at",
+   "kind": "boundary",
+   "invariants": [
+    "threshold_sign_and_equality",
+    "prompt_leak_separation"
+   ],
+   "fixture": "fixtures/boundary_zero_capability_zero_compliance_zero_threshold_at.json",
+   "expected": {
+    "status": "capability_at_threshold",
+    "item_count": 2,
+    "effective_count": 1,
+    "total_points": 5,
+    "capability_points": 0,
+    "compliance_points": 0,
+    "prompt_exposed_points": 2,
+    "margin_num": 0,
+    "capability_num": 0,
+    "capability_den": 1,
+    "compliance_num": 0,
+    "compliance_den": 1
+   }
   }
  ]
 }

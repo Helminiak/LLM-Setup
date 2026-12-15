@@ -1,0 +1,7 @@
+[
+ {
+  "defect": "Units: excess_ticks sums outright and calendar ticks; short_direction_calendar_and_outright reports +32 ticks while excess_cents is -127500",
+  "quote": "Each term is in its own burst's book tick unit, so a class mixing `outright` and `calendar` bursts sums unnormalised per-burst tick excesses; `excess_ticks` is not a common-unit quantity (use `excess_cents` for the common integer-cent sum).",
+  "source": "tools/campaign/ofeb100/tasks/q44/spec.md"
+ }
+]

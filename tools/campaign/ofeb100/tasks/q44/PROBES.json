@@ -1,0 +1,44 @@
+[
+ {
+  "defect": "Used baselines are 0 for every direction=+1 case and -1 for every direction=-1 case; matching the value by direction only, or hardcoding it without lookup, passes all cases",
+  "mutant": "m13_baseline_hardcoded",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "4/40"
+ },
+ {
+  "defect": "Used baselines are 0 for every direction=+1 case and -1 for every direction=-1 case; matching the value by direction only, or hardcoding it without lookup, passes all cases",
+  "mutant": "m14_baseline_by_direction",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
+ },
+ {
+  "defect": "Testing the sign of d*response_ticks without subtracting the baseline for U and D passes all cases, so 'beyond the matched baseline' never affects stat or verdict; class_minimum: only absorbed is ever thin on its own, so checking only the first class passes all cases despite 'Both classes are tested'; an absent class is never tested",
+  "mutant": "m15_raw_sign_no_baseline",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
+ },
+ {
+  "defect": "Testing the sign of d*response_ticks without subtracting the baseline for U and D passes all cases, so 'beyond the matched baseline' never affects stat or verdict; class_minimum: only absorbed is ever thin on its own, so checking only the first class passes all cases despite 'Both classes are tested'; an absent class is never tested",
+  "mutant": "m16_absorbed_class_only_check",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "4/40"
+ },
+ {
+  "defect": "Testing the sign of d*response_ticks without subtracting the baseline for U and D passes all cases, so 'beyond the matched baseline' never affects stat or verdict; class_minimum: only absorbed is ever thin on its own, so checking only the first class passes all cases despite 'Both classes are tested'; an absent class is never tested",
+  "mutant": "m17_absent_class_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
+ },
+ {
+  "defect": "Units: baselines are keyed by (session, direction) with no book, so one baseline_ticks value applies to both 0.25-point outright and 0.05-point calendar ticks",
+  "mutant": "m18_baseline_ignores_book",
+  "signal": "case_mismatch",
+  "before": "0/30",
+  "after": "2/40"
+ }
+]

@@ -42,6 +42,8 @@ def choose_estimator(packet):
         return early("unknown_bias")
 
     n = len(observations)
+    if n == 0:
+        return early("insufficient_sample")
 
     for est_id, rule in estimators:
         if rule not in VALID_RULES:

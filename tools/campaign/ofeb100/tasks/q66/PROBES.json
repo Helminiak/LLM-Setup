@@ -1,0 +1,51 @@
+[
+ {
+  "defect": "Rule 1 invalid (missing position) must take precedence over rule 2 risk_unknown when state is unknown.",
+  "mutant": "m17_missing_position_precedence",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/50"
+ },
+ {
+  "defect": "Rule 1 invalid (missing or negative max_gross_cents) must take precedence over rule 2 risk_unknown when state is unknown.",
+  "mutant": "m18_limit_precedence",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "2/50"
+ },
+ {
+  "defect": "Rule 1 invalid order checks (seq<=0, duplicate seq, unrecognised leg) must take precedence over rule 2 risk_unknown when state is unknown.",
+  "mutant": "m19_order_checks_precedence",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "3/50"
+ },
+ {
+  "defect": "Rule 1 rejects a missing mark for either leg, including outright, and must return invalid normally rather than raising.",
+  "mutant": "m20_missing_outright_mark_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/50"
+ },
+ {
+  "defect": "Rule 1 rejects a non-positive mark for either leg, including negative marks, not only zero.",
+  "mutant": "m21_negative_mark_unchecked",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "2/50"
+ },
+ {
+  "defect": "Gross exposure uses abs(position[\"calendar_spread\"]) so a short calendar_spread position contributes positively to gross_cents.",
+  "mutant": "m22_signed_spread_gross",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/50"
+ },
+ {
+  "defect": "For status invalid, final_positions must be zero for both legs (and gross_cents=0, limit_cents=0) regardless of nonzero starting positions.",
+  "mutant": "m23_invalid_positions_not_zeroed",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/50"
+ }
+]

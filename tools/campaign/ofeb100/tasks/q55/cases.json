@@ -436,6 +436,174 @@
     "duplicates_ignored": 0
    },
    "note": "corrections_applied counts every authoritative winner rather than capping at one"
+  },
+  {
+   "name": "distinct_exchange_seq_conflict",
+   "kind": "negative",
+   "boundary": true,
+   "fixture": "distinct_exchange_seq_conflict",
+   "invariants": [
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in exchange_seq are distinct and form a same-rank conflict"
+  },
+  {
+   "name": "distinct_event_id_two_events",
+   "kind": "positive",
+   "fixture": "distinct_event_id_two_events",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 260,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 740
+     },
+     {
+      "event_id": 261,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 740
+     }
+    ],
+    "position_qty": 2,
+    "signed_notional_ticks": 1480,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in event_id are two distinct events, both applied in event_id order"
+  },
+  {
+   "name": "distinct_revision_same_fields",
+   "kind": "positive",
+   "fixture": "distinct_revision_same_fields",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 270,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 750
+     }
+    ],
+    "position_qty": 1,
+    "signed_notional_ticks": 750,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in revision are not duplicates; greatest revision wins"
+  },
+  {
+   "name": "distinct_authoritative_same_fields",
+   "kind": "positive",
+   "fixture": "distinct_authoritative_same_fields",
+   "invariants": [
+    "no_duplicate_execution",
+    "position_reconciliation"
+   ],
+   "expected": {
+    "state": "ok",
+    "reason": "none",
+    "fills": [
+     {
+      "event_id": 280,
+      "event_time_ns": 1000,
+      "side": 1,
+      "qty": 1,
+      "price_ticks": 760
+     }
+    ],
+    "position_qty": 1,
+    "signed_notional_ticks": 760,
+    "corrections_applied": 1,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in authoritative are not duplicates; authoritative=1 wins and counts once"
+  },
+  {
+   "name": "distinct_side_conflict",
+   "kind": "negative",
+   "boundary": true,
+   "fixture": "distinct_side_conflict",
+   "invariants": [
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in side are a same-rank conflict"
+  },
+  {
+   "name": "distinct_qty_conflict",
+   "kind": "negative",
+   "boundary": true,
+   "fixture": "distinct_qty_conflict",
+   "invariants": [
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in qty are a same-rank conflict"
+  },
+  {
+   "name": "distinct_event_time_conflict",
+   "kind": "negative",
+   "boundary": true,
+   "fixture": "distinct_event_time_conflict",
+   "invariants": [
+    "no_duplicate_execution",
+    "failsafe_on_stale_or_unknown"
+   ],
+   "expected": {
+    "state": "abstain",
+    "reason": "conflict",
+    "fills": [],
+    "position_qty": 0,
+    "signed_notional_ticks": 0,
+    "corrections_applied": 0,
+    "duplicates_ignored": 0
+   },
+   "note": "two records differing only in event_time_ns are a same-rank conflict"
   }
  ]
 }

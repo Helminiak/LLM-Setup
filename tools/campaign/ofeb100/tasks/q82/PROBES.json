@@ -1,0 +1,72 @@
+[
+  {
+    "defect": "Status precedence requires a too_tight (and mixed) defect to outrank an untested rule; no case has both a tight defect and an untested rule.",
+    "mutant": "m10_untested_before_too_tight",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "2/32"
+  },
+  {
+    "defect": "permissive_rules and tight_rules must be ascending lists, independent of input rule order; no case has two rules in permissive_rules or two in tight_rules.",
+    "mutant": "m11_unsorted_permissive_tight",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "1/32"
+  },
+  {
+    "defect": "Spec says an unprobed rule is untested regardless of its budgets; every untested fixture uses budgets [0,0] only.",
+    "mutant": "m12_untested_needs_zero_budgets",
+    "signal": "case_mismatch",
+    "before": "0/28",
+    "after": "1/32"
+  },
+  {
+    "defect": "A permissive defect witness must be the smallest probe_id among that rule's leak probes (spec.md:23), but no permissive-defective fixture contains a smaller-id non-leak probe on that rule.",
+    "mutant": "m13_permissive_witness_any_probe",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  },
+  {
+    "defect": "A too_tight defect witness must be the smallest probe_id among that rule's false-reject probes (spec.md:23), but no too_tight-defective fixture contains a smaller-id correct conforming probe on that rule.",
+    "mutant": "m14_tt_witness_any_probe",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  },
+  {
+    "defect": "probe_id is a globally unique positive integer across all probes (spec.md:12,18), but the only duplicate-probe fixture repeats probe_id under the same rule so per-rule uniqueness passes.",
+    "mutant": "m15_duplicate_probe_per_rule",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  },
+  {
+    "defect": "rule_id is a unique positive integer regardless of budget values (spec.md:11,18), but the only duplicate-rule fixture repeats identical rows so tuple-keyed uniqueness passes.",
+    "mutant": "m16_duplicate_rule_tuple",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  },
+  {
+    "defect": "accepted must be the integer 0 or 1 (spec.md:12,18), but the sole accepted-value fixture tests only integer 2 and reference.py:31 uses Python membership that accepts JSON booleans and float 0.0/1.0.",
+    "mutant": "m17_accepted_membership",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  },
+  {
+    "defect": "Verdict precedence makes a rule 'permissive' rather than 'both' when leaks > leak_budget while false_rejects <= tight_budget even if false_rejects is nonzero (spec.md:21), but no permissive-only fixture has a nonzero tolerated false-reject count.",
+    "mutant": "m18_permissive_tolerated_false_both",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  },
+  {
+    "defect": "Verdict precedence makes a rule 'too_tight' rather than 'both' when false_rejects > tight_budget while leaks <= leak_budget even if leaks is nonzero (spec.md:21), but no too_tight-only fixture has a nonzero tolerated leak count.",
+    "mutant": "m19_tt_tolerated_leak_both",
+    "signal": "case_mismatch",
+    "before": "0/32",
+    "after": "1/39"
+  }
+]

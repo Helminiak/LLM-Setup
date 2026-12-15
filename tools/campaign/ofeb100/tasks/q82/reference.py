@@ -28,7 +28,7 @@ def audit(packet):
             return early("invalid")
         if category not in ("violating", "conforming"):
             return early("invalid")
-        if accepted not in (0, 1):
+        if type(accepted) is not int or accepted not in (0, 1):
             return early("invalid")
         seen_probes.add(probe_id)
         probe_rows.append((probe_id, rule_id, category, accepted))

@@ -44,9 +44,12 @@ The candidate defines `reconcile(records)`. Each input record has integer fields
 `revision`, `authoritative` (0 or 1), `side` (1 or -1), `qty`, `price_ticks`, `event_time_ns`, and `recv_time_ns`.
 
 The precedence is: exact duplicate counting first; greatest `revision` second; `authoritative=1` third; same-rank
-disagreement last, which produces abstention. An authoritative winner counts once in `corrections_applied`, even if
-it arrived before the older observation. A clean result has `reason=none`; a same-rank disagreement has
-`reason=conflict` and no partially applied ledger. Canonical fills are ordered by `(event_time_ns, event_id)`.
+disagreement last, which produces abstention. Same-rank disagreement is evaluated only among the records left at the
+winning revision and winning authority; a disagreement confined to a lower revision does not poison that winner.
+Each winning record with `authoritative=1` adds one to `corrections_applied` — a ledger with two authoritative
+winners has `corrections_applied=2` — even if it arrived before the older observation. A clean result has
+`reason=none`; a same-rank disagreement has `reason=conflict` and no partially applied ledger. Canonical fills are
+ordered by `(event_time_ns, event_id)`; equal event times are broken by ascending `event_id`.
 
 ## Risk and test intent
 

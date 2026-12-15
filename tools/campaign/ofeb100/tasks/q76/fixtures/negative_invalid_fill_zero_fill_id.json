@@ -1,0 +1,23 @@
+{
+  "leg": "outright",
+  "fee_per_contract_cents": 10,
+  "events": [
+    {
+      "seq": 1,
+      "event_id": 1,
+      "order_id": 1,
+      "type": "submit",
+      "side": "buy",
+      "qty": 1,
+      "price_tick": 5000
+    },
+    {
+      "seq": 2,
+      "event_id": 2,
+      "order_id": 1,
+      "type": "fill",
+      "fill_id": 0,
+      "qty": 1
+    }
+  ]
+}

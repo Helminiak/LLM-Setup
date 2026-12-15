@@ -1,3 +1,6 @@
+# violates: position_reconciliation
+# Canonical fill ordering ignores the event_id tie-break and reverses it, sorting equal
+# event_time_ns records by descending event_id.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

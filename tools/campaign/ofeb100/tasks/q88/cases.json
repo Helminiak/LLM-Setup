@@ -584,6 +584,296 @@
     "unadjusted_den": 0,
     "effect_sign": 0
    }
+  },
+  {
+   "name": "negative_sign_flip_negative_adjusted",
+   "kind": "negative",
+   "invariants": [
+    "sign_and_zero_crossing",
+    "stratified_effect",
+    "integer_exact_arithmetic"
+   ],
+   "fixture": "fixtures/negative_sign_flip_negative_adjusted.json",
+   "expected": {
+    "status": "vanishes",
+    "reason": "sign_flip_under_control",
+    "total_obs": 8,
+    "pure_obs": 0,
+    "adjusted_num": -12,
+    "adjusted_den": 6,
+    "unadjusted_num": 32,
+    "unadjusted_den": 16,
+    "effect_sign": -1
+   }
+  },
+  {
+   "name": "invalid_missing_bucket_minutes",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_bucket_minutes.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_missing_proxy_pct",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_proxy_pct.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_missing_observations",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_missing_observations.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_v_negative_one",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_v_negative_one.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_bool_bucket_minutes",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_bool_bucket_minutes.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_bool_proxy_pct",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_bool_proxy_pct.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_bool_time",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_bool_time.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_bool_v",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_bool_v.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_bool_y",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_bool_y.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_bucket_minutes_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_bucket_minutes_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_proxy_pct_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_proxy_pct_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_v_float",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_v_float.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_observation_short_row",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_observation_short_row.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
+  },
+  {
+   "name": "invalid_observation_non_list_row",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_observation_non_list_row.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "total_obs": 0,
+    "pure_obs": 0,
+    "adjusted_num": 0,
+    "adjusted_den": 0,
+    "unadjusted_num": 0,
+    "unadjusted_den": 0,
+    "effect_sign": 0
+   }
   }
  ]
 }

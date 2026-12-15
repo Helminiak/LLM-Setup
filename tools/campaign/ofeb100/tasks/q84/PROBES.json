@@ -1,0 +1,107 @@
+[
+ {
+  "defect": "Rule 4 requires snapshot null to take precedence over a non-empty unresolved_reports; no case has both conditions true at once.",
+  "mutant": "m29_snapshot_null_loses_to_unresolved",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 8 requires average_entry_num to be the reduced signed sum(qty*price_tick), including negative prices on a calendar spread; no case leaves an open spread position with a negative average entry.",
+  "mutant": "m30_avg_entry_sign_dropped",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 1 requires all numeric fields to be integers and not raise on non-conforming input; no fixture contains a non-integer numeric value, so the per-field type checks cannot be falsified.",
+  "mutant": "m31_noninteger_accepted",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 7 orders reduce_only_same_side before reduce_only_exceeds_position; no case has a same-direction reduce-only request whose qty also exceeds abs(position_before).",
+  "mutant": "m32_reduce_exceeds_before_same_side",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 7's same-side refusal applies to 'sell' when position_before < 0 as well as 'buy' when position_before > 0; every reduce-only same-side case tests only the long/buy branch.",
+  "mutant": "m33_reduce_same_side_long_only",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 6 requires a fill larger than the opposite-side lots to close them FIFO and open a remainder lot; no fill in any case crosses zero, so fill-crossing is only exercised via the request path.",
+  "mutant": "m34_fill_crossing_remainder_dropped",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 1 accepts zero-valued lower bounds (fee_per_contract_cents == 0, max_position == 0, max_mark_age == 0, event_seq == 0), but no valid fixture uses any of those zero boundaries.",
+  "mutant": "m35_zero_bounds_rejected",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 7's ordinary position-limit check refuses abs(projected) > max_position; only negative/short exceed and positive exact-equality are tested, so the positive long exceed branch is unfalsifiable.",
+  "mutant": "m36_positive_long_exceed_allowed",
+  "signal": "case_mismatch",
+  "before": "0/69",
+  "after": "1/77"
+ },
+ {
+  "defect": "Rule 1 requires every numeric field to be an integer and non-conforming input to return invalid; only as_of is ever given a non-integer value, so per-field type checks (request price, fill price, mark_tick, qty, fee, snapshot_seq, event_seq, unresolved item) are unfalsifiable.",
+  "mutant": "m37_nonint_fields_accepted",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "8/92"
+ },
+ {
+  "defect": "Rule 1 requires snapshot_seq >= 0; no fixture has a negative or non-integer snapshot_seq, so rejecting only the lower-bound branch is untested.",
+  "mutant": "m38_snapshot_seq_negative_accepted",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "1/92"
+ },
+ {
+  "defect": "EXCHANGE rule allows calendar_spread prices to be zero or negative; no valid spread fixture uses zero in snapshot lots, fills, request or mark, so rejecting zero prices on a spread is unfalsifiable.",
+  "mutant": "m39_spread_zero_price_rejected",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "2/92"
+ },
+ {
+  "defect": "Rule 8 requires average_entry num/den to be reduced by gcd(abs(num),den); reduction when num == 0 or when num is negative and divisible by den is never exercised, so skipping reduction on those branches is unfalsifiable.",
+  "mutant": "m40_avg_reduction_branches_skipped",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "2/92"
+ },
+ {
+  "defect": "Rule 7 applies the position_limit gate only to ordinary (reduce_only == 0) requests; no case has position_before > max_position and a reduce_only request, so applying position_limit to reduce_only is unfalsifiable.",
+  "mutant": "m41_position_limit_applied_to_reduce_only",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "1/92"
+ },
+ {
+  "defect": "Rule 7 requires the ordinary position_limit projection to use position_before after applying fills; no ordinary limit case has fills changing the net position, so using the snapshot net instead of reconciled position_before is unfalsifiable.",
+  "mutant": "m42_position_limit_uses_snapshot_net",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "1/92"
+ },
+ {
+  "defect": "Rule 3 requires emergency events to be ordered by ascending event_seq (input lists may be unordered) and the largest event_seq inspected; every emergency fixture is already sorted ascending, so using the last list element instead of max is unfalsifiable.",
+  "mutant": "m43_emergency_last_not_max",
+  "signal": "case_mismatch",
+  "before": "0/77",
+  "after": "1/92"
+ }
+]

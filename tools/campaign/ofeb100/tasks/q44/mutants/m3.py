@@ -18,7 +18,7 @@ def discriminate(packet):
         if b[7] > b[6]:
             return dict(status="lookahead", classes=[])
     baselines = {}
-    for s, d, value in packet["baselines"]:
+    for s, d, book, value in packet["baselines"]:
         baselines[s] = value
     for b in bursts:
         if b[1] not in baselines:

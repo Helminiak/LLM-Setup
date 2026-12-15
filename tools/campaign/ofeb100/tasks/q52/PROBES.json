@@ -1,0 +1,226 @@
+[
+  {
+    "defect": "Rule 6 high-water must be max(peak_equity_cents, equity_cents); a mutant using max(starting_equity_cents, equity_cents) must be caught.",
+    "mutant": "m14_high_water_uses_starting",
+    "signal": "case_mismatch",
+    "before": "0/42",
+    "after": "2/44"
+  },
+  {
+    "defect": "Rule 1 must return invalid for max_mark_age < 0, starting_equity_cents < 0, peak_equity_cents < starting_equity_cents, and request_qty < 0; only drawdown_limit_cents <= 0 is tested today.",
+    "mutant": "m15_rule1_only_limit",
+    "signal": "case_mismatch",
+    "before": "0/44",
+    "after": "8/52"
+  },
+  {
+    "defect": "Rule 9/1-2 precedence invalid before unknown_leg must be falsifiable with a packet having both an invalid field and an unknown leg.",
+    "mutant": "m16_unknown_leg_before_invalid",
+    "signal": "case_mismatch",
+    "before": "0/52",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 3/8 mark admissibility requires t <= now; a future mark (t > now) must be ignored and must not trigger mark-dependent approval.",
+    "mutant": "m17_future_mark_admissible",
+    "signal": "case_mismatch",
+    "before": "0/54",
+    "after": "2/56"
+  },
+  {
+    "defect": "Rule 8 precedence no_mark before drawdown_breach must hold when open_qty > 0, no admissible mark, and drawdown_cents >= drawdown_limit_cents all occur together.",
+    "mutant": "m18_drawdown_before_no_mark",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "2/58"
+  },
+  {
+    "defect": "Rule 8 precedence halted before drawdown_breach must hold when a packet is both inhibited and in drawdown breach.",
+    "mutant": "m19_drawdown_before_halt",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/60"
+  },
+  {
+    "defect": "Rule 8 breach reduce-only must block a same-sign nonzero proposal against a nonzero position (approved_qty 0).",
+    "mutant": "m20_breach_allows_same_sign",
+    "signal": "case_mismatch",
+    "before": "0/60",
+    "after": "2/62"
+  },
+  {
+    "defect": "Rule 8 breach reduce-only must reject a zero proposal during a breach against a nonzero position (approved_qty 0, not request_qty).",
+    "mutant": "m21_breach_zero_proposal_request_qty",
+    "signal": "case_mismatch",
+    "before": "0/62",
+    "after": "2/64"
+  },
+  {
+    "defect": "Rule 7 signal_score == 0 must propose 0 (approved_qty 0 when otherwise approved), not a buy.",
+    "mutant": "m22_zero_signal_proposes_buy",
+    "signal": "case_mismatch",
+    "before": "0/64",
+    "after": "2/66"
+  },
+  {
+    "defect": "Rule 3 requires events to be processed in ascending time order, so a release recorded before a halt by timestamp (but listed after it) must leave inhibition in force.",
+    "mutant": "m23_unsorted_events_order",
+    "signal": "case_mismatch",
+    "before": "0/66",
+    "after": "2/68"
+  },
+  {
+    "defect": "Rule 3 requires a fill that exceeds the current position to close lots and open a new opposite-side lot for the leftover quantity (crossing zero, not flattening).",
+    "mutant": "m24_fill_cross_zero_flattens",
+    "signal": "case_mismatch",
+    "before": "0/68",
+    "after": "2/70"
+  },
+  {
+    "defect": "Rule 3/reconcile requires avg_entry_half_ticks to be ignored when reconcile position is 0, so output avg must be [0,1].",
+    "mutant": "m25_reconcile_flat_keeps_avg",
+    "signal": "case_mismatch",
+    "before": "0/70",
+    "after": "2/72"
+  },
+  {
+    "defect": "Rule 1 invalidates drawdown_limit_cents <= 0, so a negative limit must return status invalid, not be treated as a usable limit.",
+    "mutant": "m26_negative_limit_usable",
+    "signal": "case_mismatch",
+    "before": "0/72",
+    "after": "2/74"
+  },
+  {
+    "defect": "Rule 9 precedence puts unknown_leg before halted, so an unknown leg packet containing a halt must return unknown_leg.",
+    "mutant": "m27_unknown_leg_halt_precedence",
+    "signal": "case_mismatch",
+    "before": "0/74",
+    "after": "2/76"
+  },
+  {
+    "defect": "Rule 3 mark admissibility requires t <= now, so a mark timestamped exactly at now is admissible and must drive P&L.",
+    "mutant": "m28_mark_at_now_ignored",
+    "signal": "case_mismatch",
+    "before": "0/76",
+    "after": "2/78"
+  },
+  {
+    "defect": "Exchange economics requires calendar_spread to use tick_cents 250 for unrealised P&L and equity, never the outright 1250.",
+    "mutant": "m29_spread_unreal_uses_outright_tick",
+    "signal": "case_mismatch",
+    "before": "0/78",
+    "after": "2/80"
+  },
+  {
+    "defect": "Rule 3 FIFO closing requires contracts that span multiple open lots to consume the oldest lots in order and leave remaining lot quantities intact.",
+    "mutant": "m30_fifo_stops_after_first_lot",
+    "signal": "case_mismatch",
+    "before": "0/80",
+    "after": "2/82"
+  },
+  {
+    "defect": "Rule 1 treats non-negative inputs max_mark_age, starting_equity_cents and request_qty as valid at 0, not invalid; the suite tests -1 and large positives but never 0.",
+    "mutant": "m31_zero_bounds_invalid",
+    "signal": "case_mismatch",
+    "before": "0/82",
+    "after": "6/88"
+  },
+  {
+    "defect": "Rule 3 says inadmissible marks never change the reference mark, so an inadmissible later mark must not replace an earlier admissible mark.",
+    "mutant": "m32_future_mark_replaces_admissible",
+    "signal": "case_mismatch",
+    "before": "0/88",
+    "after": "2/90"
+  },
+  {
+    "defect": "Rule 3 mark age admissibility requires now - t <= max_mark_age, so a mark one second beyond max_mark_age must be ignored; the suite never reaches max_mark_age+1.",
+    "mutant": "m33_mark_age_allows_one_extra",
+    "signal": "case_mismatch",
+    "before": "0/90",
+    "after": "2/92"
+  },
+  {
+    "defect": "Rule 3 reconcile replaces realised P&L with the supplied value; it must not add it to prior realised P&L.",
+    "mutant": "m34_reconcile_adds_realised",
+    "signal": "case_mismatch",
+    "before": "0/92",
+    "after": "2/94"
+  },
+  {
+    "defect": "Rule 3 reconcile sets one open lot of abs(position) at avg_entry_half_ticks; a short reconcile position must produce a positive lot quantity and correct short unrealised P&L.",
+    "mutant": "m35_reconcile_negative_lot_qty",
+    "signal": "case_mismatch",
+    "before": "0/94",
+    "after": "2/96"
+  },
+  {
+    "defect": "Rule 1 invalid must precede Rule 2 unknown_leg for every invalid condition, not only drawdown_limit_cents <= 0; the suite never combines unknown_leg with another invalid field.",
+    "mutant": "m36_unknown_leg_before_nonlimit_invalid",
+    "signal": "case_mismatch",
+    "before": "0/96",
+    "after": "8/104"
+  },
+  {
+    "defect": "Rule 8 halting must outrank drawdown_breach whenever both hold, including an open position with an admissible mark; the only both-true case has a flat book.",
+    "mutant": "m37_drawdown_before_halt_open_position",
+    "signal": "case_mismatch",
+    "before": "0/104",
+    "after": "2/106"
+  },
+  {
+    "defect": "Rule 8 breach flip-block must cap an opposite proposal larger than the position to -position for both long and short books; only a short book is tested.",
+    "mutant": "m38_breach_flip_cap_abs_pos",
+    "signal": "case_mismatch",
+    "before": "0/106",
+    "after": "2/108"
+  },
+  {
+    "defect": "Rule 3 requires any quantity beyond the current position to open a new opposite-side lot; crossing from short to long must leave a positive position.",
+    "mutant": "m39_fill_short_to_long_crossing_wrong",
+    "signal": "case_mismatch",
+    "before": "0/108",
+    "after": "2/110"
+  },
+  {
+    "defect": "Rule 3 charges every fill's fee_cents including a fill that crosses zero; the only crossing fixture has fee 0, so fee accounting on that branch is unasserted.",
+    "mutant": "m40_crossing_fill_fee_omitted",
+    "signal": "case_mismatch",
+    "before": "0/110",
+    "after": "2/112"
+  },
+  {
+    "defect": "Rule 3 says release clears inhibition only when authority is exactly risk_owner; any other string is ignored, so case variants must not be accepted.",
+    "mutant": "m41_release_case_insensitive",
+    "signal": "case_mismatch",
+    "before": "0/112",
+    "after": "2/114"
+  },
+  {
+    "defect": "Rule 3/A4: reconcile replaces only position, lots, realised and fees; an active halt must persist until an authority-exact release, so a packet with halt then reconcile must return halted.",
+    "mutant": "m42_reconcile_clears_halt",
+    "signal": "case_mismatch",
+    "before": "0/114",
+    "after": "2/116"
+  },
+  {
+    "defect": "Rule 3: reconcile does not alter the reference mark, so an admissible mark before a reconcile must still drive unrealised P&L and approval rather than yielding no_mark.",
+    "mutant": "m43_reconcile_clears_mark",
+    "signal": "case_mismatch",
+    "before": "0/116",
+    "after": "2/118"
+  },
+  {
+    "defect": "Rule 3: a cancel has no effect, so an admissible mark received before a cancel must still be the reference mark and must not become no_mark.",
+    "mutant": "m44_cancel_clears_mark",
+    "signal": "case_mismatch",
+    "before": "0/118",
+    "after": "2/120"
+  },
+  {
+    "defect": "Rule 3/A4: only marks carry a t <= now admissibility condition; a fill is always applied, so a fill timestamped after now must still change position and P&L.",
+    "mutant": "m45_future_fill_ignored",
+    "signal": "case_mismatch",
+    "before": "0/120",
+    "after": "2/122"
+  }
+]

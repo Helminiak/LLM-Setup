@@ -1,0 +1,93 @@
+[
+  {
+    "defect": "A replace_request reusing any prior replace_id must return protocol, but no fixture ever reuses a replace_id.",
+    "mutant": "m12_reused_replace_id",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/54"
+  },
+  {
+    "defect": "A replace_request for an order whose remaining quantity is 0 (fully filled, not cancelled) must return protocol, but no fixture reaches that branch.",
+    "mutant": "m13_replace_after_full_fill",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/54"
+  },
+  {
+    "defect": "A replace_ack whose replace_id does not match the order's pending replace must return protocol, but only replace_ack with no pending request is tested.",
+    "mutant": "m14_ack_wrong_replace_id",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/54"
+  },
+  {
+    "defect": "A fill while a replace is pending and whose qty also exceeds remaining must resolve to ambiguous_race before overfill; the two conditions never co-occur in the suite.",
+    "mutant": "m15_overfill_before_race",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/54"
+  },
+  {
+    "defect": "The ok response fills list must be ascending by fill_id, but every fixture's fill_ids already arrive in ascending order so event-order output is indistinguishable.",
+    "mutant": "m16_fills_event_order",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/54"
+  },
+  {
+    "defect": "Structural validation must reject out-of-range/non-integer fields and wrong types on every event branch, but fixtures exercise only fill qty=0, one extra key, duplicate ids and negative fee.",
+    "mutant": "m17_structural_validation",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "14/54"
+  },
+  {
+    "defect": "FIFO matching must consume only part of a lot when the closing fill is smaller than the open lot and leave the remainder open; no case ever partially consumes a lot.",
+    "mutant": "m18_fifo_full_lot_pop",
+    "signal": "case_mismatch",
+    "before": "0/54",
+    "after": "1/55"
+  },
+  {
+    "defect": "A replace_request reusing a replace_id anywhere in the packet must return protocol (replace_id is unique in the packet), not only when reused on the same order.",
+    "mutant": "m19_replace_id_per_order",
+    "signal": "case_mismatch",
+    "before": "0/55",
+    "after": "1/56"
+  },
+  {
+    "defect": "Tie-break edges of the replace window: a fill at the same seq as a replace_request with a lower event_id is outside the window (old price), and a fill at the same seq as a replace_ack with a higher event_id is outside the window (new price); neither edge is tested.",
+    "mutant": "m20_tie_type_priority",
+    "signal": "case_mismatch",
+    "before": "0/56",
+    "after": "2/58"
+  },
+  {
+    "defect": "Structural validation over the whole packet must reject an event with an unknown type and a non-dict event as invalid; no case supplies either.",
+    "mutant": "m21_skip_event_structure",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/60"
+  },
+  {
+    "defect": "Packet-level structural validation must reject an extra packet key and a non-integer (bool or float) fee_per_contract_cents as invalid; no case supplies either.",
+    "mutant": "m22_allow_packet_extras_and_fee_types",
+    "signal": "case_mismatch",
+    "before": "0/60",
+    "after": "3/63"
+  },
+  {
+    "defect": "Any event for an order that was never submitted must return protocol, including replace_request, replace_ack and cancel_ack, not just fill.",
+    "mutant": "m23_unknown_order_only_fill",
+    "signal": "case_mismatch",
+    "before": "0/63",
+    "after": "3/66"
+  },
+  {
+    "defect": "A packet whose leg is a wrong type (e.g. a list or dict) must return a defined status (invalid for wrong packet type) rather than crashing; the reference and alt_correct both raise TypeError.",
+    "mutant": "m24_nonstring_leg_default",
+    "signal": "case_mismatch",
+    "before": "0/66",
+    "after": "2/68"
+  }
+]

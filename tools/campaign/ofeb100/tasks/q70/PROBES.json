@@ -1,0 +1,58 @@
+[
+ {
+  "defect": "A lookahead future-revision match must be a revision of the decision's own record; a claim equal to another record's future revised_ticks is wrong, not lookahead.",
+  "mutant": "m23_cross_record_future",
+  "signal": "case_mismatch",
+  "before": "0/37",
+  "after": "1/41"
+ },
+ {
+  "defect": "A stale match must be a revision of the decision's own record; a claim equal to another record's known superseded revised_ticks is wrong, not stale.",
+  "mutant": "m24_cross_record_stale",
+  "signal": "case_mismatch",
+  "before": "0/37",
+  "after": "1/41"
+ },
+ {
+  "defect": "When event_time > t the future-record lookahead rule must set pit_ticks to 0 even if a revision of that record has published_at <= t.",
+  "mutant": "m25_future_record_pit_nonzero",
+  "signal": "case_mismatch",
+  "before": "0/37",
+  "after": "1/41"
+ },
+ {
+  "defect": "A future-record decision is lookahead regardless of claimed_ticks, including claimed_ticks == 0.",
+  "mutant": "m26_future_record_zero_claim_ok",
+  "signal": "case_mismatch",
+  "before": "0/37",
+  "after": "1/41"
+ },
+ {
+  "defect": "Rule 1 (invalid) must be evaluated before rule 2 (unknown_leg) for invalid records and invalid decisions, not only for invalid revisions.",
+  "mutant": "m27_invalid_record_decision_after_leg",
+  "signal": "case_mismatch",
+  "before": "0/41",
+  "after": "2/47"
+ },
+ {
+  "defect": "A decision on a record whose event_time is exactly t+1 must be lookahead, not ok; the event_time boundary is tested at t and at t+3 or more but never at t+1.",
+  "mutant": "m28_event_time_plus_one_ok",
+  "signal": "case_mismatch",
+  "before": "0/41",
+  "after": "1/47"
+ },
+ {
+  "defect": "Stale and wrong classification must not depend on whether the record also has an unrelated future-published revision; a future revision only makes a claim lookahead when the claimed value equals that revision's revised_ticks.",
+  "mutant": "m29_any_future_revision_lookahead",
+  "signal": "case_mismatch",
+  "before": "0/41",
+  "after": "2/47"
+ },
+ {
+  "defect": "The calendar_spread tick factor 250 cents must apply to every result branch, including value_mismatch (stale/wrong); it is currently exercised only on ok and lookahead results.",
+  "mutant": "m30_spread_mismatch_hardcoded_1250",
+  "signal": "case_mismatch",
+  "before": "0/41",
+  "after": "1/47"
+ }
+]

@@ -42,8 +42,8 @@ EXPECTED = {
         "fault_reason": "PASS_MARK_CONTRADICTS_STEP_RULE",
     },
     "two_faulty_input_order": {
-        "status": "FAULT_FOUND", "faulty_implementation_id": 901, "witness_step": 1,
-        "expected_position_units": 2, "reported_position_units": 0,
+        "status": "FAULT_FOUND", "faulty_implementation_id": 902, "witness_step": 2,
+        "expected_position_units": 7, "reported_position_units": 9,
         "fault_reason": "PASS_MARK_CONTRADICTS_STEP_RULE",
     },
     "empty_fills_nonempty_trace": {

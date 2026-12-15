@@ -1,0 +1,79 @@
+[
+ {
+  "defect": "Result must be independent of quotes order; every fixture lists quotes in near,far,spread order, so a positional implementation passes.",
+  "mutant": "m10_quote_order_positional",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/25"
+ },
+ {
+  "defect": "Rule 1 requires reference values to be non-empty strings; no case uses a non-string non-empty reference value, and alt_correct.py omits the isinstance check.",
+  "mutant": "m11_reference_nonstring",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/25"
+ },
+ {
+  "defect": "Rule 3 gives incomplete precedence over ambiguous; no fixture has a missing role and a duplicate role simultaneously, so the precedence is unfalsifiable.",
+  "mutant": "m12_ambiguous_before_incomplete",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/25"
+ },
+ {
+  "defect": "Rule 2 rejects id<=0 or repeated id as invalid; no fixture carries a non-positive or duplicate quote ID, so that clause is untested.",
+  "mutant": "m13_id_checks_omitted",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "2/25"
+ },
+ {
+  "defect": "Rule 2 rejects a role outside near/far/spread as invalid; no fixture has an unknown role, so the branch is untested.",
+  "mutant": "m14_unknown_role_ignored",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "1/25"
+ },
+ {
+  "defect": "Rule 1 rejects negative max_age, threshold_cents or cost_cents as invalid; no fixture has any negative parameter, so the guard is untested.",
+  "mutant": "m15_negative_params_allowed",
+  "signal": "case_mismatch",
+  "before": "0/16",
+  "after": "3/25"
+ },
+ {
+  "defect": "Rule 1 must return invalid when a reference value is an empty string, not only when it is a non-string.",
+  "mutant": "m16_reference_empty_allowed",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "1/32"
+ },
+ {
+  "defect": "Rule 4 requires the selected symbol to match reference[role] for every role, so a mismatch on far or spread must return leg_mismatch.",
+  "mutant": "m17_leg_mismatch_near_only",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "2/32"
+ },
+ {
+  "defect": "Rule 5 staleness must be checked for every selected role, so a stale far quote must return stale.",
+  "mutant": "m18_stale_near_spread_only",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "1/32"
+ },
+ {
+  "defect": "Precedence rule 2 (invalid quotes) over rule 3 (incomplete/ambiguous) must hold when both conditions are present in one packet.",
+  "mutant": "m19_rule3_before_quote_validation",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "2/32"
+ },
+ {
+  "defect": "Input contract allows negative prices (calendar spread can be negative), and rule 6 arithmetic must use signed tick values without absolute-value coercion.",
+  "mutant": "m20_absolute_tick_values",
+  "signal": "case_mismatch",
+  "before": "0/25",
+  "after": "1/32"
+ }
+]

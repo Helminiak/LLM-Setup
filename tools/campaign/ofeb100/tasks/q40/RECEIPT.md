@@ -12,7 +12,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
-- `PROBES.json` 997057a92fe93977913f2ebd3d6b8cdf84b3172a71305b917b953672009f9398
+- `PROBES.json` b765c9003f0a269713e653cc6377257a57c953c0b39031d5ff36d28ad79eb901
 - `alt_correct.py` 7aac4496f678a03c8f5f782df988f35dd4c0a5641d07d38037019001a8426445
 - `cases.json` 503254fdfd8560efcd5acc8820e97a77e8bbbc3b69255f0053c4cbcf19110fdd
 - `fixtures/all_pass_marks_valid.json` 23854264c5e4e7a094ca143ce04d294833e123193fd483ed1359c031111b28a7
@@ -23,8 +23,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/mid_trace_defect_final_value_matches.json` 51a08be127df3fe52cc1064f1fbcb84780999407d8ba69c13fdf769f7f3d5cb2
 - `fixtures/short_trace_missing_entry.json` be1b1eb1a10a3a87a4933c2e2af6b3424f1d85c7fbf5b153047fff42d1ce0261
 - `fixtures/step_field_mismatch.json` 5e19a2acb8d750b98e16e10ab57a9adc3974c57b1fd4a3717ee50d64a7478b88
-- `fixtures/two_faulty_input_order.json` b5438257596b7fa66969773fcaa13e82bb9efc0ce00244bad68d21ba156e711f
-- `grader.py` b7f139e4989713b934e1a7e90d73917d819c339a83a038b22c4f8217bb519381
+- `fixtures/two_faulty_input_order.json` 93cd0d783f4b094edfe82c04cf727f0863f317e41e808204ae8515d9a2521013
+- `grader.py` ac9f389f9e1b8f6a8ca8ce136927e5cbf248bfc0b45f0c4d6818d8e6bc82c500
 - `mutants/m1.py` c0993f73dc43a026ee93dbc3d75a9e82966816a5f8b0dcb67d32198d36c4bcf9
 - `mutants/m2.py` 68093c75dd1e4d94d850809d87df54f26e7aa7386d8be26cc7f92d591c3853a0
 - `mutants/m3.py` 613673228cda6bd6df2702be7b856b9f376fac3d1b3354d9bc22bb0bc8d68fb8

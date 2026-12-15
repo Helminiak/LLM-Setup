@@ -1,0 +1,154 @@
+[
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m14_rule1_negative_horizon",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts horizon_s < 0 (still rejects 0); passed the prior suite and fails invalid_negative_horizon expecting invalid"
+  },
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m15_rule1_empty_marks",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts empty marks and treats observed as 0; passed the prior suite and fails invalid_empty_marks expecting invalid"
+  },
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m16_rule1_mark_negative_t",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts a mark with t < 0; passed the prior suite and fails invalid_mark_negative_t expecting invalid"
+  },
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m17_rule1_duplicate_mark_times",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts two marks sharing one t; passed the prior suite and fails invalid_duplicate_mark_times expecting invalid"
+  },
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m18_rule1_segment_negative_t",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts a segment with t < 0; passed the prior suite and fails invalid_segment_negative_t expecting invalid"
+  },
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m19_rule1_seg_id_nonpositive",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts seg_id <= 0; passed the prior suite and fails invalid_nonpositive_seg_id expecting invalid"
+  },
+  {
+    "defect": "Rule 1 rejects any of horizon_s <= 0, empty marks, a mark with t < 0, duplicate mark times, segment t < 0, seg_id <= 0, or duplicate seg_id with status invalid; the suite tests only horizon_s == 0.",
+    "mutant": "m20_rule1_duplicate_seg_id",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "accepts a repeated seg_id; passed the prior suite and fails invalid_duplicate_seg_id expecting invalid"
+  },
+  {
+    "defect": "Rules are applied in the numbered precedence order: unknown_leg (2) before overlap (3), overlap (3) before unknown_class (4), unknown_class (4) before unclassified (5), and overlap (3) before unclassified (5); no case makes both sides of these pairs true simultaneously.",
+    "mutant": "m21_precedence_overlap_before_unknown_leg",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "checks overlap before unknown_leg; passed the prior suite and fails precedence_unknown_leg_over_overlap expecting unknown_leg"
+  },
+  {
+    "defect": "Rules are applied in the numbered precedence order: unknown_leg (2) before overlap (3), overlap (3) before unknown_class (4), unknown_class (4) before unclassified (5), and overlap (3) before unclassified (5); no case makes both sides of these pairs true simultaneously.",
+    "mutant": "m22_precedence_unclassified_before_unknown_class",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "checks unclassified before unknown_class; passed the prior suite and fails precedence_unknown_class_over_unclassified expecting unknown_class"
+  },
+  {
+    "defect": "Rules are applied in the numbered precedence order: unknown_leg (2) before overlap (3), overlap (3) before unknown_class (4), unknown_class (4) before unclassified (5), and overlap (3) before unclassified (5); no case makes both sides of these pairs true simultaneously.",
+    "mutant": "m23_precedence_unclassified_before_overlap",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "2/29",
+    "why": "checks unclassified before overlap (which also puts it before unknown_class); passed the prior suite and fails precedence_overlap_over_unclassified and precedence_unknown_class_over_unclassified expecting overlap and unknown_class"
+  },
+  {
+    "defect": "Rule 8 says a repeated identical class in labels is one class counted once and is not an overlap; the only duplicate-label case duplicates 'permanent' (and it is not an overlap case either).",
+    "mutant": "m24_duplicate_transient_as_overlap",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "treats repeated 'transient' labels as overlap; passed the prior suite and fails boundary_duplicate_transient_label_not_overlap expecting ok"
+  },
+  {
+    "defect": "Rule 8 says a repeated identical class in labels is one class counted once and is not an overlap; the only duplicate-label case duplicates 'permanent' (and it is not an overlap case either).",
+    "mutant": "m25_duplicate_transient_counted_twice",
+    "signal": "case_mismatch",
+    "before": "0/18",
+    "after": "1/29",
+    "why": "counts a repeated 'transient' label once per occurrence; passed the prior suite and fails boundary_duplicate_transient_label_not_overlap expecting transient_ticks 4"
+  },
+  {
+    "defect": "Rule 3 (overlap) must precede rule 6 (label_time_conflict), but no fixture has an overlap segment and a transient label at t >= horizon_s at once, so a candidate checking label_time_conflict first passes the suite.",
+    "mutant": "m26_overlap_after_label_time_conflict",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "3/36",
+    "why": "checks label_time_conflict before overlap; passed the 29-case suite and fails precedence_overlap_over_label_time_conflict expecting overlap"
+  },
+  {
+    "defect": "Rule 4 (unknown_class) and rule 5 (unclassified) must precede rule 6 (label_time_conflict), but no fixture carries an unknown label or empty labels together with a transient segment at t >= horizon_s.",
+    "mutant": "m27_conflict_before_unknown_class",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "2/36",
+    "why": "checks label_time_conflict before unknown_class; passed the 29-case suite and fails precedence_unknown_class_over_label_time_conflict expecting unknown_class"
+  },
+  {
+    "defect": "Rule 4 (unknown_class) and rule 5 (unclassified) must precede rule 6 (label_time_conflict), but no fixture carries an unknown label or empty labels together with a transient segment at t >= horizon_s.",
+    "mutant": "m28_conflict_before_unclassified",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "1/36",
+    "why": "checks label_time_conflict before unclassified; passed the 29-case suite and fails precedence_unclassified_over_label_time_conflict expecting unclassified"
+  },
+  {
+    "defect": "Rule 4 (unknown_class) and rule 5 (unclassified) must precede rule 7 (imbalance), but every fixture triggering rules 3-5 already satisfies sum(delta_ticks) == observed, so an implementation checking imbalance before them passes the suite.",
+    "mutant": "m29_imbalance_before_unknown_class",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "4/36",
+    "why": "checks imbalance before unknown_class (keeping conflict ahead of imbalance to match the existing label_time_conflict fixture); passed the 29-case suite and fails precedence_unknown_class_over_imbalance expecting unknown_class"
+  },
+  {
+    "defect": "Rule 4 (unknown_class) and rule 5 (unclassified) must precede rule 7 (imbalance), but every fixture triggering rules 3-5 already satisfies sum(delta_ticks) == observed, so an implementation checking imbalance before them passes the suite.",
+    "mutant": "m30_imbalance_before_unclassified",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "3/36",
+    "why": "checks imbalance before unclassified; passed the 29-case suite and fails precedence_unclassified_over_imbalance expecting unclassified"
+  },
+  {
+    "defect": "Rule 4 says any label that is neither transient nor permanent yields unknown_class, including a segment whose labels combine a known class with an unknown one, but no fixture has a mixed list.",
+    "mutant": "m31_mixed_known_unknown_only_first_label",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "1/36",
+    "why": "checks only the first label of a segment for unknown_class; passed the 29-case suite and fails unknown_class_mixed_with_known expecting unknown_class"
+  },
+  {
+    "defect": "Rule 3 (overlap) must be evaluated across all segments before rule 4 (unknown_class) is evaluated on any segment, but the only overlap/unknown_class interaction fixture places both in the same segment, so a per-segment scan passes.",
+    "mutant": "m32_per_segment_overlap_unknown",
+    "signal": "case_mismatch",
+    "before": "0/29",
+    "after": "1/36",
+    "why": "evaluates overlap and unknown_class per segment as it walks the list; passed the 29-case suite and fails precedence_overlap_over_unknown_class_across_segments expecting overlap"
+  }
+]

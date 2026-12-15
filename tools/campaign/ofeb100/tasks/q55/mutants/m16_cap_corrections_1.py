@@ -1,3 +1,5 @@
+# violates: position_reconciliation
+# Caps corrections_applied at 1 instead of counting each winning authoritative record once.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

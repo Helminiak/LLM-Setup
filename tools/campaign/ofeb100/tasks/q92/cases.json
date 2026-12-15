@@ -1359,6 +1359,135 @@
     "stat_den": 0,
     "stat_sign": 0
    }
+  },
+  {
+   "name": "boundary_negative_reference_valid",
+   "kind": "boundary",
+   "invariants": [
+    "derived_statistic_exact",
+    "provenance_completeness"
+   ],
+   "fixture": "fixtures/boundary_negative_reference_valid.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "used_dependencies": [
+     "prices_cents",
+     "reference_cents",
+     "volumes"
+    ],
+    "missing_dependencies": [],
+    "unused_dependencies": [],
+    "stat_num": 40,
+    "stat_den": 2,
+    "stat_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_negative_adjustment_used",
+   "kind": "boundary",
+   "invariants": [
+    "derived_statistic_exact",
+    "conditional_dependency_usage"
+   ],
+   "fixture": "fixtures/boundary_negative_adjustment_used.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "used_dependencies": [
+     "adjustment_cents",
+     "prices_cents",
+     "reference_cents",
+     "volumes"
+    ],
+    "missing_dependencies": [],
+    "unused_dependencies": [],
+    "stat_num": 4,
+    "stat_den": 2,
+    "stat_sign": 1
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_fee_negative_include_fee_one",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fee_negative_include_fee_one.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "used_dependencies": [],
+    "missing_dependencies": [],
+    "unused_dependencies": [],
+    "stat_num": 0,
+    "stat_den": 0,
+    "stat_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "invalid_adjustment_bool_include_adjustment_one",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_adjustment_bool_include_adjustment_one.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "used_dependencies": [],
+    "missing_dependencies": [],
+    "unused_dependencies": [],
+    "stat_num": 0,
+    "stat_den": 0,
+    "stat_sign": 0
+   }
+  },
+  {
+   "name": "invalid_fee_bool_include_fee_one",
+   "kind": "invalid",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_fee_bool_include_fee_one.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "used_dependencies": [],
+    "missing_dependencies": [],
+    "unused_dependencies": [],
+    "stat_num": 0,
+    "stat_den": 0,
+    "stat_sign": 0
+   },
+   "boundary": true
+  },
+  {
+   "name": "boundary_negative_adjustment_disabled_valid",
+   "kind": "boundary",
+   "invariants": [
+    "derived_statistic_exact",
+    "conditional_dependency_usage"
+   ],
+   "fixture": "fixtures/boundary_negative_adjustment_disabled_valid.json",
+   "expected": {
+    "status": "ok",
+    "reason": "ok",
+    "used_dependencies": [
+     "prices_cents",
+     "reference_cents",
+     "volumes"
+    ],
+    "missing_dependencies": [],
+    "unused_dependencies": [],
+    "stat_num": 10,
+    "stat_den": 2,
+    "stat_sign": 1
+   },
+   "boundary": true
   }
  ]
 }

@@ -1,3 +1,6 @@
+# violates: failsafe_on_stale_or_unknown
+# Exact-duplicate signature omits price_ticks, so distinct same-rank records that differ only
+# in price are collapsed into one instead of raising the required conflict abstention.
 FIELDS = (
     "event_id", "exchange_seq", "revision", "authoritative", "side",
     "qty", "price_ticks", "event_time_ns", "recv_time_ns",

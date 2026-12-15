@@ -1,0 +1,58 @@
+[
+  {
+    "defect": "A negative fitted_ticks value that is actually decayed (weight < 1000) must truncate toward zero, not floor-divide.",
+    "mutant": "m7_negative_decay_floor",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/22"
+  },
+  {
+    "defect": "Any duplicate est_id must return status invalid with zeroed fields.",
+    "mutant": "m8_duplicate_est_id_unchecked",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/22"
+  },
+  {
+    "defect": "Rule 1 invalid must take precedence over Rule 3 unknown_estimate when both conditions hold in the same packet.",
+    "mutant": "m9_invalid_after_unknown_estimate",
+    "signal": "case_mismatch",
+    "before": "0/19",
+    "after": "1/22"
+  },
+  {
+    "defect": "Spec requires floor_milli <= 1000 to be valid (rule 1 invalid only for floor_milli > 1000), but no case uses floor_milli=1000 or floor_milli=1001, so a candidate treating 1000 as invalid passes the suite.",
+    "mutant": "m10_floor_1000_invalid",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "1/35"
+  },
+  {
+    "defect": "Rule 1 requires status invalid for cadence_sessions<=0, floor_milli<0, floor_milli>1000, any est_id<=0, fit_session<0, data_through_session<0, decision_id<=0 and decision_session<0, but no fixture triggers any of these conditions except half_life_sessions=0 and duplicate ids.",
+    "mutant": "m11_rule1_omitted_fields",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "10/35"
+  },
+  {
+    "defect": "Rule 1 invalid must take precedence over rule 2 unknown_leg for all rule-1 conditions, but only half_life_sessions<=0 co-occurs with unknown leg; a candidate checking unknown_leg before estimate/decision validation passes the suite.",
+    "mutant": "m12_unknown_leg_before_field_checks",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "2/35"
+  },
+  {
+    "defect": "Spec requires status value_mismatch to take precedence over reestimate_due across decisions, but no case has one mismatch decision and one reestimate_due decision simultaneously, so swapping those two status branches passes the suite.",
+    "mutant": "m13_due_before_mismatch",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "1/35"
+  },
+  {
+    "defect": "Spec requires status lookahead to take precedence over value_mismatch across decisions, but no case has a lookahead decision and a separate mismatch decision simultaneously, so swapping those two status branches passes the suite.",
+    "mutant": "m14_mismatch_before_lookahead",
+    "signal": "case_mismatch",
+    "before": "0/22",
+    "after": "1/35"
+  }
+]

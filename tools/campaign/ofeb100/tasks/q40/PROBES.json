@@ -37,7 +37,7 @@
   "signal": "case_mismatch",
   "before": "0/12",
   "after": "2/18",
-  "why": "m8 scans pass-marked implementations in reverse input order; it passed all 6 existing fixtures because each had at most one faulty pass-marked implementation (0/12) and fails two_faulty_input_order twice by naming 902 instead of 901 (2/18)"
+  "why": "m8 scans pass-marked implementations in reverse input order; it passed all 6 existing fixtures because each had at most one faulty pass-marked implementation (0/12) and fails two_faulty_input_order twice by naming 901 instead of the first-supplied 902 (2/18); the fixture supplies [902, 901] in descending ID order with the first implementation's witness at step 2 and the second's earlier witness at step 1"
  },
  {
   "defect": "empty fills with non-empty pass-marked trace (witness at step 1) unexercised",

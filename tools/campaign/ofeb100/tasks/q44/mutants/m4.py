@@ -18,10 +18,10 @@ def discriminate(packet):
         if b[7] > b[6]:
             return dict(status="lookahead", classes=[])
     baselines = {}
-    for s, d, value in packet["baselines"]:
-        baselines[(s, d)] = value
+    for s, d, book, value in packet["baselines"]:
+        baselines[(s, d, book)] = value
     for b in bursts:
-        baselines.setdefault((b[1], b[3]), 0)
+        baselines.setdefault((b[1], b[3], b[5]), 0)
     by_class = {name: [] for name in CLASS_ORDER}
     for b in bursts:
         by_class[b[2]].append(b)
@@ -39,7 +39,7 @@ def discriminate(packet):
         for b in by_class[name]:
             _, session, _, direction, contracts, book, _, _, response = b
             cents = TICK_CENTS[book]
-            excess = direction * response - baselines[(session, direction)]
+            excess = direction * response - baselines[(session, direction, book)]
             excess_ticks += excess
             excess_cents += contracts * excess * cents
             weight = contracts * cents

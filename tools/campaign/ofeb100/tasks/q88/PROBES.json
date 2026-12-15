@@ -1,0 +1,58 @@
+[
+ {
+  "defect": "Survival rule 'signs of adjusted_num and unadjusted_num differ' must classify a negative adjusted numerator against a positive unadjusted numerator as sign_flip_under_control.",
+  "mutant": "m28_sign_flip_reverse_missed",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/39"
+ },
+ {
+  "defect": "Invalid rule requires missing bucket_minutes, proxy_pct, or observations to return status/reason 'invalid' with zero fields and must not raise.",
+  "mutant": "m29_missing_keys_defaulted",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "3/39"
+ },
+ {
+  "defect": "Invalid rule requires v to be exactly 0 or 1, so v=-1 must return invalid.",
+  "mutant": "m30_v_minus_one_allowed",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "1/39"
+ },
+ {
+  "defect": "All numbers are integers; boolean values in any numeric field must be rejected as invalid, not treated as 0/1 integers.",
+  "mutant": "m31_bool_accepted_as_int",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "5/39"
+ },
+ {
+  "defect": "Rule 1 requires bucket_minutes to be an integer and reject non-integers, but no case supplies a float bucket_minutes.",
+  "mutant": "m32_bucket_minutes_float_allowed",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/44"
+ },
+ {
+  "defect": "Rule 1 requires proxy_pct to be an integer and reject non-integers, but no case supplies a float proxy_pct.",
+  "mutant": "m33_proxy_pct_float_allowed",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/44"
+ },
+ {
+  "defect": "Rule 1 requires v to be an integer, but no case supplies a float v; membership testing v in (0, 1) accepts 0.0 and 1.0.",
+  "mutant": "m34_v_float_allowed",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "1/44"
+ },
+ {
+  "defect": "Rule 1 requires any observation that is not a three-element list to return invalid without raising; only length 4 is tested, not length < 3 or non-list rows.",
+  "mutant": "m35_short_or_nonlist_row_accepted",
+  "signal": "case_mismatch",
+  "before": "0/39",
+  "after": "2/44"
+ }
+]

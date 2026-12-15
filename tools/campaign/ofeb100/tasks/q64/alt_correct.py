@@ -6,7 +6,7 @@ def assess(packet):
     if packet["max_age"] < 0 or packet["threshold_cents"] < 0 or packet["cost_cents"] < 0:
         return blank("invalid")
     roles = ("near", "far", "spread")
-    if any(role not in reference or not reference[role] for role in roles):
+    if any(role not in reference or not isinstance(reference[role], str) or not reference[role] for role in roles):
         return blank("invalid")
 
     buckets = {role: [] for role in roles}

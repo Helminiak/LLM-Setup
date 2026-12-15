@@ -1,0 +1,65 @@
+[
+  {
+    "defect": "Spec section 1 requires invalid rejection for every non-conforming packet regardless of instrument_kind, but no fixture has instrument_kind 'spread', so a candidate that returns valid immediately for spread passes all cases.",
+    "mutant": "m32_spread_valid_shortcut",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "1/57"
+  },
+  {
+    "defect": "Spec lines 9 and 22-30 say booleans are not integers and require limit_price_ticks, decision_price_ticks and level price/qty to be rejected as non-integer, but only qty has a boolean fixture.",
+    "mutant": "m33_bool_fields_accepted",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "4/57"
+  },
+  {
+    "defect": "Spec lines 14-16 permit zero for a spread's limit_price_ticks, decision_price_ticks and level prices, but the only spread fixture uses strictly negative prices, so the zero boundary on spread is never reached.",
+    "mutant": "m34_reject_spread_zero",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "3/57"
+  },
+  {
+    "defect": "Spec lines 11, 34 and 47-49 make the 1250/250 tick value depend on instrument_kind on every branch including buy, but the only spread fixture is a sell, so a candidate using 1250 on spread+buy is never caught.",
+    "mutant": "m35_spread_buy_uses_1250",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "4/57"
+  },
+  {
+    "defect": "For a sell, a limit_price_ticks exactly equal to best_bid must be marketable and fill (spec: unfilled only when best_bid < limit; equality is eligible).",
+    "mutant": "m36_sell_limit_equal_best_bid_unfilled",
+    "signal": "case_mismatch",
+    "before": "0/57",
+    "after": "1/73"
+  },
+  {
+    "defect": "Boolean values must be rejected as non-integers for qty, limit_price_ticks, decision_price_ticks and level price/qty on the spread branch exactly as on outright.",
+    "mutant": "m37_spread_bool_fields_accepted",
+    "signal": "case_mismatch",
+    "before": "0/57",
+    "after": "5/73"
+  },
+  {
+    "defect": "On the spread branch, duplicate prices within a side, crossed or locked books (best_bid >= best_ask), and malformed/non-integer levels must return invalid.",
+    "mutant": "m38_spread_validation_bypass",
+    "signal": "case_mismatch",
+    "before": "0/57",
+    "after": "7/73"
+  },
+  {
+    "defect": "tick_value_cents must be 250 for every valid spread packet, including unfilled and depth_exhausted results, not only filled ones.",
+    "mutant": "m39_spread_tick_value_only_when_filled",
+    "signal": "case_mismatch",
+    "before": "0/57",
+    "after": "2/73"
+  },
+  {
+    "defect": "A packet missing qty is invalid and must return the all-zero invalid dict, not be defaulted to a valid quantity.",
+    "mutant": "m40_missing_qty_defaults",
+    "signal": "case_mismatch",
+    "before": "0/57",
+    "after": "1/73"
+  }
+]

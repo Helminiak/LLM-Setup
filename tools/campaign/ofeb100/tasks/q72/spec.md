@@ -19,7 +19,7 @@ A record's fields: `exec_id` is a positive integer identifying the execution, un
 
 [OWNER] Apply these rules in order. Return exactly `{"status": string, "applied": list, "duplicates": list, "position": int, "realized_pnl_cents": int, "fees_cents": int, "net_realized_cents": int}`. For each early return, every integer field is 0 and both lists are empty.
 
-1. If `fee_per_contract_cents < 0`, or any record in `ledger` or `incoming` is not a five-element list, or has `exec_id <= 0`, `seq < 0`, `side` neither `"buy"` nor `"sell"`, `qty <= 0`, or has `price_tick <= 0` while `leg` is `"outright"`, return status `"invalid"`.
+1. If `fee_per_contract_cents` is not an integer or `fee_per_contract_cents < 0`, or any record in `ledger` or `incoming` is not a five-element list, or any of its numeric fields (`exec_id`, `seq`, `qty`, `price_tick`) is not an integer (booleans are not integers), or has `exec_id <= 0`, `seq < 0`, `side` neither `"buy"` nor `"sell"`, `qty <= 0`, or has `price_tick <= 0` while `leg` is `"outright"`, return status `"invalid"`.
 2. If two records in `ledger` share the same `exec_id`, return status `"corrupt_ledger"`. The durable ledger may not contain duplicate execution identities, whether or not their payloads match.
 3. If `leg` is neither `"outright"` nor `"calendar_spread"`, return status `"unknown_leg"`.
 4. If an `incoming` record has an `exec_id` present in `ledger` and any of `(seq, side, qty, price_tick)` differs from the ledger record, or two `incoming` records share an `exec_id` and differ in any of `(seq, side, qty, price_tick)`, return status `"conflict"`. Identical repeated records are duplicates, not conflicts.

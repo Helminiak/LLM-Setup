@@ -15,10 +15,10 @@ def _trunc(num, den):
 def discriminate(packet):
     bursts = packet["bursts"]
     baselines = {}
-    for s, d, value in packet["baselines"]:
-        baselines[(s, d)] = value
+    for s, d, book, value in packet["baselines"]:
+        baselines[(s, d, book)] = value
     for b in bursts:
-        if (b[1], b[3]) not in baselines:
+        if (b[1], b[3], b[5]) not in baselines:
             return dict(status="missing", classes=[])
     by_class = {name: [] for name in CLASS_ORDER}
     for b in bursts:
@@ -37,7 +37,7 @@ def discriminate(packet):
         for b in by_class[name]:
             _, session, _, direction, contracts, book, _, _, response = b
             cents = TICK_CENTS[book]
-            excess = direction * response - baselines[(session, direction)]
+            excess = direction * response - baselines[(session, direction, book)]
             excess_ticks += excess
             excess_cents += contracts * excess * cents
             weight = contracts * cents
