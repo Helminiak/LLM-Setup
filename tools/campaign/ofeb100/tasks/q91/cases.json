@@ -1229,6 +1229,105 @@
     "total_correction_delta_cents": 0,
     "flow_sign": 0
    }
+  },
+  {
+   "name": "positive_spread_zero_price_tick",
+   "kind": "positive",
+   "invariants": [
+    "invalid_rejection",
+    "sign_and_zero_crossing"
+   ],
+   "fixture": "fixtures/positive_spread_zero_price_tick.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": -2000,
+    "naive_flow_cents": -2000,
+    "total_correction_delta_cents": 0,
+    "flow_sign": -1
+   }
+  },
+  {
+   "name": "boundary_duplicate_retransmission_in_corrected_id",
+   "kind": "boundary",
+   "invariants": [
+    "duplicate_idempotence",
+    "correction_not_new_observation",
+    "revision_authority"
+   ],
+   "fixture": "fixtures/boundary_duplicate_retransmission_in_corrected_id.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 1,
+    "correction_count": 1,
+    "material_correction_count": 1,
+    "authoritative_flow_cents": 10000,
+    "naive_flow_cents": 20000,
+    "total_correction_delta_cents": 5000,
+    "flow_sign": 1
+   }
+  },
+  {
+   "name": "boundary_ambiguous_precedence_conflict_first",
+   "kind": "boundary",
+   "invariants": [
+    "ambiguous_not_guessed",
+    "deterministic_replay"
+   ],
+   "fixture": "fixtures/boundary_ambiguous_precedence_conflict_first.json",
+   "expected": {
+    "status": "ambiguous",
+    "reason": "ambiguous_no_revision_marker",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "invalid_id_bool",
+   "kind": "negative",
+   "invariants": [
+    "invalid_rejection"
+   ],
+   "fixture": "fixtures/invalid_id_bool.json",
+   "expected": {
+    "status": "invalid",
+    "reason": "invalid",
+    "observation_count": 0,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 0,
+    "naive_flow_cents": 0,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 0
+   }
+  },
+  {
+   "name": "boundary_integer_float_precision",
+   "kind": "boundary",
+   "invariants": [
+    "integer_exact_arithmetic"
+   ],
+   "fixture": "fixtures/boundary_integer_float_precision.json",
+   "expected": {
+    "status": "reconciled",
+    "reason": "sign_preserved",
+    "observation_count": 2,
+    "correction_count": 0,
+    "material_correction_count": 0,
+    "authoritative_flow_cents": 124999999999999999998750,
+    "naive_flow_cents": 124999999999999999998750,
+    "total_correction_delta_cents": 0,
+    "flow_sign": 1
+   }
   }
  ]
 }

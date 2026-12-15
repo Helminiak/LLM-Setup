@@ -12,7 +12,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
-- `PROBES.json` 3c0b746e8e3ebfebe4ea6e44593d37bac71e83c0860ac159d32801c586cbb5ba
+- `PROBES.json` 4f15aadc9a5cbbea2cd9821c5e5000bf83cb1b1a248c5e6e241752cf98f36709
+- `__pycache__/reference.cpython-314.pyc` 49789fa95b2c69fc644e4490f8c7e1381fd73e9130e905c657f3b859b7262cc6
 - `alt_correct.py` ad7acad34af2c1ce8b954c92c2f2381be7964c0854373d4a6c367f35dbdf8bb8
 - `cases.json` e159904dda1f5a59d7fe5c8533c6871743db152c65a435f8acfba97df2d290db
 - `fixtures/boundary_control_minus_one.json` 88f1f661db755a8b2ebe56aedde0c282affd6d1456cb47baeeded5a242d53cad
@@ -75,6 +76,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/__pycache__/m15_zero_session_accepted.cpython-314.pyc` 13031836c3250c79e48acfa21b067963f549522cb76fd640c649408659e0ae19
 - `mutants/__pycache__/m16_thin_before_missing.cpython-314.pyc` 0b4a5eac75347d436da8166c82164144a2938d3661f6b4308cbb53f74c21099f
 - `mutants/__pycache__/m17_empty_events_accepted.cpython-314.pyc` b70eed6c85568aa288a1b16470dec70e2c7a199dbd608c883aeb20c51e6d3deb
+- `mutants/__pycache__/m18_requires_sorted_baselines.cpython-314.pyc` ece201f5319880a0946bb80c56e66406138bf98e2d8d92fe202135e8c95df1a9
 - `mutants/__pycache__/m1_raw_no_control.cpython-314.pyc` 7699b57d6f3de8329b1b9b9a57db565209196cab0b3e01dc9f5414484749927e
 - `mutants/__pycache__/m2_ignore_bucket.cpython-314.pyc` 5deda006161867ab64287bded46a51083e4f68c416b021aa76f26f1786fd5f4c
 - `mutants/__pycache__/m3_impute_missing_zero.cpython-314.pyc` e835701814bca4865a8e529a7498985dd443a1517390ab3240d09d730e5a50cd

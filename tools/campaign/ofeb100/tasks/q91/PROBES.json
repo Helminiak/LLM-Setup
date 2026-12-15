@@ -5,5 +5,40 @@
   "signal": "case_mismatch",
   "before": "0/60",
   "after": "1/61"
+ },
+ {
+  "defect": "calendar_spread price_tick == 0 declared valid but never tested; rejecting it passes",
+  "mutant": "m25_rejects_spread_zero_price",
+  "signal": "case_mismatch",
+  "before": "0/61",
+  "after": "1/66"
+ },
+ {
+  "defect": "duplicate retransmission within a corrected id untested; flagging repeated same-rev identical rows as conflict passes",
+  "mutant": "m26_rejects_duplicate_same_rev_rows",
+  "signal": "case_mismatch",
+  "before": "0/61",
+  "after": "1/66"
+ },
+ {
+  "defect": "missing-marker precedence only tested with the null-marker id first; first-ambiguous-id-wins passes",
+  "mutant": "m27_first_ambiguous_reason_wins",
+  "signal": "case_mismatch",
+  "before": "0/61",
+  "after": "1/66"
+ },
+ {
+  "defect": "true/false rejection tested only for qty; accepting bool id passes",
+  "mutant": "m28_accepts_bool_id",
+  "signal": "case_mismatch",
+  "before": "0/61",
+  "after": "1/66"
+ },
+ {
+  "defect": "integer_exact_arithmetic exercised only by output type: magnitudes too small to expose float accumulation; int(float(...)) passes",
+  "mutant": "m29_int_float_accumulation",
+  "signal": "case_mismatch",
+  "before": "0/61",
+  "after": "1/66"
  }
 ]

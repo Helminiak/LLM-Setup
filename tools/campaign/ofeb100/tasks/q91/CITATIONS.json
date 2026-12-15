@@ -1,0 +1,7 @@
+[
+ {
+  "defect": "economic caveat: on calendar_spread, side*qty*price_tick makes flow sign invert at negative prices and vanish at price 0, so it is signed notional rather than order flow and qty corrections at price 0 have delta 0; spec does not state this",
+  "quote": "Because the formula multiplies by `price_tick`, on a `calendar_spread` leg a negative `price_tick` reverses the sign of the contribution (a `buy` at a negative price contributes a negative amount and a `sell` at a negative price contributes a positive amount), and `price_tick == 0` makes the signed notional exactly 0. Thus a quantity correction at `price_tick == 0` has correction delta 0. `authoritative_flow_cents` and `naive_flow_cents` are sums of this signed notional, not an economic order-flow direction.",
+  "source": "tools/campaign/ofeb100/tasks/q91/spec.md"
+ }
+]
