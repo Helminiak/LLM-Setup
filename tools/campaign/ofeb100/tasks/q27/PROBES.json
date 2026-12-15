@@ -82,5 +82,40 @@
   "signal": "case_mismatch",
   "before": "0/30",
   "after": "2/40"
+ },
+ {
+  "defect": "Duplicate exec_id must be ignored regardless of any other field, but a candidate keying dedupe on (exec_id, order_id) or (exec_id, side) passes every case.",
+  "mutant": "m21_dup_key_exec_order",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/25"
+ },
+ {
+  "defect": "Duplicate exec_id must be ignored regardless of any other field, but a candidate keying dedupe on (exec_id, order_id) or (exec_id, side) passes every case.",
+  "mutant": "m22_dup_key_exec_side",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/25"
+ },
+ {
+  "defect": "A FILL is authoritative even after an acknowledgement, but a candidate dropping all fills after any CANCEL_ACK passes because no fixture places a fill after a CANCEL_ACK.",
+  "mutant": "m23_skip_fills_after_cancel",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "4/25"
+ },
+ {
+  "defect": "FILL has its own side and BUY adds / SELL removes contracts, but a candidate using chain.side for every fill passes because all fixtures have fill.side == chain.side.",
+  "mutant": "m24_fill_sign_chain_side",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/25"
+ },
+ {
+  "defect": "SUBMIT order_id must contribute to the known chain IDs (reference.py seeds known from SUBMIT), but ignoring SUBMIT passes because every SUBMIT uses root_order_id.",
+  "mutant": "m25_ignore_submit_known",
+  "signal": "case_mismatch",
+  "before": "0/20",
+  "after": "2/25"
  }
 ]

@@ -206,6 +206,60 @@
         "position_reconciliation"
       ],
       "expected": "a fill on the replacement order before its REPLACE_REQUEST is applied because all chain order IDs are known: filled 1, position 1, working 3, fees 10"
+    },
+    {
+      "name": "probe_dup_exec_other_order",
+      "fixture": "fixtures/duplicate_exec_other_order.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "no_duplicate_execution",
+        "partial_fill_correctness"
+      ],
+      "expected": "the duplicate exec_id x1 reappears on a different order and side (A->B chain, BUY then SELL) and is ignored before any quantity, position, fee or P&L change: filled 1, position 1, avg [100,1], working 1, fees 10"
+    },
+    {
+      "name": "probe_fill_after_cancel_partial",
+      "fixture": "fixtures/fill_after_cancel_partial.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "a FILL after an active CANCEL_ACK is still authoritative: filled 2 of 3, CANCELLED with zero working quantity, position 2, avg [100,1], fees 40"
+    },
+    {
+      "name": "probe_fill_after_cancel_reaches_target",
+      "fixture": "fixtures/fill_after_cancel_reaches_target.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "a FILL after CANCEL_ACK that reaches the target yields FILLED, not CANCELLED, by filled>=target precedence: filled 2, working 0, position 2, fees 30"
+    },
+    {
+      "name": "probe_fill_opposite_side",
+      "fixture": "fixtures/fill_opposite_side.json",
+      "kind": "positive",
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "a SELL fill on a BUY chain removes contracts per the FILL's own side: position 1, realized 5000, filled 3, fees 30"
+    },
+    {
+      "name": "probe_fill_on_secondary_submit",
+      "fixture": "fixtures/fill_on_secondary_submit.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "partial_fill_correctness",
+        "position_reconciliation"
+      ],
+      "expected": "a fill on a secondary SUBMIT order is accepted because all chain order IDs are known: filled 1, position 1, FILLED, working 0, fees 10"
     }
   ]
 }

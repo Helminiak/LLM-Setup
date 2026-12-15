@@ -1,0 +1,11 @@
+{
+  "initial_position": {"qty": 0, "avg_entry_ticks": [0, 1]},
+  "chain": {"root_order_id": "A", "side": "BUY", "initial_qty": 1, "initial_price_ticks": 100},
+  "mark_ticks": 100,
+  "fee_cents_per_contract": 10,
+  "events": [
+    {"kind":"SUBMIT","order_id":"A","event_time_ns":10,"recv_time_ns":10},
+    {"kind":"SUBMIT","order_id":"B","event_time_ns":12,"recv_time_ns":12},
+    {"kind":"FILL","order_id":"B","exec_id":"f1","side":"BUY","qty":1,"price_ticks":100,"event_time_ns":20,"recv_time_ns":20}
+  ]
+}
