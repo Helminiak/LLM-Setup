@@ -387,3 +387,8 @@ material that may be corrected without a new owner decision. (4) Nothing else mo
 owner, not a work item for the next session.
 
 **Safe to transition:** yes. Dispatch is paused by `state/PAUSE`; workers and their leases are preserved.
+
+**Uncommitted at handoff.** 74 artefact files under six task directories are in flight and therefore not
+committed: q52 (17 files), q64 (23), q56 (14), q62 (10), q66 (9), q83 (1). These are partial outputs of
+live workers; committing them now would freeze a moving target. The next session commits them per card
+once the worker has exited and the validator has passed. Nothing outside `tasks/` is dirty.
