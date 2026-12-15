@@ -901,6 +901,450 @@
         "total_decayed_cents": 25000,
         "claimed_total_cents": 30000
       }
+    },
+    {
+      "name": "interaction_invalid_floor_negative_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_floor_negative_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_floor_high_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_floor_high_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_cadence_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_cadence_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_duplicate_est_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_duplicate_est_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_floor_negative_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_floor_negative_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_floor_high_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_floor_high_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_cadence_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_cadence_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_duplicate_est_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_duplicate_est_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_half_life_negative",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_half_life_negative.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_cadence_negative",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_cadence_negative.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_est_id_negative",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_est_id_negative.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "negative_decision_id_negative",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/negative_decision_id_negative.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "boundary_decay_weight_zero_steps_ten",
+      "kind": "boundary",
+      "invariants": [
+        "decay_half_life_rule",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_decay_weight_zero_steps_ten.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            5,
+            "ok"
+          ],
+          [
+            2,
+            0,
+            "ok"
+          ],
+          [
+            3,
+            0,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 5,
+        "claimed_total_ticks": 5,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 6250,
+        "claimed_total_cents": 6250
+      }
+    },
+    {
+      "name": "interaction_invalid_decision_id_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_decision_id_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_decision_id_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_decision_id_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_fit_session_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_fit_session_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_fit_session_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_fit_session_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_data_through_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_data_through_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_data_through_over_unknown_estimate",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_data_through_over_unknown_estimate.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "interaction_invalid_duplicate_decision_over_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_invalid_duplicate_decision_over_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "assigned": [],
+        "total_decayed_ticks": 0,
+        "claimed_total_ticks": 0,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 0,
+        "claimed_total_cents": 0
+      }
+    },
+    {
+      "name": "boundary_large_integer_decay_no_float",
+      "kind": "boundary",
+      "invariants": [
+        "decay_half_life_rule",
+        "integer_cents_economics"
+      ],
+      "fixture": "fixtures/boundary_large_integer_decay_no_float.json",
+      "expected": {
+        "status": "ok",
+        "assigned": [
+          [
+            1,
+            499999999999999999,
+            "ok"
+          ]
+        ],
+        "total_decayed_ticks": 499999999999999999,
+        "claimed_total_ticks": 499999999999999999,
+        "lookahead_count": 0,
+        "due_count": 0,
+        "discrepancy_ticks": 0,
+        "discrepancy_cents": 0,
+        "total_decayed_cents": 624999999999999998750,
+        "claimed_total_cents": 624999999999999998750
+      }
     }
   ]
 }

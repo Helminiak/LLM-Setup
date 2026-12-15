@@ -54,5 +54,103 @@
     "signal": "case_mismatch",
     "before": "0/22",
     "after": "1/35"
+  },
+  {
+    "defect": "Rule 1 invalid must precede rule 2 unknown_leg and rule 3 unknown_estimate for every rule-1 condition, but floor_milli out of range, cadence_sessions<=0 and duplicate est_id are never combined with unknown leg or unknown estimate.",
+    "mutant": "m15_defer_floor_negative_check",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "2/48"
+  },
+  {
+    "defect": "Rule 1 invalid must precede rule 2 unknown_leg and rule 3 unknown_estimate for every rule-1 condition, but floor_milli out of range, cadence_sessions<=0 and duplicate est_id are never combined with unknown leg or unknown estimate.",
+    "mutant": "m16_defer_floor_high_check",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "2/48"
+  },
+  {
+    "defect": "Rule 1 invalid must precede rule 2 unknown_leg and rule 3 unknown_estimate for every rule-1 condition, but floor_milli out of range, cadence_sessions<=0 and duplicate est_id are never combined with unknown leg or unknown estimate.",
+    "mutant": "m17_defer_cadence_check",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "2/48"
+  },
+  {
+    "defect": "Rule 1 invalid must precede rule 2 unknown_leg and rule 3 unknown_estimate for every rule-1 condition, but floor_milli out of range, cadence_sessions<=0 and duplicate est_id are never combined with unknown leg or unknown estimate.",
+    "mutant": "m18_defer_duplicate_est_check",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "2/48"
+  },
+  {
+    "defect": "Rule 1 requires invalid for half_life_sessions<=0, cadence_sessions<=0, est_id<=0 and decision_id<=0, but no fixture supplies a negative value for any of these four fields, only zero.",
+    "mutant": "m19_half_life_eq_zero_only",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/48"
+  },
+  {
+    "defect": "Rule 1 requires invalid for half_life_sessions<=0, cadence_sessions<=0, est_id<=0 and decision_id<=0, but no fixture supplies a negative value for any of these four fields, only zero.",
+    "mutant": "m20_cadence_eq_zero_only",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/48"
+  },
+  {
+    "defect": "Rule 1 requires invalid for half_life_sessions<=0, cadence_sessions<=0, est_id<=0 and decision_id<=0, but no fixture supplies a negative value for any of these four fields, only zero.",
+    "mutant": "m21_est_id_eq_zero_only",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/48"
+  },
+  {
+    "defect": "Rule 1 requires invalid for half_life_sessions<=0, cadence_sessions<=0, est_id<=0 and decision_id<=0, but no fixture supplies a negative value for any of these four fields, only zero.",
+    "mutant": "m22_decision_id_eq_zero_only",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/48"
+  },
+  {
+    "defect": "The exact decay formula weight_milli = max(F, 1000//(2**steps)) reaches weight 0 when floor_milli=0 and steps>=10, but no case exercises weight 0 or steps>=10.",
+    "mutant": "m23_clamp_weight_to_one",
+    "signal": "case_mismatch",
+    "before": "0/35",
+    "after": "1/48"
+  },
+  {
+    "defect": "Rule 1's invalid check for any decision_id <= 0 must precede rule 2 unknown_leg and rule 3 unknown_estimate, but no case combines decision_id <= 0 with an unknown leg or unknown estimate.",
+    "mutant": "m24_defer_decision_id_check",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/56"
+  },
+  {
+    "defect": "Rule 1's invalid check for any fit_session < 0 or data_through_session < 0 must precede rule 2 unknown_leg and rule 3 unknown_estimate, but neither condition co-occurs with an unknown leg or unknown estimate in any case.",
+    "mutant": "m25_defer_fit_session_check",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/56"
+  },
+  {
+    "defect": "Rule 1's invalid check for any fit_session < 0 or data_through_session < 0 must precede rule 2 unknown_leg and rule 3 unknown_estimate, but neither condition co-occurs with an unknown leg or unknown estimate in any case.",
+    "mutant": "m26_defer_data_through_check",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "2/56"
+  },
+  {
+    "defect": "Rule 1's invalid check for any duplicate decision_id must precede rule 2 unknown_leg, but the only duplicate-decision fixture combines the duplicate with an unknown estimate, so the duplicate check can be placed after unknown_leg and before unknown_estimate and still pass.",
+    "mutant": "m27_unknown_leg_before_duplicate_decision",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "1/56"
+  },
+  {
+    "defect": "The contract requires exact integer arithmetic and forbids float scaling, but no fixture uses integer magnitudes large enough to distinguish the mandated integer formula from float division.",
+    "mutant": "m28_float_decay_division",
+    "signal": "case_mismatch",
+    "before": "0/48",
+    "after": "1/56"
   }
 ]
