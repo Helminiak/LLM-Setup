@@ -701,3 +701,26 @@ and actionable RED/GREEN criteria recorded before execution in `EXECUTION-PLAN-1
   assignment (P0 q15/q27/q44/q46 first), with q28 clarification required before its run and
   q30 prompt disclosure allowed; Basalt excluded from corrective dispatch pending separate
   clearance. Next action: owner decision on the request.
+
+## Authorized coverage execution checkpoint — 2026-12-15 15:21 ET
+
+- Scope comment 7667150812 updated 2026-12-15T17:59:30Z (28531 chars, sha256
+  26d3ac16a4a8faca…) with the owner's 10-assignment coverage authorization; 10 scope rereads
+  13:05:56–15:20:56 ET all ok/in_scope; q28 parked pending Q28-09; Basalt unused.
+- Executed exactly one single-use coverage-only run each for P0 q15/q27/q44/q46, P1
+  q30/q39/q48/q49 and P2 q87/q91 on the qualified GSQ local lane; all 10 VALIDATED PASS,
+  receipt PASS, and committed independently (b01c111, fc401ef, 5a72b34, a716aba, 4e12db5,
+  4a68bf4, ddaa4b3, e4deafe, 26b1dca, 58e03a5; pushed to ofeb100/stage1). 45 material
+  findings executed; 52 cases added (410→462), 50 mutants added (199→249), 151 probes.
+- Acceptance: 0 new acceptances; all 10 mandatory first-line reviews returned corrections,
+  leaving 51 new first-line findings (q15 8, q27 6, q44 6, q46 3, q30 5, q39 3, q48 5,
+  q49 3, q87 7, q91 5). No frontier audit initiated. Disclosures: q39 grader.py EXPECTED
+  oracle entries updated only as directed by package q39 fix fields; q48 alt_correct.py
+  one-line qty type check as directed by q48-03; reference.py/spec.md unchanged.
+- Worker utilization: GSQ single lane sequential 13:03:13–15:13:31, 118.1 worker minutes over
+  130.3 min span (90.6%); last first-line finished 15:19:17 (136.1 min total). No paid API,
+  no qualification/download, no production/infrastructure change; 26 frozen accepted assets,
+  Q14/Q20, HOLDs, run history and board counts preserved. Results record:
+  `COVERAGE-EXECUTION-RESULTS-1215.md`; remaining first-line JSONs under
+  `/home/joe/.local/state/ofeb100/firstline/`. Next action: no further autonomous run
+  authorized; owner decision needed on the 51 remaining findings and Q28-09.
