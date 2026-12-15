@@ -432,6 +432,351 @@
         "direction": "buy_spread",
         "edge_cents": 12000
       }
+    },
+    {
+      "name": "invalid_future_near",
+      "kind": "causality",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_future_near.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_crossed_near",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_crossed_near.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_nonpositive_id_far",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_nonpositive_id_far.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "incomplete_missing_far_ambiguous_near",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/incomplete_missing_far_ambiguous_near.json",
+      "expected": {
+        "status": "incomplete",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "ambiguous_duplicate_far",
+      "kind": "ambiguous",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/ambiguous_duplicate_far.json",
+      "expected": {
+        "status": "ambiguous",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_missing_key",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_missing_key.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_empty_far",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_empty_far.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_nonstring_spread",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_nonstring_spread.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "negative_no_arb",
+      "kind": "boundary",
+      "invariants": [
+        "integer_cents_economics",
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/negative_no_arb.json",
+      "expected": {
+        "status": "no_arb",
+        "direction": null,
+        "edge_cents": -100
+      }
+    },
+    {
+      "name": "negative_near_price",
+      "kind": "positive",
+      "invariants": [
+        "integer_cents_economics",
+        "outright_spread_tick_regime"
+      ],
+      "fixture": "fixtures/negative_near_price.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "sell_spread",
+        "edge_cents": 5002400
+      }
+    },
+    {
+      "name": "negative_far_price",
+      "kind": "positive",
+      "invariants": [
+        "integer_cents_economics",
+        "outright_spread_tick_regime"
+      ],
+      "fixture": "fixtures/negative_far_price.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 4883650
+      }
+    },
+    {
+      "name": "invalid_nonpositive_id_spread",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_nonpositive_id_spread.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_duplicate_id_spread",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_duplicate_id_spread.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_crossed_spread",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_crossed_spread.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_future_far",
+      "kind": "causality",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_future_far.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "incomplete_missing_near",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/incomplete_missing_near.json",
+      "expected": {
+        "status": "incomplete",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "ambiguous_duplicate_spread",
+      "kind": "ambiguous",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/ambiguous_duplicate_spread.json",
+      "expected": {
+        "status": "ambiguous",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_nonstring_far",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_nonstring_far.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_empty_spread",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_empty_spread.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_missing_near",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_missing_near.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "invalid_reference_missing_far",
+      "kind": "negative",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/invalid_reference_missing_far.json",
+      "expected": {
+        "status": "invalid",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "boundary_max_age_zero",
+      "kind": "boundary",
+      "invariants": [
+        "stale_or_mismatched_not_opportunity",
+        "integer_cents_economics",
+        "exact_threshold_boundary"
+      ],
+      "fixture": "fixtures/boundary_max_age_zero.json",
+      "expected": {
+        "status": "opportunity",
+        "direction": "buy_spread",
+        "edge_cents": 1150
+      }
+    },
+    {
+      "name": "interaction_ambiguous_over_mismatch",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_ambiguous_over_mismatch.json",
+      "expected": {
+        "status": "ambiguous",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "interaction_incomplete_over_mismatch",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence"
+      ],
+      "fixture": "fixtures/interaction_incomplete_over_mismatch.json",
+      "expected": {
+        "status": "incomplete",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "interaction_ambiguous_over_stale",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/interaction_ambiguous_over_stale.json",
+      "expected": {
+        "status": "ambiguous",
+        "direction": null,
+        "edge_cents": 0
+      }
+    },
+    {
+      "name": "interaction_incomplete_over_stale",
+      "kind": "interaction",
+      "invariants": [
+        "validation_precedence",
+        "stale_or_mismatched_not_opportunity"
+      ],
+      "fixture": "fixtures/interaction_incomplete_over_stale.json",
+      "expected": {
+        "status": "incomplete",
+        "direction": null,
+        "edge_cents": 0
+      }
     }
   ]
 }

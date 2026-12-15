@@ -75,5 +75,145 @@
   "signal": "case_mismatch",
   "before": "0/25",
   "after": "1/32"
+ },
+ {
+  "defect": "Rule 2 requires ts > now to return invalid for every quote, but the only future-timestamp fixture places it on the spread quote, so a check restricted to role == 'spread' passes all cases.",
+  "mutant": "m21_future_spread_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 2 requires bid > ask to return invalid for every quote, but every bid>ask fixture puts the crossed quote on the far role only, so a check restricted to role == 'far' passes all cases.",
+  "mutant": "m22_crossed_far_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 2 requires id <= 0 to return invalid for every quote, but the only non-positive-id fixture uses id 0 on the near quote, so a check restricted to role == 'near' passes all cases.",
+  "mutant": "m23_nonpositive_id_near_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 3 requires any missing required role to return incomplete, but all missing-role fixtures omit the spread role, so a check testing only by_role['spread'] passes all cases.",
+  "mutant": "m24_incomplete_spread_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 3 requires more than one quote for any required role to return ambiguous, but every duplicate-role fixture duplicates only near, so a check restricted to len(by_role['near']) > 1 passes all cases.",
+  "mutant": "m25_ambiguous_near_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 1 requires invalid when reference lacks a non-empty string for near, far or spread, but no fixture omits a reference key, so removing the `role not in reference` delete-guard passes all cases.",
+  "mutant": "m26_reference_missing_key_allowed",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 1 requires a non-empty string reference value for each of near, far and spread, but the non-string and empty-string fixtures touch only the near key, so validating only reference['near'] passes all cases.",
+  "mutant": "m27_reference_value_near_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/43"
+ },
+ {
+  "defect": "Rule 8 requires no_arb to return edge_cents equal to best even when best is negative, but no current fixture has both candidate edges below zero, so clamping negative best to 0 passes all cases.",
+  "mutant": "m28_clamp_negative_best",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "1/43"
+ },
+ {
+  "defect": "Rule 6 and the input contract allow negative tick prices and require signed multiplication for all legs, but the only negative-price fixture makes the spread negative while near and far stay positive, so abs() on near/far alone passes all cases.",
+  "mutant": "m29_abs_near_far_only",
+  "signal": "case_mismatch",
+  "before": "0/32",
+  "after": "2/43"
+ },
+ {
+  "defect": "Rule 2 requires id <= 0 to return invalid for every quote, but no fixture has a non-positive id on a spread quote.",
+  "mutant": "m30_nonpositive_id_not_spread",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 2 requires a repeated id to return invalid across any pair of quotes, but the only duplicate-id fixture duplicates id 1 between near and far, never involving spread.",
+  "mutant": "m31_duplicate_id_not_spread",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 2 requires bid > ask to return invalid for every quote, but no spread quote is crossed in any fixture.",
+  "mutant": "m32_crossed_not_spread",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 2 requires ts > now to return invalid for every quote, but future timestamps appear only on near and spread quotes, never far.",
+  "mutant": "m33_future_not_far",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 3 requires 'incomplete' when any required role has no quote, but no fixture omits the near role.",
+  "mutant": "m34_incomplete_not_near",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 3 requires 'ambiguous' when any required role has more than one quote, but no fixture duplicates the spread role.",
+  "mutant": "m35_ambiguous_not_spread",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 1 rejects a non-string reference value, but non-string values are tested only on near and spread keys, never far.",
+  "mutant": "m36_reference_nonstring_not_far",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 1 rejects an empty-string reference value, but empty strings are tested only on near and far keys, never spread.",
+  "mutant": "m37_reference_empty_not_spread",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rule 1 rejects a reference missing any required key, but the only missing-key fixture omits spread, never near or far.",
+  "mutant": "m38_reference_missing_key_not_near_far",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "2/58"
+ },
+ {
+  "defect": "Spec states max_age is non-negative and Rule 1 only rejects max_age < 0, so max_age == 0 with ts == now is valid; no fixture reaches max_age 0.",
+  "mutant": "m39_max_age_zero_invalid",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "1/58"
+ },
+ {
+  "defect": "Rules 3 and 5/4 plus the precedence clause require incomplete and ambiguous to outrank leg_mismatch and stale when both conditions hold, but no fixture combines a missing/duplicate role with a mismatched or stale single-quote role.",
+  "mutant": "m40_role_counts_after_leg_and_stale",
+  "signal": "case_mismatch",
+  "before": "0/43",
+  "after": "4/58"
  }
 ]
