@@ -741,6 +741,197 @@
         "m6_ignores_revision": "pass",
         "m9_stale_before_closed": "fail"
       }
+    },
+    {
+      "name": "closed_over_visible_incomplete",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "closed_over_visible_incomplete",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "as_of_visibility"
+      ],
+      "purpose": "The call-time cutoff precedes incomplete quality: a visible incomplete snapshot at decision >= auction still returns auction_closed.",
+      "expected": {
+        "status": "auction_closed",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m8_any_incomplete": "pass",
+        "m9_stale_before_closed": "pass",
+        "m10_incomplete_inside_closed": "fail"
+      }
+    },
+    {
+      "name": "stale_uncrossed",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "stale_uncrossed",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "deterministic_clearing"
+      ],
+      "purpose": "Staleness precedes the zero-lot no_match: a stale uncrossed book abstains stale, not no_match.",
+      "expected": {
+        "status": "stale",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m7_age_from_receipt": "fail",
+        "m11_no_match_before_abstain": "fail"
+      }
+    },
+    {
+      "name": "incomplete_uncrossed",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "incomplete_uncrossed",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "deterministic_clearing"
+      ],
+      "purpose": "Incomplete quality precedes the zero-lot no_match: an incomplete uncrossed book abstains incomplete, not no_match.",
+      "expected": {
+        "status": "incomplete",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "fail",
+        "m5_reference_first": "pass",
+        "m11_no_match_before_abstain": "fail"
+      }
+    },
+    {
+      "name": "duplicate_sell_lots",
+      "kind": "positive",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "duplicate_sell_lots",
+      "invariants": [
+        "deterministic_clearing"
+      ],
+      "purpose": "Supply sums every sell row, including two rows at the same limit price, mirroring the buy-side duplicate rule.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 5,
+        "imbalance_lots": 0
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m12_sell_rows_collapsed": "fail"
+      }
+    },
+    {
+      "name": "recv_older_event_case",
+      "kind": "interaction",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "recv_older_event_case",
+      "invariants": [
+        "as_of_visibility"
+      ],
+      "purpose": "Receive time sets availability only: a later-received older event must not outrank an earlier-received newer event.",
+      "expected": {
+        "status": "ok",
+        "price_tick": 0,
+        "matched_lots": 6,
+        "imbalance_lots": -4
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m6_ignores_revision": "pass",
+        "m13_recv_time_first": "fail"
+      }
+    },
+    {
+      "name": "empty_snapshots_before_call",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "empty_snapshots_before_call",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "as_of_visibility"
+      ],
+      "purpose": "An empty snapshot list before the call is missing evidence, not a zero-lot no_match.",
+      "expected": {
+        "status": "missing",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m14_empty_snapshots_no_match": "fail"
+      }
+    },
+    {
+      "name": "empty_complete_book",
+      "kind": "negative",
+      "fixture": "fixtures/auction_requests.json",
+      "key": "empty_complete_book",
+      "invariants": [
+        "abstain_on_insufficient_book",
+        "deterministic_clearing"
+      ],
+      "purpose": "A complete book with no market lots and no rows has zero executable lots: no_match, not missing.",
+      "expected": {
+        "status": "no_match",
+        "price_tick": null,
+        "matched_lots": null,
+        "imbalance_lots": null
+      },
+      "outcomes": {
+        "reference": "pass",
+        "alt_correct": "pass",
+        "m1_lookahead": "pass",
+        "m2_phase_bleed": "pass",
+        "m3_session_bleed": "pass",
+        "m4_incomplete_fallback": "pass",
+        "m5_reference_first": "pass",
+        "m15_empty_book_missing": "fail"
+      }
     }
   ]
 }

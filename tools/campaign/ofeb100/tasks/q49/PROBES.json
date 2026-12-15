@@ -19,5 +19,47 @@
   "signal": "case_mismatch",
   "before": "0/26",
   "after": "2/29"
+ },
+ {
+  "defect": "Rule 1 auction_closed must precede rule 3 incomplete when decision_time_ns >= auction_time_ns and a visible selected snapshot is incomplete.",
+  "mutant": "m10_incomplete_inside_closed",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "2/36"
+ },
+ {
+  "defect": "Rule 3 stale and incomplete abstentions must precede rule 5 no_match, including when the selected book has zero executable lots.",
+  "mutant": "m11_no_match_before_abstain",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "4/36"
+ },
+ {
+  "defect": "Rule 4 requires adding all buy and sell rows, including multiple rows at the same price, on both sides of the book.",
+  "mutant": "m12_sell_rows_collapsed",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "2/36"
+ },
+ {
+  "defect": "Rule 2 says recv_time_ns sets availability while event_time_ns and revision set version priority; a later receive of an older event must not outrank an earlier-received newer event.",
+  "mutant": "m13_recv_time_first",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "2/36"
+ },
+ {
+  "defect": "Rule 2 must return missing for an empty snapshots list when decision_time_ns < auction_time_ns, not only when snapshots exist but are filtered out.",
+  "mutant": "m14_empty_snapshots_no_match",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "2/36"
+ },
+ {
+  "defect": "Rule 5 must return no_match for a complete book whose ladder has zero executable lots even when all books, lists and market lots are empty, rather than missing or incomplete.",
+  "mutant": "m15_empty_book_missing",
+  "signal": "case_mismatch",
+  "before": "0/29",
+  "after": "2/36"
  }
 ]
