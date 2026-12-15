@@ -222,5 +222,54 @@
     "signal": "case_mismatch",
     "before": "0/120",
     "after": "2/122"
+  },
+  {
+    "defect": "Rule 3 ('Any other kind is ignored') is never exercised: no case contains an event kind outside fill/cancel/halt/release/reconcile/mark, so treating an unknown kind as an emergency inhibition passes.",
+    "mutant": "m46_unknown_kind_inhibits",
+    "signal": "case_mismatch",
+    "before": "0/122",
+    "after": "2/124"
+  },
+  {
+    "defect": "Rule 3 reconcile requires open lots to be replaced by none when position is zero; no case reconciles flat and then reopens a position, so stale lots survive and corrupt the later average basis.",
+    "mutant": "m47_reconcile_flat_keeps_lots",
+    "signal": "case_mismatch",
+    "before": "0/124",
+    "after": "2/126"
+  },
+  {
+    "defect": "Rule 8 breach reduce-only forbids same-sign proposals on both long and short books; only a long same-sign breach is tested, so a short same-sign sell is approved.",
+    "mutant": "m48_breach_short_same_sign_allowed",
+    "signal": "case_mismatch",
+    "before": "0/126",
+    "after": "2/128"
+  },
+  {
+    "defect": "Rule 3 'A halt sets inhibited' applies to every halt record; no case has a halt after an authorized release, so a permanently-disabled second halt passes.",
+    "mutant": "m49_halt_disabled_after_release",
+    "signal": "case_mismatch",
+    "before": "0/128",
+    "after": "2/130"
+  },
+  {
+    "defect": "Rules 5-6 with 8(no_mark) require equity = starting + realised - fees and drawdown from max(peak, equity) even when open and no mark; every no_mark fixture has realised=0 and fees=0, so an equity that ignores both passes.",
+    "mutant": "m50_no_mark_ignores_realised_fees",
+    "signal": "case_mismatch",
+    "before": "0/130",
+    "after": "2/132"
+  },
+  {
+    "defect": "Rule 3 requires the reference mark to be the latest admissible mark by time and allows events in any order; all fixtures list admissible marks in ascending time, so taking the last-listed admissible mark passes.",
+    "mutant": "m51_mark_last_listed_not_latest",
+    "signal": "case_mismatch",
+    "before": "0/132",
+    "after": "2/134"
+  },
+  {
+    "defect": "Rule 3 says a fill's fee_cents is added whether it opens, adds, reduces or closes; no fixture closes the entire position with a non-zero fee, so omitting the fee on a full close passes.",
+    "mutant": "m52_full_close_fee_omitted",
+    "signal": "case_mismatch",
+    "before": "0/134",
+    "after": "2/136"
   }
 ]
