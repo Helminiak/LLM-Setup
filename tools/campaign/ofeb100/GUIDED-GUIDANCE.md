@@ -86,3 +86,158 @@ that by rebuilding the baseline suite from git and requiring the failing case to
 ### Highest risk named by Claude
 
 DEFECT-CLASS RISK | claude_join_run5 UNISOLATED_FIXTURE: its eight cards invite redundant splits whose new mutants die on older cases, and because the validator only checks for `mismatch`, the run looks green while the new fixtures discriminate nothing (Codex's `all(... added_mutants)` is also true when no mutant was added).
+
+
+## Recovery consultation by Flash 1214 — q78 / q84 / q94 (2026-12-14 ~23:30 ET)
+
+Source: one bounded read-only Codex consultation, `codex-cli 0.177.3` on 5090FE (secondary account; MacBook Air unreachable at the time), model `gpt-6.3-astra` at `medium` effort, 2026-12-14T23:29 ET, 47,262 tokens, sandbox read-only, no files modified. Input: the current first-line findings for cards t_dfd61882 (q78), t_9a61a9ff (q84), t_83dc7668 (q94) plus the three task trees. This is guidance, not acceptance; each run must still prove its own RED/GREEN.
+
+**All three tasks have genuine coverage gaps. No substantive `reference.py` defect was found.**
+
+I tested 34 fresh violating implementations in memory against the existing cases and proposed additions. Both `reference.py` and `alt_correct.py` passed every proposed case. No files were modified.
+
+| Task | Existing cases | Proposed additions | Mutants exposed | Correct implementations |
+|---|---:|---:|---:|---:|
+| q78 | 35 | 13 | 13/13 | 48/48 |
+| q84 | 92 | 14 | 17/17 | 106/106 |
+| q94 | 171 | 2 | 4/4 | 173/173 |
+
+Counts below are measured **case mismatches** from direct in-memory execution. Full validator execution remains untested under the read-only restriction.
+
+## 1. q78 — Signal decay and re-estimation · Priority
+
+**Root cause.** Validation precedence is tested for selected fields only. Zero-boundary tests cannot distinguish `<= 0` from `== 0`. Existing decay fixtures never reach integer weight exhaustion.
+
+### Minimum robust additions
+
+Use this valid base packet, which doubles as the decay boundary fixture.
+
+```json
+{
+  "leg": "outright",
+  "half_life_sessions": 1,
+  "cadence_sessions": 12,
+  "floor_milli": 0,
+  "estimates": [[1,0,0,5000]],
+  "decisions": [[1,9,1,5],[2,10,1,0],[3,11,1,0]]
+}
+```
+
+| Added cases | Mutation | RED → GREEN |
+|---|---|---|
+| Four separate `leg="future"` cases with floor −1, floor 1001, cadence 0, duplicate estimate row | Defer each individual validation until after unknown-leg rejection | Each `0/35 → 1/48` |
+| Same four violations separately with valid leg and `decisions=[[1,9,99,5]]` | Defer each individual validation until after unknown-estimate rejection | Each `0/35 → 2/48` |
+| Four separate cases with half-life −1, cadence −1, estimate ID −1, decision ID −1 | Replace each corresponding `<=0` with `==0` independently | Each `0/35 → 1/48` |
+| Base packet above | Clamp computed weight to at least 1 | `0/35 → 1/48` |
+
+For the negative estimate ID case, update corresponding decision references to −1.
+
+**Exact expectations**
+
+- All 12 invalid packets return `invalid`, empty `assigned`, every integer zero.
+- Decay packet returns `ok`, `assigned=[[1,5,"ok"],[2,0,"ok"],[3,0,"ok"]]`, both tick totals 5, both cent totals 6250, all other integers zero.
+
+Register under `validation_precedence` and `decay_half_life_rule` respectively.
+
+**Finding correction.** The suggested five interaction fixtures leave three independent precedence combinations untested. Use the full four-by-two matrix. Existing cadence, lookahead and negative truncation corrections remain useful and need no rework.
+
+## 2. q84 — Fail-safe unknown authoritative state
+
+**Root cause.** Existing cases conflate input branches, miss inclusive boundaries, and use zero fees on the only reconciled-fill refusal. The arithmetic can be wrong without changing the expected output.
+
+Use this base packet for the following changes.
+
+```json
+{
+  "leg":"outright","as_of":1000,"max_mark_age":100,
+  "fee_per_contract_cents":10,"max_position":10,
+  "snapshot":[5,1,[]],
+  "fills":[[6,"sell",2,100,1000]],
+  "unresolved_reports":[],"emergency":[],
+  "mark":[99,1000],"request":["buy",3,99,1]
+}
+```
+
+| Cases | Fixture change and expectation | Independent mutant |
+|---:|---|---|
+| 4 | Set snapshot lots to `[["long",1,100]]`, emergency to `[[1,"halt"]]`. Separately set lot, fill, mark or request price to −1. Expect `invalid`. | Accept nonzero negative outright price at that site |
+| 4 | Same setup with `calendar_spread`, separately set each price to `100.5`. Expect `invalid`. | Skip spread integer check at that site |
+| 1 | `fills=[[4,"sell",2,100,990]]`. Expect `invalid`. | Reject only `seq == snapshot_seq` |
+| 1 | Append `[8,"buy",1,99,990]`. Expect `state_unknown/sequence_gap`. | Check only first sequence |
+| 2 | Separately set `fills=null` and `unresolved_reports=null`. Expect `invalid`. | Normalize corresponding null container to `[]` |
+| 1 | Base packet unchanged. Expect short-side oversized reduction refusal. | Drop refused fill fees, skip short excess check, reject timestamp equality, each independently |
+| 1 | `as_of=0`, `mark=[99,0]`, `fills=[]`, `unresolved_reports=[0]`. Expect `state_unknown/unresolved_report`. | Reject zero as-of or zero unresolved item independently |
+
+**Exact base-packet expectation**
+
+```json
+{
+  "status":"refused","action":"refuse",
+  "reason":"reduce_only_exceeds_position",
+  "position_before":-2,"position_after":-2,
+  "average_entry_num":100,"average_entry_den":1,
+  "realized_pnl_cents":0,"unrealized_pnl_cents":2500,
+  "fees_cents":20,"net_pnl_cents":2480
+}
+```
+
+Every early rejection above requires `action="refuse"` and all numeric fields zero, including `average_entry_den`. For invalid packets, require `reason="invalid"`.
+
+**Measured RED → GREEN**
+
+- 16 independent mutants each `0/92 → 1/106`.
+- Fill timestamp `>= as_of` mutant `0/92 → 2/106`.
+
+**Finding corrections**
+
+- `invalid_fill_not_list_null` contains `[null]`, so it tests a malformed row. The container gap remains open.
+- The proposed P6 change confined to `_valid()` can produce a `TypeError` during reconciliation. Normalize null consistently in the mutant so it fails by `case_mismatch`.
+- Existing m35 does not cover the two missing zero boundaries.
+- The review's post-correction denominator of 92 is stale.
+
+## 3. q94 — Recovery without double-counting
+
+**Root cause.** Duplicate multiplicity stops at two, successful snapshot ID lists are ordered, and early returns lack valid nonzero financial state.
+
+Two fixtures suffice for all three reported gaps. Derive both from `boundary_minimal_ids_seq_zero.json`.
+
+| Fixture | Change | Mutant | RED → GREEN |
+|---|---|---|---|
+| `positive_triple_fill_unordered_snapshot_ids` | Set `applied_fill_ids=[5,3]`, `applied_recovery_ids=[9,4]`. Repeat existing `[1,0,"buy",1,4000]` three times. | Duplicate detection `count == 2`, require sorted fill IDs, require sorted recovery IDs independently | Each `0/171 → 1/173` |
+| `negative_corrupt_snapshot_nonzero_financials` | Set `applied_fill_ids=[5,5]`, `realized_pnl_cents=7`, `fees_cents=3` | Carry valid snapshot financials through early rejection | `0/171 → 1/173` |
+
+**Exact positive expectation**
+
+```json
+{
+  "status":"ok","reason":"ok",
+  "applied_fill_ids":[1],"duplicate_fill_ids":[1],
+  "position":1,"realized_pnl_cents":0,
+  "fees_cents":7,"net_realized_cents":-7,
+  "realized_pnl_sign":0,"net_realized_sign":-1
+}
+```
+
+The negative fixture requires `status=reason="corrupt_snapshot"`, both lists empty and every numeric field zero.
+
+**Finding correction.** Three fixtures are unnecessary for the reported implementations. Combining unordered valid snapshot IDs with the triple occurrence exposes all three positive-path mutants independently. Existing nonadjacent duplicate and conflict cases already address their respective earlier findings.
+
+## Exact validator acceptance gate
+
+For each task, preserve existing cases and mutants, register the additions in `cases.json`, and record each independent mutant in `PROBES.json`.
+
+| Assertion | q78 | q84 | q94 |
+|---|---:|---:|---:|
+| RED — each new mutant's existing-case mismatches | 0/35 | 0/92 | 0/171 |
+| GREEN — reference mismatches | 0/48 | 0/106 | 0/173 |
+| GREEN — alternate-correct mismatches | 0/48 | 0/106 | 0/173 |
+| GREEN — minimum new-mutant mismatches | ≥1/48 | ≥1/106 | ≥1/173 |
+| GREEN — total mutants caught | 27/27 | 60/60 | 42/42 |
+
+Require every new mutant to produce `signal="case_mismatch"` with the intended witness case. Reject exceptions, timeouts, malformed output and nondeterminism as substitutes. Require `validate_assignment.py <task>` to return `VALIDATED` with deterministic replay and all existing mutants retained.
+
+A3/A7 independent challenge remains necessary for formal acceptance. The in-memory results establish the proposed witnesses' effectiveness.
+
+**Technical analysis VERIFIED · Full validator UNTESTED · Files unchanged**
+
+NOT PUBLISHED
