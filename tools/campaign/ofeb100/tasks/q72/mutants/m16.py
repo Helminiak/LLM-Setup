@@ -26,6 +26,9 @@ def process(packet):
     if (not isinstance(fee, int) or isinstance(fee, bool) or fee < 0 or not _records_ok(ledger, leg == "outright")
             or not _records_ok(incoming, leg == "outright")):
         return _empty("invalid")
+    # Preserve JSON-native output although integer type validation is skipped.
+    ledger = [[r[0], r[1], r[2], int(r[3]), r[4]] for r in ledger]
+    incoming = [[r[0], r[1], r[2], int(r[3]), r[4]] for r in incoming]
 
     ledger_by_id = {}
     for row in ledger:

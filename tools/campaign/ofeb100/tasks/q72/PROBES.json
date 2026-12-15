@@ -61,5 +61,103 @@
     "signal": "case_mismatch",
     "before": "0/41",
     "after": "2/45"
+  },
+  {
+    "defect": "Rule 1 requires every record in ledger and incoming to pass type/range validation for both legs, but no calendar_spread fixture contains an invalid record, so skipping validation on the calendar_spread branch passes the suite.",
+    "mutant": "m25",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 2 (corrupt_ledger) precedes rule 4 (conflict), but no fixture has both a duplicate exec_id in ledger and a conflicting incoming record, so a candidate that checks conflict first for known legs passes the suite.",
+    "mutant": "m26",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 1 rejects a bad side on any ledger or incoming record, but the only bad-side fixture (negative_invalid_bad_side) puts 'hold' in incoming, so skipping the side check on ledger passes the suite.",
+    "mutant": "m27",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 1 rejects qty<=0 on any ledger or incoming record, but qty zero and negative fixtures only use incoming, so skipping the qty check on ledger passes the suite.",
+    "mutant": "m28",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 1 treats booleans as non-integers on every record numeric field, but bool is only tested on qty, so accepting bool price_tick passes the suite.",
+    "mutant": "m29",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 1 requires exec_id to be an integer, but no fixture supplies a non-integer exec_id (float fixtures cover seq and price_tick only), so a candidate omitting the exec_id type check passes the suite.",
+    "mutant": "m30",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 1 rejects a non-integer fee_per_contract_cents (booleans are not integers), but fee fixtures are only negative and float, so accepting a boolean fee passes the suite.",
+    "mutant": "m31",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 5 requires FIFO matching against open lots for both long and short lots, but the only short-lot fixture holds a single short lot, so closing short lots LIFO is indistinguishable from FIFO.",
+    "mutant": "m32",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 5 orders unique executions ascending by (seq, exec_id), but no fixture's FIFO lot matching changes when sorting by exec_id alone, so a candidate using exec_id as the primary sort key passes the suite.",
+    "mutant": "m33",
+    "signal": "case_mismatch",
+    "before": "0/45",
+    "after": "2/54"
+  },
+  {
+    "defect": "Rule 1 requires price_tick > 0 only while leg is \"outright\"; for an unknown leg a non-positive price_tick must fall through to rule 3 (unknown_leg), but no fixture combines leg unknown with price_tick <= 0.",
+    "mutant": "m34",
+    "signal": "case_mismatch",
+    "before": "0/54",
+    "after": "2/55"
+  },
+  {
+    "defect": "Rule 1 requires every numeric field of every record to be an integer with booleans excluded, but no fixture supplies a float qty, a boolean exec_id, or a boolean seq.",
+    "mutant": "m35",
+    "signal": "case_mismatch",
+    "before": "0/55",
+    "after": "6/58"
+  },
+  {
+    "defect": "Rule 1 requires any ledger or incoming record that is not a five-element list to return invalid, but the only length fixture is six elements; no four-element record exists.",
+    "mutant": "m36",
+    "signal": "case_mismatch",
+    "before": "0/58",
+    "after": "2/59"
+  },
+  {
+    "defect": "Rule 1 applies list shape, side, and integer type checks to calendar_spread records as well as outright records, but the only invalid calendar_spread fixture fails on qty == 0, leaving side and type checks on that branch untested.",
+    "mutant": "m37",
+    "signal": "case_mismatch",
+    "before": "0/59",
+    "after": "6/62"
+  },
+  {
+    "defect": "Rule 1's range checks apply symmetrically to ledger and incoming, but no ledger has seq < 0, no outright ledger record has a negative price_tick, and no incoming record has exec_id <= 0.",
+    "mutant": "m38",
+    "signal": "case_mismatch",
+    "before": "0/62",
+    "after": "6/65"
   }
 ]
