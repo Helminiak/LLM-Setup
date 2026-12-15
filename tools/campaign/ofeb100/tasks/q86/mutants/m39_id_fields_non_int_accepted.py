@@ -142,6 +142,7 @@ def audit(packet):
     event_rows = []
     canonical = {}
     for eid, system, local_ns, kind in events_sorted:
+        eid = int(eid)
         if system not in sync_info:
             disposition, reason, canon = "rejected", "unknown_system", 0
         elif sync_info[system] is None:
@@ -173,6 +174,7 @@ def audit(packet):
     by_id = {row["event_id"]: row for row in event_rows}
     link_rows = []
     for a, b in sorted(packet["links"], key=lambda l: (l[0], l[1])):
+        a = int(a); b = int(b)
         if by_id[a]["disposition"] != "admitted" or by_id[b]["disposition"] != "admitted":
             link_rows.append({"from": a, "to": b, "latency_ns": 0, "status": "unresolved"})
         else:

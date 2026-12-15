@@ -138,5 +138,47 @@
     "signal": "case_mismatch",
     "before": "0/99",
     "after": "1/105"
+  },
+  {
+    "defect": "Rule 3 requires an event whose system is the string \"\" to be valid input and rejected as unknown_system, because condition 24 invalidates only a non-string event system, but no case contains an empty event system string.",
+    "mutant": "m47_empty_event_system_invalid",
+    "signal": "case_mismatch",
+    "before": "0/105",
+    "after": "1/106"
+  },
+  {
+    "defect": "Rule 3 precedence requires unknown_system before local_clock_regression, so two events on an undeclared system with decreasing local_ns must both be unknown_system; no case has more than one event on an undeclared system.",
+    "mutant": "m48_unknown_system_regression_precedence",
+    "signal": "case_mismatch",
+    "before": "0/106",
+    "after": "1/107"
+  },
+  {
+    "defect": "Condition 31 requires invalid when a link endpoint is not an existing event id; only the to-endpoint is tested (invalid_link_unknown_event uses [1,2]), so a missing from-id is never rejected.",
+    "mutant": "m49_link_unknown_from_not_rejected",
+    "signal": "case_mismatch",
+    "before": "0/107",
+    "after": "1/108"
+  },
+  {
+    "defect": "Condition 22 requires event_id to be an integer; the only non-integer fixture is boolean true, so a non-boolean non-integer event_id such as 1.0 is never exercised and an implementation rejecting only booleans passes.",
+    "mutant": "m50_event_id_float_accepted",
+    "signal": "case_mismatch",
+    "before": "0/108",
+    "after": "1/109"
+  },
+  {
+    "defect": "Condition 29 requires each link endpoint to be an integer; fixtures test boolean endpoints and zero/negative endpoints but never a non-boolean non-integer endpoint such as 1.0, so rejecting only booleans passes.",
+    "mutant": "m51_link_endpoint_float_accepted",
+    "signal": "case_mismatch",
+    "before": "0/109",
+    "after": "1/110"
+  },
+  {
+    "defect": "Condition 23 requires event_id to be unique within events; the duplicate fixture repeats id 1 within one system, so an implementation that scopes uniqueness per system passes while accepting duplicates across systems.",
+    "mutant": "m52_duplicate_event_id_per_system_only",
+    "signal": "case_mismatch",
+    "before": "0/110",
+    "after": "1/111"
   }
 ]
