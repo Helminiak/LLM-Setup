@@ -102,7 +102,7 @@ def _corrupt(packet):
     if len(set(snap["applied_recovery_ids"])) != len(snap["applied_recovery_ids"]):
         return True
     lots = snap["open_lots"]
-    sides = {lot[0] for lot in lots}
+    sides = {lot[0] if isinstance(lot[0], str) else "__nonstring__" for lot in lots}
     if len(sides) > 1:
         return True
     total = 0

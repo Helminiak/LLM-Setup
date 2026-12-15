@@ -61,5 +61,75 @@
     "signal": "case_mismatch",
     "before": "0/163",
     "after": "1/171"
+  },
+  {
+    "defect": "Rule 7 requires duplicate_fill_ids to list every unique fill_id that occurs more than once, including three or more identical occurrences, not only exactly twice.",
+    "mutant": "m39_duplicate_multiplicity_only_exactly_twice",
+    "signal": "case_mismatch",
+    "before": "0/171",
+    "after": "1/173"
+  },
+  {
+    "defect": "Rule 1-6 early returns must set realized_pnl_cents, fees_cents, net_realized_cents and both sign fields to 0, even when the snapshot carries valid non-zero realized P&L or fees.",
+    "mutant": "m42_early_return_carries_snapshot_financials",
+    "signal": "case_mismatch",
+    "before": "0/171",
+    "after": "1/173"
+  },
+  {
+    "defect": "Rules 1-2 state snapshot.applied_fill_ids and snapshot.applied_recovery_ids may be unordered; only repeated values make the snapshot corrupt, so an unordered duplicate-free list must be accepted and must permit a valid recovery.",
+    "mutant": "m40_unordered_applied_fill_ids_rejected",
+    "signal": "case_mismatch",
+    "before": "0/171",
+    "after": "1/173"
+  },
+  {
+    "defect": "Rules 1-2 state snapshot.applied_fill_ids and snapshot.applied_recovery_ids may be unordered; only repeated values make the snapshot corrupt, so an unordered duplicate-free list must be accepted and must permit a valid recovery.",
+    "mutant": "m41_unordered_applied_recovery_ids_rejected",
+    "signal": "case_mismatch",
+    "before": "0/171",
+    "after": "1/173"
+  },
+  {
+    "defect": "Rule 1 requires any recovery fill side other than \"buy\"/\"sell\", including an unhashable non-string JSON value such as a list, to return status invalid without raising, but no case tests a list fill side.",
+    "mutant": "m43_fill_side_list_accepted",
+    "signal": "case_mismatch",
+    "before": "0/173",
+    "after": "1/179"
+  },
+  {
+    "defect": "Rule 1 requires any snapshot open-lot side other than \"long\"/\"short\", including an unhashable non-string JSON value such as a list, to return status invalid without raising, but no case tests a list lot side.",
+    "mutant": "m44_lot_side_list_accepted",
+    "signal": "case_mismatch",
+    "before": "0/173",
+    "after": "1/179"
+  },
+  {
+    "defect": "Rule 1 requires snapshot.session_id to be an integer (booleans excluded) and positive, but no case supplies a string snapshot.session_id although top-level session_id is string-tested.",
+    "mutant": "m45_snapshot_session_string_accepted",
+    "signal": "case_mismatch",
+    "before": "0/173",
+    "after": "1/179"
+  },
+  {
+    "defect": "Rule 1 requires snapshot.fees_cents to be a non-negative integer (booleans excluded), but no case supplies a string snapshot.fees_cents although top-level fee_per_contract_cents is string-tested.",
+    "mutant": "m46_snapshot_fees_string_accepted",
+    "signal": "case_mismatch",
+    "before": "0/173",
+    "after": "1/179"
+  },
+  {
+    "defect": "Rule 1 requires each open-lot qty to be a positive integer (booleans excluded), but no case supplies a string open-lot qty although fill qty string is covered.",
+    "mutant": "m47_open_lot_qty_string_accepted",
+    "signal": "case_mismatch",
+    "before": "0/173",
+    "after": "1/179"
+  },
+  {
+    "defect": "Rule 1 requires each open-lot price_tick to be an integer (booleans excluded), but no case supplies a string open-lot price_tick although fill price_tick string is covered.",
+    "mutant": "m48_open_lot_price_string_accepted",
+    "signal": "case_mismatch",
+    "before": "0/173",
+    "after": "1/179"
   }
 ]
