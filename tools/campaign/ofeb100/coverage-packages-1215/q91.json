@@ -1,0 +1,260 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q91",
+ "card": "t_96d1f475",
+ "group": "D3",
+ "priority": "P2",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "6cffbd421b99f94f48d725d02a556ac39f8bcb352b529bc03e09e3f4a9720fad",
+  "reference.py": "288c8848be804b615e5dfe858a3379b8c4d8ca88202c979f91e0540ad8059689",
+  "grader.py": "3ebcbfaa9030c423c65f6a4687e27deeac18ca2dfd55a0b6f0de7e686b0ef26f",
+  "cases.json": "3669365d1944f8fd60034e3ae3282a8586c9682a964c13031c91eadc554516e9"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 75,
+  "mutants_count": 38,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 4
+ },
+ "baseline_review_summary": "The prior audit findings are closed (m24-m38 caught, 75 cases), but four spec-required behaviours remain falsifiable: rule 1 invalidity never co-occurs with rule 5 ambiguity so invalid-before-ambiguous precedence is untested; seven-element records are never rejected; bool price_tick is rejected only on outright, never on a calendar spread; and no packet has multiple corrections with differing materiality, so per-correction thresholding is untested. I built implementations violating each and all four pass 150/150 assertions.",
+ "requirement_matrix": [
+  {
+   "id": "Q91-R1",
+   "requirement": "Invalid-input rule and precedence: packet/leg/as_of/materiality/records schema, record exactly 6, id/rev/side/qty/price/observed types and bounds, booleans not integers, outright price>0; invalid before ambiguity.",
+   "existing_tests": [
+    "invalid_packet_not_dict",
+    "invalid_leg_unknown",
+    "invalid_leg_missing",
+    "invalid_as_of_negative",
+    "invalid_as_of_float",
+    "invalid_as_of_bool",
+    "invalid_materiality_negative",
+    "invalid_materiality_float",
+    "invalid_materiality_bool",
+    "invalid_records_not_list",
+    "invalid_records_empty",
+    "invalid_records_missing",
+    "invalid_record_not_list",
+    "invalid_record_length_five",
+    "invalid_id_zero",
+    "invalid_id_negative",
+    "invalid_id_float",
+    "invalid_id_bool",
+    "invalid_rev_negative",
+    "invalid_rev_string",
+    "invalid_rev_bool",
+    "invalid_rev_float",
+    "invalid_side_unknown",
+    "invalid_qty_zero",
+    "invalid_qty_negative",
+    "invalid_qty_float",
+    "invalid_qty_bool",
+    "invalid_price_zero_outright",
+    "invalid_price_negative_outright",
+    "invalid_price_float",
+    "invalid_price_bool_outright",
+    "invalid_observed_negative",
+    "invalid_observed_future",
+    "invalid_observed_float",
+    "invalid_observed_bool",
+    "invalid_spread_price_float"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q91-01",
+    "Q91-02",
+    "Q91-03"
+   ]
+  },
+  {
+   "id": "Q91-R2",
+   "requirement": "Signed notional formula, naive flow over every row, spread negative/zero price semantics, tick cents per leg.",
+   "existing_tests": [
+    "positive_spread_negative_price_tick",
+    "positive_spread_zero_price_tick",
+    "negative_sign_flipped_by_correction",
+    "negative_zero_naive",
+    "boundary_zero_authoritative_exact_crossing"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q91-R3",
+   "requirement": "Group by id; distinct ids never collapsed; same payload idempotent even with different metadata/rev/null; unchanged duplicates not corrections.",
+   "existing_tests": [
+    "positive_new_ids_same_payload_both_counted",
+    "boundary_two_ids_same_payload_both_new",
+    "positive_duplicate_same_id_same_payload_idempotent",
+    "boundary_duplicate_unchanged_payload_null_rev",
+    "boundary_duplicate_unchanged_payload_not_correction",
+    "positive_new_record_same_payload_as_corrected_id",
+    "boundary_duplicate_retransmission_in_corrected_id"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q91-R4",
+   "requirement": "Revision authority max rev unique payload; observation/correction counts; delta from smallest rev; total delta sum; input order independent.",
+   "existing_tests": [
+    "positive_correction_replaces_earlier",
+    "boundary_revision_chain_max_rev_authoritative",
+    "boundary_materiality_chain_delta_from_earliest",
+    "boundary_record_order_independence_reverse"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q91-R5",
+   "requirement": "Ambiguity rules: missing marker anywhere vs conflicting payload at same rev (including earlier); whole packet ambiguous with zero integer fields; missing-marker reason precedence.",
+   "existing_tests": [
+    "ambiguous_changed_payload_no_revision_marker",
+    "ambiguous_one_record_missing_marker_changed",
+    "ambiguous_conflicting_same_revision",
+    "boundary_ambiguous_conflict_at_earlier_revision",
+    "boundary_ambiguous_precedence_no_marker_over_conflict",
+    "negative_ambiguity_poisons_whole_packet",
+    "boundary_ambiguous_precedence_conflict_first"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q91-R6",
+   "requirement": "Materiality per correction abs(delta)>=threshold, equality material, threshold 0 includes zero delta, only corrections not observations/duplicates; independent per correction.",
+   "existing_tests": [
+    "boundary_materiality_below_threshold_not_material",
+    "boundary_materiality_exact_equality_material",
+    "boundary_materiality_above_threshold_material",
+    "boundary_materiality_negative_delta_exact_equality",
+    "boundary_materiality_negative_delta_below",
+    "boundary_materiality_negative_delta_above",
+    "boundary_materiality_zero_threshold_zero_delta_correction"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q91-04"
+   ]
+  },
+  {
+   "id": "Q91-R7",
+   "requirement": "Flow sign from authoritative flow; reason precedence zero_authoritative > zero_naive > sign_flipped > sign_preserved.",
+   "existing_tests": [
+    "boundary_zero_both_flows_zero_precedence",
+    "negative_sign_flipped_by_correction",
+    "negative_zero_naive",
+    "negative_zero_naive_positive_auth",
+    "boundary_zero_authoritative_exact_crossing",
+    "negative_sign_flipped_positive_auth",
+    "positive_spread_zero_price_tick"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q91-R8",
+   "requirement": "Order independence, fresh-call determinism, closed status/reason vocabularies and exact fields.",
+   "existing_tests": [
+    "boundary_record_order_independence_reverse",
+    "positive_correction_replaces_earlier",
+    "invalid_packet_not_dict",
+    "ambiguous_changed_payload_no_revision_marker"
+   ],
+   "status": "covered"
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q91-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q91-R1",
+     "Q91-R5"
+    ],
+    "category": "precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 invalid-input rejection must take precedence over rule 5 ambiguity when a packet is both invalid (e.g. unknown leg) and contains an ambiguous id.",
+    "file": "cases.json",
+    "line": "all invalid_* and ambiguous_* cases (no combined case; reference.py:65 validates before ambiguity at reference.py:119)",
+    "observed": "Candidate v1 defers leg/as_of/materiality validation until after the ambiguity scan; it passes the whole suite: grader returned planned=150, assertions=150, failed=[], verdict='pass'. On a packet with leg='bogus' and an ambiguous id it returns status='ambiguous', reason='ambiguous_no_revision_marker' instead of status='invalid', reason='invalid'.",
+    "root_cause": "Every invalid fixture contains non-ambiguous records and every ambiguous fixture is otherwise valid, so the ordering of rule 1 vs rule 5 is never exercised.",
+    "fix": "Add fixture fixtures/invalid_precedence_bad_leg_ambiguous_records.json (leg='bogus', valid as_of/materiality, one id with rev=null and two payloads) and a cases.json case of kind 'invalid' expecting status='invalid', reason='invalid', all integers 0. Optionally add a mutant that checks ambiguity before _valid.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q91/grader.py <workdir containing v1_invalid_after_ambiguous.py wrapped in a python fence> -> {\"planned\": 150, \"assertions\": 150, \"failed\": [], \"verdict\": \"pass\"}; ref.assess(bad_leg+ambiguous) = invalid but candidate = ambiguous.",
+    "green": "After adding the fixture/case, the same candidate must fail with verdict='reject' failure='mismatch' (one planned assertion failed for the new case); reference.py still exits 0 and validate_assignment.py q91 reports VALIDATED PASS."
+   },
+   {
+    "id": "q91-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q91-R1"
+    ],
+    "category": "schema_type",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 requires a record to be a six-element list; a seven-element record must be rejected as invalid.",
+    "file": "cases.json",
+    "line": "invalid_record_length_five only (reference.py:44 checks len(row) != 6)",
+    "observed": "Candidate v2 checks len(row) < 6 and unpacks row[:6]; it passes the whole suite (planned=150, assertions=150, failed=[], verdict='pass'). On records=[[1,0,'buy',1,4,10,99]] it returns reconciled/observation_count=1/authoritative_flow_cents=5000 instead of invalid.",
+    "root_cause": "The length boundary is tested only from below (length 5); length > 6 is never submitted.",
+    "fix": "Add fixture fixtures/invalid_record_length_seven.json with a 7-element record and a cases.json invalid case expecting the all-zero invalid dict.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q91/grader.py <v2 workdir> -> verdict='pass' (150/150); reference returns invalid, v2 returns reconciled.",
+    "green": "After adding the case, v2 is rejected with a mismatch on invalid_record_length_seven; validate_assignment.py q91 still reports VALIDATED PASS."
+   },
+   {
+    "id": "q91-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q91-R1"
+    ],
+    "category": "type_check",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 states true/false are not integers for every integer field; price_tick=true on a calendar_spread leg must be invalid, not merely on an outright leg.",
+    "file": "cases.json",
+    "line": "invalid_price_bool_outright and invalid_spread_price_float exist; no spread bool case (reference.py:55-57 checks _is_int before the leg branch)",
+    "observed": "Candidate v3 enforces _is_int(price_tick) only on leg=='outright' and accepts type in (int,bool) on calendar_spread; it passes the whole suite (planned=150, assertions=150, failed=[], verdict='pass'). On {leg:'calendar_spread', records:[[1,0,'buy',1,true,10]]} it returns reconciled/authoritative_flow_cents=250 instead of invalid.",
+    "root_cause": "Per-branch type coverage is incomplete: the spread branch has a float case but no bool case, and the bool case is outright-only.",
+    "fix": "Add fixture fixtures/invalid_spread_price_bool.json with leg='calendar_spread' and price_tick=true, and a cases.json invalid case expecting the all-zero invalid dict (plus optionally invalid_spread_price_string for completeness).",
+    "red": "python3 tools/campaign/ofeb100/tasks/q91/grader.py <v3 workdir> -> verdict='pass' (150/150); reference returns invalid, v3 returns reconciled.",
+    "green": "After adding the case, v3 is rejected with a mismatch on invalid_spread_price_bool; validate_assignment.py q91 still reports VALIDATED PASS."
+   },
+   {
+    "id": "q91-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q91-R6"
+    ],
+    "category": "accounting_materiality",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 7 applies the materiality threshold per correction; with multiple corrections whose individual deltas are below materiality_cents but whose sum is above it, material_correction_count must be 0, and with mixed materiality it must count only the material correction.",
+    "file": "cases.json",
+    "line": "multi-correction cases negative_zero_naive_positive_auth and boundary_zero_both_flows_zero_precedence both use materiality_cents=0 (reference.py:116-117)",
+    "observed": "Candidate v4 computes material_count from abs(total_correction_delta_cents) >= materiality instead of per correction; it passes the whole suite (planned=150, assertions=150, failed=[], verdict='pass'). On two corrections of delta 5000 each with materiality_cents=6000, reference returns material_correction_count=0 while v4 returns 2.",
+    "root_cause": "No fixture has more than one correction with a non-zero threshold or mixed material/non-material corrections, so per-correction vs aggregate materiality is never distinguished.",
+    "fix": "Add fixture fixtures/boundary_materiality_multiple_corrections_mixed.json: two corrected ids on outright, each correction delta 5000 (e.g. qty 1->2 at price 4), materiality_cents=6000, expecting correction_count=2 and material_correction_count=0; optionally add one mixed case (deltas 10000 and 5000, threshold 6000, expecting material_correction_count=1) and a mutant applying the threshold to total delta.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q91/grader.py <v4 workdir> -> verdict='pass' (150/150); ref.assess gives material_correction_count=0 for the 6000-threshold packet, v4 gives 2.",
+    "green": "After adding the case, v4 is rejected with a mismatch on boundary_materiality_multiple_corrections_mixed; validate_assignment.py q91 reports VALIDATED PASS."
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed fields beyond the explicit invalid list; additional revision-chain fuzz; performance. Optional only."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

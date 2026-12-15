@@ -1,0 +1,260 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q49",
+ "card": "t_f2999838",
+ "group": "D3",
+ "priority": "P1",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "06c65694436566e6a9444162546013c559b81d9dd62e7b7d3c1a0a8c522d7885",
+  "reference.py": "bad4316d22ccbc70bca6dab4e7be051c49d5efcdf2d370b569ebaf6061e5452a",
+  "grader.py": "09e6d5ee21176f2341f2c49585f6fb6d045ff451acf3fe35b43e7e622fd9e8e5",
+  "cases.json": "a9d6e15ce05a2d67ddd7c9d77dcc03ec0124dfce01e4d65bb40fa0e350088bc1"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 29,
+  "mutants_count": 9,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 6
+ },
+ "baseline_review_summary": "The outstanding no-register-row audit finding no longer reproduces: spec.md line 5 contains the disclosure and task.json prompt matches spec.md byte-for-byte. However six behavioural mutants that violate the written contract pass all 29 cases (58 assertions): closed-before-incomplete precedence, rule-3 abstentions before no_match, duplicate sell-price aggregation, receive-time priority, empty-snapshot missing, and empty-book no_match. Add targeted cases and fixtures; validator currently PASSes and stays PASS after correction.",
+ "requirement_matrix": [
+  {
+   "id": "Q49-R1",
+   "requirement": "Rule 1 auction_closed when decision_time_ns >= auction_time_ns, preceding all other statuses.",
+   "existing_tests": [
+    "one_ns_before_call",
+    "exact_call_with_fresh_book",
+    "one_ns_after_call_missing_book",
+    "closed_over_visible_stale"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q49-01"
+   ]
+  },
+  {
+   "id": "Q49-R2",
+   "requirement": "Rule 2 filter exact session/phase and recv<=decision; empty -> missing; priority greatest (event_time, revision), not receive time; repeated copies same result.",
+   "existing_tests": [
+    "phase_isolation_boundary",
+    "session_isolation_boundary",
+    "other_auctions_only",
+    "exact_receive_cutoff",
+    "late_only",
+    "revision_beats_arrival",
+    "revision_breaks_event_time_tie",
+    "age_stale_despite_recent_receipt"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q49-04",
+    "Q49-05"
+   ]
+  },
+  {
+   "id": "Q49-R3",
+   "requirement": "Rule 3 staleness strictly > max_age (equality usable) then incomplete; older complete observations supply no quantities; abstentions precede no_match even with zero executable lots.",
+   "existing_tests": [
+    "age_inside",
+    "exact_max_age",
+    "age_outside",
+    "current_book_incomplete",
+    "stale_incomplete_precedence",
+    "newer_complete_replaces_older_incomplete",
+    "age_stale_despite_recent_receipt"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q49-01",
+    "Q49-02"
+   ]
+  },
+  {
+   "id": "Q49-R4",
+   "requirement": "Rule 4 inclusive ladder over [min_tick,max_tick], demand/supply sum market lots plus all rows including duplicates and same price on both sides.",
+   "existing_tests": [
+    "opening_cross",
+    "closing_cross",
+    "exact_large_integer",
+    "match_excluded_by_range",
+    "unquoted_reference_tick",
+    "exact_max_age"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q49-03"
+   ]
+  },
+  {
+   "id": "Q49-R5",
+   "requirement": "Rule 5 tie-breaks greatest matched, smallest abs imbalance, smallest reference distance, lowest tick; all range ticks participate; matched zero -> no_match.",
+   "existing_tests": [
+    "volume_before_imbalance",
+    "imbalance_before_reference",
+    "unquoted_reference_tick",
+    "half_tick_boundary",
+    "half_tick_minus_one_unit",
+    "half_tick_plus_one_unit",
+    "book_never_crosses"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q49-02",
+    "Q49-06"
+   ]
+  },
+  {
+   "id": "Q49-R6",
+   "requirement": "Exact four-key output with None on abstentions; integer-exact large values; deterministic fresh-call behavior.",
+   "existing_tests": [
+    "exact_large_integer",
+    "opening_cross",
+    "closing_cross",
+    "other_auctions_only",
+    "age_outside",
+    "current_book_incomplete",
+    "book_never_crosses"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q49-R7",
+   "requirement": "Input schema valid (all numeric inputs Python integers; malformed interface not defined).",
+   "existing_tests": [],
+   "status": "not_applicable_valid_inputs_only",
+   "gap_items": []
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q49-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q49-R1",
+     "Q49-R3"
+    ],
+    "category": "precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 auction_closed must precede rule 3 incomplete when decision_time_ns >= auction_time_ns and a visible selected snapshot is incomplete.",
+    "file": "reference.py",
+    "line": "lines 12-13 and 28 (precedence); cases.json lines 335-435, 718-744 (no case combining closed and incomplete)",
+    "observed": "A candidate that checks the selected snapshot's incomplete quality inside the closed branch passes all 58 grader assertions with verdict pass, so the closed-vs-incomplete ordering is unfalsifiable.",
+    "root_cause": "No fixture has decision_time_ns >= auction_time_ns together with a visible incomplete snapshot; exact_call_with_fresh_book uses a complete book and closed_over_visible_stale uses a complete stale book.",
+    "fix": "Add a case (e.g. closed_over_visible_incomplete) with decision_time_ns=100, auction_time_ns=100, session DayA phase open, a visible incomplete snapshot at event_time_ns=95 recv_time_ns=95, and expected status auction_closed with all fields null; add the same key to fixtures/auction_requests.json and fixtures/scenarios.json.",
+    "red": "Patched reference to return incomplete for a closed request whose selected visible snapshot is incomplete; `python3 tools/campaign/ofeb100/tasks/q49/grader.py <workdir>` exited 0: {\"schema\": \"ofeb-grade/1\", \"task\": \"q49\", \"planned\": 58, \"assertions\": 58, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding closed_over_visible_incomplete plus fixture, re-run the same probe; grader must exit 1 with failed [['closed_over_visible_incomplete',1],['closed_over_visible_incomplete',2]], while `python3 tools/campaign/ofeb100/validate_assignment.py q49` remains PASS."
+   },
+   {
+    "id": "q49-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q49-R3",
+     "Q49-R5"
+    ],
+    "category": "precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 3 stale and incomplete abstentions must precede rule 5 no_match, including when the selected book has zero executable lots.",
+    "file": "reference.py",
+    "line": "lines 26-29 and 43-45 (ordering); cases.json lines 284-358, 437-487 (no stale/incomplete zero-match case)",
+    "observed": "A candidate that computes the ladder and returns no_match before checking staleness or incompleteness passes all 58 assertions with verdict pass.",
+    "root_cause": "Every stale and incomplete fixture has a crossing book with matched > 0, so no case can distinguish the no_match check from the rule-3 checks.",
+    "fix": "Add two cases, stale_uncrossed (decision 100, auction 110, max_age 20, event 70, recv 80, complete, buys [[0,5]], sells [[1,5]], min -3, max 3, reference_half_ticks 0) expected stale, and incomplete_uncrossed (decision 100, auction 110, max_age 20, event 95, recv 95, incomplete, same uncrossed book) expected incomplete; include both in both fixture JSON files.",
+    "red": "Candidate returning no_match before the stale/incomplete checks; `python3 tools/campaign/ofeb100/tasks/q49/grader.py <workdir>` exited 0: {\"schema\": \"ofeb-grade/1\", \"task\": \"q49\", \"planned\": 58, \"assertions\": 58, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding both cases, the same probe must exit 1 with failed entries for stale_uncrossed and incomplete_uncrossed, and validate_assignment.py q49 must remain PASS."
+   },
+   {
+    "id": "q49-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q49-R4"
+    ],
+    "category": "accounting",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 4 requires adding all buy and sell rows, including multiple rows at the same price, on both sides of the book.",
+    "file": "reference.py",
+    "line": "lines 33-34 (aggregation); cases.json lines 3-27, 639-662 (duplicate rows exist only in buys)",
+    "observed": "A candidate that collapses sells by limit price with dict(book['sells']) instead of summing duplicate sell rows passes all 58 assertions with verdict pass; the same mutation on buys fails opening_cross and exact_large_integer.",
+    "root_cause": "Duplicate-price rows appear only in buys (opening_cross and exact_large_integer); no fixture has two sell rows at the same limit_tick, so the per-side aggregation rule is enforced on one branch only.",
+    "fix": "Add duplicate_sell_lots with market_buy_lots 4, market_sell_lots 0, buys [[1,1]], sells [[0,2],[0,3]], min_tick 0, max_tick 1, reference_half_ticks 0, expected ok price_tick 0, matched_lots 5, imbalance_lots 0; include in both fixture JSON files.",
+    "red": "Candidate using dict(book['sells']) for supply; `python3 tools/campaign/ofeb100/tasks/q49/grader.py <workdir>` exited 0: {\"schema\": \"ofeb-grade/1\", \"task\": \"q49\", \"planned\": 58, \"assertions\": 58, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding duplicate_sell_lots, the same probe must exit 1 with failed [['duplicate_sell_lots',1],['duplicate_sell_lots',2]], and validate_assignment.py q49 must remain PASS."
+   },
+   {
+    "id": "q49-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q49-R2"
+    ],
+    "category": "ordering_priority",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 2 says recv_time_ns sets availability while event_time_ns and revision set version priority; a later receive of an older event must not outrank an earlier-received newer event.",
+    "file": "cases.json",
+    "line": "lines 105-128 (revision_beats_arrival has a repeated current version at recv_time 100)",
+    "observed": "A candidate selecting max by (recv_time_ns, event_time_ns, revision) instead of (event_time_ns, revision) passes all 58 assertions with verdict pass.",
+    "root_cause": "revision_beats_arrival includes an event_time 98 revision 7 copy received at 100, so the recv-first candidate still selects that version; no case has a later-received older event without a later-received copy of the true latest event.",
+    "fix": "Add recv_older_event_case with two snapshots: event 98 recv 98 rev 7 complete (market_buy_lots 6, market_sell_lots 10) and event 97 recv 100 rev 99 complete (market_buy_lots 3, market_sell_lots 15), decision 100, auction 110, max_age 20, min_tick 0, max_tick 0, reference_half_ticks 0; expected ok price_tick 0, matched_lots 6, imbalance_lots -4.",
+    "red": "Candidate using key=(recv_time_ns, event_time_ns, revision); `python3 tools/campaign/ofeb100/tasks/q49/grader.py <workdir>` exited 0: {\"schema\": \"ofeb-grade/1\", \"task\": \"q49\", \"planned\": 58, \"assertions\": 58, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding recv_older_event_case, the same probe must exit 1 with failed entries for that case, and validate_assignment.py q49 must remain PASS."
+   },
+   {
+    "id": "q49-05",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q49-R2"
+    ],
+    "category": "boundary_missing",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 2 must return missing for an empty snapshots list when decision_time_ns < auction_time_ns, not only when snapshots exist but are filtered out.",
+    "file": "cases.json",
+    "line": "lines 80-104 and 208-232 (missing cases have non-empty snapshots); lines 411-435 (empty snapshots only with auction_closed)",
+    "observed": "A candidate returning no_match immediately when request['snapshots'] is empty passes all 58 assertions with verdict pass.",
+    "root_cause": "The only empty-snapshots fixture is one_ns_after_call_missing_book, where rule 1 returns auction_closed before rule 2 is reached; no pre-call empty-list case exists.",
+    "fix": "Add empty_snapshots_before_call with snapshots [], decision_time_ns 100, auction_time_ns 110, max_age_ns 20, min_tick 0, max_tick 0, reference_half_ticks 0, expected missing with all fields null; include in both fixture JSON files.",
+    "red": "Candidate with `if not request['snapshots']: return no_match`; `python3 tools/campaign/ofeb100/tasks/q49/grader.py <workdir>` exited 0: {\"schema\": \"ofeb-grade/1\", \"task\": \"q49\", \"planned\": 58, \"assertions\": 58, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding empty_snapshots_before_call, the same probe must exit 1 with failed entries for that case, and validate_assignment.py q49 must remain PASS."
+   },
+   {
+    "id": "q49-06",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q49-R5"
+    ],
+    "category": "boundary_no_match",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 5 must return no_match for a complete book whose ladder has zero executable lots even when all books, lists and market lots are empty, rather than missing or incomplete.",
+    "file": "cases.json",
+    "line": "lines 437-487 (zero-match cases have non-empty book rows)",
+    "observed": "A candidate returning missing when market_buy_lots, market_sell_lots, buys and sells are all empty passes all 58 assertions with verdict pass.",
+    "root_cause": "The two no_match fixtures contain uncrossed or out-of-range rows; no complete empty-book fixture exists, so the zero-lot boundary is approached but not reached.",
+    "fix": "Add empty_complete_book with a complete snapshot event 90 recv 90 rev 0, market_buy_lots 0, market_sell_lots 0, buys [], sells [], min_tick 0, max_tick 0, reference_half_ticks 0, expected no_match with all fields null; include in both fixture JSON files.",
+    "red": "Candidate returning missing for an empty complete book; `python3 tools/campaign/ofeb100/tasks/q49/grader.py <workdir>` exited 0: {\"schema\": \"ofeb-grade/1\", \"task\": \"q49\", \"planned\": 58, \"assertions\": 58, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding empty_complete_book, the same probe must exit 1 with failed [['empty_complete_book',1],['empty_complete_book',2]], and validate_assignment.py q49 must remain PASS."
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed schema/types (all numeric inputs integers); larger ladder fuzz beyond 2,001-tick bound; performance. Optional only."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

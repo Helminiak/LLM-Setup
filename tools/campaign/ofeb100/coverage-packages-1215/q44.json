@@ -1,0 +1,253 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q44",
+ "card": "t_d9d0c741",
+ "group": "D1 priority",
+ "priority": "P0",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "880f4798558c716855e57d6cd206074783b6574ec08385be46b2ca750fb79637",
+  "reference.py": "dc4ba080f31420cdd53d4d99c6f03b562ae43db67c26364d5d364cb06e053a42",
+  "grader.py": "46e3975f310240017fd3697b3636131aac46cfc2b19a87f8636c180ff7469203",
+  "cases.json": "9651073e0893b968da66b6a43baf5da15e100858e15c9a43ccd1749ddc33b78e"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 29,
+  "mutants_count": 28,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 5
+ },
+ "baseline_review_summary": "Validator passes (29 cases, 58 assertions, all mutants caught), so the six prior audit findings are closed. Five behavioural gaps remain, each demonstrated by a mutant the current suite accepts: the -29 SCS boundary is unexercised (rev at <= -29 passes), the class 'sessions' output field is always 6, calendar tick_cents and book-keyed baseline matching are only exercised at direction=-1, and per-burst direction is uniform in every accepted case. Each needs one new fixture (plus mutated expectation review) and a registered mutant.",
+ "requirement_matrix": [
+  {
+   "id": "Q44-R1",
+   "requirement": "Input schemas/types are valid by contract; malformed records outside scope; IDs/sessions positive, classes/books/directions closed.",
+   "existing_tests": [],
+   "status": "not_applicable_valid_inputs_only",
+   "gap_items": []
+  },
+  {
+   "id": "Q44-R2",
+   "requirement": "Rule 1 lookahead precedes baselines/thin; known_time == signal_time legal.",
+   "existing_tests": [
+    "lookahead_before_missing_and_thin",
+    "lookahead_thick_classes",
+    "known_time_before_signal",
+    "causality_exact_signal_time_boundary"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q44-R3",
+   "requirement": "Rule 2 requires baseline for every (session,direction,book); never impute/drop; unmatched baseline rows ignored; missing before thin; empty baselines list causes missing when bursts exist.",
+   "existing_tests": [
+    "baseline_direction_key_boundary",
+    "missing_before_thin_precedence",
+    "calendar_burst_requires_calendar_baseline",
+    "calendar_baseline_differs_from_outright",
+    "varying_baseline_by_session",
+    "baseline_flips_excess_sign",
+    "absorbed_rev_impulse_cont"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q44-04",
+    "Q44-06"
+   ]
+  },
+  {
+   "id": "Q44-R4",
+   "requirement": "Rule 3 sample floors >=30 bursts and >=6 distinct sessions for each named class; absent class counts zero; both classes checked; equality admissible.",
+   "existing_tests": [
+    "exact_samples_and_sessions_boundary",
+    "events_one_short_of_floor",
+    "sessions_five_of_six",
+    "impulse_only_thin",
+    "impulse_class_absent",
+    "absorbed_class_absent",
+    "impulse_sessions_five_of_six",
+    "missing_absorbed_only"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q44-02",
+    "Q44-06"
+   ]
+  },
+  {
+   "id": "Q44-R5",
+   "requirement": "Rule 4 per-burst accounting: e=d*response-baseline; tick_cents 1250 outright / 250 calendar; weight contracts*tick; U/D/T sums; SCS truncated toward zero; verdict thresholds >=30 / <=-30; class/award sorting and output row fields.",
+   "existing_tests": [
+    "absorbed_rev_impulse_cont",
+    "discriminated_absorbed_cont_impulse_rev",
+    "short_direction_calendar_and_outright",
+    "calendar_only_direction_negative",
+    "calendar_baseline_differs_from_outright",
+    "direction_negative_baseline_two",
+    "threshold_exact_plus30_minus30",
+    "threshold_one_below_indistinct",
+    "truncation_toward_zero_negative",
+    "flat_zero_excess",
+    "both_classes_continue",
+    "baseline_flips_excess_sign"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q44-01",
+    "Q44-02",
+    "Q44-03",
+    "Q44-05"
+   ]
+  },
+  {
+   "id": "Q44-R6",
+   "requirement": "Rule 5 status and exact output object; class rows ordered absorbed then impulse; sessions per class distinct count; excess_ticks unweighted per-burst sum; excess_cents/up/down cents.",
+   "existing_tests": [
+    "discriminated_absorbed_cont_impulse_rev",
+    "both_classes_continue",
+    "short_direction_calendar_and_outright",
+    "threshold_exact_plus30_minus30",
+    "flat_zero_excess",
+    "unordered_bursts_positive"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q44-02"
+   ]
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q44-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q44-R5"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Class verdict must be 'rev' only when SCS <= -30; an SCS of -29 must be 'indistinct', so the negative threshold must be bracketed from both sides.",
+    "file": "cases.json",
+    "line": "cases/reference.py:54; fixtures threshold_exact_plus30_minus30, threshold_one_below_indistinct, truncation_toward_zero_negative",
+    "observed": "Accepted-case stats are exactly [-100,-80,-40,-30,-28,0,29,30,40,50,80,100]: +29 is present but -29 never occurs (only -28 and -30). A mutant replacing `elif stat <= -THRESHOLD:` with `elif stat <= -(THRESHOLD - 1):` passes 58/58 assertions (verdict=pass).",
+    "root_cause": "threshold_one_below_indistinct puts the one-below boundary only on the impulse (+29) side; absorbed sits at -30, and truncation_toward_zero_negative lands at -28, skipping -29.",
+    "fix": "Add a boundary fixture derived from threshold_one_below_indistinct with absorbed adjusted so its truncated SCS is -29 (negative numerator not divisible by T, e.g. numerator/T in (-30,-29)), expected absorbed stat=-29 verdict='indistinct', status 'indistinct'; mark boundary=true. Register mutant m19_neg_threshold_minus29.py (`stat <= -(THRESHOLD-1)`, `# violates: discriminating_statistic`) and record before/after in PROBES.json.",
+    "red": "python3 - <<'P'\nimport json,sys,tempfile; from pathlib import Path\nsys.path.insert(0,'.'); from protocol import check\nref=open('tasks/q44/reference.py').read(); m=ref.replace('elif stat <= -THRESHOLD:','elif stat <= -(THRESHOLD - 1):')\nwith tempfile.TemporaryDirectory() as wd:\n Path(wd,'model_output.txt').write_text('```python\\n'+m+'\\n```\\n'); print(check('tasks/q44',json.load(open('tasks/q44/task.json')),wd))\nP\nactual output: {'verdict': 'pass', 'failure': None, 'assertions': 58, 'planned': 58, ...}",
+    "green": "Add the -29 fixture/mutant, then re-run the same probe: verdict must be 'reject', failure='mismatch', and `python3 tools/campaign/ofeb100/validate_assignment.py q44` must list MUTANT m19_neg_threshold_minus29 CAUGHT PASS."
+   },
+   {
+    "id": "q44-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q44-R3",
+     "Q44-R4",
+     "Q44-R6"
+    ],
+    "category": "accounting",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Each class row's 'sessions' field must be the number of distinct sessions in that class, even when that differs from the packet-wide session count or from 6.",
+    "file": "cases.json",
+    "line": "spec.md:29; reference.py:61",
+    "observed": "Every accepted case returns classes whose 'sessions' is 6 (set of accepted-case class session counts = {6}); no accepted fixture gives a class more than 6 sessions (the only 7-session fixture, missing_absorbed_only, returns 'missing'). A mutant setting \"sessions\": len({r[1] for r in bursts}) (global) passes 58/58, as does the literal `\"sessions\": 6`.",
+    "root_cause": "All non-early-return fixtures use exactly 6 sessions in each class and 6 sessions overall, so the field is unfalsifiable.",
+    "fix": "Add an accepted fixture (e.g. clone of absorbed_rev_impulse_cont) where the absorbed class spans 7 distinct sessions and impulse stays at 6 (both >=30 bursts and >=6 sessions, baselines present), with expected absorbed sessions=7, impulse sessions=6; recompute stat/cents from reference and hand-verify. Register mutant m20_sessions_global.py (`\"sessions\": len({r[1] for r in bursts})`, `# violates: class_minimum`).",
+    "red": "Same probe harness: replace '\"sessions\": len({r[1] for r in by_class[name]}),' in reference.py with '\"sessions\": len({r[1] for r in bursts}),' and run check() -> actual output: verdict 'pass', failure None, 58/58 assertions.",
+    "green": "After adding the 7/6-session fixture, the same mutant probe must return verdict='reject', failure='mismatch', and validate_assignment.py q44 must report the new mutant CAUGHT."
+   },
+   {
+    "id": "q44-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q44-R5"
+    ],
+    "category": "accounting",
+    "materiality": "material_frozen_requirement",
+    "criterion": "tick_cents is 1250 for 'outright' and 250 for 'calendar' regardless of direction; a direction=+1 calendar burst must be weighted at 250 cents.",
+    "file": "cases.json",
+    "line": "spec.md:19,47; reference.py:41",
+    "observed": "Across all 29 fixtures the only (direction,book) pairs present are (-1,'calendar'), (-1,'outright') and (1,'outright'). No accepted case contains a direction=+1 calendar burst. A mutant `cents = 250 if (book == \"calendar\" and direction == -1) else 1250` passes 58/58.",
+    "root_cause": "Calendar bursts appear only in short-direction fixtures (short_direction_calendar_and_outright, calendar_only_direction_negative, calendar_baseline_differs_from_outright, direction_negative_baseline_two, calendar_burst_requires_calendar_baseline), leaving the (direction=+1, book='calendar') branch unexercised.",
+    "fix": "Add an accepted positive fixture with direction=+1 mixing outright and calendar bursts (mirror of short_direction_calendar_and_outright with directions flipped, or add calendar rows to a positive case), baselines for each (session, 1, book), expected up/down/excess_cents/stat computed with 250-cent calendar weight. Register mutant m21_calendar_cents_short_only.py (`# violates: discriminating_statistic`).",
+    "red": "Mutant probe replacing 'cents = TICK_CENTS[book]' with 'cents = 250 if (book == \"calendar\" and direction == -1) else 1250' -> actual output: verdict 'pass', failure None, 58/58 assertions.",
+    "green": "After adding the +1/calendar fixture, the same mutant probe must return verdict='reject', failure='mismatch'; validate_assignment.py q44 stays VALIDATED."
+   },
+   {
+    "id": "q44-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q44-R3"
+    ],
+    "category": "identity",
+    "materiality": "material_frozen_requirement",
+    "criterion": "A baseline row matches only bursts with the same session, direction AND book; the book key must be enforced for direction=+1 as well as direction=-1.",
+    "file": "cases.json",
+    "line": "spec.md:12; reference.py:20-24,42",
+    "observed": "All direction=+1 fixtures use outright bursts and only outright baselines (no fixture has both outright and calendar baseline rows for the same (session,1)). A mutant that keys baselines by (session,1) ignoring book for direction==1 and by (session,direction,book) for direction -1 passes 58/58.",
+    "root_cause": "The only mixed-book baseline fixtures (short_direction_calendar_and_outright, calendar_baseline_differs_from_outright) are direction=-1, so the book component of the key is only tested on the short branch.",
+    "fix": "Add a direction=+1 fixture (can be the same new +1 mixed-book fixture) with two baseline rows per session for direction 1: outright baseline_ticks=A and calendar baseline_ticks=B with A != B, and both book bursts present, so a direction=+1 lookup ignoring book produces wrong excess. Register mutant m22_baseline_book_long_only.py (`# violates: matched_baseline`).",
+    "red": "Mutant probe: key baselines by (s,d) for d==1 and by (s,d,book) otherwise -> actual output: verdict 'pass', failure None, 58/58 assertions.",
+    "green": "After the fixture with A != B direction=+1 baseline rows, the same mutant probe must return verdict='reject', failure='mismatch'; validate_assignment.py q44 stays VALIDATED."
+   },
+   {
+    "id": "q44-05",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q44-R5"
+    ],
+    "category": "ordering_accounting",
+    "materiality": "material_frozen_requirement",
+    "criterion": "For each burst of a class, d is that burst's own direction; a class may mix direction=+1 and -1 bursts in the graded path.",
+    "file": "cases.json",
+    "line": "spec.md:19,11; reference.py:39-42",
+    "observed": "The only fixture with mixed directions is baseline_direction_key_boundary, which returns 'missing'; every accepted case has uniform direction in all bursts. A mutant using `direction = bursts[0][3]` for every burst (or the class's first burst's direction) passes 58/58.",
+    "root_cause": "Fixtures keep direction constant across the ledger, so the per-burst direction lookup is only exercised where all directions agree.",
+    "fix": "Add an accepted fixture (discriminated or indistinct) in which one class contains both direction=+1 and -1 bursts, with baseline rows for both directions (and books as needed) so excess = d*response_ticks - baseline_ticks differs per burst; expected computed by reference and hand-checked. Register mutant m23_direction_from_first.py (`# violates: signed_excess`).",
+    "red": "Mutant probe replacing the six-line per-burst unpack block so `direction = bursts[0][3]` after unpacking -> actual output: verdict 'pass', failure None, 58/58 assertions.",
+    "green": "After adding the mixed-direction accepted fixture, the same mutant probe must return verdict='reject', failure='mismatch'; validate_assignment.py q44 stays VALIDATED."
+   },
+   {
+    "id": "Q44-06",
+    "source": "assessment_added",
+    "requirement_ids": [
+     "Q44-R2",
+     "Q44-R3",
+     "Q44-R4"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Input contract permits empty bursts and empty baselines lists. Empty bursts must return status \"thin\" (both named classes have zero bursts/sessions); non-empty bursts with an empty baselines list must return \"missing\" because every burst lacks its baseline. No fixture exercises either empty collection; a candidate mishandling empties passes the current suite.",
+    "file": "reference.py lines 15-35; cases.json",
+    "line": "add early empty-collection cases",
+    "observed": "Deterministic CPU scan: 0/29 fixtures have empty bursts or empty baselines. Reference probes: empty_bursts -> {\"status\":\"thin\",\"classes\":[]}; one valid burst with empty baselines -> {\"status\":\"missing\",\"classes\":[]}. Scratch derived mutants (empty bursts -> indistinct; empty baselines -> thin) each graded PASS 58/58 assertions against the current suite.",
+    "root_cause": "The fixtures always supply non-empty bursts and at least one baseline row, so the empty-collection branches are not exercised.",
+    "fix": "Add two fixtures/cases: (a) empty_bursts_returns_thin (bursts=[], baselines=[], expected thin/classes=[]); (b) empty_baselines_returns_missing (one valid burst, baselines=[], expected missing/classes=[]). Add probe mutants for both wrong early returns.",
+    "red": "Scratch mutant runs recorded in assessment evidence: q44_empty_bursts_mutant and q44_empty_baselines_mutant each pass 58/58 current assertions; on proposed fixtures reference returns thin and missing respectively while mutants return indistinct and thin.",
+    "green": "After adding both cases, validate_assignment.py q44 prints VALIDATED PASS and both probe mutants are CAUGHT on the new cases; reference expected dicts match exactly.",
+    "evidence_ref": "assessment_facts.q44; added-mutant-results.q44_empty_bursts_mutant/q44_empty_baselines_mutant"
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed records outside the stated input schema; more unused baseline rows beyond existing cases; additional sample-size/class-distribution fuzz; performance. Empty bursts/baselines are included as material Q44-06; these extras are optional."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

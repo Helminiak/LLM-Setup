@@ -1,0 +1,331 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q28",
+ "card": "t_0faabf1b",
+ "group": "D3",
+ "priority": "P1",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "e853107087c8a9c4077312a4b9be44e596df769d13cd19d45d1ec4d2e7fb1e4a",
+  "reference.py": "abd953794d8f8dd6706eea3c08f69caad013e2a737a5a1fee85f8e1bc611f18b",
+  "grader.py": "9e86aa6dae30e7b24ac1027da2a36fe44f8e3914ffcaa82c5d781badc2fcdec1",
+  "cases.json": "67262e5b4454392e34afca2e800000c18ced648c4902743ced9ce2b7fc50ef3c"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 19,
+  "mutants_count": 17,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 9
+ },
+ "baseline_review_summary": "Validator passes 19/19 cases and all 17 mutants, but eight targeted violating implementations pass the whole suite uncaught. Exec-ID dedup keyed on payload, acknowledgement suppressing a later execution, stale venue-snapshot dropping, UNKNOWN resurrection, execution mutating CANCELLED, dedup skipped for stale executions, post-RELEASE re-inhibit, and overfill all survive. The written spec is therefore not fully enforced; new fixtures and probes are required. The CANCELLED/FILLED working_qty contract is also underspecified relative to the reference.",
+ "requirement_matrix": [
+  {
+   "id": "Q28-R1",
+   "requirement": "Classify record_kind before age; only market records age out (strictly > max_age); execution/emergency/acknowledgement never age-filtered; stale market does not change mark and increments count.",
+   "existing_tests": [
+    "unknown_order_and_stale_execution",
+    "stale_inhibit_then_release",
+    "market_age_one_over_max",
+    "duplicate_execution_and_exact_market_age",
+    "realized_nonintegral_short",
+    "inhibit_persists_over_fresh_market"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q28-03",
+    "Q28-06"
+   ]
+  },
+  {
+   "id": "Q28-R2",
+   "requirement": "Records processed in listed receive order; output order_states ascending order_id; exact fields.",
+   "existing_tests": [
+    "order_states_descending_insertion",
+    "unknown_order_and_stale_execution",
+    "novel_ack_ignored"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q28-R3",
+   "requirement": "Duplicate exec_id ignored before all accounting regardless of changed payload fields and stale execution; acknowledgement not second fill.",
+   "existing_tests": [
+    "duplicate_execution_and_exact_market_age",
+    "working_order_duplicate_ack",
+    "unknown_order_and_stale_execution",
+    "novel_ack_ignored"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q28-01",
+    "Q28-02",
+    "Q28-06"
+   ]
+  },
+  {
+   "id": "Q28-R4",
+   "requirement": "Acknowledgement never changes position/filled/working/fees/P&L and never consumes exec_id.",
+   "existing_tests": [
+    "working_order_duplicate_ack",
+    "novel_ack_ignored",
+    "unknown_order_and_stale_execution"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q28-02"
+   ]
+  },
+  {
+   "id": "Q28-R5",
+   "requirement": "Emergency INHIBIT persists until a later RELEASE; fresh market cannot clear; emergency records never dropped for age.",
+   "existing_tests": [
+    "stale_inhibit_then_release",
+    "inhibit_persists_over_fresh_market"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q28-07"
+   ]
+  },
+  {
+   "id": "Q28-R6",
+   "requirement": "Venue snapshot authoritative for order state/working quantity and may introduce order; UNKNOWN always zero working_qty and unsafe; later snapshot may change UNKNOWN to WORKING; non-WORKING working_qty behavior.",
+   "existing_tests": [
+    "unknown_order_and_stale_execution",
+    "snapshot_cancelled_overwrites_working",
+    "snapshot_filled_introduced",
+    "snapshot_cancelled_introduced",
+    "working_order_reaches_zero_from_snapshot"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q28-03",
+    "Q28-04",
+    "Q28-09"
+   ]
+  },
+  {
+   "id": "Q28-R7",
+   "requirement": "Execution state transition: only WORKING order reduced or transitions to FILLED at zero; UNKNOWN cannot become working; non-WORKING keeps state; overfill clamps zero.",
+   "existing_tests": [
+    "unknown_order_and_stale_execution",
+    "working_order_reaches_zero_from_snapshot",
+    "working_order_duplicate_ack",
+    "snapshot_filled_introduced"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q28-05",
+    "Q28-08"
+   ]
+  },
+  {
+   "id": "Q28-R8",
+   "requirement": "Exact rational position/P&L/average accounting, cross-zero, fractional intermediates, integral reported cents, one-time fees per unique execution.",
+   "existing_tests": [
+    "realized_nonintegral_short",
+    "fractional_average_then_same_side_fill",
+    "long_close_realized_pnl",
+    "short_same_side_add",
+    "cross_zero_long_to_short",
+    "cross_zero_short_to_long",
+    "fractional_average_unrealized"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q28-R9",
+   "requirement": "safe_to_trade false if INHIBITED or any UNKNOWN; working_qty sum; emergency_state/mark/stale count/order_states exact schema.",
+   "existing_tests": [
+    "unknown_order_and_stale_execution",
+    "stale_inhibit_then_release",
+    "inhibit_persists_over_fresh_market",
+    "order_states_descending_insertion"
+   ],
+   "status": "covered"
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q28-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R3"
+    ],
+    "category": "identity",
+    "materiality": "material_frozen_requirement",
+    "criterion": "A duplicate execution with the same exec_id must be ignored regardless of differing side, qty, order_id or price; every duplicate fixture repeats an identical payload, so dedup keyed on the full record passes.",
+    "file": "cases.json",
+    "line": "line 9 (duplicate_execution_and_exact_market_age); fixtures/duplicate_exact_age.json",
+    "observed": "Mutant replacing `r['exec_id'] in seen` with key `(r['exec_id'], r['price_ticks'], r['qty'])` passed 19/19 fixtures (probe output: 'P1 dedup by (exec_id,price,qty): 19/19 pass  ALL PASS (UNCAUGHT!)'). Both duplicate executions in fixtures repeat identical payloads.",
+    "root_cause": "Verified: all three duplicate-exec fixtures reuse identical qty/price/side/order_id for the repeated exec_id, so the dedup key is never differentiated.",
+    "fix": "Add a fixture (e.g. fixtures/duplicate_same_id_diff_payload.json) with execution exec_id 'xd' qty 1 @100 followed by execution exec_id 'xd' qty 2 @105 on the same/another order; assert filled_qty=1, position=1, fees charged once. Add a mutant keying seen on (exec_id,price,qty) that must be caught.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P1 dedup by (exec_id,price,qty): 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "After adding fixture/case: `python3 tools/campaign/ofeb100/validate_assignment.py q28` must pass reference and reject the payload-tuple-key mutant with mismatch; assert reconcile_reconnect(new_fixture)['filled_qty'] == 1."
+   },
+   {
+    "id": "q28-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R4"
+    ],
+    "category": "state_transition",
+    "materiality": "material_frozen_requirement",
+    "criterion": "An acknowledgement never changes accounting and must not mark its exec_id consumed, so an acknowledgement arriving before its matching execution cannot suppress that execution.",
+    "file": "cases.json",
+    "line": "lines 3-5,15 (unknown_order_and_stale_execution, working_order_duplicate_ack, stale_inhibit_then_release, novel_ack_ignored)",
+    "observed": "Mutant adding `seen.add(r['exec_id'])` in an acknowledgement branch (no accounting change there) passed 19/19 (probe: 'P2 ack marks exec_id seen: 19/19 pass  ALL PASS (UNCAUGHT!)'). Every fixture acknowledgement either follows its execution or references a novel exec_id with no later execution.",
+    "root_cause": "Verified: no fixture places an acknowledgement with a given exec_id before the execution carrying that exec_id.",
+    "fix": "Add fixture fixtures/ack_before_execution.json: acknowledgement order_id O1 exec_id 'xa' qty 2 SELL @105 first, then execution order_id O1 exec_id 'xa' qty 2 BUY @100; expect position 2, filled_qty 2, fees charged once. Add mutant recording ack exec_ids in seen.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P2 ack marks exec_id seen: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator passes reference and catches the ack-marks-seen mutant; assert reconcile_reconnect(ack_before_execution)['position'] == 2 and filled_qty == 2."
+   },
+   {
+    "id": "q28-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R1"
+    ],
+    "category": "ordering_age",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Only market records age out; a venue_snapshot older than market_max_age_ns must still be applied, but every snapshot fixture has age <= market_max_age_ns.",
+    "file": "cases.json",
+    "line": "lines 3,4,6,10,19-21 and fixtures/*.json venue_snapshot records (all event_time_ns 900-905 vs as_of 1000, max_age 100)",
+    "observed": "Mutant dropping any venue_snapshot with as_of-event_time > market_max_age_ns passed 19/19 (probe: 'P3 stale venue_snapshot dropped: 19/19 pass  ALL PASS (UNCAUGHT!)'). All snapshots in the suite have age 95 or 100, never 101+.",
+    "root_cause": "Verified: snapshot timestamps sit at or inside the age boundary, so age-filtering snapshots is untested while stale executions/emergencies are covered.",
+    "fix": "Add fixture fixtures/stale_venue_snapshot.json with as_of 1000, max_age 100, venue_snapshot event_time 800 state WORKING working_qty 2 introducing O5; assert O5 stays WORKING with working_qty 2 and is not dropped. Add a mutant applying the market age filter to venue_snapshot.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P3 stale venue_snapshot dropped: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator catches the filtered-snapshot mutant; assert reconcile_reconnect(stale_snapshot)['order_states'] == [{'order_id':'O5','state':'WORKING','working_qty':2}]."
+   },
+   {
+    "id": "q28-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R6"
+    ],
+    "category": "state_transition",
+    "materiality": "material_frozen_requirement",
+    "criterion": "A later venue snapshot is authoritative and can set an order from UNKNOWN back to WORKING; no fixture re-snapshots an UNKNOWN order as WORKING.",
+    "file": "cases.json",
+    "line": "line 3 (unknown_order_and_stale_execution); line 6 (realized_nonintegral_short O7)",
+    "observed": "Mutant ignoring a WORKING snapshot when the stored state is already UNKNOWN passed 19/19 (probe: 'P4 WORKING snapshot after UNKNOWN ignored: 19/19 pass  ALL PASS (UNCAUGHT!)'). Fixtures only transition WORKING->UNKNOWN or introduce UNKNOWN once.",
+    "root_cause": "Verified: no fixture contains UNKNOWN followed by a later authoritative WORKING snapshot for the same order_id.",
+    "fix": "Add fixture fixtures/unknown_then_working_snapshot.json: snapshot O6 UNKNOWN working_qty 5, then snapshot O6 WORKING working_qty 2; assert final state WORKING working_qty 2 and safe_to_trade true. Add a mutant refusing UNKNOWN->WORKING snapshot transitions.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P4 WORKING snapshot after UNKNOWN ignored: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator catches the transition-blocking mutant; assert order_states == [{'order_id':'O6','state':'WORKING','working_qty':2}] and safe_to_trade is True."
+   },
+   {
+    "id": "q28-05",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R7"
+    ],
+    "category": "state_transition",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Only a WORKING order can be reduced or transition to FILLED by an execution; a CANCELLED (or FILLED) order must keep its state, but no fixture delivers an execution to a non-WORKING order.",
+    "file": "cases.json",
+    "line": "lines 19-20 (snapshot_cancelled_overwrite, snapshot_filled_introduced)",
+    "observed": "Mutant allowing execution accounting to update states in ('WORKING','CANCELLED') passed 19/19 (probe: 'P5 CANCELLED order reduced/FILLED by execution: 19/19 pass  ALL PASS (UNCAUGHT!)'). Snapshot CANCELLED/FILLED fixtures contain no executions on those orders.",
+    "root_cause": "Verified: no fixture applies an execution whose order_id resolves to CANCELLED or FILLED.",
+    "fix": "Add fixture fixtures/execution_on_cancelled.json: local O1 WORKING 2, snapshot O1 CANCELLED working_qty 2, then execution O1 exec_id 'xc' qty 2 @100; assert O1 stays CANCELLED working_qty 0 and no FILLED transition. Add a mutant updating CANCELLED orders.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P5 CANCELLED order reduced/FILLED by execution: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator catches the cancelled-update mutant; assert reconcile_reconnect(exec_on_cancelled)['order_states'] == [{'order_id':'O1','state':'CANCELLED','working_qty':0}]."
+   },
+   {
+    "id": "q28-06",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R1",
+     "Q28-R3"
+    ],
+    "category": "ordering_identity",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Duplicate-exec_id suppression must hold for stale executions too, since stale executions are still applied; no fixture repeats an exec_id where the execution is older than market_max_age_ns.",
+    "file": "cases.json",
+    "line": "line 9 (duplicate_execution_and_exact_market_age) and line 6 (realized_nonintegral_short)",
+    "observed": "Mutant that skips dedup recording/checking for executions older than market_max_age_ns passed 19/19 (probe: 'P6 dedup skipped for stale executions: 19/19 pass  ALL PASS (UNCAUGHT!)'). Duplicate fixtures use fresh event_time 910; stale fixtures use unique exec_ids x1/x5.",
+    "root_cause": "Verified: age and duplicate-exec_id conditions never co-occur; the precedence pair (dedup before age/accounting) is not falsifiable.",
+    "fix": "Add fixture fixtures/duplicate_stale_execution.json: two executions with same exec_id 'xs' and event_time 700 (as_of 1000, max_age 100), qty 1 BUY @100 each; expect filled_qty 1, position 1, fees once. Add a mutant skipping dedup for stale executions.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P6 dedup skipped for stale executions: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator catches the stale-dedup mutant; assert filled_qty == 1 and position == 1."
+   },
+   {
+    "id": "q28-07",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R5"
+    ],
+    "category": "state_transition",
+    "materiality": "material_frozen_requirement",
+    "criterion": "INHIBIT persists until a later RELEASE, so a second INHIBIT after a RELEASE must re-inhibit; fixtures exercise only INHIBIT->RELEASE, never RELEASE->INHIBIT.",
+    "file": "cases.json",
+    "line": "line 5 (stale_inhibit_then_release); line 8 (inhibit_persists_over_fresh_market)",
+    "observed": "Mutant latching a first RELEASE so later INHIBIT is ignored passed 19/19 (probe: 'P7 RELEASE prevents later re-INHIBIT: 19/19 pass  ALL PASS (UNCAUGHT!)').",
+    "root_cause": "Verified: no fixture has an INHIBIT, RELEASE, then another INHIBIT sequence.",
+    "fix": "Add fixture fixtures/inhibit_release_inhibit.json with emergency INHIBIT, emergency RELEASE, emergency INHIBIT; assert emergency_state INHIBITED and safe_to_trade false. Add a mutant that latches RELEASE.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P7 RELEASE prevents later re-INHIBIT: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator catches the release-latch mutant; assert emergency_state == 'INHIBITED' and safe_to_trade is False."
+   },
+   {
+    "id": "q28-08",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R7"
+    ],
+    "category": "accounting_state",
+    "materiality": "material_frozen_requirement",
+    "criterion": "An execution that exceeds a WORKING order's remaining quantity must clamp working_qty at zero and transition to FILLED; no fixture has qty > working_qty, so unclamped negative working_qty passes.",
+    "file": "cases.json",
+    "line": "line 10 (working_order_reaches_zero_from_snapshot); fixtures/working_zero_from_snapshot.json",
+    "observed": "Mutant replacing max(0, working_qty - q) with working_qty - q and checking only == 0 passed 19/19 (probe: 'P8 overfill leaves negative working_qty, no FILLED: 19/19 pass  ALL PASS (UNCAUGHT!)'). All fixtures execute exactly working_qty or less (2->0, 4->2, 2->1).",
+    "root_cause": "Verified: the overfill boundary is unreached; reference.py:69 clamps at zero and reference.py:70-71 transitions to FILLED only when the clamped value is zero.",
+    "fix": "Add fixture fixtures/overfill_working_order.json: snapshot O9 WORKING working_qty 2, execution O9 qty 3 @100; assert O9 state FILLED working_qty 0 and working_qty total 0. Add a no-clamp mutant.",
+    "red": "python3 /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q28probe/probe.py  ->  P8 overfill leaves negative working_qty, no FILLED: 19/19 pass  ALL PASS (UNCAUGHT!)",
+    "green": "Validator catches the no-clamp mutant; assert order_states == [{'order_id':'O9','state':'FILLED','working_qty':0}] and working_qty == 0."
+   }
+  ],
+  "clarifications": [
+   {
+    "id": "q28-09",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q28-R6"
+    ],
+    "category": "spec_clarification",
+    "materiality": "clarification_required",
+    "criterion": "The spec says a venue snapshot sets state and working quantity and only says UNKNOWN must have zero working_qty, but reference.py forces working_qty 0 for CANCELLED and FILLED snapshots even when the fixture supplies nonzero working_qty.",
+    "file": "spec.md",
+    "line": "lines 41-44 and 50-51; reference.py:53-58",
+    "observed": "Running reference.py on snapshot_cancelled_introduced (snapshot CANCELLED working_qty 2) returns order_states [{'order_id': 'O3', 'state': 'CANCELLED', 'working_qty': 0}]; snapshot_filled_introduced (FILLED working_qty 4) returns working_qty 0. spec.md requires zero working_qty only for UNKNOWN.",
+    "root_cause": "Verified: reference.py:57-58 sets working_qty=0 for every non-WORKING snapshot; task prompt and spec.md:41-42 only bind zero working_qty to UNKNOWN, so the fixture expectation matches the code rather than the written contract.",
+    "fix": "Add to spec.md/task.json prompt that every non-WORKING state (UNKNOWN, CANCELLED, FILLED) reports working_qty 0 and snapshots ignore the supplied working_qty for those states; alternatively change fixtures to supply working_qty 0 for CANCELLED/FILLED. Prefer the explicit spec sentence.",
+    "red": "cd tools/campaign/ofeb100/tasks/q28 && python3 -c \"import json,importlib.util; s=importlib.util.spec_from_file_location('r','reference.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); p=json.load(open('fixtures/snapshot_cancelled_introduced.json')); print(m.reconcile_reconnect(p)['order_states'])\"  ->  [{'order_id': 'O3', 'state': 'CANCELLED', 'working_qty': 0}] for input working_qty 2",
+    "green": "After the spec sentence is added, a literal-spec implementation that copies snapshot working_qty for CANCELLED/FILLED is either explicitly out of contract, or (if fixtures are changed to 0) reference and spec agree; rerun `python3 tools/campaign/ofeb100/validate_assignment.py q28` and assert it stays VALIDATED.",
+    "clarification": "Spec states venue snapshot sets state and working quantity and only specifies UNKNOWN must be zero; reference forces working_qty 0 for CANCELLED/FILLED and existing fixtures encode 0. Clarify spec wording (non-WORKING snapshots report working_qty 0) before adding any new candidate expectation; no coverage fixture should silently resolve it."
+   }
+  ],
+  "optional_expansions": [
+   "Malformed record schemas; additional accounting/cross-zero trajectories beyond existing exact-rational cases; extra multi-order permutations; performance. Optional only. Q28-09 is a spec/reference clarification, not optional expansion."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md pending clarification Q28-09"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q39",
+ "card": "t_34efddba",
+ "group": "D3",
+ "priority": "P1",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "dbf481791a19ceaa260dd156f5ac4072f54ef08b881fb862f59ed8d2df5e42c3",
+  "reference.py": "b1584d7a3f9b4d5f10dc22ec3c3e2ee214bcb4d4d5b5ef05e79d8dade50c6d5c",
+  "grader.py": "6e8ecb68ee55157b2b6bdc46834b7a3e8364837af4d86c936a8f1a16d61d3722",
+  "cases.json": "e76e757e4263fe97761709755c1df61bb2d663bdb56693e3930464158e98438a"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 12,
+  "mutants_count": 12,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 5
+ },
+ "baseline_review_summary": "The five listed audit items are addressed in the current spec and CITATIONS, and validate_assignment.py passes. However, five spec-violating implementations still pass all 24 grader assertions: an interval widened downward by one tick; the no-divergence sentinel expected_action copied from default_action; negative unmatched inputs defaulting to NONE; observed_runs sorted by input_ticks before selecting the first mismatch; and an empty observed_runs record with self_tests_passed=0 declaring a fault. Minimum fixture and expected-value corrections are specified below.",
+ "requirement_matrix": [
+  {
+   "id": "Q39-R1",
+   "requirement": "Closed rule interval [min,max] inclusive; ordered first match; default fills rest integer domain; both endpoints and outside boundaries.",
+   "existing_tests": [
+    "inclusive_boundary_divergence",
+    "interior_divergence",
+    "overlapping_rules_first_match",
+    "unsorted_overlapping_rules",
+    "default_domain_mismatch",
+    "mismatch_default_none"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q39-01",
+    "Q39-03",
+    "Q39-06"
+   ]
+  },
+  {
+   "id": "Q39-R2",
+   "requirement": "observed_runs ordered; first mismatch precedence over later mismatches; witness fields expected/observed.",
+   "existing_tests": [
+    "first_witness_wins",
+    "interior_divergence",
+    "mismatch_expected_hold",
+    "mismatch_default_none",
+    "mismatch_marker_zero"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q39-04"
+   ]
+  },
+  {
+   "id": "Q39-R3",
+   "requirement": "Self-tests marker never overrides observed mismatch; witness required for divergence.",
+   "existing_tests": [
+    "mismatch_marker_zero",
+    "mismatch_expected_hold",
+    "no_witness_marker_zero"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q39-R4",
+   "requirement": "Empty observed_runs or all agreeing: no-divergence path, sentinel witness=-1, expected=observed=NONE, closed output strings, regardless self_tests_passed.",
+   "existing_tests": [
+    "no_witness_no_fault",
+    "empty_observed_runs",
+    "no_witness_marker_zero"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q39-02",
+    "Q39-05"
+   ]
+  },
+  {
+   "id": "Q39-R5",
+   "requirement": "Exact dictionary fields and closed status/divergence/evidence/action vocabularies on both paths.",
+   "existing_tests": [
+    "inclusive_boundary_divergence",
+    "no_witness_no_fault",
+    "empty_observed_runs",
+    "default_domain_mismatch",
+    "overlapping_rules_first_match"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q39-02",
+    "Q39-05"
+   ]
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q39-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q39-R1"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec requires each rule to match the closed integer set [min_input_ticks, max_input_ticks], but no fixture observes an input at min_input_ticks - 1, so widening every interval downward by one tick is not falsified.",
+    "file": "cases.json",
+    "line": "4-13 (inclusive_boundary_divergence and its fixture)",
+    "observed": "The fixtures observe exact endpoints (7, 8, 12, 20) and out-of-range inputs only far from the rule; a probe implementation using rule[\"min_input_ticks\"] - 1 <= value <= rule[\"max_input_ticks\"] returned verdict pass with planned 24, assertions 24, failed [].",
+    "root_cause": "Verified: no fixture or case has an observed run at one unit below a rule minimum, so the one-unit-outside lower boundary is never exercised.",
+    "fix": "Add fixture boundary_outside_lower with rules [{\"min_input_ticks\": 0, \"max_input_ticks\": 5, \"expected_action\": \"HOLD\"}], default_action \"ENTER_LONG\", observed_runs [{\"input_ticks\": -1, \"observed_action\": \"ENTER_LONG\"}], self_tests_passed 1; add the matching cases.json entry and grader.py EXPECTED entry NO_DIVERGENCE with witness_input_ticks -1.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q39/grader.py /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q39probe/lower_minus_one -> {\"schema\": \"ofeb-grade/1\", \"task\": \"q39\", \"planned\": 24, \"assertions\": 24, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding the fixture and EXPECTED entry, the same grader command against lower_minus_one returns verdict \"reject\", failure \"mismatch\", with failed listing boundary_outside_lower, and python3 tools/campaign/ofeb100/validate_assignment.py q39 still ends VALIDATED PASS."
+   },
+   {
+    "id": "q39-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q39-R4",
+     "Q39-R5"
+    ],
+    "category": "state_output",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec requires the no-divergence sentinel to return expected_action=NONE and observed_action=NONE, but every no-divergence fixture has default_action=NONE, so using payload default_action as the sentinel expected_action is indistinguishable.",
+    "file": "cases.json",
+    "line": "35-44 (no_witness_no_fault; also 46-54, 56-65, 78-86)",
+    "observed": "All four no-divergence fixtures set default_action to NONE. A probe implementation returning payload[\"default_action\"] as expected_action on the no-witness path returned verdict pass with planned 24, assertions 24, failed [].",
+    "root_cause": "Verified: the no-witness fixtures never separate default_action from the literal NONE sentinel.",
+    "fix": "In fixtures/no_witness_no_fault.json change default_action from \"NONE\" to \"ENTER_LONG\" and the input 7 observed_action from \"NONE\" to \"ENTER_LONG\"; grader.py EXPECTED for no_witness_no_fault stays the existing NONE sentinel and needs no value change.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q39/grader.py /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q39probe/sentinel_uses_default -> {\"schema\": \"ofeb-grade/1\", \"task\": \"q39\", \"planned\": 24, \"assertions\": 24, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After updating the fixture, the same grader command against sentinel_uses_default returns verdict \"reject\", failure \"mismatch\", with failed listing no_witness_no_fault, and validate_assignment.py q39 remains VALIDATED PASS."
+   },
+   {
+    "id": "q39-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q39-R1"
+    ],
+    "category": "boundary_default",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec requires default_action to fill the rest of the integer input domain, but no fixture has an observed run below every rule, so skipping default_action on negative unmatched inputs is untested.",
+    "file": "cases.json",
+    "line": "66-76 (default_domain_mismatch) and 97-106 (mismatch_default_none)",
+    "observed": "Every unmatched observed input is positive (9 or 7). A probe implementation returning \"NONE\" instead of default_action when value < 0 and no rule matches returned verdict pass with planned 24, assertions 24, failed [].",
+    "root_cause": "Verified: all unmatched observed runs are on the positive side of every rule, so the negative default domain branch is never compared.",
+    "fix": "Add a run {\"input_ticks\": -3, \"observed_action\": \"NONE\"} before the existing input 9 run in fixtures/default_domain_mismatch.json, and change grader.py EXPECTED default_domain_mismatch to witness_input_ticks -3 with expected_action \"ENTER_LONG\" and observed_action \"NONE\".",
+    "red": "python3 tools/campaign/ofeb100/tasks/q39/grader.py /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q39probe/negative_default_skipped -> {\"schema\": \"ofeb-grade/1\", \"task\": \"q39\", \"planned\": 24, \"assertions\": 24, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After the fixture and expected-value change, the same grader command against negative_default_skipped returns verdict \"reject\", failure \"mismatch\", with failed listing default_domain_mismatch, and validate_assignment.py q39 remains VALIDATED PASS."
+   },
+   {
+    "id": "q39-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q39-R2"
+    ],
+    "category": "ordering",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec requires observed_runs list order to give the first mismatch precedence over later mismatches, but every fixture lists observed_runs in ascending input_ticks order and first_witness_wins' first mismatch is also its minimum tick, so sorting by input_ticks is undetectable.",
+    "file": "cases.json",
+    "line": "24-33 (first_witness_wins) and fixtures/first_witness_wins.json:11-15",
+    "observed": "All observed_runs arrays are ordered by increasing input_ticks, and first_witness_wins has mismatches at -3 then 4. A probe implementation iterating sorted(payload[\"observed_runs\"], key=input_ticks) returned verdict pass with planned 24, assertions 24, failed [].",
+    "root_cause": "Verified: no fixture places a later-listed mismatch at a smaller input_ticks value than an earlier-listed mismatch.",
+    "fix": "Reorder fixtures/first_witness_wins.json observed_runs to [{4, EXIT_LONG}, {-3, HOLD}, {1, HOLD}] so the first list entry mismatches (expected ENTER_LONG, observed EXIT_LONG) while a later entry has a smaller tick (-3); update grader.py EXPECTED first_witness_wins to witness_input_ticks 4, expected_action \"ENTER_LONG\", observed_action \"EXIT_LONG\".",
+    "red": "python3 tools/campaign/ofeb100/tasks/q39/grader.py /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q39probe/sort_runs_by_ticks -> {\"schema\": \"ofeb-grade/1\", \"task\": \"q39\", \"planned\": 24, \"assertions\": 24, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After reordering the fixture and updating EXPECTED, the same grader command against sort_runs_by_ticks returns verdict \"reject\", failure \"mismatch\", with failed listing first_witness_wins, and validate_assignment.py q39 remains VALIDATED PASS."
+   },
+   {
+    "id": "q39-05",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q39-R4",
+     "Q39-R5"
+    ],
+    "category": "state_empty",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec requires an empty observed_runs list to take the no-divergence path regardless of self_tests_passed, but the only empty-record fixture sets self_tests_passed=1, so faulting on empty plus marker zero is untested.",
+    "file": "cases.json",
+    "line": "46-54 (empty_observed_runs) and fixtures/empty_observed_runs.json:2",
+    "observed": "fixtures/empty_observed_runs.json sets self_tests_passed 1 and no other fixture is empty. A probe implementation returning DIVERGENCE_FOUND when observed_runs is empty and self_tests_passed == 0 returned verdict pass with planned 24, assertions 24, failed [].",
+    "root_cause": "Verified: the empty-record case and the marker-zero case (no_witness_marker_zero, which has one agreeing run) are never combined.",
+    "fix": "Add fixture empty_observed_runs_marker_zero with self_tests_passed 0, default_action \"NONE\", rules [{\"min_input_ticks\": 0, \"max_input_ticks\": 5, \"expected_action\": \"HOLD\"}], observed_runs []; add the cases.json entry and grader.py EXPECTED entry for the NO_DIVERGENCE sentinel.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q39/grader.py /home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/q39probe/empty_with_marker_zero -> {\"schema\": \"ofeb-grade/1\", \"task\": \"q39\", \"planned\": 24, \"assertions\": 24, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding the fixture and EXPECTED entry, the same grader command against empty_with_marker_zero returns verdict \"reject\", failure \"mismatch\", with failed listing empty_observed_runs_marker_zero, and validate_assignment.py q39 remains VALIDATED PASS."
+   },
+   {
+    "id": "Q39-06",
+    "source": "assessment_added",
+    "requirement_ids": [
+     "Q39-R1"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule intervals are closed at both endpoints: an observed input at the final rule max_input_ticks + 1 must fall through to default_action. No fixture observes max_input_ticks + 1 for the final rule, so widening only the last interval upper endpoint by one tick passes all current assertions.",
+    "file": "reference.py lines 2-6; cases.json",
+    "line": "upper outer boundary",
+    "observed": "Fixture scan: 0 cases observe max_input_ticks+1 outside a rule (no input 6 against rule [0,5]). Reference probe with rule [0,5] expected HOLD, default NONE, self_tests_passed 1, observed run (6, NONE) returns NO_DIVERGENCE/NONE sentinels. Scratch mutant widening the final rule upper bound by +1 passes 24/24 current assertions and returns DIVERGENCE_FOUND on that probe.",
+    "root_cause": "Current fixtures cover inclusive endpoint equality and innermost mismatches but not a value one tick above the last rule.",
+    "fix": "Add fixture/case last_rule_upper_plus_one_uses_default with rule [0,5] HOLD, default NONE, self_tests_passed 1, observed_runs [{input_ticks:6,observed_action:\"NONE\"}], expected no-divergence dict; add mutant widening final rule max_input_ticks by one.",
+    "red": "Scratch mutant q39_last_rule_upper_widen_mutant passes 24/24 current assertions; on the proposed probe reference returns NO_DIVERGENCE while mutant returns DIVERGENCE_FOUND with expected HOLD/observed NONE.",
+    "green": "After adding the case, validate_assignment.py q39 VALIDATED PASS; mutant CAUGHT; expected no-divergence sentinel fields match exactly.",
+    "evidence_ref": "assessment_facts.q39; added-mutant-results.q39_last_rule_upper_widen_mutant"
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed/typed payload variants (spec payload fields typed; no malformed interface); extra interval layouts/overlap fuzz; performance. Optional only."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

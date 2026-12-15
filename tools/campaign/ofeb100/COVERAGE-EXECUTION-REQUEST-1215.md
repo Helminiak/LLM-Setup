@@ -1,0 +1,15 @@
+# OFEB-100 minimum bounded coverage execution request (2026-12-15)
+
+Requested authorization: one single-use coverage-only corrective execution for each of the 11 previously corrected assignments, consuming the consolidated package for that assignment rather than another incremental correction. Priority order: P0 q15 (t_a00003c4), q27 (t_5b9ec749), q44 (t_d9d0c741), q46 (t_ecec55e8); P1 q28 (t_0faabf1b), q30 (t_e3d53d18), q39 (t_34efddba), q48 (t_f521e2ca), q49 (t_f2999838); P2 q87 (t_58a040ed), q91 (t_96d1f475).
+
+Basis: 53 material frozen-requirement coverage findings plus 1 reference/spec clarification consolidated into 11 packages (`coverage-packages-1215/qXX.json`), mapped to existing tests and current lifecycle findings. Each package includes exact fixtures, mutants/probe expectations, RED evidence and GREEN criteria. The earlier incremental process produced 0 acceptances because new gaps were found after each single run; this request asks for one bounded pass that closes the whole package.
+
+Authorization conditions:
+- Preserve all existing run counts, consumed D1/D2/D3 exceptions, HOLD dispositions, protected HOLDs q14/q20, frozen requirements, references, graders, accepted assets, qualification records and production safeguards. Do not reset counters or reopen other exhausted cards.
+- Allowed correction paths per package: cases.json, fixtures/, PROBES.json, mutants/, CITATIONS.json, RECEIPT.md; plus task.json prompt disclosure only for q30-06 (Provenance no-register-row and Boundaries synthetic-fixture [OWNER] statements already in spec.md). No reference/grader/spec edits.
+- Q28 requires the owner/reference clarification recorded in Q28-09 before its package can be finalized: frozen spec says venue snapshot sets state and working quantity while reference/fixtures encode working_qty 0 for CANCELLED/FILLED; clarify the spec wording (or park q28 until clarified). The other 10 packages are actionable as written.
+- Use deterministic CPU validation first and the qualified local GSQ lane for executions; Basalt is excluded from corrective dispatch per the separate reliability record until separately cleared. No shared-service restart, infrastructure change, downloads, qualification/budget sweep or paid API.
+- Preserve independent acceptance: every new fixture/mutant must validate `VALIDATED PASS`, every mutant must be caught on its discriminating fixture, first-line review must run on the exact new artifact hash, and risk-specific review/acceptance gates remain unchanged. A Codex-guided receipt alone does not establish Claude collaboration where required.
+- No additional Codex-guidance call is required solely to compensate for stale guidance; packages use current lifecycle findings and exact source hash. Each execution must record the exact task source hash before/after and add all items in one pass.
+
+Requested owner decision: authorize these 11 single-use coverage-only executions (or the P0 four first) and record the Q28-09 clarification. No additional broad investigation or qualification is requested.

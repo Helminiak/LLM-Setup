@@ -1,0 +1,209 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q46",
+ "card": "t_ecec55e8",
+ "group": "D1 priority",
+ "priority": "P0",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "106befe125770170deabe0792cefdfd855991d5c3fc5513e8ff5e44956de2fe0",
+  "reference.py": "545f78192708a5e1d903c06391e81bd4e97161307163da59dd5ea4820ca0cc6d",
+  "grader.py": "ba3479b09a7cf646d6910403a7433321adfbf5f119006220815301f8d22d39c7",
+  "cases.json": "79bbdbe08d5c9d0d47da62fb41eb45287d6b7c9f91c665079c3c9be35076fc7b"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 24,
+  "mutants_count": 15,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 3
+ },
+ "baseline_review_summary": "Prior audit findings are closed: m9-m15 and new fixtures now catch budget<0, inverted band, both precedences, short-tape warmup, window==1 and zero budget, and the provenance section now correctly denies a Q46 register row and rolls back the E04 citation. Three falsification gaps remain: only window==0 exercises window<1 (a window==0 guard passes), only budget==-1 exercises budget<0 (a budget==-1 guard passes), and no case uses nonpositive thresholds, so a mutant rejecting enter_cents<=0 passes despite Rule 1's exhaustive invalid list.",
+ "requirement_matrix": [
+  {
+   "id": "Q46-R1",
+   "requirement": "Input schema/types valid; all numbers integers; obs pairs sorted by t; unknown leg vocabulary.",
+   "existing_tests": [
+    "negative_unknown_leg",
+    "boundary_time_order_shuffled",
+    "interaction_shuffled_exact_window"
+   ],
+   "status": "covered",
+   "gap_items": []
+  },
+  {
+   "id": "Q46-R2",
+   "requirement": "Rule 1 invalid: window < 1, enter_cents <= exit_cents, or budget < 0 (exhaustive invalid list; nonpositive thresholds valid when enter>exit); early defaults.",
+   "existing_tests": [
+    "negative_invalid_band",
+    "interaction_invalid_precedence",
+    "interaction_invalid_before_warmup",
+    "negative_negative_budget",
+    "boundary_window_one"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q46-01",
+    "Q46-02",
+    "Q46-03",
+    "Q46-04"
+   ]
+  },
+  {
+   "id": "Q46-R3",
+   "requirement": "Rule 2 unknown_leg; Rule 3 warmup fewer than window (including empty obs); precedence invalid > unknown_leg > warmup.",
+   "existing_tests": [
+    "negative_unknown_leg",
+    "interaction_unknown_leg_warmup",
+    "interaction_invalid_precedence",
+    "interaction_invalid_before_warmup",
+    "ambiguous_empty_obs",
+    "boundary_warmup_exact",
+    "boundary_warmup_short_tape"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q46-04"
+   ]
+  },
+  {
+   "id": "Q46-R4",
+   "requirement": "Rule 4 sort obs by t; rolling trailing window; max_range_cents peak; tick_cents outright 1250 / calendar_spread 250.",
+   "existing_tests": [
+    "boundary_time_order_shuffled",
+    "interaction_shuffled_exact_window",
+    "positive_spread_cents",
+    "positive_outright_roundtrip",
+    "boundary_warmup_spike",
+    "causality_peek",
+    "boundary_warmup_exact"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q46-R5",
+   "requirement": "Rules 5-6 hysteresis state transitions inclusive equality at enter/exit, band persistence, entries/transitions order, max_range; status budget_exceeded iff entries>budget (equality within budget).",
+   "existing_tests": [
+    "positive_outright_roundtrip",
+    "boundary_enter_equal",
+    "boundary_exit_equal",
+    "boundary_gap_low_persists",
+    "boundary_budget_equal",
+    "negative_budget_exceeded",
+    "boundary_zero_budget_flat",
+    "negative_budget_zero_entry",
+    "boundary_warmup_spike"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q46-R6",
+   "requirement": "Closed output vocabulary and early defaults (status/regime/entries/max_range/transitions).",
+   "existing_tests": [
+    "negative_unknown_leg",
+    "negative_invalid_band",
+    "ambiguous_empty_obs",
+    "positive_outright_roundtrip",
+    "negative_budget_exceeded"
+   ],
+   "status": "covered"
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q46-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q46-R2"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 requires status invalid for any window < 1, but the suite only exercises window == 0, so a guard written as window == 0 is not falsified.",
+    "file": "cases.json",
+    "line": "spec.md rule 1; only interaction_invalid_precedence uses window<1 (value 0)",
+    "observed": "candA = reference.py with \"window < 1\" replaced by \"window == 0\"; python3 tools/campaign/ofeb100/tasks/q46/grader.py <candA> exited 0 with {\"planned\":48,\"assertions\":48,\"failed\":[],\"verdict\":\"pass\"}. On window=-1 the reference returns status invalid, candA raises ValueError: min() iterable argument is empty.",
+    "root_cause": "Verified: 24 fixtures include window=0 and window=1 but no negative window, so the strict inequality is never exercised below its equality point.",
+    "fix": "Add fixtures/negative_window_negative.json with leg outright, window -1, enter_cents 5000, exit_cents 2500, budget 2, obs [[1,100],[2,104],[3,104]], expected {status invalid, regime low, entries 0, max_range_cents 0, transitions []}, and register it in cases.json with invariant warmup_floor.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q46/grader.py <candA with window == 0> -> {\"planned\": 48, \"assertions\": 48, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding the window=-1 case: reference matches expected invalid and grader on candA reports a failed case mismatch at negative_window_negative, while validate_assignment.py still reports REFERENCE PASS and MUTANT m14 CAUGHT."
+   },
+   {
+    "id": "q46-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q46-R2"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 requires status invalid for any budget < 0, but the suite only exercises budget == -1, so a guard written as budget == -1 is not falsified.",
+    "file": "cases.json",
+    "line": "spec.md rule 1; only negative_negative_budget has budget<0 (value -1)",
+    "observed": "candB = reference.py with \"budget < 0\" replaced by \"budget == -1\"; grader.py <candB> exited 0 with {\"planned\":48,\"assertions\":48,\"failed\":[],\"verdict\":\"pass\"}. On budget=-2 the reference returns status invalid, candB returns status budget_exceeded with entries 1.",
+    "root_cause": "Verified: negative_negative_budget is the sole budget<0 fixture and uses -1, so only the nearest boundary value is checked, not the strict inequality.",
+    "fix": "Add fixtures/negative_budget_minus_two.json with leg outright, window 2, enter_cents 5000, exit_cents 2500, budget -2, obs [[1,100],[2,104]], expected status invalid with zeroed fields, and register it in cases.json under budget_accounting.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q46/grader.py <candB with budget == -1> -> {\"planned\": 48, \"assertions\": 48, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding the budget=-2 case: reference matches expected invalid and grader on candB reports a failed case mismatch at negative_budget_minus_two."
+   },
+   {
+    "id": "q46-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q46-R2",
+     "Q46-R8"
+    ],
+    "category": "boundary_state",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1's invalid list is exhaustive (only window<1, enter_cents<=exit_cents, budget<0), so nonpositive thresholds such as enter_cents=0, exit_cents=-1250 must be accepted, but no case uses nonpositive thresholds.",
+    "file": "cases.json",
+    "line": "spec.md rule 1 and input contract; all fixtures have enter_cents>0 and exit_cents>0",
+    "observed": "candW = reference.py with \"or enter <= 0\" appended to the invalid condition; grader.py <candW> exited 0 with {\"planned\":48,\"assertions\":48,\"failed\":[],\"verdict\":\"pass\"}. On window=2, enter_cents=0, exit_cents=-1250, obs [[1,100],[2,100]] the reference returns status ok, regime high, entries 1, transitions [[2,\"low_to_high\"]], while candW returns status invalid.",
+    "root_cause": "Verified: every fixture uses positive enter_cents and exit_cents, so a spurious positivity guard on thresholds is never caught.",
+    "fix": "Add fixtures/boundary_nonpositive_thresholds.json with leg outright, window 2, enter_cents 0, exit_cents -1250, budget 2, obs [[1,100],[2,100]], expected {status ok, regime high, entries 1, max_range_cents 0, transitions [[2,\"low_to_high\"]]}, and register it in cases.json under hysteresis_band and budget_accounting.",
+    "red": "python3 tools/campaign/ofeb100/tasks/q46/grader.py <candW with enter <= 0 added to invalid> -> {\"planned\": 48, \"assertions\": 48, \"failed\": [], \"verdict\": \"pass\", \"failure\": null}",
+    "green": "After adding the nonpositive-threshold case: reference matches expected ok/high payload and grader on candW reports a failed case mismatch at boundary_nonpositive_thresholds."
+   },
+   {
+    "id": "Q46-04",
+    "source": "assessment_added",
+    "requirement_ids": [
+     "Q46-R2",
+     "Q46-R3"
+    ],
+    "category": "precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Invalid rule 1 conditions enter_cents <= exit_cents and budget < 0 must precede unknown_leg, not only window < 1. No fixture combines unknown leg with enter<=exit or budget<0, so a candidate checking the leg before those two invalid conditions passes the current suite and returns unknown_leg instead of invalid.",
+    "file": "reference.py lines 17-32; cases.json",
+    "line": "invalid vs unknown_leg precedence combinations",
+    "observed": "Deterministic scan: unknown_leg + (enter<=exit or budget<0) cases = 0; unknown_leg + window<1 cases = 1 (interaction_invalid_precedence). Reference probes with leg=\"continuous\", window=2 and (enter=2500,exit=2500,budget=2) or (enter=5000,exit=2500,budget=-1) both return invalid early dict. Scratch mutant checking window<1 first, then leg, then band/budget passes 48/48 current assertions.",
+    "root_cause": "The precedence fixtures pair only window<1 with unknown_leg; the other two invalid conditions are tested only with a valid leg.",
+    "fix": "Add fixtures/cases interaction_band_invalid_before_unknown_leg and interaction_budget_invalid_before_unknown_leg with unknown leg and otherwise valid obs (>= window), expected status invalid with early defaults. Add a mutant ordering window<1, unknown_leg, then band/budget.",
+    "red": "Scratch mutant q46_invalid_precedence_mutant passes 48/48 current assertions; on proposed fixtures reference returns invalid while mutant returns unknown_leg.",
+    "green": "After adding both cases, validate_assignment.py q46 VALIDATED PASS; the mutant is CAUGHT on both new cases; reference outputs equal expected invalid early dicts.",
+    "evidence_ref": "assessment_facts.q46; added-mutant-results.q46_invalid_precedence_mutant"
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed non-integer input schema (spec assumption all numbers integers); other unknown leg string spellings beyond one; additional random transition sequences; performance. Optional only."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

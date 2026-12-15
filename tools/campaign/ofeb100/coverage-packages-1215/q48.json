@@ -1,0 +1,195 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q48",
+ "card": "t_f521e2ca",
+ "group": "D3",
+ "priority": "P1",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "fef026a70d756595f1c7b649ec5136f70bb592b501fbeff3fb1dda7e8e0af34c",
+  "reference.py": "39d3fa60b47393d64f8754578b609987d7f9e3a991d10105551cd402dd21814d",
+  "grader.py": "3ebcbfaa9030c423c65f6a4687e27deeac18ca2dfd55a0b6f0de7e686b0ef26f",
+  "cases.json": "d316275cf9a039e39d866dc4d2b08e49f1a4c94b23427829717744d06a9b3068"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 29,
+  "mutants_count": 17,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 3
+ },
+ "baseline_review_summary": "Validator passes all mutants, and the prior audit's listed defects are fixed, but three falsifiable gaps remain: rule 5 normal-vs-cost precedence is untested; rule 1 precedence over rules 2/3 is only exercised for side+unknown and baseline+stale, not per invalid field; and rule 1's non-integer qty clause is unfalsifiable and omitted by alt_correct. I wrote passing implementations breaking each property and they pass all 58 assertions.",
+ "requirement_matrix": [
+  {
+   "id": "Q48-R1",
+   "requirement": "Rule 1 invalid list: instrument/side vocab, qty not integer or <=0, max_age<0, baseline_spread_ticks<=0; invalid precedence before quote handling.",
+   "existing_tests": [
+    "invalid_instrument",
+    "invalid_side",
+    "invalid_qty",
+    "invalid_qty_negative",
+    "invalid_max_age",
+    "invalid_baseline",
+    "invalid_baseline_negative",
+    "invalid_side_unknown_quotes",
+    "invalid_baseline_stale_quote"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q48-02",
+    "Q48-03"
+   ]
+  },
+  {
+   "id": "Q48-R2",
+   "requirement": "Rule 2 keep quotes ts<=decision; none -> unknown; unordered list; causal quote max ts; future quotes ignored.",
+   "existing_tests": [
+    "quote_at_decision_exact",
+    "empty_quotes",
+    "future_quote_only",
+    "future_wider_quote_ignored",
+    "unordered_quotes_largest_ts",
+    "stale_age_twelve"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q48-R3",
+   "requirement": "Rule 3 staleness strictly greater max_age; equality admissible; future quotes never rescue stale causal quote.",
+   "existing_tests": [
+    "age_equals_max",
+    "age_one_over_max",
+    "future_wider_quote_ignored",
+    "quote_at_decision_exact"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q48-R4",
+   "requirement": "Rule 4 spread/excess/tick cost, outright vs calendar move units, buy/sell direction, gross/net exact integer signs for both instruments.",
+   "existing_tests": [
+    "outright_signal_buy",
+    "outright_sell_favourable_negative_move",
+    "outright_buy_negative_move",
+    "calendar_cost_sell",
+    "calendar_small_tick_move",
+    "calendar_buy_negative_spread_move",
+    "calendar_sell_favourable_negative_move",
+    "outright_boundary_net_zero",
+    "calendar_boundary_net_zero",
+    "spread_one_over_baseline",
+    "narrow_spread"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q48-R5",
+   "requirement": "Rule 5 status precedence normal when excess==0, otherwise signal iff net>0 else cost; exact integer thresholds.",
+   "existing_tests": [
+    "spread_equals_baseline",
+    "narrow_spread",
+    "outright_boundary_net_zero",
+    "calendar_boundary_net_zero",
+    "outright_signal_buy",
+    "calendar_cost_sell"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q48-01"
+   ]
+  },
+  {
+   "id": "Q48-R6",
+   "requirement": "Exact output dictionary fields and all zeros on invalid/unknown/stale; fresh JSON-native integers.",
+   "existing_tests": [
+    "invalid_instrument",
+    "invalid_side",
+    "invalid_qty",
+    "invalid_max_age",
+    "invalid_baseline",
+    "empty_quotes",
+    "future_quote_only",
+    "age_one_over_max",
+    "stale_age_twelve"
+   ],
+   "status": "covered"
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q48-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q48-R5"
+    ],
+    "category": "precedence_boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 5 must return status normal whenever excess_ticks == 0 even if net_cents <= 0, but no case has excess_ticks 0 with non-positive net_cents, so checking net_cents <= 0 before excess_ticks == 0 passes the suite.",
+    "file": "cases.json",
+    "line": "cases spread_equals_baseline (267-294), narrow_spread (296-322), future_wider_quote_ignored (239-265); spec.md line 29",
+    "observed": "Probe normal_before_cost (if net <= 0: status='cost'; elif excess == 0: status='normal'; else 'signal') ran with grader verdict=pass failure=None planned=58 failed=0.",
+    "root_cause": "Verified: all three excess_ticks == 0 cases have positive net_cents (15000, 3750, 3750), so the normal-first branch is only ever exercised where signal-vs-normal already agrees.",
+    "fix": "Add fixture spread_equals_baseline_losing.json {instrument outright, decision_ts 1000, max_age 5, qty 1, side buy, baseline_spread_ticks 2, forward_move_points -1, forward_spread_ticks 0, quotes [[1000,100,102]]} and case expecting {status normal, spread_ticks 2, excess_ticks 0, cost_cents 2500, gross_cents -5000, net_cents -7500}; add mutant cost_before_normal.",
+    "red": "python3 <probe> where probe replaces status block with net<=0 first: grader output 'normal_before_cost verdict= pass failure= None planned= 58 failed= 0'; direct payload gives ref status normal vs mutant status cost.",
+    "green": "Adding the fixture, reference returns status normal with net_cents -7500 (verified direct call); grader.py on the probe must return verdict reject failure mismatch and on reference verdict pass."
+   },
+   {
+    "id": "q48-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q48-R1"
+    ],
+    "category": "precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 invalid status must precede rule 2 unknown and rule 3 stale for every invalid field (instrument, side, qty, max_age, baseline), but only side+unknown and baseline+stale combinations exist, so moving the qty, instrument, max_age or baseline check after rule 2/3 passes the suite.",
+    "file": "cases.json",
+    "line": "invalid_side_unknown_quotes (543-555), invalid_baseline_stale_quote (557-569); spec.md lines 25-31",
+    "observed": "Probe qty_after_stale (qty/max_age split: qty<=0 checked after rule 3 stale) ran verdict=pass failure=None planned=58 failed=0. Probe baseline_after_unknown (baseline<=0 checked between rule 2 and rule 3) ran verdict=pass failure=None planned=58 failed=0. Direct: payload qty=0 with empty quotes gives ref invalid vs probe unknown; qty=0 with stale quote gives ref invalid vs probe stale; baseline=0 with empty quotes gives ref invalid vs probe unknown.",
+    "root_cause": "Verified: the existing qty/max_age/instrument/baseline invalid fixtures all use a fresh quote at decision_ts, so no fixture combines those invalid fields with an unknown (no usable quote) or stale causal quote; only side is paired with unknown and baseline with stale.",
+    "fix": "Add invalid fixtures pairing each rule 1 field with no usable quote and with a stale causal quote, at minimum invalid_qty_unknown_quotes (qty 0, quotes []), invalid_qty_stale_quote (decision 1000, max_age 5, qty 0, quote [900,100,102]), invalid_instrument_unknown_quotes, invalid_max_age_unknown_quotes, invalid_baseline_unknown_quotes, all expecting invalid/zeros; add mutants moving each field check after rules 2/3.",
+    "red": "Probe run.py outputs 'qty_after_stale verdict= pass failure= None planned= 58 failed= 0' and 'baseline_after_unknown verdict= pass failure= None planned= 58 failed= 0'; direct calls show ref invalid vs probe unknown/stale on the payloads above.",
+    "green": "Add the fixtures to cases.json/fixtures; grader.py must reject qty_after_stale and baseline_after_unknown with failure mismatch and accept reference and alt_correct with verdict pass."
+   },
+   {
+    "id": "q48-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q48-R1"
+    ],
+    "category": "type_check",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 requires status invalid when qty is not an integer, but no fixture supplies a non-integer qty and alt_correct omits the type check, so an implementation with only qty <= 0 passes all 58 assertions.",
+    "file": "alt_correct.py",
+    "line": "alt_correct.py lines 12-13 (qty < 1 check); spec.md line 25; reference.py line 13",
+    "observed": "Probe no_qty_type_check (replaces 'type(qty) is not int or qty <= 0' with 'qty <= 0') ran verdict=pass failure=None planned=58 failed=0. alt_correct.py itself passes the validator without the type check. Direct call on payload qty=True: reference returns status invalid/zeros, probe returns status signal with spread_ticks 2, excess_ticks 1, cost_cents 2500, gross_cents 5000, net_cents 2500.",
+    "root_cause": "Verified: the input preamble says all numbers are integers and every qty fixture is an int (0, -1, positive), so the declared behavioral branch is unreachable in the suite; reference.py and spec.md state the clause while alt_correct.py does not implement it.",
+    "fix": "Prefer removing 'qty is not an integer or' from spec.md rule 1 and the type(qty) guard from reference.py so spec, reference and alt_correct match the declared all-integer input contract; alternatively keep the clause and add a fixture with qty true expecting invalid/zeros (integer outputs, so the grader reports mismatch not execution) and add the type check to alt_correct.py.",
+    "red": "Probe run.py outputs 'no_qty_type_check verdict= pass failure= None planned= 58 failed= 0'; direct payload qty=True gives ref {'status':'invalid',...0} vs probe {'status':'signal','spread_ticks':2,'excess_ticks':1,'cost_cents':2500,'gross_cents':5000,'net_cents':2500}.",
+    "green": "After either fix, run python3 tools/campaign/ofeb100/validate_assignment.py q48 and assert ALT PASS and REFERENCE PASS plus, if the fixture route is taken, grader.py rejects no_qty_type_check with failure mismatch."
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed schema fields beyond the explicit Rule 1 invalid list (non-integer max_age/baseline/quotes structure; bid>=ask assumed); extra price/quote grids; performance. Optional only. Q48-03 covers qty non-integer per explicit Rule 1."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q27",
+ "card": "t_5b9ec749",
+ "group": "D2 priority",
+ "priority": "P0",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "e944d855f1870fdde146f6fdacc94621c196c7259b88c85b5806a5dcb80564bd",
+  "reference.py": "0534ac25c30104fbc698f7faecb66e02cde6078639ffc5261f1a67ff28708d75",
+  "grader.py": "b965729d480fa2a7e49fbd2a94e77e89d11fff3c25c48889ed0fba8991c9e235",
+  "cases.json": "98f4dbcc21088bea8600da5fcbda251e2642ba43edba75f3d9093082d97b1d82"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 20,
+  "mutants_count": 20,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 4
+ },
+ "baseline_review_summary": "The seven prior audit findings are closed by the updated fixtures (m9-m20 all caught; validator passes 40/40 assertions). Four falsifiable behaviours still survive: duplicate exec_id keyed on (exec_id, order_id) or (exec_id, side) passes because only qty/price vary; fills after CANCEL_ACK are untested so dropping them passes; FILL.side is ignored without effect because every fixture matches chain.side; ignoring SUBMIT in the known-order prescan passes because every SUBMIT is the root. Add four fixtures; reference and augmented suite verify each rejects the probe.",
+ "requirement_matrix": [
+  {
+   "id": "Q27-R1",
+   "requirement": "Events consumed in listed recv_time_ns order, never by event_time_ns.",
+   "existing_tests": [
+    "listed_receive_beats_event_time"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q27-R2",
+   "requirement": "All chain order IDs known (SUBMIT/REPLACE_REQUEST); FILL authoritative after request/acknowledgement; replacement target authoritative over venue_remaining_qty; active remains old until REPLACE_ACK; old CANCEL_ACK does not cancel replacement; status precedence.",
+   "existing_tests": [
+    "race_long_after_partial_fill",
+    "race_boundary_no_working",
+    "fill_new_before_replace_ack",
+    "old_order_fill_after_replace_ack",
+    "old_cancel_before_replace_ack",
+    "old_cancel_before_ack_no_ack",
+    "fill_before_replace_request",
+    "replacement_target_below_filled",
+    "active_cancel_at_filled_target"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q27-02",
+    "Q27-04"
+   ]
+  },
+  {
+   "id": "Q27-R3",
+   "requirement": "Duplicate exec_id ignored before any quantity/position/fee/P&L change; acknowledgement never creates a fill.",
+   "existing_tests": [
+    "duplicate_execution_and_cancel",
+    "distinct_exec_ids_same_content",
+    "duplicate_exec_id_changed_payload"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q27-01"
+   ]
+  },
+  {
+   "id": "Q27-R4",
+   "requirement": "Chain target/working/status recalculation: working=max(0,target-filled), FILLED if filled>=target else CANCELLED if active cancelled else WORKING.",
+   "existing_tests": [
+    "race_long_after_partial_fill",
+    "race_boundary_no_working",
+    "partial_then_cancel",
+    "old_cancel_keeps_working",
+    "active_cancel_at_filled_target",
+    "replacement_target_below_filled",
+    "old_cancel_before_ack_no_ack"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q27-02"
+   ]
+  },
+  {
+   "id": "Q27-R5",
+   "requirement": "Exact position/P&L/fees accounting: reduced rational avg, same-side averaging, flat [0,1], sign flips, overlap close/remainder, one-time fees per unique fill.",
+   "existing_tests": [
+    "realized_nonintegral_average",
+    "fractional_then_add",
+    "short_cover_realized",
+    "flip_keeps_new_average",
+    "close_to_flat_average",
+    "race_long_after_partial_fill",
+    "partial_then_cancel"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q27-03"
+   ]
+  },
+  {
+   "id": "Q27-R6",
+   "requirement": "Exact output dictionary fields and closed status vocabulary.",
+   "existing_tests": [
+    "race_long_after_partial_fill",
+    "partial_then_cancel",
+    "active_cancel_at_filled_target"
+   ],
+   "status": "covered"
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q27-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q27-R3"
+    ],
+    "category": "identity",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Duplicate exec_id must be ignored regardless of any other field, but a candidate keying dedupe on (exec_id, order_id) or (exec_id, side) passes every case.",
+    "file": "cases.json",
+    "line": "duplicate_exec_id_changed_payload fixture (and fixtures/duplicate_exec_id_changed_payload.json)",
+    "observed": "Current grader gives PASS 40/40 assertions, failed [] for a reference-derived candidate deduplicating by (exec_id, order_id), and likewise for (exec_id, side). The only changed-payload duplicate repeats the same order_id 'D' and side 'BUY'.",
+    "root_cause": "Verified: duplicate fixtures vary qty/price but never order_id or side, so only full-field and content keys are falsified; reference.py:88 dedupes on exec_id alone.",
+    "fix": "Add fixture duplicate_exec_other_order: chain A->B, FILL A exec x1 side BUY qty 1 price 100 then FILL B exec x1 side SELL qty 1 price 101; both exec_id x1, second ignored; register in cases.json.",
+    "red": "Candidate keying seen on (exec_id, order_id) run through grader.py: {\"planned\": 40, \"assertions\": 40, \"failed\": [], \"verdict\": \"pass\"}",
+    "green": "Augmented suite with duplicate_exec_other_order: reference 50/50 pass; the (exec_id, order_id) and (exec_id, side) candidates reject with failed [[\"probe_dup_exec_other_order\", 1], [..., 2]]."
+   },
+   {
+    "id": "q27-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q27-R2",
+     "Q27-R4"
+    ],
+    "category": "state_transition",
+    "materiality": "material_frozen_requirement",
+    "criterion": "A FILL is authoritative even after an acknowledgement, but a candidate dropping all fills after any CANCEL_ACK passes because no fixture places a fill after a CANCEL_ACK.",
+    "file": "cases.json",
+    "line": "partial_then_cancel / active_cancel_at_filled_target / old_cancel_* fixtures",
+    "observed": "Reference-derived candidate with `if saw_cancel and kind == \"FILL\": continue` (saw_cancel set on CANCEL_ACK) passes the current grader: planned 40, assertions 40, failed [], verdict pass.",
+    "root_cause": "Verified: in every fixture every CANCEL_ACK is the last event (or is followed only by REPLACE_ACK), so post-cancel fills never occur and the status precedence FILLED over CANCELLED after a post-cancel fill is never exercised.",
+    "fix": "Add two fixtures: (a) active CANCEL_ACK then partial FILL (expect CANCELLED, filled>0, position updated, fees charged); (b) active CANCEL_ACK then FILL reaching target (expect FILLED by filled>=target precedence).",
+    "red": "Candidate skipping fills after CANCEL_ACK run through grader.py: {\"planned\": 40, \"assertions\": 40, \"failed\": [], \"verdict\": \"pass\"}",
+    "green": "Augmented suite: reference 50/50 pass; probe rejects on probe_fill_after_cancel_partial and probe_fill_after_cancel_reaches_target (assertions 2 and 2 failed)."
+   },
+   {
+    "id": "q27-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q27-R5"
+    ],
+    "category": "accounting",
+    "materiality": "material_frozen_requirement",
+    "criterion": "FILL has its own side and BUY adds / SELL removes contracts, but a candidate using chain.side for every fill passes because all fixtures have fill.side == chain.side.",
+    "file": "reference.py",
+    "line": "line 92 (signed = qty if event[\"side\"] == \"BUY\" else -qty)",
+    "observed": "Candidate replacing event[\"side\"] with chain[\"side\"] in reference.py passes the current grader: planned 40, assertions 40, failed [], verdict pass.",
+    "root_cause": "Verified: every fixture's FILL side matches chain.side, so the per-event side field is completely undiscriminated and a chain-side-only implementation is accepted.",
+    "fix": "Add fixture with a FILL whose side is SELL on a BUY chain (or state in spec that chain.side is authoritative and delete per-event side from the contract); under the current contract add the opposite-side fill fixture.",
+    "red": "Candidate using chain[\"side\"] for fill sign run through grader.py: {\"planned\": 40, \"assertions\": 40, \"failed\": [], \"verdict\": \"pass\"}",
+    "green": "Augmented suite with probe_fill_opposite_side: reference 50/50 pass; chain-side candidate rejects, failed [[\"probe_fill_opposite_side\", 1], [\"probe_fill_opposite_side\", 2]]."
+   },
+   {
+    "id": "q27-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q27-R2"
+    ],
+    "category": "identity",
+    "materiality": "material_frozen_requirement",
+    "criterion": "SUBMIT order_id must contribute to the known chain IDs (reference.py seeds known from SUBMIT), but ignoring SUBMIT passes because every SUBMIT uses root_order_id.",
+    "file": "reference.py",
+    "line": "lines 35-40 and line 88",
+    "observed": "Candidate with the SUBMIT branch replaced by pass passes the current grader: planned 40, assertions 40, failed [], verdict pass.",
+    "root_cause": "Verified: all fixtures SUBMIT only the root order, so SUBMIT-only chain order IDs are never filled and dropping SUBMIT handling is behaviourally invisible.",
+    "fix": "Add fixture SUBMIT A, SUBMIT B, FILL B qty 1; reference must accept the fill because all chain order IDs are known; register in cases.json.",
+    "red": "Candidate ignoring SUBMIT in known prescan run through grader.py: {\"planned\": 40, \"assertions\": 40, \"failed\": [], \"verdict\": \"pass\"}",
+    "green": "Augmented suite with probe_fill_on_secondary_submit: reference 50/50 pass; probe rejects, failed [[\"probe_fill_on_secondary_submit\", 1], [\"probe_fill_on_secondary_submit\", 2]]."
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed event/schema payloads (contract defines valid schema); additional multiple-replacement topologies beyond the existing two-request ordering case; extra rational-arithmetic trajectories; fuzz/perf. Optional expansion, not a demonstrated frozen-requirement omission."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q15",
+ "card": "t_a00003c4",
+ "group": "D1 priority",
+ "priority": "P0",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "459325bfa20e49d2731cf9356848b7a7a1287fbddb96502ef45d82b44fdd887a",
+  "reference.py": "1c97bd25fe1edafc51f14f38a3affefaeff072f05d108ad4318e2c5c14b5b496",
+  "grader.py": "fd4dc9aa253fd4f32a60af8076495e0e47361103f1d305a1b487b54e5498d1e6",
+  "cases.json": "77e85008113c5f929731066162aad6c239f16759abfa0601c18365cdfe993bba"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 99,
+  "mutants_count": 24,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 2
+ },
+ "baseline_review_summary": "Prior three audit findings are addressed on disk: spec has Provenance and Boundaries citing Q15/E03, task.json prompt matches spec, out-of-order delta/snapshot cases and corrected budget tags are present, and inventory validator passes with m1-m24 caught. Two spec-enforced behaviours remain unfalsifiable: a stop-only amendment with unchanged target is never expected in any of the 99 cases, and sequence_gap is never jointly true with missing_state or stale_state, leaving their precedence untested. Mutants violating each rule pass all 99/99 cases. RETURN_WITH_CORRECTION with two new fixtures/cases and probe mutants.",
+ "requirement_matrix": [
+  {
+   "id": "Q15-R1",
+   "requirement": "Session selection and event eligibility: selected half-open session contains decision; event session matches; source time inside session and both timestamps <= decision; duplicates same kind/seq agree except receive; input/receipt order may differ from sequence.",
+   "existing_tests": [
+    "exclusive_close_inhibits_amendment",
+    "shifted_session_requires_current_snapshot",
+    "skewed_event_source_after_receive_is_eligible",
+    "other_session_event_filtered",
+    "future_source_cannot_make_it_a_stop_touch",
+    "snapshot_session_open_boundary_899_ns",
+    "snapshot_session_open_boundary_900_ns",
+    "snapshot_session_open_boundary_901_ns"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q15-R2",
+   "requirement": "Greatest eligible snapshot watermark; discard deltas <= watermark; eligible deltas above watermark consecutive; gap blocks until retransmission/covering snapshot; replay in increasing seq replaces mentioned groups and retains unmentioned.",
+   "existing_tests": [
+    "snapshot_greatest_sequence_not_input_order",
+    "older_delta_below_snapshot_watermark_discarded",
+    "out_of_order_delta_replaces_position",
+    "interior_gap_after_consecutive_market_delta",
+    "late_reconciliation_cannot_repair_gap",
+    "late_covering_snapshot_cannot_repair_gap",
+    "retransmission_at_cutoff_restores_pair",
+    "recovery_snapshot_restores_at_age_limit",
+    "snapshot_watermark_supersedes_same_sequence_protection_delta",
+    "replay_replaces_short_market_with_null",
+    "replay_replaces_short_position_with_null"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q15-01",
+    "Q15-02"
+   ]
+  },
+  {
+   "id": "Q15-R3",
+   "requirement": "Groups null or typed; observed_ns no later than event; delta can null group; staleness strictly greater max_age (equality usable); all three groups checked.",
+   "existing_tests": [
+    "quote_age_boundary_one_ns_inside",
+    "quote_age_boundary_exact_limit",
+    "quote_age_boundary_one_ns_outside",
+    "snapshot_does_not_refresh_stale_quote",
+    "recovery_snapshot_restores_at_age_limit",
+    "protection_age_boundary_one_ns_outside",
+    "max_age_boundary_not_50",
+    "missing_protection_precedes_stale_quote",
+    "stale_position_with_fresh_market",
+    "stale_protection_with_fresh_market",
+    "stale_position_precedes_confirmed_flat",
+    "snapshot_null_position_with_empty_protection",
+    "snapshot_null_market_with_open_short"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q15-02"
+   ]
+  },
+  {
+   "id": "Q15-R4",
+   "requirement": "Protection/position reconciliation for flat and open positions including exit side, separate stop/target quantities and null levels.",
+   "existing_tests": [
+    "flat_with_acknowledged_empty_orders",
+    "flat_with_live_exit_blocks",
+    "flat_with_live_target_only",
+    "flat_with_exit_side_only",
+    "flat_with_only_stop_level_present",
+    "flat_with_only_target_level_present",
+    "flat_stop_qty_without_exit_or_level",
+    "flat_target_qty_without_exit_or_level",
+    "open_position_with_null_stop",
+    "open_position_with_null_target",
+    "partial_fill_leaves_oversized_stop",
+    "partial_fill_leaves_oversized_target",
+    "short_exit_side_same_direction_mismatch",
+    "short_one_contract_with_zero_stop_leaves",
+    "protective_legs_cannot_offset_quantity_errors"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q15-R5",
+   "requirement": "Monetary fields and remaining risk by path: realized gross/net, unrealized gross/net, sums, stress risk on active/proposed stop, zero flat, null on mismatch/stale/missing/gap paths.",
+   "existing_tests": [
+    "long_promotion_retains_open_risk",
+    "different_per_side_costs",
+    "break_even_shortcut_exceeds_budget",
+    "flat_with_acknowledged_empty_orders",
+    "protection_mismatch_precedes_unreachable_budget",
+    "stale_position_with_fresh_market",
+    "stale_protection_with_fresh_market",
+    "snapshot_null_market_with_open_short",
+    "target_touch_is_not_execution"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q15-R6",
+   "requirement": "Stop/target calculation and budget inequality: max(S,M-2v), floor at zero when M>=6, signed floor budget bound, no relax, proposed stop <= M-1, target min(T,M+2v), at least one level changed.",
+   "existing_tests": [
+    "long_promotion_retains_open_risk",
+    "short_uses_ask_and_mirrors_prices",
+    "sub_fee_budget_needs_signed_floor",
+    "fee_only_budget_at_exact_cap",
+    "budget_one_cent_below_two_contracts_at_entry",
+    "closest_valid_stop_budget_boundary_5599_cents",
+    "closest_valid_stop_budget_boundary_5600_cents",
+    "closest_valid_stop_budget_boundary_5601_cents",
+    "promotion_boundary_5_favorable_ticks",
+    "promotion_boundary_6_favorable_ticks",
+    "promotion_boundary_7_favorable_ticks",
+    "short_promotion_boundary_5_favorable_ticks",
+    "short_promotion_boundary_6_favorable_ticks",
+    "short_promotion_boundary_7_favorable_ticks",
+    "short_zero_budget_with_untouched_protection",
+    "stop_slip_three_ticks",
+    "zero_entry_basis_budget_tightens",
+    "only_target_needs_amendment",
+    "unchanged_protects_existing_tighter_stop"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q15-01"
+   ]
+  },
+  {
+   "id": "Q15-R7",
+   "requirement": "Touch/cross gate: block amendment when mark <= stop or mark >= target; quote alone not fill.",
+   "existing_tests": [
+    "target_touch_is_not_execution",
+    "stop_touch_precedes_unreachable_budget",
+    "mark_crosses_active_stop",
+    "mark_crosses_active_target",
+    "short_stop_touch_precedes_unreachable_budget_exit_touched",
+    "short_stop_cross_blocks_amendment_exit_touched",
+    "short_target_touch_is_not_execution_exit_touched",
+    "short_target_cross_blocks_amendment_exit_touched",
+    "valid_zero_entry_basis_with_stop_touch_exit_touched"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q15-R8",
+   "requirement": "Exact output fields/vocab and precedence table (session_closed, missing_snapshot, sequence_gap, missing_state, stale_state, protection_mismatch, flat, exit_touched, risk_budget, unchanged, adjusted).",
+   "existing_tests": [
+    "exclusive_close_inhibits_amendment",
+    "shifted_session_requires_current_snapshot",
+    "late_reconciliation_cannot_repair_gap",
+    "missing_protection_precedes_stale_quote",
+    "stale_quote_precedes_protection_mismatch",
+    "protection_mismatch_precedes_unreachable_budget",
+    "flat_with_live_exit_blocks",
+    "stop_touch_precedes_unreachable_budget",
+    "risk_budget_requires_invalid_stop",
+    "unchanged_protects_existing_tighter_stop",
+    "long_promotion_retains_open_risk"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q15-02"
+   ]
+  },
+  {
+   "id": "Q15-R9",
+   "requirement": "Input schema/type validity (all fields integer-typed; malformed input interface not required).",
+   "existing_tests": [],
+   "status": "not_applicable_valid_inputs_only",
+   "gap_items": []
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q15-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q15-R6",
+     "Q15-R8"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec requires amend_pair whenever at least one level changes, including a stop-only change when the target stays unchanged; no case has new_target == target and new_stop != stop, so a candidate that holds whenever the target is unchanged passes every case.",
+    "file": "reference.py",
+    "line": "132 (branch condition); cases.json has 0 stop-only cases among 38 amend_pair cases",
+    "observed": "Probe replacing reference.py line 132 `if new_stop == stop and new_target == target:` with `if new_target == target:` was graded against the current 99 fixtures: {\"verdict\": \"pass\", \"failure\": null, \"failed\": []}. On a valid stop-only fixture (long qty 2, entry 100, bid 105/ask 106, vol 3, active stop 96, target 107, H=2, c=150, budget 9000, all observed_ns 970, decision 1000) reference returns action=amend_pair reason=adjusted stop_ticks=99 target_ticks=107 remaining_risk_cents=8100, while the mutant returns action=hold reason=unchanged remaining_risk_cents=15600.",
+    "root_cause": "Verified: all 38 existing amend_pair fixtures change both levels (37) or only the target (1); no fixture changes only the stop. The suite therefore cannot distinguish `and` from a target-only guard on the unchanged check.",
+    "fix": "Add a fixture/case (e.g. stop_only_amendment_preserves_tight_target) with a reconciled long or short pair where min(T, M+2*volatility) == T but the stop tightens, expected action=amend_pair, reason=adjusted, new stop and target, and proposed remaining_risk_cents. Add a probe mutant that returns unchanged whenever new_target == target.",
+    "red": "Probe run: reference.py with line 132 replaced by `if new_target == target:` graded via tools/campaign/ofeb100/protocol.py check against all 99 cases returned {'verdict': 'pass', 'failure': None, 'failed': []}; on the stop-only fixture above reference returned reason='adjusted', stop_ticks=99, target_ticks=107, remaining_risk_cents=8100 while the mutant returned reason='unchanged', remaining_risk_cents=15600.",
+    "green": "After adding the case and fixture, run `python3 tools/campaign/ofeb100/validate_assignment.py q15` and assert REFERENCE PASS, the new probe mutant is CAUGHT (mismatch on stop_only_amendment_preserves_tight_target), and candidate output on that fixture equals the reference expected dict with reason='adjusted', stop_ticks=99, target_ticks=107, remaining_risk_cents=8100."
+   },
+   {
+    "id": "q15-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q15-R2",
+     "Q15-R8"
+    ],
+    "category": "precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Spec precedence table requires sequence_gap before missing_state and stale_state; every current gap fixture has complete fresh groups, so no case makes sequence_gap co-occur with missing_state or stale_state and a candidate checking missing/stale before gap passes every case.",
+    "file": "spec.md",
+    "line": "48-50 (precedence table rows sequence_gap, missing_state, stale_state); reference.py lines 30-34 and 74-79",
+    "observed": "Probe mutant that defers sequence_gap until after the missing_state/stale_state checks was graded against the current 99 fixtures: {\"verdict\": \"pass\", \"failure\": null, \"failed\": []}. All three existing sequence_gap fixtures (late_reconciliation_cannot_repair_gap, late_covering_snapshot_cannot_repair_gap, interior_gap_after_consecutive_market_delta) replay to complete, fresh state. On a constructed fixture with a stale position (observed_ns 900 at decision 1000, max_age 50) plus snapshot seq 50 and delta seq 52 (missing 51), reference returns block/sequence_gap while the mutant returns block/stale_state. With protection null plus the same gap, reference returns block/sequence_gap while the mutant returns block/missing_state.",
+    "root_cause": "Verified: the gap fixtures were built with all groups fresh and non-null, so the interaction of the sequence_gap gate with missing_state and stale_state gates is never exercised; reordering those checks is behaviourally invisible to the suite.",
+    "fix": "Add two fixtures/cases, e.g. sequence_gap_precedes_stale_state and sequence_gap_precedes_missing_state, each with an eligible snapshot containing a stale or null group and a discontinuous eligible delta suffix, expected action=block reason=sequence_gap with all seven monetary fields null. Add a probe mutant that checks missing_state/stale_state before sequence_gap.",
+    "red": "Probe run: mutant replays deltas despite the gap, checks missing_state/stale_state, then returns sequence_gap; graded via protocol.check against all 99 cases returned {'verdict': 'pass', 'failure': None, 'failed': []}. On stale+gap fixture reference returned reason='sequence_gap' while mutant returned reason='stale_state'; on null+gap fixture reference returned 'sequence_gap' while mutant returned 'missing_state'.",
+    "green": "After adding both cases and fixtures, run `python3 tools/campaign/ofeb100/validate_assignment.py q15` and assert REFERENCE PASS, the precedence probe mutant is CAUGHT (mismatch on both new cases), and candidate results on both fixtures equal {'action':'block','reason':'sequence_gap','amend_qty':0,'stop_ticks':None,'target_ticks':None,'realized_gross_cents':None,'realized_net_cents':None,'unrealized_gross_cents':None,'unrealized_net_cents':None,'gross_pnl_cents':None,'net_pnl_cents':None,'remaining_risk_cents':None}."
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed/type-invalid input schema (spec explicitly says inputs obey types and no malformed-input interface is required); additional duplicate same kind/seq receipt-time permutations (business-equivalent/idempotent); extra session/DST geometries; performance/fuzz expansion. Not required for frozen-requirement coverage."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

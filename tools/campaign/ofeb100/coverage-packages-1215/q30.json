@@ -1,0 +1,290 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q30",
+ "card": "t_e3d53d18",
+ "group": "D3",
+ "priority": "P1",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "78430875bda4948628e9685b4cb2f77f8809668f9189f099fe7f5f3ad47f7817",
+  "reference.py": "1ea8f5b7b207e754d0ba18275d242b48e68bd28d618ac5571567728f39ce64e1",
+  "grader.py": "a5b1747f04443e7aa5f7bd2f575aeabd45e0035a9ad744b2b517b86a8603589b",
+  "cases.json": "8af2776b58a7d8622fa895948808b3afe7cf8e7b4f37db638abcb894083eae7e"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 30,
+  "mutants_count": 15,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 6
+ },
+ "baseline_review_summary": "The two text audit findings are now present in spec.md (line 50 no-register-row disclosure, line 57 [OWNER] synthetic-fixture boundary), but task.json prompt omits Provenance and Boundaries entirely. Five behavioural rules remain unfalsifiable: market selection by event time before receipt time, permit_qty zero boundary, recv filtering for halt records, cancel_ack for an ID outside the working set, and a single fill matching across multiple FIFO lots. Each violating implementation passes all 30 current cases at 0/30 mismatches.",
+ "requirement_matrix": [
+  {
+   "id": "Q30-R1",
+   "requirement": "Input schema/types valid; no malformed interface.",
+   "existing_tests": [],
+   "status": "not_applicable_valid_inputs_only",
+   "gap_items": []
+  },
+  {
+   "id": "Q30-R2",
+   "requirement": "Include every kind only with recv_time_ns <= decision; execution/control records no event-age cutoff; one copy per seq in ascending sequence order; duplicates business fields equal.",
+   "existing_tests": [
+    "late_cancel_ack_is_excluded",
+    "duplicate_fill_visible_copy_applied",
+    "old_authoritative_release_recovers",
+    "halt_at_age_9",
+    "halt_at_age_10",
+    "halt_at_age_11",
+    "release_before_halt_stays_halted"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q30-03"
+   ]
+  },
+  {
+   "id": "Q30-R3",
+   "requirement": "Usable market observation age 0..max inclusive, received by decision; select greatest event_time, then greatest receipt, then later list item.",
+   "existing_tests": [
+    "market_one_inside_boundary",
+    "market_one_past_boundary_keeps_protection",
+    "future_event_market_is_unusable",
+    "age_zero_market_is_usable",
+    "market_selection_prefers_greatest_recv",
+    "market_selection_tie_prefers_later_item"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q30-01"
+   ]
+  },
+  {
+   "id": "Q30-R4",
+   "requirement": "Journal starts flat/released; halt persists until release in sequence order; neither fresh market nor healthy components clear halt.",
+   "existing_tests": [
+    "halt_precedes_outage_and_market_unknown",
+    "old_halt_beats_fresh_market_and_late_release",
+    "halt_at_age_9",
+    "halt_at_age_10",
+    "halt_at_age_11",
+    "old_authoritative_release_recovers",
+    "release_before_halt_stays_halted"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q30-R5",
+   "requirement": "Working set from preexisting IDs; cancel_ack removes indicated ID only if member (nonmember no-op); fill leaves 0 removes, partial retains; late fill accounted; fill on unlisted ID updates inventory.",
+   "existing_tests": [
+    "outage_fill_after_cancel_ack_is_accounted",
+    "visible_zero_leaves_fill_clears_entry",
+    "duplicate_fill_visible_copy_applied",
+    "short_outage_exact_protection",
+    "short_outage_uncovered_contract",
+    "long_to_short_flip_opens_remainder_lot"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q30-04"
+   ]
+  },
+  {
+   "id": "Q30-R6",
+   "requirement": "Status precedence halted > gate_unavailable > market_unknown > ready; route_entry_qty full request only ready and request_qty <= permit_qty, otherwise zero (including permit zero boundary).",
+   "existing_tests": [
+    "gate_outage_precedes_unknown_market",
+    "halt_precedes_outage_and_market_unknown",
+    "healthy_gate_exact_permit",
+    "healthy_gate_one_inside_limit",
+    "healthy_gate_one_outside_limit",
+    "gate_outage_with_cached_permit_and_protection",
+    "halt_at_age_9"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q30-02"
+   ]
+  },
+  {
+   "id": "Q30-R7",
+   "requirement": "working_entry_ids ascending; cancel_entry_ids same list when degraded else empty; preserve_stop unchanged; no stop cancellation.",
+   "existing_tests": [
+    "healthy_gate_exact_permit",
+    "gate_outage_with_cached_permit_and_protection",
+    "halt_precedes_outage_and_market_unknown",
+    "nonflat_without_stop_reports_uncovered",
+    "flat_with_stop_reports_zero_coverage"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q30-R8",
+   "requirement": "covered_qty min(abs(pos),stop leaves), uncovered, flat zero loss, nonflat null if uncovered/mark unknown else stressed loss formula with tick value and fee.",
+   "existing_tests": [
+    "short_outage_exact_protection",
+    "short_outage_uncovered_contract",
+    "stop_stress_clamped_at_zero_adverse_ticks",
+    "flat_with_stop_reports_zero_coverage",
+    "nonflat_without_stop_reports_uncovered",
+    "market_one_past_boundary_keeps_protection"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q30-R9",
+   "requirement": "Accounting every visible distinct fill; FIFO across opposite lots; average reduced rational; realized gross, unrealized gross/net, costs, flat zero/null mark semantics.",
+   "existing_tests": [
+    "long_to_short_flip_opens_remainder_lot",
+    "avg_entry_ticks_reduced_pair",
+    "clear_market_without_fills_is_flat",
+    "nonflat_without_stop_reports_uncovered",
+    "duplicate_fill_visible_copy_applied",
+    "outage_fill_after_cancel_ack_is_accounted"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q30-05"
+   ]
+  },
+  {
+   "id": "Q30-R10",
+   "requirement": "Candidate-facing task prompt complete contract including Provenance no-register-row disclosure and Boundaries synthetic-fixture [OWNER] statement.",
+   "existing_tests": [],
+   "status": "partial",
+   "gap_items": [
+    "Q30-06"
+   ]
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q30-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q30-R3"
+    ],
+    "category": "ordering",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Market observation selection must rank greatest usable event_time_ns before greatest recv_time_ns before later list item; no case has two usable markets with different event times where the older event has the later receipt.",
+    "file": "cases.json",
+    "line": "214-232 (market_selection_* cases)",
+    "observed": "Mutating reference.py key=(event,recv,index) to key=(recv,event,index) produced 0/30 mismatches; on a probe with markets (event=95,recv=99,price=120) and (event=97,recv=98,price=130) plus a long fill@100, reference returned unrealized 37500 and the mutant returned 25000.",
+    "root_cause": "Verified: market_selection_prefers_greatest_recv holds event_time_ns equal (99) for both candidates and market_selection_tie_prefers_later_item holds both event and receipt equal, so swapping the first two tuple keys never changes any expected mark.",
+    "fix": "Add a case with a long fill and two usable markets whose event times differ while the older event has the later receipt; specify expected mark from the newer event (unrealized 37500) and register a key-swap mutant.",
+    "red": "python3 inline probe over cases.json: reference key=(event,recv,index) vs mutant key=(recv,event,index) yields mutant '0 / 30 mismatches'.",
+    "green": "Add the two-market/one-fill case to cases.json; reference must match expected unrealized 37500 and the recv-first mutant must show 1/30 mismatches."
+   },
+   {
+    "id": "q30-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q30-R6"
+    ],
+    "category": "boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "route_entry_qty is the full request only when status is ready and request_qty <= permit_qty; permit_qty is nonnegative, so the zero boundary must route zero.",
+    "file": "cases.json",
+    "line": "3-42 (healthy_gate_* permit cases)",
+    "observed": "Mutating route condition to accept permit_qty==0 as unlimited produced 0/30 mismatches; probe request_qty=2, permit_qty=0, ready gate returned reference route 0 and mutant route 2. Existing permit values are only 1, 2 and 3.",
+    "root_cause": "Verified: no fixture sets permit_qty=0, so the lower bound of the nonnegative permit domain and any sentinel/unlimited-allowance bug is untested.",
+    "fix": "Add a ready case with request_qty=2 and permit_qty=0 expected route_entry_qty=0, and register a mutant treating permit 0 as unlimited.",
+    "red": "python3 inline probe: permit-zero mutant gives '0 / 30 mismatches'; probe with request_qty=2, permit_qty=0 gives reference route 0, mutant route 2.",
+    "green": "Add the permit_qty=0 case; reference must return route_entry_qty 0 and the zero-unlimited mutant must show 1/30 mismatches."
+   },
+   {
+    "id": "q30-03",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q30-R2"
+    ],
+    "category": "ordering_eligibility",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Every record kind, including halt, is included only when recv_time_ns <= decision_time_ns.",
+    "file": "cases.json",
+    "line": "284-291 (late_cancel_ack_is_excluded; no late halt case)",
+    "observed": "Mutating split_records to include halt records regardless of recv_time produced 0/30 mismatches; probe with halt seq1 recv_time=101 and market recv=99 returned reference status ready and mutant status halted. No scenario contains a halt with recv_time_ns > decision_time_ns.",
+    "root_cause": "Verified: late receipts are tested for market, fill, cancel_ack and release, but not for halt, so the generic receipt filter can be broken on the halt branch alone without detection.",
+    "fix": "Add a case with a halt received after decision_time_ns and an otherwise healthy market, expected status ready, and register a late-halt mutant.",
+    "red": "python3 inline probe: late-halt mutant gives '0 / 30 mismatches'; probe with halt recv=101 gives reference ready, mutant halted.",
+    "green": "Add the late-halt case; reference must return status ready and the late-halt mutant must show 1/30 mismatches."
+   },
+   {
+    "id": "q30-04",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q30-R5"
+    ],
+    "category": "state_transition",
+    "materiality": "material_frozen_requirement",
+    "criterion": "cancel_ack removes the indicated entry ID only if it is in the working set; an acknowledgement for a non-member must be a no-op.",
+    "file": "cases.json",
+    "line": "284-291 (late_cancel_ack_is_excluded; all cancel_ack ids are listed entries)",
+    "observed": "Mutating working.discard(id) to working.symmetric_difference_update({id}) produced 0/30 mismatches; on probe preexisting [5] plus cancel_ack id 999, reference returned working_entry_ids [5] while mutant returned [5,999]. A working.remove(id) variant would raise KeyError 999.",
+    "root_cause": "Verified: every cancel_ack fixture targets an ID present in preexisting_entry_ids or already removed, so the 'if it is in the working set' guard is never exercised.",
+    "fix": "Add a case with preexisting_entry_ids [5] and a visible cancel_ack for unknown id 999, expected working_entry_ids [5] and no exception, plus a mutant that mis-handles unknown acks.",
+    "red": "python3 inline probe: symmetric-difference mutant gives '0 / 30 mismatches'; probe with cancel_ack id 999 yields reference working [5], mutant [5,999].",
+    "green": "Add the unknown-cancel-ack case; reference must return working_entry_ids [5] and the mutant must show 1/30 mismatches."
+   },
+   {
+    "id": "q30-05",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q30-R9"
+    ],
+    "category": "accounting",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Accounting must match each fill against opposite inventory in FIFO order across all opposite lots, consuming multiple lots when the fill quantity exceeds the first lot.",
+    "file": "cases.json",
+    "line": "174-181 (long_to_short_flip_opens_remainder_lot and accounting cases)",
+    "observed": "Replacing the while loop in accounting() with a single if (matching at most one lot per fill) produced 0/30 mismatches. On probe fills buy1@100 seq1, buy1@110 seq2, sell2@105 seq3, reference returned position 0 realised 0 while the mutant returned position 0 realised 6250 (it matched only the first lot and opened a short remainder).",
+    "root_cause": "Verified: every current fill matches at most one opposite lot; the flip case closes a one-contract lot and opens the remainder, so it cannot distinguish while-matching from one-lot matching.",
+    "fix": "Add a case with two open lots on one side and a single opposing fill covering both, expected flat position, avg_entry_ticks null and realised 0 (or a nonzero sum chosen so both lot prices matter), plus an if-instead-of-while mutant.",
+    "red": "python3 inline probe: single-lot-match mutant gives '0 / 30 mismatches'; multi-lot probe gives reference accounting position 0/realised 0, mutant position 0/realised 6250.",
+    "green": "Add the multi-lot FIFO case; reference must match expected flat accounting (realised 0) and the single-lot mutant must show 1/30 mismatches."
+   },
+   {
+    "id": "q30-06",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q30-R10"
+    ],
+    "category": "prompt_contract",
+    "materiality": "material_frozen_requirement",
+    "criterion": "The candidate-facing prompt must carry the complete contract, including the Provenance no-register-row disclosure and the Boundaries synthetic-fixture [OWNER] statement that closed the two audit findings.",
+    "file": "task.json",
+    "line": "4 (prompt field)",
+    "observed": "difflib comparison shows task.json prompt is 6490 chars vs spec.md 8537 chars and ends at the accounting paragraph; the entire Provenance and Boundaries sections are absent from the prompt while present in spec.md lines 45-58.",
+    "root_cause": "Verified hypothesis: spec.md was corrected after task.json prompt was generated, and validate_assignment.py does not check that task.json prompt matches spec.md.",
+    "fix": "Regenerate task.json prompt from the full current spec.md so it includes Provenance (including line 50) and Boundaries (including line 57), then re-run the validator.",
+    "red": "python3 difflib over spec.md vs task.json['prompt'] prints deletion of all lines from '## Provenance' through the final '[HYPOTHESIS]' line.",
+    "green": "Assert task.json['prompt'] == spec.md content (or at minimum contains 'Q30 has no register row' and 'The exercise makes no measured empirical claim') and run python3 tools/campaign/ofeb100/validate_assignment.py q30 -> VALIDATED PASS."
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Malformed input types/JSON schema (inputs declared valid built-in JSON); extra random outage/fill sequences; performance. Optional only."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md",
+   "task.json (prompt only, Q30-06)"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

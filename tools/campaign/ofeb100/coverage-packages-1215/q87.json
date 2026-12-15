@@ -1,0 +1,227 @@
+{
+ "schema": "ofeb-coverage-package/1",
+ "generated_at": "2026-12-15T09:34:41-0500",
+ "task": "q87",
+ "card": "t_58a040ed",
+ "group": "D3",
+ "priority": "P2",
+ "owner_scope_comment": "7667150812",
+ "source_commit": "ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf",
+ "source_hashes": {
+  "spec.md": "d3fdcaf85b5d6c27fdaebc199fd3de8e34874ccc61224c5b7ba67abd36ceb5aa",
+  "reference.py": "03d10bcfd5f2e1ea079c84a078dabfc1ef33fb2b40cf86eaa34e724d99b430db",
+  "grader.py": "186ed1d698ea8e87c8baf2edb8d529b0ab7648ac02b6bd91b22eb5dc337fd562",
+  "cases.json": "ce56fd0166c7ac6dab09ec5a211de6ba3547fe2a3d51a0b16bf0ffe2a35677f9"
+ },
+ "mechanical_baseline": {
+  "validator_receipt_state": "Validator: tools/campaign/ofeb100/validate_assignment.py",
+  "cases_count": 63,
+  "mutants_count": 21,
+  "current_first_line_disposition": "RETURN_WITH_CORRECTION",
+  "current_first_line_artifact_match": true,
+  "current_first_line_findings_count": 2
+ },
+ "baseline_review_summary": "The cited baseline-permutation gap is closed (case 50 permutes all six matched baseline rows; m18 is caught, 126/126 assertions with reference). However two spec rules remain unfalsifiable: the event_id >= 0 lower bound and the min_sessions >= 1 lower bound. Reference mutants that drop event_id<0 or relax min_sessions to <0 pass all 63 cases (126 assertions), so invalid-input enforcement is incomplete.",
+ "requirement_matrix": [
+  {
+   "id": "Q87-R1",
+   "requirement": "Comprehensive invalid-input rule: packet/required keys, floors integer>=1 (boolean not integer), events nonempty list/schema/id>=0 unique/session>0/direction \u00b11/bucket>=0/net integer, booleans rejected, baselines list/schema/key unique; every early return zeros.",
+   "existing_tests": [
+    "invalid_packet_not_dict",
+    "invalid_required_key_missing",
+    "invalid_events_not_list",
+    "invalid_events_empty",
+    "invalid_event_row_not_five_elements",
+    "invalid_event_id_not_integer",
+    "invalid_event_id_boolean",
+    "invalid_event_id_duplicate",
+    "invalid_event_session_zero",
+    "invalid_event_session_negative",
+    "invalid_event_direction_two",
+    "invalid_event_direction_zero",
+    "invalid_event_bucket_negative",
+    "invalid_event_bucket_string",
+    "invalid_event_net_string",
+    "invalid_event_net_fraction",
+    "invalid_boundary_event_net_boolean",
+    "invalid_min_events_zero",
+    "invalid_min_events_negative",
+    "invalid_min_events_boolean",
+    "invalid_min_sessions_string",
+    "invalid_min_sessions_boolean",
+    "invalid_baselines_not_list",
+    "invalid_baseline_row_not_four_elements",
+    "invalid_baseline_session_zero",
+    "invalid_baseline_direction_zero",
+    "invalid_baseline_bucket_negative",
+    "invalid_baseline_bucket_string",
+    "invalid_baseline_net_string",
+    "invalid_baseline_net_fraction",
+    "invalid_boundary_baseline_net_boolean",
+    "invalid_boundary_baseline_key_duplicate"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q87-01",
+    "Q87-02",
+    "Q87-03"
+   ]
+  },
+  {
+   "id": "Q87-R2",
+   "requirement": "Control completeness exact (session,direction,bucket) before thin; missing_baseline for all events lacking baseline including empty baseline list; unrelated baseline rows ignored.",
+   "existing_tests": [
+    "negative_missing_baseline",
+    "negative_missing_baseline_wrong_bucket",
+    "negative_missing_baseline_wrong_direction",
+    "interaction_missing_beats_thin",
+    "positive_unrelated_baseline_keys_ignored"
+   ],
+   "status": "partial",
+   "gap_items": [
+    "Q87-04"
+   ]
+  },
+  {
+   "id": "Q87-R3",
+   "requirement": "Sample floors min_events/min_sessions, equality admissible, both floors tested.",
+   "existing_tests": [
+    "boundary_exact_floors_persists",
+    "positive_above_floors_31_events_7_sessions",
+    "negative_thin_events_29",
+    "negative_thin_sessions_5",
+    "negative_thin_both_below"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q87-R4",
+   "requirement": "Aggregation raw_sum/control_sum, reduced rational means (zero 0/1), event/session counts exact.",
+   "existing_tests": [
+    "positive_vanishes_positive_raw",
+    "positive_persists_under_control",
+    "positive_reversed_under_control",
+    "positive_raw_zero_controlled_positive",
+    "positive_raw_negative_controlled_positive",
+    "positive_boundary_multi_bucket_exact",
+    "boundary_control_plus_one",
+    "boundary_control_minus_one"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q87-R5",
+   "requirement": "Verdict by control_sum alone: >0 persists, ==0 vanishes, <0 reversed.",
+   "existing_tests": [
+    "positive_vanishes_positive_raw",
+    "positive_persists_under_control",
+    "positive_reversed_under_control",
+    "positive_raw_zero_controlled_positive"
+   ],
+   "status": "covered"
+  },
+  {
+   "id": "Q87-R6",
+   "requirement": "Order independence of events/baselines and deterministic fresh-call replay.",
+   "existing_tests": [
+    "positive_shuffled_order_independent",
+    "positive_baseline_rows_permuted_order_independent"
+   ],
+   "status": "covered"
+  }
+ ],
+ "consolidated_correction_package": {
+  "objective": "One consolidated coverage-only correction pass per assignment; no incremental rediscovery",
+  "material_findings": [
+   {
+    "id": "q87-01",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q87-R1"
+    ],
+    "category": "type_boundary_identity",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 requires status \"invalid\" when event_id is an integer but negative (event_id >= 0), yet no case supplies a negative integer event_id.",
+    "file": "cases.json",
+    "line": "rule 1 bullet 'event_id is not an integer >= 0'; fixtures scan",
+    "observed": "Scanning all 63 fixtures shows event_id only takes valid non-negative ids plus 'e0' (case 24) and boolean (case 52); no event_id < 0 exists. A mutant with event_id < 0 check removed returned verdict pass, 126/126 assertions, failed=[].",
+    "root_cause": "Verified: the invalid_inputs coverage tests event_id type (string, boolean) but never the negative-integer branch of the >= 0 range check; the valid boundary 0 appears in normal cases so a <=0 mutant would fail, but a removed <0 check accepts -1 silently.",
+    "fix": "Add one boundary fixture/case (e.g. invalid_event_id_negative) with a 5-element event whose event_id is -1 (all other fields valid, floors satisfied) expecting the all-zero invalid dict. Optionally add a mutant dropping the event_id < 0 check.",
+    "red": "python3 - <<'EOF' ... ref.replace('if not _is_int(event_id) or event_id < 0:', 'if not _is_int(event_id):') ... grade(task, wd, None, 'decide') -> event_id_neg pass 126 []",
+    "green": "After adding the fixture, the same mutant must return reject/mismatch with case invalid_event_id_negative listed in failed, and validate_assignment.py q87 must still exit 0."
+   },
+   {
+    "id": "q87-02",
+    "source": "first_line_review_1215",
+    "requirement_ids": [
+     "Q87-R1"
+    ],
+    "category": "type_boundary",
+    "materiality": "material_frozen_requirement",
+    "criterion": "Rule 1 requires status \"invalid\" when min_sessions is not an integer >= 1, but the lower boundary 0 and negative values are never exercised for min_sessions.",
+    "file": "cases.json",
+    "line": "rule 1 bullet 'min_events or min_sessions is not an integer >= 1'",
+    "observed": "Fixture scan: min_events values include 0 (case 35) and -5 (case 36); min_sessions values include only >=1, '6' (case 37), and True (case 38) \u2014 never 0 or negative. A mutant relaxing the min_sessions check to 'min_sessions < 0' returned verdict pass, 126/126 assertions, failed=[].",
+    "root_cause": "Verified: the >= 1 lower-bound check is exercised on the min_events branch (0 and negative) but not on the min_sessions branch, the per-branch boundary asymmetry.",
+    "fix": "Add boundary/negative fixtures for min_sessions=0 and min_sessions=-1 (valid events/baselines/floors otherwise) expecting the all-zero invalid dict, mirroring invalid_min_events_zero/negative.",
+    "red": "python3 - <<'EOF' ... ref.replace('if not _is_int(min_sessions) or min_sessions < 1:', 'if not _is_int(min_sessions) or min_sessions < 0:') ... grade(task, wd, None, 'decide') -> min_sessions_zero pass 126 []",
+    "green": "After adding both fixtures, the same mutant must return reject/mismatch citing invalid_min_sessions_zero and invalid_min_sessions_negative, and validate_assignment.py q87 must still exit 0."
+   },
+   {
+    "id": "Q87-03",
+    "source": "assessment_added",
+    "requirement_ids": [
+     "Q87-R1"
+    ],
+    "category": "type_check",
+    "materiality": "material_frozen_requirement",
+    "criterion": "min_events and min_sessions must reject every non-integer value, including strings and floats (booleans already tested). Current cases test min_sessions string/boolean and min_events boolean, but no float floor for either and no string min_events; a candidate accepting float floors >=1 while rejecting bool/string passes all current assertions.",
+    "file": "reference.py lines 32-37; cases.json",
+    "line": "floor type variants",
+    "observed": "Fixture scan: min_sessions nonpositive cases = 0; no floor float fixture; only invalid_min_sessions_string, invalid_min_sessions_boolean and invalid_min_events_boolean test non-int floors. Reference probes: min_events=\"1\" -> invalid; min_sessions=1.0 -> invalid. Scratch mutant allowing int-or-float floors >=1 passes 126/126 current assertions and accepts min_sessions=1.0.",
+    "root_cause": "The floor type coverage is partial across the two fields and across non-int JSON representations.",
+    "fix": "Add fixtures/cases invalid_min_events_string, invalid_min_events_float and invalid_min_sessions_float with otherwise valid event/baseline packet, expected status invalid with all integer fields 0; add mutant accepting float floors.",
+    "red": "Scratch mutant q87_float_floor_mutant passes 126/126 current assertions; on min_sessions=1.0 it returns reconciled instead of invalid.",
+    "green": "After adding cases, validate_assignment.py q87 VALIDATED PASS; mutant CAUGHT on float floor cases; reference outputs invalid zero dicts.",
+    "evidence_ref": "assessment_facts.q87; added-mutant-results.q87_float_floor_mutant"
+   },
+   {
+    "id": "Q87-04",
+    "source": "assessment_added",
+    "requirement_ids": [
+     "Q87-R1",
+     "Q87-R2"
+    ],
+    "category": "boundary_precedence",
+    "materiality": "material_frozen_requirement",
+    "criterion": "baselines may be an empty list. With non-empty valid events and baselines=[], every event lacks its baseline so rule 2 must return missing_baseline (before thin) with all integer fields 0. No fixture has baselines=[]; a candidate returning thin/invalid for empty baselines passes the current suite.",
+    "file": "reference.py lines 39-82; cases.json",
+    "line": "empty baselines list",
+    "observed": "Fixture scan: 0/63 cases have baselines=[]; negative_missing_baseline uses non-empty baselines with missing keys. Reference probe events=[[0,1,1,0,10]], baselines=[], min_events=1, min_sessions=1 -> missing_baseline with all integer fields 0. Scratch mutant returning thin for empty baselines passes 126/126 current assertions.",
+    "root_cause": "Missing-baseline fixtures always provide a non-empty baseline list, leaving the empty-list boundary unexercised.",
+    "fix": "Add fixture/case empty_baselines_returns_missing_baseline with one valid event, baselines=[], min_events=1, min_sessions=1, expected missing_baseline all-zero integer fields; add mutant returning thin on empty baselines.",
+    "red": "Scratch mutant q87_empty_baselines_mutant passes 126/126 current assertions; on proposed fixture reference returns missing_baseline while mutant returns thin.",
+    "green": "After adding case, validate_assignment.py q87 VALIDATED PASS; mutant CAUGHT; expected missing_baseline zero dict matches.",
+    "evidence_ref": "assessment_facts.q87; added-mutant-results.q87_empty_baselines_mutant"
+   }
+  ],
+  "clarifications": [],
+  "optional_expansions": [
+   "Additional malformed container combinations beyond the enumerated invalid list; fuzz across buckets/sessions; performance. Optional only. Q87-03/04 cover floor type and empty baselines."
+  ],
+  "allowed_paths": [
+   "cases.json",
+   "fixtures/",
+   "PROBES.json",
+   "mutants/",
+   "CITATIONS.json",
+   "RECEIPT.md"
+  ],
+  "frozen_paths": [
+   "reference.py",
+   "grader.py",
+   "spec.md"
+  ],
+  "execution_bounds": "Single owner-authorized coverage-only execution; preserve all existing cases, run counts, HOLD dispositions, consumed exceptions and independent acceptance; no counter reset; do not run without explicit authorization."
+ }
+}

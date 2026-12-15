@@ -678,3 +678,26 @@ and actionable RED/GREEN criteria recorded before execution in `EXECUTION-PLAN-1
   closeout; production/guards untouched; 5-minute wake and 15-minute scope enforcement remain
   active. Next action: no eligible autonomous work; owner decision needed for any further
   coverage execution on the concrete blockers documented per card, otherwise reuse references.
+
+## Requirement-driven coverage assessment checkpoint — 2026-12-15 09:35 ET
+
+- Scope re-read 09:34:32 ET: comment 7667150812, 26010 chars, sha256
+  5d48c1aa23d3c699ed4b22f2aab44f87fec43153795cd8c713ae91b6906305ef, updated 08:31:15Z,
+  scope_revision comment-7667150812. Board counts: blocked 2, done 41, ready 39, review 35,
+  triage 1; accepted frozen assets 26 unchanged, 0 new accepted assignments; active task
+  IDs: none (deterministic assessment only).
+- Requirement-driven coverage assessment completed for the 11 corrected assignments using
+  frozen specs, current graders/cases, verified review findings and deterministic CPU
+  probes. Mapped 78 requirement rows to existing tests; consolidated 53 material
+  frozen-requirement findings plus 1 spec/reference clarification (q28-09) into one
+  correction package per assignment; 5 additional material gaps proven with reference
+  probes and scratch candidate mutants (q44 empty collections, q46 invalid-vs-unknown-leg
+  precedence, q39 upper outer rule boundary, q87 floor type and empty-baselines precedence).
+- Deliverables: `COVERAGE-ASSESSMENT-1215.json`/`.md`, `coverage-packages-1215/qXX.json`
+  (11 packages) plus `ASSESSMENT-EVIDENCE-1215.json`, `COVERAGE-EXECUTION-REQUEST-1215.md`,
+  and separate `BASALT-WORKER-DISPATCH-RELIABILITY-1215.md`. No capped corrective run was
+  executed; no task tree, run counter, HOLD, protected HOLD, frozen asset or production
+  setting changed. Minimum bounded request is one single-use coverage-only execution per
+  assignment (P0 q15/q27/q44/q46 first), with q28 clarification required before its run and
+  q30 prompt disclosure allowed; Basalt excluded from corrective dispatch pending separate
+  clearance. Next action: owner decision on the request.

@@ -1,0 +1,177 @@
+{
+ "scope_readback": {
+  "at": "2026-12-15T09:34:32-0500",
+  "length": 26010,
+  "sha256": "5d48c1aa23d3c699ed4b22f2aab44f87fec43153795cd8c713ae91b6906305ef",
+  "updated_at": "2026-12-15T08:31:15Z"
+ },
+ "deterministic_facts": {
+  "q44": {
+   "cal_positive_direction_cases": 0,
+   "mixed_direction_within_class_cases": 1,
+   "empty_bursts_probe": {
+    "status": "thin",
+    "classes": []
+   },
+   "empty_baselines_probe": {
+    "status": "missing",
+    "classes": []
+   }
+  },
+  "q46": {
+   "window_lt1_values": [
+    0
+   ],
+   "budget_lt0_values": [
+    -1
+   ],
+   "unknown_leg_with_invalid_band_or_budget_cases": 0,
+   "unknown_leg_with_window0_cases": 1,
+   "band_invalid_unknown_probe": {
+    "status": "invalid",
+    "regime": "low",
+    "entries": 0,
+    "max_range_cents": 0,
+    "transitions": []
+   },
+   "budget_invalid_unknown_probe": {
+    "status": "invalid",
+    "regime": "low",
+    "entries": 0,
+    "max_range_cents": 0,
+    "transitions": []
+   }
+  },
+  "q39": {
+   "upper_plus1_probe": {
+    "status": "NO_DIVERGENCE",
+    "divergence_kind": "NO_DIVERGENCE",
+    "witness_input_ticks": -1,
+    "expected_action": "NONE",
+    "observed_action": "NONE",
+    "evidence": "NO_WITNESS_NO_FAULT"
+   },
+   "lower_minus1_probe": {
+    "status": "NO_DIVERGENCE",
+    "divergence_kind": "NO_DIVERGENCE",
+    "witness_input_ticks": -1,
+    "expected_action": "NONE",
+    "observed_action": "NONE",
+    "evidence": "NO_WITNESS_NO_FAULT"
+   },
+   "nonmonotonic_obs_probe": {
+    "status": "DIVERGENCE_FOUND",
+    "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+    "witness_input_ticks": 4,
+    "expected_action": "HOLD",
+    "observed_action": "ENTER_LONG",
+    "evidence": "OBSERVED_RUN_WITNESS"
+   }
+  },
+  "q87": {
+   "min_sessions_nonpositive_cases": 0,
+   "negative_event_id_cases": 0,
+   "empty_baselines_cases": 0,
+   "empty_baselines_probe": {
+    "status": "missing_baseline",
+    "event_count": 0,
+    "session_count": 0,
+    "raw_sum": 0,
+    "control_sum": 0,
+    "raw_mean_num": 0,
+    "raw_mean_den": 0,
+    "control_mean_num": 0,
+    "control_mean_den": 0
+   },
+   "min_events_string_probe": {
+    "status": "invalid",
+    "event_count": 0,
+    "session_count": 0,
+    "raw_sum": 0,
+    "control_sum": 0,
+    "raw_mean_num": 0,
+    "raw_mean_den": 0,
+    "control_mean_num": 0,
+    "control_mean_den": 0
+   },
+   "min_sessions_float_probe": {
+    "status": "invalid",
+    "event_count": 0,
+    "session_count": 0,
+    "raw_sum": 0,
+    "control_sum": 0,
+    "raw_mean_num": 0,
+    "raw_mean_den": 0,
+    "control_mean_num": 0,
+    "control_mean_den": 0
+   }
+  },
+  "q15": {},
+  "q91": {
+   "len7_cases": 0,
+   "calendar_price_bool_cases": 0
+  },
+  "q49": {},
+  "q48": {},
+  "q28": {},
+  "q30": {}
+ },
+ "added_mutant_runs": {
+  "q44_empty_bursts_mutant": {
+   "schema": "ofeb-grade/1",
+   "task": "q44",
+   "planned": 58,
+   "assertions": 58,
+   "failed": [],
+   "verdict": "pass",
+   "failure": null
+  },
+  "q44_empty_baselines_mutant": {
+   "schema": "ofeb-grade/1",
+   "task": "q44",
+   "planned": 58,
+   "assertions": 58,
+   "failed": [],
+   "verdict": "pass",
+   "failure": null
+  },
+  "q46_invalid_precedence_mutant": {
+   "schema": "ofeb-grade/1",
+   "task": "q46",
+   "planned": 48,
+   "assertions": 48,
+   "failed": [],
+   "verdict": "pass",
+   "failure": null
+  },
+  "q39_last_rule_upper_widen_mutant": {
+   "schema": "ofeb-grade/1",
+   "task": "q39",
+   "planned": 24,
+   "assertions": 24,
+   "failed": [],
+   "verdict": "pass",
+   "failure": null
+  },
+  "q87_empty_baselines_mutant": {
+   "schema": "ofeb-grade/1",
+   "task": "q87",
+   "planned": 126,
+   "assertions": 126,
+   "failed": [],
+   "verdict": "pass",
+   "failure": null
+  },
+  "q87_float_floor_mutant": {
+   "schema": "ofeb-grade/1",
+   "task": "q87",
+   "planned": 126,
+   "assertions": 126,
+   "failed": [],
+   "verdict": "pass",
+   "failure": null
+  }
+ },
+ "method": "Deterministic CPU scans of current fixtures, direct reference probes on proposed minimal inputs, and scratch candidate mutants graded through tools/campaign/ofeb100/protocol.py against current 11 suites; no task directory modified.",
+ "baseline": "Current first-line review packages and mechanical receipts preserved; 11/11 current task trees VALIDATED PASS at source commit ae1cee9db39dbcd59ebd7ab39d7bb0395443c6cf per committed RECEIPT.md/execution report."
+}
