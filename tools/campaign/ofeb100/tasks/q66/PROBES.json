@@ -47,5 +47,26 @@
   "signal": "case_mismatch",
   "before": "0/39",
   "after": "1/50"
+ },
+ {
+  "defect": "Rule 3: a non-reducing order that opens a short from a flat position must be sent when proposed gross exposure <= max_gross_cents; no case puts a negative qty on the gross<=limit branch.",
+  "mutant": "m24_short_open_refused",
+  "signal": "case_mismatch",
+  "before": "0/50",
+  "after": "1/51"
+ },
+ {
+  "defect": "Rule 1: any order that repeats a seq anywhere in the orders list makes the packet invalid; duplicate seq is tested only for adjacent orders.",
+  "mutant": "m25_adjacent_dup_seq_only",
+  "signal": "case_mismatch",
+  "before": "0/51",
+  "after": "1/52"
+ },
+ {
+  "defect": "Rule 3: a risk-reducing order is admissible even when resulting gross exposure is above the cap, including when max_gross_cents is 0; the zero-cap boundary is tested only with a refused increasing order.",
+  "mutant": "m26_zero_cap_reduce_refused",
+  "signal": "case_mismatch",
+  "before": "0/52",
+  "after": "1/53"
  }
 ]

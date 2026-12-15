@@ -1195,6 +1195,78 @@
         "gross_cents": 0,
         "limit_cents": 0
       }
+    },
+    {
+      "name": "boundary_short_open_within_limit",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_short_open_within_limit.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": -1,
+          "calendar_spread": 0
+        },
+        "gross_cents": 20000,
+        "limit_cents": 100000
+      }
+    },
+    {
+      "name": "negative_invalid_duplicate_seq_nonadjacent",
+      "kind": "negative",
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/negative_invalid_duplicate_seq_nonadjacent.json",
+      "expected": {
+        "status": "invalid",
+        "sent": [],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": 0
+        },
+        "gross_cents": 0,
+        "limit_cents": 0
+      }
+    },
+    {
+      "name": "boundary_zero_limit_reduce_above_cap",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_zero_limit_reduce_above_cap.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "outright",
+            -1
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 1,
+          "calendar_spread": 0
+        },
+        "gross_cents": 5000,
+        "limit_cents": 0
+      }
     }
   ]
 }
