@@ -980,6 +980,212 @@
         "m3",
         "m15_zero_budget_floor"
       ]
+    },
+    {
+      "name": "negative_window_negative",
+      "kind": "negative",
+      "invariants": [
+        "warmup_floor"
+      ],
+      "fixture": "fixtures/negative_window_negative.json",
+      "expected": {
+        "status": "invalid",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m14_window_one_invalid",
+        "m15_zero_budget_floor",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9_budget_negative",
+        "m17_budget_eq_minus_one",
+        "m18_positive_threshold_guard",
+        "m19_leg_before_invalid"
+      ],
+      "fails": [
+        "m16_window_zero_guard"
+      ]
+    },
+    {
+      "name": "negative_budget_minus_two",
+      "kind": "negative",
+      "invariants": [
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/negative_budget_minus_two.json",
+      "expected": {
+        "status": "invalid",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m14_window_one_invalid",
+        "m15_zero_budget_floor",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m16_window_zero_guard",
+        "m18_positive_threshold_guard",
+        "m19_leg_before_invalid"
+      ],
+      "fails": [
+        "m9_budget_negative",
+        "m17_budget_eq_minus_one"
+      ]
+    },
+    {
+      "name": "boundary_nonpositive_thresholds",
+      "kind": "boundary",
+      "invariants": [
+        "hysteresis_band",
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/boundary_nonpositive_thresholds.json",
+      "expected": {
+        "status": "ok",
+        "regime": "high",
+        "entries": 1,
+        "max_range_cents": 0,
+        "transitions": [
+          [
+            2,
+            "low_to_high"
+          ]
+        ]
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m14_window_one_invalid",
+        "m15_zero_budget_floor",
+        "m2",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9_budget_negative",
+        "m16_window_zero_guard",
+        "m17_budget_eq_minus_one",
+        "m19_leg_before_invalid"
+      ],
+      "fails": [
+        "m1",
+        "m3",
+        "m18_positive_threshold_guard"
+      ]
+    },
+    {
+      "name": "interaction_band_invalid_before_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "hysteresis_band"
+      ],
+      "fixture": "fixtures/interaction_band_invalid_before_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m14_window_one_invalid",
+        "m15_zero_budget_floor",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9_budget_negative",
+        "m16_window_zero_guard",
+        "m17_budget_eq_minus_one",
+        "m18_positive_threshold_guard"
+      ],
+      "fails": [
+        "m19_leg_before_invalid"
+      ]
+    },
+    {
+      "name": "interaction_budget_invalid_before_unknown_leg",
+      "kind": "interaction",
+      "invariants": [
+        "budget_accounting"
+      ],
+      "fixture": "fixtures/interaction_budget_invalid_before_unknown_leg.json",
+      "expected": {
+        "status": "invalid",
+        "regime": "low",
+        "entries": 0,
+        "max_range_cents": 0,
+        "transitions": []
+      },
+      "passes": [
+        "reference",
+        "alt_correct",
+        "m1",
+        "m10_inverted_band",
+        "m11_unknown_leg_after_warmup",
+        "m12_warmup_before_invalid",
+        "m13_short_tape_warmup",
+        "m14_window_one_invalid",
+        "m15_zero_budget_floor",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m16_window_zero_guard",
+        "m17_budget_eq_minus_one",
+        "m18_positive_threshold_guard"
+      ],
+      "fails": [
+        "m9_budget_negative",
+        "m19_leg_before_invalid"
+      ]
     }
   ]
 }

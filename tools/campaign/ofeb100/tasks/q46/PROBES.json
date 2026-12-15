@@ -47,5 +47,33 @@
     "signal": "case_mismatch",
     "before": "0/22",
     "after": "1/24"
+  },
+  {
+    "defect": "Rule 1 requires status invalid for any window < 1, but the suite only exercises window == 0, so a guard written as window == 0 is not falsified.",
+    "mutant": "m16_window_zero_guard",
+    "signal": "case_mismatch",
+    "before": "0/24",
+    "after": "1/29"
+  },
+  {
+    "defect": "Rule 1 requires status invalid for any budget < 0, but the suite only exercises budget == -1, so a guard written as budget == -1 is not falsified.",
+    "mutant": "m17_budget_eq_minus_one",
+    "signal": "case_mismatch",
+    "before": "0/24",
+    "after": "1/29"
+  },
+  {
+    "defect": "Rule 1's invalid list is exhaustive (only window<1, enter_cents<=exit_cents, budget<0), so nonpositive thresholds such as enter_cents=0, exit_cents=-1250 must be accepted, but no case uses nonpositive thresholds.",
+    "mutant": "m18_positive_threshold_guard",
+    "signal": "case_mismatch",
+    "before": "0/24",
+    "after": "1/29"
+  },
+  {
+    "defect": "Invalid rule 1 conditions enter_cents <= exit_cents and budget < 0 must precede unknown_leg, not only window < 1. No fixture combines unknown leg with enter<=exit or budget<0, so a candidate checking the leg before those two invalid conditions passes the current suite and returns unknown_leg instead of invalid.",
+    "mutant": "m19_leg_before_invalid",
+    "signal": "case_mismatch",
+    "before": "0/24",
+    "after": "2/29"
   }
 ]
