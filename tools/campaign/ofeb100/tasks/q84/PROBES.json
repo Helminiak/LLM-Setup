@@ -103,5 +103,243 @@
   "signal": "case_mismatch",
   "before": "0/77",
   "after": "1/92"
+ },
+ {
+  "defect": "Rule 1/EXCHANGE requires every outright price_tick in snapshot lots, fills, request and mark to be strictly positive; the suite tests zero but never a negative outright price, so accepting negative outright prices is uncaught.",
+  "mutant": "m44_negative_outright_lot_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1/EXCHANGE requires every outright price_tick in snapshot lots, fills, request and mark to be strictly positive; the suite tests zero but never a negative outright price, so accepting negative outright prices is uncaught.",
+  "mutant": "m45_negative_outright_fill_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1/EXCHANGE requires every outright price_tick in snapshot lots, fills, request and mark to be strictly positive; the suite tests zero but never a negative outright price, so accepting negative outright prices is uncaught.",
+  "mutant": "m46_negative_outright_mark_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1/EXCHANGE requires every outright price_tick in snapshot lots, fills, request and mark to be strictly positive; the suite tests zero but never a negative outright price, so accepting negative outright prices is uncaught.",
+  "mutant": "m47_negative_outright_request_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires all price_tick/mark_tick values to be integers on both legs; every non-integer fixture is leg `outright`, so a per-leg type check that skips integer validation on `calendar_spread` is uncaught.",
+  "mutant": "m48_noninteger_spread_lot_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires all price_tick/mark_tick values to be integers on both legs; every non-integer fixture is leg `outright`, so a per-leg type check that skips integer validation on `calendar_spread` is uncaught.",
+  "mutant": "m49_noninteger_spread_fill_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires all price_tick/mark_tick values to be integers on both legs; every non-integer fixture is leg `outright`, so a per-leg type check that skips integer validation on `calendar_spread` is uncaught.",
+  "mutant": "m50_noninteger_spread_mark_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires all price_tick/mark_tick values to be integers on both legs; every non-integer fixture is leg `outright`, so a per-leg type check that skips integer validation on `calendar_spread` is uncaught.",
+  "mutant": "m51_noninteger_spread_request_price_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 rejects a fill whose seq is <= snapshot_seq when a snapshot is present; only seq == snapshot_seq is tested, so accepting seq < snapshot_seq (which the rule also forbids) is uncaught.",
+  "mutant": "m52_fill_seq_less_than_snapshot_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 4 requires sorted fill sequence numbers to equal exactly snapshot_seq+1 .. snapshot_seq+len(fills); the only gap fixtures contain a single fill, so a middle gap in a multi-fill list (e.g. [6,8] under snapshot_seq 5) is uncaught.",
+  "mutant": "m53_fill_sequence_middle_gap_accepted",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 8 requires fees_cents to count each reconciled fill once even when the request is refused (only the request fee is omitted); no refused-request fixture combines a non-zero fee_per_contract_cents with any applied fills, so dropping reconciled fill fees on refusal is uncaught.",
+  "mutant": "m56_refused_fill_fees_dropped",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 7 requires a reduce_only request to be refused with reduce_only_exceeds_position when qty > abs(position_before); exceeds is tested only for a long position with a sell, so skipping the exceed check on the short-cover (buy against a negative position) branch is uncaught.",
+  "mutant": "m57_reduce_exceed_short_branch_skipped",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires a non-list `fills` or non-list `unresolved_reports` to return invalid; the fixture named invalid_fill_not_list_null actually supplies fills=[[null]] (a list containing a null row), so treating fills:null or unresolved_reports:null as empty lists is uncaught.",
+  "mutant": "m54_null_fills_normalized_empty",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires a non-list `fills` or non-list `unresolved_reports` to return invalid; the fixture named invalid_fill_not_list_null actually supplies fills=[[null]] (a list containing a null row), so treating fills:null or unresolved_reports:null as empty lists is uncaught.",
+  "mutant": "m55_null_unresolved_normalized_empty",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires fill observed_at to satisfy 0 <= observed_at <= as_of; equality observed_at == as_of is admissible, but no fixture places a fill observed_at at as_of (only 1001 and values below 1000), so rejecting equality is uncaught.",
+  "mutant": "m58_fill_observed_at_equality_rejected",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "2/106"
+ },
+ {
+  "defect": "Rule 1 admits zero-valued boundaries as_of >= 0 and unresolved_reports items >= 0, but no fixture uses as_of==0 or an unresolved item equal to 0, so rejecting either inclusive zero boundary is uncaught.",
+  "mutant": "m59_as_of_zero_rejected",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 admits zero-valued boundaries as_of >= 0 and unresolved_reports items >= 0, but no fixture uses as_of==0 or an unresolved item equal to 0, so rejecting either inclusive zero boundary is uncaught.",
+  "mutant": "m60_unresolved_zero_rejected",
+  "signal": "case_mismatch",
+  "before": "0/92",
+  "after": "1/106"
+ },
+ {
+  "defect": "Rule 1 requires qty to be an integer > 0 for snapshot lots, fills and requests, but the suite tests only qty == 0 and never a negative qty.",
+  "mutant": "m61_negative_lot_qty_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires qty to be an integer > 0 for snapshot lots, fills and requests, but the suite tests only qty == 0 and never a negative qty.",
+  "mutant": "m62_negative_fill_qty_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires qty to be an integer > 0 for snapshot lots, fills and requests, but the suite tests only qty == 0 and never a negative qty.",
+  "mutant": "m63_negative_request_qty_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires fill seq to be an integer > 0, but the suite tests seq == 0 and snapshot_seq < 0, never a negative fill seq.",
+  "mutant": "m64_negative_fill_seq_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m65_noninteger_authoritative_flag_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m66_noninteger_request_reduce_only_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m67_noninteger_fill_observed_at_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m68_noninteger_mark_observed_at_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m69_noninteger_max_mark_age_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m70_noninteger_max_position_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires integer types for authoritative_flag, request reduce_only, observed_at, max_mark_age, max_position and fill seq, but fixtures only supply non-integers for a subset of fields (as_of, fee, prices, qty, snapshot_seq, event_seq, unresolved item).",
+  "mutant": "m71_noninteger_fill_seq_accepted",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires emergency, mark and request to be lists of the specified length, but the suite tests fills=null and unresolved_reports=null and never null for emergency, mark or request.",
+  "mutant": "m72_null_emergency_normalized_empty",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires emergency, mark and request to be lists of the specified length, but the suite tests fills=null and unresolved_reports=null and never null for emergency, mark or request.",
+  "mutant": "m73_null_mark_normalized_default",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires emergency, mark and request to be lists of the specified length, but the suite tests fills=null and unresolved_reports=null and never null for emergency, mark or request.",
+  "mutant": "m74_null_request_normalized_default",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 1 requires snapshot lots to be a list of three-element lots, but invalid_snapshot_wrong_shape uses length 2 and no fixture supplies a non-list lots value such as {}.",
+  "mutant": "m75_nonlist_snapshot_lots_normalized_empty",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "1/126"
+ },
+ {
+  "defect": "Rule 4 state_unknown triggers (incomplete_snapshot, unresolved_report, sequence_gap) take precedence over rule 5 mark_stale, but only missing_snapshot and inhibited co-occur with a stale mark in the suite.",
+  "mutant": "m76_mark_stale_before_state_checks",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "3/126"
+ },
+ {
+  "defect": "Rule 6 requires any buy closing short lots to open a long lot with the remainder, but no valid fixture has a buy fill or request crossing a short position into a long remainder (only sell crossing long to short is tested).",
+  "mutant": "m77_buy_crossing_remainder_dropped",
+  "signal": "case_mismatch",
+  "before": "0/106",
+  "after": "2/126"
  }
 ]
