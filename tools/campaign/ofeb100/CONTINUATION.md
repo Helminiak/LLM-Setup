@@ -724,3 +724,28 @@ and actionable RED/GREEN criteria recorded before execution in `EXECUTION-PLAN-1
   `COVERAGE-EXECUTION-RESULTS-1215.md`; remaining first-line JSONs under
   `/home/joe/.local/state/ofeb100/firstline/`. Next action: no further autonomous run
   authorized; owner decision needed on the 51 remaining findings and Q28-09.
+
+## Acceptance-convergence dispute checkpoint — 2026-12-15 15:49 ET
+
+- Scope comment 7667150812 updated with owner STOP directive and dispute-packet controls:
+  30662 chars, sha256 58b892c61bbd30e6e35c4e93220bba514ae99e752da32592a8178425a55ec02d,
+  updated 2026-12-15T20:49:06Z. No further corrective execution or blanket batch authorized.
+- Prepared compact technical dispute packet for Q15/Q27/Q46 at their exact current revisions:
+  `DISPUTE-PACKET-Q15-Q27-Q46-1215.md` plus `dispute-packet-1215-EVIDENCE.json` (full
+  hashes, historical lifecycle and latest review JSON hashes, 17 findings, independent mutant
+  reproduction: 8/8 q15 at 204/204, 6/6 q27 at 50/50, 3/3 q46 at 58/58).
+  Classification: 17/17 necessary missing tests of frozen requirements (B); 0 A/C/D, with
+  Q27-1 and Q27-4 wording-clarity notes where adjudicator may prefer A spec clarification.
+  On this sample Flash 1214 is applying explicit frozen requirements, not optional mutation
+  expansion; acceptance remains 0 new (first-line returned on all three).
+- Adjudication not dispatched: quota refresh at 20:48:29Z reports Anthropic no-credentials
+  and OpenAI Codex reauth-required; local CLI logins exist but verified remaining capacity is
+  unavailable. OFEB parked per owner directive in `OFEB-PARK-1215.md`; no local worker/GPU
+  resource held; Q28-09 remains unresolved/parked.
+- Separate records: `AUTHORIZATION-BOUNDARY-Q48-1215.md` (q48 `alt_correct.py` one-line
+  change outside allowed_paths, preserved pending disposition) and
+  `Q39-ORACLE-VERIFICATION-1215.md` (independent from-spec oracle matches 15/15 EXPECTED
+  entries; commit 4a68bf4 changed only EXPECTED table, reference/spec untouched).
+- Preserved: 26 frozen accepted assets, Q14/Q20 and all HOLDs, run counts, consumed
+  authorizations, task revisions/evidence; board counts unchanged; runs.json empty;
+  15-minute scope reread and five-minute wake remain active.

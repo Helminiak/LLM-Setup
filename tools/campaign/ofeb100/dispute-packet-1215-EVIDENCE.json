@@ -1,0 +1,611 @@
+{
+ "schema": "ofeb-dispute-evidence/1",
+ "generated_at": "2026-12-15T15:49:26-05:00",
+ "scope_readback": {
+  "comment": 7667150812,
+  "len": 30662,
+  "sha256": "58b892c61bbd30e6e35c4e93220bba514ae99e752da32592a8178425a55ec02d",
+  "updated_at": "2026-12-15T20:49:06Z"
+ },
+ "current_branch_head": "8ee81b245c06c2de839b6a8f7c49133d4833cac1",
+ "task_commits": {
+  "q15": "b01c111649338ec63953e522ebc6ce181d73c147",
+  "q27": "fc401ef8266d8232bd5a5960463db6464c8dc3de",
+  "q46": "a716aba14dd12794b07268d8a1a5ab4694d8304f"
+ },
+ "tasks": {
+  "q15": {
+   "card": "t_a00003c4",
+   "task_commit": "b01c111649338ec63953e522ebc6ce181d73c147",
+   "hashes": {
+    "spec.md": "459325bfa20e49d2731cf9356848b7a7a1287fbddb96502ef45d82b44fdd887a",
+    "reference.py": "1c97bd25fe1edafc51f14f38a3affefaeff072f05d108ad4318e2c5c14b5b496",
+    "grader.py": "fd4dc9aa253fd4f32a60af8076495e0e47361103f1d305a1b487b54e5498d1e6",
+    "cases.json": "f6e963b7c8b483232350f51185a8ed64e714e7623f9f51229db0bacee407d2cc",
+    "task.json": "f155aa823950e175556ff1842ec6d98b2e79e4b948e8ee21c96d5bd48ac4f43f",
+    "PROBES.json": "9072e3b180af69e7643ca4ed1c97c58e63c3a85129ef970cfb09fd4b5d6815aa",
+    "RECEIPT.md": "929b481ade7618bc6e1561f3641ead0cb128d5106ad321ac113aa2a0cf4c79ef"
+   },
+   "cases_count": 102,
+   "mutants_count": 26,
+   "latest_first_line": {
+    "path": "/home/joe/.local/state/ofeb100/firstline/t_a00003c4.json",
+    "sha256": "a1ecb21369cb2846f397bfaeb8d7201e048c127c0e58a67dbf5a080b413747a9",
+    "disposition": "RETURN_WITH_CORRECTION",
+    "findings_count": 8
+   },
+   "historical_lifecycle": {
+    "path": "/home/joe/.local/state/ofeb100/lifecycle/t_a00003c4.json",
+    "sha256": "a44444111801bfde9cb4f75f2640df4c923ddf47c2b493e37e91d4145feb8389",
+    "worker_runs": 7,
+    "reviews": [
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      6,
+      "2026-12-14T18:56:05"
+     ],
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      2,
+      "2026-12-15T03:44:11"
+     ],
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      8,
+      "2026-12-15T13:20:58"
+     ]
+    ]
+   },
+   "coverage_package": {
+    "path": "tools/campaign/ofeb100/coverage-packages-1215/q15.json",
+    "sha256": "9c325206d6222090c45a863137a40e3efcbc8c2b85fc496ebd7a182dfa5aed93",
+    "material_findings_count": 2
+   }
+  },
+  "q27": {
+   "card": "t_5b9ec749",
+   "task_commit": "fc401ef8266d8232bd5a5960463db6464c8dc3de",
+   "hashes": {
+    "spec.md": "e944d855f1870fdde146f6fdacc94621c196c7259b88c85b5806a5dcb80564bd",
+    "reference.py": "0534ac25c30104fbc698f7faecb66e02cde6078639ffc5261f1a67ff28708d75",
+    "grader.py": "b965729d480fa2a7e49fbd2a94e77e89d11fff3c25c48889ed0fba8991c9e235",
+    "cases.json": "18d9cf85b1b848577b4b087f2d6d060ae044b659491e2099bceb0d3fea3684eb",
+    "task.json": "58e37919640ff4edea843c7211651fda4943a4ed4db5494b93e1f43af017db37",
+    "PROBES.json": "886efafd82ae34380329a8371718f968b4d6708846f715ef0518520898d78c38",
+    "RECEIPT.md": "62965fe8ef052ceb4ee2f55972f60ae28e16ea769df81bd059b288b3ae2f9ff3"
+   },
+   "cases_count": 25,
+   "mutants_count": 25,
+   "latest_first_line": {
+    "path": "/home/joe/.local/state/ofeb100/firstline/t_5b9ec749.json",
+    "sha256": "c72c4008ffe1721f9063775d408efad0eac33ee0bb2d0ab765a76eefa922746c",
+    "disposition": "RETURN_WITH_CORRECTION",
+    "findings_count": 6
+   },
+   "historical_lifecycle": {
+    "path": "/home/joe/.local/state/ofeb100/lifecycle/t_5b9ec749.json",
+    "sha256": "3ed564cdfe770ed3c2503ceb0624907c78e6f334ab03d7fc96344a149901e737",
+    "worker_runs": 7,
+    "reviews": [
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      5,
+      "2026-12-14T19:11:04"
+     ],
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      4,
+      "2026-12-15T03:55:55"
+     ],
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      6,
+      "2026-12-15T13:25:55"
+     ]
+    ]
+   },
+   "coverage_package": {
+    "path": "tools/campaign/ofeb100/coverage-packages-1215/q27.json",
+    "sha256": "f0d5dd58802f752d61bb5f077b1879b93d7f8f22785cb8add49ed620adfbd077",
+    "material_findings_count": 4
+   }
+  },
+  "q46": {
+   "card": "t_ecec55e8",
+   "task_commit": "a716aba14dd12794b07268d8a1a5ab4694d8304f",
+   "hashes": {
+    "spec.md": "106befe125770170deabe0792cefdfd855991d5c3fc5513e8ff5e44956de2fe0",
+    "reference.py": "545f78192708a5e1d903c06391e81bd4e97161307163da59dd5ea4820ca0cc6d",
+    "grader.py": "ba3479b09a7cf646d6910403a7433321adfbf5f119006220815301f8d22d39c7",
+    "cases.json": "58a654b5857546e489a096b872b99b725b68948f56665c6120fc1e0eb2d56cc8",
+    "task.json": "c783c75d51d8f38c26d4996cd4a2e978be52818182a4776f36e09261035a3b36",
+    "PROBES.json": "010d6dcd50eedd40de021858adc2a1d40ca193f57ad803c25164f34462141718",
+    "RECEIPT.md": "94f13e91ee4758363b33b9a690167353554d5d689a4367984e7dbcad65948c67"
+   },
+   "cases_count": 29,
+   "mutants_count": 19,
+   "latest_first_line": {
+    "path": "/home/joe/.local/state/ofeb100/firstline/t_ecec55e8.json",
+    "sha256": "98f9d0860496cf9328ca483e2112b833ab87523404776a192ae76bbc3e807664",
+    "disposition": "RETURN_WITH_CORRECTION",
+    "findings_count": 3
+   },
+   "historical_lifecycle": {
+    "path": "/home/joe/.local/state/ofeb100/lifecycle/t_ecec55e8.json",
+    "sha256": "fd71ca55476f4762b71f44b8f525b53e2e7eb6c21282e82de076451600085d38",
+    "worker_runs": 8,
+    "reviews": [
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      2,
+      "2026-12-14T22:15:56"
+     ],
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      3,
+      "2026-12-15T04:12:51"
+     ],
+     [
+      "first_line",
+      "RETURN_WITH_CORRECTION",
+      3,
+      "2026-12-15T13:40:55"
+     ]
+    ]
+   },
+   "coverage_package": {
+    "path": "tools/campaign/ofeb100/coverage-packages-1215/q46.json",
+    "sha256": "bc09a95b820d07d5c5665d6052dcac8257e91f6fb14b16bbe28d3b5c03158388",
+    "material_findings_count": 4
+   }
+  }
+ },
+ "independent_mutant_checks": {
+  "q46-1": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 58,
+   "planned": 58
+  },
+  "q46-2": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 58,
+   "planned": 58
+  },
+  "q46-3": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 58,
+   "planned": 58
+  },
+  "q15-1": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-2": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-3": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-4": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-5": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-6": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-7": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q15-8": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 204,
+   "planned": 204
+  },
+  "q27-1": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 50,
+   "planned": 50
+  },
+  "q27-2": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 50,
+   "planned": 50
+  },
+  "q27-3": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 50,
+   "planned": 50
+  },
+  "q27-4": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 50,
+   "planned": 50
+  },
+  "q27-5": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 50,
+   "planned": 50
+  },
+  "q27-6": {
+   "verdict": "pass",
+   "failure": null,
+   "failed": [],
+   "assertions": 50,
+   "planned": 50
+  }
+ },
+ "q39_oracle_verification": {
+  "source_commit": "4a68bf45bc1f13c7860e280e24085ad767501c45",
+  "fixture_count": 15,
+  "grader_expected_count": 15,
+  "mismatches": [],
+  "changed_or_added_verified": {
+   "first_witness_wins": {
+    "independent": {
+     "status": "DIVERGENCE_FOUND",
+     "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+     "witness_input_ticks": 4,
+     "expected_action": "ENTER_LONG",
+     "observed_action": "EXIT_LONG",
+     "evidence": "OBSERVED_RUN_WITNESS"
+    },
+    "grader": {
+     "status": "DIVERGENCE_FOUND",
+     "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+     "witness_input_ticks": 4,
+     "expected_action": "ENTER_LONG",
+     "observed_action": "EXIT_LONG",
+     "evidence": "OBSERVED_RUN_WITNESS"
+    },
+    "match": true
+   },
+   "default_domain_mismatch": {
+    "independent": {
+     "status": "DIVERGENCE_FOUND",
+     "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+     "witness_input_ticks": -3,
+     "expected_action": "ENTER_LONG",
+     "observed_action": "NONE",
+     "evidence": "OBSERVED_RUN_WITNESS"
+    },
+    "grader": {
+     "status": "DIVERGENCE_FOUND",
+     "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+     "witness_input_ticks": -3,
+     "expected_action": "ENTER_LONG",
+     "observed_action": "NONE",
+     "evidence": "OBSERVED_RUN_WITNESS"
+    },
+    "match": true
+   },
+   "no_witness_no_fault": {
+    "independent": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "grader": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "match": true
+   },
+   "boundary_outside_lower": {
+    "independent": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "grader": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "match": true
+   },
+   "empty_observed_runs_marker_zero": {
+    "independent": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "grader": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "match": true
+   },
+   "last_rule_upper_plus_one_uses_default": {
+    "independent": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "grader": {
+     "status": "NO_DIVERGENCE",
+     "divergence_kind": "NO_DIVERGENCE",
+     "witness_input_ticks": -1,
+     "expected_action": "NONE",
+     "observed_action": "NONE",
+     "evidence": "NO_WITNESS_NO_FAULT"
+    },
+    "match": true
+   }
+  },
+  "all_cases_match": true,
+  "method": "independent from-spec implementation in memory; grader EXPECTED parsed via ast.literal_eval; no import of reference.py/alt_correct.py"
+ },
+ "subscription_capacity": {
+  "checked_at": "2026-12-15T20:48:29Z",
+  "hermes_quota_refresh": {
+   "anthropic": "unavailable: no-credentials",
+   "openai-codex": "unavailable: reauth-required"
+  },
+  "local_cli_login": {
+   "claude": "loggedIn true claude.ai plan pro",
+   "codex": "Logged in using ChatGPT"
+  },
+  "macbook_air_codex": "Logged in using ChatGPT (ssh)",
+  "verified_remaining_capacity": false,
+  "decision": "adjudication not dispatched; OFEB parked per owner directive"
+ },
+ "q48_boundary": {
+  "commit": "ddaa4b3063174df601bb374ba1ec169f62cdab3f",
+  "alt_correct_sha256": "66b0f258956d9cf424478f33491ff1802f6936aa08c58ab2a3a1b28263f29027",
+  "reference_sha256": "39d3fa60b47393d64f8754578b609987d7f9e3a991d10105551cd402dd21814d",
+  "grader_sha256": "3ebcbfaa9030c423c65f6a4687e27deeac18ca2dfd55a0b6f0de7e686b0ef26f",
+  "spec_sha256": "fef026a70d756595f1c7b649ec5136f70bb592b501fbeff3fb1dda7e8e0af34c",
+  "package_sha256": "f0f27810d71956c7f5b7abd7d9129109fe5fa5cee5f338fb5bba4df419c2d2fb"
+ },
+ "classifications": {
+  "q15": [
+   {
+    "id": "q15-1",
+    "finding": "Select snapshot by greatest sequence even when lower-sequence snapshot has later event/recv time.",
+    "anchor": "spec.md:15",
+    "existing": "snapshot_greatest_sequence_not_input_order reverses input list; all timestamps aligned with sequence.",
+    "check": "max event_time selection mutant passes 204/204; proposed snapshot_max_seq_not_time discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-2",
+    "finding": "Replay eligible deltas in increasing sequence, not event-time order.",
+    "anchor": "spec.md:15",
+    "existing": "out_of_order_delta_replaces_position has event_time order equal to sequence order.",
+    "check": "time-sorted delta mutant passes 204/204; proposed delta_seq_order_not_time discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-3",
+    "finding": "Apply selected-session filter to delta events, not only snapshots.",
+    "anchor": "spec.md:13",
+    "existing": "other_session_event_filtered contains session-2 snapshot only.",
+    "check": "snapshot-only session filter mutant passes 204/204; proposed other_session_delta_filtered discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-4",
+    "finding": "Apply session-open lower bound to delta events, not only snapshots.",
+    "anchor": "spec.md:13",
+    "existing": "899/900/901 boundary fixtures are all snapshots.",
+    "check": "snapshot-only open-bound mutant passes 204/204; proposed delta_source_before_session_open discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-5",
+    "finding": "Open long position must reject exit_side=0 as not opposing.",
+    "anchor": "spec.md:21",
+    "existing": "exit_side=0 tested only on short position.",
+    "check": "direction-specific zero acceptance mutant passes 204/204; proposed long_open_zero_exit_side discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-6",
+    "finding": "stale_state must precede exit_touched when both true.",
+    "anchor": "spec.md:50 vs 53",
+    "existing": "no fixture is both stale and touched.",
+    "check": "touch-skips-stale mutant passes 204/204; proposed stale_precedes_exit_touched discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-7",
+    "finding": "exit_touched must precede unchanged when both true.",
+    "anchor": "spec.md:53 vs 55",
+    "existing": "no touched fixture also computes unchanged levels.",
+    "check": "unchanged-before-touch mutant passes 204/204; proposed touched_at_target_unchanged_candidate discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q15-8",
+    "finding": "Open short must require non-null stop_ticks and target_ticks.",
+    "anchor": "spec.md:21",
+    "existing": "null-level fixtures are long only.",
+    "check": "short-branch null skip mutant passes 204/204 (raises on proposed fixture); proposed short null stop/target fixtures discriminate.",
+    "class": "B",
+    "note": "None"
+   }
+  ],
+  "q27": [
+   {
+    "id": "q27-1",
+    "finding": "realized_pnl_cents carries loss sign; abs() must fail on losing close.",
+    "anchor": "q27 task prompt: exact integer arithmetic; realized P&L integer cents",
+    "existing": "all closings realize >=0.",
+    "check": "abs(realized) mutant passes 50/50; proposed losing close discriminates.",
+    "class": "B",
+    "note": "wording clarity: sign convention implicit; adjudicator may prefer A spec clarification; not C/D."
+   },
+   {
+    "id": "q27-2",
+    "finding": "FILLED precedes CANCELLED when filled>target and active order has CANCEL_ACK.",
+    "anchor": "q27 task prompt: order_status precedence FILLED, CANCELLED, WORKING",
+    "existing": "active_cancel_at_filled_target has filled==target; replacement_target_below_filled has no active cancel.",
+    "check": "equality-first mutant passes 50/50; proposed overfill+active-cancel fixture discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q27-3",
+    "finding": "Short close-to-flat resets avg_entry_ticks to [0,1].",
+    "anchor": "q27 spec.md:46 and task prompt [0,1] for flat",
+    "existing": "close_to_flat_average is long initial position.",
+    "check": "incoming<0-gated reset mutant passes 50/50; proposed short flat fixture discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q27-4",
+    "finding": "Short-to-long flip sets avg_entry_ticks to fill price.",
+    "anchor": "q27 task prompt: exact integer arithmetic, reduced open average; existing flip fixture",
+    "existing": "flip_keeps_new_average flips long->short only.",
+    "check": "incoming<0-gated avg mutant passes 50/50; proposed short->long flip discriminates.",
+    "class": "B",
+    "note": "wording clarity: prompt does not spell out remainder average; symmetric convention implied; adjudicator may prefer A spec clarification; not C/D."
+   },
+   {
+    "id": "q27-5",
+    "finding": "FILL on secondary SUBMIT applies before its SUBMIT event; all order IDs known.",
+    "anchor": "q27 task prompt: All order IDs in chain are known; FILL authoritative after request/ack",
+    "existing": "fill_on_secondary_submit lists SUBMIT B before FILL B.",
+    "check": "incremental SUBMIT discovery mutant passes 50/50; proposed FILL-before-SUBMIT fixture discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q27-6",
+    "finding": "Old CANCEL_ACK before REPLACE_REQUEST remains effective if no REPLACE_ACK arrives.",
+    "anchor": "q27 task prompt: cancel old before REPLACE_ACK records old cancellation; remains CANCELLED if no replacement acknowledged",
+    "existing": "old_cancel_before_ack_no_ack lists REPLACE_REQUEST before CANCEL_ACK.",
+    "check": "cancelled.clear() at REPLACE_REQUEST mutant passes 50/50; proposed cancel-then-request fixture discriminates.",
+    "class": "B",
+    "note": "None"
+   }
+  ],
+  "q46": [
+   {
+    "id": "q46-1",
+    "finding": "Transition timestamp must be obs[i][0], not index-derived i+1.",
+    "anchor": "q46 spec.md:26",
+    "existing": "all fixtures have contiguous times 1..n.",
+    "check": "t=i+1 mutant passes 58/58; proposed sparse/shuffled-time fixture discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q46-2",
+    "finding": "budget<0 invalid check precedes warmup even when len(obs)<window.",
+    "anchor": "q46 spec.md:21,23,29",
+    "existing": "invalid-before-warmup uses enter<=exit; negative-budget fixture has len(obs)>=window.",
+    "check": "warmup-skipped budget check mutant passes 58/58; proposed interaction_budget_invalid_before_warmup discriminates.",
+    "class": "B",
+    "note": "None"
+   },
+   {
+    "id": "q46-3",
+    "finding": "window==1 must evaluate normal rules including equality at enter_cents.",
+    "anchor": "q46 spec.md:21,26",
+    "existing": "only window==1 fixture has enter_cents=5000 above zero range.",
+    "check": "window==1 shortcut mutant passes 58/58; proposed interaction_window_one_equality discriminates.",
+    "class": "B",
+    "note": "None"
+   }
+  ]
+ },
+ "summary_judgment": {
+  "total_findings": 17,
+  "A_material_ref_or_spec_defect": 0,
+  "B_necessary_missing_test": 17,
+  "C_optional_or_redundant_expansion": 0,
+  "D_unsupported_or_incorrect": 0,
+  "notes": [
+   "Q27-1 and Q27-4 sign/remainder-average wording is implicit rather than explicit; primary class B; adjudicator may treat as A specification-clarification if explicit wording is required.",
+   "All 17 first-line factual claims independently reproduced: each mutant passed the current suite; classification uses frozen spec/prompt clauses and absent executed discrimination."
+  ],
+  "reviewer_standard_assessment": "On Q15/Q27/Q46 evidence, first-line review is applying explicit frozen requirement coverage, not optional mutation expansion: every finding names a frozen clause and a concrete wrong implementation that passes all current cases. No threshold change or bypass is justified; acceptance remains RETURN_WITH_CORRECTION."
+ }
+}
