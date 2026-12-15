@@ -194,5 +194,543 @@
   }
  ],
  "at_updated": "2026-12-14T01:42:45-0500",
- "comparability": "Every model was scored on the identical frozen seven with temperature 0 and the task's declared max_tokens. The gsq first attempt originally ran under a 3,000-token supervisor cap, which truncated q07; q07 was retested uncapped (6,093 tokens) and still failed with failure=execution, so the comparison is not an artefact of that cap. Basalt ran uncapped throughout (q07 used 8,132 tokens)."
+ "comparability": "Every model was scored on the identical frozen seven with temperature 0 and the task's declared max_tokens. The gsq first attempt originally ran under a 3,000-token supervisor cap, which truncated q07; q07 was retested uncapped (6,093 tokens) and still failed with failure=execution, so the comparison is not an artefact of that cap. Basalt ran uncapped throughout (q07 used 8,132 tokens).",
+ "extensions": [
+  {
+   "record": "ofeb100-qualification-extension",
+   "at": "2026-12-14T23:08:22",
+   "frozen_subset": "FROZEN-SUBSET.json, 26 tasks, freeze commit 5e175d4",
+   "driver": "tools/campaign/ofeb100/qualify.py at a8479c2",
+   "conditions": {
+    "temperature": 0,
+    "mode": "single-shot",
+    "attempts": "one answer per task, no feedback, no retry",
+    "seed": "from task.json",
+    "prompt": "task.json verbatim",
+    "grader": "the task's own check.cmd"
+   },
+   "rule": "Prior first-attempt results are reused only where the model id matches. All figures are single-shot; the agent-assisted correction outputs elsewhere are not comparable and are not counted.",
+   "concurrency": "both 5090 lanes ran concurrently, 3 requests each",
+   "models": [
+    {
+     "model": "qwen4-35b-a3b",
+     "endpoint": "http://127.0.0.1:19297 (GPU0 Basalt)",
+     "reused_prior_block": [
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q16",
+      "q23"
+     ],
+     "newly_measured": [
+      "q12",
+      "q13",
+      "q18",
+      "q19",
+      "q33",
+      "q43",
+      "q45",
+      "q47",
+      "q53",
+      "q57",
+      "q59",
+      "q61",
+      "q63",
+      "q69",
+      "q71",
+      "q73",
+      "q75",
+      "q77",
+      "q89"
+     ],
+     "score": {
+      "passed": 17,
+      "total": 26
+     },
+     "tasks": {
+      "q07": {
+       "verdict": "pass",
+       "failure": null,
+       "assertions": 66,
+       "planned": 66,
+       "failed": 0,
+       "completion_tokens": 8132,
+       "seconds": 14.4
+      },
+      "q08": {
+       "verdict": "pass",
+       "failure": null,
+       "assertions": 36,
+       "planned": 36,
+       "failed": 0,
+       "completion_tokens": 2855,
+       "seconds": 4.6
+      },
+      "q09": {
+       "verdict": "reject",
+       "failure": "mismatch",
+       "assertions": 54,
+       "planned": 54,
+       "failed": 2,
+       "completion_tokens": 7259,
+       "seconds": 11.8
+      },
+      "q10": {
+       "verdict": "reject",
+       "failure": "mismatch",
+       "assertions": 66,
+       "planned": 66,
+       "failed": 2,
+       "completion_tokens": 2627,
+       "seconds": 4.1
+      },
+      "q11": {
+       "verdict": "pass",
+       "failure": null,
+       "assertions": 26,
+       "planned": 26,
+       "failed": 0,
+       "completion_tokens": 5084,
+       "seconds": 8.5
+      },
+      "q16": {
+       "verdict": "reject",
+       "failure": "mismatch",
+       "assertions": 104,
+       "planned": 104,
+       "failed": 50,
+       "completion_tokens": 7733,
+       "seconds": 13.6
+      },
+      "q23": {
+       "verdict": "reject",
+       "failure": "mismatch",
+       "assertions": 54,
+       "planned": 54,
+       "failed": 2,
+       "completion_tokens": 4093,
+       "seconds": 6.4
+      },
+      "q12": {
+       "completion_tokens": 8110,
+       "verdict": "mismatch",
+       "planned": 36,
+       "failed": 28,
+       "detail": [
+        [
+         "mixed_fades",
+         1
+        ],
+        [
+         "mixed_fades",
+         2
+        ],
+        [
+         "receipt_precedes_thinning",
+         1
+        ]
+       ],
+       "seconds": 22.6
+      },
+      "q13": {
+       "completion_tokens": 7418,
+       "verdict": "pass",
+       "planned": 134,
+       "failed": 0,
+       "detail": [],
+       "seconds": 18.7
+      },
+      "q18": {
+       "completion_tokens": 7857,
+       "verdict": "pass",
+       "planned": 34,
+       "failed": 0,
+       "detail": [],
+       "seconds": 21.1
+      },
+      "q19": {
+       "completion_tokens": 8192,
+       "verdict": "pass",
+       "planned": 186,
+       "failed": 0,
+       "detail": [],
+       "seconds": 23.1
+      },
+      "q33": {
+       "completion_tokens": 8070,
+       "verdict": "pass",
+       "planned": 84,
+       "failed": 0,
+       "detail": [],
+       "seconds": 23.6
+      },
+      "q43": {
+       "completion_tokens": 7807,
+       "verdict": "pass",
+       "planned": 20,
+       "failed": 0,
+       "detail": [],
+       "seconds": 18.4
+      },
+      "q45": {
+       "completion_tokens": 7156,
+       "verdict": "mismatch",
+       "planned": 16,
+       "failed": 4,
+       "detail": [
+        [
+         "insufficient_intervals",
+         1
+        ],
+        [
+         "insufficient_intervals",
+         2
+        ],
+        [
+         "conflicting_duplicate_abstains",
+         1
+        ]
+       ],
+       "seconds": 22.4
+      },
+      "q47": {
+       "completion_tokens": 7523,
+       "verdict": "pass",
+       "planned": 40,
+       "failed": 0,
+       "detail": [],
+       "seconds": 17.9
+      },
+      "q53": {
+       "completion_tokens": 2874,
+       "verdict": "pass",
+       "planned": 54,
+       "failed": 0,
+       "detail": [],
+       "seconds": 6.6
+      },
+      "q57": {
+       "completion_tokens": 5431,
+       "verdict": "pass",
+       "planned": 50,
+       "failed": 0,
+       "detail": [],
+       "seconds": 14.2
+      },
+      "q59": {
+       "completion_tokens": 7432,
+       "verdict": "mismatch",
+       "planned": 30,
+       "failed": 28,
+       "detail": [
+        [
+         "duplicate_and_aggregate",
+         1
+        ],
+        [
+         "duplicate_and_aggregate",
+         2
+        ],
+        [
+         "replace_in_sequence",
+         1
+        ]
+       ],
+       "seconds": 21.0
+      },
+      "q61": {
+       "completion_tokens": 7968,
+       "verdict": "pass",
+       "planned": 50,
+       "failed": 0,
+       "detail": [],
+       "seconds": 24.3
+      },
+      "q63": {
+       "completion_tokens": 4355,
+       "verdict": "pass",
+       "planned": 40,
+       "failed": 0,
+       "detail": [],
+       "seconds": 9.3
+      },
+      "q69": {
+       "completion_tokens": 6733,
+       "verdict": "pass",
+       "planned": 38,
+       "failed": 0,
+       "detail": [],
+       "seconds": 20.5
+      },
+      "q71": {
+       "completion_tokens": 7533,
+       "verdict": "mismatch",
+       "planned": 116,
+       "failed": 16,
+       "detail": [
+        [
+         "race_pending",
+         1
+        ],
+        [
+         "race_pending",
+         2
+        ],
+        [
+         "ack_after_missing_fill",
+         1
+        ]
+       ],
+       "seconds": 23.8
+      },
+      "q73": {
+       "completion_tokens": 7747,
+       "verdict": "mismatch",
+       "planned": 32,
+       "failed": 24,
+       "detail": [
+        [
+         "exact_30_clustered",
+         1
+        ],
+        [
+         "exact_30_clustered",
+         2
+        ],
+        [
+         "dispersed",
+         1
+        ]
+       ],
+       "seconds": 22.0
+      },
+      "q75": {
+       "completion_tokens": 4431,
+       "verdict": "pass",
+       "planned": 44,
+       "failed": 0,
+       "detail": [],
+       "seconds": 10.4
+      },
+      "q77": {
+       "completion_tokens": 2129,
+       "verdict": "pass",
+       "planned": 72,
+       "failed": 0,
+       "detail": [],
+       "seconds": 4.7
+      },
+      "q89": {
+       "completion_tokens": 3415,
+       "verdict": "pass",
+       "planned": 90,
+       "failed": 0,
+       "detail": [],
+       "seconds": 6.7
+      }
+     }
+    },
+    {
+     "model": "gsq-iq3s-candidate",
+     "endpoint": "http://127.0.0.1:18999 (GPU1 BASE-GSQ-001 IQ3_S)",
+     "reused_prior_block": [],
+     "newly_measured": [
+      "q12",
+      "q13",
+      "q18",
+      "q19",
+      "q33",
+      "q43",
+      "q45",
+      "q47",
+      "q53",
+      "q57",
+      "q59",
+      "q61",
+      "q63",
+      "q69",
+      "q71",
+      "q73",
+      "q75",
+      "q77",
+      "q89"
+     ],
+     "score": {
+      "passed": 9,
+      "total": 19
+     },
+     "tasks": {
+      "q12": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 104.4
+      },
+      "q13": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 68.7
+      },
+      "q18": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 34.9
+      },
+      "q19": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 102.5
+      },
+      "q33": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 99.4
+      },
+      "q43": {
+       "completion_tokens": 7137,
+       "verdict": "pass",
+       "planned": 20,
+       "failed": 0,
+       "detail": [],
+       "seconds": 90.5
+      },
+      "q45": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 88.6
+      },
+      "q47": {
+       "completion_tokens": 8192,
+       "verdict": "pass",
+       "planned": 40,
+       "failed": 0,
+       "detail": [],
+       "seconds": 88.8
+      },
+      "q53": {
+       "completion_tokens": 2739,
+       "verdict": "pass",
+       "planned": 54,
+       "failed": 0,
+       "detail": [],
+       "seconds": 72.4
+      },
+      "q57": {
+       "completion_tokens": 8080,
+       "verdict": "pass",
+       "planned": 50,
+       "failed": 0,
+       "detail": [],
+       "seconds": 72.4
+      },
+      "q59": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 73.8
+      },
+      "q61": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 94.4
+      },
+      "q63": {
+       "completion_tokens": 4423,
+       "verdict": "pass",
+       "planned": 40,
+       "failed": 0,
+       "detail": [],
+       "seconds": 79.3
+      },
+      "q69": {
+       "completion_tokens": 4002,
+       "verdict": "pass",
+       "planned": 38,
+       "failed": 0,
+       "detail": [],
+       "seconds": 61.5
+      },
+      "q71": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 62.0
+      },
+      "q73": {
+       "completion_tokens": 8192,
+       "verdict": "artifact",
+       "planned": null,
+       "failed": null,
+       "detail": "no fenced python block",
+       "seconds": 76.5
+      },
+      "q75": {
+       "completion_tokens": 4471,
+       "verdict": "pass",
+       "planned": 44,
+       "failed": 0,
+       "detail": [],
+       "seconds": 78.0
+      },
+      "q77": {
+       "completion_tokens": 4202,
+       "verdict": "pass",
+       "planned": 72,
+       "failed": 0,
+       "detail": [],
+       "seconds": 61.4
+      },
+      "q89": {
+       "completion_tokens": 3998,
+       "verdict": "pass",
+       "planned": 90,
+       "failed": 0,
+       "detail": [],
+       "seconds": 46.0
+      }
+     },
+     "not_unioned": "The earlier 2/7 block was recorded against model id gsq-iq3s-262144. The lane now reports gsq-iq3s-candidate, so the two are not assumed to be the same build and are not unioned.",
+     "artifact_mechanism": "10 of 19 tasks returned empty content with finish_reason=length and completion_tokens = max_tokens (8192/8192 on q12, re-checked). The served build spends the whole completion budget in reasoning and emits nothing, so these are budget exhaustion, not wrong answers. The score stands as the honest result for the configuration as served; a capability measurement would need its own block with a raised budget and must not be merged with this one.",
+     "artifact_tasks": [
+      "q12",
+      "q13",
+      "q18",
+      "q19",
+      "q33",
+      "q45",
+      "q59",
+      "q61",
+      "q71",
+      "q73"
+     ]
+    }
+   ]
+  }
+ ]
 }
