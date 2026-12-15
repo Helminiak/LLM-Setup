@@ -1141,6 +1141,106 @@
     "unmapped": [],
     "cents": 0
    }
+  },
+  {
+   "name": "negative_unknown_leg_with_valid_skew",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/interaction_unknown_leg_with_valid_skew.json",
+   "expected": {
+    "status": "unknown_leg",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_first_session_window_bad",
+   "kind": "negative",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_first_session_window_bad.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_overlap_one_second",
+   "kind": "negative",
+   "invariants": [
+    "session_boundary_rule",
+    "validation_precedence"
+   ],
+   "fixture": "fixtures/invalid_overlap_one_second.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "boundary_before_open_one_second",
+   "kind": "boundary",
+   "invariants": [
+    "session_boundary_rule",
+    "no_silent_drop"
+   ],
+   "fixture": "fixtures/boundary_before_open_one_second.json",
+   "expected": {
+    "status": "partial",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [
+     [
+      3201,
+      "before_open"
+     ]
+    ],
+    "cents": 0
+   }
+  },
+  {
+   "name": "invalid_empty_sessions_empty_reports",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "session_boundary_rule"
+   ],
+   "fixture": "fixtures/invalid_empty_sessions_empty_reports.json",
+   "expected": {
+    "status": "invalid",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
+  },
+  {
+   "name": "negative_skew_exceeded_empty_reports",
+   "kind": "negative",
+   "invariants": [
+    "validation_precedence",
+    "clock_skew_correction"
+   ],
+   "fixture": "fixtures/negative_skew_exceeded_empty_reports.json",
+   "expected": {
+    "status": "skew_exceeded",
+    "used": [],
+    "reassigned": [],
+    "unmapped": [],
+    "cents": 0
+   }
   }
  ]
 }

@@ -126,5 +126,45 @@
   "before": "0/62",
   "after": "2/74",
   "why": "m28 compares only ordered[1].start with ordered[0].end; it passed all 31 pre-existing cases (0/62 assertions) and fails invalid_overlap_not_first_pair (windows 2 and 3 overlap while windows 1 and 2 do not) on both repeats (2/74)."
+ },
+ {
+  "defect": "Spec rule 2 requires unknown_leg whenever leg is neither outright nor calendar_spread, independently of offset and skew_limit.",
+  "mutant": "m29_unknown_leg_only_when_skew_exceeded",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "2/86",
+  "why": "m29 recognizes unknown_leg only inside the skew-exceeded branch and treats an unknown leg as outright when abs(offset) <= skew_limit; it passed all 37 pre-existing cases (0/74 assertions) and fails negative_unknown_leg_with_valid_skew on both repeats (2/86)."
+ },
+ {
+  "defect": "Spec rule 1 requires status invalid when ANY session window has start >= end, including a bad first window when other windows exist.",
+  "mutant": "m30_bad_first_window_ignored_when_multiple",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "2/86",
+  "why": "m30 skips the start >= end check for the first ordered window whenever another window exists; it passed all 37 pre-existing cases (0/74 assertions) and fails invalid_first_session_window_bad on both repeats (2/86)."
+ },
+ {
+  "defect": "Spec rule 1 / session table requires windows to be disjoint (adjacency allowed), so any overlap including a one-second overlap must return invalid.",
+  "mutant": "m31_one_second_overlap_accepted",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "2/86",
+  "why": "m31 flags overlap only when start < previous_end - 1, tolerating a one-second overlap; it passed all 37 pre-existing cases (0/74 assertions) and fails invalid_overlap_one_second on both repeats (2/86)."
+ },
+ {
+  "defect": "Spec rule 5 requires unmapped reason before_open when tc is strictly before the earliest session start, including tc = earliest_start - 1.",
+  "mutant": "m32_before_open_off_by_one",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "2/86",
+  "why": "m32 classifies before_open only when tc < first_start - 1, leaving tc == first_start - 1 as gap; it passed all 37 pre-existing cases (0/74 assertions) and fails boundary_before_open_one_second on both repeats (2/86)."
+ },
+ {
+  "defect": "Spec rules 1 and 3 require invalid (empty sessions) and skew_exceeded (abs(offset)>skew_limit) regardless of whether reports is empty.",
+  "mutant": "m33_empty_reports_short_circuits_ok",
+  "signal": "case_mismatch",
+  "before": "0/74",
+  "after": "4/86",
+  "why": "m33 returns ok immediately when reports is empty before validating rule 1 or rule 3; it passed all 37 pre-existing cases (0/74 assertions) and fails invalid_empty_sessions_empty_reports and negative_skew_exceeded_empty_reports on both repeats (4/86)."
  }
 ]
