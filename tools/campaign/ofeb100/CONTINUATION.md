@@ -537,3 +537,34 @@ and records that the mandatory independent acceptance queue has 0 admissible rev
 frontier capacity was spent. Independent CPU reproduction in isolated copies confirmed 6/6 sampled
 priority findings (Q14/Q15/Q20/Q44/Q46/Q78): spec-violating mutants passed 780/780 current
 assertions, with witness differences recorded in `reproduce-1214-results.json` (scratch).
+
+## 8192 completion-ceiling reconciliation — 2026-12-15 02:13 ET
+
+Investigated the governing 8192 ceiling before any further qualification; report:
+`BUDGET-CEILING-RECONCILIATION-1215.md`. The ceiling is the OFEB task contract, not Hermes,
+QwenGuard, llama.cpp or the chat template: all 99 `task.json` files set `max_tokens: 8192`
+(`STAGE1-BRIEF.md` at `bff05bd`, schema line 87, 13 prompts state 8192), and `qualify.py` at
+`a8479c2` posts that value verbatim with no reasoning budget. The extension called `:18999`
+direct (xhigh, no reasoning cap), so `max_tokens` (which includes thinking) was consumed entirely
+by reasoning: 12 GSQ artifacts at 8192/8192 with empty content/no fenced block, not wrong answers.
+The base 7-task block went through guard `:19097`/`:19098`; with client `max_tokens=8192` the
+current guard clamps reasoning to 256 to keep the 7936 answer reserve, so neither path implements
+the verified policy for an 8192 task cap.
+
+Recovered December 6–7 receipts: GitHub #36 comments `7458389449` (wire `reasoning_budget_tokens`
+2048→16384, `max_tokens: null`; no completion cap), `7458868006`, `7459157730`, `7459195495`,
+`7460421501`; session `local-181e79090029f4ca67...` messages 100894/100977/100985/100803/100862;
+local commit `f064268` (remove 32768 completion ceiling after live max 42,244 tokens); Hindsight
+`eng` bank; baseline manifest/README (completion floor 16384, demanding 24576, higher when window
+permits; no artificial reasoning cap) and Dec-7 GSQ candidate README (xhigh, no reasoning budget,
+`max_tokens 16384`). **16384 is not a safe universal replacement:** the verified policy needs
+separate reasoning budget + answer reserve (16384 + 8192 needs ≥24576 total), or window-sized
+completion; 16384 fixed total would still cap reasoning to 8192 under the guard.
+
+Existing `QUALIFICATION.json` is preserved: GSQ 13 pass / 1 genuine mismatch (q23) / 12
+budget-exhausted artifacts (q07 q12 q13 q16 q18 q19 q33 q45 q59 q61 q71 q73); 13/26 vs Basalt
+17/26 is not a capability ranking. Earlier `gsq-iq3s-262144` 2/7 remains separate (3000-token
+cap, not unioned). Basalt 17/26 non-passes are actual mismatches below 8192, unaffected. No
+benchmark was rerun, no task/grader changed, no production component or HOLD touched. The earlier
+suggestion to test 16384 is superseded pending owner decision on a separately recorded recovery
+policy and future suite authoring.
