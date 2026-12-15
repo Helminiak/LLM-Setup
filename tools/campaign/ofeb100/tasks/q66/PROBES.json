@@ -68,5 +68,19 @@
   "signal": "case_mismatch",
   "before": "0/52",
   "after": "1/53"
+ },
+ {
+  "defect": "Rule 3 admits a calendar_spread order with negative qty that does not reduce absolute position whenever proposed gross exposure <= max_gross_cents (opening or increasing a short spread position).",
+  "mutant": "m27_calendar_short_open_refused",
+  "signal": "case_mismatch",
+  "before": "0/53",
+  "after": "1/54"
+ },
+ {
+  "defect": "Rule 3's risk-reducing exception admits a calendar_spread order whose proposed absolute position is strictly smaller than the current short position even when resulting gross exposure exceeds max_gross_cents.",
+  "mutant": "m28_calendar_short_reduce_refused",
+  "signal": "case_mismatch",
+  "before": "0/54",
+  "after": "1/55"
  }
 ]

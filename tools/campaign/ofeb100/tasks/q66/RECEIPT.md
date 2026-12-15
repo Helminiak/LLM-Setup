@@ -12,9 +12,9 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
-- `PROBES.json` 2ce34a41087bd2f89df84f17bc962252c1da7724f479762feb1d94ac3088f32c
+- `PROBES.json` d21bd986efcd514fb6f2ca396cb319d4f3dee1b095cf7d5c61af76b9d92e1864
 - `alt_correct.py` c8404d0f837f972c120633d4766c9431b2afad1932b447fbd17df548aa74d104
-- `cases.json` c64321337c9ae55322c0f7e2b3c3d524719102f260c5361a419570e016830a37
+- `cases.json` eb8bcee73ad4e0f3f827ff02fb44c1c8e18c93d9348b93ef3d7011f0baac4366
 - `fixtures/ambiguous_zero_orders.json` 2d6ef01c99077edaa2928a8d2dfe619e0edc96203b764b6c119149fb210488cc
 - `fixtures/boundary_equal_magnitude_reversal_refused.json` 68d663bfe51f9350e55d0bedbb80c3d9be85598aba9f97f80ec53f364ee033ff
 - `fixtures/boundary_exact_limit_allowed.json` 77e5ae3f5a7ca025a1902ebba02a3afc3f6f5c312f48d43fb667b450fada4844
@@ -25,6 +25,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/boundary_short_leg_gross_exposure.json` 8582d837e92fa9e02acc738ddc33db467770254f6b8e38e96c1fb3866bb1bc97
 - `fixtures/boundary_short_open_within_limit.json` ee97ce7163797b671558641e156fd63bb6af9d685d8f1e0e42aac5a935570af6
 - `fixtures/boundary_short_spread_gross.json` 2c48c699c4cb5bef2325a0b184df985ec3e952c0b2da8baf2a5ad550af348269
+- `fixtures/boundary_short_spread_open_within_limit.json` a1e7b4e826820d887040819c1ce8164c6167330358e67e40c4320d10b536ba32
+- `fixtures/boundary_short_spread_reduce_above_cap.json` b52a549d1e2004d55dbc5bfa482377e55de9e9e04d8be122f8d835c94f3ad33d
 - `fixtures/boundary_spread_exact_limit.json` 2e2c105c648f1e2804d801703ccf5d71172c2cce9b6795066ed406d2bd1a194e
 - `fixtures/boundary_spread_reduce_above_cap.json` 3409e4a3fd699a1eef679078f4f9789b93c099c5eb2c62805917152bcd7af6d3
 - `fixtures/boundary_unknown_state_no_orders.json` 4aaa1319e55e83b9f417fb70aa51907177c095b6fa6567d07ea7506794bc17c2
@@ -88,6 +90,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `mutants/m24_short_open_refused.py` 38332b786acc30e61a2aa63c8972075c44e912b34c067b0b058436fce5fe4a32
 - `mutants/m25_adjacent_dup_seq_only.py` dd5f7bf90c060007132c98c026076599750d9997ef3655af14abe483ea095b1a
 - `mutants/m26_zero_cap_reduce_refused.py` 7c6831dbbd4245f6ba690255143b703e18e25f603f2834950bca7cf15fd85b0a
+- `mutants/m27_calendar_short_open_refused.py` c7ace561000194a1dac88216f8e45901a1378461093f47ee5231ebb2a2dbeadc
+- `mutants/m28_calendar_short_reduce_refused.py` abf351b92a49a63e8476e938b3e97fc4185c84bfd500e8926dec955202b45882
 - `mutants/m3.py` b7c4e432f5d37688a4e34da45e24b2ddada081dd2d75e4111369d46fc25da0ca
 - `mutants/m4.py` 4c9adce1346bbc8169d583a6cf0b50da8f1548776a8ffcf76908b86988775654
 - `mutants/m5.py` 15680beb955d128c44224490987c9c1f46abd4e76c380dfaa2df51ed0511f73d

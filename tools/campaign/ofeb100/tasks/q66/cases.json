@@ -1267,6 +1267,63 @@
         "gross_cents": 5000,
         "limit_cents": 0
       }
+    },
+    {
+      "name": "boundary_short_spread_open_within_limit",
+      "kind": "boundary",
+      "invariants": [
+        "no_risk_budget_violation",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_short_spread_open_within_limit.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "calendar_spread",
+            -1
+          ],
+          [
+            2,
+            "calendar_spread",
+            -1
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": -2
+        },
+        "gross_cents": 5000,
+        "limit_cents": 10000
+      }
+    },
+    {
+      "name": "boundary_short_spread_reduce_above_cap",
+      "kind": "boundary",
+      "invariants": [
+        "no_unauthorized_size_increase",
+        "deterministic_limits"
+      ],
+      "fixture": "fixtures/boundary_short_spread_reduce_above_cap.json",
+      "expected": {
+        "status": "ok",
+        "sent": [
+          [
+            1,
+            "calendar_spread",
+            2
+          ]
+        ],
+        "refused": [],
+        "final_positions": {
+          "outright": 0,
+          "calendar_spread": -3
+        },
+        "gross_cents": 7500,
+        "limit_cents": 4000
+      }
     }
   ]
 }
