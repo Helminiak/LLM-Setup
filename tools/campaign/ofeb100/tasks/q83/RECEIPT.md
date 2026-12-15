@@ -15,7 +15,7 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `CITATIONS.json` cf39475e69e4422183c032dffb8313679ccd164ffa9cd3f478a5439e30b6fe58
 - `PROBES.json` 51526b74f14a71e334d7378ef22da0eddb660368444a83d7bc210bd175073a21
 - `__pycache__/alt_correct.cpython-314.pyc` e6679418ec13a9bed1c6116fe4791d8a48af8231eef36c32547762ab03310058
-- `__pycache__/reference.cpython-314.pyc` 65d108a058ed956a54deed489604c3c998c2f7d3c0c5cbe8ec85b07df0ec9439
+- `__pycache__/reference.cpython-314.pyc` c3d7ec02ff807629761d924e3b335f28adc985f9def6f9cb830a65384b310d4e
 - `alt_correct.py` a3b988dbed6589e6554004718b74e35d01a035c24486762ac139172573ca47ff
 - `cases.json` 7f785f43a7ec4367f89ece89a8c31db6e04e226de6b5e7b0d4c9d707243b57b2
 - `fixtures/ambiguous_release_alone_inactive.json` 70fd2c684e6672c087abf0046c4938ff0381ddd84ecf016555d42fc3f0fc6933
@@ -113,6 +113,12 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `fixtures/risk_fill_crosses_zero_opens_short.json` a8d21af92a7b8f070c14474a9760047c8471b42eb89c5a002c20881b63f8a15f
 - `fixtures/risk_request_crosses_zero_opens_short.json` d021fc1e787a41246ec7754a311c4853db7a5c484b5349c8c32c61bfc06d66c5
 - `grader.py` 186ed1d698ea8e87c8baf2edb8d529b0ab7648ac02b6bd91b22eb5dc337fd562
+- `mutants/__pycache__/m50_apply_single_lot_only.cpython-314.pyc` d377621d43bb844922dd4c7df4d195145058d7ba0eaa6b21a04a0a551a8e36cc
+- `mutants/__pycache__/m51_reversal_remainder_dropped.cpython-314.pyc` ab8b35f5e3f5614d8dd30c936139edfb35dc2feceed4a64822c5160a4342d36c
+- `mutants/__pycache__/m52_reduce_only_subject_to_position_limit.cpython-314.pyc` d17daa9d0ac42a5cc6df28514d658a1deb3c1b8f9dea3c3366ff9d5cc76d257f
+- `mutants/__pycache__/m53_ordinary_reduction_above_limit_allowed.cpython-314.pyc` f190c2b475ddc10e67e731a38221b1fa5cf14eb8bd3c145598a1db54e75d565a
+- `mutants/__pycache__/m54_reduce_only_exceeds_before_same_side.cpython-314.pyc` 56a5eaaca818879b7d8e7b8f540b88737459d6757ccf82059508260f67feed92
+- `mutants/__pycache__/m55_stale_mark_before_other_state_unknown.cpython-314.pyc` 76d9da8e8926af02cd3c666cc251df69e02cb9a1fc8b4ee67eacedff85eeb963
 - `mutants/m01_invalid_status_changed.py` 75298d9e59609cdd2777acbf48e4c7d1489c77a3a96d7646e54a1b5bd932e687
 - `mutants/m02_unknown_leg_ignored.py` 916e75248396ab88c716454336d2acd7758b3b682cfb12d9dafd6a52fd55a8e3
 - `mutants/m03_emergency_ignored.py` b9d2bf227188152ba6e34e87831f5cc674b3ca0c8c7926a26a9bb20923aa320e
