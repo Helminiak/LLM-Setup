@@ -26,5 +26,40 @@
   "signal": "case_mismatch",
   "before": "0/51",
   "after": "1/63"
+ },
+ {
+  "defect": "Rule 1 requires status \"invalid\" when event_id is an integer but negative (event_id >= 0), yet no case supplies a negative integer event_id.",
+  "mutant": "m22_negative_event_id_accepted",
+  "signal": "case_mismatch",
+  "before": "0/63",
+  "after": "1/70"
+ },
+ {
+  "defect": "Rule 1 requires status \"invalid\" when min_sessions is not an integer >= 1, but the lower boundary 0 and negative values are never exercised for min_sessions.",
+  "mutant": "m23_min_sessions_lower_bound_relaxed",
+  "signal": "case_mismatch",
+  "before": "0/63",
+  "after": "1/70"
+ },
+ {
+  "defect": "Rule 1 requires status \"invalid\" when min_sessions is not an integer >= 1, but the lower boundary 0 and negative values are never exercised for min_sessions.",
+  "mutant": "m24_min_sessions_bound_dropped",
+  "signal": "case_mismatch",
+  "before": "0/63",
+  "after": "2/70"
+ },
+ {
+  "defect": "min_events and min_sessions must reject every non-integer value, including strings and floats (booleans already tested). Current cases test min_sessions string/boolean and min_events boolean, but no float floor for either and no string min_events; a candidate accepting float floors >=1 while rejecting bool/string passes all current assertions.",
+  "mutant": "m25_float_floor_accepted",
+  "signal": "case_mismatch",
+  "before": "0/63",
+  "after": "2/70"
+ },
+ {
+  "defect": "baselines may be an empty list. With non-empty valid events and baselines=[], every event lacks its baseline so rule 2 must return missing_baseline (before thin) with all integer fields 0. No fixture has baselines=[]; a candidate returning thin/invalid for empty baselines passes the current suite.",
+  "mutant": "m26_empty_baselines_thin",
+  "signal": "case_mismatch",
+  "before": "0/63",
+  "after": "1/70"
  }
 ]
