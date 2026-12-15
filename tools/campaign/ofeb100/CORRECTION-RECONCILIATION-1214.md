@@ -102,9 +102,11 @@ reference/mutant witness differences.
 - Seven already-authorized ordinary corrections (q28 q30 q39 q48 q49 q87 q91) were restored by the
   admission-gate fix; no counter was reset and no run beyond 3/3 was admitted. Run 3 executed and
   produced validated, receipted artifacts: q39/q49 committed `8d85b80`, q28/q30 `0c360fb`,
-  q87/q91 `33b2332`; q48 run 3 was in flight at this writing. Because `launch()` used the older
-  audit list in those prompts, the newer first-line findings remain for first-line review/HOLD
-  rather than being claimed closed; the prompt-selection defect is fixed for future launches.
+  q87/q91 `33b2332`. q48 run 3 also validated with a PASS receipt and no new artifact diff at
+  3/3; q39/q49/q28/q30/q48 first-line reviews returned by 01:26 ET and q87/q91 first-line started
+  01:26 ET. Because `launch()` used the older audit list in those prompts, the newer first-line
+  findings remain for first-line review/HOLD rather than being claimed closed; the
+  prompt-selection defect is fixed for future launches.
   A concurrent manual bridge invocation briefly overlapped reaping of q28/q30; their mechanical
   receipts were refreshed with the existing validator/`ofeb-receipt.py` path after the first-line
   review and match the committed artifacts (PASS, hash match true). No run counter changed.

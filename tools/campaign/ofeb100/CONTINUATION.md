@@ -507,10 +507,12 @@ Discovered during execution that `launch()` selected the older audit `latest_def
 current `lifecycle_findings()` for the worker prompt; fixed at 01:21 ET to prefer current first-line
 findings when `first_line_state == "returned"` (compile OK, admission tests 36/36 PASS). The seven
 run-3 prompts therefore addressed the older audit list and remain HOLD/cap for newer first-line
-findings; no rerun was launched after the fix. Mechanical receipts for all six completed cards are
-PASS with hash match true (q28/q30 refreshed through the existing validator/receipt path after a
-reaping race with a manual bridge invocation; no counter changed). No counter reset or unauthorized
-run beyond the cap.
+findings; no rerun was launched after the fix. q48's run 3 also validated PASS/receipt PASS with no
+new artifact diff, still at 3/3. q39, q49, q28, q30 and q48 first-line reviews returned by 01:26 ET;
+q87/q91 first-line reviews started 01:26 ET (read-only; artifacts committed `33b2332`). Mechanical
+receipts for all six completed cards are PASS with hash match true (q28/q30 refreshed through the
+existing validator/receipt path after a reaping race with a manual bridge invocation; no counter
+changed). No counter reset or unauthorized run beyond the cap.
 
 **Qualification — remaining previously authorized local work completed.** On the existing GPU1
 production lane `:18999` (`gsq-iq3s-candidate`), under the same frozen single-shot conditions
