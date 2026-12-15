@@ -568,3 +568,35 @@ cap, not unioned). Basalt 17/26 non-passes are actual mismatches below 8192, una
 benchmark was rerun, no task/grader changed, no production component or HOLD touched. The earlier
 suggestion to test 16384 is superseded pending owner decision on a separately recorded recovery
 policy and future suite authoring.
+
+## Bounded corrected-budget qualification comparison — 2026-12-15 02:34–02:54 ET
+
+Owner authorized one bounded comparison of the frozen 26 tasks x both 5090 lanes, once each,
+under the verified Dec 6–7 QwenGuard context-aware policy (`MAX_COMPLETION=None`,
+`MAX_REASONING=24576`, `RESERVE_ANSWER=8192`, no tools; client sends no budget fields).
+Qualification-only QwenGuard instances `:19197/:19198` and capture proxies `:19397/:19398`
+recorded exact wire payloads; production guards `:19097/:19098` were untouched. 7 prompts
+(q07 q09 q11 q12 q16 q18 q19) had only their 8192 budget wording adapted for the request;
+frozen task trees and hashes unchanged. Before execution exact prompt token counts and
+allocations were prepared (GPU0 Basalt ctx131072 pref 542–2934; GPU1 llama.cpp ctx262144
+pref 541–2933); wire max_tokens effective 127480–129991 / 258553–261064, reasoning 24576 both,
+answer space 102904–105415 / 233977–236488; preflight wire verified on both lanes.
+
+Results (full JSON `QUALIFICATION-CORRECTED-1215.json` and report
+`QUALIFICATION-CORRECTED-1215.md`; historical `QUALIFICATION.json` immutable):
+- GPU0 `qwen4-35b-a3b`: 22/26 accepted (17/26 historically; recovered q09 q16 q59 q71 q73;
+  remaining mismatches q10 q12 q23 q45); 0 artifacts/incomplete/execution; 364,467 completion
+  tokens; 16,566.68 tokens per accepted; wall 342.7 s; 231.09 accepted/hour.
+- GPU1 `gsq-iq3s-candidate`: 20/26 accepted (13/26 historically; 7 former artifacts now pass
+  q07 q13 q16 q19 q33 q59 q61; 5 former artifacts now genuine mismatches q12 q18 q45 q71 q73;
+  q23 mismatch remains); artifact count 12→0, 0 incomplete/execution; 294,433 completion
+  tokens; 14,721.65 tokens per accepted; wall 1174.1 s; 61.32 accepted/hour.
+- All 52 final responses finish_reason=stop; wire verification all matched
+  (`wire_verification_all_ok=true`); derived tokenizer token splits recorded (API usage gives
+  total completion_tokens only); completion usage >16384 on 11 GPU0 / 7 GPU1 tasks (max 28,070 /
+  27,856), confirming a fixed 16384 ceiling would still truncate. Overall wall 1174.1 s.
+- Executed driver sha256 `aa06235e…`; state evidence under
+  `/home/joe/.local/state/ofeb100/qualification-corrected-1215/`. Production QwenGuard PIDs
+  unchanged; 65536 production guard ceiling discrepancy remains deferred. No budget sweep,
+  download, production change, holdout access, or frontier call. Remaining authorized OFEB
+  engineering work continues after publication.
