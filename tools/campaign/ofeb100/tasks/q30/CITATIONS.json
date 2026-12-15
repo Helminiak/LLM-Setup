@@ -1,12 +1,12 @@
 [
  {
-  "defect": "Missing no-register-row disclosure in Provenance.",
-  "quote": "There is no Q21–Q100 row.",
-  "argument": "The register keeps Q-table rows for Q01–Q20 only, so Q30 has no row to cite; the row list does not cover stage 2. The E02, E06/E05 and E10 rows support only the named engine boundary, behavioural references and bridge lifecycle shape. Q30 now states explicitly that it has no register row and states reuse and gaps inline."
+  "defect": "Missing no-register-row disclosure in Provenance",
+  "quote": "The evidence register defines rows for Q01–Q20 only; Q30 has no register row.",
+  "source": "spec.md"
  },
  {
-  "defect": "[EMPIRICAL] used for synthetic fixture assumptions.",
-  "quote": "order lifecycle, reconnect and reconciliation behaviour; `evidence/p1-rc2/vectors.json` (66 protocol vectors)",
-  "argument": "The E10 row establishes bridge order-lifecycle, reconnect and reconciliation behaviour through protocol vectors; it reports no measurement of outages, latencies, fills or stop-stress survival. The register supplies no empirical measurement for those synthetic fixture assumptions, so they are owner-defined design assumptions and are now tagged [OWNER], not [EMPIRICAL]."
+  "defect": "[EMPIRICAL] used for synthetic fixture assumptions",
+  "quote": "All outages, latencies, fills and stop stress assumptions in the fixtures are synthetic fixture design choices. The exercise makes no measured empirical claim.",
+  "source": "spec.md"
  }
 ]

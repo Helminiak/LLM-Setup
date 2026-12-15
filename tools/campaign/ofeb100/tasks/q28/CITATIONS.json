@@ -1,7 +1,7 @@
 [
  {
-  "defect": "E08 measures order IDs and grouping, not execution-ID deduplication. E01/E02 summaries do not establish integer tick processing.",
-  "quote": "73 % of TRADE records carry aggressor **and** passive order IDs; `execution_start/end` groups 391,764 aggressor orders (mean 3.7 prints, 25k with ≥10) in a 5.9 h session",
-  "argument": "The E08 row establishes only aggressor/passive order-ID presence and execution_start/end grouping of order IDs; it does not measure or establish execution-ID deduplication, report field identity or delivery order. The E01 and E02 rows are a comparison matrix and an engine feature summary; neither establishes integer tick-grid processing or integer-cent arithmetic. Provenance now limits E01/E02 to event-model shape and declares duplicate-execution policy and integer tick arithmetic as [OWNER]/[EXCHANGE] from BASELINE.md."
+  "defect": "E08 measures order IDs and grouping, not execution-ID deduplication. E01/E02 summaries do not establish integer tick processing",
+  "quote": "73 % of TRADE records carry aggressor **and** passive order IDs; `execution_start/end` groups 391,764 aggressor orders (mean 3.7 prints, 25k with \u226510) in a 5.9 h session",
+  "source": "tools/campaign/ofeb100/EVIDENCE-REGISTER.md"
  }
 ]

@@ -12,7 +12,8 @@ Budgets: max_tokens 8192, grader timeout 300 s
 - `../../ofeb_harness.py` a9e2f21af5b0bb589cfc65f301754770badb2a6ea84fc1105b46101f4125155f
 - `../../protocol.py` bfb786adeafc888548a18afad7a7dacedd6867052d049db20ab09b767b49f54b
 - `../../validate_assignment.py` f071166cfa68461b5b5c6bea7136379c47edac44136cbf8c4667b43c6c12eb75
-- `CITATIONS.json` de379850a5625176a119801cc213f9769f96ed5158151a52711dcc210ce2dcca
+- `CITATIONS.json` c4fd827d86950a98aed6fc93a2d76e681b198d49861768265a1217d1c7345a98
+- `PROBES.json` 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
 - `alt_correct.py` 541be39315d99e9fc6729f7f088d3fe666896cdc335ed9654ae4c51db5a13d37
 - `cases.json` f1b770083cae88d029aa0725eb8af34027dbc97f898ab444da42b43710901368
 - `fixtures/scenarios.json` 990589634c2884033f9f0e806ea435af2553e9ecd79b36d320bf6e96b8dde775
