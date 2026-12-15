@@ -4,13 +4,34 @@
   "mutant": "m4_empty_record_diverges",
   "signal": "case_mismatch",
   "before": "0/4",
-  "after": "1/6"
+  "after": "1/9"
  },
  {
   "defect": "No conflicting overlapping rules test first-match precedence.",
   "mutant": "m5_last_rule_wins",
   "signal": "case_mismatch",
   "before": "0/4",
-  "after": "1/6"
+  "after": "1/9"
+ },
+ {
+  "defect": "The spec requires default_action to fill the input domain outside every rule, but no fixture uses a default_action other than NONE, so hardcoding NONE is undetected.",
+  "mutant": "m6_default_hardcoded_none",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "1/9"
+ },
+ {
+  "defect": "The spec requires computing expected action for every recorded run including runs outside all rules, but no out-of-range observed run ever mismatches, so skipping unmatched runs is undetected.",
+  "mutant": "m7_skip_out_of_range",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "1/9"
+ },
+ {
+  "defect": "The spec and prompt state self_tests_passed is context only and never a witness and no fault may be declared without a recorded witness input, but all fixtures set self_tests_passed=1 so treating 0 as a fault is undetected.",
+  "mutant": "m8_selftest_zero_witness",
+  "signal": "case_mismatch",
+  "before": "0/6",
+  "after": "1/9"
  }
 ]

@@ -62,6 +62,27 @@
         "deterministic_limits"
       ],
       "expected": "first matching rule wins when rule intervals overlap"
+    },
+    {
+      "name": "default_domain_mismatch",
+      "fixture": "fixtures/default_domain_mismatch.json",
+      "kind": "positive",
+      "boundary": true,
+      "invariants": [
+        "failsafe_on_stale_or_unknown",
+        "deterministic_limits"
+      ],
+      "expected": "detect a mismatch outside every rule using payload default_action"
+    },
+    {
+      "name": "no_witness_marker_zero",
+      "fixture": "fixtures/no_witness_marker_zero.json",
+      "kind": "risk",
+      "boundary": true,
+      "invariants": [
+        "deterministic_limits"
+      ],
+      "expected": "self_tests_passed=0 is not a witness when all observed runs agree"
     }
   ]
 }

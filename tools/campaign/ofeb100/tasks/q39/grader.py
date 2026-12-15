@@ -36,6 +36,16 @@ EXPECTED = {
         "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
         "evidence": "NO_WITNESS_NO_FAULT",
     },
+    "default_domain_mismatch": {
+        "status": "DIVERGENCE_FOUND", "divergence_kind": "CONTRACT_OUTPUT_MISMATCH",
+        "witness_input_ticks": 9, "expected_action": "ENTER_LONG", "observed_action": "NONE",
+        "evidence": "OBSERVED_RUN_WITNESS",
+    },
+    "no_witness_marker_zero": {
+        "status": "NO_DIVERGENCE", "divergence_kind": "NO_DIVERGENCE",
+        "witness_input_ticks": -1, "expected_action": "NONE", "observed_action": "NONE",
+        "evidence": "NO_WITNESS_NO_FAULT",
+    },
 }
 
 
