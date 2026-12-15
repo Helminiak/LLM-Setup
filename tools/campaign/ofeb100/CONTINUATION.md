@@ -392,3 +392,98 @@ owner, not a work item for the next session.
 committed: q52 (17 files), q64 (23), q56 (14), q62 (10), q66 (9), q83 (1). These are partial outputs of
 live workers; committing them now would freeze a moving target. The next session commits them per card
 once the worker has exited and the validator has passed. Nothing outside `tasks/` is dirty.
+
+## Flash 1214 recovery — 2026-12-14 23:10 to 2026-12-15 00:07 ET
+
+**Session/model route.** Session `local-6115b729c1acfb4ebd14` (started 23:12 ET) runs
+`deepseek/deepseek-v4.1-flash-1214` through provider `nous`, base_url
+`https://inference-api.nousresearch.com/v1`. Persistent `model.default` and `delegation.model` are both
+`deepseek/deepseek-v4.1-flash-1214`, provider `nous`; the four bridge workers launched 23:09-23:12 and
+every run after 23:35 are recorded in the profile state.db as 1214/nous with real token/API counts.
+Auxiliary compression/review/approval/goal_judge/curator remain 1017 per owner instruction;
+`fallback_providers` is empty; no metered API or extra usage.
+
+**Why the prior session showed 1017.** Session `local-21dec280bfae7226f14c` started 10:32 ET with model
+`deepseek/deepseek-v4.1-flash-1017` and ran until 23:11. The config snapshot `config.yaml.bak-20261214T152955Z`
+(10:29 ET) still had `default: deepseek/deepseek-v4.1-flash-1017`; `config.yaml` was edited at 10:34 ET
+(mtime) to 1214. A session pins the model it started with, so the older session correctly kept 1017 until
+it ended. This was not a failed 1214 route or a Nous fallback; 1017 remains the disclosed rollback and
+auxiliary model.
+
+**15-minute scope control.** `ofeb100_bridge.py` now has `SCOPE_EVERY = 900`, records
+`scope_revision`/sha, supervisor and delegation model, accepted/parked counts, active task IDs, in-flight
+lanes, reuse receipt coverage and available metrics, and withholds all new admissions when the last read
+failed or is older than 960 s (reaping and healthy workers continue). Verified consecutive live receipts:
+23:35:56 ET sha `0369efbd01c338b9` (23169 chars), 23:50:56 ET (900 s later) and 00:05:57 ET (901 s later),
+all `ok=true`, same live directive sha, supervisor/delegation 1214/nous, accepted_frozen 26, parked_hold 11.
+The 00:05:57 receipt counted active tasks q94/q86/q76 and reuse receipts checked 3 / with_receipt 3.
+
+**Handoff reconciliation.** The four workers from `runs.json` had already exited at 23:11-23:12 and were
+reaped through the bridge's own reap functions: q52 and q56 first-line returned; q62 and q64 corrective
+run 5 PASS receipt then first-line stale. `runs.json` is empty, no duplicate dispatch. The six in-flight
+task directories (122 dirty files: 19 modified, 103 untracked, all inside the six task trees) were
+validated (`VALIDATED PASS`, harness `028c9e9a90708a85`) and committed per card with explicit paths:
+q52 `7543339`, q56 `097494e`, q62 `f52daa1`, q64 `7000435`, q66 `31583ce`, q83 `e85ba5d`.
+All six single-use 5->6 owner authorizations had been consumed by the run-6 launches (q52/q56 23:06,
+q83/q93 23:01, q55/q65 22:58); their JSON `consumed` flags were reconciled to true with the lifecycle
+timestamp. q84 and q94 escalation records were reconciled against their unused guided runs and consumed
+as runs 4-5 in this session; no duplicate record was created. Missing parked markers for q02, q03, q20,
+q22 were restored, so parked_hold = 11 preserves all existing HOLDs (q01 q02 q03 q05 q06 q14 q17 q20 q21
+q22 q41). All 26 frozen accepted task trees are byte-identical to `201d7d4` (checked every accepted task,
+zero diff). The reuse gate now requires a REUSE_CHECK naming the current task tree; fresh receipts were
+recorded for q62 q64 q66 q72 q78 q84 q94.
+
+**Qualification reconciliation.** GPU0 `qwen4-35b-a3b`: 14/19 newly measured + 3/7 prior = 17/26
+reconciled as the same model id and service, because qwenguard 19097 has `QG_UPSTREAM=http://127.0.0.1:19297`
+and both `/v1/models` report `qwen4-35b-a3b` owned_by basalt, n_ctx 131072, loaded. GPU1:
+19098 forwards to 18999 whose `/v1/models` id is `gsq-iq3s-candidate`; the earlier block named
+`gsq-iq3s-262144`, so they are NOT unioned and the current single-shot score is 9/19. Ten GPU1
+non-passes are 8192/8192 completion tokens with empty content/no fenced block; existing direct re-query
+(q12, q73) returned finish_reason=length and zero content, while a trivial READY request returns stop,
+so this is reasoning-budget exhaustion rather than a wrong answer or dead server. Minimum useful extra
+comparison if the owner wants capability clarified: one separate single-shot block on those ten tasks
+with a raised completion budget (e.g. 16384), same prompt/seed/temp/grader, kept separate from 9/19.
+Not run; it needs specific owner authorization before any rerun or setting change. Paired 19-task map
+(retained results only): GPU0-only pass q13 q18 q19 q33 q61; both pass q43 q47 q53 q57 q63 q69 q75 q77 q89;
+GPU1-only none; neither q12 q45 q59 q71 q73. Prior 7: GPU0-only q07; both q08 q11; GPU1-only none;
+neither q09 q10 q16 q23. Routing decisions: no local work manufactured; no local lane is used for
+corrective authoring or acceptance; when both pass choose by measured time/token cost and availability,
+neither -> DeepSeek 1214/escalation, deterministic scripts for exact mechanical work; GSQ recovery is
+bounded-repair evidence only, not semantic authoring or acceptance authority.
+
+**Codex / escalation evidence.** GPT-6.3 Astra Medium executed on 5090FE with codex-cli 0.177.3
+(`5090fe-q91` audit log records model gpt-6.3-astra, provider openai, effort medium). A bounded
+read-only consultation for q78/q84/q94 ran 23:29 ET, 47,262 tokens, and its guidance is appended to
+`GUIDED-GUIDANCE.md` (commit `314c60f`). MacBook Air ssh timed out at 23:35 so secondary 5090FE was used;
+no healthy worker was interrupted. Observed control gap, not changed in this recovery: `admit_corrective`
+authorizes run 5 under a `codex_guided` escalation, so q66 q72 q76 q78 q84 q94 executed run 5 under
+`codex_guided` without a per-card `claude_joint` record; task-specific Codex guidance now exists for
+q78/q84/q94, while CLAUDE-JOIN.md is campaign-level only. Recorded for owner/next session rather than
+silently weakening or rewriting the gate.
+
+**Failed-work reassessment and adaptive priority.** Every current first-line/audit finding reviewed for
+the priority tasks is a coverage gap (a rule no case falsifies), not wrong reference arithmetic; no
+finding is attributed to 1017 by inference. Historical failures did include genuine reference/spec
+defects already corrected (e.g. q14 precedence commit `79002db`), fixture correlation, prompt/spec
+mismatch (q44 book-keyed baseline now stated; q65/q67 prompt register claims), and over-permissive
+acceptance. Accepted frozen priority assets q12, q16, q77 are unchanged and not reworked. Exhausted
+priority tasks with concrete open findings: q14 HOLD (10 runs; 3 findings; its state/mechanical receipt
+does not match the current artifact hashes and must be regenerated inside any authorized run), q20 HOLD
+(6 runs; 11 findings), q15 (5 runs; 6 findings), q44 (5 runs; 9 findings), q46 (5 runs; 2 findings),
+q78 (5 runs including the new Codex-guided runs 4-5; 6 findings). A narrow owner authorization is
+requested for one final bounded coverage-only run per task (fixtures/mutants only, reference.py frozen
+unless a substantive reference defect is proven, executed probe 0/N -> k/M, independent acceptance
+unchanged); no such run was started pending authorization.
+
+**Autonomous work resumed, not duplicated.** The bridge resumed at 23:35 after PAUSE was removed and
+ran the existing lanes on 1214: q62/q64 first-line returned (cap 5, HOLD); q66 run 5 PASS receipt then
+first-line returned (cap 5, HOLD); q72 runs 4-5 then first-line returned (cap 5, HOLD); q78/q84
+Codex-guided runs 4-5 then first-line returned (cap 5, HOLD); q94 run 4 first-line returned then run 5
+and first-line returned (cap 5, HOLD); q86 run 4 PASS receipt, first-line pending; q76 run 5 active at
+write time. Artifacts and receipt evidence for q66 `89eb1da`, q72 `4ab47fb`, q78 `2799a12`,
+q84 `094f540`, q94 `f70dc26`, q86 `c287813` were validated and committed per card; only q76 remains
+uncommitted because its worker is still active. No existing accepted task, HOLD disposition, run limit
+or production protection was changed; no new infrastructure, dispatcher, policy, grading framework,
+model download, paid inference or live trading was introduced. Next eligible actions: reap q76/first-line
+results; owner decisions on the narrow coverage runs and optional GSQ raised-budget block; otherwise
+queue is at cap/HOLD and no further autonomous corrective is admissible without a decision.
