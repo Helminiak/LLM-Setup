@@ -12,7 +12,7 @@ Status: Hermes quota telemetry still reports credential/route-read blockers; the
   - Claude Code: `claude auth status` → `loggedIn: true`, `claude.ai`, plan `pro`.
   - Codex CLI on 5090FE: `codex login status` → `Logged in using ChatGPT`.
   - Codex CLI on MacBook Air (`herdr-mac-air`): `codex login status` → `Logged in using ChatGPT`.
-- No provider allowance API response was obtained by the quota tool; remaining subscription allowance/usage is therefore **unmeasured/unverified**. No model call, no review turn, no extra-usage spend and no credential change was made.
+- No provider allowance API response was obtained by the quota tool; remaining subscription allowance/usage is therefore **unmeasured/unverified**. At the time of that quota refresh no model call, no review turn, no extra-usage spend and no credential change was made; the later minimal CLI route checks are recorded in the reconciliation section below.
 
 ## Live reconciliation of official CLI routes — 2026-12-15T20:18 ET
 
