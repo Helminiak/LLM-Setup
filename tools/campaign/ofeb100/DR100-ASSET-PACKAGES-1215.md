@@ -2,7 +2,7 @@
 
 Authority: OFEB-100 owner comment 7667150812 and 2026-12-15 acceptance of the corrected-budget comparison. This converts already-recorded engineering evidence into reusable reference assets and dispatch-ready assignment packets; it performs no new benchmark, changes no task tree, and does not accept any card by argument.
 
-Machine-readable inventory: `DR100-REUSABLE-ASSETS-1215.json` (41 referenced references: 26 frozen-accepted + 6 adaptive candidates + 8 safety/accounting candidates + q27 reference-contract-open). Every entry records current `reference.py` sha256, entry points, cases count, task directory and status. `source_commit` is `7a4e8a8266e95ec91ddd7e5d5122d6c00e3159e9`.
+Machine-readable inventory: `DR100-REUSABLE-ASSETS-1215.json` (41 referenced references: 26 frozen-accepted + 6 adaptive candidates + 8 safety/accounting candidates + 1 execution/recovery candidate, q27 coverage-open). Every entry records current `reference.py` sha256, entry points, cases count, task directory and status. `source_commit` is `7a4e8a8266e95ec91ddd7e5d5122d6c00e3159e9`.
 
 ## Reusable asset packages
 
@@ -40,11 +40,15 @@ Source: `ENGINEERING-VALUE.md` (§§3–4) at its recorded validation point; tas
 
 Exact entry points, hashes and case counts are in `DR100-REUSABLE-ASSETS-1215.json`.
 
-### Package D — Q27 reference-contract exception
+### Package D — Q27 corrected reference (coverage open)
 
-`tasks/q27/reference.py` (`reconcile_cancel_replace`, 15 cases, sha256 prefix `a5b7d9bdd5fd8f02`) is **not** approved for reuse as a trusted cancel-replace reference until the spec-vs-reference conflict is resolved: the prompt says all chain order IDs are known, while `reference.py`/`grader.py` drop a fill whose `order_id` was not known before `REPLACE_REQUEST` (`CORRECTION-RECONCILIATION-1214.md`; `CLAUDE-JOIN.md` also names the exec_id consequence). Existing evidence is preserved; no reference or grader was edited here.
+`tasks/q27/reference.py` (`reconcile_cancel_replace`, 25 cases, sha256 `0534ac25c30104fbc698f7faecb66e02cde6078639ffc5261f1a67ff28708d75`; grader sha256 `b965729d480fa2a7e49fbd2a94e77e89d11fff3c25c48889ed0fba8991c9e235`; cases sha256 `18d9cf85b1b848577b4b087f2d6d060ae044b659491e2099bceb0d3fea3684eb`) has the D2 contract correction (`ae1cee9`): reference and grader `expected()` in lockstep honor the prompt guarantee that every chain order ID is known, so a fill before `REPLACE_REQUEST` or before a secondary `SUBMIT` applies. The earlier `a5b7d9bd…` hash and the "reference-contract-open" label are stale and must not be used.
 
-## Independently acceptable assignment packets (await owner decisions)
+The latest coverage-only execution (`fc401ef8266d8232bd5a5960463db6464c8dc3de`, 25 cases / 25 mutants, validator+receipt PASS) and first-line review (`/home/joe/.local/state/ofeb100/firstline/t_5b9ec749.json`, `RETURN_WITH_CORRECTION`) leave six coverage findings: realized-loss sign, `filled > target` plus active `CANCEL_ACK` precedence, short-to-flat average reset, short-to-long flip average, fill before secondary `SUBMIT`, and old `CANCEL_ACK` before `REPLACE_REQUEST` with no ack. Q27 therefore remains **reusable executable reference semantics, coverage-open, not independently accepted and not production-qualified**; do not present it as a trusted sole cancel-replace oracle. All prior evidence and frozen task history are preserved.
+
+## Independently acceptable assignment packets (historical; OFEB parked)
+
+**All packets below are historical records. The 2026-12-15 owner STOP directive parks OFEB-100; no packet below is active or authorized.**
 
 These are scoped dispatch packets; escalation prerequisites and independent acceptance are preserved. Full rationale and current card IDs are in `OWNER-DECISIONS-1215.md`.
 
@@ -55,9 +59,9 @@ These are scoped dispatch packets; escalation prerequisites and independent acce
 - **Required evidence for acceptance:** each named reproduced defect has a new case/mutant that passes on the reference and fails on the mutant; `ofeb-discriminate.py` witness recorded; `validate_assignment.py` PASS; full prior suite and hashes preserved; independent audit returns SOUND bound to the new artifact hash. No self-acceptance.
 - **Scope limit:** one run per card; no second run or new benchmark campaign. Q14/Q20 remain protected HOLD unless the owner separately grants an explicit HOLD exception.
 
-### Packet D2 — Q27 reference/grader contract correction
+### Packet D2 — Q27 reference/grader contract correction (EXECUTED 2026-12-15; closed to further dispatch under OFEB park)
 
-- **Owner decision required:** one bounded correction run for `t_5b9ec749` (READY, 5/5, existing `claude_joint` escalation valid to 2026-12-15T18:09:19).
+- **Status:** executed once under the 2026-12-15 owner D2 exception (`ae1cee9`, then coverage-only `fc401ef8266d8232bd5a5960463db6464c8dc3de`). OFEB-100 is parked; no further correction run is authorized.
 - **Allowed changes:** `reference.py`, `grader.py` (`expected()` in lockstep), `cases.json`, fixtures/mutants. First execute a RED probe showing current reference drops the spec-required fill; then fix only against the stated spec, add related exec_id coverage if needed, GREEN, validator PASS, preserve history.
 - **Required evidence:** RED witness before change; task prompt/spec not silently rewritten; independent audit SOUND bound to new artifact hash. If intended semantics are ambiguous, stop for one bounded technical adjudication rather than guessing.
 

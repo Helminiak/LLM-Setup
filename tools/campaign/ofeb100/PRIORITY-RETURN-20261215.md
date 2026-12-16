@@ -51,7 +51,7 @@ Retained parked under owner scope comment 7667150812 (30662 chars, sha256 58b892
 - OFEB asset reuse classification (actual, not upgraded):
   - Package A: 26 frozen-accepted assets in `FROZEN-SUBSET.json` (sha256 d48e845e64dfe4e92165720e8a200d5b22c33e4798c97f1ea8bf48ec95a19aca) — reusable executable semantics/fixtures/regression tests; frozen trees not to be mutated.
   - Package B: 6 adaptive trade-management **candidates** q14/q15/q20/q44/q46/q78 (references mechanically correct; coverage open; 3 protected/HOLD disposition includes q14/q20) — safe for reference semantics/invariants/fixtures/consumer contract tests only; **not** production-qualified or trusted benchmark sole oracle.
-  - Q27 remains reference-contract-open per `DR100-ASSET-PACKAGES-1215.md` Package D (all-known-ID prompt vs reference unknown-fill behavior); not approved as trusted cancel-replace reference.
+  - Q27 classification reconciled 2026-12-15: current corrected reference `0534ac25…` (25 cases; grader `b965729d…`) includes the D2 all-chain-order-IDs-known contract correction; the old `a5b7d9bd…`/reference-contract-open label is stale. Six first-line coverage findings remain, so Q27 is reusable reference semantics with coverage-open classification only — not independently accepted, not production-qualified, and not a trusted sole cancel-replace oracle.
 - Dispatch decision: none. Current Flow42 integration candidates require author corrections/owner authorization/protected-HOLD release; no eligible existing assignment to dispatch. No new workstream or duplicate MINI-PC work was created.
 
 ## Resource return conclusion

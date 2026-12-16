@@ -1382,7 +1382,9 @@
    "entrypoints": [
     "reconcile_cancel_replace"
    ],
-   "cases_count": 20,
+   "cases_count": 25,
+   "grader_sha256": "b965729d480fa2a7e49fbd2a94e77e89d11fff3c25c48889ed0fba8991c9e235",
+   "cases_sha256": "18d9cf85b1b848577b4b087f2d6d060ae044b659491e2099bceb0d3fea3684eb",
    "category": "complex_execution_cancel_replace",
    "risk_critical": true,
    "invariants": [
@@ -1392,26 +1394,47 @@
    ],
    "grading_protocol": "ofeb-grade/1",
    "evidence": [
-    "CORRECTION-RECONCILIATION-1214.md (source-verified reference-contract discrepancy)",
+    "CORRECTION-RECONCILIATION-1214.md (historical source-verified reference-contract discrepancy, closed by D2)",
     "REVIEW-PACKETS-1214.md PKT-2",
-    "CLAUDE-JOIN.md"
+    "CLAUDE-JOIN.md",
+    "AUTHORIZED-EXECUTIONS-1215.md (D2 ae1cee9)",
+    "COVERAGE-EXECUTION-RESULTS-1215.md (fc401ef); first-line findings /home/joe/.local/state/ofeb100/firstline/t_5b9ec749.json"
    ],
    "capability": "cancel-replace reconciliation and fill accounting",
-   "open_contract_issue": "reference.py/grader.py drop a fill whose order_id was not known before REPLACE_REQUEST, contrary to spec line 36 (all chain order IDs known); see CORRECTION-RECONCILIATION-1214.md and q27 first-line finding",
-   "acceptance_note": "reference contract unresolved; do not reuse as a trusted cancel-replace reference until corrected and independently accepted",
+   "contract_resolution": "D2 ae1cee9 updated reference.py and grader.py expected() in lockstep to honor the prompt guarantee that all chain order IDs are known: fills before REPLACE_REQUEST or before a secondary SUBMIT now apply. The prior reference-contract exception is closed at this revision.",
+   "remaining_findings": [
+    "realized-loss sign (no losing close fixture)",
+    "FILLED over CANCELLED precedence when filled > target and active order has CANCEL_ACK",
+    "short-to-flat average reset to [0,1]",
+    "short-to-long flip average reset to fill price",
+    "fill before secondary SUBMIT",
+    "old CANCEL_ACK before REPLACE_REQUEST with no REPLACE_ACK"
+   ],
+   "acceptance_note": "D2 reference contract corrected and aligned with prompt at this revision; coverage remains open with 6 remaining first-line findings; not independently accepted, not production-qualified, and not a trusted sole cancel-replace oracle. Reuse executable reference semantics/fixtures only with coverage-open classification.",
    "execution_1215": {
     "receipt": [
      "PASS",
      "gsq-local",
      "2026-12-15T03:51:00-0500"
     ],
+    "coverage_receipt": [
+     "PASS",
+     "gsq-local",
+     "2026-12-15T13:11:08-0500"
+    ],
     "first_line": [
      "2026-12-15T03:55:55",
      "RETURN_WITH_CORRECTION",
      true
     ],
-    "remaining_findings_count": 4,
-    "note": "D2 fill-before-REPLACE_REQUEST reference/grader correction executed; receipt PASS (20 mutants caught, 12 probes); first-line reviewed current artifact and closed the seven prior audit findings, leaving four new coverage gaps; not independently accepted."
+    "latest_first_line": {
+     "at": "2026-12-15T13:22:36-0500",
+     "disposition": "RETURN_WITH_CORRECTION",
+     "findings_count": 6,
+     "source": "/home/joe/.local/state/ofeb100/firstline/t_5b9ec749.json"
+    },
+    "remaining_findings_count": 6,
+    "note": "D2 fill-before-REPLACE_REQUEST reference/grader correction executed (ae1cee9, receipt PASS 20 mutants); coverage-only execution fc401ef added 5 cases/mutants (current: 25 cases, 25 mutants, validator+receipt PASS). Latest first-line review returned six coverage findings; not independently accepted. Classification reconciled 2026-12-15; OFEB remains parked."
    }
   }
  ],
