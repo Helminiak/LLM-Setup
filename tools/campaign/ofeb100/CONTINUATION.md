@@ -749,3 +749,32 @@ and actionable RED/GREEN criteria recorded before execution in `EXECUTION-PLAN-1
 - Preserved: 26 frozen accepted assets, Q14/Q20 and all HOLDs, run counts, consumed
   authorizations, task revisions/evidence; board counts unchanged; runs.json empty;
   15-minute scope reread and five-minute wake remain active.
+
+## Priority return checkpoint — 2026-12-15 20:05 ET
+
+- Owner directive 2026-12-15: OFEB stays parked; preserve dispute packet, 26 accepted
+  assets, candidate references, qualification results, HOLDs, run histories, unresolved
+  findings; no further corrective batches/qualification campaigns; return available local
+  engineering resources to P0-A (Hermes supervisor reliability/config control), P0-B
+  (Rithmic–NinjaTrader bridge), P1 (Flow42 integration/adaptive trade management).
+- Auth/subscription-capacity blockers recorded separately in
+  `AUTHENTICATION-SUBSCRIPTION-CAPACITY-BLOCKERS-1215.md`; `no-credentials`/`reauth-required`
+  in Hermes quota telemetry not equated with exhausted allowance. Local Claude Pro/Codex
+  ChatGPT logins noted, remaining allowance unverified; adjudication remains parked.
+- Priority scopes/ownership/acceptance/outstanding assignments read and recorded in
+  `PRIORITY-RETURN-20261215.md`: no eligible existing assignment was dispatchable.
+  P0-A: LS#80 still needs bounded provenance sentence at unchanged 4126aee6 (merge-control
+  REVIEW label conflicts with PR evidence); LS#81 owner hold; profile main debug line
+  observation; ai#7 protected hold/Gate E owner reboot; p0-stability OBS-W3 not dispatched
+  (GPU0 reports loaded=false); HR-REPETITION operator HOLD.
+  P0-B: PR #52 REWORK_REQUIRED at e4d3aa57 (containment blockers; base behind 1193f7c3);
+  branches authored by RITHMIC BRIDGE ENGINEERING; bridge cards blocked/review.
+  P1: PR #57 CHANGES_REQUIRED at 0ef3c5ed; #40 protected hold; #49 owner authorization;
+  dr100-flow42-adaptive has no open issues/PRs and retains MINI-PC/raw-data restrictions.
+- OFEB asset reuse classifications retained: Package A 26 frozen-accepted assets usable;
+  Package B six adaptive candidates (q14/q15/q20/q44/q46/q78) coverage-open/not
+  production-qualified; Q27 reference-contract-open/untrusted for cancel-replace.
+- Resources: no OFEB worker/run active; qualification.lock absent; GPU1 GSQ loaded idle
+  (:19098/:18999 200); GPU0 reports model unloaded (36 MiB) — no load/evict/restart.
+  No new workstreams/cards/infrastructure created; no paid inference; no production or
+  live-trading change. Scope readback unchanged at 30662 chars sha 58b892c6.
