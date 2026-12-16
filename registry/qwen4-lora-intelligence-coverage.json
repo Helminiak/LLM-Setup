@@ -1,67 +1,210 @@
 {
-  "date": "2026-12-13",
-  "observed_at": "2026-12-13T13:43:01Z",
-  "baseline": "2026-12-11 persisted inventory",
+  "date": "2026-12-15",
+  "observed_at": "2026-12-16T04:09:21Z",
+  "baseline": "2026-12-13 persisted inventory (105 rows)",
   "coverage": {
-    "direct_ui_reported": 150,
-    "direct_ui_pages": 2,
-    "unique_visible": 60,
-    "retained_registry": 105,
-    "previous": 93,
-    "newly_seen": 12,
+    "request": "https://huggingface.co/api/models?filter=base_model:adapter:Qwen/Qwen4-35B-A3B&limit=1000",
+    "http_status": 200,
+    "api": "available: GET https://huggingface.co/api/models?filter=base_model:adapter:Qwen/Qwen4-35B-A3B&limit=1000 -> HTTP 200, 202 unique ids, 1 page(s), no rel=next",
+    "api_result": {
+      "http_status": 200,
+      "returned_models": 202,
+      "unique_ids": 202,
+      "pages": 1,
+      "next_link": null
+    },
+    "listing_unique_visible": 202,
+    "unique_visible": 202,
+    "retained_registry": 213,
+    "previous": 105,
+    "newly_seen": 108,
+    "listing_absent_retained": 11,
     "removed_confirmed": 0,
     "removals_assessed": false,
-    "listing_only": 84,
-    "api": "inaccessible",
+    "listing_only": 192,
+    "sampled_of": null,
+    "enumeration_complete": true,
     "descendant_traversal": "incomplete",
     "complete": false,
     "artifact_dedup": "incomplete"
   },
-  "inventory_blob_sha": "7eff834d972b43ea337a9aa7e84663d1398f502f",
-  "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
+  "gated_ids": [
+    {
+      "repo_id": "HanaLLM/Qwen4-35B-A3B-Japanese-QLoRA",
+      "http_status": 401,
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "nchapman/Qwen4-35B-A3B-Atticus-0.1-LoRA",
+      "http_status": 401,
+      "checked_at": "2026-12-16T04:09:21Z"
+    }
+  ],
+  "listing_absent_retained": [
+    {
+      "repo_id": "Cold-ServeLabs/Qwen4-35B-A3B-Ungarbled-LoRA",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B",
+        "base_model:adapter:Qwen/Qwen4-35B-A3B"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "HanaLLM/Qwen4-35B-A3B-Japanese-QLoRA",
+      "http_status": 401,
+      "base_model_tags": null,
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "OS-Software/Qwen4-35B-A3B-Japanese-Fix-LoRA",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B",
+        "base_model:adapter:Qwen/Qwen4-35B-A3B"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "OrbitLabsCo/Qwen4-35B-A3B-Dflash2",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:RadixArk/Qwen4-35B-A3B-Dflash2",
+        "base_model:finetune:RadixArk/Qwen4-35B-A3B-Dflash2"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B",
+        "base_model:adapter:Qwen/Qwen4-35B-A3B"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "Rumiii/Qwen4-35B-A3B-EHR",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B",
+        "base_model:finetune:Qwen/Qwen4-35B-A3B"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "detectivevoke/Qwen4-35B-A3B-Pi-Hermes-Concise-UD-Q4_K_M-GGUF",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B",
+        "base_model:adapter:Qwen/Qwen4-35B-A3B"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "nchapman/Qwen4-35B-A3B-Atticus-0.1-LoRA",
+      "http_status": 401,
+      "base_model_tags": null,
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "noisebridge/qwen4-35b-a3b-taiwan-pilled-lora",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B",
+        "base_model:adapter:Qwen/Qwen4-35B-A3B"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "nokeepai/Qwen4-35B-A3B-Unbound-LoRA",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:nokeepai/Qwen4-35B-A3B-Unbound",
+        "base_model:adapter:nokeepai/Qwen4-35B-A3B-Unbound"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    },
+    {
+      "repo_id": "rdsm/qwen4-35b-gguf-terminal-hermes",
+      "http_status": 200,
+      "base_model_tags": [
+        "base_model:Qwen/Qwen4-35B-A3B-FP8",
+        "base_model:quantized:Qwen/Qwen4-35B-A3B-FP8"
+      ],
+      "checked_at": "2026-12-16T04:09:21Z"
+    }
+  ],
+  "inventory_blob_sha": "141dfecec5b64a5092c53e35a221588723f26c90",
+  "method": "Single listing observation: GET https://huggingface.co/api/models?filter=base_model:adapter:Qwen/Qwen4-35B-A3B&limit=1000 -> HTTP 200, 202 unique model ids in 1 page(s), no rel=next. Repository-ID union: preserved 105 prior rows in order, appended 108 missing listing ids at listing_only screening depth (status NEEDS_METADATA, revision_sha null), retained 11 historical rows absent from the current listing (no deletion based on listing absence). Absent rows were checked via GET https://huggingface.co/api/models/<repo_id>: HTTP 401 recorded as GATED_OR_PRIVATE, HTTP 200 recorded as listing-view drift. Descendant traversal and artifact dedup remain incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy. Both registry files emitted by scripts/qwen4_lora_registry.py from this one observation; inventory_blob_sha is the git blob hash of the emitted JSONL.",
   "previous_coverage_snapshot": {
-    "date": "2026-12-08",
-    "observed_at": "2026-12-08T13:33:10Z",
-    "baseline": "2026-12-07",
+    "date": "2026-12-13",
+    "observed_at": "2026-12-13T13:43:01Z",
+    "baseline": "2026-12-11 persisted inventory",
     "coverage": {
-      "direct_ui_reported": 83,
-      "direct_ui_pages": 3,
-      "unique_visible": 83,
-      "retained_registry": 86,
-      "previous": 58,
-      "newly_seen": 28,
+      "direct_ui_reported": 150,
+      "direct_ui_pages": 2,
+      "unique_visible": 60,
+      "retained_registry": 105,
+      "previous": 93,
+      "newly_seen": 12,
       "removed_confirmed": 0,
-      "not_seen_in_current_listing": 3,
-      "listing_only": 71,
+      "removals_assessed": false,
+      "listing_only": 84,
       "api": "inaccessible",
       "descendant_traversal": "incomplete",
-      "complete": false
+      "complete": false,
+      "artifact_dedup": "incomplete"
     },
-    "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
-    "material_updates": [
-      "Pi-Agent v3 clean local n=24 receipt; prior contaminated comparison withdrawn",
-      "GDN-SAPO v1.1.1 same c15 hash, multiplicity correction weakens evidence",
-      "KVLink local preliminary receipt and follow-up dispatched"
-    ],
-    "sources": [
-      "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
-      "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
-      "https://huggingface.co/AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
-      "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393"
-    ],
-    "next": "Inspect harness-hub cards when accessible; reconcile clean KVLink follow-up, pin hashes, complete descendants and incomplete metadata."
+    "inventory_blob_sha": "7eff834d972b43ea337a9aa7e84663d1398f502f",
+    "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy."
   },
+  "prior_coverage_snapshots": [
+    {
+      "date": "2026-12-08",
+      "observed_at": "2026-12-08T13:33:10Z",
+      "baseline": "2026-12-07",
+      "coverage": {
+        "direct_ui_reported": 83,
+        "direct_ui_pages": 3,
+        "unique_visible": 83,
+        "retained_registry": 86,
+        "previous": 58,
+        "newly_seen": 28,
+        "removed_confirmed": 0,
+        "not_seen_in_current_listing": 3,
+        "listing_only": 71,
+        "api": "inaccessible",
+        "descendant_traversal": "incomplete",
+        "complete": false
+      },
+      "method": "Repository-ID union, retain historical entries; no deletion based on listing absence. Revision and artifact dedup incomplete. Speculation and recurrence separately classified. Scores preliminary, not measured accuracy.",
+      "material_updates": [
+        "Pi-Agent v3 clean local n=24 receipt; prior contaminated comparison withdrawn",
+        "GDN-SAPO v1.1.1 same c15 hash, multiplicity correction weakens evidence",
+        "KVLink local preliminary receipt and follow-up dispatched"
+      ],
+      "sources": [
+        "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
+        "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+        "https://huggingface.co/AntonDziuin/Qwen4-35B-A3B-GDN-SAPO-LoRA",
+        "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393"
+      ],
+      "next": "Inspect harness-hub cards when accessible; reconcile clean KVLink follow-up, pin hashes, complete descendants and incomplete metadata."
+    }
+  ],
   "material_updates": [
+    "Completed filter-listing enumeration (202 unique ids, HTTP 200); added 108 missing ids at listing-only depth; 2 absent ids reconciled as gated (HTTP 401); generated both registry files deterministically with computed inventory_blob_sha",
     "Historical 5090FE computational integrity unknown; corrected 122-task scorecard supersedes earlier screening for measured configurations",
-    "Third-party harness-hub seven-adapter GGUF pack discovered; no local qualification",
-    "OFEB-100 owner scope prohibits new speculative runtime work"
+    "OFEB-100 owner scope prohibits new speculative runtime work",
+    "Third-party harness-hub seven-adapter GGUF pack discovered; no local qualification"
   ],
   "sources": [
-    "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B",
-    "https://huggingface.co/models?other=base_model:adapter:Qwen/Qwen4-35B-A3B&p=1&sort=trending",
+    "https://huggingface.co/api/models?filter=base_model:adapter:Qwen/Qwen4-35B-A3B&limit=1000",
     "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7662717694",
     "https://github.com/Helminiak/LLM-Setup/issues/25#issuecomment-7655005378",
-    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7667150812"
+    "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7667150812",
+    "https://github.com/Helminiak/hermes-supervisor-profile/issues/15#issuecomment-7755714569"
   ],
-  "next": "Complete remaining listing pages, verify manifest and hashes, reconcile remaining historical evidence; independent exact-head PR review required."
+  "next": "Independent non-author exact-head review; future updates regenerate both files with scripts/qwen4_lora_registry.py."
 }
