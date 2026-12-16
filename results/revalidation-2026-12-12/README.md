@@ -51,6 +51,8 @@ revision. A repeated local hash would not have been evidence; the remote oid is.
 | Basalt companion files (`README.md`, `config.json`, `SHA256SUMS`, `qwen4exp-40x256.prof`) | — | byte-for-byte fetch of the same revision | **IDENTICAL** |
 | engine `build-sm120/bin/llama-server` (115,048,264 B) | `3c95726a12706a75…7b98c5e4` | **none exists** — a locally built binary has no upstream oid | local manifest only |
 
+`artifact-verification/README.md`, `config.json`, `SHA256SUMS` and `qwen4exp-40x256.prof` are upstream files reproduced byte-for-byte at `kaushikvira/Qwen4-35B-A3B-nvfp4-basalt@3d7ac372`; any production or benchmark claims inside them are the publisher's and are not established by this record.
+
 Machine-readable: `artifact-verification.json`.
 
 Consequence: the two production models' weights, the PLE engram, the projector and the Basalt
