@@ -1,0 +1,279 @@
+{
+  "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA": {
+    "revision_sha": "7dd76ade63c4ddfab6c46a54b120afe3379ca4bf",
+    "release": "v5.0",
+    "last_metadata_checked": "2026-12-18",
+    "base_lineage": "Qwen/Qwen4-35B-A3B (publisher; exact tensor names/dims of installed GSQ verified CPU-only)",
+    "adapter_type": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "target_modules": [
+      "linear_attn.in_proj_a",
+      "linear_attn.in_proj_b",
+      "linear_attn.in_proj_qkv",
+      "linear_attn.in_proj_z",
+      "linear_attn.out_proj",
+      "mlp.shared_expert.down_proj",
+      "mlp.shared_expert.gate_proj",
+      "mlp.shared_expert.up_proj",
+      "self_attn.k_proj",
+      "self_attn.o_proj",
+      "self_attn.q_proj",
+      "self_attn.v_proj"
+    ],
+    "formats": [
+      "GGUF",
+      "PEFT/safetensors"
+    ],
+    "artifact": "Qwen4-35B-A3B-Pi-Agent-v5-LoRA-F16.gguf",
+    "bytes": 27131520,
+    "sha256": "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f",
+    "license": "apache-2.0",
+    "benchmarks": {
+      "publisher": {
+        "single_rtx5090": "llama.cpp b13043, base UD-IQ4_XS rev 3260a77d",
+        "BFCL_v3_all_7_splits": "1617/1820",
+        "IFEval_strict": "429/541",
+        "Pi20_3seed_clean": "53/60",
+        "Pi20_3seed_patch_pass": "56/60",
+        "Aider_polyglot_118": "114/118",
+        "SWE_bench_Verified_20": "14/20 (stock/v4 15/20)",
+        "internal_tool_school_48": "44/48 (v4 48/48)",
+        "note": "publisher claims; not independently reproduced on fleet GSQ"
+      },
+      "local": null
+    },
+    "compatibility": "Pinned revision 7dd76ade63c4ddfab6c46a54b120afe3379ca4bf and both artifact SHA-256 verified from official HF API/LFS metadata and local CPU download; GGUF 500 tensors/250 fused matrices (190 rank8, 60 rank16 from concatenated/fused projections) map to 250 base tensor names in installed GSQ IQ3_S with 0 missing names and 0 dimension mismatches; PEFT 620 tensors/310 rank8 matrices; no runtime load, no MTP change, no local accuracy claim",
+    "hardware_estimate": "GGUF 27,131,520 bytes (25.87 MiB); PEFT 42,427,880 bytes (40.46 MiB); publisher single RTX 5090 UD-IQ4_XS; fleet GSQ total VRAM unknown",
+    "conversion_feasibility": "Publisher supplies GGUF and PEFT; GGUF tensor mapping compatible by CPU header comparison; llama.cpp runtime load still unverified; excludes visual/mtp modules",
+    "risks": "Publisher metrics not independent and regress on SWE20 (14/20 vs 15/20) and internal tool-school (44/48 vs 48/48); mutable default alias must not be used; MTP5 recipe is a separate simultaneous change and is excluded; historical v3/v4 evidence retained separately",
+    "status": "NEEDS_LOCAL_COMPATIBILITY",
+    "next": "CPU metadata complete; owner-only gate: fresh release record + gradeable non-OFEB fixture subset authorization; then matched corrected-budget n8 on authorized lane; no MTP5 change",
+    "score_total": 88,
+    "score_components": {
+      "relevance": 29,
+      "evidence": 23,
+      "integration": 20,
+      "efficiency": 9,
+      "provenance": 7
+    },
+    "screening_depth": "model_card",
+    "local_qualification": "not established; metadata-only CPU compatibility inspection; no runtime screening",
+    "metadata_checked_at": "2026-12-18",
+    "local_registry_status": "CPU_METADATA_ONLY_NOT_SCREENED",
+    "upstream_revision_prefix": "7dd76ade63c4",
+    "artifact_names": [
+      "Qwen4-35B-A3B-Pi-Agent-v5-LoRA-F16.gguf",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "v5-peft/adapter_config.json",
+      "v5-peft/adapter_model.safetensors",
+      "verification/v5_sha256.json",
+      "verification/v5_paired_stats.json"
+    ],
+    "pinned_identity": {
+      "repo_id": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+      "revision_sha": "7dd76ade63c4ddfab6c46a54b120afe3379ca4bf",
+      "last_modified": "2026-12-15T18:48:45.000Z",
+      "library_name": "peft",
+      "gguf": {
+        "file": "Qwen4-35B-A3B-Pi-Agent-v5-LoRA-F16.gguf",
+        "bytes": 27131520,
+        "sha256": "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f",
+        "blob_id": "1c9dc88a143bc9ec23109a34df216c9825c99d81"
+      },
+      "peft": {
+        "file": "adapter_model.safetensors",
+        "bytes": 42427880,
+        "sha256": "c1c600c2c280a81e333007e90369c3d4a97f7e75b8bf971b1409ec2614c8187a",
+        "config_sha256": "8efa802795d51a10299eea938c02abdd62992379103db9cf270e29ce62f64aee",
+        "rank": 8,
+        "alpha": 16
+      },
+      "verification": {
+        "v5_sha256.json": "665bda95c3fa61500fee04411791b60c077410b8166706d2ae1e3ba354c2681a",
+        "v5_paired_stats.json": "ab9e3c7048c8cbd80f2e19cabca86b3d1d9d37ab0b66958d2c7a2de10d515a7a",
+        "README.md": "be1534762b0eb2a3274f6107ec61a593aa1aa7dd172d2bf2ebce89d95ae06cb3"
+      }
+    },
+    "tensor_compatibility": {
+      "v5_tensor_count": 500,
+      "v5_pairs": 250,
+      "gsq_tensor_count": 911,
+      "gsq_arch": "qwen4exp",
+      "v5_metadata": {
+        "general.architecture": "qwen4exp",
+        "general.type": "adapter",
+        "adapter.type": "lora",
+        "general.name": "Cr M R8 Soup4",
+        "adapter.lora.alpha": 16.0,
+        "general.quantization_version": 2
+      },
+      "missing_base_tensors": 0,
+      "dim_mismatch_count": 0,
+      "rank_dim_values": [
+        8,
+        16
+      ],
+      "module_classes": [
+        [
+          "blk.N.attn_k.weight",
+          10
+        ],
+        [
+          "blk.N.attn_output.weight",
+          10
+        ],
+        [
+          "blk.N.attn_q.weight",
+          10
+        ],
+        [
+          "blk.N.attn_qkv_gate.weight",
+          30
+        ],
+        [
+          "blk.N.attn_v.weight",
+          10
+        ],
+        [
+          "blk.N.ffn_down_shexp.weight",
+          40
+        ],
+        [
+          "blk.N.ffn_gate_shexp.weight",
+          40
+        ],
+        [
+          "blk.N.ffn_up_shexp.weight",
+          40
+        ],
+        [
+          "blk.N.ssm_beta_alpha.weight",
+          30
+        ],
+        [
+          "blk.N.ssm_out.weight",
+          30
+        ]
+      ],
+      "module_rank_distribution": {
+        "blk.N.attn_qkv_gate.weight": {
+          "16": 30
+        },
+        "blk.N.ssm_beta_alpha.weight": {
+          "16": 30
+        },
+        "blk.N.ssm_out.weight": {
+          "8": 30
+        },
+        "blk.N.ffn_down_shexp.weight": {
+          "8": 40
+        },
+        "blk.N.ffn_gate_shexp.weight": {
+          "8": 40
+        },
+        "blk.N.ffn_up_shexp.weight": {
+          "8": 40
+        },
+        "blk.N.attn_k.weight": {
+          "8": 10
+        },
+        "blk.N.attn_output.weight": {
+          "8": 10
+        },
+        "blk.N.attn_q.weight": {
+          "8": 10
+        },
+        "blk.N.attn_v.weight": {
+          "8": 10
+        }
+      }
+    },
+    "historical_releases": [
+      {
+        "revision_sha": null,
+        "release": "v3 historical snapshot (preserve; not v5)",
+        "artifact": "Qwen4-35B-A3B-Pi-Agent-v3-LoRA-F16.gguf",
+        "bytes": null,
+        "sha256": null,
+        "rank": 32,
+        "alpha": 64,
+        "target_modules": [
+          "full attention (40)",
+          "GDN (150)",
+          "shared expert MLP (120)"
+        ],
+        "compatibility": "v3 patched MTP 28/48 at 106.7/h; same-session control 14/24 at 100.3/h; prior analyser regression and v1/v2/KL-DPOP failures retained",
+        "status": "REVALIDATED_NOT_PROMOTED",
+        "next": "Preserve corrected scorecard; defer new runtime work to owner-controlled OFEB-100 campaign",
+        "score_total": 91,
+        "score_components": {
+          "relevance": 29,
+          "evidence": 23,
+          "integration": 23,
+          "efficiency": 8,
+          "provenance": 8
+        },
+        "local_qualification": "screened; not production qualified",
+        "latest_tested_revision_prefix": "08c9142c",
+        "latest_tested_sha256_prefix": "a5f6a4c7c62042cf",
+        "latest_tested_bytes": 108416896,
+        "latest_evidence_url": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7617867527",
+        "current_local_results": [
+          {
+            "config": "cand-mtppatched-v3",
+            "accepted": 54,
+            "n": 122,
+            "trading": 16,
+            "protocol": 14,
+            "general": 24,
+            "gate": "PASS",
+            "accepted_per_hour": 134.9,
+            "tokens_per_accepted": 5009.1,
+            "truncations": 27
+          }
+        ],
+        "current_local_source": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7662717694",
+        "local_receipt": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393",
+        "local_registry_revision": "4cff14407f436e697b65262d7918591f6a84996f",
+        "upstream_revision_prefix": "08c9142",
+        "artifact_names": [
+          "Qwen4-35B-A3B-Pi-Agent-KL-DPOP-LoRA-F16.gguf",
+          "Qwen4-35B-A3B-Pi-Agent-LoRA-F16.gguf",
+          "Qwen4-35B-A3B-Pi-Agent-v2-LoRA-F16.gguf",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "frozen_tables.json",
+          "kl-dpop-peft/adapter_config.json",
+          "kl-dpop-peft/adapter_model.safetensors"
+        ],
+        "evidence_history": [
+          {
+            "status": "LOCAL_SCREENED_NOT_QUALIFIED",
+            "compatibility": "Not runtime-tested. 380 tensors spanning GDN + attention. This revision (4cff14407f) differs materially from the previously rejected artifact and is recorded as a new candidate, but its attention targets still conflict with the fused quant.",
+            "revision_sha": "4cff14407f436e697b65262d7918591f6a84996f",
+            "sha256": null,
+            "local_qualification": "Dec 7/8 clean n=24 each: 12/24 base vs 14/24 v3 scale1, reasoning 105009 vs 67025; analyser 2/4 vs 0/4. Earlier shared-directory run withdrawn. Exact local artifact SHA not established here."
+          },
+          {
+            "status": "HOLD_REVIEW",
+            "local_qualification": "screened; not production qualified",
+            "compatibility": "v3 patched MTP 28/48 at 106.7/h; same-session control 14/24 at 100.3/h; prior analyser regression and v1/v2/KL-DPOP failures retained",
+            "source": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7617867527"
+          }
+        ]
+      }
+    ],
+    "evidence_history": [
+      {
+        "status": "NEEDS_LOCAL_COMPATIBILITY",
+        "release": "v5.0",
+        "revision_sha": "7dd76ade63c4ddfab6c46a54b120afe3379ca4bf",
+        "sha256": "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f",
+        "source": "https://github.com/Helminiak/LLM-Setup/pull/39#issuecomment-7842619252",
+        "compatibility": "CPU-only pinned identity and GGUF/PEFT tensor mapping verified against installed GSQ; no runtime screening; owner gate pending"
+      }
+    ]
+  }
+}
