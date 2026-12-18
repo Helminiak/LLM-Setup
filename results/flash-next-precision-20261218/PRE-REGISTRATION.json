@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-18T13:55:00-05:00",
+  "status": "PRE-REGISTERED — NOT EXECUTED — BLOCKED ON HANDOVER/LEASE GATE",
+  "authority": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7828665985",
+  "owner_policy_context": {
+    "max_cases": 10,
+    "selected_cases": 10,
+    "case_manifest": "FROZEN-CASES.json",
+    "case_lines": "FROZEN-CASES.jsonl",
+    "suite_sha256": "31fe0fe9b1e7c75ca9ddfc27ec70670923c5c9518dde60e56a2946ef7f69bcde",
+    "source_commit": "7bef6bcd1a016ec36faa88d95dd237d542011f47",
+    "fixtures_only_existing_authorized": true,
+    "ofeb_or_protected_holdouts_used": false,
+    "grader_edits": false,
+    "new_benchmark_framework": false,
+    "one_complete_iteration_per_case_per_arm": true,
+    "repeats": 1,
+    "seed_policy": "Use the fixture seed where present; otherwise runner default 1234; same value per task for every arm; no re-roll of unfavorable cases.",
+    "reasoning_effort": "xhigh",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0
+    },
+    "answer_reserve_policy": "Use the existing locked runner and fixture max_tokens unchanged; record the exact per-task max_tokens, finish_reason, completion and reasoning totals. Do not claim a fixed 8192/16384 answer cap or matched answer reserve unless the locked harness explicitly supplies it."
+  },
+  "arms": [
+    {
+      "arm": "basalt_gpu0_current",
+      "role": "incumbent",
+      "endpoint": "http://127.0.0.1:19297 (guard proxy :19097)",
+      "unit": "basalt-gpu0.service",
+      "service_sha256": "14924ce4a6ca50ff641ef7c6b7ffcc4cefd94baf413205f7d0812b222db7928f",
+      "config_path": "/home/joe/engines/basalt-gpu0.json",
+      "config_sha256": "185e6d01db60a3d51532bfe30a168caea33d8b23ab6d939db615f9ac2c54a9d0",
+      "binary_path": "/home/joe/engines/basalt-v0.7.1-linux-x64/bin/basalt",
+      "binary_sha256": "4362ea9a93ed1246f0ad0b50588070a95991645a9dc59c11f632fd87a1172f2c",
+      "model": "qwen4-35b-a3b",
+      "model_artifact": "/home/joe/models/basalt-nvfp4/Qwen4-35B-A3B-NVFP4.basalt",
+      "model_bytes": 34384262390,
+      "configured_context": 131072,
+      "kv_cache": "int8",
+      "mtp": "basalt --spec 8 (built-in speculative server)",
+      "observed_state": "active production; idle slots 0/24 at preflight; 0% GPU utilization at 2026-12-18T13:54-05:00"
+    },
+    {
+      "arm": "gsq_gpu1_current",
+      "role": "incumbent",
+      "endpoint": "http://127.0.0.1:18999 (guard proxy :19098)",
+      "unit": "gsq-iq3s-262144.service",
+      "service_sha256": "036b34b4546219e181c970ba4831e483c9c17e0727506d6e2e9be07f05989f4a",
+      "manifest_path": "/home/joe/engines/llmsetup-main/configs/baselines/BASE-GSQ-001/manifest.json",
+      "binary_path": "/home/joe/.local/state/inference-research/qwen4-35b-a3b-20261204/build-sm120/bin/llama-server",
+      "binary_sha256": "3c95726a12706a756a2729e90f311b486b0fcfcd6f0883860c34e5157b98c5e4",
+      "model": "gsq-iq3s-candidate",
+      "model_artifact": "/home/joe/models/gsq-iq3/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "model_sha256_in_manifest": "8f6eca998b30c253110c9916abcdc6d3ce659e771036feed1d918c92e92beb6e",
+      "configured_context": 262144,
+      "kv_cache": "FP16",
+      "mtp": "draft-mtp depth 2",
+      "observed_state": "active production; idle slot at preflight; 0% GPU utilization at 2026-12-18T13:54-05:00"
+    },
+    {
+      "arm": "flash_next_cold_candidate",
+      "role": "candidate",
+      "endpoint": "http://127.0.0.1:1235 (dual-GPU, one logical worker only)",
+      "runtime": "llama.cpp b11850 CUDA 12.8",
+      "binary_sha256": "559fa3816e39bd91569a132d58ff43f3ab7ef84686078caa10df5f137c30fc1c",
+      "alias": "dr100-gsq-coder-mtp-250k",
+      "model_artifacts": {
+        "shard_1": "12f425436e2965b58f5e4232fe1e4bae79c0cd9f7ca9adf313ab8d2ebf8fe656",
+        "shard_2": "cef21468d17a39f653914361eca9f8f7ec55ec2d8b02f364c808608c17b51e71",
+        "projector": "b1a82259702816a5330d7bd7607cd9676b11780e79ff7348c21103ff3ce49bd0"
+      },
+      "planned_context": 131072,
+      "historical_configured_context": 262144,
+      "kv_cache": "FP16",
+      "mtp": "draft-mtp depth 3",
+      "gpu_layout": "both RTX 5090s, layer split 1:1, one logical worker",
+      "observed_state": "cold, not resident; local hash verification completed"
+    }
+  ],
+  "configuration_parity_record": [
+    "All three arms: same prompts, per-task seeds, temperature/top_p/top_k/min_p, reasoning_effort=xhigh, fixture max_tokens, repeats=1, fresh isolated grading directories.",
+    "Basalt is currently served at configured context 131072 with INT8 KV cache; GSQ is currently at 262144 with FP16 KV; Flash-Next plan is 131072 with FP16 KV. Do not claim fully matched parity unless the KV/context difference is eliminated by an authorized control configuration.",
+    "Historical Flash-Next benchmark used 128K with Q8 KV on llama.cpp b11850 (issue #19); that historical performance figure is not a matched accuracy control for this iteration.",
+    "The historical full 256K native context revalidation is out of scope for this one-pass comparison and requires separate safe admission."
+  ],
+  "primary_outcomes": [
+    "Strict first-pass acceptance per task and per arm with frozen deterministic grader.",
+    "Newly solved incumbent failures: tasks where one or both incumbents failed and Flash-Next passed, without critical regression.",
+    "Incumbent passes preserved (regression control).",
+    "Critical errors, false PASS, truncation, infrastructure-invalid rows reported separately; infra-invalid is never counted as a model failure or pass.",
+    "Scope adherence and independent evidence retention; speed only diagnostic, no weighted score."
+  ],
+  "admission_and_abort_conditions": [
+    "No lane stop/restart or model load without a valid current owner-authorized release record and an explicitly supported lease for the actual production units.",
+    "Abort on guard refusal, artifact/runtime/argv/hash mismatch, active engineering task/lease conflict, memory or VRAM headroom breach, fresh swap growth beyond the existing 48 GiB research-service bound, or correctness/integrity issue.",
+    "Do not interrupt active P0/bridge/Flow42/LCA/modernization tasks; wait for a verifiable safe idle boundary.",
+    "Restore both normal Qwen4 lanes via their verified units and verify endpoint identity, model hash, context/KV, tool smoke and readiness before releasing the lease.",
+    "No automatic promotion; one pass is SCREENED, NOT QUALIFIED; favorable follow-up requires independent review and explicit owner approval."
+  ],
+  "blocking_gate": {
+    "status": "REFUSED",
+    "guard": "/home/joe/engines/llmsetup-main/configs/baselines/BASE-GSQ-001/handover-guard.sh check",
+    "guard_rc": 1,
+    "reasons": [
+      "HANDOVER.json accepted_at 2026-12-07T20:00:26-0500 is 257.9 h old (>24 h limit)",
+      "postrun acceptance is older than 24 h",
+      "lane :18999 still held by active gsq-iq3s-262144.service MainPID 1055530",
+      "no supported current dual-GPU lease path; gpu1 helper hardcodes retired gsq-lane-gpu1-mtp002.service"
+    ]
+  }
+}

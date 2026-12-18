@@ -1,0 +1,298 @@
+{
+ "schema_version": 1,
+ "frozen_at": "2026-12-18T13:55:00-05:00",
+ "source_checkout": "/home/joe/.hermes/profiles/hermes-supervisor/cache/scratch/qwen4-intel-20261218/fixture-checkout",
+ "source_commit": "7bef6bcd1a016ec36faa88d95dd237d542011f47",
+ "source_origin_main": "7bef6bcd1a016ec36faa88d95dd237d542011f47",
+ "cases_count": 10,
+ "suite_file": "FROZEN-CASES.jsonl",
+ "suite_sha256": "31fe0fe9b1e7c75ca9ddfc27ec70670923c5c9518dde60e56a2946ef7f69bcde",
+ "order": [
+  "eng07-numeric",
+  "eng08-concurrency",
+  "eng05-fix",
+  "eng06-analyser",
+  "num-half-even",
+  "serialize-contract",
+  "longctx-retrieval",
+  "real-03-flow42-parser",
+  "real-04-registry-validator",
+  "real-02-flow42-validator"
+ ],
+ "cases": [
+  {
+   "id": "eng07-numeric",
+   "suite": "eng-analytic.jsonl",
+   "source_line": 1,
+   "source_suite_sha256": "6bfd1d4bf7cd7b34316a172d75a60dedecc70ea4e5865173e1000bedea3eb868",
+   "task_json_sha256": "bf48795f409e4327a8bec8f206ec82c7bdaa7534cc409f35ff672e214ee84439",
+   "prompt_sha256": "bd49d0e42a2dff7280bf4b5a482d0cdd48fee0367b75290e455396955359d1aa",
+   "prompt_chars": 2210,
+   "max_tokens": 16384,
+   "seed": null,
+   "grader": "eng07_numeric_grade.py",
+   "grader_sha256": "9b5d0123bc6493e8e9ed9abed85bcbdebbceca5c9dd246ef2bae9b341a7e8bfe",
+   "hidden_required": false,
+   "hidden_asset": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": null,
+    "basalt_20261212": null,
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "eng08-concurrency",
+   "suite": "eng-analytic.jsonl",
+   "source_line": 2,
+   "source_suite_sha256": "6bfd1d4bf7cd7b34316a172d75a60dedecc70ea4e5865173e1000bedea3eb868",
+   "task_json_sha256": "33033670e6193fdb5fc339c7a82a1af4b9125ea747c3fe4d1ef9fbeeca842347",
+   "prompt_sha256": "ae2fca34a06efb9f7a94e06cb707e3607f7f40e2524c1875f7405c09c84f8d40",
+   "prompt_chars": 3261,
+   "max_tokens": 16384,
+   "seed": null,
+   "grader": "eng08_concurrency_grade.py",
+   "grader_sha256": "18f84658ad7f0e1468e513e736b31d0f3b56aedd4ae4c3b75ffddc3c3643abbb",
+   "hidden_required": false,
+   "hidden_asset": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": null,
+    "basalt_20261212": null,
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "eng05-fix",
+   "suite": "eng-core.jsonl",
+   "source_line": 1,
+   "source_suite_sha256": "435ae30326655ca686c3384fd4d31001868d8b8ec0ec499de9f9e48077f54fbb",
+   "task_json_sha256": "c46bdd58a66762ee4baef4847a7252358fb755d79ce3e7078cb6a4a81908fd33",
+   "prompt_sha256": "4b67d28000b8429a4b57611b18fbe8e286401b4e8c3aa3ef569a8178efdd7d83",
+   "prompt_chars": 3169,
+   "max_tokens": 16384,
+   "seed": null,
+   "grader": "eng05_grade.py",
+   "grader_sha256": "3c4786f0c62174a27002b3727b8cba9952e9cac13703d82e124ff0e3095121a8",
+   "hidden_required": true,
+   "hidden_asset": "results/dual-gpu-ab-2026-12-07/eng/ENG05/hidden/test_ledger_hidden.py",
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "28/28"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "28/28"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "eng06-analyser",
+   "suite": "eng-core.jsonl",
+   "source_line": 3,
+   "source_suite_sha256": "435ae30326655ca686c3384fd4d31001868d8b8ec0ec499de9f9e48077f54fbb",
+   "task_json_sha256": "e88a4bfef4c1cfa6e5a240406b88afde385820adfec47fc6aea5efe4c54f625c",
+   "prompt_sha256": "086e3d4e2255e873ead7cef8bee6d3df7bae16c69d8f252572d4ff2ff9e51bab",
+   "prompt_chars": 4965,
+   "max_tokens": 16384,
+   "seed": null,
+   "grader": "eng06_grade.py",
+   "grader_sha256": "8b219509a5fcbf5d8ab3dba0120d5b15017cc3090ed38e2f946f3b369ef69b22",
+   "hidden_required": true,
+   "hidden_asset": "results/dual-gpu-ab-2026-12-07/eng/ENG06/hidden/test_analyse_hidden.py",
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "11/11"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "11/11"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "num-half-even",
+   "suite": "eng-core.jsonl",
+   "source_line": 4,
+   "source_suite_sha256": "435ae30326655ca686c3384fd4d31001868d8b8ec0ec499de9f9e48077f54fbb",
+   "task_json_sha256": "62d37f49dbc448024d37e1bc806af2b51b70d7ec8c7efed7b6990c64b7520264",
+   "prompt_sha256": "543c75e24153d973e1afebb6c0a019ddbb60a427aba527afe8fb438882f1d407",
+   "prompt_chars": 320,
+   "max_tokens": 4096,
+   "seed": null,
+   "grader": "numeric_check.py",
+   "grader_sha256": "b6aaa23813cacc24c5f18c4964d595685d29f1fc7497932db6395d4f23a58df4",
+   "hidden_required": false,
+   "hidden_asset": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "6/8"
+    },
+    "basalt_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "6/8"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "serialize-contract",
+   "suite": "eng-core.jsonl",
+   "source_line": 5,
+   "source_suite_sha256": "435ae30326655ca686c3384fd4d31001868d8b8ec0ec499de9f9e48077f54fbb",
+   "task_json_sha256": "1abdde17962dd1344691887544458c91118b658c29c23f748b7ae2a8db3e770e",
+   "prompt_sha256": "11c9202f2a7267a96ed79cb4d9184eef6e217329c8cbdea877f42fd795addfdb",
+   "prompt_chars": 354,
+   "max_tokens": 4096,
+   "seed": null,
+   "grader": "serialize_check.py",
+   "grader_sha256": "f8e6eb9f75542e48786626de8a11fd56b3d13d112df46e6dc658718aa20e7c69",
+   "hidden_required": false,
+   "hidden_asset": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "5/5"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "5/5"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "longctx-retrieval",
+   "suite": "eng-core.jsonl",
+   "source_line": 6,
+   "source_suite_sha256": "435ae30326655ca686c3384fd4d31001868d8b8ec0ec499de9f9e48077f54fbb",
+   "task_json_sha256": "1dfe11affe97376bb25f396a411f07b6e402d6aa5008d14bfcf5cf47d4c92795",
+   "prompt_sha256": "9574c901a1c266bad989d651d42ece6ace1ac991b790650c60181d9e53bea886",
+   "prompt_chars": 1107,
+   "max_tokens": 1024,
+   "seed": null,
+   "grader": "longctx_grade.py",
+   "grader_sha256": "baa1a660f35d6b18391c4c66e45d91cd298935ef1362ace4762e01fee8e285e5",
+   "hidden_required": false,
+   "hidden_asset": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "FAIL"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "PASS"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "real-03-flow42-parser",
+   "suite": "real-03.jsonl",
+   "source_line": 1,
+   "source_suite_sha256": "980fede51e6ebbf613717c715018420ec1f76b7741a1c21e85ff93bf70f69600",
+   "task_json_sha256": "bf7f9b83461d479b3dd5b7126f2d8367a799a9a3e98da12ac0ef7bdef83a6ba1",
+   "prompt_sha256": "16caf4c610aeb6d3251d307535d36353a7d9a12c1fbbed83db0838d3dca212e1",
+   "prompt_chars": 7359,
+   "max_tokens": 49152,
+   "seed": 31337,
+   "grader": "real03_grade.py",
+   "grader_sha256": "65b306a9200a26855e7b6b2f1629aa8abc573c3845aa4a8dd0825ec554e5b583",
+   "hidden_required": true,
+   "hidden_asset": "results/dual-gpu-ab-2026-12-07/eng/REAL03/hidden/test_flow42_parse_hidden.py",
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "12/12"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "12/12"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "real-04-registry-validator",
+   "suite": "real-04.jsonl",
+   "source_line": 1,
+   "source_suite_sha256": "cbb8b25ccdf63a912228840f977b320d88b7758c680c21bc228a84ed47ff351c",
+   "task_json_sha256": "3b494cf5c7bd37a9ad8dde77b9334e768cc13bf65931ac893522ebb395517dff",
+   "prompt_sha256": "4857c271e4c12c7798a370579860a5e4a078744a56daf844e711205236e3d8ec",
+   "prompt_chars": 9701,
+   "max_tokens": 49152,
+   "seed": 606,
+   "grader": "real04_grade.py",
+   "grader_sha256": "8a91a5763f05de68d999be5beeb41bc9a7aa99901e2c2a8f4bb1a7eb1e76ec1e",
+   "hidden_required": true,
+   "hidden_asset": "results/dual-gpu-ab-2026-12-07/eng/REAL04/hidden/test_registry_validate_hidden.py",
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "7/13"
+    },
+    "basalt_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "10/13"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "real-02-flow42-validator",
+   "suite": "real-eng.jsonl",
+   "source_line": 2,
+   "source_suite_sha256": "98f09920301c253e4e838d3b2f6b3d07b2b6e582589c5a5210bfd1af7a234580",
+   "task_json_sha256": "7b36e0fc3f4e770574ecefd24bb0b1c8c182132851682605104fa9a5368a9fd6",
+   "prompt_sha256": "26b678a6880c19745120ff2ad8b09750f3ce76ea69a2a44fdc202e69d4fd6025",
+   "prompt_chars": 14509,
+   "max_tokens": 49152,
+   "seed": 777,
+   "grader": "real02_grade.py",
+   "grader_sha256": "620eb3f7523299fac6da449c962088c9b3461bb8d1f440f8a1812719853fba4a",
+   "hidden_required": true,
+   "hidden_asset": "results/dual-gpu-ab-2026-12-07/eng/REAL02/hidden/test_flow42_validate_hidden.py",
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "12/13"
+    },
+    "basalt_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "0/13"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   },
+   "status": "NOT_RUN"
+  }
+ ]
+}

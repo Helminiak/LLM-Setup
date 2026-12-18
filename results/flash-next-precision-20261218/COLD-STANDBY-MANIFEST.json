@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-18T13:55:00-05:00",
+  "host": "5090FE",
+  "authority": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7828665985",
+  "disposition": "PRESERVE / COLD STANDBY REFERENCE — NOT RESIDENT, NOT QUALIFIED BY THIS RECORD",
+  "candidate": {
+    "name": "Qwen3.8-Flash-Next GSQ-RCO Coder-MTP Healed",
+    "snapshot_label": "Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED",
+    "provenance": {
+      "hf_repo": "cleyesode/Qwen3.8-Flash-Next-GSQ-RCO-CODER-GGUF-MTP",
+      "hf_revision_observed": "493f9371b0f3c472d382a992c39088ae5b8088aa",
+      "published_file1_oid": "da8431f1375d498bb87830d0e316e7b0ff0aeb2df2dee952af1508af4d36c5f0",
+      "published_file2_oid": "cef21468d17a39f653914361eca9f8f7ec55ec2d8b02f364c808608c17b51e71",
+      "historical_healed_pair_note": "The local historical Healed copy differs from the currently published HF file 1; preserve the local historical pair rather than replacing it with the published file."
+    },
+    "local_primary_copy": {
+      "root": "/mnt/llm/model-candidates/gsq-copy",
+      "files": [
+        {
+          "role": "model_shard_1",
+          "path": "/mnt/llm/model-candidates/gsq-copy/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00001-of-00002.gguf",
+          "bytes": 29608446560,
+          "sha256": "12f425436e2965b58f5e4232fe1e4bae79c0cd9f7ca9adf313ab8d2ebf8fe656",
+          "hash_verified_at": "2026-12-18T13:49:00-05:00"
+        },
+        {
+          "role": "model_shard_2",
+          "path": "/mnt/llm/model-candidates/gsq-copy/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+          "bytes": 29786178752,
+          "sha256": "cef21468d17a39f653914361eca9f8f7ec55ec2d8b02f364c808608c17b51e71",
+          "hash_verified_at": "2026-12-18T13:49:00-05:00"
+        }
+      ]
+    },
+    "local_original_copy": {
+      "note": "Independent original working copy retained with the same historical pair; shard 2 is a symlink to the earlier cleyesode-mtp directory.",
+      "shard_1_path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/cleyesode-mtp-trunk20261019/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00001-of-00002.gguf",
+      "shard_1_sha256": "12f425436e2965b58f5e4232fe1e4bae79c0cd9f7ca9adf313ab8d2ebf8fe656",
+      "shard_2_path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/cleyesode-mtp/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MTP_Q4_K_M-PER_STREAM-STEPS_3-HEALED-00002-of-00002.gguf",
+      "shard_2_sha256": "cef21468d17a39f653914361eca9f8f7ec55ec2d8b02f364c808608c17b51e71"
+    },
+    "projector": {
+      "path": "/home/joe/.lmstudio/models/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+      "bytes": 907543008,
+      "sha256": "b1a82259702816a5330d7bd7607cd9676b11780e79ff7348c21103ff3ce49bd0",
+      "hash_verified_at": "2026-12-18T13:49:00-05:00"
+    }
+  },
+  "associated_runtime": {
+    "engine": "llama.cpp b11850 CUDA 12.8",
+    "root": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime",
+    "server_binary": {
+      "path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime/llama-b11850/llama-server",
+      "sha256": "559fa3816e39bd91569a132d58ff43f3ab7ef84686078caa10df5f137c30fc1c"
+    },
+    "library_shas": {
+      "libggml-cuda.so": "6d01336a8c804ad48972d2028c4d61ac30ae63260a67d2f81c7cbc0b7880e6d1",
+      "libllama-server-impl.so": "814475799e17e7b95c913248e8f10660a7c9a65e1dc4d571985f7a3e7cdcba02",
+      "libllama.so.0": "d6b08207f7282e14d1df97d75be9a70757d20d2e41e0568700af74e39a6c63d8",
+      "libggml.so.0": "207cfc7c4b4b957a0e6f330cd2678290eae05508da23d8ed59b4b7fc0a828390",
+      "libggml-base.so.0": "ce34fdff30cb1e61882995683c9a66fc9fbccf9ac6ca7e7cfb4c03548ca5886f",
+      "libmtmd.so.0": "a2dedf236729d4da5ae6004bd6ccb287d2c519c7f9ff43fea7b01ea82a2e2e4f"
+    },
+    "cudart_root": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/work/runtime/cudart-llama-b11850-bin-ubuntu-cuda-12.8-x64",
+    "cudart_shas": {
+      "libcudart.so.12": "c3a75b33af334a3486d197dbd1584a2985183ba4688d237a2be5f2f679329920",
+      "libcublas.so.12": "18a5df540d156e9aff0363776fefab7884b614f122847b51c3eb1da772048e5c",
+      "libcublasLt.so.12": "974927b9af78cadc0412ea3ab296da791af02c2dd0de5a35b5f0fbb8dc5d0a4d"
+    }
+  },
+  "associated_manifests_and_launchers": {
+    "download_manifest": {
+      "path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/outputs/mtp-download-manifest.json",
+      "sha256": "cec61e91217ab48c268a68609f1acebb79c173ac4e29fcb53fb3fa0b5978d24d"
+    },
+    "operating_status": {
+      "path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/outputs/mtp-operating-status.json",
+      "sha256": "75faaa45d784ea33a8f173bdffc9f8546bdd0f1574f73cdbca997b0c8c0a06a4",
+      "warning": "Its recorded model_path points to the old cleyesode-mtp/00001 path, which is absent; use the documented existing trunk path in this manifest."
+    },
+    "launcher_250k": {
+      "path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/outputs/load-coder-mtp-250k.sh",
+      "sha256": "157a993b1bcce081e4ba63825ca22252a6d3cd421a0e381f161756ebea6e9d92",
+      "warning": "Historical script references cleyesode-mtp/00001-of-00002.gguf, which is not present; do not execute unchanged."
+    },
+    "launcher_native262k": {
+      "path": "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/outputs/load-coder-mtp-native262k.sh",
+      "sha256": "69c7555a9abb4343e3d067bea3d7b7d5ed39848f8e78d3d192e1beba34a1de89"
+    },
+    "restore_command": {
+      "path": "/home/joe/.config/dr100-model-restore-cmd.txt",
+      "sha256": "4651d37b18d49561e744de237447d9e9cf8648b30b9f1d919995e07deead6dc3",
+      "note": "References cleyesode-mtp-trunk20261019/00001, which exists."
+    },
+    "recovery_unit": {
+      "path": "/home/joe/.config/systemd/user/dr100-model.service",
+      "sha256": "d7a44e29ea52250ad7364a5441170d3f47a934c67344dcb1cf55e5d23480b15b",
+      "warning": "Existing unit contains the old cleyesode-mtp/00001 path; do not start until corrected to the verified existing path and an authorized dual-GPU lease exists."
+    },
+    "profile": {
+      "path": "/home/joe/LLM-Setup/profiles/rtx5090-dr100-qwen-v2.json",
+      "sha256": "7a690076e6559a1913aeeb02de15a86842b670f380c21999f9cf9d8e6e666594",
+      "note": "Historical DR100 physical lane profile: alias dr100-gsq-coder-mtp-250k, dual 5090 layer split 1:1, FP16 KV, MTP depth 3, xhigh."
+    }
+  },
+  "historical_benchmarks": [
+    {
+      "url": "https://github.com/Helminiak/LLM-Setup/issues/19#issuecomment-6832726138",
+      "name": "Historical 128K Q8 KV benchmark",
+      "summary": "Healed two-shard artifact; llama.cpp b11850; 16163/16898 MiB peaks; 117 t/s median with MTP off."
+    },
+    {
+      "url": "https://github.com/Helminiak/LLM-Setup/issues/19#issuecomment-6836611623",
+      "name": "Engineering evaluation",
+      "summary": "0 critical failures in 18 runs versus 2/18 Qwen3.6-35B and 1/18 Gyro-L; accuracy roughly tied after independent audit; small sample and different engines."
+    },
+    {
+      "url": "https://github.com/Helminiak/dr100-engineering-control/issues/18#issuecomment-6388512328",
+      "name": "2026-10-24 actual restart receipt",
+      "summary": "Records 262144 context, both GPUs and exact working argv readback; not current production authority."
+    }
+  ],
+  "local_historical_evidence": [
+    "/home/joe/LLM-Setup/docs/model-inventory/inventory-retained.csv (gsq-copy row: QUALIFIED, local HEALED build, HF main differs)",
+    "/home/joe/repos/LLM-Setup/docs/DESKTOP-MODEL-LAUNCHER-BASELINE-20261107.md",
+    "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/outputs/validation-report.md",
+    "/home/joe/Documents/Codex/2026-10-24/task-load-and-validate-qwen3-8/outputs/dr100-model-recommendation.md"
+  ],
+  "preservation_requirements": [
+    "Do not delete, overwrite, re-quantize, re-download, or replace the verified local historical pair.",
+    "Keep the model and projector available as a cold-standby reference; do not leave it resident across the two 5090s.",
+    "Do not treat this manifest as qualification, admission, or authority to load a model.",
+    "Before any runtime: check storage/host memory, verify exact hashes, verify a valid authorized lease, correct the stale launcher/unit model path to the existing verified path, and provide a tested rollback for both normal Qwen4 lanes."
+  ]
+}

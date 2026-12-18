@@ -1,0 +1,225 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-12-18T13:55:00-05:00",
+ "status": "BLOCKED_NOT_RUN",
+ "authority": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7828665985",
+ "denominator_planned": 10,
+ "rows": [
+  {
+   "task_id": "eng07-numeric",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": null,
+    "basalt_20261212": null,
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "eng08-concurrency",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": null,
+    "basalt_20261212": null,
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "eng05-fix",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "28/28"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "28/28"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "eng06-analyser",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "11/11"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "11/11"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "num-half-even",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "6/8"
+    },
+    "basalt_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "6/8"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "serialize-contract",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "5/5"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "5/5"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "longctx-retrieval",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "FAIL"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "PASS"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "real-03-flow42-parser",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "12/12"
+    },
+    "basalt_20261212": {
+     "accepted": true,
+     "resolved_rc": 0,
+     "tail": "12/12"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "real-04-registry-validator",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "7/13"
+    },
+    "basalt_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "10/13"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  },
+  {
+   "task_id": "real-02-flow42-validator",
+   "arm": "flash-next|basalt|gsq",
+   "status": "NOT_RUN",
+   "reason": "HANDOVER_LEASE_GATE_REFUSED: no authorized idle boundary; guard refuses; dual-GPU lease not available",
+   "accepted": null,
+   "first_pass": null,
+   "truncated": null,
+   "infra_valid": null,
+   "prior_incumbent_evidence": {
+    "gsq_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "12/13"
+    },
+    "basalt_20261212": {
+     "accepted": false,
+     "resolved_rc": 1,
+     "tail": "0/13"
+    },
+    "note": "pre-existing single-pass evidence only; not a current matched control and not reused as a result"
+   }
+  }
+ ],
+ "new_per_task_results": 0,
+ "note": "No model requests were issued. Rows are pre-registered placeholders, not model outcomes."
+}
