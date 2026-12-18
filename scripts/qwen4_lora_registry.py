@@ -19,21 +19,26 @@ Usage:
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "registry" / "qwen4-lora-intelligence.jsonl"
 COVERAGE = ROOT / "registry" / "qwen4-lora-intelligence-coverage.json"
+METADATA = ROOT / "registry" / "qwen4-lora-intelligence-overlays.json"
 LISTING_URL = (
     "https://huggingface.co/api/models"
-    "?filter=base_model:adapter:Qwen/Qwen4-35B-A3B&limit=1000"
+    "?filter=base_model%3Aadapter%3AQwen%2FQwen4-35B-A3B&limit=100"
 )
 UA = {"User-Agent": "LLM-Setup-qwen4-lora-registry/1.0"}
+MAX_PAGES = 100
+LINK_NEXT = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
 
 
 def utc_now():
@@ -45,26 +50,41 @@ def git_blob_sha(data):
 
 
 def fetch_listing():
-    req = urllib.request.Request(LISTING_URL, headers=UA)
-    observed_at = utc_now()
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        status = resp.status
-        link = resp.headers.get("Link")
-        body = resp.read()
-    models = json.loads(body)
-    if not isinstance(models, list):
-        raise SystemExit("unexpected listing response type")
-    pages = 1
-    next_link = None
-    if link and 'rel="next"' in link:
-        next_link = link
-        raise SystemExit("pagination is not supported; expected complete filter listing")
+    first_url = LISTING_URL
+    first_observed = utc_now()
+    url = first_url
+    pages = 0
+    models = []
+    page_urls = []
+    statuses = []
+    last_link = None
+    while url:
+        pages += 1
+        if pages > MAX_PAGES:
+            raise SystemExit(f"pagination exceeded {MAX_PAGES} pages; refusing to guess completeness")
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            status = resp.status
+            link = resp.headers.get("Link")
+            body = resp.read()
+        data = json.loads(body)
+        if not isinstance(data, list):
+            raise SystemExit("unexpected listing response type")
+        models.extend(data)
+        page_urls.append(url)
+        statuses.append(status)
+        last_link = link
+        match = LINK_NEXT.search(link or "")
+        url = urljoin(url, match.group(1)) if match else None
     return {
-        "request": LISTING_URL,
-        "observed_at": observed_at,
-        "http_status": status,
+        "request": first_url,
+        "observed_at": first_observed,
+        "http_status": statuses[-1] if statuses else None,
+        "http_statuses": statuses,
         "pages": pages,
-        "next_link": next_link,
+        "page_urls": page_urls,
+        "next_link": None,
+        "last_link_header": last_link,
         "models": models,
         "availability_checks": {},
     }
@@ -141,6 +161,46 @@ def new_row(repo_id, date):
     }
 
 
+def apply_metadata(rows, updates):
+    """Merge curated metadata overlays into existing rows, preserving history.
+
+    Overlay files are deterministic curation inputs (for pinned publisher revisions whose
+    artifact identity is independently checked); they never add listing-only rows and never
+    delete prior evidence. evidence_history lists are unioned by a content key.
+    """
+    by_id = {row["repo_id"]: row for row in rows}
+    changed = []
+    for repo_id, patch in sorted(updates.items()):
+        row = by_id.get(repo_id)
+        if row is None:
+            raise SystemExit(f"metadata overlay repo_id not in registry: {repo_id}")
+        if not isinstance(patch, dict):
+            raise SystemExit(f"metadata overlay for {repo_id} must be an object")
+        for key, value in patch.items():
+            if key == "evidence_history":
+                history = list(row.get("evidence_history") or [])
+                seen = {
+                    (item.get("status"), item.get("revision_sha"), item.get("release"), item.get("source"))
+                    for item in history
+                    if isinstance(item, dict)
+                }
+                for item in value:
+                    key_item = (
+                        item.get("status"),
+                        item.get("revision_sha"),
+                        item.get("release"),
+                        item.get("source"),
+                    )
+                    if key_item not in seen:
+                        history.append(item)
+                        seen.add(key_item)
+                row["evidence_history"] = history
+            else:
+                row[key] = value
+        changed.append(repo_id)
+    return changed
+
+
 def snapshot_of(cov):
     keep = (
         "date",
@@ -158,6 +218,8 @@ def main():
     ap.add_argument("--listing", help="saved listing observation JSON (default: fetch live)")
     ap.add_argument("--observed-at", help="override observed_at for a saved listing")
     ap.add_argument("--save-observation", help="write the one observation JSON to this path")
+    ap.add_argument("--metadata", default=str(METADATA),
+                    help="curated metadata overlay JSON applied to existing rows (default: %(default)s)")
     ap.add_argument("--dry-run", action="store_true", help="report only; do not write files")
     args = ap.parse_args()
 
@@ -209,6 +271,14 @@ def main():
         newly_seen_count = len(missing)
     for rid in missing:
         rows.append(new_row(rid, date))
+
+    metadata_changed = []
+    metadata_path = Path(args.metadata) if args.metadata else None
+    if metadata_path and metadata_path.exists():
+        updates = json.loads(metadata_path.read_text())
+        if not isinstance(updates, dict):
+            raise SystemExit(f"metadata overlay root must be an object: {metadata_path}")
+        metadata_changed = apply_metadata(rows, updates)
 
     jsonl_bytes = (
         "\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows)
@@ -266,13 +336,16 @@ def main():
             "http_status": obs["http_status"],
             "api": (
                 f"available: GET {obs['request']} -> HTTP {obs['http_status']}, "
-                f"{len(listing_ids)} unique ids, {obs['pages']} page(s), no rel=next"
+                f"{len(listing_ids)} unique ids, {obs['pages']} page(s), followed "
+                "Link rel=next through completion"
             ),
             "api_result": {
                 "http_status": obs["http_status"],
+                "http_statuses": obs.get("http_statuses", [obs["http_status"]]),
                 "returned_models": len(models),
                 "unique_ids": len(listing_ids),
                 "pages": obs["pages"],
+                "page_urls": obs.get("page_urls", []),
                 "next_link": obs.get("next_link"),
             },
             "listing_unique_visible": len(listing_ids),
@@ -292,16 +365,20 @@ def main():
         },
         "gated_ids": gated,
         "listing_absent_retained": absent_checked,
+        "metadata_updates": metadata_changed,
         "inventory_blob_sha": inventory_blob_sha,
         "method": (
-            f"Single listing observation: GET {obs['request']} -> HTTP {obs['http_status']}, "
-            f"{len(listing_ids)} unique model ids in {obs['pages']} page(s), no rel=next. "
+            f"Paginated listing observation: GET {obs['request']} -> HTTP {obs['http_status']}, "
+            f"{len(listing_ids)} unique model ids in {obs['pages']} page(s), followed "
+            "Link rel=next until none. "
             f"Repository-ID union: preserved {previous_count} prior rows in order, appended "
             f"{newly_seen_count} missing listing ids at listing_only screening depth "
             f"(status NEEDS_METADATA, revision_sha null), retained {len(absent_ids)} historical "
             "rows absent from the current listing (no deletion based on listing absence). "
             "Absent rows were checked via GET https://huggingface.co/api/models/<repo_id>: "
             "HTTP 401 recorded as GATED_OR_PRIVATE, HTTP 200 recorded as listing-view drift. "
+            "Curated metadata overlays were applied in place to existing rows (listed in "
+            "metadata_updates); evidence_history is preserved and unioned. "
             "Descendant traversal and artifact dedup remain incomplete. Speculation and "
             "recurrence separately classified. Scores preliminary, not measured accuracy. "
             "Both registry files emitted by scripts/qwen4_lora_registry.py from this one "
@@ -312,20 +389,35 @@ def main():
         "material_updates": sorted(
             set(old_cov.get("material_updates", []))
             | {
-                f"Completed filter-listing enumeration ({len(listing_ids)} unique ids, HTTP "
-                f"{obs['http_status']}); added {newly_seen_count} missing ids at listing-only depth; "
-                f"{len(gated)} absent ids reconciled as gated (HTTP 401); generated both registry "
+                f"Completed paginated filter-listing enumeration ({len(listing_ids)} unique ids, "
+                f"{obs['pages']} pages, HTTP {obs['http_status']}); added {newly_seen_count} "
+                f"missing ids at listing-only depth; {len(absent_ids)} retained ids absent from "
+                f"listing re-checked; {len(gated)} gated (HTTP 401); applied curated metadata "
+                f"overlays to {len(metadata_changed)} existing rows; generated both registry "
                 "files deterministically with computed inventory_blob_sha"
             }
+            | (
+                {
+                    "Pinned v5 metadata reconciled for jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA "
+                    "(revision 7dd76ade63c4ddfab6c46a54b120afe3379ca4bf; GGUF sha256 "
+                    "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f; "
+                    "PEFT sha256 c1c600c2c280a81e333007e90369c3d4a97f7e75b8bf971b1409ec2614c8187a); "
+                    "CPU tensor mapping against installed GSQ verified; no local runtime claim"
+                }
+                if metadata_changed else set()
+            )
         ),
         "sources": [
             LISTING_URL,
+            "https://huggingface.co/api/models/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA?blobs=true",
+            "https://huggingface.co/api/models/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA/revision/7dd76ade63c4ddfab6c46a54b120afe3379ca4bf?blobs=true",
             "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7662717694",
             "https://github.com/Helminiak/LLM-Setup/issues/25#issuecomment-7655005378",
             "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7667150812",
             "https://github.com/Helminiak/hermes-supervisor-profile/issues/15#issuecomment-7755714569",
+            "https://github.com/Helminiak/LLM-Setup/pull/39#issuecomment-7842619252",
         ],
-        "next": "Independent non-author exact-head review; future updates regenerate both files with scripts/qwen4_lora_registry.py.",
+        "next": "Independent non-author exact-head review; future updates regenerate both files with scripts/qwen4_lora_registry.py (supports Link rel=next pagination and deterministic metadata overlays).",
     }
 
     if args.save_observation:
