@@ -89,3 +89,17 @@ Evidence: [Charlie GPU receipt](https://github.com/Helminiak/hermes-supervisor-p
 | Exact fixed-point statistics (`eng07-numeric`) | No grade: incomplete code at 2,500 completion tokens. | Same prompt/model with limit 6,000 finished at 4,940; exact artifact then scored **56/56** without editing it after allowing a harmless literal export in the precheck. Public probe also passed. |
 
 **1/2 first-pass, 2/2 final.** Failures were completion budget and a harness precheck false positive, not detected mathematical errors. Freeze the attempt budget before any matched comparison; distinguish syntax, precheck, grader and correctness failures. [Detailed receipt](https://github.com/Helminiak/LLM-Setup/issues/83#issuecomment-7865867047). Not a matched A/B/C ranking, no Codex or Claude and no production changes.
+
+## 2026-12-19 06:13 ET — Four-worker baseline and lesson transfer
+
+Four Basalt 0.9.0 local request lanes (two per RTX 5090) ran 16 stateless requests on eight fresh deterministic numerical tasks. Each arm used identical model, generation cap and scoring, with alternating arm order on each GPU. The only prompt difference was the short proposed lesson. Both slots on both GPUs were observed active in all four waves; overall wall time was 9.516 s. No paid inference or production change. The expectations were frozen before dispatch (manifest SHA-256 `9c1b564b541b1f8b1472d5be861f27cf244d25254c0efce6f9c0eea01fcc616e`).
+
+| Measure | No-lesson baseline | Lesson added |
+| --- | ---: | ---: |
+| Decimal target probes (4 tasks) | 32/32 | 32/32 |
+| Exact binary64 controls (2 tasks) | 14/16 | 11/16 |
+| Unrelated numerical controls (2 tasks) | 16/16 | 16/16 |
+| **Overall probes** | **62/64** | **59/64** |
+| Full-score tasks | 6/8 | 6/8 |
+
+**Reject this lesson as a general prompt addition.** No new acceptance and three fewer correct control probes. This was a numeric-answer transfer screen, not a native skill activation, code benchmark, model promotion, or fleet throughput ranking. Preserve the original verified correction as case evidence. To try a revised lesson, gate it to an explicitly verified decimal-text code contract and use new task/code fixtures with a separate grader and unaffected binary64 controls. Do not tune or promote against this same set.
