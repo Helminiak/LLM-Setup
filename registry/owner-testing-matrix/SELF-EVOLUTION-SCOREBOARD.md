@@ -133,3 +133,15 @@ Both known-good controls passed their own discriminator and all frozen tests. Th
 | Proposer + challenger + verifier + integrator | 2/2 | 9.057 s | 4,460 | 13,292 |
 
 **Decision:** preserve solo-first routing. On these two repairable defects, four roles added no accepted fixes and used 4.5× the tokens. Serialized timing is a workflow-cost observation, not a four-GPU concurrency result or a formal A/B/C ranking. Next use independent harder defects where solo has actually failed, plus routine passing controls; do not select only wins or extrapolate from two cases. Report SHA-256 `76819e0d7849027b03286ec7bc1c3e19059925935af1fd7171a904362978c165`; pre-run manifest `80ec6a1333cb3283d056816bac7e72e0f0966bfe2b479c200f2a44f3ae5cd71f`.
+
+## Production work ROI ledger (work products, not model promotion)
+
+Use one record per work batch, linked to exact GitHub scope and independently verified artifacts. Track distinct accepted artifacts, first-pass valid drafts, retries, local prompt-plus-completion tokens, paid review usage, and elapsed time from assignment to acceptance. Use `accepted artifacts / elapsed hours` for delivery and `accepted artifacts / observed active GPU-hours` for compute efficiency only when the denominator is measured. A row in a spreadsheet, model request, or retry is not an additional accepted task.
+
+Track each physical GPU separately: active or leased with measured work, idle with an eligible queue, idle with no eligible work, blocked by a gate, restoring, or unobserved. Record start and end of observed work, and separate model load/lease time from observed inference. Do not interpolate utilization from 30-minute point samples. When an idle lane has useful nonconflicting work, fill it; otherwise log why and do not run duplicate benchmarks or break a hold just to increase utilization.
+
+| Batch | Accepted / output | First pass / second pass | Local tokens | Paid calls | GPU evidence |
+| --- | --- | --- | ---: | ---: | --- |
+| Four-worker owner matrix update (Dec 19 06:39 ET) | One verified CSV work product, seven evidence rows; README linked from draft PR #84 | 2/4 valid on first pass; 2 cap-truncated assignments recovered on the restored local route | 14,972 | 0 | Both GPUs sampled with two concurrent active slots; full active GPU-hours and end-to-end utilization not measured. Incumbent GPU routes restored. |
+
+[Batch receipt and verification](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7866303786). No rating or production changes inferred from evidence ingestion.
