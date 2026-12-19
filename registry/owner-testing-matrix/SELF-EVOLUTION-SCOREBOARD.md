@@ -80,3 +80,12 @@ Evidence: [Charlie GPU receipt](https://github.com/Helminiak/hermes-supervisor-p
 | One executed counterexample and rebuttal | Open discriminator 0/1 → 1/1, original 6/8 → 8/8, separate fresh extension 9/10 → 10/10; +1.570s incl. grading | Accept this isolated specimen only; no baseline, production or skill change. |
 
 [Evidence receipt](https://github.com/Helminiak/LLM-Setup/issues/83#issuecomment-7865788304). Combined collaboration/correction 6.788s, one unique accepted specimen. No paid inference or reviews. The useful difference was executing a distinguishing test and making its result the handoff, not merely giving identical models different role names. Not a full A/B/C ranking or native learning qualification.
+
+## 2026-12-19 06:04 ET — Harder engineering screen
+
+| Frozen task | First attempt | Verified disposition |
+| --- | --- | --- |
+| Concurrent latest-contribution aggregator (`eng08-concurrency`) | **35/35** | Accepted first pass; public concurrency/invariants also passed. |
+| Exact fixed-point statistics (`eng07-numeric`) | No grade: incomplete code at 2,500 completion tokens. | Same prompt/model with limit 6,000 finished at 4,940; exact artifact then scored **56/56** without editing it after allowing a harmless literal export in the precheck. Public probe also passed. |
+
+**1/2 first-pass, 2/2 final.** Failures were completion budget and a harness precheck false positive, not detected mathematical errors. Freeze the attempt budget before any matched comparison; distinguish syntax, precheck, grader and correctness failures. [Detailed receipt](https://github.com/Helminiak/LLM-Setup/issues/83#issuecomment-7865867047). Not a matched A/B/C ranking, no Codex or Claude and no production changes.
