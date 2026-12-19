@@ -49,3 +49,13 @@ Owner directs full measured comparison of resident two-worker baseline, four Bas
 
 - C3 isolated Pydantic **2.14.4**, core 2.50.5 and companion dependencies installed with a wheel hash lock. Re-ran exact ChillCodeForge pinned holdout gate offline: **4 passed in 0.27 s**. Lock SHA `41dddf7bb7715f62bbd2f2befce76ed58e8cb9e50eaf0b2ef1f492050e08864a`; receipt SHA `1de89a895b0e85a9b31841107b23146fbab5f328f977bc80c666ae6ff782a5f3`. No production writes.
 - Separate C2 isolated DSPy **3.5.1** and GEPA **0.1.4** installed and import/optimizer CLI help verified offline. Lock SHA `e9fe1f185ab53bf13e818c969c6a3c2bad244e943318f8df0ca4dec8b1621dd0`; receipt SHA `4da35f61d14612ee7003586886019dae8dc87c6d342ef3e0048479d226fcb1e3`. This removes the dependency blocker, not the local model admission/native tool-grader gates. No optimizer or model invocation yet.
+
+## 2026-12-19 05:31 ET — Charlie GPU optimization pilot
+
+| Track | Execution | Result | Disposition |
+| --- | --- | --- | --- |
+| Charlie / Nous GEPA | One actual isolated Basalt 0.9.0 Qwen4 GPU0 eval, exact upstream `d5e0fc6c`; 2 train / 1 validation / 2 reserved holdout; 8.689 s optimization | Optimizer subsample 1/3 → 2/3; validation tied 1/1; returned baseline byte-for-byte | **NO_CHANGE**. Holdout not scored, no production skill changed, normal GPU0 restored, GPU1 untouched. |
+| Delta / formal matched engineering A/B/C | Separate from this synthetic optimizer result | **Not run** | Prioritize current two-worker A first; proceed to four only after lease, runner admission, and independent grading qualify. |
+| Bravo / Hindsight | Tagged 1.3.3 API/client/embed and 2.0.0 plugin across the four active fleet profiles | **Verified live** | Keep rollback and monitor health; no dependency on Bravo for scoring Charlie. |
+
+Evidence: [Charlie GPU receipt](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7865447312) · [Bravo rollout receipt](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7865365134). No Codex or Claude usage. Do not infer accepted engineering tasks/hour or a holdout improvement from this pilot.
