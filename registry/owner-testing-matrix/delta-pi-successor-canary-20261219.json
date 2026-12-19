@@ -1,0 +1,355 @@
+{
+  "state": "REFERENCE_FIXTURES_VERIFIED__CANDIDATE_RUNTIME_NOT_RUN",
+  "successor": {
+    "revision": "a611deb0aa902252cea5898bdbef556713887fed",
+    "published_base_revision_resolved": "849378c8db0d4537b7c6731738147378729d8920",
+    "base_revision_note": "Resolves publisher's cited short SHA; adapter_config does not bind an exact commit.",
+    "header": {
+      "bytes": 11928,
+      "tensors": 80,
+      "rank": 32,
+      "dtype": "F32",
+      "modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "layers": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39
+      ]
+    },
+    "method": "HTTP 206 range-read and parsed safetensors header as data. Full local bytes/deployment compatibility not yet verified. No LoRA applied to the active soak."
+  },
+  "retrospective": [
+    {
+      "day": "Dec 15",
+      "finding": "Correcting inference allocation improved Basalt 17/26 to 22/26 and GSQ 13/26 to 20/26 without changing weights.",
+      "source": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7727819967",
+      "test": "Validate final-answer room separately from reasoning and verify the small keyed output contract before treating a model as wrong."
+    },
+    {
+      "day": "Dec 18",
+      "finding": "Oppi's harness-level analysis is distinct from a LoRA; publisher's aggregate resolved-rate change was +3.2 percentage points in Pi.",
+      "source": "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har",
+      "test": "Use existing receipts to split schema failure, token exhaustion, semantic failure, and unnecessary retries. Do not install the Pi-specific plugin to change Hermes."
+    },
+    {
+      "day": "Dec 8",
+      "finding": "Pi v3 increased accepted throughput on one corrected historical run, yet failed all four analyzer attempts; earlier outputs collided across arms before isolation patch.",
+      "source": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7503150393",
+      "test": "Preserve analyzer/requirements holdouts and separate arm+fixture+repeat outputs. Do not transfer v3 strength or regressions to the new successor."
+    },
+    {
+      "day": "Dec 13",
+      "finding": "Historical Fused Pi-Hermes reached 478.1 vs Basalt 371.7 accepted per summed task-hour, but 61/122 vs 63/122 acceptance and worse protocol conformance. Historical memory-integrity caveats require fresh qualification.",
+      "source": "https://github.com/Helminiak/LLM-Setup/issues/36#issuecomment-7662717694",
+      "test": "Do not revive as default based on throughput; preserve as fallback and require trusted artifacts."
+    }
+  ],
+  "fixture": {
+    "source": "https://github.com/Helminiak/dr100-flow42-adaptive/tree/a888f7d85ee1ce360521c15ea977481b3131fa4f/tools",
+    "path_join": "tools/flow42_observation_join.py",
+    "path_timing": "tools/flow42_replay_timing.py",
+    "protocol": {
+      "output": "Return bare JSON mapping each supplied case ID to the exact first-branch return status. No explanation. Do not send the expected map to a worker.",
+      "size": "Run groups of three first; identical case IDs, ordering, prompt bytes, limits and task isolation across arms. Run one pass per case per arm initially.",
+      "admission": "No adapter or runtime changes in the active soak. CPU metadata preflight only. Test a single lane once exact base, adapter format, model identity, safe lease and rollback are established. Do not compare a different-engine adapter run to Basalt as an adapter-only change."
+    },
+    "groups": [
+      [
+        [
+          "O1",
+          {
+            "source": "market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240
+          },
+          {
+            "source": "read_inside_market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240,
+            "scan_complete": true,
+            "bar_close_ticks": 6240
+          },
+          "CALLBACK_BOUND_READ_ONLY"
+        ],
+        [
+          "O2",
+          {
+            "source": "market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240
+          },
+          {
+            "source": "read_inside_market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-01",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 520,
+            "market_ticks": 6240,
+            "scan_complete": true,
+            "bar_close_ticks": 6240
+          },
+          "MISMATCH:epoch_id"
+        ],
+        [
+          "O3",
+          {
+            "source": "market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240
+          },
+          {
+            "source": "read_inside_market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240,
+            "scan_complete": false,
+            "bar_close_ticks": 6240
+          },
+          "INCOMPLETE_WARMUP"
+        ]
+      ],
+      [
+        [
+          "O4",
+          {
+            "source": "market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240
+          },
+          {
+            "source": "read_inside_market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": true,
+            "market_ticks": 6240,
+            "scan_complete": true,
+            "bar_close_ticks": 6240
+          },
+          "MISMATCH:event_seq"
+        ],
+        [
+          "O5",
+          {
+            "source": "market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": true
+          },
+          {
+            "source": "read_inside_market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 521,
+            "market_ticks": 6240,
+            "scan_complete": true,
+            "bar_close_ticks": 6240
+          },
+          "BAR_NOT_CLOSED_IN_CALLBACK_CLOCK"
+        ],
+        [
+          "O6",
+          {
+            "source": "market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 522,
+            "market_ticks": 6240
+          },
+          {
+            "source": "read_inside_market_data_callback",
+            "clock": "historical_market_clock",
+            "capture_id": "c21",
+            "epoch_id": "replay-02",
+            "instrument": "ES MAR27",
+            "trading_hours": "fixture-ETH",
+            "bars_type": "Minute",
+            "period": 1,
+            "event_seq": 522,
+            "market_ticks": 6240,
+            "scan_complete": true,
+            "bar_close_ticks": 6240
+          },
+          "CALLBACK_BOUND_READ_ONLY"
+        ]
+      ],
+      [
+        [
+          "P1",
+          {
+            "source": "strategy_observed",
+            "observed": 6240,
+            "next_print": 6243,
+            "coverage": [
+              6238,
+              6243
+            ],
+            "max_delay": 3
+          },
+          "QUALIFIED_PRINT_TIME_ONLY"
+        ],
+        [
+          "P2",
+          {
+            "source": "formation_proxy",
+            "observed": 6240,
+            "next_print": 6240,
+            "coverage": [
+              6238,
+              6243
+            ],
+            "max_delay": 3
+          },
+          "UNVERIFIED_OBSERVATION"
+        ],
+        [
+          "P3",
+          {
+            "source": "strategy_observed",
+            "observed": 6240,
+            "next_print": 6240,
+            "coverage": null,
+            "max_delay": 3
+          },
+          "AMBIGUOUS_SAME_TIMESTAMP"
+        ]
+      ],
+      [
+        [
+          "P4",
+          {
+            "source": "strategy_observed",
+            "observed": 6240,
+            "next_print": 6244,
+            "coverage": null,
+            "max_delay": 3
+          },
+          "PRINT_TOO_LATE"
+        ],
+        [
+          "P5",
+          {
+            "source": "strategy_observed",
+            "observed": 6240,
+            "next_print": 6243,
+            "coverage": [
+              6241,
+              6244
+            ],
+            "max_delay": 3
+          },
+          "UNVERIFIED_CONTINUOUS_COVERAGE"
+        ],
+        [
+          "P6",
+          {
+            "source": "strategy_observed",
+            "observed": 6240,
+            "next_print": null,
+            "coverage": [
+              6238,
+              6243
+            ],
+            "max_delay": true
+          },
+          "INVALID_CLOCK_OR_DELAY"
+        ]
+      ]
+    ]
+  },
+  "cost_design": {
+    "top_metrics": [
+      "Independent accepted changes per elapsed wall hour, including retries, review and restore",
+      "Paid frontier quota/calls/tokens per accepted artifact (or per escalated task when no artifact is accepted)",
+      "Local energy per accepted artifact, measured at wall for dollar conversion",
+      "Local completion tokens per accepted task; report common-solved paired comparison, and explicit undefined when zero accepted"
+    ],
+    "exclude": [
+      "Stock utilization, requests returned, and acceptance of synthetic fixture labels are not production ROI or a paid-review replacement rate",
+      "No claim of cash/quota savings without a matched baseline",
+      "GPU-board watts are not whole-system wall energy"
+    ],
+    "sequence": [
+      "Entry canary: 12 expected outcomes checked against both exact pinned functions. Small groups of three IDs avoid treating one dropped result as 96 failures.",
+      "If matched baseline and adapter both pass mandatory checks, test bounded realistic repo tasks with exactly matching output budget and complexity. Track standard/long contexts separately and include held-out analyzer/protocol cases.",
+      "Evaluate same-engine base vs Pi first; separately compare best four-role plan against solo/small local plan with independent grading. Compare paid reviews avoided only if accepted quality and escalation rules match. No automatic promotion."
+    ]
+  }
+}
