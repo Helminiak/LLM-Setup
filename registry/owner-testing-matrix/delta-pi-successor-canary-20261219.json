@@ -1,5 +1,5 @@
 {
-  "state": "REFERENCE_FIXTURES_VERIFIED__CANDIDATE_RUNTIME_NOT_RUN",
+  "state": "FULL_PINNED_BYTES_AND_CPU_FIXTURES_VERIFIED__CANDIDATE_RUNTIME_NOT_RUN",
   "successor": {
     "revision": "a611deb0aa902252cea5898bdbef556713887fed",
     "published_base_revision_resolved": "849378c8db0d4537b7c6731738147378729d8920",
@@ -28,7 +28,10 @@
         39
       ]
     },
-    "method": "HTTP 206 range-read and parsed safetensors header as data. Full local bytes/deployment compatibility not yet verified. No LoRA applied to the active soak."
+    "method": "Verified complete local safetensors as inert data against publisher LFS SHA-256 and checked 80 tensor descriptors. No candidate model request, runtime load, or adapter application.",
+    "artifact_bytes": 27537056,
+    "artifact_sha256": "5f061474dc444496764d8f69412aba779024b3918b0a2ac1412547e28c6cf482",
+    "full_file_verified_at_local": "2026-12-19 13:32 ET"
   },
   "retrospective": [
     {
