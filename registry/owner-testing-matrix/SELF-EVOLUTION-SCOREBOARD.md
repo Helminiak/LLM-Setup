@@ -115,3 +115,21 @@ Four Basalt 0.9.0 local request lanes (two per RTX 5090) ran 16 stateless reques
 All four Basalt lanes were observed active together. Two independent author/challenger pairings followed by two integrator calls, unchanged frozen graders, and no frontier use. Initial invalid scores were harness problems: the sandbox did not present the raw response at the grader's expected path, and the precheck rejected two specific harmless type-name expressions in errors. Regraded the same artifacts; no inference replay, test edits, or production change. Six local requests consumed 17,976 prompt-plus-completion tokens, of which 7,056 were integrator calls; the two author calls alone used 6,834. Role run including initial grading was 11.848 s; not a matched throughput estimate.
 
 Both arms also passed fresh public challenges: very large exact statistics and genuine negative-half zero, detached snapshots and both arrival orders for event ties. The referee corrected the worker's sign on its proposed zero example before running it. The concurrency integrator returned byte-identical code; statistics code changed but earned no added points. **Use the cheap passing solo result for these cases; reserve the four-role route for an executed failure or substantive disagreement.** Not formal A/B/C acceptance. Evidence receipt SHA-256 `4fa3bfa9608a0deb467b103a608e781e2cc1652a70a304208cee2278d690a1b1`; pinned fixture `69e754eb956ac610472d8b42e1ef5c1061578cb9` and grader checkout `7bef6bcd1a016ec36faa88d95dd237d542011f47`.
+
+## 2026-12-19 06:29 ET — Broken-input / held-out / equal-budget workflow screen
+
+Existing ENG07 and ENG08 negative controls, known-good controls and frozen graders. Same resident local Basalt for both arms; the four roles were serialized after the temporary four-slot stage ended. Alternated arm order across tasks. Matched caps: 8,500 total allowed completion tokens and 75 seconds per task/arm; recorded actual spend below. The grader and separate held-out checks were not shown to the model. No paid calls, model reload, service change, or production promotion.
+
+| Fixture | Known-bad score and executed falsifier | Solo repair | Four-role repair |
+| --- | --- | --- | --- |
+| ENG07 exact statistics | **51/56**; rounding mean of 4 and 5 to zero places returned 5, not 4 | **56/56**; discriminator and unseen checks pass | **56/56**; discriminator and unseen checks pass |
+| ENG08 concurrent aggregator | **34/35**; forced overlapping duplicate returned two acceptances, not one | **35/35**; discriminator and unseen checks pass | **35/35**; discriminator and unseen checks pass |
+
+Both known-good controls passed their own discriminator and all frozen tests. The ENG08 discriminator instrumented the supplied lock and forced the two arrivals before either could acquire it; the uninstrumented held-out check uses public APIs and separate cases. The ENG07 held-out panel covers signed ties, large exact arithmetic, non-tie behavior, iterator and validation controls.
+
+| Workflow | Accepted | Actual wall including checks | Completion tokens | Prompt + completion tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Solo plus grader | 2/2 | 2.898 s | 1,292 | 2,953 |
+| Proposer + challenger + verifier + integrator | 2/2 | 9.057 s | 4,460 | 13,292 |
+
+**Decision:** preserve solo-first routing. On these two repairable defects, four roles added no accepted fixes and used 4.5× the tokens. Serialized timing is a workflow-cost observation, not a four-GPU concurrency result or a formal A/B/C ranking. Next use independent harder defects where solo has actually failed, plus routine passing controls; do not select only wins or extrapolate from two cases. Report SHA-256 `76819e0d7849027b03286ec7bc1c3e19059925935af1fd7171a904362978c165`; pre-run manifest `80ec6a1333cb3283d056816bac7e72e0f0966bfe2b479c200f2a44f3ae5cd71f`.
