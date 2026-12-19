@@ -1,0 +1,213 @@
+{
+  "first_pass": {
+    "result": "HOLD",
+    "roles": 4,
+    "actual_verifier_tool_called": true,
+    "grader_admission_rejected_local_helpers": true,
+    "local_tokens": 11922
+  },
+  "correction": {
+    "code_changed": false,
+    "run": "22/22 on unchanged source, including challenger lowercase status",
+    "packet": {
+      "candidate_sha": "f93ce1d87d54dcb7545b50efdd398f30a39a7d398aae21385f730dc791789c95",
+      "disposition": "READY_FOR_INTEGRATOR",
+      "end_state": "complete",
+      "expected_case_ids": [
+        "absent-receipt-pin",
+        "bad-artifact-chars",
+        "bad-receipt-type",
+        "blank-runtime",
+        "candidate-absent",
+        "cpu-only-publisher-metadata",
+        "different-base",
+        "different-runtime",
+        "good",
+        "identity-only",
+        "incomplete-sample",
+        "incorrect-status",
+        "invalid-case-count",
+        "lowercase-publisher-pass",
+        "missing-revision",
+        "other-weights-same-repo",
+        "receipt-missing-suite",
+        "short-rev",
+        "type-bool-count",
+        "type-float-count",
+        "uppercase-artifact",
+        "wrong-required-count"
+      ],
+      "failed_case_ids": [],
+      "invalid_rows": [],
+      "missing_case_ids": [],
+      "missing_roles": [],
+      "packet_sha256": "dff3b29ad7fff6896b50e57e0d59c55d362cf716edb98bb0117cf9d6825798ee",
+      "roles": {
+        "challenger": true,
+        "integrator": true,
+        "proposer": true,
+        "verifier": true
+      },
+      "round_id": "delta-exact-qualification-receipt-20261219",
+      "rows": [
+        {
+          "actual": "MISMATCH",
+          "case_id": "absent-receipt-pin",
+          "expected": "MISMATCH",
+          "passed": true
+        },
+        {
+          "actual": "UNPINNED",
+          "case_id": "bad-artifact-chars",
+          "expected": "UNPINNED",
+          "passed": true
+        },
+        {
+          "actual": "MISMATCH",
+          "case_id": "bad-receipt-type",
+          "expected": "MISMATCH",
+          "passed": true
+        },
+        {
+          "actual": "UNPINNED",
+          "case_id": "blank-runtime",
+          "expected": "UNPINNED",
+          "passed": true
+        },
+        {
+          "actual": "UNPINNED",
+          "case_id": "candidate-absent",
+          "expected": "UNPINNED",
+          "passed": true
+        },
+        {
+          "actual": "IDENTITY_ONLY",
+          "case_id": "cpu-only-publisher-metadata",
+          "expected": "IDENTITY_ONLY",
+          "passed": true
+        },
+        {
+          "actual": "MISMATCH",
+          "case_id": "different-base",
+          "expected": "MISMATCH",
+          "passed": true
+        },
+        {
+          "actual": "MISMATCH",
+          "case_id": "different-runtime",
+          "expected": "MISMATCH",
+          "passed": true
+        },
+        {
+          "actual": "SCREENED_PASS_REVIEW_REQUIRED",
+          "case_id": "good",
+          "expected": "SCREENED_PASS_REVIEW_REQUIRED",
+          "passed": true
+        },
+        {
+          "actual": "IDENTITY_ONLY",
+          "case_id": "identity-only",
+          "expected": "IDENTITY_ONLY",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "incomplete-sample",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "incorrect-status",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "invalid-case-count",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "lowercase-publisher-pass",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "UNPINNED",
+          "case_id": "missing-revision",
+          "expected": "UNPINNED",
+          "passed": true
+        },
+        {
+          "actual": "MISMATCH",
+          "case_id": "other-weights-same-repo",
+          "expected": "MISMATCH",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "receipt-missing-suite",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "UNPINNED",
+          "case_id": "short-rev",
+          "expected": "UNPINNED",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "type-bool-count",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "type-float-count",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        },
+        {
+          "actual": "UNPINNED",
+          "case_id": "uppercase-artifact",
+          "expected": "UNPINNED",
+          "passed": true
+        },
+        {
+          "actual": "NOT_QUALIFIED",
+          "case_id": "wrong-required-count",
+          "expected": "NOT_QUALIFIED",
+          "passed": true
+        }
+      ],
+      "schema": "fleet.review-packet.v1",
+      "source": {
+        "assertion": "A pinned identity and CPU header mapping do not establish runtime qualification.",
+        "ref": "LLM-Setup pinned PR39 overlay",
+        "rev": "59add9a0b16ec880adfeb2cd90ac1247c3d34173"
+      },
+      "tool_call_id": "call_f97d0a8c62bd4c11a671eccf"
+    },
+    "reviewer": {
+      "guard_incomplete": "false",
+      "paid_calls": 0,
+      "served_model": "qwen4-35b-a3b",
+      "standing_runtime": "Basalt 0.7.1 GPU0",
+      "text": "**RELEASE**\n\nAll three release conditions are satisfied:\n\n1. **Disposition:** `READY_FOR_INTEGRATOR` ✓\n2. **All 22 cases pass:** Every row in the packet has `\"passed\": true`, and the count of rows (22) matches the `expected_case_ids` list with no missing or failed case IDs. ✓\n3. **Lowercase status is NOT_QUALIFIED:** The `lowercase-publisher-pass` case has `\"actual\": \"NOT_QUALIFIED\"` and `\"expected\": \"NOT_QUALIFIED\"`, confirming the concrete lowercase status test passes. ✓\n\nNo discrepancies found. The packet is internally consistent, all roles are present, and the candidate SHA and packet SHA are bound.",
+      "usage": {
+        "completion_tokens": 421,
+        "prompt_tokens": 1051,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 1472
+      }
+    },
+    "packaged_independent_cases": 22
+  },
+  "scope": "Registry receipt verifier only. No V5/model runtime loaded, no actual candidate qualification, no network runtime or promotion.",
+  "rollback": "Both original guards healthy, temporary listeners closed, absent claim/phase, own backup timer inactive."
+}
