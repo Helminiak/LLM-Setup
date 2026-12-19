@@ -3,7 +3,7 @@
 **Purpose:** Quantifiable incremental improvement, accuracy first. This is a derived owner view, not a replacement for [TESTING_BOOK.md](../TESTING_BOOK.md), the JSONL registry, or source issue decisions. No runtime changes or promotions. Blank means unavailable, not zero. Repeated records across panels are intentionally not summed as independent experiments.
 
 - [Overview](overview.csv): principal conclusions and evidence.
-- [Result matrix](result-matrix.csv): 88 result/control rows, including 33 archival records, published Dec 11–12 results, current pending v5 test. Accuracy is accepted/attempted; contextual percentage-point deltas are descriptive only, not claims of a one-variable improvement.
+- [Result matrix](result-matrix.csv): 89 result/control rows, including 33 archival records, published Dec 11–12 results, current pending v5 test. Accuracy is accepted/attempted; contextual percentage-point deltas are descriptive only, not claims of a one-variable improvement.
 - [Corrected 122-task scorecard](122-scorecard.csv): eight configurations, not the withdrawn first scorecard or 27-task ranking.
 - [Task detail](task-detail.csv): 143 aggregate task rows; not individual hidden fixture prompts or protected records.
 - [Configuration history](config-history.csv): exact recorded configuration identifiers/hash prefixes for 33 archived records; shape completeness is not qualification.
