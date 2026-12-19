@@ -70,3 +70,13 @@ Evidence: [Charlie GPU receipt](https://github.com/Helminiak/hermes-supervisor-p
 | Cost | No Codex/Claude calls. | Let repeatable checks reject first; reserve independent paid review for high-impact issues the local workflow cannot resolve. |
 
 [Four-slot receipt](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7865694677) · [Actual numeric result](https://github.com/Helminiak/LLM-Setup/issues/83#issuecomment-7865720917).
+
+## 2026-12-19 05:58 ET — Evidence-first correction
+
+| Approach | Independent result | Decision |
+| --- | --- | --- |
+| Four identical, independent attempts | All 6/8, byte-identical, zero accepted; 1.522s incl. grading | Reject. |
+| Defender, challenger, skeptic and integrator pass | Integrated 6/8; first fresh extension 8/10 for both old/new; 5.218s incl. grading | Critique alone changed wording, not correctness. |
+| One executed counterexample and rebuttal | Open discriminator 0/1 → 1/1, original 6/8 → 8/8, separate fresh extension 9/10 → 10/10; +1.570s incl. grading | Accept this isolated specimen only; no baseline, production or skill change. |
+
+[Evidence receipt](https://github.com/Helminiak/LLM-Setup/issues/83#issuecomment-7865788304). Combined collaboration/correction 6.788s, one unique accepted specimen. No paid inference or reviews. The useful difference was executing a distinguishing test and making its result the handoff, not merely giving identical models different role names. Not a full A/B/C ranking or native learning qualification.
