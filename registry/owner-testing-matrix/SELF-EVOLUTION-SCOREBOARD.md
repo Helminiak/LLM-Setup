@@ -59,3 +59,14 @@ Owner directs full measured comparison of resident two-worker baseline, four Bas
 | Bravo / Hindsight | Tagged 1.3.3 API/client/embed and 2.0.0 plugin across the four active fleet profiles | **Verified live** | Keep rollback and monitor health; no dependency on Bravo for scoring Charlie. |
 
 Evidence: [Charlie GPU receipt](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7865447312) · [Bravo rollout receipt](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7865365134). No Codex or Claude usage. Do not infer accepted engineering tasks/hour or a holdout improvement from this pilot.
+
+## 2026-12-19 05:54 ET — Four-Basalt capacity and first real fixture
+
+| Measure | Verified result | Decision |
+| --- | --- | --- |
+| Local setup | Basalt 0.9.0, one model per RTX 5090 and two slots per GPU. Four active in the same sample, four short answers correct, 0.560–0.611s each. Both servers report 131072 configured per slot. | **Capacity smoke PASS**, not a long-context or throughput qualification. Thirty-minute stage only; incumbent restore armed. |
+| One real engineering fixture | Frozen `num-half-even`; four deterministic same-model runs, byte-identical candidate, all 6/8 against the independent sandboxed checker. **Zero accepted artifacts**, 1.522s including grading. | **FAIL**, no baseline move. One unique task, not four. Formal A/B/C remains unranked. |
+| Charlie learning input | Binary-float expansion was mistakenly used for a decimal half-even contract; independent check caught two ties. | Record as a **proposed lesson only**. Compare on fresh unseen ties and nearby non-ties with no-skill/neutral/candidate; do not apply or claim gain. |
+| Cost | No Codex/Claude calls. | Let repeatable checks reject first; reserve independent paid review for high-impact issues the local workflow cannot resolve. |
+
+[Four-slot receipt](https://github.com/Helminiak/hermes-supervisor-profile/issues/29#issuecomment-7865694677) · [Actual numeric result](https://github.com/Helminiak/LLM-Setup/issues/83#issuecomment-7865720917).
