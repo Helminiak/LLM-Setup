@@ -103,3 +103,15 @@ Four Basalt 0.9.0 local request lanes (two per RTX 5090) ran 16 stateless reques
 | Full-score tasks | 6/8 | 6/8 |
 
 **Reject this lesson as a general prompt addition.** No new acceptance and three fewer correct control probes. This was a numeric-answer transfer screen, not a native skill activation, code benchmark, model promotion, or fleet throughput ranking. Preserve the original verified correction as case evidence. To try a revised lesson, gate it to an explicitly verified decimal-text code contract and use new task/code fixtures with a separate grader and unaffected binary64 controls. Do not tune or promote against this same set.
+
+## 2026-12-19 06:17 ET — Four-worker collective retest on frozen engineering fixtures
+
+| Existing fixture | Independent author | After peer challenge and integration |
+| --- | ---: | ---: |
+| ENG07 exact fixed-point statistics | 56/56 | 56/56 |
+| ENG08 concurrent aggregator | 35/35 | 35/35 |
+| **Total** | **91/91; 2/2 accepted** | **91/91; 2/2 accepted** |
+
+All four Basalt lanes were observed active together. Two independent author/challenger pairings followed by two integrator calls, unchanged frozen graders, and no frontier use. Initial invalid scores were harness problems: the sandbox did not present the raw response at the grader's expected path, and the precheck rejected two specific harmless type-name expressions in errors. Regraded the same artifacts; no inference replay, test edits, or production change. Six local requests consumed 17,976 prompt-plus-completion tokens, of which 7,056 were integrator calls; the two author calls alone used 6,834. Role run including initial grading was 11.848 s; not a matched throughput estimate.
+
+Both arms also passed fresh public challenges: very large exact statistics and genuine negative-half zero, detached snapshots and both arrival orders for event ties. The referee corrected the worker's sign on its proposed zero example before running it. The concurrency integrator returned byte-identical code; statistics code changed but earned no added points. **Use the cheap passing solo result for these cases; reserve the four-role route for an executed failure or substantive disagreement.** Not formal A/B/C acceptance. Evidence receipt SHA-256 `4fa3bfa9608a0deb467b103a608e781e2cc1652a70a304208cee2278d690a1b1`; pinned fixture `69e754eb956ac610472d8b42e1ef5c1061578cb9` and grader checkout `7bef6bcd1a016ec36faa88d95dd237d542011f47`.
