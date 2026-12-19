@@ -1,0 +1,34 @@
+{
+  "engine": "Basalt 0.9.0",
+  "physical_gpu": 0,
+  "status": "CANARY_PASS",
+  "evidence_sha256": "5cfe05d14f9bc1c9b6307ee051222008f8944a6ba696c7124a7e035dc0457e89",
+  "requests": [
+    {
+      "input_tokens": 119486,
+      "output_tokens": 195,
+      "cached_tokens": 0,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "seconds": 4.743
+    },
+    {
+      "input_tokens": 119488,
+      "output_tokens": 195,
+      "cached_tokens": 0,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "seconds": 8.151
+    }
+  ],
+  "distinct_request_ids": true,
+  "two_active_slots_sampled": true,
+  "min_free_vram_mib": 5130,
+  "samples": 82,
+  "candidate_cgroup_peak_bytes": 11829882880,
+  "cycle_including_restore_seconds": 43.38,
+  "original_gpu0_verified_restored": true,
+  "gpu1_pid_unchanged": true,
+  "paid_usage": false,
+  "scope": "One warm-up-to-restoration canary with a single synthetic patch-selection fixture in two distinct approximately 120K-token inputs. Passed exact bare JSON and executable regressions. No full two-card or sustained-load test and no permanent change."
+}
