@@ -11,7 +11,7 @@ Scope: [fleet modernization #29](https://github.com/Helminiak/hermes-supervisor-
 | Basalt first → verified reject → GSQ | 5/6 / 3.767 s | 4/6 / 5.329 s | Screen lead; 9/12 at 31% less elapsed total vs GSQ |
 | Mixed parallel, assignment A | 4/6 / 2.334 s | 2/6 / 3.116 s | Below matched quality |
 | Mixed parallel, assignment B | 3/6 / 3.009 s | Not repeated | Below matched quality |
-| Same-task peer evidence vs independent drafts | Not run | Not run | Next bounded swarm trial |
+| Same-task peer evidence vs independent drafts | Not applicable | Both 3/4; peer 5.210 s / independent 4.295 s | Sending the draft did not improve accuracy; 21.3% slower on this screen |
 | Formal A: current two-worker baseline | Not run | Not run | Existing runner admission/isolated grader |
 | Formal B: four Basalt, two per GPU | Not run | Not run | Supported GPU handover and rollback required |
 | Formal C: two Basalt plus two GSQ | Not run | Not run | Supported GPU handover and rollback required |
@@ -23,9 +23,9 @@ Scope: [fleet modernization #29](https://github.com/Helminiak/hermes-supervisor-
 
 | Stage | Pinned component | What must be proven | Verified result |
 | --- | --- | --- | --- |
-| C1 capture | Ryonakae `c952380c72e2dd32c6115b52a558d31979e6da4c` | One verified correction, replay dedup, provenance, no unrelated data export or live write | Source reviewed; runtime qualification pending |
-| C2 proposal | Nous Research `d5e0fc6c2f11f0aa9b6be5f9315b1992e3272e35` | Explicit local route, one bounded artifact-only proposal; no `--apply`, same pinned model versus no/neutral skill control | DSPy/GEPA absent from inspected host environment; optimizer not run |
-| C3 evaluation and release gate | ChillCodeForge `dd8fec4c214e65224a0c7aa9943d111de04637aa` | Independent frozen graders, reject regression/irrelevance, immutable candidate, rollback dry-run | Source reviewed; runtime qualification pending |
+| C1 capture | Ryonakae `c952380c72e2dd32c6115b52a558d31979e6da4c` | One verified correction, replay dedup, provenance, no unrelated data export or live write | 28 outcome-observer component tests PASS; actual Hermes capture/replay not run |
+| C2 proposal | Nous Research `d5e0fc6c2f11f0aa9b6be5f9315b1992e3272e35` | Explicit local route, one bounded artifact-only proposal; no `--apply`, same pinned model versus no/neutral skill control | 5 pair-gate component tests PASS; DSPy/GEPA absent, local optimizer not run |
+| C3 evaluation and release gate | ChillCodeForge `dd8fec4c214e65224a0c7aa9943d111de04637aa` | Independent frozen graders, reject regression/irrelevance, immutable candidate, rollback dry-run | Holdout test collection blocked: no Pydantic in isolated interpreter; zero tests run |
 | C4 integrated loop | Existing Hermes orchestration; Hindsight supports recall only | Capture real correction, propose in isolation, compare fresh native-tool tasks, prove reduced recurrence | Not run under this campaign |
 | Dojo P1 | `ee114e72e18b13d3aeb4b76a8d1ade0916972248` | Read-only telemetry can nominate failures; cannot grade or promote | Not run in trial; no auto-fixer |
 
@@ -37,3 +37,8 @@ Scope: [fleet modernization #29](https://github.com/Helminiak/hermes-supervisor-
 - Record exact source/model/adapter/config, fixtures and grader IDs, run ID, first-pass and final accepted, failure recurrence, regressions, retries, wall time including review and rework, tokens/cache, memory, and evidence. Count accepted unique tasks only. No hidden answer leakage.
 - Quality is a gate, then rank by accepted unique tasks per elapsed hour. Existing Charlie native-pilot criteria apply where relevant: ≥2 additional accepted cases, zero targeted recurrence, ≤20% overhead, and no regressions. Short smoke results cannot pass this gate.
 - One bounded claim per distinct experiment. Reuse existing harness and failure families. Do not co-install the two overlapping plugins, modify production, swap under another lease, touch OFEB, or start paid inference, training, and external data uploads. No automatic promotion.
+
+## First overnight checkpoint
+
+- Same-task peer draft handoff, 4 synthetic cases, matched two model requests per case: **3/4 in 5.210 s / 1,244 completion tokens** vs independent verified drafts **3/4 in 4.295 s / 1,147 tokens**. No accepted answer rescued by the peer draft. GPU PIDs unchanged. One-way draft sharing is not evidence for or against a trained shared-board swarm. Evidence SHA `2b36ab8814e815db68fb3d66a38d00e63ff2da14c0486f418332947ba3621918`.
+- Pinned Charlie component checks: disposable extracted source, no-network/read-only sandbox, no install or live service touch. C1 `tests/test_outcome_observer.py`: 28 passed; C2 `tests/core/test_pair_gate.py`: 5 passed; C3 `tests/unit/test_holdout_gate.py`: zero, import path corrected once, then isolated Python lacked Pydantic. Combined initial receipt `ddd337b1142a474a62014f7f3d048d1618003f391c1c35ad3ee6fa761fa03e09`; C3 follow-up `719375048fde4e5b114c8f6ec69e3d5bf4c5c7a1a313796fdfd1f1df2136345e`. These are component tests only, not proof of learning gains. Next reuse a compatible existing isolated env or stage only minimal pinned dependencies without production writes.
