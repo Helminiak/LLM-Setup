@@ -1,0 +1,393 @@
+{
+ "id": "01",
+ "title": "Round 1: 8 single-change ideas screened, best 2 confirmed on all 14 tasks x both GPUs",
+ "notes": "Ideas were screened on the 7 hardest tuning tasks x 2 reps (14 cards each); a corrected task (contradictory visible test) was excluded from every comparison and re-baselined separately.",
+ "ideas": [
+  {
+   "name": "reason_low",
+   "change": "agent.reasoning_effort: low",
+   "undo": "remove agent.reasoning_effort from the worker config",
+   "decision": "kept (tokens)",
+   "why": "quality held (41/42 correct); per-task output tokens -29% (band 0.59-0.86) vs chance floor 0.92; seconds not clearly better"
+  },
+  {
+   "name": "maxturns40",
+   "change": "agent.max_turns 28 -> 40",
+   "undo": "set max_turns back to 28",
+   "decision": "dropped",
+   "why": "+1 card over base is within chance (SD ~1.1); seconds ratio band 0.75-1.00 overlaps chance floor"
+  },
+  {
+   "name": "soul_verify",
+   "change": "instruction: re-run/re-read the deliverable once before completing",
+   "undo": "remove the appended instruction",
+   "decision": "dropped",
+   "why": "no measurable change in score, seconds or tokens"
+  },
+  {
+   "name": "card_goalfirst",
+   "change": "card template: deliverable first plus large-file rules",
+   "undo": "use the default card template",
+   "decision": "dropped (not confirmed)",
+   "why": "-0.8 cards vs base (within chance); tokens -27% on 6 tasks but not confirmed on 14"
+  },
+  {
+   "name": "terse",
+   "change": "instruction: no narration, one-line messages",
+   "undo": "remove the appended instruction",
+   "decision": "dropped (not confirmed)",
+   "why": "tokens -41% on 6 tasks but score -0.8 cards (within chance); not confirmed on all 14 tasks"
+  },
+  {
+   "name": "sample_t03",
+   "change": "sampling temperature 0.3, top_p 0.9",
+   "undo": "remove extra_body from worker config",
+   "decision": "dropped",
+   "why": "-0.8 cards and 1 failure; seconds not clearly better"
+  },
+  {
+   "name": "save_early",
+   "change": "instruction: write first version of deliverable early",
+   "undo": "remove the appended instruction",
+   "decision": "dropped",
+   "why": "slowest idea (one card took 12.5 min), 1 failure"
+  },
+  {
+   "name": "retry_wording",
+   "change": "instruction: after the same failure twice, change approach",
+   "undo": "remove the appended instruction",
+   "decision": "dropped",
+   "why": "no measurable change"
+  }
+ ],
+ "runs": {
+  "screen_reason_low": {
+   "cards": 12,
+   "correct": 12.0,
+   "correct_pct": 100.0,
+   "failures": 0,
+   "mean_seconds_per_card": 42.3,
+   "mean_output_tokens": 9111,
+   "mean_input_tokens": 19044,
+   "mean_busy_slots_at_start": 4,
+   "by_task_type": {
+    "coding": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "screen_maxturns40": {
+   "cards": 12,
+   "correct": 12.0,
+   "correct_pct": 100.0,
+   "failures": 0,
+   "mean_seconds_per_card": 37.5,
+   "mean_output_tokens": 12865,
+   "mean_input_tokens": 12376,
+   "mean_busy_slots_at_start": 3.67,
+   "by_task_type": {
+    "coding": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "confirm_reason_low_both_gpus": {
+   "cards": 26,
+   "correct": 26.0,
+   "correct_pct": 100.0,
+   "failures": 0,
+   "mean_seconds_per_card": 28.6,
+   "mean_output_tokens": 5693,
+   "mean_input_tokens": 20364,
+   "mean_busy_slots_at_start": 3,
+   "by_task_type": {
+    "coding": {
+     "correct": 6.0,
+     "cards": 6
+    },
+    "debugging": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "long file": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "reasoning": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "tool use": {
+     "correct": 6.0,
+     "cards": 6
+    }
+   }
+  },
+  "confirm_maxturns40_both_gpus": {
+   "cards": 26,
+   "correct": 26.0,
+   "correct_pct": 100.0,
+   "failures": 0,
+   "mean_seconds_per_card": 26.5,
+   "mean_output_tokens": 7114,
+   "mean_input_tokens": 18449,
+   "mean_busy_slots_at_start": 3.77,
+   "by_task_type": {
+    "coding": {
+     "correct": 6.0,
+     "cards": 6
+    },
+    "debugging": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "long file": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "reasoning": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "tool use": {
+     "correct": 6.0,
+     "cards": 6
+    }
+   }
+  },
+  "screen_soul_verify": {
+   "cards": 12,
+   "correct": 12.0,
+   "correct_pct": 100.0,
+   "failures": 0,
+   "mean_seconds_per_card": 41.6,
+   "mean_output_tokens": 11710,
+   "mean_input_tokens": 14432,
+   "mean_busy_slots_at_start": 3.92,
+   "by_task_type": {
+    "coding": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "screen_card_goalfirst": {
+   "cards": 12,
+   "correct": 11.0,
+   "correct_pct": 91.7,
+   "failures": 0,
+   "mean_seconds_per_card": 47.0,
+   "mean_output_tokens": 8305,
+   "mean_input_tokens": 11122,
+   "mean_busy_slots_at_start": 3.83,
+   "by_task_type": {
+    "coding": {
+     "correct": 3.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "screen_terse": {
+   "cards": 12,
+   "correct": 11.0,
+   "correct_pct": 91.7,
+   "failures": 0,
+   "mean_seconds_per_card": 55.3,
+   "mean_output_tokens": 7778,
+   "mean_input_tokens": 18454,
+   "mean_busy_slots_at_start": 4,
+   "by_task_type": {
+    "coding": {
+     "correct": 3.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "screen_sample_t03": {
+   "cards": 12,
+   "correct": 11.0,
+   "correct_pct": 91.7,
+   "failures": 0,
+   "mean_seconds_per_card": 32.7,
+   "mean_output_tokens": 11776,
+   "mean_input_tokens": 11392,
+   "mean_busy_slots_at_start": 3.58,
+   "by_task_type": {
+    "coding": {
+     "correct": 3.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "screen_save_early": {
+   "cards": 12,
+   "correct": 12.0,
+   "correct_pct": 100.0,
+   "failures": 1,
+   "mean_seconds_per_card": 104.6,
+   "mean_output_tokens": 13662,
+   "mean_input_tokens": 23419,
+   "mean_busy_slots_at_start": 1.42,
+   "by_task_type": {
+    "coding": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  },
+  "screen_retry_wording": {
+   "cards": 12,
+   "correct": 12.0,
+   "correct_pct": 100.0,
+   "failures": 0,
+   "mean_seconds_per_card": 49.4,
+   "mean_output_tokens": 12120,
+   "mean_input_tokens": 20680,
+   "mean_busy_slots_at_start": 3.08,
+   "by_task_type": {
+    "coding": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "debugging": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "long file": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "review": {
+     "correct": 2.0,
+     "cards": 2
+    },
+    "tool use": {
+     "correct": 2.0,
+     "cards": 2
+    }
+   }
+  }
+ }
+}

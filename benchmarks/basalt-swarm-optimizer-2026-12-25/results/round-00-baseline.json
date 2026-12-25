@@ -5,22 +5,22 @@
  "ideas": [],
  "runs": {
   "pass1_all_workers": {
-   "cards": 56,
-   "correct": 54.0,
-   "correct_pct": 96.4,
+   "cards": 52,
+   "correct": 51.0,
+   "correct_pct": 98.1,
    "failures": 0,
-   "mean_seconds_per_card": 37.8,
-   "mean_output_tokens": 10079,
-   "mean_input_tokens": 9203,
-   "mean_busy_slots_at_start": 2.7,
+   "mean_seconds_per_card": 35.7,
+   "mean_output_tokens": 8640,
+   "mean_input_tokens": 8710,
+   "mean_busy_slots_at_start": 2.62,
    "by_task_type": {
     "coding": {
      "correct": 11.0,
      "cards": 12
     },
     "debugging": {
-     "correct": 11.0,
-     "cards": 12
+     "correct": 8.0,
+     "cards": 8
     },
     "long file": {
      "correct": 8.0,
@@ -41,22 +41,22 @@
    }
   },
   "pass2_all_workers": {
-   "cards": 56,
-   "correct": 53.0,
-   "correct_pct": 94.6,
+   "cards": 52,
+   "correct": 52.0,
+   "correct_pct": 100.0,
    "failures": 1,
-   "mean_seconds_per_card": 49.4,
-   "mean_output_tokens": 11141,
-   "mean_input_tokens": 8614,
-   "mean_busy_slots_at_start": 3.84,
+   "mean_seconds_per_card": 41.7,
+   "mean_output_tokens": 7919,
+   "mean_input_tokens": 7781,
+   "mean_busy_slots_at_start": 3.83,
    "by_task_type": {
     "coding": {
      "correct": 12.0,
      "cards": 12
     },
     "debugging": {
-     "correct": 9.0,
-     "cards": 12
+     "correct": 8.0,
+     "cards": 8
     },
     "long file": {
      "correct": 8.0,
@@ -76,94 +76,22 @@
     }
    }
   },
-  "both_passes_gpu0": {
-   "cards": 56,
-   "correct": 53.0,
-   "correct_pct": 94.6,
-   "failures": 0,
-   "mean_seconds_per_card": 40.7,
-   "mean_output_tokens": 10353,
-   "mean_input_tokens": 8745,
-   "mean_busy_slots_at_start": 3.18,
-   "by_task_type": {
-    "coding": {
-     "correct": 11.0,
-     "cards": 12
-    },
-    "debugging": {
-     "correct": 10.0,
-     "cards": 12
-    },
-    "long file": {
-     "correct": 8.0,
-     "cards": 8
-    },
-    "reasoning": {
-     "correct": 4.0,
-     "cards": 4
-    },
-    "review": {
-     "correct": 8.0,
-     "cards": 8
-    },
-    "tool use": {
-     "correct": 12.0,
-     "cards": 12
-    }
-   }
-  },
-  "both_passes_gpu1": {
-   "cards": 56,
-   "correct": 54.0,
-   "correct_pct": 96.4,
-   "failures": 1,
-   "mean_seconds_per_card": 46.5,
-   "mean_output_tokens": 10868,
-   "mean_input_tokens": 9072,
-   "mean_busy_slots_at_start": 3.36,
-   "by_task_type": {
-    "coding": {
-     "correct": 12.0,
-     "cards": 12
-    },
-    "debugging": {
-     "correct": 10.0,
-     "cards": 12
-    },
-    "long file": {
-     "correct": 8.0,
-     "cards": 8
-    },
-    "reasoning": {
-     "correct": 4.0,
-     "cards": 4
-    },
-    "review": {
-     "correct": 8.0,
-     "cards": 8
-    },
-    "tool use": {
-     "correct": 12.0,
-     "cards": 12
-    }
-   }
-  },
-  "both_passes_all": {
+  "all_passes": {
    "cards": 112,
-   "correct": 107.0,
-   "correct_pct": 95.5,
+   "correct": 111.0,
+   "correct_pct": 99.1,
    "failures": 1,
-   "mean_seconds_per_card": 43.6,
-   "mean_output_tokens": 10610,
-   "mean_input_tokens": 8908,
-   "mean_busy_slots_at_start": 3.27,
+   "mean_seconds_per_card": 38.1,
+   "mean_output_tokens": 8298,
+   "mean_input_tokens": 8628,
+   "mean_busy_slots_at_start": 3.22,
    "by_task_type": {
     "coding": {
      "correct": 23.0,
      "cards": 24
     },
     "debugging": {
-     "correct": 20.0,
+     "correct": 24.0,
      "cards": 24
     },
     "long file": {

@@ -15,7 +15,7 @@ One short engineering task given to a worker as a Kanban card with its own empty
 - 6 locked tasks (never used for tuning; used once at the end): coding 1, debugging 1, review 1, tool use 1, long-file 1, reasoning 1.
 - Every task has an answer a script can check (hidden test cases, exact answer match, or a keyword rubric for review tasks that gives partial credit).
 - Some tasks mirror failure modes seen on real cards: running out of turns, overflowing context on very large single-line files, performance rewrites.
-- A first version of the set was too easy (41.5 of 42 correct on the first pass), so it was made harder **before any tuning**. Two checker bugs were found and fixed during baselining (one false-zero from an import path, one runaway random test); all baseline cards were re-scored with the fixed checkers.
+- A first version of the set was too easy (41.5 of 42 correct on the first pass), so it was made harder **before any tuning**. Two checker bugs were found and fixed during baselining (one false-zero from an import path, one runaway random test); all baseline cards were re-scored with the fixed checkers. Later, one tuning task was found to have a visible test that contradicted its own spec (workers that followed the test failed the hidden check); the visible test was corrected, every card run on the old version was excluded from all comparisons, and the unchanged version was re-run on the corrected task.
 
 ## Scoring (in this order)
 1. Correct answers: sum of per-card scores (0–1) from the checker script.
@@ -24,10 +24,10 @@ One short engineering task given to a worker as a Kanban card with its own empty
 4. Tokens: output and input tokens as recorded by the worker's own session record.
 
 ## How much scores vary by chance
-See `results/round-00-baseline.json` and README. Two identical passes over all 14 tuning tasks on all 4 workers (112 cards) are the estimate: correctness differed by 1 card out of 56 between passes, and mean seconds per card differed by about 30% between passes (partly because a different number of slots was busy). Screening on 7 tasks once cannot see a quality change smaller than a few cards.
+See `results/round-00-baseline.json` and README. Two identical passes over all 14 tuning tasks on all 4 workers (112 cards) are the estimate: correctness differed by 1 card out of 52 between passes, and per-task seconds differed by a paired ratio of 1.17 (band 1.10–1.25) between passes, partly because a different number of slots was busy (2.6 vs 3.8). Per-task output tokens differed by a paired ratio of 0.92 (band 0.83–1.02). Changes smaller than these bands are treated as chance. Screening on 7 tasks once cannot see a quality change smaller than a few cards.
 
 ## Known limits
-- Cards here take about 15 s to 11 min; the real production cards that fail are far longer and more complex. This benchmark is a proxy and is near its quality ceiling (about 95% for the unchanged version), so quality gains are hard to see; speed and token changes are easier to see.
+- Cards here take about 15 s to 11 min; the real production cards that fail are far longer and more complex. This benchmark is a proxy and is near its quality ceiling (about 99% for the unchanged version), so quality gains are hard to see; speed and token changes are easier to see.
 - Checkers are scripts written by the same author as the tasks; a checker bug can look like a model failure (two were found and fixed).
 - Speed depends on how many slots are busy and on speculative-decoding acceptance, which varies with the content.
 - Anything not measured is marked "not measured".
