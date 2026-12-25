@@ -30,7 +30,19 @@ Quality is at its ceiling for this task set (baseline about 98% after one task f
 | Write deliverable early | 13/14, 1 failure | Dropped | Slowest idea (one card 12.5 min) |
 | Retry wording | 13/14 | Dropped | No measurable change |
 
-Next: small changes on top of "reasoning effort low".
+### Round 2 — six small changes on top of "reasoning effort low"
+All six scored 14/14 on the screening pass (quality ceiling). The top two by correct cards per busy-slot-hour (turn-budget instruction, terse output) were confirmed on all 14 tasks × both GPUs × 2 reps (56 cards each): 55/56 and 55.5/56 — no gain over the best so far; terse output saved tokens (ratio 0.83, band 0.71–0.98) but sat on the edge of the chance floor, so it was re-tested.
+
+### Round 3 — five small changes, 14 tasks × 2 reps each
+| Idea (on top of reasoning-low) | Correct | Kept? | Why |
+|---|---|---|---|
+| Terse-output instruction (re-test) | 28/28 (pooled with round 2: 83.5/84) | **Kept** | Pooled tokens −22% vs reasoning-low alone (band 0.65–0.93), −44% vs unchanged; quality equal |
+| Deliverable-first card template | 27/28 | Dropped | No clear gain |
+| Turn budget 34 | 27/28 | Dropped | Slower (seconds ×1.8) |
+| Retry wording | 28/28 | Dropped | Slower, more tokens |
+| Sampling temp 0.6 | 28/28, 1 failure | Dropped | Ran at too few busy slots to compare speed; no token gain |
+
+Stop reason and final numbers: added when the final checks finish.
 
 ## What worked / what did not
 Not measured yet.
