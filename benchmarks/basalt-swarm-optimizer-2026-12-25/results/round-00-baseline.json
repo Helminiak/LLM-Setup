@@ -1,0 +1,116 @@
+{
+ "id": "00-baseline",
+ "title": "Baseline: unchanged production-equivalent version on 4 staging workers",
+ "notes": "Two full passes (r0, r0b) of the 14 tuning tasks on each of 4 workers, 112 cards.",
+ "ideas": [],
+ "runs": {
+  "pass1_all_workers": {
+   "cards": 52,
+   "correct": 51.0,
+   "correct_pct": 98.1,
+   "failures": 0,
+   "mean_seconds_per_card": 35.7,
+   "mean_output_tokens": 8640,
+   "mean_input_tokens": 8710,
+   "mean_busy_slots_at_start": 2.62,
+   "by_task_type": {
+    "coding": {
+     "correct": 11.0,
+     "cards": 12
+    },
+    "debugging": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "long file": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "reasoning": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "review": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "tool use": {
+     "correct": 12.0,
+     "cards": 12
+    }
+   }
+  },
+  "pass2_all_workers": {
+   "cards": 52,
+   "correct": 52.0,
+   "correct_pct": 100.0,
+   "failures": 1,
+   "mean_seconds_per_card": 41.7,
+   "mean_output_tokens": 7919,
+   "mean_input_tokens": 7781,
+   "mean_busy_slots_at_start": 3.83,
+   "by_task_type": {
+    "coding": {
+     "correct": 12.0,
+     "cards": 12
+    },
+    "debugging": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "long file": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "reasoning": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "review": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "tool use": {
+     "correct": 12.0,
+     "cards": 12
+    }
+   }
+  },
+  "all_passes": {
+   "cards": 112,
+   "correct": 111.0,
+   "correct_pct": 99.1,
+   "failures": 1,
+   "mean_seconds_per_card": 38.1,
+   "mean_output_tokens": 8298,
+   "mean_input_tokens": 8628,
+   "mean_busy_slots_at_start": 3.22,
+   "by_task_type": {
+    "coding": {
+     "correct": 23.0,
+     "cards": 24
+    },
+    "debugging": {
+     "correct": 24.0,
+     "cards": 24
+    },
+    "long file": {
+     "correct": 16.0,
+     "cards": 16
+    },
+    "reasoning": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "review": {
+     "correct": 16.0,
+     "cards": 16
+    },
+    "tool use": {
+     "correct": 24.0,
+     "cards": 24
+    }
+   }
+  }
+ }
+}
