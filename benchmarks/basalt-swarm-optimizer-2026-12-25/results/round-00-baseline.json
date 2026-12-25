@@ -1,0 +1,188 @@
+{
+ "id": "00-baseline",
+ "title": "Baseline: unchanged production-equivalent version on 4 staging workers",
+ "notes": "Two full passes (r0, r0b) of the 14 tuning tasks on each of 4 workers, 112 cards.",
+ "ideas": [],
+ "runs": {
+  "pass1_all_workers": {
+   "cards": 56,
+   "correct": 54.0,
+   "correct_pct": 96.4,
+   "failures": 0,
+   "mean_seconds_per_card": 37.8,
+   "mean_output_tokens": 10079,
+   "mean_input_tokens": 9203,
+   "mean_busy_slots_at_start": 2.7,
+   "by_task_type": {
+    "coding": {
+     "correct": 11.0,
+     "cards": 12
+    },
+    "debugging": {
+     "correct": 11.0,
+     "cards": 12
+    },
+    "long file": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "reasoning": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "review": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "tool use": {
+     "correct": 12.0,
+     "cards": 12
+    }
+   }
+  },
+  "pass2_all_workers": {
+   "cards": 56,
+   "correct": 53.0,
+   "correct_pct": 94.6,
+   "failures": 1,
+   "mean_seconds_per_card": 49.4,
+   "mean_output_tokens": 11141,
+   "mean_input_tokens": 8614,
+   "mean_busy_slots_at_start": 3.84,
+   "by_task_type": {
+    "coding": {
+     "correct": 12.0,
+     "cards": 12
+    },
+    "debugging": {
+     "correct": 9.0,
+     "cards": 12
+    },
+    "long file": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "reasoning": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "review": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "tool use": {
+     "correct": 12.0,
+     "cards": 12
+    }
+   }
+  },
+  "both_passes_gpu0": {
+   "cards": 56,
+   "correct": 53.0,
+   "correct_pct": 94.6,
+   "failures": 0,
+   "mean_seconds_per_card": 40.7,
+   "mean_output_tokens": 10353,
+   "mean_input_tokens": 8745,
+   "mean_busy_slots_at_start": 3.18,
+   "by_task_type": {
+    "coding": {
+     "correct": 11.0,
+     "cards": 12
+    },
+    "debugging": {
+     "correct": 10.0,
+     "cards": 12
+    },
+    "long file": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "reasoning": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "review": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "tool use": {
+     "correct": 12.0,
+     "cards": 12
+    }
+   }
+  },
+  "both_passes_gpu1": {
+   "cards": 56,
+   "correct": 54.0,
+   "correct_pct": 96.4,
+   "failures": 1,
+   "mean_seconds_per_card": 46.5,
+   "mean_output_tokens": 10868,
+   "mean_input_tokens": 9072,
+   "mean_busy_slots_at_start": 3.36,
+   "by_task_type": {
+    "coding": {
+     "correct": 12.0,
+     "cards": 12
+    },
+    "debugging": {
+     "correct": 10.0,
+     "cards": 12
+    },
+    "long file": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "reasoning": {
+     "correct": 4.0,
+     "cards": 4
+    },
+    "review": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "tool use": {
+     "correct": 12.0,
+     "cards": 12
+    }
+   }
+  },
+  "both_passes_all": {
+   "cards": 112,
+   "correct": 107.0,
+   "correct_pct": 95.5,
+   "failures": 1,
+   "mean_seconds_per_card": 43.6,
+   "mean_output_tokens": 10610,
+   "mean_input_tokens": 8908,
+   "mean_busy_slots_at_start": 3.27,
+   "by_task_type": {
+    "coding": {
+     "correct": 23.0,
+     "cards": 24
+    },
+    "debugging": {
+     "correct": 20.0,
+     "cards": 24
+    },
+    "long file": {
+     "correct": 16.0,
+     "cards": 16
+    },
+    "reasoning": {
+     "correct": 8.0,
+     "cards": 8
+    },
+    "review": {
+     "correct": 16.0,
+     "cards": 16
+    },
+    "tool use": {
+     "correct": 24.0,
+     "cards": 24
+    }
+   }
+  }
+ }
+}
