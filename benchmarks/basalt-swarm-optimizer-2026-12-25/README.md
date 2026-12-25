@@ -1,6 +1,6 @@
 # Basalt swarm optimizer — 2026-12-25
 
-**Status: in progress (draft). Round 1 done.** This folder records a parallel improvement loop on a local 4-slot coding-agent swarm (2 × RTX 5090, Basalt engine `d7f166a2`, Qwen4-35B-A3B NVFP4, 2 slots per GPU). Four changes are tested at once in a staging copy; winners are kept and combined; production is not touched.
+**Status: finished in staging; release prepared but NOT applied to production (waiting for the owner).** This folder records a parallel improvement loop on a local 4-slot coding-agent swarm (2 × RTX 5090, Basalt engine `d7f166a2`, Qwen4-35B-A3B NVFP4, 2 slots per GPU). Four changes are tested at once in a staging copy; winners are kept and combined; production is not touched.
 
 ## Baseline (unchanged version)
 See `results/round-00-baseline.json`. One task had a defective visible test (it contradicted its own spec); its first 28 cards across all runs were invalidated and it was re-baselined, so each pass below has 52 valid cards (13 tasks × 4 workers) plus 8 re-baseline cards of the corrected task in the all-passes row.
@@ -42,12 +42,41 @@ All six scored 14/14 on the screening pass (quality ceiling). The top two by cor
 | Retry wording | 28/28 | Dropped | Slower, more tokens |
 | Sampling temp 0.6 | 28/28, 1 failure | Dropped | Ran at too few busy slots to compare speed; no token gain |
 
-Stop reason and final numbers: added when the final checks finish.
+### Final checks (staging only)
+- **Locked tasks** (6 task types, never used for tuning; 3 reps per worker): old version on 2 workers, new on 2, then GPUs swapped — 72 cards each.
+- **Soak**: new version on all 4 slots for 34.6 minutes.
 
-## What worked / what did not
-Not measured yet.
+## Before / after
+
+| Measure | Old (unchanged) | New (reasoning low + terse line) |
+|---|---|---|
+| Correct, tuning tasks (14 types) | 111 / 112 (99.1%) | 83.5 / 84 (99.4%) |
+| Correct, locked tasks (72 cards each) | 70.75 / 72 (98.3%) | 69.5 / 72 (96.5%) |
+| Cards not ending "completed", locked | 0 | 0 |
+| Mean seconds per card, locked | 31.1 | 19.3 (−38%) |
+| Median seconds per card, tuning, ≥3 busy slots | 23.4 | 17.6 |
+| Mean output tokens per card, locked | 8,063 | 3,806 (−53%) |
+| Mean input tokens per card, locked | 6,017 | 3,522 |
+| Correct cards per busy-slot-hour, locked | 113.8 | 180.0 |
+| 30-min soak, 4 slots busy | not measured | 182 cards in 34.6 min: 182/182 correct answers, 180 completed; 1 context-overflow crash and 1 turn-budget give-up; no engine restart, no GPU error |
+
+Chance: the unchanged version differs from itself by about 17% in seconds and 8% in output tokens between two identical passes (see METHODOLOGY), and a 72-card quality difference of about ±1.1 cards is one standard deviation, so the locked quality gap (−1.25 cards) is within chance but is **not a clean tie**: the new version gave one wrong answer on a task the old version got right every time (a two-line answer format slip) and a slightly lower review-task score (10.5 vs 10.75 of 12).
+
+## What worked
+- **Reasoning effort = low**: per-task output tokens −29% at equal quality (round 1).
+- **One-line terse-output instruction on top of it**: a further −22% tokens and about 25% less time at equal slot load, confirmed on both GPUs over 84 tuning cards and 72 locked cards.
+
+## What did not
+Larger turn budgets (40, 34), sampling changes (temperature 0.3, 0.6), a self-check step, deliverable-first card template, save-early, retry wording, large-file hygiene and turn-budget-awareness instructions: no quality or speed gain beyond chance (details in the round files).
+
+## Risks / limits
+- The terse rule asks for a one-sentence final summary; real cards need evidence in their reports. That is the part most likely to hurt real work and was not measured on real cards.
+- The test cards take seconds to minutes; the real cards that fail are far longer. The unchanged version is already at about 99% here, so this benchmark can show speed and token savings but could not show quality gains.
+- One context-overflow crash happened in the soak (the new version's cards are shorter on average, but this failure mode is not removed).
+- Stopped on the clock after 3 rounds (about 3 of the 4 hours) to leave time for the locked check and the soak; the "3 flat rounds" rule was not reached.
 
 ## Recommendation
-Not measured yet.
+Apply the two changes to the production workers **only with a watch**: check the first 10 real cards and undo at once if two of the first five do not complete or reports lose evidence. The lighter alternative is reasoning-effort-low alone (round 1: −29% tokens at equal quality; it was not run on the locked set). Settings and undo steps: `config/final-settings.md`.
 
-See `METHODOLOGY.md` for hardware, scoring, chance and limits.
+## Engine ideas (not applied; expected gains: not measured)
+Speculative-decoding depth (`--spec`), prompt/conversation cache sizes, and the number of running slots per GPU are the engine knobs most related to this workload. None was changed or measured.

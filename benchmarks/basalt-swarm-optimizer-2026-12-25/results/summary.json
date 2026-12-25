@@ -16,6 +16,24 @@
   {
    "id": "03",
    "title": "Round 3: five small changes on top of 'reasoning effort low' (14 tasks x 2 reps each)"
+  },
+  {
+   "id": "04-final-checks",
+   "title": "Final checks: locked tasks (old vs new, GPUs swapped) and 30-minute soak"
   }
- ]
+ ],
+ "final": {
+  "recommended_change": "reasoning effort low + one-line terse-output instruction",
+  "old_vs_new": {
+   "tuning_correct": "111/112 (99.1%) -> 83.5/84 (99.4%)",
+   "locked_correct": "70.75/72 (98.3%) -> 69.5/72 (96.5%)",
+   "locked_mean_seconds_per_card": "31 -> 19",
+   "locked_mean_output_tokens": "8063 -> 3806",
+   "locked_failures": "0 -> 0",
+   "soak": "182 cards in 34.6 min on 4 slots: 182/182 correct answers, 180 completed, 1 context-overflow crash, 1 turn-budget give-up; no engine restart, no GPU error"
+  },
+  "engine_ideas": "listed in README; expected gains not measured"
+ },
+ "stop_rule": "Stopped on the clock after 3 rounds (about 3 hours of the 4-hour budget) to leave time for the locked check and soak; the 3-flat-rounds rule was not reached.",
+ "chance": "Baseline pass vs pass: seconds ratio 1.17 (band 1.10-1.25), output-token ratio 0.92 (band 0.83-1.02), correct cards differed by 1."
 }

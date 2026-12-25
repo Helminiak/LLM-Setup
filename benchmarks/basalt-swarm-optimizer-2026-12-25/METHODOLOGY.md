@@ -31,3 +31,9 @@ See `results/round-00-baseline.json` and README. Two identical passes over all 1
 - Checkers are scripts written by the same author as the tasks; a checker bug can look like a model failure (two were found and fixed).
 - Speed depends on how many slots are busy and on speculative-decoding acceptance, which varies with the content.
 - Anything not measured is marked "not measured".
+
+## Run notes
+- Order: baseline (2 passes) → round 1 (8 ideas, 7 hardest tuning tasks × 2 reps, best 2 confirmed on all 14 × both GPUs) → round 2 (6 ideas on top of the round-1 winner, best 2 confirmed × 2 reps) → round 3 (5 ideas × 2 reps) → locked check with GPUs swapped → 30-minute soak.
+- A locked-check phase was aborted by an automatic alert about an unusually long card in the old version (12+ minutes); the phase was rerun from scratch and the aborted cards were excluded.
+- "Chance floor" = the same statistic computed between two identical baseline passes (paired per-task ratios, 95% band).
+- Stop: after 3 rounds, on the clock (see README).
