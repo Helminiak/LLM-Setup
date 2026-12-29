@@ -9,7 +9,7 @@ mathematically correct conversion — and refuses to pass if it is not.
 It recomputes every destination block from the source factors with its own arithmetic
 (no reuse of the conversion script's helpers), checks row placement, per-module scale
 folding (rank 32/64 against alpha 64), grouped-head ordering and SSM layout, and then
-runs 14 negative controls which must FAIL: q/k swap, alpha=rank for rank-32 modules,
+runs 16 negative controls which must FAIL: q/k swap, alpha=rank for rank-32 modules,
 transposed factors, head-group permutation, deinterleaved full-attention q/gate.
 
 Evidence for the 2026-12-08 run: `EVIDENCE-fused-equivalence-20261208.log`
