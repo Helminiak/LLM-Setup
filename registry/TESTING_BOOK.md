@@ -65,6 +65,8 @@ benchmarks and research recommendations are never local qualification.
 | dymoo Pi-Hermes LoRA (raw) | fails tensor compatibility on fused quant | REJECTED | PR #41 screen | no |
 | Magnitude 0.3.24 (MacBook Air M3) | engine `0.3.24` rev 95; `empero-ai/Qwen3.8-9B-Distill-GGUF` Q4_K_M, file sha256 `df13d660…` | TESTED | 3/3 Hermes tasks; 52.7 acc/h vs MLX 68.3; 64 k retrieval verified; −59 % sustained; see section O | no (MLX baseline retained) |
 
+| Dory 2.0 4B Q5_K_M (MINI-PC GTX 1080 Ti) | model `ddfb10832bf785a4`, engine `a14aa77e4d49aaf9`, source `c7a2009584dce855` | REJECTED | [Dec 26 matched Hindsight benchmark](../benchmarks/mini-dory2-20261226/README.md): k=2/k=4 10/14 vs Bonsai 13/14; slower, 1.88×/1.94× tokens; owner retired candidate | no |
+
 ### A2. Daily LoRA intelligence, incorporated (PR #39 registry, 2026-12-08 revision)
 
 The daily registry lives on branch `research/qwen4-lora-intelligence` (PR #39, still open), read at
