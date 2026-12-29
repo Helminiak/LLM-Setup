@@ -1,0 +1,22 @@
+{
+  "source": "isolated candidate SQLite file /tmp/fleet-reality-candidate-v5-20261209.sqlite",
+  "scope": "live collection only; production sidecar unchanged",
+  "before_maintenance": {
+    "sample_rows": 312547,
+    "rollup_rows": 128,
+    "first_sample_unix": 1796848035.324,
+    "last_sample_unix": 1796873215.129,
+    "db_mib": 186.39,
+    "wal_mib": 4.11
+  },
+  "after_catchup_prune": {
+    "sample_rows": 312739,
+    "rollup_rows": 2548,
+    "minute_rollups": 2115,
+    "five_minute_rollups": 433,
+    "elapsed_seconds": 12.853,
+    "db_mib": 187.2
+  },
+  "second_compaction_ms": 6.45,
+  "limitation": "The isolated manual runner did not start the production candidate's periodic maintenance loop; the catch-up was executed after it stopped. A 24-hour steady-state disk size is not yet measured."
+}
