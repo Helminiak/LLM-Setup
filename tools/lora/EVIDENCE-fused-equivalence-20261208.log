@@ -1,0 +1,77 @@
+
+[file] /home/joe/models/adapters/qwen4-dymoo-pi-hermes-concise-unmerged-f16.gguf
+       sha256 017e35fd7c0659c898496ac9e05b7582016eebe2d6c8f456a00f5762611d3073  size 76,713,152
+
+[file] /home/joe/models/loras/converted/qwen4-pi-hermes-concise-fused-qkvgate.gguf
+       sha256 6089d685da82553dc79c58a7df8669448df3da19cd04c907298f4523c2bf715a  size 100,302,304
+[source] tensors 500 targets 250 ranks [32] meta {'general.architecture': 'qwen4exp', 'general.type': 'adapter', 'adapter.type': 'lora', 'adapter.lora.alpha': 64.0}
+     30 x blk.N.attn_gate.weight.lora_a            F16 ne=[2048, 32]
+     30 x blk.N.attn_gate.weight.lora_b            F16 ne=[32, 4096]
+     10 x blk.N.attn_k.weight.lora_a               F16 ne=[2048, 32]
+     10 x blk.N.attn_k.weight.lora_b               F16 ne=[32, 512]
+     10 x blk.N.attn_output.weight.lora_a          F16 ne=[4096, 32]
+     10 x blk.N.attn_output.weight.lora_b          F16 ne=[32, 2048]
+     10 x blk.N.attn_q.weight.lora_a               F16 ne=[2048, 32]
+     10 x blk.N.attn_q.weight.lora_b               F16 ne=[32, 8192]
+     30 x blk.N.attn_qkv.weight.lora_a             F16 ne=[2048, 32]
+     30 x blk.N.attn_qkv.weight.lora_b             F16 ne=[32, 8192]
+     10 x blk.N.attn_v.weight.lora_a               F16 ne=[2048, 32]
+     10 x blk.N.attn_v.weight.lora_b               F16 ne=[32, 512]
+     40 x blk.N.ffn_down_shexp.weight.lora_a       F16 ne=[512, 32]
+     40 x blk.N.ffn_down_shexp.weight.lora_b       F16 ne=[32, 2048]
+     40 x blk.N.ffn_gate_shexp.weight.lora_a       F16 ne=[2048, 32]
+     40 x blk.N.ffn_gate_shexp.weight.lora_b       F16 ne=[32, 512]
+     40 x blk.N.ffn_up_shexp.weight.lora_a         F16 ne=[2048, 32]
+     40 x blk.N.ffn_up_shexp.weight.lora_b         F16 ne=[32, 512]
+     30 x blk.N.ssm_out.weight.lora_a              F16 ne=[4096, 32]
+     30 x blk.N.ssm_out.weight.lora_b              F16 ne=[32, 2048]
+[artifact] tensors 440 targets 220 ranks [32, 64] meta {'general.architecture': 'qwen4exp', 'general.type': 'adapter', 'adapter.type': 'lora', 'adapter.lora.alpha': 64.0}
+     10 x blk.N.attn_k.weight.lora_a               F16 ne=[2048, 32]
+     10 x blk.N.attn_k.weight.lora_b               F16 ne=[32, 512]
+     10 x blk.N.attn_output.weight.lora_a          F16 ne=[4096, 32]
+     10 x blk.N.attn_output.weight.lora_b          F16 ne=[32, 2048]
+     10 x blk.N.attn_q.weight.lora_a               F16 ne=[2048, 32]
+     10 x blk.N.attn_q.weight.lora_b               F16 ne=[32, 8192]
+     30 x blk.N.attn_qkv_gate.weight.lora_a        F16 ne=[2048, 64]
+     30 x blk.N.attn_qkv_gate.weight.lora_b        F16 ne=[64, 12288]
+     10 x blk.N.attn_v.weight.lora_a               F16 ne=[2048, 32]
+     10 x blk.N.attn_v.weight.lora_b               F16 ne=[32, 512]
+     40 x blk.N.ffn_down_shexp.weight.lora_a       F16 ne=[512, 32]
+     40 x blk.N.ffn_down_shexp.weight.lora_b       F16 ne=[32, 2048]
+     40 x blk.N.ffn_gate_shexp.weight.lora_a       F16 ne=[2048, 32]
+     40 x blk.N.ffn_gate_shexp.weight.lora_b       F16 ne=[32, 512]
+     40 x blk.N.ffn_up_shexp.weight.lora_a         F16 ne=[2048, 32]
+     40 x blk.N.ffn_up_shexp.weight.lora_b         F16 ne=[32, 512]
+     30 x blk.N.ssm_out.weight.lora_a              F16 ne=[4096, 32]
+     30 x blk.N.ssm_out.weight.lora_b              F16 ne=[32, 2048]
+.
+[numerics] modules 250  max_abs 0.000e+00  max_rel_fro 0.000e+00  bit-exact True
+[numerics] fused modules 60  (src scale, artifact scale) [(2.0, 1.0)]
+.
+[numerics/gram] max_rel_fro 7.362e-09 (noise floor of the identity, not an error)
+.[negative] a_swap_q_k_rows                          FAILS as required  -- blk.0.attn_qkv.weight -> blk.0.attn_qkv_gate.weight[0:8192] rel 9.558e-01 max_abs nan q:fro 7.735e-01; k:fro 7
+[negative] b_alpha_eq_rank_fused                    FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 5.000e-01 max_abs nan gate:fro 4.977e-01
+[negative] b_alpha_eq_rank_gate_half_one_layer      FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 5.000e-01 max_abs nan gate:fro 4.977e-01
+[negative] b_alpha_eq_rank_passthrough_ssm_out      FAILS as required  -- blk.0.ssm_out.weight -> blk.0.ssm_out.weight[0:2048] rel 5.000e-01 max_abs nan all:fro 4.017e-01
+[negative] b_alpha_kv_doubled_as_described          FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.000e+00 max_abs nan gate:fro 9.954e-01
+[negative] c_transpose_A                            FAILS as required  -- rank mismatch blk.0.attn_qkv_gate.weight: A(2048, 64) B(12288, 64)
+[negative] c_transpose_reshape_A                    FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.272e+00 max_abs nan gate:fro 1.266e+00
+[negative] c_transpose_reshape_B                    FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.210e+00 max_abs nan gate:fro 1.205e+00
+[negative] d_v_and_gate_head_group_order            FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.370e+00 max_abs nan gate:fro 1.364e+00
+[negative] d_gate_head_group_order_one_layer        FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.370e+00 max_abs nan gate:fro 1.364e+00
+[negative] d_full_attn_q_gate_deinterleaved         FAILS as required  -- blk.3.attn_q.weight -> blk.3.attn_q.weight[0:8192] rel 1.378e+00 max_abs nan all:fro 1.877e+00
+[negative] e_gate_before_qkv                        FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.308e+00 max_abs nan gate:fro 1.302e+00
+[negative] f_extra_target                           FAILS as required  -- artifact has 1 targets the source does not account for: ['blk.0.attn_qkv.weight']
+[negative] f_missing_target                         FAILS as required  -- artifact lacks 1 expected destinations: ['blk.39.ffn_up_shexp.weight']
+[negative] f_duplicate_destination                  FAILS as required  -- duplicate tensor names (destination written twice): ['blk.0.attn_qkv_gate.weight.lora_b']
+[negative] f_wrong_dtype                            FAILS as required  -- dtype blk.0.attn_qkv_gate.weight.lora_b=F32, want F16
+.[negative/dense] a_swap_q_k_rows                          FAILS as required  -- blk.0.attn_qkv.weight -> blk.0.attn_qkv_gate.weight[0:8192] rel 9.558e-01 max_abs 3.952e-03 q:max 3.952e-03 @r
+[negative/dense] b_alpha_eq_rank_gate_half_one_layer      FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 5.000e-01 max_abs 2.018e-03 gate:max 2.01
+[negative/dense] c_transpose_reshape_A                    FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.272e+00 max_abs 5.053e-03 gate:max 5.05
+[negative/dense] d_v_and_gate_head_group_order            FAILS as required  -- blk.0.attn_gate.weight -> blk.0.attn_qkv_gate.weight[8192:12288] rel 1.370e+00 max_abs 5.451e-03 gate:max 5.45
+[negative/dense] d_full_attn_q_gate_deinterleaved         FAILS as required  -- blk.3.attn_q.weight -> blk.3.attn_q.weight[0:8192] rel 1.378e+00 max_abs 6.927e-03 all:max 6.927e-03 @row 1696
+...
+----------------------------------------------------------------------
+Ran 7 tests in 48.583s
+
+OK
