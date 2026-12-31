@@ -1,0 +1,53 @@
+{
+  "as_of": "2026-12-19",
+  "source_chat": "https://chatgpt.com/c/6b16af90-f0f8-83ea-9ac3-cca157eb7cf8?messageId=32cb8526-b108-4dd9-ae08-9667dab636fb",
+  "registry_delta": "https://github.com/Helminiak/LLM-Setup/pull/39#issuecomment-7868050054",
+  "baseline": {
+    "engine": "Basalt 0.9.0",
+    "model": "Qwen4-35B-A3B NVFP4",
+    "gpus": 2,
+    "slots_per_gpu": 2,
+    "context_per_slot": 131072,
+    "adapter": "no candidate applied",
+    "task_source_revision": "a888f7d85ee1ce360521c15ea977481b3131fa4f",
+    "change_live_run": false
+  },
+  "successor": {
+    "repo": "harness-hub/Qwen4-35B-A3B-pi-adapted",
+    "revision": "a611deb0aa902252cea5898bdbef556713887fed",
+    "artifact": "adapter_model.safetensors",
+    "bytes": 27537056,
+    "lfs_sha256": "5f061474dc444496764d8f69412aba779024b3918b0a2ac1412547e28c6cf482",
+    "format": "PEFT",
+    "rank": 32,
+    "alpha": 64,
+    "target_modules": [
+      "v_proj",
+      "k_proj",
+      "q_proj",
+      "o_proj"
+    ],
+    "base": "Qwen/Qwen4-35B-A3B",
+    "base_exact_revision_in_config": null,
+    "source": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted/tree/a611deb0aa902252cea5898bdbef556713887fed",
+    "local_runtime_validation": false
+  },
+  "v5": {
+    "repo": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+    "revision": "7dd76ade63c4ddfab6c46a54b120afe3379ca4bf",
+    "artifact": "Qwen4-35B-A3B-Pi-Agent-v5-LoRA-F16.gguf",
+    "publisher_sha256": "e4a3df17a458efa171f750e647f5ece2f001bf16034b0566d1b840e335d5286f",
+    "publisher_regression": {
+      "swe20": "v5 14/20; stock and v4 15/20",
+      "tool_school": "v5 44/48; v4 48/48"
+    },
+    "local_runtime_validation": false
+  },
+  "rules": [
+    "Do not swap adapter, engine, or weight mid-soak.",
+    "Published BF16/vLLM/Pi evidence is an efficiency signal, not proof of Basalt or Flow42 correctness.",
+    "Verify exact base lineage, byte identity, runtime-supported format and target mapping before staging, and distinguish successor from old checkpoint-average pack.",
+    "When testing a confirmed runtime, compare no-adapter and candidate on the same exact engine/model/quantization, matched tasks, budgets, concurrency, context and thermal windows. If the runtime must differ from Basalt, run both arms on that runtime and keep Basalt as a separate operational reference.",
+    "Measure accepted engineering work per wall hour, strict schema validity, normalized case correctness, no regressions on mandatory cases, completion tokens per accepted task and common solved tasks, latency, peak VRAM and temperatures. If both arms accept zero, tokens per accepted task is undefined; first validate a small output-contract task on frozen held-out input. No auto-promotion."
+  ]
+}

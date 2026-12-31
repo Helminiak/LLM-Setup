@@ -1,0 +1,79 @@
+{
+  "scope": "Synthetic multi-file patch-selection benchmark, one concurrent request per current incumbent GPU, no service changes. Same bug and grading as the 39.8K prompt, extended with generated source modules. Correctness is scored independently of exact bare JSON protocol. Thermal and memory readings are samples, not guaranteed peaks. No double-slot or release qualification.",
+  "bytes": 381403,
+  "sha": "a317679dda2647d6e99322926f028ceedd972a6349c80e40c09231118b0533e3",
+  "results": {
+    "qwen4-35b-a3b": {
+      "seconds": 4.155,
+      "model": "qwen4-35b-a3b",
+      "usage": {
+        "prompt_tokens": 119477,
+        "completion_tokens": 181,
+        "total_tokens": 119658,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "strict_json": true,
+      "output_chars": 83,
+      "passed": 6,
+      "proposed": {
+        "converter": "floor_int",
+        "bucket": "left_closed",
+        "duplicates": "first_accepted"
+      },
+      "accepted": true
+    },
+    "gsq-iq3s-candidate": {
+      "seconds": 19.47,
+      "model": "gsq-iq3s-candidate",
+      "usage": {
+        "completion_tokens": 280,
+        "prompt_tokens": 119478,
+        "total_tokens": 119758,
+        "prompt_tokens_details": {
+          "cached_tokens": 14
+        }
+      },
+      "finish": "stop",
+      "strict_json": false,
+      "output_chars": 90,
+      "passed": 6,
+      "proposed": {
+        "converter": "floor_int",
+        "bucket": "left_closed",
+        "duplicates": "first_accepted"
+      },
+      "accepted": false
+    }
+  },
+  "baseline_checks": 3,
+  "reference_checks": 6,
+  "post": [
+    [
+      19097,
+      {
+        "status": "ok",
+        "loaded": true
+      }
+    ],
+    [
+      19098,
+      {
+        "status": "ok",
+        "loaded": null
+      }
+    ]
+  ],
+  "samples": 42,
+  "min_free_mib": [
+    2426,
+    7010
+  ],
+  "max_used_mib": [
+    29686,
+    25102
+  ],
+  "min_host_available_mib": 32038
+}

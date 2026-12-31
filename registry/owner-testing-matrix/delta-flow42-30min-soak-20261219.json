@@ -1,0 +1,155 @@
+{
+  "outcome": {
+    "start_utc": "2026-12-19T17:48:58Z",
+    "elapsed_s": 1803.93,
+    "duration_target_s": 1800,
+    "remaining_s": 0,
+    "source_revision": "a888f7d85ee1ce360521c15ea977481b3131fa4f",
+    "source_sha256": {
+      "observation_join": "0e63511f97012aaf611c1734f5fa2025012e4ca61f275ff591c1994c592ed626",
+      "replay_timing": "967ce1f1562d00d6f2face4de3ac2ad1711376d705f73e085a8144c5db6efb23"
+    },
+    "work": "Actual Flow42 pinned observation-join and print-timing regression tasks; generated vectors, not market replay; exact per-case grading.",
+    "stop": null,
+    "completed_responses": 1514,
+    "request_errors": {},
+    "schema_valid": 5,
+    "strict_schema_valid": 5,
+    "strict_perfect_batches": 0,
+    "by_mode": {
+      "observation": {
+        "batches": 379,
+        "schema_valid": 2,
+        "correct": 125,
+        "expected": 36384
+      },
+      "print_timing": {
+        "batches": 378,
+        "schema_valid": 2,
+        "correct": 94,
+        "expected": 36288
+      },
+      "precedence_review": {
+        "batches": 379,
+        "schema_valid": 0,
+        "correct": 0,
+        "expected": 72768
+      },
+      "pair_regression": {
+        "batches": 378,
+        "schema_valid": 1,
+        "correct": 137,
+        "expected": 72576
+      }
+    },
+    "token_input": 35602017,
+    "token_output": 2731267,
+    "token_cached": 0,
+    "correct_cases": 356,
+    "requested_cases": 218016,
+    "samples": 3896,
+    "active_samples": 3895,
+    "overlap_4": 3487,
+    "host_min_mib": 26105,
+    "swap_pages_out": 1,
+    "gpus": [
+      {
+        "gpu": 0,
+        "peak_util": 100,
+        "active_avg_util": 90,
+        "active_pct_ge95": 77.2,
+        "peak_w": 523.08,
+        "peak_c": 74,
+        "min_vram_free_mib": 7586
+      },
+      {
+        "gpu": 1,
+        "peak_util": 100,
+        "active_avg_util": 90.7,
+        "active_pct_ge95": 77.9,
+        "peak_w": 505.96,
+        "peak_c": 76,
+        "min_vram_free_mib": 7592
+      }
+    ],
+    "paid_calls": 0,
+    "status": "SOAK_COMPLETE"
+  },
+  "controller": {
+    "status": "SOAK_COMPLETE",
+    "config": "4 Basalt 0.9.0; two slots per RTX 5090; one model load per GPU",
+    "paid_models": false,
+    "production_promotion": false,
+    "configured_per_worker_context_cap": 131072,
+    "basalt_reported_slots": {
+      "0": [
+        {
+          "id": 0,
+          "n_ctx": 131072
+        },
+        {
+          "id": 1,
+          "n_ctx": 131072
+        }
+      ],
+      "1": [
+        {
+          "id": 0,
+          "n_ctx": 131072
+        },
+        {
+          "id": 1,
+          "n_ctx": 131072
+        }
+      ]
+    },
+    "guard_reported_context": [
+      131072,
+      131072
+    ],
+    "rollback_gpu0_healthy": true,
+    "rollback_gpu1_healthy": true,
+    "temporary_ports_closed": true
+  },
+  "restore": {
+    "ports": {
+      "18996": "closed",
+      "19097": 200,
+      "19098": 200,
+      "19497": "closed",
+      "19697": "closed",
+      "19698": "closed"
+    },
+    "units": {
+      "personal-swarm-flow42-soak-controller": "inactive",
+      "personal-swarm-flow42-recovery-soak.timer": "active",
+      "basalt-gpu0": "active",
+      "gsq-iq3s-262144": "active"
+    },
+    "claims_present": []
+  },
+  "quality_details": {
+    "finish": {
+      "stop": 1258,
+      "length": 256
+    },
+    "gradeable_total": 576,
+    "gradeable_correct": 356,
+    "latency_min_s": 2.012,
+    "latency_max_s": 13.105
+  },
+  "energy": {
+    "gpu_board_kwh": [
+      0.2233,
+      0.2196
+    ],
+    "total_gpu_board_kwh": 0.4429,
+    "coverage_s": 1803.38,
+    "measurement": "Trapezoidal integral of sampled NVIDIA GPU board power; not AC wall power."
+  },
+  "same_sample_overlap_lower_bound_s": 1451.34,
+  "adapter_under_test": false,
+  "native_playback": false,
+  "github_lora_prequalification": "https://github.com/Helminiak/LLM-Setup/blob/4ffd2921cfa4c5a52c3a97df9b43c9701ea16d83/registry/owner-testing-matrix/delta-lora-soak-handoff-20261219.json",
+  "interpretation": "Engine/thermal soak and rollback passed for this workload. Strict 96-case array output did not qualify for unattended work: five responses gradeable, no perfect full batch. Missing/malformed arrays are ungradeable, not proof that each underlying case was incorrect. Hardware throughput isn't accepted-work ROI. One swap-out page is not significant pressure."
+}

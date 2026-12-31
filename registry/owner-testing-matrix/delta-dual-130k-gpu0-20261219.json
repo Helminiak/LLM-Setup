@@ -1,0 +1,88 @@
+{
+  "engine": "Basalt 0.9.0",
+  "gpu": 0,
+  "evidence_sha256": "be2ad0a8dba0e11706c887b4ce033c8f348b9ec6097abb20616a8f65ea05c23a",
+  "output_token_cap": 768,
+  "context_window_tokens_per_worker": 131072,
+  "paid_usage": false,
+  "scope": "One guarded round with two simultaneous distinct prompts built from the same synthetic coding fixture. Exact JSON and six executable checks per result. Not sustained or four-worker production qualification.",
+  "status": "CANARY_PASS",
+  "errors": [],
+  "rollback": {
+    "candidate_stop_ok": true,
+    "candidate_inactive": true,
+    "candidate_port_closed": true,
+    "baseline_loaded": true,
+    "baseline_active": true,
+    "baseline_pid_valid": true,
+    "baseline_exec_identity": true,
+    "baseline_cmd_config": true,
+    "baseline_engine_identity": true,
+    "hashes_equal": true,
+    "gpu1_pid_unchanged": true
+  },
+  "overlap": {
+    "dual-130k": true
+  },
+  "test_gate": true,
+  "health": {
+    "19097": {
+      "status": "ok",
+      "loaded": true
+    },
+    "19098": {
+      "status": "ok",
+      "loaded": null
+    },
+    "19497": {
+      "error": "URLError"
+    }
+  },
+  "samples": 81,
+  "min_free": {
+    "0": 4928,
+    "1": 7010
+  },
+  "cgroup_peak_bytes": 11831623680,
+  "cycle_seconds": 43.239,
+  "rows": [
+    {
+      "prompt_bytes": 414472,
+      "prompt_sha": "59e27e79df28bae4c257db82a56203d0f3bbefd9abf87be0b720490de26a3c24",
+      "usage": {
+        "prompt_tokens": 129844,
+        "completion_tokens": 176,
+        "total_tokens": 130020,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 153
+        }
+      },
+      "finish": "stop",
+      "checks": 6,
+      "passed": true,
+      "seconds": 4.946
+    },
+    {
+      "prompt_bytes": 413423,
+      "prompt_sha": "5212bc95ec1ee94c196458badcd2d24999a11e650c0ebe101bc63a19cb76fa5c",
+      "usage": {
+        "prompt_tokens": 129847,
+        "completion_tokens": 200,
+        "total_tokens": 130047,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 177
+        }
+      },
+      "finish": "stop",
+      "checks": 6,
+      "passed": true,
+      "seconds": 8.668
+    }
+  ]
+}
